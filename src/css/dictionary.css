@@ -77,3 +77,5 @@
  .ftbl.adj[data-c="1"] td:nth-child(2),.ftbl.adj[data-c="2"] td:nth-child(3),.ftbl.adj[data-c="3"] td:nth-child(4),.ftbl.adj[data-c="4"] td:nth-child(5){display:table-cell}
  .ftbl th{width:64px}
 }
+.bpm{font-style:italic;opacity:.75}
+.bex{font-size:17px;line-height:1.55;margin:4px 0}

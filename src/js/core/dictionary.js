@@ -53,7 +53,7 @@ const wlink=w=>DW[w]?`<button class="wl" data-word="${esc(w)}">${esc(w)}</button
 function wordHTML(w){
  const e=DW[w];
  const back=`<div class="bkhbar"><div class="in"><button class="back" data-wback>‹ Назад</button><span class="where">Словарь · ${DICT.length} статей</span></div></div>`;
- if(!e)return back+'<div class="wrap"><p>Статьи нет.</p></div>';
+ if(!e){const b=typeof BW!=='undefined'?BW[w]:null;if(b)return bigWordHTML(b,back.replace(/Словарь · \d+ статей/,'Словарь'));return back+'<div class="wrap"><p>Статьи нет.</p></div>'}
  const step=WST[w]??0, chain=e.chain||[], ci=chain.indexOf(e.w);
  let h=back+`<div class="wrap wpage">
  <header class="whead"><div class="kick">${esc(e.pos)}</div><h2 class="wtitle">${stressHTML(e.s||e.w)}</h2><div class="sub">${esc(e.gram||'')}</div></header>

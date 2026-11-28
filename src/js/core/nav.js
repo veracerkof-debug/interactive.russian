@@ -223,7 +223,7 @@ function dictList(){
   <div class="dside"><span class="dtag t-${x.tag}">${x.tag}</span>${DW[x.w.replace(/\u0301/g,'')]?`<button class="dcard" data-word="${esc(x.w.replace(/\u0301/g,''))}">статья</button>`:''}${x.at&&LES[x.at]?`<button class="linkbtn" data-ojump2="${x.at}" title="${esc(lesName(x.at))}">урок ›</button>`:x.tag==='ударение'?`<button class="linkbtn" data-deck="udar">карточки ›</button>`:''}</div></div>`).join('')}</div></section>`).join('');
 }
 function dictView(){
- return `${DICT.length?`<div class="kick" style="margin-top:4px">Умный словарь · ${DICT.length} статей</div>
+ return `${typeof bigBlock==='function'?bigBlock():''}${DICT.length?`<div class="kick" style="margin-top:4px">Умный словарь · ${DICT.length} статей</div>
  <p class="note">Значение, состав слова с разбором по шагам, словообразование, однокоренные слова, синонимы, формы и орфограммы. Слова из словаря подчёркнуты точками и в примерах уроков.</p>
  <div class="wcloud">${DICT.map(e=>`<button class="wl" data-word="${esc(e.w)}">${esc(e.w)}</button>`).join('')}</div>`:''}
  <div class="kick" style="margin-top:10px">Правописание · ${ALLW.length} слов</div>

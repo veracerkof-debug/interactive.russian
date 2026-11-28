@@ -5,6 +5,7 @@
   python3 tools/print.py prichastie nn        # выбранные главы одним файлом dist/print/prichastie-nn.html
   python3 tools/print.py --each               # по файлу на каждую главу: dist/print/<id>.html
   python3 tools/print.py --teacher …          # версия учителя: с ключами (dist/print/teacher/…); на сайт не выкладывается
+  python3 tools/print.py --no-dict …          # без приложений «Глоссарий» и «Словарь»
   python3 tools/print.py --no-lite …          # без блоков «Проще» (lite, easy, fix)
   python3 tools/print.py --out DIR …          # другая папка
 
@@ -23,14 +24,17 @@ FILES = [p for p in build.JS if p not in SKIP] + ['src/js/core/print.js']
 CSS = [p for p in build.CSS] + ['src/css/printbook.css']
 
 def ready_ids():
-    """Готовые главы в порядке оглавления: ready:1 в store.js (PARTS) и есть в сборке."""
+    """Главы в порядке оглавления, которые есть в сборке (подключены в build.JS и не в DRAFT).
+    Флаг ready:1 в store.js не используем: у двух глав он стоит на разделе, а не на главе."""
     import re
     st = build.read('src/js/core/store.js')
-    return [m.group(1) for m in re.finditer(r"\{id:'(\w+)'[^}]*?ready:1", st)]
+    inbuild = {p.split('/')[2] for p in build.JS if p.startswith('src/chapters/') and p.endswith('/lessons.js')}
+    ids = [m.group(1) for m in re.finditer(r"\{id:'(\w+)',t:'", st)]
+    return [i for i in ids if i in inbuild]
 
-def make(ids, teacher, lite):
+def make(ids, teacher, lite, dict_=True):
     css = ''.join(build.read(p) for p in CSS)
-    cfg = 'window.PRINT_CFG=%s;\n' % json.dumps({'ids': ids, 'teacher': teacher, 'lite': lite})
+    cfg = 'window.PRINT_CFG=%s;\n' % json.dumps({'ids': ids, 'teacher': teacher, 'lite': lite, 'dict': dict_})
     js = cfg + build.js_for(teacher, FILES)
     return ('<!doctype html><html lang="ru" data-theme="light"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Учебник (печать)</title>'
@@ -40,6 +44,7 @@ def main(argv):
     teacher = '--teacher' in argv
     lite = '--no-lite' not in argv
     each = '--each' in argv
+    dict_ = '--no-dict' not in argv
     out = os.path.join(build.ROOT, 'dist', 'print')
     if '--out' in argv:
         i = argv.index('--out'); out = os.path.abspath(argv[i + 1]); del argv[i:i + 2]
@@ -53,7 +58,7 @@ def main(argv):
     jobs = [([i], i) for i in ids] if each else [(ids, '-'.join(ids) if len(ids) <= 3 else 'uchebnik')]
     for chosen, name in jobs:
         path = os.path.join(out, name + '.html')
-        build.write(path, make(chosen, teacher, lite))
+        build.write(path, make(chosen, teacher, lite, dict_))
         print(os.path.relpath(path, build.ROOT), '(учитель, с ключами)' if teacher else '(ученик, без ключей)')
 
 if __name__ == '__main__':

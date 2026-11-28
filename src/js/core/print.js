@@ -83,27 +83,57 @@ function prTests(ch){
  });
  return {html:`<section class="prsec">${h}</section>`,keys};
 }
-function prChapter(meta){
- const ch=CHAPTERS[meta.id];if(!ch)return '';
- const idx=meta.part.ch.indexOf(meta)+1;
- let h=`<article class="prch" id="pr-${meta.id}"><header class="prchh"><div class="prkick">Глава ${meta.part.n}.${idx} · ${meta.part.t}</div><h1>${meta.t}</h1><div class="prsub">${ch.s||meta.s||''}</div></header>`;
+// ---- структура книги (слово владельца 28.11.2026): Часть I — теория всех глав; Часть II — упражнения; Часть III — тесты (в конце, по темам;
+// задания тренажёра идут сюда же как контрольные); для учителя — Часть IV, ключи; приложения: глоссарий и большой словарь.
+const prHead=(meta,idx)=>`<div class="prkick">Глава ${meta.part.n}.${idx} · ${meta.part.t}</div><h1>${meta.t}</h1>`;
+const prIdx=meta=>meta.part.ch.indexOf(meta)+1;
+function prTheoryCh(meta){
+ const ch=CHAPTERS[meta.id];
+ let h=`<article class="prch" id="pt-${meta.id}"><header class="prchh">${prHead(meta,prIdx(meta))}<div class="prsub">${ch.s||meta.s||''}</div></header>`;
  ch.lessons.forEach((l,i)=>{h+=`<section class="prles" id="pr-${l.id}"><h2 class="prh2"><span class="prkick">Урок ${i+1}</span> ${l.t}</h2>${prTheory(ch,l)}</section>`});
- const b=prBank(ch),c=prClassic(ch),t=prTests(ch);
- h+=b.html+c.html+t.html;
- if(PRC.teacher){
-  h+=`<section class="prsec prkeys"><h3 class="prh3">Ключи для учителя</h3>${c.keys?`<h4 class="prh4">Упражнения в тетрадь</h4>${c.keys}`:''}${b.keys?`<h4 class="prh4">Задания тренажёра</h4>${b.keys}`:''}${t.keys?`<h4 class="prh4">Тесты</h4>${t.keys}`:''}</section>`;
- }
- h+=`<div class="prsrc">По книгам: ${ch.src||''}</div></article>`;
- return h;
+ return h+`<div class="prsrc">По книгам: ${ch.src||''}</div></article>`;
+}
+function prExCh(meta,c){
+ return `<article class="prch" id="pe-${meta.id}"><header class="prchh">${prHead(meta,prIdx(meta))}</header>${c.html}</article>`;
+}
+function prTestCh(meta,t,b){
+ return `<article class="prch" id="pq-${meta.id}"><header class="prchh">${prHead(meta,prIdx(meta))}</header>${t.html}${b.html}</article>`;
+}
+function prKeysCh(meta,c,b,t){
+ return `<article class="prch prkeys" id="pk-${meta.id}"><header class="prchh">${prHead(meta,prIdx(meta))}</header>${c.keys?`<h4 class="prh4">Упражнения в тетрадь</h4>${c.keys}`:''}${b.keys?`<h4 class="prh4">Задания тренажёра</h4>${b.keys}`:''}${t.keys?`<h4 class="prh4">Тесты</h4>${t.keys}`:''}</article>`;
+}
+function prGloss(){
+ const L=[...GLA].sort((a,b)=>a.t.localeCompare(b.t,'ru'));
+ return `<section class="prpart" id="pr-gloss"><h1 class="prparth">Приложение 1. Глоссарий</h1><p class="prsub">${L.length} терминов</p><div class="prcols">${L.map(g=>`<p class="prgl"><b>${esc(g.t)}</b> — ${prPlain(g.d)}</p>`).join('')}</div></section>`;
+}
+function prDictAll(){
+ const m=new Map();
+ (typeof BIGL!=='undefined'?BIGL:[]).forEach(e=>m.set(e.w,{w:e.w,s:e.s,o:e.o,p:e.p||[],d:e.d,e:e.e}));
+ (typeof DICT!=='undefined'?DICT:[]).forEach(e=>m.set(e.w,{w:e.w,s:e.s,o:e.pos,p:[],d:e.mean.map(x=>x.d),e:null}));
+ return [...m.values()].sort((a,b)=>a.w.localeCompare(b.w,'ru'));
+}
+function prDict(){
+ const L=prDictAll();let cur='';let h='';
+ L.forEach(e=>{const k=(e.w[0]||'').toUpperCase();if(k!==cur){cur=k;h+=`<div class="prdl">${k}</div>`}
+  h+=`<p class="prde"><b>${stressHTML(e.s||e.w)}</b> <i>${[(e.o||'').replace('существительное','сущ.').replace('прилагательное','прил.').replace('глагол','гл.').replace('наречие','нареч.'),...e.p].filter(Boolean).map(esc).join(', ')}</i> ${e.d.map((d,i)=>(e.d.length>1?(i+1)+') ':'')+esc(d)).join(' ')}${e.e?` <span class="prdx">«${esc(e.e[0])}» — ${esc(e.e[1])}</span>`:''}</p>`});
+ return `<section class="prpart" id="pr-dict"><h1 class="prparth">Приложение 2. Школьный словарь</h1><p class="prsub">${L.length} слов: значения простыми словами и примеры из классики</p><div class="prcols prcols-dict">${h}</div></section>`;
 }
 function prBook(){
  const metas=PRC.ids.map(id=>chById(id)).filter(m=>m&&CHAPTERS[m.id]);
+ const ex=metas.map(m=>prClassic(CHAPTERS[m.id])),tt=metas.map(m=>prTests(CHAPTERS[m.id])),bb=metas.map(m=>prBank(CHAPTERS[m.id]));
+ const dict=PRC.dict!==false&&metas.length>1;
  let h='';
  if(metas.length>1){
-  h+=`<section class="prtitle"><h1>Русский язык</h1><div class="prsub">${PRC.teacher?'Печатная версия для учителя (с ключами)':'Печатная версия для ученика'}</div></section>`;
-  h+=`<section class="prtoc"><h2 class="prh2">Содержание</h2><ol>${metas.map(m=>`<li><a href="#pr-${m.id}">${m.t}</a><span> — ${CHAPTERS[m.id].lessons.length} ${plural(CHAPTERS[m.id].lessons.length,'урок','урока','уроков')}</span></li>`).join('')}</ol></section>`;
+  h+=`<section class="prtitle"><h1>Русский язык</h1><div class="prsub">${PRC.teacher?'Печатная версия для учителя (с ключами)':'Печатная версия для ученика'}</div><div class="prsub">Теория · Упражнения · Тесты · Глоссарий · Словарь</div></section>`;
+  const toc=(pfx)=>`<ol>${metas.map(m=>`<li><a href="#${pfx}-${m.id}">${m.t}</a></li>`).join('')}</ol>`;
+  h+=`<section class="prtoc"><h2 class="prh2">Содержание</h2><h3 class="prh4">Часть I. Теория</h3>${toc('pt')}<h3 class="prh4">Часть II. Упражнения</h3>${toc('pe')}<h3 class="prh4">Часть III. Тесты</h3>${toc('pq')}${PRC.teacher?`<h3 class="prh4">Часть IV. Ключи (для учителя)</h3>${toc('pk')}`:''}<h3 class="prh4">Приложения</h3><ol><li><a href="#pr-gloss">Глоссарий</a></li>${dict?'<li><a href="#pr-dict">Школьный словарь</a></li>':''}</ol></section>`;
  }
- h+=metas.map(prChapter).join('');
+ const part=(n,t,id,body)=>`<section class="prpart" id="${id}"><div class="prparttitle"><div class="prkick">Часть ${n}</div><h1 class="prparth">${t}</h1></div>${body}</section>`;
+ h+=part('I','Теория','pr-theory',metas.map(prTheoryCh).join(''));
+ h+=part('II','Упражнения','pr-ex',metas.map((m,i)=>prExCh(m,ex[i])).join(''));
+ h+=part('III','Тесты','pr-tests',metas.map((m,i)=>prTestCh(m,tt[i],bb[i])).join(''));
+ if(PRC.teacher)h+=part('IV','Ключи для учителя','pr-keys',metas.map((m,i)=>prKeysCh(m,ex[i],bb[i],tt[i])).join(''));
+ if(metas.length>1){h+=prGloss();if(dict)h+=prDict()}
  return h;
 }
 document.title=(PRC.teacher?'Учебник (учитель, печать)':'Учебник (печать)');

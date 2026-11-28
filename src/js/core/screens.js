@@ -311,6 +311,7 @@ function render(){
  else if(route.v==='opc'){const el=document.getElementById('tests');if(el)termsIn(el)}
  else if(route.v==='step')['tests','trainer'].forEach(i=>{const el=document.getElementById(i);if(el)termsIn(el)});
  const gq=$('#gq');if(gq)gq.addEventListener('input',e=>{GQ=e.target.value;$('#glist').innerHTML=glossList()});
+ const bq=$('#bq');if(bq)bq.addEventListener('input',e=>{BQ=e.target.value;$('#blist').innerHTML=bigList()});
  const dq=$('#dq');if(dq)dq.addEventListener('input',e=>{DQ=e.target.value;$('#dlist').innerHTML=dictList()});
 }
 function search(e){
@@ -328,6 +329,7 @@ function search(e){
   secs(l).forEach(x=>{if(x.t.toLowerCase().includes(v))R('Раздел',x.t,lesName(l.id),`data-ojump2="${x.id}"`)})}));
  GLA.forEach(g=>{if(g.t.toLowerCase().includes(v))R('Термин',g.t,g.d.slice(0,80)+(g.d.length>80?'…':''),`data-term="${g.id}"`)});
  DICT.forEach(e=>{if(e.w.includes(v))R('Статья словаря',stressHTML(e.s||e.w),esc(e.mean[0].d),`data-word="${esc(e.w)}"`)});
+ if(v.length>2)BIGL.filter(e=>!DW[e.w]&&bigNorm(e.w).startsWith(bigNorm(v))).slice(0,6).forEach(e=>R('Большой словарь',stressHTML(e.s||e.w),esc(e.d[0]),`data-word="${esc(e.w)}"`));
  ALLW.forEach(x=>{if(x.w.replace(/\u0301/g,'').toLowerCase().includes(v))R('Словарик',esc(x.w),esc(x.n),`data-dword="${esc(x.w.replace(/\u0301/g,''))}"`)});
  box.innerHTML=res.slice(0,12).join('')||'<div class="note">Ничего не найдено.</div>';
 }

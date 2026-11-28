@@ -337,6 +337,8 @@ JS = [
     'src/data/dictionary/entries-1.js', # DICT1 — статьи умного словаря
     'src/data/dictionary/entries-2.js', # DICT2
     'src/js/core/dictionary.js',        # карточка слова
+    'src/data/dictionary/big.js',       # BIG — большой школьный словарь (краткие статьи)
+    'src/js/core/bigdict.js',           # поиск и карточка большого словаря
     'src/js/core/stats.js',             # статистика на устройстве: ступени уроков, слабые места, время, копия данных
     'src/js/core/home.js',              # главная (#home) и кабинет «Мои результаты» (#me)
     'src/js/core/steps.js',             # маршрут: ступени, «Следующая по маршруту», плашка опор, «Повторение ступени»

@@ -17,7 +17,7 @@ body::before{display:none}
 .prh2{font-size:17pt;margin:16pt 0 6pt;break-after:avoid}
 .prh3{font-size:15pt;margin:0 0 8pt;border-bottom:1pt solid #000;break-after:avoid}
 .prh4,.prtheory h4{font-size:12pt;margin:12pt 0 4pt;break-after:avoid}
-.prsec{break-before:page}
+.prsec{margin-top:14pt}
 .prles{margin-bottom:6pt}
 .prtheory p,.prbox p{margin:0 0 6pt}
 .prtheory .bins,.prbox,.prlab,.prex,.prq{break-inside:avoid}
@@ -57,3 +57,11 @@ ol.prvar:not(.prsort) li::before{content:"\25CB\00a0"}
 .prsrc{font-size:9pt;color:#444;margin-top:18pt;border-top:.5pt solid #000;padding-top:4pt}
 @media screen{body{background:#eee}#app{background:#fff;margin:10px auto;box-shadow:0 0 6px rgba(0,0,0,.3)}}
 @media print{#app{max-width:none;padding:0}}
+.prpart{break-before:page}
+.prparttitle{padding:70mm 0 12mm;text-align:center;break-after:page}
+.prparth{font-size:30pt;margin:4pt 0 6pt}
+.prcols{columns:2;column-gap:10mm}.prgl{margin:0 0 4pt;break-inside:avoid;font-size:10pt}
+.prcols-dict{font-size:8.6pt;line-height:1.3}.prde{margin:0 0 2.5pt;break-inside:avoid}
+.prdl{font:700 13pt sans-serif;border-bottom:.75pt solid #000;margin:8pt 0 4pt;break-after:avoid}
+.prdx{color:#333}
+.prtoc h3{margin:8pt 0 2pt}.prtoc ol{columns:2;margin:0 0 6pt;font-size:10.5pt;line-height:1.5}

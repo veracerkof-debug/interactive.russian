@@ -15,7 +15,7 @@ for f in sorted(glob.glob('tools/dictionary/big/b*.json')):
         if s: r['s'] = s
         if e.get('p'): r['p'] = e['p']
         ex = e.get('ex')
-        if ex: r['e'] = [ex['s'], ex['a'], ex['w']]
+        if ex: r['e'] = [re.sub(r'\s*(--|—|–)\s*', ' — ', ex['s']).strip(), ex['a'], ex['w']]
         if e.get('syn'): r['y'] = e['syn']
         if e.get('note'): r['n'] = e['note']
         out.append(r)

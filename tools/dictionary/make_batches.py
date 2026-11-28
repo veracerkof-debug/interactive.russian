@@ -34,7 +34,8 @@ for w in supp:
     elif w in extra: r = extra[w]; order.append({'l': w, 'n': 0, 'hard': False, **{k: r[k] for k in ('s', 'pos', 'g', 'm', 'syn', 'ant', 'hyper', 'rel', 'mo') if k in r}})
 used = {x['l'] for x in order}
 rest = [c for c in cands if c['l'] not in used]
-order += sorted([c for c in rest if c['hard']], key=lambda c: -c['n']) + sorted([c for c in rest if not c['hard']], key=lambda c: -c['n'])
+hard = sorted([c for c in rest if c['hard']], key=lambda c: -c['n']); easy = sorted([c for c in rest if not c['hard']], key=lambda c: -c['n'])
+order = hard + order + easy   # корпусные слова с пометами (реально в книгах) — первыми; затем тематические списки; затем остальные корпусные
 order = order[:TARGET]
 words = [c['l'] for c in order]
 open('.cache/dict/final_words.txt', 'w', encoding='utf-8').write('\n'.join(words) + '\n')

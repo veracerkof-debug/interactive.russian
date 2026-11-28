@@ -25,6 +25,22 @@ jobs:
         run: |
           python3 tools/build.py
           mkdir -p _site && cp www/index.html _site/index.html
+      # печатная книга (PDF и FB2): теория → упражнения → тесты → глоссарий и словарь; на сайт в download/; сбой не мешает выкладке сайта
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Печатная книга (PDF, FB2)
+        continue-on-error: true
+        run: |
+          pip install beautifulsoup4 lxml
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python3 tools/print.py
+          node tools/print-export.js dist/print/uchebnik.html --dom dist/print/uchebnik.dom.html --pdf dist/print/uchebnik.pdf
+          python3 tools/fb2.py dist/print/uchebnik.dom.html dist/print/uchebnik.fb2 --title "Интерактивный русский: учебник, упражнения, тесты, словарь"
+          (cd dist/print && zip -q uchebnik.fb2.zip uchebnik.fb2)
+          mkdir -p _site/download
+          cp dist/print/uchebnik.pdf dist/print/uchebnik.fb2.zip _site/download/
       # версия для учителя (с ответами) — не на сайте, а файлом в этом запуске Actions (Artifacts → uchebnik-dlya-uchitelya)
       - uses: actions/upload-artifact@v4
         with:

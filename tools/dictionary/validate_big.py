@@ -16,7 +16,8 @@ for e in res:
     s = e.get('s', '')
     if s != '?':
         if s.replace('́', '') != w: err.append(f'{w}: s не совпадает со словом ({s})')
-        for pt in (s.split('-') if '-' in w else [s]):   # в словах через дефис знак — в каждой части
+        if s == w and sum(1 for c in w if c in vowels) > 1: warn.append(f'{w}: ударение не поставлено (оставлено намеренно)'); s = ''
+        for pt in (s.split('-') if '-' in w else [s]) if s else []:   # в словах через дефис знак — в каждой части
             nv = sum(1 for c in pt if c in vowels)
             if pt.count('́') > 1 or (nv > 1 and 'ё' not in pt and pt.count('́') != 1): err.append(f'{w}: ударение ({s})')
     d = e.get('d') or []

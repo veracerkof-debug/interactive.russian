@@ -24,10 +24,13 @@ FILES = [p for p in build.JS if p not in SKIP] + ['src/js/core/print.js']
 CSS = [p for p in build.CSS] + ['src/css/printbook.css']
 
 def ready_ids():
-    """Готовые главы в порядке оглавления: ready:1 в store.js (PARTS) и есть в сборке."""
+    """Главы в порядке оглавления, которые есть в сборке (подключены в build.JS и не в DRAFT).
+    Флаг ready:1 в store.js не используем: у двух глав он стоит на разделе, а не на главе."""
     import re
     st = build.read('src/js/core/store.js')
-    return [m.group(1) for m in re.finditer(r"\{id:'(\w+)'[^}]*?ready:1", st)]
+    inbuild = {p.split('/')[2] for p in build.JS if p.startswith('src/chapters/') and p.endswith('/lessons.js')}
+    ids = [m.group(1) for m in re.finditer(r"\{id:'(\w+)',t:'", st)]
+    return [i for i in ids if i in inbuild]
 
 def make(ids, teacher, lite, dict_=True):
     css = ''.join(build.read(p) for p in CSS)

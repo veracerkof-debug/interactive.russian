@@ -2,11 +2,14 @@
 // Запуск: node tools/test/smoke.js   (нужен playwright: npm i -D playwright && npx playwright install chromium)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const ROOT=path.resolve(__dirname,'../..');const T=path.join(ROOT,'dist','_smoke.html');const U='file://'+T;
+// теория показывает один урок за раз; большинству проверок нужны все уроки на экране — их показываем стилем (отдельный блок в конце проверяет настоящее поведение)
+const SA=()=>{document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.bktext.one .bkles:not(.on){display:flex!important}';document.head.appendChild(st)})};
+const toSetup=async pg=>{if(await pg.$('[data-trsetup]'))await pg.click('[data-trsetup]');while(await pg.$('[data-trl][aria-pressed="false"]'))await pg.click('[data-trl][aria-pressed="false"]')}; // тренажёр запускается сразу; настройки — по кнопке
 const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
 (async()=>{
  fs.writeFileSync(T,'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+fs.readFileSync(path.join(ROOT,'dist/index.html'),'utf8')+'</body></html>');
  const b=await chromium.launch();const errs=[];
- const p=await b.newPage({viewport:{width:400,height:900}});p.on('pageerror',e=>errs.push(e.message));
+ const p=await b.newPage({viewport:{width:400,height:900}});await p.addInitScript(SA);p.on('pageerror',e=>errs.push(e.message));
  // схемы
  await p.goto(U+'#ch-prichastie');
  for(const s of ['[data-parse="1"]','[data-matrix="прийти"]','[data-build="нести"]','[data-bf="2"]','[data-spr="4"]','[data-pair="2"]','[data-decl="строящийся"]','[data-dg="2"]','[data-new="1"]','[data-cm="3"]','[data-kpos="before"]'])
@@ -14,7 +17,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  check(await p.evaluate(()=>document.querySelectorAll('.bterm').length)>50,'автоссылки терминов');
  // тренажёр
  await p.click('[data-tab="train"]');
- for(const m of ['pick','cols','err']){await p.click(`[data-trm="${m}"]`);await p.click('[data-trc="20"]');await p.click('[data-trgo]');let steps=0;
+ for(const m of ['pick','cols','err']){await toSetup(p);await p.click(`[data-trm="${m}"]`);await p.click('[data-trc="20"]');await p.click('[data-trgo]');let steps=0;
   for(let k=0;k<25;k++){
    if(await p.$('[data-trp]:not([disabled])')) await p.click('[data-trp]:not([disabled])');
    if(await p.$('[data-trp]:not([disabled])')&&!(await p.$('[data-trnext]'))) await p.click('[data-trp]:not([disabled])');
@@ -28,7 +31,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  await p.click('[data-cls="0"]');const nAll=await p.evaluate(()=>document.querySelectorAll('.clex').length);
  check(nAll>=40&&n5>0&&n5<nAll,`упражнения: всего ${nAll}, ★★★★★ ${n5}`);
  // глава Н и НН
- await p.goto(U+'#ch-nn');await p.click('[data-tab="train"]');
+ await p.goto(U+'#ch-nn');await p.click('[data-tab="train"]');await toSetup(p);
  check((await p.evaluate(()=>document.querySelector('#trainer').innerText)).includes('в банке 89 '),'тренажёр «Н и НН»: 89 заданий');
  // оглавление → урок
  await p.goto(U+'#toc');await p.click('[data-ojump2="pr4"]');await p.waitForTimeout(500);
@@ -152,8 +155,8 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.goto(U);
   check(!!await q.$('.hm .hmcont')&&(await hash())==='#home','главная открывается по умолчанию (#home)');
   check((await q.innerText('.hmcont')).includes('Начать с первой главы'),'новый ученик: «Начать с первой главы»');
-  await q.click('.hmbig[data-hgo="toc"]');check(!!await q.$('.tparts')&&(await hash())==='#toc','«Учебник» ведёт в содержание (#toc)');
-  await q.click('.back[data-hgo="home"]');check(!!await q.$('.hm')&&(await hash())==='#home','«назад» из содержания — на главную');
+  await q.click('#tabbar [data-hgo="toc"]');check(!!await q.$('.tparts')&&(await hash())==='#toc','«Учебник» ведёт в содержание (#toc)');
+  await q.click('#tabbar [data-hgo="home"]');check(!!await q.$('.hm')&&(await hash())==='#home','«назад» из содержания — на главную');
   await q.fill('#q','деревян');check(await q.evaluate(()=>document.querySelectorAll('#sres button').length)>1,'поиск на главной странице');
   // старое сохранение без новых полей
   await q.evaluate(()=>localStorage.setItem('rus-uchebnik-v1',JSON.stringify({done:{pr1:true,'cl-prichastie-3':true},cards:{},view:'book',last:'pr2',tab:'theory',tests:{'prichastie:1':{best:4,last:4,tries:1,at:20000}}})));
@@ -162,7 +165,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   check(oldMe&&(await q.innerText('.hmcont')).includes('Причастие')&&!!await q.$('[data-hun="prichastie"]'),'старое сохранение без новых полей открывается: «Продолжить», «Не доведено до конца», кабинет');
   await q.click('[data-hcont]');await q.waitForTimeout(150);check((await hash())==='#ch-prichastie/theory/pr2','«Продолжить» ведёт к уроку, на котором остановился');
   // ответы тренажёра → S.ans (первая попытка, по уроку)
-  await q.goto(U+'#ch-prichastie/train');await q.click('[data-trm="pick"]');await q.click('[data-trgo]');
+  await q.goto(U+'#ch-prichastie/train');await toSetup(q);await q.click('[data-trm="pick"]');await q.click('[data-trgo]');
   for(let k=0;k<4;k++){await q.click('[data-trp]:not([disabled])');await q.click('[data-trnext]')}
   let s=await LS();const an=Object.values(s.ans||{}),sum=an.reduce((x,a)=>x+a.n,0);
   check(sum===4&&an.every(a=>/^[01]+$/.test(a.r)&&a.r.length===a.n&&a.ok<=a.n)&&Object.keys(s.ans).every(k=>/^pr\d$/.test(k)),`после 4 ответов в тренажёре в S.ans — 4 записи по урокам (${sum})`);
@@ -201,12 +204,12 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.evaluate(()=>{const S=window.__T.getS(),d=new Date(),k=n=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};S.time={[k(0)]:120,[k(1)]:120};window.__T.timeFlush()});
   await q.evaluate(()=>{const S=window.__T.getS();localStorage.setItem('rus-uchebnik-v1',JSON.stringify(S))});
   await q.goto(U+'#home');await q.reload();
-  check(!!await q.$('.hmstreak svg.mk-happy')&&(await q.innerText('.hmstreak')).includes('2 дня подряд'),'главная: виджет серии и радостный маскот');
-  await q.goto(U+'#me');await q.reload();check(!!await q.$('.hmstreak.me svg.mk'),'кабинет: виджет серии');
+  check(!!await q.$('.hmstreak svg.yo-happy')&&(await q.innerText('.hmstreak')).includes('2 дня подряд'),'главная: виджет серии и радостный маскот');
+  await q.goto(U+'#me');await q.reload();check(!!await q.$('.hmstreak.me svg.yo'),'кабинет: виджет серии');
   await q.goto(U+'?selftest#home');await q.reload();
   await q.evaluate(()=>{const S=window.__T.getS();S.time={};localStorage.setItem('rus-uchebnik-v1',JSON.stringify(S))});
   await q.goto(U+'#home');await q.reload();
-  check(!!await q.$('.hmstreak svg.mk-calm')&&!(await q.innerText('.hmstreak')).match(/\d+ (день|дня|дней) подряд/),'откат времени (S.time пуст): серия пересчитана, маскот спокоен');
+  check(!!await q.$('.hmstreak svg.yo-calm')&&!(await q.innerText('.hmstreak')).match(/\d+ (день|дня|дней) подряд/),'откат времени (S.time пуст): серия пересчитана, маскот спокоен');
   // профиль
   await q.click('.hmava');check((await hash())==='#me'&&!!await q.$('[data-meform]'),'кабинет открывается, без имени — форма профиля');
   await q.fill('[data-meform] [name=name]','Тимур');await q.fill('[data-meform] [name=sur]','Каримов');await q.fill('[data-meform] [name=cls]','7 Б');await q.press('[data-meform] [name=cls]','Enter');
@@ -340,12 +343,28 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.click('[data-tab="classic"]');await q.waitForTimeout(150);
   check(!!await q.$('#cl201'),'«Углублённо»: упражнения от 201 в списке');
   await q.click('[data-tab="train"]');await q.waitForTimeout(150);
-  check(!(await q.$('[data-trm="cols"]'))&&!(await q.$('[data-trm="err"]')),'«Углублённо»: без заданий с пропуском нет «Столбиков» и «Найти ошибку»');
+  await toSetup(q);check(!(await q.$('[data-trm="cols"]'))&&!(await q.$('[data-trm="err"]')),'«Углублённо»: без заданий с пропуском нет «Столбиков» и «Найти ошибку»');
   await q.click('[data-tab="tests"]');await q.waitForTimeout(150);
   check((await q.$$('#tests [data-tsgo]')).length>=6,'«Углублённо»: тесты по урокам открываются');
   await q.click('[data-adv]');await q.waitForTimeout(100);
   check((await q.$$('.advbox')).length===0&&!await q.$('#cl201'),'«Углублённо»: выключается обратно, обычные данные возвращаются');
   await ctx.close();}
+  {const ctx=await b.newContext({viewport:{width:400,height:900}});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('один урок: '+e.message));
+   const vis=()=>q.evaluate(()=>[...document.querySelectorAll('.bkles')].filter(x=>x.offsetParent!==null).map(x=>x.id));
+   await q.goto(U+'#ch-prichastie');await q.reload();
+   check((await vis()).length===1,'теория: виден один урок');
+   await q.click('.bklnav .pill:nth-child(3)');await q.waitForTimeout(250);
+   const v3=await vis(),p3=await q.evaluate(()=>document.querySelectorAll('.bklnav .pill')[2].dataset.jump);
+   check(v3.length===1&&v3[0]===p3,'теория: список уроков переключает урок');
+   check(await q.evaluate(()=>document.querySelectorAll('.bklnav .pill')[2].getAttribute('aria-current')==='true'),'теория: текущий урок отмечен в списке');
+   await q.click('.bkles.on .lespg .nx');await q.waitForTimeout(250);
+   const v4=await vis();check(v4.length===1&&v4[0]!==p3,'теория: «Дальше» открывает следующий урок');
+   await q.goto(U+'#ch-prichastie/theory/pr2');await q.reload();
+   check((await vis()).join()==='pr2','теория: урок из адреса открывается сразу');
+   check(await q.evaluate(()=>getComputedStyle(document.body).userSelect==='none'),'долгое нажатие не выделяет текст (user-select: none)');
+   await q.goto(U+'#toc');await q.reload();await q.click('.hbrand[data-hgo="about"]');await q.waitForTimeout(150);
+   check((await q.evaluate(()=>location.hash))==='#about'&&!!await q.$('.about'),'логотип в шапке ведёт на страницу автора');
+   await ctx.close();}
  errs.forEach(e=>fail.push('JS: '+e));
  ok.forEach(m=>console.log('  ✓ '+m));fail.forEach(m=>console.log('  ✗ '+m));
  console.log(fail.length?`Ошибок: ${fail.length}`:`Всё работает (${ok.length} проверок)`);

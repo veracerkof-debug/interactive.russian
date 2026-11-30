@@ -1,7 +1,9 @@
 // ---------- тренажёр (общий для всех глав) ----------
 function CC(){return CHAPTERS[route&&route.id]||NN}
-const TR={ch:null,les:[],mode:'pick',cnt:10,run:null};
-function trSync(){const c=CC();if(TR.ch!==c.id){TR.ch=c.id;TR.les=c.lessons.map((_,i)=>i+1);TR.run=null;TR.mode=c.wk?'all':'pick'}}
+const TR={ch:null,les:[],mode:'pick',cnt:10,run:null,setup:false};
+// тренажёр запускается сразу, без анкеты: на уроке, который ученик читал последним (иначе — на всей главе); настройки (уроки, вид, число) — по кнопке «Настройки»
+function trSync(){const c=CC();if(TR.ch!==c.id){TR.ch=c.id;TR.les=c.lessons.map((_,i)=>i+1);TR.run=null;TR.setup=false;TR.mode=c.wk?'all':'pick';
+ const L=S.last&&LES[S.last];if(L&&L.ch===c.id&&(c.bank||[]).some(b=>b.l===L.i+1))TR.les=[L.i+1]}}
 const TR_OLD={pick:'По одному',cols:'Столбики',err:'Найти ошибку',mix:'Вперемешку'};
 const TR_DESC={pick:'Одно задание за раз: выбрать верный вариант.',cols:'Несколько слов сразу — разложить по столбикам, потом проверить.',err:'Слова написаны полностью, в одном ошибка — найти её.',mix:'Все виды заданий вперемешку.',all:'Задания всех видов вперемешку: выделить, подчеркнуть, собрать, разобрать, расставить запятые, выбрать букву и правило. Где была ошибка — задание вернётся в конце серии.'};
 const trIsMech=m=>m==='all'||!!MECH[m];
@@ -73,7 +75,7 @@ function trTaskHTML(t){
   <div class="${long?'errl':'ans'}" style="justify-content:center;flex-wrap:wrap">${op.map(v=>{let cl='';if(a){if(v===it.a)cl='ok';else if(v===a)cl='bad'}if(!a&&t.first===v)cl='bad';
    return long?`<button class="opt ${cl?'e'+cl:''}" data-trp="${esc(v)}" ${a||t.first===v?'disabled':''}>${esc(v)}</button>`:`<button data-trp="${esc(v)}" class="${cl}" ${a||t.first===v?'disabled':''} style="min-width:80px;min-height:52px;font-size:19px">${esc(v)}</button>`}).join('')}</div>
   ${t.hinted&&!a?`<div class="obr"><b>Подсказка.</b> ${c.lessons[it.l-1].hint} Попробовать ещё раз.</div>`:''}
-  ${a?`<div class="aa"><div>${a===it.a?ok_(t.hinted?'Теперь верно.':'Верно.'):bad_} ${it.why}</div></div>`:''}</div>`;
+  ${a?`<div class="aa yoaa">${yoHTML(a===it.a?'happy':'oops',40)}<div>${a===it.a?ok_(t.hinted?'Теперь верно.':'Верно.'):bad_} ${it.why}</div></div>`:''}</div>`;
  }
  if(t.k==='cols'){
   const chk=t.checked,[v1,v2]=t.opts;
@@ -93,7 +95,7 @@ const shownAns=it=>gap(it)?fill(it.w,it.a):it.w+' — '+it.a;
 function trRunHTML(){
  const r=TR.run;
  if(r.i>=r.tasks.length){
-  return `<div class="card" style="text-align:center;align-items:center"><div class="ty">Серия закончена</div><div class="qq">Верно ${r.ok} из ${r.tot}</div>
+  return `<div class="card" style="text-align:center;align-items:center">${yoHTML(r.tot&&r.ok/r.tot>=.8?'cheer':'happy',88)}<div class="ty">Серия закончена</div><div class="qq">Верно ${r.ok} из ${r.tot}</div>
   ${r.wrong.length?`<div class="aa" style="text-align:left;width:100%">${r.wrong.map(it=>`<div><b>${esc(shownAns(it))}</b> — ${it.why}</div>`).join('')}</div>`:'<div class="note">Ошибок нет.</div>'}</div>
   <div class="big2">${r.wrong.length?`<button class="again" data-trerr>Повторить ошибки</button>`:''}<button class="main" data-trgo>Новая серия</button></div><button class="linkbtn" data-trsetup>Настройки тренажёра</button>`;
  }
@@ -107,5 +109,7 @@ function trRunHTML(){
 }
 // каждый ответ — первая попытка на задание; в статистику урока (statAns, stats.js) идёт один раз, повтор ошибок — не идёт
 function trScore(list){const r=TR.run;list.forEach(([it,ok])=>{r.tot++;if(ok)r.ok++;else r.wrong.push(it);if(!r.re)statAns(it.c||CC(),it.l,ok)})}
-function trainerHTML(){if(route.v==='step')return stepTrHTML(route.n);trSync();return `<div class="study" id="trainer">${TR.run?trRunHTML():trSetupHTML()}</div>`}
+function trainerHTML(){if(route.v==='step')return stepTrHTML(route.n);trSync();
+ if(!TR.run&&!TR.setup){const c=CC(),can=trIsMech(TR.mode)?mAvail(c,TR.les).length>0:trPool().length>0;if(can)trStart()}
+ return `<div class="study" id="trainer">${TR.run?trRunHTML():trSetupHTML()}</div>`}
 

@@ -236,5 +236,5 @@ function dictView(){
 // где читаю: запоминаем урок
 let lastT=0;
 window.addEventListener('scroll',()=>{if(route.v!=='ch'||(S.tab||'theory')!=='theory')return;const now=Date.now();if(now-lastT<400)return;lastT=now;
- const secsEl=[...document.querySelectorAll('.bkles')];let cur=null;secsEl.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});
+ const secsEl=[...document.querySelectorAll('.bkles')].filter(x=>x.offsetParent!==null);let cur=null;secsEl.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});
  if(cur&&S.last!==cur){S.last=cur;save();statSeen(cur)}},{passive:true});

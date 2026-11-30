@@ -104,7 +104,7 @@ function tRunHTML(c){
 function tResHTML(c){
  const R=TS.res,N=TS.qs.length,ok=R.g>=TEST_PASS,wrong=TS.qs.map((B,i)=>[B,i]).filter(([B,i])=>R.sc[i]<1);
  const fmt=x=>Math.round(x*10)/10;
- return `<div class="tsres ${ok?'ok':'bad'}"><div class="kick">${TS.title}</div><div class="tsgrade">${R.g}</div>
+ return `<div class="tsres ${ok?'ok':'bad'}"><div class="kick">${TS.title}</div><div class="tsyo">${yoHTML(ok?(R.p>=.9?'cheer':'happy'):'think',72)}<div class="tsgrade">${R.g}</div></div>
  <div class="tsrs"><b>${ok?'Тест сдан':'Тест не сдан'}</b><span>Верно ${fmt(R.sum)} из ${N} (${Math.round(R.p*100)}%)${ok?'':` · нужна оценка ${TEST_PASS} или выше`}</span></div></div>
  ${wrong.length?`<h3>Разбор ошибок</h3>${wrong.map(([B,i])=>`<div class="tsm"><div class="q">${tGap(B.text)}${B.w?` <b>${tGap(B.w)}</b>`:''}</div>
   <div class="tsa"><span class="tsn">Ответ: ${tShowAns(B,TS.ans[i])}</span><span class="tsy">Верно: ${tRight(B)}</span></div>${B.why?`<div class="why">${esc(B.why)}</div>`:''}

@@ -77,13 +77,13 @@ function onLoc(){const h=location.hash.slice(1);
  LASTH=h;REPL=false;ovKill();fromHash();render();restoreScroll()}
 
 function tocHTML(){
- const V=S.view||'book';
- let h=`<div class="bkhbar"><div class="in"><button class="back" data-hgo="home">‹ Главная</button><span class="tools"><button class="ibtn" data-hgo="me">${HI.user}Мои результаты</button></span></div></div><div class="wrap">
- <section class="bhero"><div class="row"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--tint)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8.5 4 12 6c3.5-2 7.5-2 10-.5V19c-2.5-1.5-6.5-1.5-10 .5-3.5-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>
- <div><h1>Русский язык</h1><div class="sub">Правила, схемы и упражнения школьного курса в одном месте. Сверено с академическими правилами 2006 года.</div></div></div>
- <input class="bsearch" id="q" type="search" placeholder="Поиск: тема, урок, термин или слово" autocomplete="off" aria-label="Поиск по учебнику">
+ const V=S.view||'book',book=V==='book';
+ let h=`<div class="bkhbar"><div class="in">${brandHTML()}</div></div><div class="wrap">
+ <section class="bhero"><div class="row">
+ <div><h1>${book?'Учебник':'Справочник'}</h1><div class="sub">${book?'51 глава, 310 уроков. Главы идут по порядку изучения; можно открыть любую.':'Термины, слова и карточки в одном месте.'}</div></div></div>
+ <input class="bsearch" id="q" type="search" placeholder="${book?'Найти тему, урок, термин или слово':'Найти термин, слово или правило'}" autocomplete="off" aria-label="Поиск по учебнику">
  <div class="sres" id="sres"></div>
- <div class="seg m4" role="radiogroup" aria-label="Раздел">${[['book','Учебник'],['gloss','Глоссарий'],['dict','Словарь'],['cards','Карточки']].map(([k,t])=>`<button role="radio" class="si" data-view="${k}" aria-pressed="${V===k}">${ico(k,16)}${t}</button>`).join('')}</div>
+ ${book?'':`<div class="seg" role="radiogroup" aria-label="Раздел справочника">${[['gloss','Термины'],['dict','Слова'],['cards','Карточки']].map(([k,t])=>`<button role="radio" class="si" data-view="${k}" aria-pressed="${V===k}">${ico(k,16)}${t}</button>`).join('')}</div>`}
  </section>`;
  if(V==='cards'){
   h+=`<div class="kick" style="margin-top:6px">Колоды</div><div class="decks">`+Object.entries(DECKS).map(([k,d])=>{const s=deckStats(k);
@@ -104,7 +104,7 @@ function chapterHTML(id){
  const prev=ALLCH[idx-1],next=ALLCH[idx+1];
  let h=`<div class="bkhbar"><div class="in"><button class="back" data-home>‹ Оглавление</button><span class="tools"><span class="where">${meta.part.t} · ${meta.part.ch.indexOf(meta)+1} из ${meta.part.ch.length}</span>${ch?`<button class="ibtn" data-outline="${id}" aria-label="Содержание главы"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Содержание</button>`:''}</span></div></div><div class="wrap${ch?' chwide':''}">`;
  if(ch)h+=`<div class="chgrid">${chSide(id)}<div class="chmain">`;
- h+=`<header class="chhead"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div class="kick">Глава ${meta.part.n}.${meta.part.ch.indexOf(meta)+1} · ${stepLabel(id)}${ch&&chTestsDone(ch)?' · <span class="chok">✓ глава завершена</span>':''}</div><h2>${meta.t}</h2><div class="sub">${ch?ch.s:meta.s}</div></div>${ch?`<div class="modes"><button class="easy" data-easy aria-pressed="${!!S.easy}"><span class="sw"><i></i></span>Проще</button><button class="easy adv" data-adv aria-pressed="${!!S.adv}"><span class="sw"><i></i></span>Углублённо</button></div>`:''}</header>`;
+ h+=`<header class="chhead"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div class="kick">Глава ${meta.part.n}.${meta.part.ch.indexOf(meta)+1} · ${stepLabel(id)}${ch&&chTestsDone(ch)?' · <span class="chok">✓ глава завершена</span>':''}</div><h2>${meta.t}</h2><div class="sub">${ch?ch.s:meta.s}</div></div>${ch?`<div class="modes" role="group" aria-label="Как объяснять"><button data-norm aria-pressed="${!S.easy&&!S.adv}">Обычно</button><button data-easy aria-pressed="${!!S.easy}">Проще</button><button data-adv aria-pressed="${!!S.adv}">Углублённо</button></div>`:''}</header>`;
  if(ch&&S.adv&&!advHas(id))h+=`<div class="bins btip"><div class="h">Углублённо</div><p>Углублённый материал для этой главы готовится. Пока здесь обычный текст и задания.</p></div>`;
  if(ch)h+=needHTML(id)||opcBtnHTML(id);
  if(!ch){
@@ -117,9 +117,11 @@ function chapterHTML(id){
   else if(tab==='classic'){h+=classicHTML();}
   else if(tab==='tests'&&ch.tests){h+=testsHTML();}
   else {
-  h+=`<nav class="bklnav" aria-label="Уроки">`+ch.lessons.map((l,i)=>`<button class="pill ${S.done[l.id]?'done':''}" data-jump="${l.id}">${S.done[l.id]?'✓ ':''}${i+1}. ${l.t}</button>`).join('')+`</nav><article class="bktext">`;
+  // теория показывает один урок за раз (остальные скрыты, но на месте: печать, поиск по странице, ссылки); активный — из адреса, иначе последний прочитанный
+  const ACT=lesIdx(ch,route.l)?lesIdx(ch,route.l)-1:(S.last&&LES[S.last]&&LES[S.last].ch===id?LES[S.last].i:0);
+  h+=`<nav class="bklnav" aria-label="Уроки">`+ch.lessons.map((l,i)=>`<button class="pill ${S.done[l.id]?'done':''}" data-jump="${l.id}" aria-current="${i===ACT}">${S.done[l.id]?'✓ ':''}${i+1}. ${l.t}</button>`).join('')+`</nav><article class="bktext one">`;
   ch.lessons.forEach((l,i)=>{
-   h+=`<section class="bkles" id="${l.id}"><div class="bklh"><span class="kick">Урок ${i+1}</span><span class="t">${S.done[l.id]?'✓ ':''}${l.t}</span></div>`;
+   h+=`<section class="bkles${i===ACT?' on':''}" id="${l.id}"><div class="bklh"><span class="kick">Урок ${i+1}</span><span class="t">${S.done[l.id]?'✓ ':''}${l.t}</span></div>`;
    h+=h4ids(termify(S.easy&&l.lite?l.lite:l.h),l.id).replace('{{table}}',ch.table||'').replace(/\{\{lab:(\w+)\}\}/g,(m,id)=>labHTML(id));
    h+=termify(advTheory(ch,l));
    const nb=(ch.bank||[]).filter(b=>b.l===i+1).length, cl=(ch.classic||[]).filter(e=>e.l===i+1);
@@ -130,7 +132,8 @@ function chapterHTML(id){
    <details class="bkhelp"><summary>Проще</summary><div class="body"><p>${l.easy}</p></div></details>
    <details class="bkhelp fix"><summary>Если не получается</summary><div class="body"><p>${l.fix}</p></div></details>
    ${l.deep&&!S.easy?`<details class="bkhelp deep"${S.adv?' open':''}><summary>Тонкости</summary><div class="body">${l.deep}</div></details>`:''}${S.easy?'<div class="bkhint">Полное объяснение со всеми исключениями — если выключить «Проще» вверху главы.</div>':''}
-   <button class="bkldone ${S.done[l.id]?'is':''}" data-done="${l.id}">${S.done[l.id]?'✓ Урок пройден':'Урок пройден'}</button></div></section>`;
+   <button class="bkldone ${S.done[l.id]?'is':''}" data-done="${l.id}">${S.done[l.id]?'✓ Урок пройден':'Урок пройден'}</button></div>
+   <div class="lespg">${i>0?`<button data-jump="${ch.lessons[i-1].id}"><small>Назад</small>${ch.lessons[i-1].t}</button>`:'<span></span>'}${i<ch.lessons.length-1?`<button class="nx" data-jump="${ch.lessons[i+1].id}"><small>Дальше</small>${ch.lessons[i+1].t}</button>`:'<span></span>'}</div></section>`;
   });
   h+=`</article>`;}
   if(meta.deck&&DECKS[meta.deck])h+=`<div class="bins bkey" style="max-width:72ch"><div class="h">Повторить</div><p>По этой главе есть колода карточек с интервальным повторением.</p><div><button class="linkbtn" data-deck="${meta.deck}">Учить карточки ›</button></div></div>`;
@@ -170,7 +173,7 @@ function nvCur(ch){ // урок, на котором ученик сейчас
  if(tab==='train'&&TR.ch===ch.id&&TR.les.length===1)return TR.les[0];
  if(tab==='classic'&&CLF)return CLF;
  if(tab==='tests'&&TS&&TS.ch===ch.id&&typeof TS.key==='number')return TS.key;
- if(tab==='theory'){let cur=null;document.querySelectorAll('.bkles').forEach(x=>{if(x.getBoundingClientRect().top<160)cur=x.id});const L=cur&&LES[cur];if(L&&L.ch===ch.id)return L.i+1}
+ if(tab==='theory'){let cur=null;document.querySelectorAll('.bkles').forEach(x=>{if(x.offsetParent!==null&&x.getBoundingClientRect().top<160)cur=x.id});const L=cur&&LES[cur];if(L&&L.ch===ch.id)return L.i+1}
  return 0;
 }
 function navHTML(){
@@ -304,6 +307,7 @@ function render(){
  else if(route.v==='opc') app.innerHTML=opcHTML(route.id);
  else app.innerHTML=tocHTML();
  if(route.v==='ch')statWhere();
+ shellMount();
  meBind();
  const q=$('#q'); if(q){q.addEventListener('input',search);}
  if(route.v==='ch'&&(S.tab||'theory')==='theory'){enhance(app.querySelector('.bktext'),route.id);linkWords(app.querySelector('.bktext'))}
@@ -333,7 +337,11 @@ function search(e){
  ALLW.forEach(x=>{if(x.w.replace(/\u0301/g,'').toLowerCase().includes(v))R('Словарик',esc(x.w),esc(x.n),`data-dword="${esc(x.w.replace(/\u0301/g,''))}"`)});
  box.innerHTML=res.slice(0,12).join('')||'<div class="note">Ничего не найдено.</div>';
 }
-function jump(id){let el=document.getElementById(id);if(!el&&/-s\d+$/.test(id))el=document.getElementById(id.replace(/-s\d+$/,''));if(el){el.scrollIntoView({behavior:RM()?'auto':'smooth'});if(el.tagName==='H4'){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}}}
+// один урок за раз: показать раздел урока и отметить его в списке уроков
+function showLes(sec){const t=sec&&sec.closest('.bktext.one');if(!t)return;
+ t.querySelectorAll('.bkles').forEach(x=>x.classList.toggle('on',x===sec));
+ document.querySelectorAll('.bklnav .pill').forEach(p=>p.setAttribute('aria-current',String(p.dataset.jump===sec.id)))}
+function jump(id){let el=document.getElementById(id);if(!el&&/-s\d+$/.test(id))el=document.getElementById(id.replace(/-s\d+$/,''));if(el&&el.closest){const sec=el.closest('.bkles');if(sec&&!sec.classList.contains('on'))showLes(sec)}if(el){el.scrollIntoView({behavior:RM()?'auto':'smooth'});if(el.tagName==='H4'){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}}}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -370,6 +378,7 @@ document.addEventListener('click',e=>{
  if(d.tw!==undefined){treeWord(+d.tw);relab('tree');return}
  if(d.to){treeGo(+d.k,d.to);relab('tree');return}
  if('treereset' in d){tst.nodes=['start'];tst.word=null;relab('tree');return}
+ if('norm' in d){if(S.easy||S.adv){S.easy=false;S.adv=false;advApply();save()}const y=window.scrollY;render();window.scrollTo(0,y);return}
  if('adv' in d){advToggle();const y=window.scrollY;render();window.scrollTo(0,y);return}
  if('easy' in d){S.easy=!S.easy;if(S.easy&&S.adv){S.adv=false;advApply()}save();const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(d.parse!==undefined){pSel=+d.parse;relab('parse');return}
@@ -401,9 +410,9 @@ document.addEventListener('click',e=>{
  if(d.trl){const l=+d.trl;TR.les=TR.les.includes(l)?TR.les.filter(x=>x!==l):[...TR.les,l].sort();if(!TR.les.length)TR.les=[l];route.l=TR.les.length===1&&TR.les.length<CC().lessons.length?CC().lessons[TR.les[0]-1].id:undefined;syncHash();trRe();return}
  if(d.trm){TR.mode=d.trm;trRe();return}
  if(d.trc){TR.cnt=d.trc==='all'?'all':+d.trc;trRe();return}
- if('trgo' in d){if(route.v==='step')stepTrStart(route.n);else trStart();trRe(true);return}
+ if('trgo' in d){TR.setup=false;if(route.v==='step')stepTrStart(route.n);else trStart();trRe(true);return}
  if('trerr' in d){const w=TR.run.wrong;trStart(shuffle(w));trRe(true);return}
- if('trsetup' in d){TR.run=null;trRe(true);return}
+ if('trsetup' in d){TR.run=null;TR.setup=true;trRe(true);return}
  if(d.trp){const t=TR.run.tasks[TR.run.i];if(S.easy&&!t.hinted&&d.trp!==t.it.a){t.hinted=true;t.first=d.trp;trScore([[t.it,false]]);trRe();return}t.ans=d.trp;if(!t.hinted)trScore([[t.it,d.trp===t.it.a]]);trRe();return}
  if(d.tre!==undefined){const t=TR.run.tasks[TR.run.i];t.pick=+d.tre;trScore([[t.items[t.bad],t.pick===t.bad]]);trRe();return}
  if(d.trset!==undefined){const t=TR.run.tasks[TR.run.i];t.set[+d.trset]=d.v;trRe();return}

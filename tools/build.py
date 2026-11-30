@@ -9,7 +9,7 @@
 """
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS = ['src/css/base.css', 'src/css/nav.css', 'src/css/dictionary.css', 'src/css/home.css', 'src/css/wide.css', 'src/css/steps.css', 'src/css/end.css']
+CSS = ['src/css/base.css', 'src/css/nav.css', 'src/css/dictionary.css', 'src/css/home.css', 'src/css/wide.css', 'src/css/steps.css', 'src/css/shell.css', 'src/css/end.css']
 JS = [
     'src/js/core/store.js',            # хранилище, PARTS (оглавление курса)
     'src/data/corpus/levels.js',        # общий корпус: порядок изучения тем, уровни доступа, разборы

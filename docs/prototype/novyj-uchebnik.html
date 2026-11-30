@@ -1,0 +1,811 @@
+<title>Новый Интерактивный русский</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=PT+Serif:ital,wght@0,700;1,400&display=swap">
+<style>
+/* Раскладка: слева рабочий прототип телефона, справа пояснения; на узком экране — друг под другом.
+   Токены — настоящие, из src/css/base.css учебника (светлая и тёмная тема, цвета ступеней). */
+:root{
+  --bg:#F3F2EE; --cell:#FFFFFF; --ink:#161514; --l2:#87847E; --l3:#B3AFA7;
+  --sep:rgba(60,55,45,.15); --fill:rgba(120,115,105,.12); --fill2:rgba(120,115,105,.2);
+  --tint:#9C7242; --tint-text:#765A38; --on-tint:#FFFFFF; --red:#A75750; --ok:#5E8A55;
+  --T:#5E8A55; --S:#5B7FA6; --D:#A75750; --V:#7A6A9E; --A:#4E8079; --M:#7C7A3A; --K:#8E5E7C;
+  --frame:#E4E2DB; --shadow:0 18px 50px rgba(40,30,15,.16);
+  --font:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"PT Serif",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000000; --cell:#1C1C1E; --ink:#FFFFFF; --l2:#8D8D93; --l3:#5A5A5E;
+  --sep:rgba(84,84,88,.55); --fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.36);
+  --tint:#BC9361; --tint-text:#BC9361; --on-tint:#1A0E00; --red:#C47D74; --ok:#7FAE74;
+  --T:#7FAE74; --S:#7FA0C6; --D:#C47D74; --V:#9C8CC0; --A:#6FA59D; --M:#ABA86A; --K:#BC8DAB;
+  --frame:#26262A; --shadow:0 18px 50px rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000; --cell:#1C1C1E; --ink:#FFFFFF; --l2:#8D8D93; --l3:#5A5A5E;
+  --sep:rgba(84,84,88,.55); --fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.36);
+  --tint:#BC9361; --tint-text:#BC9361; --on-tint:#1A0E00; --red:#C47D74; --ok:#7FAE74;
+  --T:#7FAE74; --S:#7FA0C6; --D:#C47D74; --V:#9C8CC0; --A:#6FA59D; --M:#ABA86A; --K:#BC8DAB;
+  --frame:#26262A; --shadow:0 18px 50px rgba(0,0,0,.6); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;margin:0;
+  padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+[hidden]{display:none!important}
+p{margin:0}
+h1,h2,h3{margin:0;text-wrap:balance}
+.page{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.pagehead h1{font-family:var(--serif);font-size:30px;line-height:1.1;letter-spacing:-.3px}
+.pagehead p{color:var(--l2);font-size:14px;max-width:62ch;margin-top:6px}
+.theme{border:1px solid var(--sep);background:var(--cell);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.stage{display:flex;gap:36px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+
+/* ===== телефон ===== */
+.phonewrap{flex:0 0 auto;width:392px;max-width:100%}
+.phone{position:relative;width:100%;height:min(780px,calc(100svh - 24px));min-height:560px;background:var(--bg);border-radius:38px;border:8px solid var(--frame);box-shadow:var(--shadow);overflow:hidden;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.phone input{user-select:text;-webkit-user-select:text}
+.scr{position:absolute;inset:0 0 64px 0;overflow-y:auto;overflow-x:hidden;padding:0 16px 24px;scrollbar-width:thin}
+.phone.nolab .scr{bottom:0}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--cell);border-top:1px solid var(--sep);display:flex}
+.phone.nolab .tabs{display:none}
+.tabs button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--l2)}
+.tabs button[aria-current="page"]{color:var(--tint-text)}
+.tabs svg{width:23px;height:23px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 6px;position:sticky;top:0;background:var(--bg);z-index:5}
+.brand{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;border-radius:10px;padding:2px 4px 2px 0}
+.brand:focus-visible{outline:2px solid var(--tint)}
+.brand svg{color:var(--tint-text);flex:0 0 auto}
+.wm{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1;letter-spacing:.1px}
+.wm em{font-weight:400;color:var(--tint-text)}
+.ib{width:42px;height:42px;border-radius:21px;border:0;background:var(--fill);display:grid;place-items:center}
+.ib svg{width:20px;height:20px}
+.back{border:0;background:none;color:var(--tint-text);font-weight:600;font-size:15px;padding:8px 0;min-height:42px}
+.h1{font-size:28px;line-height:1.1;letter-spacing:-.4px;font-weight:700;margin:6px 0 4px}
+.sub{color:var(--l2);font-size:14px}
+.kick{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tint-text)}
+
+/* ===== Ёшка ===== */
+.yo{display:block;overflow:visible;flex:0 0 auto;transform-origin:50% 92%}
+.yo .e{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.yo .sh{fill:var(--ink);opacity:.09}
+.yo .sc{fill:var(--cell);stroke:var(--tint);stroke-width:4}
+.yo .pu{fill:var(--ink)}
+.yo .a{fill:none;stroke:var(--tint);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.yo .m{fill:none;stroke:var(--ink);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.yo .mo{fill:var(--ink)}
+.yo .z{fill:var(--tint);font:700 15px var(--font)}
+.yo .look{transform:translate(var(--lx,0px),var(--ly,0px));transition:transform .12s ease-out}
+.yo .eyes,.yo .body{transform-box:fill-box;transform-origin:center;transition:transform .25s}
+.yo-calm .eyes,.yo-nudge .eyes,.yo-think .eyes{animation:blink 5.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.yo-happy{animation:hop .7s ease-out}
+.yo-cheer{animation:hop .55s ease-out 3}
+@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-9px) rotate(-3deg)}70%{transform:translateY(0) rotate(2deg)}100%{transform:translateY(0)}}
+.yo-nudge .body{animation:tilt 3.2s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+.yo-think .body{transform:rotate(5deg)}
+.yo-oops .body{transform:rotate(-5deg)}
+.yo-sleep .body{transform:rotate(-3deg)}
+.yo-sleep .z{animation:zz 2.4s ease-in-out infinite}
+@keyframes zz{0%,100%{opacity:.35;transform:translateY(2px)}50%{opacity:1;transform:translateY(-2px)}}
+@media (prefers-reduced-motion: reduce){.yo,.yo *{animation:none!important;transition:none!important}}
+
+/* ===== сегодня ===== */
+.hello{display:flex;gap:12px;align-items:center;margin:10px 0 14px}
+.hello button{all:unset;cursor:pointer;border-radius:50%}
+.hello button:focus-visible{outline:2px solid var(--tint)}
+.bubble{position:relative;background:var(--cell);border:1px solid var(--sep);border-radius:16px;padding:11px 14px;font-size:14.5px;line-height:1.4;flex:1;min-width:0}
+.bubble::before{content:"";position:absolute;left:-6px;top:50%;width:11px;height:11px;margin-top:-6px;background:var(--cell);border-left:1px solid var(--sep);border-bottom:1px solid var(--sep);transform:rotate(45deg)}
+.cont{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:5px;width:100%;border-radius:22px;padding:18px;border:1px solid var(--sep);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--A) 18%,var(--cell)),var(--cell))}
+.cont:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.ct{font-size:25px;font-weight:700;line-height:1.12;letter-spacing:-.3px}
+.cs{font-size:14.5px;color:var(--l2)}
+.segs{display:flex;gap:4px;margin-top:8px}
+.segs i{flex:1;height:5px;border-radius:3px;background:var(--fill2)}
+.segs i.on{background:var(--A)}.segs i.cur{background:color-mix(in srgb,var(--A) 45%,var(--fill2))}
+.cta{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:15px;background:var(--tint);color:var(--on-tint);font-weight:700;font-size:16px}
+.week{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--cell);border:1px solid var(--sep);border-radius:18px}
+.week .t{font-size:14px;line-height:1.3}.week .t b{display:block;font-size:15px}
+.days{display:flex;gap:6px}
+.day{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--l2)}
+.day i{width:22px;height:22px;border-radius:11px;background:var(--fill);display:grid;place-items:center;color:var(--on-tint)}
+.day.on i{background:var(--T)}.day.td i{box-shadow:0 0 0 2px var(--tint)}
+.day svg{width:12px;height:12px}
+.row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:var(--cell);border:1px solid var(--sep);border-radius:16px;margin-top:10px}
+.row:focus-visible{outline:2px solid var(--tint)}
+.row .b{flex:1;min-width:0;display:flex;flex-direction:column}
+.row b{font-size:15px}.row small{color:var(--l2);font-size:13px;line-height:1.35}
+.chev{width:16px;height:16px;color:var(--l3);flex:0 0 auto}
+.pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--fill);color:var(--tint-text);white-space:nowrap}
+
+/* ===== книга ===== */
+.seg{display:flex;background:var(--fill);border-radius:12px;padding:3px;gap:3px;margin:10px 0}
+.seg button{flex:1;border:0;background:transparent;min-height:38px;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--l2)}
+.seg button[aria-pressed="true"]{background:var(--cell);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.step{background:var(--cell);border:1px solid var(--sep);border-radius:18px;margin-top:8px;overflow:hidden}
+.step>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px}
+.step>button:focus-visible{outline:2px solid var(--tint);outline-offset:-2px}
+.sn{width:28px;height:28px;border-radius:14px;background:var(--pc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex:0 0 auto}
+.step .b{flex:1;min-width:0}.step .b b{font-size:15px;display:block}.step .b small{color:var(--l2);font-size:12.5px}
+.step .chev{transition:transform .2s}.step[data-open="1"] .chev{transform:rotate(90deg)}
+.chs{display:none;border-top:1px solid var(--sep)}
+.step[data-open="1"] .chs{display:block}
+.ch{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border-bottom:1px solid var(--sep)}
+.ch:last-child{border-bottom:0}
+.ch:focus-visible{outline:2px solid var(--tint);outline-offset:-2px}
+.ch .n{font-size:12px;font-weight:700;color:var(--l2);min-width:26px}
+.ch .b{flex:1;min-width:0}.ch .b b{font-size:14.5px;display:block;font-weight:600}.ch .b small{color:var(--l2);font-size:12.5px;display:block;line-height:1.3}
+.dot{width:10px;height:10px;border-radius:5px;border:2px solid var(--l3);flex:0 0 auto}
+.dot.half{border-color:var(--A);background:linear-gradient(90deg,var(--A) 50%,transparent 50%)}
+.search{width:100%;min-height:46px;border-radius:14px;border:0;background:var(--fill);padding:0 14px;font:inherit;font-size:16px;color:var(--ink)}
+.search::placeholder{color:var(--l2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.chips button{border:1px solid var(--sep);background:var(--cell);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--l2)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--l2);min-width:58px}
+
+/* ===== урок ===== */
+.lhead{display:flex;align-items:center;gap:8px;padding:10px 0 4px;position:sticky;top:0;background:var(--bg);z-index:5}
+.lhead .mid{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--l2);line-height:1.25}
+.lhead .mid b{display:block;color:var(--ink);font-size:13.5px}
+.phs{display:flex;gap:6px;padding-bottom:6px;position:sticky;top:62px;background:var(--bg);z-index:5}
+.ph{flex:1;display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:600;color:var(--l2)}
+.ph .bar{height:5px;border-radius:3px;background:var(--fill2);overflow:hidden}
+.ph .bar i{display:block;height:100%;background:var(--A);border-radius:3px;transition:width .3s}
+.ph.cur{color:var(--ink)}
+.ltitle{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.18;margin:16px 0 10px;text-wrap:balance}
+.lp{font-size:16.5px;line-height:1.6;margin-bottom:10px}
+.lp .ex,.ex{font-style:italic;font-weight:600}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{font-size:12px;text-align:left;color:var(--l2);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--sep)}
+td{padding:7px 8px;border-bottom:1px solid var(--sep)}
+td.m{font-weight:700;color:var(--tint-text)}
+.key{background:color-mix(in srgb,var(--tint) 12%,var(--cell));border:1px solid var(--sep);border-radius:16px;padding:12px 14px;margin:12px 0}
+.key .kick{display:block;margin-bottom:3px}
+.deep{border-left:3px solid var(--V);padding:2px 0 2px 12px;margin:12px 0;font-size:15px;color:var(--ink)}
+.deep .kick{color:var(--V);display:block}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.steps li{counter-increment:s;display:flex;gap:10px;font-size:16px;line-height:1.5}
+.steps li::before{content:counter(s);flex:0 0 24px;height:24px;border-radius:12px;background:var(--A);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.dock{position:sticky;bottom:0;padding:12px 0 6px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.big{width:100%;min-height:52px;border-radius:16px;border:0;background:var(--tint);color:var(--on-tint);font-weight:700;font-size:16px}
+.big.ghost{background:var(--fill);color:var(--ink)}
+.q{font-size:21px;line-height:1.3;font-weight:700;margin:14px 0 14px;text-wrap:balance}
+.q small{display:block;font-size:13px;font-weight:600;color:var(--l2);margin-bottom:4px;letter-spacing:.02em}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:1.5px solid var(--sep);background:var(--cell);border-radius:15px;min-height:52px;padding:10px 14px;font-weight:600;font-size:16.5px;text-align:left}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--cell))}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--cell))}
+.opt[disabled]{cursor:default}
+.fb{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--cell);border:1px solid var(--sep)}
+.fb b{display:block;font-size:15px}.fb span{font-size:14px;color:var(--l2);line-height:1.4}
+.done{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:26px}
+.lvl{display:flex;gap:6px;margin:8px 0}
+.lvl span{font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--fill);color:var(--l2)}
+.lvl span.on{background:var(--A);color:#fff}
+.note{font-size:13px;color:var(--l2);line-height:1.4;max-width:34ch}
+
+/* ===== я и автор ===== */
+.card{background:var(--cell);border:1px solid var(--sep);border-radius:20px;padding:16px;margin-top:12px}
+.authrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:20px;border:1px solid var(--sep);margin-top:12px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--tint) 14%,var(--cell)),var(--cell))}
+.authrow:focus-visible{outline:2px solid var(--tint)}
+.authrow .ava{width:46px;height:46px;border-radius:23px;background:var(--tint);color:var(--on-tint);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:19px;flex:0 0 auto}
+.authrow .b{flex:1;min-width:0}.authrow b{display:block;font-size:15.5px}.authrow small{font-size:13px;color:var(--l2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--cell);border:1px solid var(--sep);border-radius:16px;padding:12px 10px}
+.stat b{display:block;font-size:22px;letter-spacing:-.3px;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--l2);line-height:1.25;display:block}
+.name{display:flex;gap:8px;margin-top:10px}
+.lnk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--sep);font-size:15px}
+.lnk:last-child{border-bottom:0}
+.lnk a{color:var(--tint-text);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--tint) 40%,transparent)}
+.cp{border:1px solid var(--sep);background:var(--fill);border-radius:10px;padding:5px 10px;font-size:13px;font-weight:600}
+.proj{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--sep);text-decoration:none;color:inherit}
+.proj:last-child{border-bottom:0}
+.pico{width:42px;height:42px;border-radius:12px;background:var(--pc);color:#fff;display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+.pico svg{width:24px;height:24px}
+.proj b{font-size:15px;display:block}.proj small{font-size:13px;color:var(--l2);line-height:1.35;display:block}
+.logo-big{display:flex;align-items:center;gap:14px;margin:8px 0 4px}
+.logo-big .wm{font-size:23px;line-height:1.15}
+.sheet{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.34);display:flex;align-items:flex-end}
+.sheet .in{background:var(--cell);width:100%;border-radius:24px 24px 0 0;padding:18px 18px 26px;max-height:82%;overflow:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.4}}
+.sheet h3{font-size:21px;margin:4px 0 6px;letter-spacing:-.2px}
+.sheet .grab{width:38px;height:4px;border-radius:2px;background:var(--fill2);margin:-6px auto 12px}
+.mode{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mode button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--sep);background:var(--cell);border-radius:15px;padding:11px 14px}
+.mode button[aria-pressed="true"]{border-color:var(--tint);background:color-mix(in srgb,var(--tint) 10%,var(--cell))}
+.mode b{font-size:15px}.mode small{color:var(--l2);font-size:13px}
+.toast{position:absolute;left:16px;right:16px;bottom:76px;z-index:30;background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 14px;font-size:14px;text-align:center}
+.empty{color:var(--l2);font-size:14px;padding:14px 2px}
+
+
+/* ===== урок: новое ===== */
+.phone{--fs:1}
+.lp{font-size:calc(16.5px*var(--fs))}
+.lhead .mid b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{position:sticky;top:60px;background:var(--bg);z-index:5;padding:2px 0 8px}
+.pbar{display:flex;gap:4px}
+.pbar i{height:6px;border-radius:3px;background:var(--fill2);overflow:hidden;display:block}
+.pbar i b{display:block;height:100%;background:var(--A);border-radius:3px;transition:width .3s}
+.plab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--l2);margin-top:5px}.plab b{color:var(--ink)}
+.chip{border:1px solid var(--sep);background:var(--cell);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--l2);margin-top:12px}
+.ltitle{margin-top:10px}
+.tm{all:unset;cursor:pointer;font-weight:600;border-bottom:1.5px dotted var(--tint)}.tm:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.pr{border:1.5px solid var(--sep);background:var(--cell);border-radius:15px;min-height:56px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;text-align:center;line-height:1.3}
+.pr b{font-size:19px}.pr.on{border-color:var(--tint);background:color-mix(in srgb,var(--tint) 10%,var(--cell))}
+.demo{background:var(--cell);border:1px solid var(--sep);border-radius:18px;padding:14px;margin:12px 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.demo .kick{align-self:flex-start}
+.dw{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}.dw i{color:var(--l3);font-style:normal}
+.syl{border:1.5px solid var(--sep);background:var(--bg);border-radius:14px;min-width:54px;min-height:52px;padding:0 14px;font-size:22px;font-weight:700;font-family:var(--serif)}
+.dw.dwl{margin:8px 0}.dw.dwl .syl{min-height:60px;font-size:24px}
+.syl.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--cell))}
+.syl.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--cell))}
+.dm{font-size:14px;color:var(--l2);text-align:center;min-height:20px}.dm.good{color:var(--ok);font-weight:700}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}.dots i{width:7px;height:7px;border-radius:4px;background:var(--fill2)}.dots i.on{background:var(--tint);width:20px}
+.dk{display:flex;gap:8px}.dk .big{flex:1}.big.sm{flex:0 0 56px!important}
+.hintbtn{align-self:flex-start;margin-top:14px;padding:8px 14px;font-size:14px}
+.hintbox{margin-top:14px;padding:11px 14px;border-radius:14px;background:color-mix(in srgb,var(--S) 14%,var(--cell));border:1px solid color-mix(in srgb,var(--S) 40%,transparent);font-size:14.5px;line-height:1.45}
+.fbd{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;border:1.5px solid var(--sep);background:var(--cell)}
+.fbd.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--cell))}
+.fbd.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--cell))}
+.fbt b{display:block;font-size:15px}.fbt span{font-size:14px;color:var(--ink);line-height:1.35;opacity:.85}
+.dock{padding-bottom:10px}
+
+/* ===== пояснения справа ===== */
+.notes{flex:1 1 380px;min-width:0;max-width:560px;display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.notes h2{font-size:19px;letter-spacing:-.2px}
+.nc{background:var(--cell);border:1px solid var(--sep);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.nc .kick{font-size:11.5px}
+.nc p{font-size:14.5px;line-height:1.55;color:var(--ink)}
+.nc p.mut{color:var(--l2);font-size:13.5px}
+.nc ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55;display:flex;flex-direction:column;gap:3px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ba div{border-radius:14px;padding:10px 12px;background:var(--fill);font-size:13px;line-height:1.35}
+.ba div b{display:block;font-size:20px;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.ba div.new{background:color-mix(in srgb,var(--A) 16%,var(--cell));border:1px solid color-mix(in srgb,var(--A) 40%,transparent)}
+.ba small{color:var(--l2);display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.mstage{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mbig{flex:0 0 auto;width:140px;height:140px;border-radius:30px;background:var(--bg);border:1px solid var(--sep);display:grid;place-items:center}
+.mstates{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:200px}
+.mstates button{border:1px solid var(--sep);background:var(--cell);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.mstates button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mcap{font-size:13.5px;color:var(--l2);min-height:40px;line-height:1.4;width:100%}
+.draw{display:flex;gap:10px;align-items:center}
+@media (max-width:520px){
+  body{padding-top:12px}
+  .phone{border-width:6px;border-radius:30px}
+  .pagehead h1{font-size:26px}
+}
+
+/* ===== учебник: добавки ===== */
+.phonewrap.wide{width:min(1040px,100%);flex:1 1 100%}
+.phone.wide{height:780px}
+.phone.wide .tabs{left:0;top:0;bottom:0;right:auto;width:92px;height:auto;flex-direction:column;justify-content:flex-start;gap:8px;padding-top:16px;border-top:0;border-right:1px solid var(--sep)}
+.phone.wide .tabs button{flex:0 0 auto;height:62px}
+.phone.wide .scr{left:92px;bottom:0;padding:0 28px 28px}
+.phone.wide.nolab .scr{left:0}
+.pg{max-width:940px;margin:0 auto}
+.stage.wide{flex-direction:column;align-items:center}
+.stage.wide .notes{max-width:1040px;width:100%}
+.ctabs{position:sticky;top:56px;z-index:6;background:var(--bg);padding:4px 0 8px}
+.ctabs .seg{margin:0}.ctabs .seg button{font-size:13.5px;padding:0 4px}
+.chead{display:flex;align-items:center;gap:8px;padding:12px 0 2px;position:sticky;top:0;z-index:7;background:var(--bg)}
+.chead .mid{flex:1;min-width:0}
+.chead .mid b{display:block;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chead .mid small{display:block;color:var(--l2);font-size:12.5px}
+.lesbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 4px;padding:10px 14px;border-radius:14px;background:var(--cell);border:1px solid var(--sep)}
+.lesbtn:focus-visible{outline:2px solid var(--tint)}
+.lesbtn .b{flex:1;min-width:0}.lesbtn b{display:block;font-size:14.5px}.lesbtn small{color:var(--l2);font-size:12.5px}
+.thgrid{display:block}
+.lsb{display:none}
+.phone.wide .thgrid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.phone.wide .lsb{display:block;position:sticky;top:112px}
+.phone.wide .lesbtn{display:none}
+.lsb h4,.lsl h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--l2)}
+.li{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;width:100%;padding:9px 10px;border-radius:12px;align-items:flex-start;font-size:14px;line-height:1.3}
+.li:hover{background:var(--fill)}.li[aria-current="true"]{background:var(--cell);box-shadow:0 0 0 1px var(--sep);font-weight:700}
+.li i{flex:0 0 22px;height:22px;border-radius:11px;background:var(--fill2);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:var(--l2)}
+.li.done i{background:var(--T);color:#fff}.li[aria-current="true"] i{background:var(--tint);color:var(--on-tint)}
+.thb{min-width:0;max-width:72ch}
+.thb h4{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--tint-text);margin:20px 0 6px}
+.thb p{font-size:calc(16.5px*var(--fs));line-height:1.62;margin:0 0 10px}
+.thb .ul{padding-left:20px;margin:6px 0 10px;font-size:calc(16.5px*var(--fs));line-height:1.6;display:flex;flex-direction:column;gap:5px}
+.thb .tblw{overflow-x:auto;margin:8px 0 12px;border:1px solid var(--sep);border-radius:14px;background:var(--cell)}
+.thb table{font-size:14px;min-width:420px}.thb th,.thb td{padding:7px 10px}
+.thb .m{font-weight:700;color:var(--tint-text);font-style:normal}
+.thb .ex{font-style:italic;font-weight:600}
+.bins{border-radius:16px;padding:12px 14px;margin:12px 0;border:1px solid var(--sep);background:var(--cell)}
+.bins .h{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;color:var(--tint-text)}
+.bins p{margin:0!important;font-size:calc(15.5px*var(--fs))!important}
+.bins.bkey{background:color-mix(in srgb,var(--tint) 12%,var(--cell))}
+.bins.bnorm{background:color-mix(in srgb,var(--red) 10%,var(--cell))}.bins.bnorm .h{color:var(--red)}
+.fold{border:1px solid var(--sep);border-radius:16px;background:var(--cell);margin:14px 0;overflow:hidden}
+.fold>button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;padding:13px 14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.fold>button:focus-visible{outline:2px solid var(--tint);outline-offset:-2px}
+.fold>button small{font-weight:500;color:var(--l2);font-size:13px;flex:1}
+.fold .chev{transition:transform .2s}.fold[data-open="1"] .chev{transform:rotate(90deg)}
+.fold .fb2{display:none;padding:0 14px 6px;border-top:1px solid var(--sep)}.fold[data-open="1"] .fb2{display:block}
+.fold.adv{border-color:color-mix(in srgb,var(--V) 55%,transparent)}.fold.adv>button{color:var(--V)}
+.fold.adv .fb2 h4{color:var(--V)}
+.easybox{border-radius:16px;padding:12px 14px;margin:10px 0;background:color-mix(in srgb,var(--A) 14%,var(--cell));border:1px solid color-mix(in srgb,var(--A) 40%,transparent)}
+.easybox .kick{display:block;color:var(--A);margin-bottom:3px}
+.lab{border:1px solid var(--sep);border-radius:18px;background:var(--cell);padding:14px;margin:14px 0}
+.lab .cap{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lab .cap b{font-size:15px}.lab .cap span{font-size:12.5px;color:var(--l2)}
+.lab .words{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.lab .words button{border:1px solid var(--sep);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14.5px;font-weight:600}
+.lab .words button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lab .res{margin-top:10px;font-size:14.5px;line-height:1.5}
+.lab .res b{color:var(--tint-text)}
+.labph{border:1.5px dashed var(--sep);border-radius:16px;padding:12px 14px;margin:12px 0;font-size:13.5px;color:var(--l2)}
+.pager{display:flex;gap:8px;margin:20px 0 6px}
+.pager button{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--sep);background:var(--cell);font-weight:600;font-size:14.5px;padding:0 10px;text-align:left;line-height:1.25}
+.pager button small{display:block;color:var(--l2);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.pager button.nx{text-align:right;background:var(--tint);color:var(--on-tint);border-color:var(--tint)}.pager button.nx small{color:inherit;opacity:.8}
+.go{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.go button{border:1px solid var(--sep);background:var(--cell);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.cnt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+.cnt .sub{font-size:13px}
+.hz{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.hz button{flex:0 0 auto;border:1px solid var(--sep);background:var(--cell);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--l2)}
+.hz button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.numf{display:flex;gap:8px;align-items:center;margin:4px 0 8px}
+.numf input{flex:1;min-width:0}
+.ex-c{border:1px solid var(--sep);background:var(--cell);border-radius:18px;margin-top:8px;overflow:hidden}
+.ex-c>button.hd{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:flex-start;width:100%;padding:12px 14px}
+.ex-c>button.hd:focus-visible{outline:2px solid var(--tint);outline-offset:-2px}
+.exn{flex:0 0 auto;min-width:34px;height:28px;border-radius:9px;background:var(--fill);display:grid;place-items:center;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;padding:0 6px}
+.exn.dn{background:var(--T);color:#fff}
+.ex-c .b{flex:1;min-width:0}.ex-c .b small{display:block;color:var(--l2);font-size:12.5px;line-height:1.3;margin-top:2px}
+.ex-c .b span.t{font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ex-c[data-open="1"] .b span.t{display:block}
+.stars{color:var(--tint);letter-spacing:1px;font-size:13px;white-space:nowrap}
+.ex-b{display:none;padding:2px 14px 14px;border-top:1px solid var(--sep)}.ex-c[data-open="1"] .ex-b{display:block}
+.ex-b .body{font-size:calc(16.5px*var(--fs));line-height:1.65;margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.ex-b .obr{font-size:14px;color:var(--l2);line-height:1.5}
+.ex-b .obr b{color:var(--ink)}
+.tabs-note{font-size:12.5px;color:var(--l2);margin-top:6px}
+.mini{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.score{font-size:13.5px;color:var(--l2)}.score b{color:var(--ink)}
+.sortrow{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--sep)}
+.sortrow:last-child{border-bottom:0}
+.sortrow>b{font-size:17px}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.cats button{border:1.5px solid var(--sep);background:var(--cell);border-radius:12px;padding:7px 11px;font-size:14px;font-weight:600}
+.cats button[aria-pressed="true"]{border-color:var(--tint);background:color-mix(in srgb,var(--tint) 12%,var(--cell))}
+.cats button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--cell))}.cats button.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--cell))}
+.chk{display:flex;gap:10px;align-items:center}
+.opt.sel{border-color:var(--tint);background:color-mix(in srgb,var(--tint) 10%,var(--cell))}
+.opt.chk2{display:flex;align-items:center;gap:10px}
+.opt.chk2 i{flex:0 0 20px;height:20px;border-radius:6px;border:2px solid var(--l3);display:grid;place-items:center;color:#fff;font-style:normal}
+.opt.chk2.sel i{background:var(--tint);border-color:var(--tint)}
+.opt.chk2 i svg{width:12px;height:12px}
+.tinp{width:100%;min-height:52px;border-radius:15px;border:1.5px solid var(--sep);background:var(--cell);font:inherit;font-size:18px;padding:0 14px;color:var(--ink)}
+.tinp.ok{border-color:var(--ok)}.tinp.bad{border-color:var(--red)}
+.tl{margin-top:8px}
+.tl .row{margin-top:8px}
+.stat2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;background:var(--cell);border:1px solid var(--sep)}
+.tile:focus-visible{outline:2px solid var(--tint)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.tile b{font-size:15px}.tile small{font-size:12.5px;color:var(--l2);line-height:1.3}
+
+</style>
+
+<div class="page">
+ <div class="pagehead">
+  <div><h1>Новый «Интерактивный русский»</h1>
+   <p>Концепция учебника в виде рабочего прототипа. Данные настоящие: глава «Звуки и буквы» (полный текст уроков 1 и 2, упражнения, тренажёр, тесты), содержание всех глав, термины и словарь. Откройте «Учебник», зайдите в главу и пройдите все четыре вкладки.</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" id="viewseg" style="margin:0;width:auto"><button data-view="phone" aria-pressed="true" style="padding:0 14px">Телефон</button><button data-view="wide" aria-pressed="false" style="padding:0 14px">Компьютер</button></div><button class="theme" id="theme" type="button">Светлая / тёмная</button></div>
+ </div>
+ <div class="stage" id="stage">
+  <div class="phonewrap" id="pw"><div class="phone" id="phone">
+    <div class="scr" id="scr"></div>
+    <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
+    <div class="sheet" id="sheet" hidden></div>
+    <div class="toast" id="toast" hidden></div>
+  </div></div>
+  <aside class="notes" id="notes"></aside>
+ </div>
+</div>
+<script>
+const D={"parts":[[1,"Фонетика и орфоэпия","A",[["zvuki","Звуки и буквы","Гласные и согласные, позиции, транскрипция"],["slog","Слог и перенос","Деление на слоги, правила переноса"],["udar","Ударение","Подвижное ударение и трудные слова"],["proizn","Произношение","Сочетания чн, чт, мягкость перед е"]]],[2,"Лексика и фразеология","V",[["leks","Слово и его значение","Многозначность, прямое и переносное значение, словари"],["omon","Омонимы, синонимы, антонимы","И паронимы"],["fraz","Фразеологизмы","Устойчивые обороты и их значение"]]],[3,"Морфемика и словообразование","M",[["sostav","Морфемика","Морфема, корень, приставка, суффикс, окончание, основа; морфемный разбор"],["slovoobr","Словообразование","Способы словообразования, словообразовательное гнездо, разбор"]]],[4,"Орфография корня и приставки","tint",[["koren","Гласные в корне","Проверяемые, непроверяемые, чередующиеся"],["soglas","Согласные в корне","Звонкие и глухие, двойные, непроизносимые"],["pristavki","Приставки","з/с, пре-/при-, ы/и после приставок"]]],[5,"Морфология","T",[["sush","Имя существительное","Род, число, падеж, склонение"],["pril","Имя прилагательное","Разряды, степени сравнения"],["chisl","Числительное","Разряды, склонение"],["mest","Местоимение","Разряды и правописание"],["glag","Глагол","Спряжение, вид, наклонение, правописание"],["prichastie","Причастие","Разряды, образование, правописание, оборот"],["narech","Наречие","Разряды и правописание; слова категории состояния"],["deeprich","Деепричастие","Образование и деепричастный оборот"],["sluzh","Служебные части речи","Предлог, союз, частица"],["mezhdom","Междометия и звукоподражания","Значение, знаки и дефис"]]],[6,"Орфография частей речи","tint",[["shipyashie","О и Ё после шипящих","В корне, суффиксе и окончании; гласные после ц"],["znaki","Ъ и Ь","Разделительные знаки и ь после шипящих"],["nn","Н и НН","В прилагательных, причастиях, наречиях и существительных"],["ne","НЕ и НИ","Слитно и раздельно с разными частями речи"],["slitno","Слитно, дефисно, раздельно","Сложные слова, пол-, наречия, служебные слова"],["propisn","Прописные буквы","Имена, названия, начало предложения"]]],[7,"Словосочетание и простое предложение","S",[["slovosoch","Словосочетание","Главное и зависимое слово; согласование, управление, примыкание"],["prostoe","Простое предложение","Грамматическая основа, цель высказывания, знаки в конце"],["glavn","Главные члены предложения","Подлежащее, виды сказуемого, тире между ними"],["vtor","Второстепенные члены предложения","Дополнение, определение, приложение, обстоятельство"],["odnosost","Односоставные и неполные предложения","Виды односоставных, тире в неполном"],["odnor","Однородные члены","Знаки при однородных членах"],["obos","Обособленные определения и приложения","Когда выделять запятыми и тире"],["obos2","Обособленные обстоятельства и уточняющие члены","И сравнительные обороты"],["vvod","Вводные слова и обращения","Вводные и вставные конструкции, обращения, междометия"]]],[8,"Сложное предложение и чужая речь","K",[["slozhnoe","Сложное предложение","Простое и сложное, части и средства связи; ССП, СПП, БСП"],["ssp","Сложносочинённое предложение","Союзы, смысловые отношения, знаки"],["spp","Сложноподчинённое предложение","Строение, союзы и союзные слова, виды придаточных"],["spp2","СПП с несколькими придаточными","Виды подчинения, стык союзов"],["bsp","Бессоюзное сложное предложение","Запятая, точка с запятой, двоеточие, тире"],["raznye","Предложения с разными видами связи","Знаки на стыке частей, разбор"],["rech","Прямая речь и цитаты","Схемы оформления"],["znakisvod","Знаки препинания: сводка","Запятая, тире, двоеточие, кавычки; сочетания знаков"]]],[9,"Речь, текст, культура речи","D",[["tekst","Текст","Тема, основная мысль, абзац, средства связи"],["tipy","Типы речи","Повествование, описание, рассуждение"],["stili","Стили речи","Пять стилей и стилистическая окраска слова"],["vyraz","Выразительные средства","Тропы и фигуры речи"],["normy","Грамматические нормы","Формы слов, управление, согласование"],["leknorm","Лексические нормы","Сочетаемость, точность, плеоназм и тавтология"]]]],"steps":[[1,"Звуки",["zvuki","slog","udar","proizn"]],[2,"Слово и его значение",["leks","omon","fraz"]],[3,"Строение слова",["sostav","slovoobr"]],[4,"Правописание корня и приставки",["koren","soglas","pristavki"]],[5,"Имена",["sush","pril","chisl","mest"]],[6,"Глагол, его формы и наречие",["glag","prichastie","narech","deeprich"]],[7,"Служебные слова и междометия",["sluzh","mezhdom"]],[8,"Правописание по частям речи",["shipyashie","znaki","nn","ne","slitno","propisn"]],[9,"Словосочетание и простое предложение",["slovosoch","prostoe","glavn","vtor","odnosost"]],[10,"Осложнённое предложение",["odnor","obos","obos2","vvod"]],[11,"Сложное предложение",["slozhnoe","ssp","spp","spp2","bsp","raznye"]],[12,"Чужая речь и все знаки",["rech","znakisvod"]],[13,"Текст и стиль",["tekst","tipy","stili","vyraz"]],[14,"Нормы речи",["normy","leknorm"]]],"terms":[["Транскрипция","Запись слова так, как оно звучит: в квадратных скобках, мягкость — знаком ', ударение — знаком ́.","zvuki"],["Слог","Звук или несколько звуков, которые произносятся одним толчком воздуха. Сколько в слове гласных, столько и слогов.","slog"],["Омонимы","Разные слова, которые одинаково звучат и пишутся, но не связаны по значению. В словаре — отдельные статьи с цифрами.","omon"],["Синонимы","Слова, близкие или одинаковые по значению, но разные по звучанию; отвечают на один и тот же вопрос. Различаются оттенком значения, окраской, сочетаемостью.","omon"],["Антонимы","Слова с противоположным значением, отвечающие на один вопрос. Бывают однокоренные и разнокоренные; у многозначного слова к каждому значению свой антоним.","omon"],["Гласный звук","Звук, который произносится голосом, свободно, без преград во рту; его можно тянуть и петь.","zvuki"],["Деепричастие","Особая неизменяемая форма глагола, которая обозначает добавочное действие и отвечает на вопросы «что делая? что сделав?».","deeprich"],["Корень","Главная часть слова; в ней заключено общее значение родственных слов.","sostav"],["Морфема","Самая маленькая значимая часть слова: приставка, корень, суффикс, окончание, постфикс.","sostav"],["Наречие","Неизменяемая самостоятельная часть речи, которая обозначает признак действия или другого признака и отвечает на вопросы «как? где? когда?».","narech"],["Окончание","Изменяемая часть в конце слова. Окончание меняется, когда меняется форма слова, и связывает слово с другими словами.","sostav"],["Подлежащее","Главный член предложения, который называет, о ком или о чём говорится. Отвечает на вопросы «кто?» или «что?».","glavn"],["Приставка","Значимая часть слова, которая стоит перед корнем и служит для образования новых слов: бежать — при-бежать, писать — пере-писать. Пишется слитно.","sostav"],["Причастие","Особая форма глагола, которая обозначает признак предмета по действию и отвечает на вопросы «какой? что делающий? что сделавший?».","prichastie"],["Сказуемое","Главный член предложения, который сообщает, что делает подлежащее, каково оно или что с ним происходит. Краткое причастие в предложении — сказуемое.","glavn"],["Суффикс","Часть слова после корня, которая служит для образования новых слов или форм.","sostav"],["Ударение","Выделение одного слога в слове силой и длительностью голоса: ударный гласный звучит дольше и чётче остальных.","udar"],["Метафора","Перенос названия по сходству: форме, цвету, расположению, назначению, свойствам. Метафору можно развернуть в сравнение с «как».","vyraz"]],"words":[["кафтан","кафта́н","существительное","Старинная мужская верхняя одежда с длинными полами.","истор."],["коммюнике","коммюнике́","существительное","Официальное сообщение правительства о важных событиях.","книжн."],["куцый","ку́цый","прилагательное","Короткий, обрубленный; слишком короткий (о хвосте или одежде).",""],["околоток","око́лоток","существительное","Местность вокруг, окрестность.","устар."],["пенсне","пенсне́","существительное","Очки без дужек, которые держатся на переносице с помощью пружинки.","устар."],["подпоручик","подпору́чик","существительное","Офицерский чин в русской армии до 1917 года, следующий за прапорщиком.","истор."],["сундук","сунду́к","существительное","Большой ящик с крышкой для хранения вещей.",""],["хмурый","хму́рый","прилагательное","Мрачный, угрюмый, недовольный (о человеке).",""],["ямщик","ямщи́к","существительное","Кучер, возивший пассажиров и почту на лошадях.","истор."]]};
+const X={"les":[{"id":"zv1","t":"Звуки и буквы. Алфавит","hint":"Звуки мы произносим и слышим, буквы видим и пишем. В алфавите 33 буквы, а звуков в речи больше."},{"id":"zv2","t":"Гласные звуки. Ударение","hint":"Гласных звуков шесть: [а], [о], [у], [ы], [э], [и], а гласных букв десять. Ударный гласный слышится ясно, безударный — ослабленно."},{"id":"zv3","t":"Согласные звуки","hint":"Согласные бывают звонкие и глухие, твёрдые и мягкие. Ж, ш, ц всегда твёрдые; ч, щ, й всегда мягкие."},{"id":"zv4","t":"Мягкость на письме. Буквы е, ё, ю, я","hint":"Мягкость согласного показывают буквы е, ё, ю, я, и и мягкий знак. В начале слова, после гласной, после ъ и ь буквы е, ё, ю, я обозначают два звука."},{"id":"zv5","t":"Оглушение и озвончение. Транскрипция","hint":"На конце слова и перед глухим звонкий согласный оглушается: дуб [ду́п]. Перед звонким глухой озвончается: сбор [збо́р]."},{"id":"zv6","t":"Фонетический разбор","hint":"Фонетический разбор: транскрипция с ударением, слоги, буквы и звуки в столбик, число букв и звуков, характеристика каждого звука."}],"full":{"1":{"h":"<h4>Что нужно знать</h4>\n  <p>Это первая глава учебника: на прошлые главы она не опирается. Достаточно того, что известно из начальной школы: речь состоит из предложений, предложения — из слов, слова — из звуков; на письме звуки обозначают буквами; буквы бывают гласные и согласные; в русском алфавите 33 буквы. Всё это здесь повторяется и объясняется подробно.</p>\n  <p>Три понятия из следующих глав нужны уже в этой главе. Коротко о них:</p>\n  <ul class=\"ul\">\n   <li><b>[[slog|Слог]]</b> — часть слова, которая произносится одним толчком воздуха: <span class=\"ex\">ма-ли-на</span> — три слога. <i>Как узнать число слогов:</i> в каждом слоге ровно один гласный звук, поэтому слогов в слове столько, сколько гласных: <span class=\"ex\">ру-ка</span> — два гласных, два слога. Подробно — в главе «Слог и перенос».</li>\n   <li><b>[[udar|Ударение]]</b> — выделение одного слога в слове: его гласный произносится сильнее и дольше остальных. Над этим гласным ставят знак ́: <span class=\"ex\">вода́, ма́ма</span>. <i>Как найти ударный слог:</i> произнести слово протяжно, как будто кого-то зовут издалека, — ударный слог тянется: <span class=\"ex\">во-да-а-а!</span> Подробно — в уроке 2 и в главе «Ударение».</li>\n   <li><b>[[odnokor|Родственные слова]]</b> — слова с общей частью и близким значением; их знают с начальной школы: <span class=\"ex\">вода — во́дный</span>, <span class=\"ex\">лес — лесно́й</span>. <i>Как подобрать:</i> найти слово с той же общей частью и похожим смыслом. В родственном слове или в другой форме того же слова (<span class=\"ex\">вода — во́ды</span>) неясный звук часто слышится ясно (уроки 2 и 5). Подробно — в главе «Морфемика».</li>\n  </ul>\n  <h4>Фонетика и графика</h4>\n  <p><b>Фонетика</b> — раздел науки о языке, который изучает звуки речи. <b>Графика</b> изучает буквы и то, как ими передаются звуки на письме.</p>\n  <p><b>Звук</b> — самая маленькая единица звучащей речи: его произносят и слышат. <b>Буква</b> — знак, которым звук обозначают на письме: её пишут и читают. Звуки и буквы — разные вещи, и число их в слове может не совпадать: в слове <span class=\"ex\">ёж</span> две буквы, а звуков три — [й'о́ш]; в слове <span class=\"ex\">день</span> четыре буквы и три звука — [д'э́н'].</p>\n  {{lab:zvtape}}\n  <h4>Гласные и согласные</h4>\n  <p>Звуки делятся на <b>гласные</b> и <b>согласные</b>. Гласный звук образуется голосом: воздух свободно проходит через рот, не встречая преграды. Гласные можно тянуть и петь: [а-а-а], [у-у-у]. Согласный звук образуется, когда воздух встречает во рту преграду — губы, зубы, язык. В согласном есть шум (только шум или шум вместе с голосом): [п], [с], [ш], [б], [з].</p>\n  <p>Гласные звуки образуют слоги: сколько в слове гласных, столько и слогов (<span class=\"ex\">ру-ка</span>, <span class=\"ex\">ма-ли-на</span>). Подробно о слогах — в главе «Слог и перенос».</p>\n  <h4>Транскрипция</h4>\n  <p>Буквы не всегда точно показывают, как звучит слово: пишем <span class=\"ex\">дуб</span>, а произносим [ду́п]. Чтобы записать звучание, используют <b>транскрипцию</b> — особую запись, в которой каждый знак всегда обозначает один и тот же звук.</p>\n  <ul class=\"ul\">\n   <li>Звуки записывают в квадратных скобках: [до́м], [й'ула́].</li>\n   <li>Согласные бывают твёрдые и мягкие: в слове <span class=\"ex\">лук</span> звук [л] твёрдый, в слове <span class=\"ex\">люк</span> — мягкий, он звучит «тоньше» (подробно — в уроке 3). Мягкость согласного обозначают знаком <b>'</b> справа вверху: [л'], [д'], [н'].</li>\n   <li>Ударение ставят над ударным гласным: [вада́].</li>\n   <li>Буквы е, ё, ю, я, ь, ъ в транскрипции не пишут: вместо них записывают звуки, которые слышатся. Звук, обозначаемый буквой й, пишут [й']; звуки букв ч и щ — [ч'] и [щ'].</li>\n  </ul>\n  <h4>Алфавит</h4>\n  <p><b>Алфавит</b> (азбука) — все буквы языка, расположенные в определённом порядке. В русском алфавите <b>33 буквы</b>: 10 обозначают гласные звуки, 21 — согласные, а две — <b class=\"m\">ъ</b> и <b class=\"m\">ь</b> — звуков не обозначают. Буква <b class=\"m\">й</b> — согласная.</p>\n  {{lab:zvalpha}}\n  <div class=\"tblw\"><table class=\"bktbl\"><thead><tr><th>Группа</th><th>Буквы</th><th>Сколько</th></tr></thead><tbody>\n   <tr><td><b>Гласные</b></td><td class=\"ex\">а, е, ё, и, о, у, ы, э, ю, я</td><td>10</td></tr>\n   <tr><td><b>Согласные</b></td><td class=\"ex\">б, в, г, д, ж, з, й, к, л, м, н, п, р, с, т, ф, х, ц, ч, ш, щ</td><td>21</td></tr>\n   <tr><td><b>Не обозначают звуков</b></td><td class=\"ex\">ъ, ь</td><td>2</td></tr>\n  </tbody></table></div>\n  <p>Буквы бывают <b>строчные</b> (маленькие) и <b>прописные</b> (большие, заглавные). У каждой буквы есть название: <i>бэ</i>, <i>ка</i>, <i>эль</i>, <i>эс</i>, <i>ша</i>. Названия букв нужны, чтобы читать сокращения: МГУ — [эмгэу́].</p>\n  <p><b>Зачем знать порядок букв.</b> По алфавиту расположены слова в словарях, фамилии в журнале, книги в каталоге. Слова сравнивают по первой букве; если она одинакова — по второй, затем по третьей: <span class=\"ex\">волк — ворона — восход</span> (вторые буквы одинаковы, решает третья: л, р, с). Если короткое слово целиком совпадает с началом длинного, оно стоит раньше: <span class=\"ex\">в — весной</span>, <span class=\"ex\">сок — сокол</span>.</p>\n  <p><b>Буква ё.</b> В книгах для взрослых точки над ё часто не ставят. По «Правилам» 2006 года ё пишут обязательно там, где без неё слово можно прочитать неверно (<span class=\"ex\">всё — все</span>), а последовательно — в текстах со знаками ударения, в книгах для маленьких детей и в учебниках для младших школьников и для тех, кто изучает русский язык. В этом учебнике ё пишется везде.</p>\n  <div class=\"bins bnorm\"><div class=\"h\">Частая ошибка</div><p>Путать звук и букву. Неверно: «в слове <i>ёж</i> звук [ё]» — такого звука нет: буква ё здесь обозначает два звука [й'о]. Неверно: «звук мягкий знак» — ь звука не обозначает.</p></div>\n  <div class=\"bins btip\"><div class=\"h\">Интересно</div><p>Букву ё предложила в 1783 году княгиня Е. Р. Дашкова, а распространил её в печати Н. М. Карамзин. Буква й печатается с 1735 года. До 1918 года в алфавите были ещё буквы ять, фита, и десятеричное, ижица: они обозначали те же звуки, что е, ф, и, и были отменены как лишние.</p></div>\n  <div class=\"bins bkey\"><div class=\"h\">Главное</div><p>Звуки слышим и произносим, буквы видим и пишем. В алфавите 33 буквы: 10 гласных, 21 согласная, ъ и ь звуков не обозначают. Звучание записывают транскрипцией: [ ], мягкость — ', ударение — ́.</p></div>","lite":"<h4>Что нужно знать</h4>\n  <p>Глава первая: хватит того, что известно из начальной школы. Ещё два слова пригодятся сразу:</p>\n  <ul class=\"ul\"><li><b>[[slog|Слог]]</b> — кусочек слова, который произносится одним толчком воздуха: <span class=\"ex\">ма-ли-на</span>. Сколько в слове гласных, столько и слогов. Подробно — в главе «Слог и перенос».</li>\n  <li><b>[[udar|Ударение]]</b> — один слог в слове звучит сильнее и дольше: <span class=\"ex\">вода́</span>. Подробно — в уроке 2.</li>\n  <li><b>[[odnokor|Родственные слова]]</b> — похожие слова с близким значением: <span class=\"ex\">вода — во́дный, лес — лесно́й</span>. Подробно — в главе «Морфемика».</li></ul>\n  <h4>Звук и буква</h4>\n  <p><b>Звук</b> мы <b>слышим</b> и произносим. <b>Буква</b> — знак, который мы <b>видим</b> и пишем.</p>\n  <p>Звуков и букв в слове может быть разное число: <span class=\"ex\">ёж</span> — 2 буквы, а звуков 3: [й'о́ш]. <span class=\"ex\">День</span> — 4 буквы, а звуков 3: [д'э́н'] — мягкий знак звука не даёт.</p>\n  <p><b>Как отличить гласный звук от согласного — два шага:</b></p>\n  <ol class=\"ul\"><li>Протянуть звук. Тянется свободно, как в песне ([а-а-а], [о-о-о]) — это <b>гласный</b>.</li>\n  <li>Если при произношении мешают губы, зубы или язык и слышен шум ([п], [с], [ш]) — это <b>согласный</b>.</li></ol>\n  {{lab:zvtape}}\n  <p><b>Как записывают звуки</b> — в квадратных скобках: [до́м]. Мягкость — значок ': [л']. Ударение — значок над гласным: [вада́]. Букв е, ё, ю, я, ь, ъ в скобках нет: пишут только звуки. Звук буквы й записывают [й'].</p>\n  <p><b>Алфавит</b> — 33 буквы по порядку. Из них 10 гласных (<i>а, е, ё, и, о, у, ы, э, ю, я</i>), 21 согласная и 2 буквы без звука: <b class=\"m\">ъ</b> и <b class=\"m\">ь</b>.</p>\n  {{lab:zvalpha}}\n  <p><b>Как расставить слова по алфавиту:</b> сравнить первые буквы; если они одинаковые — вторые, потом третьи: <span class=\"ex\">волк — ворона — восход</span>.</p>\n  <div class=\"bins bkey\"><div class=\"h\">Запомнить</div><p>Звук — слышим, буква — видим. Букв 33. Ъ и ь звуков не обозначают. Звуки пишут в скобках [ ].</p></div>","deep":"<p><b>Звуки в науке.</b> Звуки изучают с трёх сторон: как они образуются (работа губ, языка, голосовых связок), как звучат (сила, высота, длительность) и как различают слова. Последнее важно: <span class=\"ex\">дом — том — ком — сом</span> различаются одним звуком.</p>\n  <p><b>Научная транскрипция</b> точнее школьной. В ней есть знаки для ослабленных безударных гласных — [ъ], [ь], [ʌ], [иэ] (урок 2, «Тонкости»), звук й пишут латинской буквой [j], а звук буквы щ — как долгий мягкий [ш̄']. В школе пишут проще: [й'], [щ'].</p>\n  <p><b>Буквы без звука.</b> Кроме ъ и ь, звука не обозначают «непроизносимые» согласные: <span class=\"ex\">солнце, честный</span> (урок 5).</p>\n  <p><b>Старые названия букв</b>: ъ — «ер», ы — «еры», ь — «ерь», э — «э оборотное».</p>\n  <p><b>Е и ё в словарях.</b> В большинстве словарей е и ё при расстановке слов не различаются: <span class=\"ex\">ёж</span> стоит среди слов на е.</p>","easy":"Звук — то, что слышим. Буква — то, что видим. В слове «ёж» две буквы, а звуков три: ё звучит как два звука.","fix":"Произнести слово медленно, по звукам, и загибать пальцы. Потом сосчитать буквы на письме. Сравнить: в «день» четыре буквы, а пальцев загнули три — мягкий знак не звучит.","hint":"Звуки мы произносим и слышим, буквы видим и пишем. В алфавите 33 буквы, а звуков в речи больше.","adv":"<h4>Звук и фонема: что именно слышит слух</h4>\n<p>Звук речи — физическое явление, и двух совершенно одинаковых звуков не бывает: каждый раз он произносится чуть иначе. Чтобы описывать язык, а не отдельные произнесения, учёные вводят ещё одну единицу — <b>фонему</b> (справка: так называют единицу из вузовской фонологии; в школьном разборе её роль играет слово «звук»). Фонема — кратчайшая единица языка, которая различает звуковые оболочки слов и морфем (справка: [[morfema|морфема]] — значимая часть слова: корень, приставка, суффикс, окончание; подробно — в главе «Морфемика»). В словах <span class=\"ex\">бак, бок, бук</span> различие несут фонемы &lt;а&gt;, &lt;о&gt;, &lt;у&gt;; так определяют фонему в «Современном русском языке» Розенталя, Голуб и Теленковой.</p>\n<p>Фонему нельзя услышать: слышны её варианты (аллофоны), и в разных условиях они звучат по-разному. Звук [а] в слове <span class=\"ex\">мак</span> и звук [а] в слове <span class=\"ex\">мял</span> произносятся неодинаково (после мягкого согласного гласный подвинут вперёд), но слов, которые различались бы только этим, нет, так что это одна фонема. Рабочая проба: подставить звук в одно и то же окружение (<span class=\"ex\">дом — том — ком</span>); если слово меняется, различие фонемное, если слово остаётся тем же, перед нами вариант одной фонемы.</p>\n<h4>Две школы: что считать «одной» фонемой</h4>\n<p>Учение о фонеме восходит к Бодуэну де Куртенэ; у его последователей сложились два подхода — ленинградский (Щерба и ученики) и московский (Аванесов, Реформатский, Кузнецов и другие). Спор идёт о том, по какому признаку звуки слабой позиции относить к фонеме. Ленинградская школа исходит из словоформы (справка: <b>словоформа</b> — слово в одной из своих форм: порог, порогу, пороги) и отождествляет звук с тем, на что он больше всего похож по артикуляции и звучанию. Московская исходит из морфемы: звуки объединяются в одну фонему, если чередуются в одной и той же морфеме, как бы они ни звучали.</p>\n<p>Возьмём слова <span class=\"ex\">порог</span> и <span class=\"ex\">порок</span>: оба звучат [пара́к]. Для ленинградского подхода конечный звук — [к], значит, фонема &lt;к&gt; в обоих словах. Для московского — нет: у слова <span class=\"ex\">порог</span> форма <span class=\"ex\">пороги</span> показывает, что в корне стоит &lt;г&gt;, а у слова <span class=\"ex\">порок</span> форма <span class=\"ex\">пороки</span> — &lt;к&gt;. Звучание одинаково, фонемы разные. Тот же приём — подобрать форму, где звук в сильной позиции, — описывает Адамчик как порядок действий при определении основного варианта фонемы; можно сказать, что школьная проверка по родственному слову по логике совпадает с московским способом. Школьный разбор записывает звуки, а письмо опирается на морфему: это два уровня описания одного слова.</p>\n<h4>Что передаёт письмо: три принципа</h4>\n<p>Слово «принцип» применяют на двух уровнях. Белошапкова в теории письма различает три принципа <i>графики</i> (набор букв и правила их назначения): фонетический (буква означает звук), фонематический (буква означает фонему) и традиционный (буква не связана ни со звуком, ни с фонемой). Она доказывает, что русская графика фонематическая: буква <i>о</i> стоит и в слове <span class=\"ex\">дол</span>, где слышится [о], и в слове <span class=\"ex\">дома́</span> (наречие, [дама́]), где звука [о] нет, а правило «буква передаёт звук» этого не допускает. Розенталь говорит о принципах <i>правописания</i> (выбор написания в конкретном слове): основной — морфологический (морфема пишется одинаково, как бы ни звучала), к нему добавляются фонетические написания (приставки на <i>з</i> перед глухими: <span class=\"ex\">бездушный — бестолковый</span>) и традиционные, исторические (<span class=\"ex\">цирк, жизнь, ширина</span>: когда-то [ж], [ш], [ц] были мягкими, и буква <i>и</i> после них соответствовала произношению).</p>\n<h4>Откуда разрыв между слухом и письмом</h4>\n<p>В Древней Руси письмо было фонетическим: писали так, как говорили. В XII–XVII веках в языке произошли перемены — исчезли редуцированные (справка: так называют краткие гласные, обозначавшиеся буквами <i>ъ</i> и <i>ь</i>), развилось аканье, потерялось различие букв «ять» и <i>е</i>, — а письмо осталось прежним, и написание стало отличаться от произношения. Ломоносов («Российская грамматика», 1755) предлагал разумно сочетать морфологический и фонетический принципы с учётом традиции. Реформа 1917–1918 годов была прежде всего графической: убрали дублетные буквы и твёрдый знак на конце слов. Расхождение слуха и письма — не случайный недостаток, а след истории, и одновременно удобство для читающего. Места, где слышимое и пишущееся расходятся, и составляют <b>орфограммы</b> (справка: [[orfogramma|орфограмма]] — место в слове, где написание выбирают по правилу; подробно — в главах о правописании).</p>"},"2":{"h":"<p>В русском языке <b>шесть гласных звуков</b>: [а], [о], [у], [ы], [э], [и], — а гласных букв <b>десять</b>: а, о, у, ы, э, я, ё, ю, е, и. Букв больше, чем звуков, потому что один и тот же гласный звук может обозначаться двумя буквами:</p>\n  <div class=\"tblw\"><table class=\"bktbl\"><thead><tr><th>Гласный звук</th><th>Буквы</th><th>Примеры</th></tr></thead><tbody>\n   <tr><td>[а]</td><td><b class=\"m\">а</b>, <b class=\"m\">я</b></td><td><span class=\"ex\">мак</span> [ма́к], <span class=\"ex\">мяч</span></td></tr>\n   <tr><td>[о]</td><td><b class=\"m\">о</b>, <b class=\"m\">ё</b></td><td><span class=\"ex\">дом</span> [до́м], <span class=\"ex\">мёд</span></td></tr>\n   <tr><td>[у]</td><td><b class=\"m\">у</b>, <b class=\"m\">ю</b></td><td><span class=\"ex\">лук</span> [лу́к], <span class=\"ex\">люк</span></td></tr>\n   <tr><td>[э]</td><td><b class=\"m\">э</b>, <b class=\"m\">е</b></td><td><span class=\"ex\">эхо</span> [э́ха], <span class=\"ex\">мел</span></td></tr>\n   <tr><td>[ы]</td><td><b class=\"m\">ы</b></td><td><span class=\"ex\">сыр</span> [сы́р]</td></tr>\n   <tr><td>[и]</td><td><b class=\"m\">и</b></td><td><span class=\"ex\">ива</span> [и́ва]</td></tr>\n  </tbody></table></div>\n  <p>Буквы <b class=\"m\">я, ё, ю, е</b> в начале слова обозначают даже два звука — [й'] и гласный: <span class=\"ex\">яма</span> [й'а́ма], <span class=\"ex\">ёж</span> [й'о́ш], <span class=\"ex\">юг</span> [й'у́к], <span class=\"ex\">ель</span> [й'э́л']. А что они сообщают о согласном перед ними (<span class=\"ex\">мак — мяч, лук — люк</span>), — в уроке 4: для этого нужно сначала узнать о согласных звуках (урок 3).</p>\n  <h4>Ударные и безударные</h4>\n  <p><b>Ударение</b> — выделение одного слога в слове большей силой и длительностью голоса. Гласный в этом слоге — <b>ударный</b>, остальные — <b>безударные</b>. Ударение обозначают знаком ́: <span class=\"ex\">доро́га, ма́ма</span>. В русском языке ударение может стоять на любом слоге (<span class=\"ex\">ру́ки, рука́ми</span>) и переходить с одного слога на другой в формах одного слова: <span class=\"ex\">вода́ — во́ды</span>.</p>\n  <p>Ударение различает слова: <span class=\"ex\">за́мок — замо́к</span>, <span class=\"ex\">му́ка — мука́</span>, <span class=\"ex\">о́рган — орга́н</span>.</p>\n  <h4>Безударные гласные звучат иначе</h4>\n  <p>Под ударением гласный звучит ясно — это его <b>сильная позиция</b>. Без ударения гласный ослабевает, и звуки [о], [а], [э] могут звучать не так, как пишется буква:</p>\n  <ul class=\"ul\">\n   <li>на месте буквы <b class=\"m\">о</b> без ударения слышится [а]: <span class=\"ex\">вода</span> [вада́], <span class=\"ex\">сова</span> [сава́], <span class=\"ex\">окно</span> [акно́];</li>\n   <li>на месте букв <b class=\"m\">е</b> и <b class=\"m\">я</b> после согласного (кроме ж, ш, ц — о них в «Тонкостях») без ударения слышится звук, близкий к [и]: <span class=\"ex\">лесной</span> [л'исно́й'], <span class=\"ex\">река</span> [р'ика́], <span class=\"ex\">пятак</span> [п'ита́к]; так же звучит без ударения буква а после ч и щ: <span class=\"ex\">часы</span> [ч'исы́], <span class=\"ex\">щавель</span> [щ'ив'э́л'];</li>\n   <li>звуки [у], [ы], [и] и без ударения звучат так же: <span class=\"ex\">рука</span> [рука́], <span class=\"ex\">дыра</span> [дыра́], <span class=\"ex\">лиса</span> [л'иса́].</li>\n  </ul>\n  {{lab:zvudar}}\n  <p>Что показывает схема «Ударный и безударные» (печатный вариант):</p>\n  <div class=\"tblw\"><table class=\"bktbl\"><thead><tr><th>Слово</th><th>Как звучит</th><th>Ударный гласный</th><th>Безударные: буква → звук</th></tr></thead><tbody>\n   <tr><td class=\"ex\">вода</td><td>[вада́]</td><td>[а]</td><td>о → [а]</td></tr>\n   <tr><td class=\"ex\">молоко</td><td>[малако́]</td><td>последний [о]</td><td>о → [а], о → [а]</td></tr>\n   <tr><td class=\"ex\">голова</td><td>[галава́]</td><td>последний [а]</td><td>о → [а], о → [а]</td></tr>\n   <tr><td class=\"ex\">река</td><td>[р'ика́]</td><td>[а]</td><td>е → [и]</td></tr>\n   <tr><td class=\"ex\">пятак</td><td>[п'ита́к]</td><td>[а]</td><td>я → [и]</td></tr>\n   <tr><td class=\"ex\">лесной</td><td>[л'исно́й']</td><td>[о]</td><td>е → [и]</td></tr>\n   <tr><td class=\"ex\">часы</td><td>[ч'исы́]</td><td>[ы]</td><td>а после ч → [и]</td></tr>\n   <tr><td class=\"ex\">ягода</td><td>[й'а́гада]</td><td>первый [а]</td><td>о → [а], а → [а]</td></tr>\n   <tr><td class=\"ex\">рука</td><td>[рука́]</td><td>[а]</td><td>у → [у] (не меняется)</td></tr>\n   <tr><td class=\"ex\">лиса</td><td>[л'иса́]</td><td>[а]</td><td>и → [и] (не меняется)</td></tr>\n  </tbody></table></div>\n  <p>Чтобы понять, какой гласный «спрятан» в безударном слоге, слово изменяют или подбирают родственное так, чтобы этот гласный оказался под ударением: <span class=\"ex\">вода — во́ды</span>, <span class=\"ex\">река — ре́ки</span>. Как это помогает писать без ошибок, — в главе «Гласные в корне».</p>\n  <p>Буква <b class=\"m\">ё</b> почти всегда стоит под ударением (редкие слова с безударной ё — в «Тонкостях»): <span class=\"ex\">ёлка, мёд, зелёный</span>. Если в родственном слове ударение переходит на другой слог, вместо ё пишется е: <span class=\"ex\">мёд — медовый</span>.</p>\n  <div class=\"bins bnorm\"><div class=\"h\">Частая ошибка</div><p>Считать, что безударный гласный звучит так же, как пишется. В слове <span class=\"ex\">молоко</span> пишутся три буквы о, а слышится [малако́]: ясный [о] — только под ударением.</p></div>\n  <div class=\"bins bkey\"><div class=\"h\">Главное</div><p>Гласных звуков 6, гласных букв 10: звук [а] — буквы а и я, [о] — о и ё, [у] — у и ю, [э] — э и е, [ы] — ы, [и] — и. Ударный гласный слышится ясно; без ударения на месте о звучит [а], на месте е и я после согласных (кроме ж, ш, ц) — [и].</p></div>","lite":"<p><b>Гласных звуков — 6</b>: [а], [о], [у], [ы], [э], [и]. <b>Гласных букв — 10</b>. Букв больше, потому что один звук бывает записан двумя разными буквами:</p>\n  <p><b>[а] — а, я; [о] — о, ё; [у] — у, ю; [э] — э, е.</b> Например: <span class=\"ex\">мак — мяч</span>, <span class=\"ex\">лук — люк</span>. Зачем нужны две буквы для одного звука, — в уроке 4.</p>\n  <p><b>Как найти ударный гласный — два шага:</b></p>\n  <ol class=\"ul\"><li>Произнести слово протяжно, как будто кого-то зовут издалека: <span class=\"ex\">во-да-а-а!</span> Тот слог, который тянется сильнее, — ударный.</li>\n  <li>Проверить: если поставить ударение на другой слог, слово звучит неправильно (<span class=\"ex\">во́да</span> — так не говорят).</li></ol>\n  {{lab:zvudar}}\n  <p><b>Безударный гласный звучит неясно.</b> Пишем <span class=\"ex\">вода</span>, а слышим [вада́]. Пишем <span class=\"ex\">река</span>, а слышим [р'ика́]: е и я без ударения после согласного (кроме ж, ш, ц) звучат как [и] (<span class=\"ex\">пятак</span> [п'ита́к]). Чтобы услышать гласный ясно, слово изменить: <span class=\"ex\">во́ды, ре́ки</span>.</p>\n  <div class=\"bins bkey\"><div class=\"h\">Запомнить</div><p>6 гласных звуков, 10 гласных букв. Ударный гласный слышится ясно. Без ударения о звучит как [а].</p></div>","deep":"<p><b>Научная запись безударных гласных.</b> Учёные различают силу ослабления (о твёрдых и мягких согласных — в уроке 3). В первом слоге перед ударным на месте о и а после твёрдых согласных звучит звук, близкий к [а] (его обозначают [ʌ]): [вʌда́]. В остальных безударных слогах — очень краткий неясный звук [ъ]: <span class=\"ex\">голова</span> [гълʌва́], <span class=\"ex\">молоко</span> [мълʌко́]. После мягких согласных в первом слоге перед ударным — [иэ] (звук [и], близкий к [э]): <span class=\"ex\">весна</span> [в'иэсна́], в остальных — краткий [ь]: так звучит первый гласный в слове <span class=\"ex\">великан</span>. В начале слова на месте о и а в любом безударном слоге — [ʌ]: <span class=\"ex\">окно</span> [ʌкно́], <span class=\"ex\">огород</span> [ʌгʌро́т]. В школьной транскрипции пишут проще: [а] и [и].</p>\n  <p><b>Безударные е и я на конце слова</b> (<span class=\"ex\">поле, тётя, море</span>) произносятся неясно, и их запись в разных пособиях разная. В заданиях этого учебника такие звуки записывать не требуется.</p>\n  <p><b>После ж, ш, ц без ударения</b> на месте е звучит звук, близкий к [ы]: <span class=\"ex\">жена</span> [жына́], <span class=\"ex\">цена</span> [цына́] (в научной записи [ыэ]). В старом московском произношении так же звучала и буква а: <span class=\"ex\">жалеть</span> [жыл'э́т'].</p>\n  <p><b>Ё без ударения</b> бывает в словах, составленных из двух слов: <span class=\"ex\">трёхэтажный, четырёхугольник</span>.</p>\n  <p><b>Побочное ударение.</b> В длинных словах, составленных из двух слов, слышится второе, более слабое ударение: <span class=\"ex\">самолётостроение</span>.</p>\n  <p><b>Ряд и подъём.</b> В научной классификации гласные различают по тому, как движется язык: вперёд или назад (ряд: [и], [э] — передний, [ы], [а] — средний, [о], [у] — задний) и вверх или вниз (подъём: [и], [ы], [у] — верхний, [э], [о] — средний, [а] — нижний).</p>","easy":"Позвать слово издалека: «во-да-а-а!» Тот гласный, который тянется, — ударный. Остальные — безударные, они звучат неясно.","fix":"Произнести слово протяжно, как будто кого-то зовут: «мо-ло-ко-о-о!» Найти ударный гласный. Потом проверить каждый безударный: на месте о слышится [а], на месте е и я — [и], а у, ы, и звучат как пишутся.","hint":"Гласных звуков шесть: [а], [о], [у], [ы], [э], [и], а гласных букв десять. Ударный гласный слышится ясно, безударный — ослабленно.","adv":"<h4>Пять или шесть гласных</h4>\n<p>Школьный курс называет шесть гласных звуков: [а], [о], [у], [ы], [э], [и]. Фонологическое описание, которое излагает Адамчик, говорит о пяти гласных фонемах: &lt;и&gt;, &lt;э&gt;, &lt;о&gt;, &lt;а&gt;, &lt;у&gt;; звук [ы] в нём — вариант фонемы &lt;и&gt;. Доводов три. Первый: между [и] и [ы] нет иного различия, кроме зоны образования (передняя или непередняя), а оно зависит от предшествующего согласного. Второй: они не встречаются в одной и той же позиции — [и] стоит после мягкого согласного, в начале слова и после гласной, [ы] — только после твёрдого, так что противопоставить их в одной позиции нельзя. Третий: если слово начинается с [и], а перед ним оказывается твёрдый согласный соседнего слова, то [и] заменяется на [ы]: <span class=\"ex\">Иван</span> — <span class=\"ex\">с Иваном</span> [сыва́нам], <span class=\"ex\">игра</span> — <span class=\"ex\">в игре</span> [выгр'э́].</p>\n<p>Пара <span class=\"ex\">был — бил</span> выглядит как опровержение: слова различаются гласными. Но различие создаёт согласный: в слове <span class=\"ex\">бил</span> он мягкий, в слове <span class=\"ex\">был</span> — твёрдый, а гласный следует за ним автоматически. Значит, пять и шесть — не ошибка одного из подходов, а разный уровень описания: слух отличает [ы] от [и], а система языка не использует это различие для смыслоразличения. Школьный курс остаётся на уровне звуков, потому что ученику нужно научиться слышать и записывать то, что слышно.</p>\n<h4>Слабая позиция гласных: нейтрализация</h4>\n<p>Сильная позиция гласных — под ударением: только там различаются все пять фонем. В безударных слогах некоторые фонемы совпадают в звучании. Такое совпадение называют <b>нейтрализацией</b>. Слова <span class=\"ex\">валы</span> (множественное число от <span class=\"ex\">вал</span>) и <span class=\"ex\">волы</span> произносятся одинаково: [валы́]. Для московской школы это разные фонемы: в первом слове &lt;а&gt; (проверка: <span class=\"ex\">вал</span>), во втором &lt;о&gt; (проверка: <span class=\"ex\">вол</span>); для ленинградской — одна слабая гласная фонема, потому что звучат они одинаково. Письмо идёт за морфемой: <span class=\"ex\">валы</span> и <span class=\"ex\">волы</span> пишутся по-разному, и читатель сразу различает два слова.</p>\n<h4>Аканье, оканье, иканье, эканье</h4>\n<p>В русском литературном языке в безударных слогах нейтрализуются фонемы &lt;а&gt; и &lt;о&gt;: это <b>аканье</b>. Различение их — <b>оканье</b>; для литературного произношения оно не характерно, но свойственно многим говорам (справка: [[dialekt|диалект]] — разновидность языка, на которой говорят в определённой местности). Белошапкова описывает и вторую пару, касающуюся слога перед ударным после мягкого согласного. В «старшей» норме московского произношения различаются фонема &lt;и&gt; и фонемы &lt;а&gt;, &lt;о&gt;, &lt;э&gt; — это <b>эканье</b>. В «младшей» норме различия нет: во всех таких слогах произносится один и тот же звук — <b>иканье</b>. Школьная транскрипция [р'ика́], [п'ита́к] и есть иканье, то есть младшая норма. Следствие: слова <span class=\"ex\">леса́</span> и <span class=\"ex\">лиса́</span>, <span class=\"ex\">в лесу́</span> и <span class=\"ex\">в лису́</span> звучат одинаково — [л'иса́], [вл'ису́].</p>\n<p>Переход от старшей нормы к младшей Белошапкова описывает как переход к меньшей различительной силе гласных и связывает его с общей закономерностью, которую открыл Бодуэн де Куртенэ: на протяжении веков способность гласных различать слова уменьшается, а способность согласных — возрастает. Для письма из этого следует вот что: там, где слух перестаёт различать гласные, различие сохраняет написание, и слова <span class=\"ex\">леса</span> и <span class=\"ex\">лиса</span> читатель не спутает, хотя на слух они одинаковы.</p>\n<h4>Метод: как узнать «спрятанный» гласный</h4>\n<p>Приём «изменить слово так, чтобы гласный оказался под ударением» — не школьная уловка, а определение фонемы по сильной позиции. Он работает, пока слово родное и связь с родственными словами жива; если связь потеряна (слово заимствовано, или форма с ударением на нужном слоге отсутствует), приём не помогает, и написание приходится запоминать — об этом речь в главе «Гласные в корне».</p>"}},"terms":{"slog":{"t":"Слог","d":"Звук или несколько звуков, которые произносятся одним толчком воздуха. Сколько в слове гласных, столько и слогов.","ch":"slog"},"udar":{"t":"Ударение","d":"Выделение одного слога в слове силой и длительностью голоса: ударный гласный звучит дольше и чётче остальных. В русском языке ударение может стоять на любом слоге и переходить с одного слога на другой в формах одного слова.","ch":"udar"},"odnokor":{"t":"Однокоренные слова","d":"Слова с одним и тем же корнем и близким значением.","ch":"sostav"},"morfema":{"t":"Морфема","d":"Самая маленькая значимая часть слова: приставка, корень, суффикс, окончание, постфикс.","ch":"sostav"},"orfogramma":{"t":"Орфограмма","d":"Место в слове, где можно ошибиться и где написание выбирают по правилу.","ch":"koren"},"dialekt":{"t":"Диалектизм","d":"Слово местного говора (диалекта), которое употребляют жители одной местности. В словаре — помета «обл.».","ch":"leks"}},"classic":[{"n":1,"l":1,"st":1,"task":"Выписать из слов все гласные буквы, затем все согласные (каждую букву — один раз). Отдельно выписать буквы, которые не обозначают звуков. Сколько разных гласных букв встретилось? Какой гласной буквы алфавита в этих словах нет?","obr":"Каша, щит. → Гласные: а, и. Согласные: к, ш, щ, т.","body":"Подъезд, вьюга, щенок, цапля, ёжик, хвойный, объявление, фильм, эхо, юбка."},{"n":8,"l":1,"st":1,"task":"Слова «продиктованы» названиями букв. Записать их буквами. Затем сравнить: сколько названий букв в слове ёлка и сколько звуков в его произношении [й'о́лка].","obr":"ка-о-тэ → кот.","body":"1) бэ-у-ка-вэ-а; 2) зэ-вэ-у-ка; 3) эм-и-эр; 4) ща-у-ка-а; 5) цэ-и-эр-ка; 6) ё-эль-ка-а; 7) ха-эль-е-бэ; 8) эс-е-эм-мягкий знак-я; 9) о-бэ-твёрдый знак-ё-эм; 10) ю-эль-а; 11) жэ-у-ка; 12) ша-а-эр-ы."},{"n":2,"l":1,"st":2,"task":"Расположить слова в алфавитном порядке. В первой группе сравнивать первые буквы, во второй — вторые и третьи. В третьей группе составить список класса, как в журнале.","obr":"Дом, арбуз, вишня → арбуз, вишня, дом. Сок, сад → сад, сок (первые буквы одинаковы, вторые: а раньше о).","body":"1) Кит, жук, яма, бор, чай, ёрш, ухо, гусь, эхо, цапля.<br>2) Пенал, парта, полка, пальто, пуговица, перо, пила.<br>3) Соколова, Карпов, Савин, Сергеев, Каримов, Седова, Смирнов, Корнилова, Субботин, Самойлова, Кузнецов, Сидоров, Ковалёва, Семёнова."},{"n":3,"l":1,"st":2,"task":"Ученик сделал записи о звуках и буквах. Найти ошибки и записать каждое утверждение верно. Одно утверждение верное — какое?","obr":"Утверждение «В слове день мягкий знак — звук» неверное: ь звука не обозначает; в слове 4 буквы и 3 звука [д'э́н'].","body":"1. Ёж начинается со звука [ё]. 2. В слове конь последний звук — мягкий знак. 3. В слове шар три буквы и три звука. 4. В слове мёд гласный звук [ё]. 5. Юла начинается со звука [ю]. 6. В русском алфавите 33 буквы, и звуков в русской речи тоже ровно 33 — по одному на каждую букву. 7. Й — гласная буква. 8. Последний звук в слове дуб — [б]."},{"n":4,"l":1,"st":2,"task":"1) Соединить каждое слово с его транскрипцией. 2) Найти слова, в которых последняя буква и последний звук не совпадают. 3) Объяснить, почему в транскрипции нет букв е, ё, ю, я и ь.","obr":"кот — [ко́т]: буквы и звуки совпадают.","body":"Слова: дом, юг, сад, мел, мяч, ёж, конь, нос, нёс, лук, люк, лес.<br>Транскрипции: [н'о́с], [ко́н'], [са́т], [й'у́к], [м'а́ч'], [лу́к], [до́м], [л'э́с], [й'о́ш], [но́с], [м'э́л], [л'у́к]."},{"n":6,"l":1,"st":2,"task":"Прочитать строки Ф. И. Тютчева. Выписать все слова (каждое один раз) и расположить их в алфавитном порядке.","obr":"Вот север, тучи нагоняя… → вот, нагоняя, север, тучи.","body":"Ещё в полях белеет снег, / А воды уж весной шумят — / Бегут и будят сонный брег, / Бегут и блещут и гласят… (Ф. И. Тютчев, «Весенние воды»)<br>Пояснения: брег — берег; гласят — громко возвещают."},{"n":9,"l":1,"st":2,"task":"Прочитать пары слов: сначала с е, потом с ё. Объяснить, чем различаются слова по смыслу. С каждым словом составить короткое предложение. Объяснить, зачем в таких словах нужно ставить точки над ё.","obr":"Мел — мёл: Учитель взял мел. — Дворник мёл двор.","body":"Все — всё; небо — нёбо; осел — осёл; узнаем — узнаём; совершенный — совершённый."},{"n":11,"l":1,"st":2,"task":"Подобрать и записать по три слова, в которых: 1) всего один звук, и он гласный; 2) в начале три или больше согласных букв подряд; 3) две гласные буквы стоят рядом; 4) не меньше двух гласных, и все гласные буквы одинаковые. Подчеркнуть гласные буквы. В списке-подсказке есть слова, которые не подходят ни в одну группу: найти их.","obr":"4) Сала́т — а, а.","body":"Можно использовать: страна, поэт, барабан, и, сплав, ель, аист, колокол, а, встреча, мир, пианино, молоко, у, дуб, взгляд."},{"n":74,"l":1,"st":2,"task":"Прочитать сокращения вслух. Распределить их на две группы: 1) читаются по названиям букв; 2) читаются как обычное слово, по звукам. Записать, как читается каждое сокращение.","obr":"МГУ — по названиям букв: эм-гэ-у; ТЮЗ — как слово: [т'у́с].","body":"РЖД (Российские железные дороги), ДНК, ГЭС (гидроэлектростанция), ЖКХ, ГИБДД, МХАТ (Московский Художественный театр), ЦСКА, ОМОН, МЧС, вуз (высшее учебное заведение)."},{"n":75,"l":1,"st":2,"task":"Расположить названия городов и рек России в алфавитном порядке. Подчеркнуть букву, по которой решался порядок в каждой соседней паре.","obr":"Омск, Орёл → Омск, Орёл (вторые буквы: м раньше р).","body":"Волга, Вологда, Владимир, Воронеж, Вятка, Выборг, Волхов, Великий Новгород, Вязьма, Владивосток."},{"n":5,"l":1,"st":3,"task":"Изменить в каждом слове один звук (не букву!) так, чтобы получилось новое слово. Записать по два новых слова. Найти «ловушку»: пару слов, где меняется буква, а звучание остаётся прежним; и пару, где меняются сразу два звука. (Вспомнить: дуб звучит [ду́п] — на конце слышится [п].)","obr":"Дом — том, дым (заменён звук [д] на [т]; [о] на [ы]).","body":"Сок, мак, лук, рот, нос, пил, шар, кит, мир, бок."},{"n":7,"l":1,"st":3,"task":"Прочитать строки Ф. И. Тютчева вслух. 1) Выписать слова, в которых рядом стоят согласные г и р. 2) Выписать остальные слова со звуком [р] или [р']. 3) Объяснить, какое явление природы помогают «услышать» эти звуки.","obr":"Гром гремит: в обоих словах рядом стоят согласные г и р.","body":"Люблю грозу в начале мая, / Когда весенний, первый гром, / Как бы резвяся и играя, / Грохочет в небе голубом. / Гремят раскаты молодые… (Ф. И. Тютчев, «Весенняя гроза»)<br>Пояснения: резвяся — резвясь, весело играя."},{"n":76,"l":1,"st":3,"task":"Прочитать строфу. 1) Выписать слова с буквой ё. Объяснить, как можно было бы прочитать каждое из них без точек над ё и в каких из них получилось бы другое слово. 2) Найти слова с буквами й и ь. 3) Сколько в строфе слов, которые начинаются с гласной буквы? Назвать их.","obr":"Мёд — без точек «мед»: прочитать можно и правильно, но точки помогают не ошибиться.","body":"Снег выпал только в январе / На третье в ночь. Проснувшись рано, / В окно увидела Татьяна / Поутру побелевший двор, / Куртины, кровли и забор, / На стёклах лёгкие узоры… (А. С. Пушкин, «Евгений Онегин»)<br>Пояснения: куртины — клумбы, грядки с цветами; кровли — крыши."},{"n":77,"l":1,"st":4,"task":"Лингвистическая задача. В древней славянской азбуке у букв были названия-слова: а — «аз», б — «буки», в — «веди», г — «глаголь», д — «добро». В греческом алфавите первые буквы назывались «альфа» и «бета» (в старом произношении — «вита»). 1) Объяснить, как образованы слова азбука и алфавит. 2) Почему «азбука» и «алфавит» означают одно и то же? 3) Придумать по тому же способу название русского алфавита по первым двум буквам нынешних названий (а, бэ) и объяснить, почему оно не прижилось бы.","obr":"","body":"Азбука, алфавит. Нынешние названия первых букв: а, бэ, вэ, гэ, дэ."},{"n":12,"l":2,"st":1,"task":"Распределить слова в шесть столбиков по ударному гласному звуку: [а], [о], [у], [э], [ы], [и]. Подчеркнуть букву, которой обозначен этот звук. Какие гласные звуки в этих словах обозначены двумя разными буквами? Назвать эти пары букв.","obr":"Мак, мяч → [а]: мак (а), мяч (я).","body":"Сад, пять, нос, лёд, суп, юг, мэр, тень, дым, кит, шар, ряд, кот, клён, гусь, ключ."},{"n":13,"l":2,"st":2,"task":"Переписать слова, поставить ударение. Подчеркнуть безударные гласные. Распределить слова по месту ударения: на первом, втором, третьем слоге.","obr":"Доро́га — ударение на втором слоге; безударные: о (первый слог), а (третий).","body":"Дорога, малина, облако, капуста, огурец, молоко, радуга, берёза, карандаш, тетрадь, машина, комната, скворец, азбука, сорока, бабочка, ягода."},{"n":14,"l":2,"st":2,"task":"Записать, какой звук слышится на месте безударной гласной буквы. Изменить слово или подобрать родственное так, чтобы этот гласный оказался под ударением. Подчеркнуть слова, где безударный гласный звучит так же, как пишется.","obr":"Вода — [вада́]: на месте о слышится [а]; во́ды.","body":"Вода, трава, сова, окно, гора, свеча, тяжёлый, сестра, рука, лиса, дыра, лесной."},{"n":15,"l":2,"st":2,"task":"Прочитать пары слов. Поставить ударение так, чтобы слова различались по смыслу. С каждым словом составить короткое предложение.","obr":"За́мок — замо́к: На холме стоит старинный за́мок. — Дверной замо́к сломался.","body":"Замок — замок, мука — мука, орган — орган, атлас — атлас, белки — белки, полки — полки, хлопок — хлопок."},{"n":17,"l":2,"st":2,"task":"Распределить слова по числу слогов (1, 2, 3, 4). Помнить: слогов столько, сколько гласных звуков. Поставить ударение.","obr":"Ко́т — 1 слог; сова́ — 2 слога.","body":"Кот, ёж, сова, кошка, яблоко, черепаха, ученик, огурец, юла, мост, муравей, телевизор, дом, аист, поэт, пианино, крокодил."},{"n":78,"l":2,"st":2,"task":"Изменить слово так, чтобы ударение перешло на другой слог. Записать, какой гласный стал ударным и как он звучит теперь. Найти два слова, в которых безударный гласный звучал так же, как ударный.","obr":"Стена — сте́ны: под ударением [э], без ударения было [и].","body":"Стена, зима, сосна, коза, игла, пчела, слеза, гроза, доска, звезда."},{"n":16,"l":2,"st":3,"task":"Прочитать строфу. Выписать слова, в которых без ударения пишутся буквы о, е, я. Указать, какой звук слышится на их месте. Где можно, подобрать форму или родственное слово с ударением на этом слоге; где нельзя — так и записать.","obr":"Вода — на месте о [а]; во́ды.","body":"Они гласят во все концы: / «Весна идёт, весна идёт! / Мы молодой Весны гонцы, / Она нас выслала вперёд!» (Ф. И. Тютчев, «Весенние воды»)<br>Пояснения: гласят — громко возвещают; гонцы — посланники с вестью."},{"n":19,"l":2,"st":3,"task":"Буква ё почти всегда стоит под ударением. 1) К каждому слову подобрать родственное слово или форму, в которых ударение падает на другой слог. Что происходит с буквой ё? 2) Сравнить: ёлка — ёлочка, ёж — ёжик. Почему здесь ё остаётся?","obr":"Мёд — медо́вый: ударение ушло, вместо ё пишется е.","body":"Мёд, лёд, ёж, звёзды, сёстры, тёмный, зелёный, клён, ёлка, чёрный."},{"n":20,"l":2,"st":3,"task":"Прочитать строфу М. Ю. Лермонтова. 1) Переписать, поставить ударение во всех словах из двух и более слогов. 2) Выписать слова, в которых безударная буква о звучит как [а] (последние слоги слов одинокой и далёкой не рассматривать). 3) Выписать слова из двух и более слогов с ударением на последнем слоге.","obr":"Тума́не — ударение на втором слоге; безударные у и е.","body":"Белеет парус одинокой / В тумане моря голубом!.. / Что ищет он в стране далёкой? / Что кинул он в краю родном?.. (М. Ю. Лермонтов, «Парус»)<br>Пояснения: одинокой — старая форма, то же, что «одинокий»."},{"n":21,"l":2,"st":3,"task":"Заменить в каждом слове ударный гласный звук другим так, чтобы получилось новое слово (где можно — два новых слова). Записать транскрипцию исходного и новых слов с ударением. Какие из шести гласных звуков встретились в записях, а какие — ни разу?","obr":"Дом [до́м] → дым [ды́м].","body":"Сыр, сок, бок, был, рак, сом, лук, нос, тот, пол."},{"n":79,"l":2,"st":3,"task":"Прочитать строки. 1) Поставить ударение во всех словах из двух и более слогов. 2) В словах гонимы, окрестных, снега, потопленные указать, какой звук слышится на месте безударной гласной буквы о или е, и подобрать форму с ударением на этом слоге, где это возможно.","obr":"Вода́ — на месте о [а]; во́ды.","body":"Гонимы вешними лучами, / С окрестных гор уже снега / Сбежали мутными ручьями / На потопленные луга. (А. С. Пушкин, «Евгений Онегин»)<br>Пояснения: вешний — весенний; окрестный — находящийся вокруг; потопленные — залитые водой."},{"n":81,"l":2,"st":3,"task":"Прочитать предложение И. С. Тургенева (слова по-прежнему и чего-то не рассматривать). 1) Выписать слова, в которых есть безударная буква е, и указать, какой звук слышится на её месте. 2) Выписать слова, в которых буква е стоит под ударением. 3) Выписать слова с ударением на первом слоге (слова из одного слога не брать).","obr":"Река — безударная е звучит [и]; ре́ки — под ударением [э].","body":"Широкий лес зеленел по-прежнему, — и только местами сквозь частую сеть ветвей виднелись, таяли клочки чего-то белого. (И. С. Тургенев, «Стихотворения в прозе»)<br>Пояснения: по-прежнему — как и раньше."},{"n":18,"l":2,"st":4,"task":"Слова в каждой паре звучат одинаково, а пишутся по-разному: они различаются одной буквой — безударной гласной. Найти эту гласную, записать, какой звук слышится на её месте. Объяснить, почему слова звучат одинаково. Подобрать к каждому слову слово, в котором этот гласный под ударением.","obr":"Лиса — леса: слова различаются буквами и — е; на их месте в обоих словах слышится [и]: [л'иса́]. Проверка: ли́сы — ле́с.","body":"Пары слов:<br>Примерять (платье) — примирять (друзей).<br>Полоскать (бельё) — поласкать (котёнка).<br>Залезать (на дерево) — зализать (рану).<br>(Флаг) развевается — (ребёнок) развивается.<br>Волы (пашут поле) — валы (земляные насыпи)."},{"n":80,"l":2,"st":4,"task":"В каждом ряду найти слово, в котором первый безударный гласный звучит иначе, чем в остальных. Записать звук на месте первой гласной буквы в каждом слове. Сначала найти ударение!","obr":"","body":"1) Коза, совок, орех, пустой. 2) Стена, пятачок, вода, телёнок, земля, сверчок. 3) Частушка, шалун, часовой. 4) Ребята, седой, весло, ручей, петух. 5) Холмы, ковёр, цыплята."},{"n":22,"l":2,"st":5,"task":"Тонкость. Сравнить школьную и научную записи. Объяснить, чем они различаются и в каком безударном слоге гласный звучит слабее. По образцу научной записи записать слова дорога, борода.","obr":"","body":"Молоко [малако́] — [мълʌко́]; голова [галава́] — [гълʌва́]; звезда [зв'изда́] — [зв'иэзда́]; пятачок [п'итач'о́к] — [п'ьтʌч'о́к].<br>Пояснения: [ʌ] — звук, близкий к [а]; [ъ] — очень краткий неясный гласный после твёрдых; [иэ] — звук [и] с оттенком [э]; [ь] — очень краткий неясный гласный после мягких."}],"bank":[{"id":"z0","w":"Какая буква стоит в алфавите перед «ы»?","a":"ъ","why":"…ш, щ, ъ, ы, ь, э… Перед ы — твёрдый знак, после ы — мягкий.","l":1,"opts":["ъ","ь","щ"],"q":"Алфавит"},{"id":"z1","w":"Какая буква стоит в алфавите сразу после «е»?","a":"ё","why":"…д, е, ё, ж…","l":1,"opts":["ё","ж","з"],"q":"Алфавит"},{"id":"z2","w":"Какое слово стоит в словаре первым?","a":"малыш","why":"Ма- раньше ме-, мо-, му-.","l":1,"opts":["малыш","мел","мост","мука"],"q":"Алфавит"},{"id":"z3","w":"Какое из этих слов в словаре окажется раньше остальных?","a":"крот","why":"Первые две буквы одинаковы (кр-), третьи: о раньше у и ы.","l":1,"opts":["крот","крыша","круг","крыло"],"q":"Алфавит"},{"id":"z4","w":"Какое слово нужно записать первым, если расставлять слова по алфавиту?","a":"бег","why":"Бег — начало слова «бегун»: короткое слово стоит раньше.","l":1,"opts":["бегун","бег","берег","белка"],"q":"Алфавит"},{"id":"z5","w":"Какое слово в словаре стоит дальше всех?","a":"шуба","why":"Ш-у позже ш-и, ш-к, ш-а.","l":1,"opts":["шуба","школа","шина","шапка"],"q":"Алфавит"},{"id":"z6","w":"Как читается сокращение МЧС?","a":"эм-че-эс","why":"Сокращение читают по названиям букв: эм, че, эс.","l":1,"opts":["эм-че-эс","мэ-че-эс","м-ч-с"],"q":"Названия букв"},{"id":"z7","w":"Как читается сокращение ПДД?","a":"пэ-дэ-дэ","why":"Названия букв: пэ, дэ, дэ.","l":1,"opts":["пэ-дэ-дэ","пе-де-де","п-д-д"],"q":"Названия букв"},{"id":"z8","w":"Какой первый звук в слове «юла»?","a":"[й']","why":"Ю в начале слова обозначает два звука: [й'у].","l":1,"opts":["[й']","[у]","[ю]"],"q":"Звук и буква"},{"id":"z9","w":"Сколько звуков в слове «шар»?","a":"три","why":"[ша́р]: каждая буква — один звук.","l":1,"opts":["три","два","четыре"],"q":"Звук и буква"},{"id":"z10","w":"Что обозначает ь в слове «пень»?","a":"звука не обозначает","why":"Ь — буква без звука: [п'э́н'].","l":1,"opts":["звука не обозначает","звук [ь]","мягкий звук [н]"],"q":"Звук и буква"},{"id":"z11","w":"Какая запись — транскрипция?","a":"[до́м]","why":"Звуки пишут в квадратных скобках, с ударением.","l":1,"opts":["[до́м]","(дом)","«дом»"],"q":"Транскрипция"},{"id":"z12","w":"Какой звук гласный?","a":"[о]","why":"[о] тянется свободно; [й'] и [р] — согласные.","l":1,"opts":["[о]","[й']","[р]"],"q":"Звук и буква"},{"id":"z13","w":"Какой звук согласный?","a":"[й']","why":"Й — согласная буква, звук [й'] — согласный.","l":1,"opts":["[й']","[и]","[ы]"],"q":"Звук и буква"},{"id":"z14","w":"ласточка","a":"на первый","why":"ла́сточка","l":2,"opts":["на первый","на второй","на третий","на четвёртый"],"q":"Ударение"},{"id":"z15","w":"огород","a":"на третий","why":"огоро́д","l":2,"opts":["на первый","на второй","на третий","на четвёртый"],"q":"Ударение"},{"id":"z16","w":"ромашка","a":"на второй","why":"рома́шка","l":2,"opts":["на первый","на второй","на третий","на четвёртый"],"q":"Ударение"},{"id":"z17","w":"пуговица","a":"на первый","why":"пу́говица","l":2,"opts":["на первый","на второй","на третий","на четвёртый"],"q":"Ударение"},{"id":"z18","w":"молоток","a":"на третий","why":"молото́к","l":2,"opts":["на первый","на второй","на третий","на четвёртый"],"q":"Ударение"},{"id":"z19","w":"велосипед","a":"на четвёртый","why":"велосипе́д","l":2,"opts":["на первый","на второй","на третий","на четвёртый"],"q":"Ударение"},{"id":"z20","w":"дорожка — первая буква о","a":"[а]","why":"доро́жка: первый слог безударный.","l":2,"opts":["[а]","[о]","[у]"],"q":"Какой звук"},{"id":"z21","w":"домик — буква о","a":"[о]","why":"до́мик: о под ударением звучит ясно.","l":2,"opts":["[о]","[а]","[у]"],"q":"Какой звук"},{"id":"z22","w":"холодный — первая буква о","a":"[а]","why":"холо́дный: первый слог безударный.","l":2,"opts":["[а]","[о]","[ы]"],"q":"Какой звук"},{"id":"z23","w":"холод — первая буква о","a":"[о]","why":"хо́лод: первый слог ударный.","l":2,"opts":["[о]","[а]","[ы]"],"q":"Какой звук"},{"id":"z24","w":"лесник — буква е","a":"[и]","why":"лесни́к: е без ударения после согласного — [и].","l":2,"opts":["[и]","[э]","[ы]"],"q":"Какой звук"},{"id":"z25","w":"берег — первая буква е","a":"[э]","why":"бе́рег: е под ударением — [э].","l":2,"opts":["[э]","[и]","[ы]"],"q":"Какой звук"},{"id":"z26","w":"часы — буква а","a":"[и]","why":"часы́: после ч без ударения на месте а — [и].","l":2,"opts":["[и]","[а]","[ы]"],"q":"Какой звук"},{"id":"z27","w":"ряды — буква я","a":"[и]","why":"ряды́: я без ударения после согласного — [и].","l":2,"opts":["[и]","[а]","[э]"],"q":"Какой звук"},{"id":"z28","w":"мясо — буква я","a":"[а]","why":"мя́со: я под ударением — [а].","l":2,"opts":["[а]","[и]","[э]"],"q":"Какой звук"}],"tests":[{"l":1,"k":"one","q":["Какое утверждение об алфавите верно?","Выбрать верное утверждение."],"items":[{"o":["33 буквы: 10 гласных, 21 согласная, ъ и ь","33 буквы: 6 гласных, 27 согласных","36 букв: 10 гласных, 26 согласных","33 буквы: 10 гласных, 23 согласных"],"a":"33 буквы: 10 гласных, 21 согласная, ъ и ь","why":"Ъ и ь звуков не обозначают; й — согласная."},{"o":["Звуки слышим, буквы видим","Звуки видим, буквы слышим","Ь обозначает мягкий звук","Й — гласная буква"],"a":"Звуки слышим, буквы видим","why":"Звуки произносим и слышим, буквы пишем и видим."},{"o":["Буква й обозначает согласный звук","Буква й обозначает гласный звук","Буква ъ обозначает звук [й']","Буква й не входит в алфавит"],"a":"Буква й обозначает согласный звук","why":"Й — согласная буква, она обозначает звук [й']."},{"o":["Ъ и ь звуков не обозначают","Ъ обозначает твёрдый согласный звук","Ь обозначает звук [й']","Ъ и ь — гласные буквы"],"a":"Ъ и ь звуков не обозначают","why":"Ъ и ь — буквы без звука."},{"o":["В алфавите 10 гласных букв","В алфавите 6 гласных букв","В алфавите 21 гласная буква","В алфавите 12 гласных букв"],"a":"В алфавите 10 гласных букв","why":"А, о, у, ы, э, я, ё, ю, е, и; гласных звуков — 6."},{"o":["Последняя буква алфавита — я","Последняя буква алфавита — ь","Последняя буква алфавита — э","Последняя буква алфавита — ю"],"a":"Последняя буква алфавита — я","why":"Алфавит кончается так: …ь, э, ю, я."},{"o":["Буква ё стоит в алфавите сразу после е","Буква ё стоит в самом конце алфавита","Буква ё стоит после я","Буквы ё в алфавите нет"],"a":"Буква ё стоит в алфавите сразу после е","why":"А, б, в, г, д, е, ё, ж…"},{"o":["Транскрипцию записывают в квадратных скобках","Транскрипцию записывают в кавычках","Транскрипцию записывают в круглых скобках","Транскрипцию записывают заглавными буквами"],"a":"Транскрипцию записывают в квадратных скобках","why":"Например: [ду́п]."}]},{"l":1,"k":"one","q":["Какое слово стоит в словаре первым?","Какое из слов идёт первым по алфавиту?"],"items":[{"o":["пчела","поле","пила","перо"],"a":"перо","why":"Вторые буквы: е, и, о, ч."},{"o":["стол","сталь","стул","стена"],"a":"сталь","why":"Первые две буквы одинаковы (ст), третьи: а, е, о, у."},{"o":["лиса","лист","лето","лес"],"a":"лес","why":"Ле- раньше ли-; ле-с раньше ле-т."},{"o":["горох","гроза","город","гора"],"a":"гора","why":"Гор-а раньше гор-о; гр- позже го-."},{"o":["кот","котёнок","котик","котлета"],"a":"кот","why":"Короткое слово, которое совпадает с началом длинных, стоит раньше."},{"o":["бусы","бочка","бетон","банан"],"a":"банан","why":"Вторые буквы: а, е, о, у."},{"o":["дятел","дым","дача","дубрава"],"a":"дача","why":"Вторые буквы: а, у, ы, я."},{"o":["карта","каша","кабан","калач"],"a":"кабан","why":"Первые две буквы одинаковы (ка), третьи: б, л, р, ш."}]},{"l":1,"k":"type","q":["Какая буква стоит в алфавите между буквами {w}? Вписать её.","Вписать пропущенную букву алфавита: {w}."],"items":[["к … м","л","к, л, м"],["с … у","т","с, т, у"],["ш … ъ","щ","ш, щ, ъ"],["ё … з","ж","ё, ж, з"],["х … ч","ц","х, ц, ч"],["ы … э","ь","ы, ь, э"],["и … к","й","и, й, к"],["э … я","ю","э, ю, я"]]},{"l":1,"k":"sort","q":["Разложить буквы по группам.","Распределить буквы: гласные, согласные, не обозначающие звука."],"cats":["гласная","согласная","без звука"],"n":6,"items":[["а","гласная"],["й","согласная"],["ъ","без звука"],["ю","гласная"],["щ","согласная"],["ь","без звука"],["ы","гласная"],["ц","согласная"],["э","гласная"],["х","согласная"],["ё","гласная"]]},{"l":1,"k":"one","q":["Как читается сокращение {w}?","Сокращение {w} читают по названиям букв. Как?"],"items":[{"w":"МГУ","o":["эм-гэ-у","мэ-гэ-у","м-г-у"],"a":"эм-гэ-у","why":"Эм, гэ, у."},{"w":"СНГ","o":["эс-эн-гэ","сэ-нэ-гэ","эс-эн-ге"],"a":"эс-эн-гэ","why":"Эс, эн, гэ."},{"w":"ГТО","o":["гэ-тэ-о","ге-те-о","г-т-о"],"a":"гэ-тэ-о","why":"Гэ, тэ, о."},{"w":"ЖКХ","o":["жэ-ка-ха","жэ-кэ-хэ","ж-к-х"],"a":"жэ-ка-ха","why":"Жэ, ка, ха."},{"w":"РФ","o":["эр-эф","рэ-фэ","р-ф"],"a":"эр-эф","why":"Эр, эф."},{"w":"ВДВ","o":["вэ-дэ-вэ","вы-ды-вы","в-д-в"],"a":"вэ-дэ-вэ","why":"Вэ, дэ, вэ."},{"w":"ОБЖ","o":["о-бэ-жэ","о-бы-жы","о-б-ж"],"a":"о-бэ-жэ","why":"О, бэ, жэ."}]},{"l":1,"k":"many","q":["Отметить все согласные буквы.","Выбрать все буквы, которые обозначают согласные звуки."],"items":[{"o":["й","ш","ы","э","ц","ю"],"a":["й","ш","ц"],"why":"Й — согласная буква; ы, э, ю — гласные."},{"o":["х","ь","щ","я","ч","и"],"a":["х","щ","ч"],"why":"Ь звука не обозначает; я, и — гласные."},{"o":["б","ъ","ё","ф","е","ж"],"a":["б","ф","ж"],"why":"Ъ звука не обозначает; ё, е — гласные."},{"o":["д","е","ъ","т","у","м"],"a":["д","т","м"],"why":"Е, у — гласные; ъ звука не обозначает."},{"o":["ы","р","ь","с","ё","в"],"a":["р","с","в"],"why":"Ы, ё — гласные; ь звука не обозначает."},{"o":["з","а","ц","ю","п","и"],"a":["з","ц","п"],"why":"А, ю, и — гласные."}]},{"l":1,"k":"one","q":["Как в транскрипции записывают {w}?","Транскрипция: как записывают {w}?"],"items":[{"w":"мягкость согласного","o":["знаком ' справа от звука","буквой ь после звука","буквой я после звука","чертой над звуком"],"a":"знаком ' справа от звука","why":"Мягкость — апостроф: [д'], [н']; ь в транскрипции не пишется."},{"w":"ударение","o":["знаком ́ над ударным гласным","заглавной буквой","подчёркиванием слога","никак не обозначают"],"a":"знаком ́ над ударным гласным","why":"Ударение ставят над ударным гласным: [вада́]."},{"w":"звучание слова","o":["в квадратных скобках","в круглых скобках","в кавычках","без скобок"],"a":"в квадратных скобках","why":"Звуки пишут в квадратных скобках: [до́м]."},{"w":"звук буквы й","o":["[й']","[и]","[й] без знака мягкости","[ы]"],"a":"[й']","why":"В школьной транскрипции — [й']: [кра́й']."},{"w":"звук буквы щ","o":["[щ']","[ш]","[щ] без знака мягкости","[с]"],"a":"[щ']","why":"Звук буквы щ всегда мягкий: [щ'у́ка]."},{"w":"звук буквы ч","o":["[ч']","[ч] без знака мягкости","[т]","[ш]"],"a":"[ч']","why":"Звук буквы ч всегда мягкий: [ч'а́с]."},{"w":"букву ъ","o":["никак: ъ в транскрипции не пишут","буквой ъ","знаком '","чертой над звуком"],"a":"никак: ъ в транскрипции не пишут","why":"Ъ звука не обозначает: [абй'о́м]."}]},{"l":1,"k":"type","q":["Записать слово буквами по транскрипции: {w}","Какое слово записано транскрипцией {w}? Записать его буквами."],"items":[["[хл'э́п]","хлеб","Хлеба — пишется б."],["[плато́к]","платок","Звуки и буквы совпадают; ударение — на о."],["[д'э́т'и]","дети","Мягкость показывают е и и."],["[па́л'ма]","пальма","Мягкость [л'] — ь."],["[ко́фта]","кофта","Ударный [о] — буква о, [ф] — буква ф."],["[ч'а́с]","час","После ч пишется а."]]},{"l":2,"k":"one","q":["{w}","Выбрать верный ответ. {w}"],"items":[{"w":"Сколько гласных звуков в русском языке?","o":["6","10","5","33"],"a":"6","why":"[а], [о], [у], [ы], [э], [и]; гласных букв — 10."},{"w":"Сколько гласных букв в русском алфавите?","o":["10","6","21","33"],"a":"10","why":"А, о, у, ы, э, я, ё, ю, е, и."},{"w":"Какой гласный звук обозначают буквы о и ё?","o":["[о]","[а]","[у]","[э]"],"a":"[о]","why":"Дом [до́м], мёд — ударный [о]."},{"w":"Какой гласный звук обозначают буквы у и ю?","o":["[у]","[ы]","[о]","[и]"],"a":"[у]","why":"Лук, люк — ударный [у]."},{"w":"Какой гласный звук обозначают буквы а и я?","o":["[а]","[э]","[и]","[о]"],"a":"[а]","why":"Мак, мяч — ударный [а]."},{"w":"Какой гласный звук обозначают буквы э и е?","o":["[э]","[и]","[ы]","[а]"],"a":"[э]","why":"Эхо, мел — ударный [э]."},{"w":"Сколько звуков обозначает буква я в начале слова (яма)?","o":["два","один","ни одного"],"a":"два","why":"Яма [й'а́ма]: [й'] и [а]."}]},{"l":2,"k":"sort","q":["Какой звук слышится на месте выделенной (первой) гласной буквы? Разложить слова.","Разложить слова по звуку на месте первой гласной."],"cats":["[а]","[и]","как пишется (под ударением)"],"n":6,"items":[["сосна","[а]"],["лесок","[и]"],["грачи","[а]"],["весёлый","[и]"],["пятёрка","[и]"],["тропа","[а]"],["море","как пишется (под ударением)"],["речка","как пишется (под ударением)"],["след","как пишется (под ударением)"],["часовой","[и]"]]},{"l":2,"k":"many","q":["Отметить слова с ударением на последнем слоге.","В каких словах ударный — последний слог? Выбрать все."],"items":[{"o":["звезда","погода","сирень","кукла","трамвай","облако"],"a":["звезда","сирень","трамвай"],"why":"Звезда́, сире́нь, трамва́й; пого́да, ку́кла, о́блако."},{"o":["платок","морковка","топор","улица","лимон","тыква"],"a":["платок","топор","лимон"],"why":"Плато́к, топо́р, лимо́н; морко́вка, у́лица, ты́ква."},{"o":["кино","утюг","арбуз","капуста","дерево","лопата"],"a":["кино","утюг","арбуз"],"why":"Кино́, утю́г, арбу́з; капу́ста, де́рево, лопа́та."},{"o":["окно","весло","ведро","школа","книга","сумка"],"a":["окно","весло","ведро"],"why":"Окно́, весло́, ведро́; шко́ла, кни́га, су́мка."},{"o":["паук","орёл","барсук","белка","мышка","галка"],"a":["паук","орёл","барсук"],"why":"Пау́к, орё́л, барсу́к; бе́лка, мы́шка, га́лка."},{"o":["вагон","салат","звонок","комната","ягода","бабушка"],"a":["вагон","салат","звонок"],"why":"Ваго́н, сала́т, звоно́к; ко́мната, я́года, ба́бушка."}]},{"l":2,"k":"type","q":["Сколько слогов в слове «{w}»? Вписать число.","Определить число слогов в слове «{w}» и вписать его."],"items":[["электричка","4","Гласные э, е, и, а."],["стадион","3","Гласные а, и, о."],["поэзия","4","Гласные о, э, и, я."],["страна","2","Гласные а, а."],["вдруг","1","Одна гласная."],["авиация","5","Гласные а, и, а, и, я."]]},{"l":2,"k":"one","q":["Какой гласный звук ударный в слове «{w}»?","Слово «{w}»: какой гласный звук слышится под ударением?"],"o":["[а]","[о]","[у]","[э]","[ы]","[и]"],"n":4,"items":[["черёмуха","[о]","Черё́муха: под ударением буква ё — звук [о]."],["земляника","[и]","Земляни́ка — ударный [и]."],["гусеница","[у]","Гу́сеница — ударный первый слог."],["пчела","[а]","Пчела́ — ударный последний слог."],["мышка","[ы]","Мы́шка."],["перец","[э]","Пе́рец: под ударением буква е — звук [э]."],["клюква","[у]","Клю́ква: под ударением буква ю — звук [у]."],["пятница","[а]","Пя́тница: под ударением буква я — звук [а]."]]},{"l":2,"k":"one","q":["Какое слово помогает услышать ясно первый гласный в слове «{w}»?","Выбрать слово, где первый гласный слова «{w}» под ударением."],"items":[{"w":"стена","o":["стенка","стеной","стенной"],"a":"стенка","why":"Сте́нка."},{"w":"река","o":["речка","речной","рекой"],"a":"речка","why":"Ре́чка."},{"w":"вода","o":["водный","водяной","водопад"],"a":"водный","why":"Во́дный."},{"w":"гора","o":["горка","гористый","горняк"],"a":"горка","why":"Го́рка."},{"w":"трава","o":["травка","травяной","травинка"],"a":"травка","why":"Тра́вка."},{"w":"сова","o":["совы","совёнок","совиный"],"a":"совы","why":"Со́вы."},{"w":"гроза","o":["грозы","грозовой","грозить"],"a":"грозы","why":"Гро́зы."},{"w":"пила","o":["пилка","пилить","пилой"],"a":"пилка","why":"Пи́лка."}],"why":""},{"l":2,"k":"many","q":["Отметить верные утверждения.","Какие утверждения верны? Выбрать все."],"items":[{"o":["гласных звуков 6","гласных букв 10","ударение может падать на любой слог","без ударения [о] слышится ясно","гласных звуков 10","ударение всегда на первом слоге"],"a":["гласных звуков 6","гласных букв 10","ударение может падать на любой слог"],"why":"Без ударения [о] звучит как [а]; ударение в русском языке может стоять на любом слоге."},{"o":["под ударением гласный звучит ясно","без ударения на месте о слышится [а]","ударение различает слова: па́рить — пари́ть","безударный гласный всегда звучит так, как пишется","гласных букв 6","ударение никогда не переходит на другой слог"],"a":["под ударением гласный звучит ясно","без ударения на месте о слышится [а]","ударение различает слова: па́рить — пари́ть"],"why":"Безударный гласный часто звучит не так, как пишется; ударение переходит: нога́ — но́ги."},{"o":["[у], [ы], [и] без ударения звучат так же, как под ударением","в словах река и пятак на месте е и я слышится [и]","в формах одного слова ударение может переходить: нога́ — но́ги","без ударения на месте а слышится [о]","звук [ё] — гласный","буква я всегда обозначает один звук"],"a":["[у], [ы], [и] без ударения звучат так же, как под ударением","в словах река и пятак на месте е и я слышится [и]","в формах одного слова ударение может переходить: нога́ — но́ги"],"why":"Звука [ё] нет; я в начале слова обозначает два звука: яма [й'а́ма]."},{"o":["звук [а] обозначают буквы а и я","звук [у] обозначают буквы у и ю","в слове молоко под ударением последний гласный","в слове молоко все три о звучат одинаково","гласных звуков столько же, сколько гласных букв","ударение ставят над согласным"],"a":["звук [а] обозначают буквы а и я","звук [у] обозначают буквы у и ю","в слове молоко под ударением последний гласный"],"why":"Молоко [малако́]: два первых о звучат как [а]. Гласных звуков 6, букв 10; ударение ставят над гласным."},{"o":["ударный гласный произносится сильнее и дольше","чтобы услышать безударный гласный ясно, слово изменяют: сова — со́вы","буквы ё и о обозначают звук [о]","безударный гласный звучит громче ударного","в слове может быть ударным любой согласный","гласных звуков 33"],"a":["ударный гласный произносится сильнее и дольше","чтобы услышать безударный гласный ясно, слово изменяют: сова — со́вы","буквы ё и о обозначают звук [о]"],"why":"Ударным бывает только гласный; гласных звуков 6."},{"o":["гласные звуки можно тянуть и петь","в слове столько слогов, сколько гласных звуков","в слове река на месте е слышится [и]","в слове дыра на месте ы слышится [и]","ударение в русском языке всегда на последнем слоге","буква э обозначает два звука"],"a":["гласные звуки можно тянуть и петь","в слове столько слогов, сколько гласных звуков","в слове река на месте е слышится [и]"],"why":"Дыра [дыра́] — [ы] без изменений; ударение может стоять на любом слоге; э — один звук [э]."}]},{"l":2,"k":"one","q":["Какой звук слышится на месте первой гласной буквы в слове «{w}»?","Слово «{w}»: какой звук на месте первой гласной?"],"o":["[а]","[о]","[и]","[э]","[у]","[ы]"],"n":4,"items":[["стекло","[и]","Е без ударения после согласного — [и]."],["щадить","[и]","А после щ без ударения — [и]."],["дрова","[а]","О без ударения — [а]."],["тюльпан","[у]","[у] не меняется."],["пескарь","[и]","Е без ударения после согласного — [и]."],["мишень","[и]","[и] не меняется."],["рыбалка","[ы]","[ы] не меняется."]]}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?c:k>1&&k<5?b:k===1?a:c};
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CH={};let order=[];
+D.parts.forEach(p=>p[3].forEach((c,i)=>{CH[c[0]]={id:c[0],t:c[1],s:c[2],num:p[0]+'.'+(i+1),c:p[2]};order.push(c[0])}));
+const NLES=310;
+const SPELL=[['багряный','одна н: суффикса -н- нет'],['безветренный','две н: с приставкой исключение не действует'],['бесприданница','две н: запомнить, хотя приданое — с одной'],['блестящий','-ящ-: блестеть — II спряжение (блестят)']];
+/* ---------- иконки ---------- */
+const I={
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>',
+ me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>',
+ chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ aa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 8.5 6 14 18M5 14h7M15.5 18l3-7 3 7M16.7 15.5h3.6"/></svg>'
+};
+const LOGO='<svg viewBox="0 0 96 96" width="30" height="30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="90" height="90" rx="16" stroke-width="2.6"/><rect x="10" y="10" width="76" height="76" rx="10" stroke-width="1.2"/><path d="M48 22v52M38 22h20M38 74h20M32 34h32" stroke-width="5.6"/><path d="M48 50h8a11 11 0 0 1 0 24h-8" stroke-width="5.6"/></svg>';
+
+/* ---------- Ёшка: буква ё. Точки над ней — глаза, дуга буквы — тело ---------- */
+const MOODS={
+ calm:['Спокоен','Занятий нет, но он рядом. Моргает, смотрит за пальцем.'],
+ nudge:['Ждёт','Серия идёт, сегодня занятий ещё не было. Чуть качается и смотрит в сторону кнопки. Без упрёков.'],
+ happy:['Рад','День засчитан или верный ответ. Глаза — улыбающиеся дуги, широкая улыбка, подпрыгивает.'],
+ cheer:['Праздник','Урок освоен. Глаза-дуги, открытый рот, три прыжка. Один раз, без конфетти и звуков.'],
+ think:['Думает','Читает вместе с учеником: зрачки смотрят вверх и в сторону, буква наклонена.'],
+ oops:['Ой','Ответ неверный. Взгляд опускается, рот волнистый, буква чуть наклоняется. Грустных лиц нет, только «давай посмотрим».'],
+ sleep:['Спит','Поздний вечер. Глаза закрыты, над головой «z», буква слегка завалена.']
+};
+function yo(mood,size){
+ const E=(x,y)=>`<circle class="sc" cx="${x}" cy="${y}" r="8.5"/>`;
+ const shift={think:[-2.4,-2.6],oops:[0,2.2],nudge:[2.6,1.6]}[mood]||[0,0];
+ const P=(x,y)=>`<circle class="pu" cx="${x+shift[0]}" cy="${y+shift[1]}" r="3.7"/>`;
+ let eyes,mouth;
+ if(mood==='happy'||mood==='cheer'){
+  eyes='<path class="a" d="M28.5 21q8.5-12 17 0"/><path class="a" d="M54.5 21q8.5-12 17 0"/>';
+  mouth=mood==='cheer'?'<path class="mo" d="M41 46q9 13 18 0z"/>':'<path class="m" d="M41 47q9 10 18 0"/>'}
+ else if(mood==='sleep'){
+  eyes='<path class="a" d="M28.5 20h17"/><path class="a" d="M54.5 20h17"/>';
+  mouth='<path class="m" d="M45 50q5 3 10 0"/><text class="z" x="74" y="12">z</text>'}
+ else{
+  eyes=E(37,20)+E(63,20)+`<g class="look">${P(37,20)}${P(63,20)}</g>`;
+  mouth=mood==='oops'?'<path class="m" d="M41 51q4.5-4 9 0t9 0"/>':mood==='think'?'<path class="m" d="M44 50h12"/>':mood==='nudge'?'<path class="m" d="M43 48q7 6 14 0"/>':'<path class="m" d="M42 47q8 8 16 0"/>'}
+ return `<svg class="yo yo-${mood}" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="Ёшка: ${MOODS[mood][0].toLowerCase()}">
+ <ellipse class="sh" cx="50" cy="96" rx="30" ry="3.4"/>
+ <g class="body"><path class="e" d="M23 62H77A27 27 0 1 0 68.5 81"/>${mouth}</g><g class="eyes">${eyes}</g></svg>`;
+}
+document.addEventListener('pointermove',e=>{
+ document.querySelectorAll('.yo').forEach(s=>{const r=s.getBoundingClientRect();if(!r.width)return;
+  const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.3),k=Math.max(1,Math.hypot(dx,dy)/60);
+  s.style.setProperty('--lx',(Math.max(-1,Math.min(1,dx/200))*3).toFixed(1)+'px');
+  s.style.setProperty('--ly',(Math.max(-1,Math.min(1,dy/200))*2.4).toFixed(1)+'px')})});
+
+
+const st={tab:'home',seg:'parts',bq:'',openPart:1,q:'',chip:'all',mood:'nudge',doneToday:false,mastered:0,mode:'normal',fs:1,view:'phone',about:false,sheet:null,cOpen:false,
+ name:lsGet('nr-name')||'',stateDemo:'calm',lab:{w:0,pick:null},
+ cs:{tab:'theory',les:2,fold:{deep:0,adv:1},tr:null,trl:'all',cl:{stars:[],nums:'',lf:'all',open:null,done:{}},ts:null,tdone:{}}};
+const hr=new Date().getHours();
+const greet=hr>=5&&hr<12?'Доброе утро':hr>=12&&hr<18?'Добрый день':hr>=18&&hr<23?'Добрый вечер':'Здравствуй';
+if(hr>=23||hr<5)st.mood='sleep';
+const CHEV_L='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+function brand(){return `<button class="brand" data-act="about" aria-label="Об авторе и проекте">${LOGO}<span class="wm">Интерактивный <em>русский</em></span></button>`}
+function topbar(){return `<header class="top">${brand()}<button class="ib" data-act="search" aria-label="Поиск по учебнику">${I.search}</button></header>`}
+
+/* ---------- Главная ---------- */
+const TABN={theory:'теория',train:'тренажёр',classic:'упражнения',tests:'тесты'};
+function home(){
+ const nm=st.name.trim(),c=st.cs;
+ const says=st.doneToday?'День засчитан. Так держать, без спешки.':st.mood==='sleep'?'Уже поздно. Хватит и одного урока.':'Сегодня гласные звуки. Десяти минут хватит.';
+ const wd=['пн','вт','ср','чт','пт','сб','вс'];const td=(new Date().getDay()+6)%7;
+ const on=[td-2,td-1].concat(st.doneToday?[td]:[]);
+ const days=wd.map((w,i)=>`<span class="day${on.includes(i)?' on':''}${i===td?' td':''}"><i>${on.includes(i)?I.ok:''}</i>${w}</span>`).join('');
+ const streak=2+(st.doneToday?1:0);
+ const L=X.les[c.les-1];
+ return `${topbar()}
+ <div class="hello"><button data-act="poke" aria-label="Погладить Ёшку">${yo(st.mood,84)}</button><div class="bubble"><b>${greet}${nm?', '+esc(nm):''}!</b><br>${says}</div></div>
+ <button class="cont" data-act="continue"><span class="kick">Продолжить</span><span class="ct">Звуки и буквы</span>
+  <span class="cs">Глава 1.1 · ${TABN[c.tab]}${c.tab==='theory'?`, урок ${c.les} из 6 · ${esc(L.t)}`:''}</span>
+  <span class="cta">Продолжить</span></button>
+ <button class="row" data-act="hw"><span class="b"><b>Звуки и буквы, упражнения 1–3, 8</b><small>Задано · сделано ${Object.keys(c.cl.done).filter(k=>[1,2,3,8].includes(+k)).length} из 4</small></span>${I.chev}</button>
+ <button class="row" data-act="review"><span class="b"><b>Слог и перенос, урок 3</b><small>Повторить: 3 ошибки в последних 8 ответах</small></span>${I.chev}</button>
+ <div class="week"><div class="t"><b>${streak} ${plural(streak,'день','дня','дней')} подряд</b>${st.doneToday?'14 минут за неделю':'8 минут за неделю'}</div><div class="days" role="img" aria-label="Дни занятий на неделе">${days}</div></div>`;
+}
+
+/* ---------- Учебник: содержание ---------- */
+function chRow(id){const c=CH[id];return `<button class="ch" data-act="chap" data-id="${id}"><span class="n">${c.num}</span><span class="b"><b>${esc(c.t)}</b><small>${esc(c.s)}</small></span><i class="dot${id==='zvuki'?' half':''}"></i></button>`}
+function book(){
+ const q=st.bq.trim().toLowerCase();
+ let body='';
+ if(q){const r=order.filter(id=>{const c=CH[id];return c.t.toLowerCase().includes(q)||c.s.toLowerCase().includes(q)});
+  body=r.length?`<div class="step" data-open="1"><div class="chs">${r.map(chRow).join('')}</div></div>`:`<p class="empty">Такой главы нет. Правило или слово ищите во вкладке «Справочник».</p>`}
+ else if(st.seg==='parts'){
+  body=D.parts.map(p=>{const col=p[2]==='tint'?'var(--tint)':`var(--${p[2]})`;const open=st.openPart===p[0];
+   return `<section class="step" data-open="${open?1:0}" style="--pc:${col}"><button data-act="part" data-n="${p[0]}" aria-expanded="${open}"><span class="sn">${p[0]}</span><span class="b"><b>${esc(p[1])}</b><small>${p[3].length} ${plural(p[3].length,'глава','главы','глав')}</small></span>${I.chev}</button><div class="chs">${p[3].map(c=>chRow(c[0])).join('')}</div></section>`}).join('')}
+ else body=D.steps.map(s=>{const first=CH[s[2][0]];const col=first.c==='tint'?'var(--tint)':`var(--${first.c})`;const open=st.openPart===100+s[0];
+   return `<section class="step" data-open="${open?1:0}" style="--pc:${col}"><button data-act="part" data-n="${100+s[0]}" aria-expanded="${open}"><span class="sn">${s[0]}</span><span class="b"><b>${esc(s[1])}</b><small>${s[2].length} ${plural(s[2].length,'глава','главы','глав')}</small></span>${I.chev}</button><div class="chs">${s[2].map(chRow).join('')}</div></section>`}).join('');
+ return `${topbar()}<h1 class="h1">Учебник</h1><p class="sub">51 глава · 310 уроков. Главы идут по порядку изучения.</p>
+ <div class="seg" role="group" aria-label="Порядок"><button data-act="bseg" data-v="parts" aria-pressed="${st.seg==='parts'}">По разделам</button><button data-act="bseg" data-v="route" aria-pressed="${st.seg==='route'}">По маршруту</button></div>
+ <input class="search" id="bq" type="search" value="${esc(st.bq)}" placeholder="Найти главу" autocomplete="off" aria-label="Найти главу" style="margin-bottom:6px">
+ ${body}`;
+}
+
+/* ---------- Глава ---------- */
+const proc=h=>h.replace(/\[\[(\w+)\|([^\]]+)\]\]/g,(m,id,w)=>`<button class="tm" data-act="term" data-id="${id}">${w}</button>`).replace(/\{\{lab:(\w+)\}\}/g,(m,id)=>id==='zvudar'?labHTML():`<div class="labph">Здесь в учебнике интерактивная схема «${id}»: её можно нажимать и пробовать. В прототипе она не подключена.</div>`);
+const acc=s=>{const m=s.search(/[аеёиоуыэюя]/);return m<0?s:s.slice(0,m+1)+'́'+s.slice(m+1)};
+const LAB=[['вода',['во','да'],1,'[вада́]','о → [а]'],['молоко',['мо','ло','ко'],2,'[малако́]','о → [а], о → [а]'],['река',['ре','ка'],1,'[р\'ика́]','е → [и]'],['пятак',['пя','так'],1,'[п\'ита́к]','я → [и]']];
+function labHTML(){
+ const w=LAB[st.lab.w],p=st.lab.pick;
+ const syl=w[1].map((s,k)=>{let cls='syl';if(p!==null){if(k===w[2])cls+=' ok';else if(k===p)cls+=' bad'}return `<button class="${cls}" data-act="labp" data-v="${k}">${p!==null&&k===w[2]?acc(s):s}</button>`}).join('<i>·</i>');
+ const res=p===null?'Нажмите на ударный слог.':p===w[2]?`<b>Верно.</b> Слово слышится как ${w[3]}: ${w[4]}.`:'Не этот слог. Протяните слово: зовите издалека.';
+ return `<div class="lab"><div class="cap"><b>Ударный и безударные</b><span>выберите слово, найдите ударный гласный</span></div><div class="words">${LAB.map((x,i)=>`<button data-act="labw" data-v="${i}" aria-pressed="${st.lab.w===i}">${x[0]}</button>`).join('')}</div><div class="dw">${syl}</div><p class="res">${res}</p></div>`;
+}
+function lesList(){const c=st.cs;return X.les.map((L,i)=>`<button class="li${i===0?' done':''}" data-act="les" data-v="${i+1}" aria-current="${c.les===i+1}"><i>${i===0?'✓':i+1}</i><span>${esc(L.t)}</span></button>`).join('')}
+function fold(key,title,sub,inner,cls){const c=st.cs;const open=c.fold[key];return `<div class="fold ${cls||''}" data-open="${open?1:0}"><button data-act="fold" data-v="${key}" aria-expanded="${!!open}"><span>${title}</span><small>${sub}</small>${I.chev}</button><div class="fb2">${inner}</div></div>`}
+function theory(){
+ const c=st.cs,n=c.les,L=X.les[n-1],F=X.full[n];
+ let main='';
+ if(!F)main=`<h3 style="font-size:22px;margin:14px 0 8px">${esc(L.t)}</h3><p class="lp">${esc(L.hint)}</p><div class="labph">В прототипе подключены уроки 1 и 2: у них полный текст, таблицы, «Тонкости» и «Углублённо». Остальные открываются так же.</div>`;
+ else{
+  main=`<h3 style="font-size:22px;margin:14px 0 4px;font-family:var(--serif)">${esc(L.t)}</h3><p class="sub" style="margin-bottom:6px">${esc(F.hint)}</p>`;
+  if(st.mode==='easy')main+=`<div class="easybox"><span class="kick">Проще</span>${proc(F.lite)}</div><div class="easybox"><span class="kick">Как сделать</span><p style="margin:0">${esc(F.fix)}</p></div>`;
+  else main+=proc(F.h);
+  if(F.deep)main+=fold('deep','Тонкости','для любознательных',proc(F.deep));
+  if(st.mode==='deep'&&F.adv)main+=fold('adv','Углублённо','уровень первого курса',proc(F.adv),'adv');
+ }
+ const prev=n>1?`<button data-act="les" data-v="${n-1}"><small>Назад</small>${esc(X.les[n-2].t)}</button>`:'';
+ const next=n<6?`<button class="nx" data-act="les" data-v="${n+1}"><small>Дальше</small>${esc(X.les[n].t)}</button>`:`<button class="nx" data-act="ctab" data-v="tests"><small>Дальше</small>Тесты главы</button>`;
+ return `<div class="thgrid"><aside class="lsb"><h4>Уроки главы</h4>${lesList()}</aside><div class="thb">
+ <button class="lesbtn" data-act="lessheet"><span class="b"><b>Урок ${n} из 6</b><small>${esc(L.t)}</small></span>${I.chev}</button>
+ ${main}
+ <div class="go"><button data-act="gocl" data-v="${n}">Упражнения урока ${n}</button><button data-act="gotr" data-v="${n}">Тренажёр</button><button data-act="gots" data-v="${n}">Тест урока</button></div>
+ <div class="pager">${prev}${next}</div></div></div>`;
+}
+
+/* --- тренажёр --- */
+function trStart(){
+ const c=st.cs;const pool=X.bank.filter(b=>b.opts&&b.opts.length>1&&(c.trl==='all'||b.l===+c.trl));
+ const qs=shuf(pool).slice(0,10).map(b=>({...b,o:shuf(b.opts.includes(b.a)?b.opts:b.opts.concat([b.a]))}));
+ c.tr={qs,i:0,ok:0,picked:null,done:false};
+}
+function train(){
+ const c=st.cs;if(!c.tr)trStart();const T=c.tr;
+ const chips=`<div class="hz" role="group" aria-label="Какие уроки">${[['all','Все уроки'],['1','Урок 1'],['2','Урок 2']].map(x=>`<button data-act="trl" data-v="${x[0]}" aria-pressed="${c.trl===x[0]}">${x[1]}</button>`).join('')}</div>`;
+ if(!T.qs.length)return chips+'<p class="empty">Нет заданий.</p>';
+ if(T.done)return `${chips}<div class="done">${yo(T.ok>=8?'cheer':'happy',110)}<h2 class="ltitle" style="margin:6px 0 0">Верно ${T.ok} из ${T.qs.length}</h2><p class="sub">Заданий в банке главы: ${X.bank.length} из 99 в прототипе, всего их ещё больше в других уроках.</p><div class="dock" style="width:100%"><button class="big" data-act="trnew">Ещё 10 заданий</button></div></div>`;
+ const q=T.qs[T.i],done=T.picked!==null,good=done&&T.picked===q.a;
+ const opts=q.o.map(o=>{let cls='opt';if(done){if(o===q.a)cls+=' ok';else if(o===T.picked)cls+=' bad'}return `<button class="${cls}" data-act="trp" data-v="${esc(o)}" ${done?'disabled':''}>${esc(o)}</button>`}).join('');
+ const fb=done?`<div class="dock"><div class="fbd ${good?'good':'bad'}">${yo(good?'happy':'oops',46)}<div class="fbt"><b>${good?'Верно':'Почти. Давай посмотрим'}</b><span>${esc(q.why)}</span></div></div><button class="big" data-act="trnext" style="margin-top:8px">${T.i===T.qs.length-1?'Показать итог':'Дальше'}</button></div>`:'';
+ return `${chips}<div class="cnt"><span class="score">Задание <b>${T.i+1}</b> из ${T.qs.length}${q.q?' · '+esc(q.q):''}</span><span class="score">Верно: <b>${T.ok}</b></span></div><div class="q" style="margin-top:6px">${esc(q.w)}</div><div class="opts">${opts}</div>${fb}`;
+}
+
+/* --- упражнения в тетрадь --- */
+function parseNums(s){const set=new Set();s.replace(/[–—−]/g,'-').split(/[,;\s]+/).forEach(p=>{const m=p.match(/^(\d+)-(\d+)$/);if(m){for(let k=+m[1];k<=+m[2]&&k<500;k++)set.add(k)}else if(/^\d+$/.test(p))set.add(+p)});return set}
+function classic(){
+ const c=st.cs,cl=c.cl;const nums=parseNums(cl.nums);
+ let list=X.classic.filter(e=>(cl.lf==='all'||e.l===+cl.lf)&&(!cl.stars.length||cl.stars.includes(e.st))&&(!nums.size||nums.has(e.n)));
+ list.sort((a,b)=>a.n-b.n);
+ const cards=list.map(e=>{const open=cl.open===e.n,dn=cl.done[e.n];
+  return `<div class="ex-c" data-open="${open?1:0}"><button class="hd" data-act="exo" data-v="${e.n}" aria-expanded="${open}"><span class="exn${dn?' dn':''}">${dn?'✓':e.n}</span><span class="b"><span class="t">${e.task}</span><small>Урок ${e.l} · <span class="stars" aria-label="Сложность ${e.st} из 5">${'★'.repeat(e.st)}${'☆'.repeat(5-e.st)}</span></small></span></button>
+  <div class="ex-b">${e.body?`<div class="body">${e.body}</div>`:''}${e.obr?`<p class="obr"><b>Образец.</b> ${e.obr}</p>`:''}<div class="mini" style="margin-top:10px"><button class="cp" data-act="exdone" data-v="${e.n}">${dn?'Снять отметку':'Отметить: сделано'}</button><span class="tabs-note">Ответы у учителя.</span></div></div></div>`}).join('');
+ return `<div class="numf"><input class="search" id="nums" value="${esc(cl.nums)}" placeholder="Номер задания: например 1–3, 8" inputmode="numeric" autocomplete="off" aria-label="Номера заданных упражнений"></div>
+ <div class="hz" role="group" aria-label="Сложность">${[1,2,3,4,5].map(s=>`<button data-act="star" data-v="${s}" aria-pressed="${cl.stars.includes(s)}">${'★'.repeat(s)}</button>`).join('')}<button data-act="lf" data-v="all" aria-pressed="${cl.lf==='all'}">Все уроки</button><button data-act="lf" data-v="1" aria-pressed="${cl.lf==='1'}">Урок 1</button><button data-act="lf" data-v="2" aria-pressed="${cl.lf==='2'}">Урок 2</button></div>
+ <div class="cnt"><span class="sub">${list.length} ${plural(list.length,'упражнение','упражнения','упражнений')} из ${X.classic.length} в прототипе (в главе 100)</span></div>
+ ${cards||'<p class="empty">Нет упражнений с такими номерами. Измените номера или сложность.</p>'}`;
+}
+
+/* --- тесты --- */
+function buildQ(slot){
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const tx=(it,w)=>pick(slot.q).replace(/\{w\}/g,w||'').trim();
+ if(slot.k==='one'){const it=pick(slot.items);
+  if(Array.isArray(it)){const a=it[1],others=shuf(slot.o.filter(x=>x!==a)).slice(0,Math.max(2,(slot.n||4)-1));return {k:'one',text:tx(it,it[0]),o:shuf(others.concat([a])),a,why:it[2]}}
+  return {k:'one',text:tx(it,it.w),o:shuf(it.o),a:it.a,why:it.why||slot.why}}
+ if(slot.k==='type'){const it=pick(slot.items);return {k:'type',text:tx(it,it[0]),a:String(it[1]),why:it[2]}}
+ if(slot.k==='many'){const it=pick(slot.items);return {k:'many',text:tx(it,it.w),o:shuf(it.o),a:it.a,why:it.why}}
+ const its=shuf(slot.items).slice(0,slot.n||5);return {k:'sort',text:pick(slot.q),cats:slot.cats,items:its,why:'Ответ показан цветом.'}
+}
+function tsStart(l){const slots=X.tests.filter(t=>t.l===l);st.cs.ts={l,qs:slots.map(buildQ),i:0,ok:0,sel:{},checked:false,good:false,end:false,miss:[]}}
+function tests(){
+ const c=st.cs,T=c.ts;
+ if(!T){
+  const rows=X.les.map((L,i)=>{const n=i+1,has=n<=2,res=c.tdone[n];
+   return `<button class="row" data-act="tsstart" data-v="${n}" ${has?'':'disabled style="opacity:.5;cursor:default"'}><span class="b"><b>Урок ${n}. ${esc(L.t)}</b><small>${has?(res!==undefined?`Сдан: ${res} из 8`:'8 вопросов · разные форматы'):'Подключится в полной версии'}</small></span>${has?I.chev:''}</button>`}).join('');
+  const dn=Object.keys(c.tdone).length;
+  return `<p class="sub">Глава завершается, когда сданы тесты всех уроков: ${dn} из 6. Тест можно проходить заново: вопросы каждый раз немного другие.</p><div class="tl">${rows}</div>`;
+ }
+ if(T.end){
+  return `<div class="done">${yo(T.ok>=7?'cheer':'happy',110)}<h2 class="ltitle" style="margin:6px 0 0">Верно ${T.ok} из ${T.qs.length}</h2>
+  ${T.miss.length?`<div class="card" style="text-align:left;width:100%"><span class="kick">Что повторить</span>${T.miss.map(m=>`<div class="lnk" style="display:block"><b style="font-size:14.5px">${esc(m.text)}</b><br><span class="sub">${esc(m.why)}</span></div>`).join('')}</div>`:'<p class="sub">Ошибок нет.</p>'}
+  <div class="dock" style="width:100%"><button class="big" data-act="tsclose">К списку тестов</button></div></div>`;
+ }
+ const q=T.qs[T.i];let ctl='';const ch=T.checked;
+ if(q.k==='one')ctl=`<div class="opts">${q.o.map(o=>{let cls='opt';if(ch){if(o===q.a)cls+=' ok';else if(T.sel.v===o)cls+=' bad'}else if(T.sel.v===o)cls+=' sel';return `<button class="${cls}" data-act="tsone" data-v="${esc(o)}" ${ch?'disabled':''}>${esc(o)}</button>`}).join('')}</div>`;
+ else if(q.k==='many')ctl=`<div class="opts">${q.o.map(o=>{const on=(T.sel.m||[]).includes(o);let cls='opt chk2'+(on?' sel':'');if(ch){if(q.a.includes(o))cls+=' ok';else if(on)cls+=' bad'}return `<button class="${cls}" data-act="tsmany" data-v="${esc(o)}" ${ch?'disabled':''}><i>${on?I.ok:''}</i>${esc(o)}</button>`}).join('')}</div>`;
+ else if(q.k==='type')ctl=`<input class="tinp${ch?(T.good?' ok':' bad'):''}" id="tin" inputmode="numeric" autocomplete="off" placeholder="Ответ" value="${esc(T.sel.t||'')}" ${ch?'disabled':''} aria-label="Ответ">`;
+ else ctl=q.items.map((it,k)=>`<div class="sortrow"><b>${esc(it[0])}</b><div class="cats">${q.cats.map(cat=>{const on=T.sel.s&&T.sel.s[k]===cat;let cls='';if(ch){if(cat===it[1])cls='ok';else if(on)cls='bad'}return `<button class="${cls}" data-act="tssort" data-k="${k}" data-v="${esc(cat)}" aria-pressed="${!!on}" ${ch?'disabled':''}>${esc(cat)}</button>`}).join('')}</div></div>`).join('');
+ const ready=q.k==='one'?T.sel.v!==undefined:q.k==='many'?(T.sel.m||[]).length>0:q.k==='type'?true:Object.keys(T.sel.s||{}).length===q.items.length;
+ const dock=ch?`<div class="dock"><div class="fbd ${T.good?'good':'bad'}">${yo(T.good?'happy':'oops',46)}<div class="fbt"><b>${T.good?'Верно':'Почти. Давай посмотрим'}</b><span>${esc(q.why||'')}</span></div></div><button class="big" data-act="tsnext" style="margin-top:8px">${T.i===T.qs.length-1?'Показать итог':'Дальше'}</button></div>`:`<div class="dock"><button class="big" data-act="tscheck" ${ready?'':'disabled style="opacity:.45"'}>Проверить</button></div>`;
+ return `<div class="cnt"><span class="score">Тест урока ${T.l} · вопрос <b>${T.i+1}</b> из ${T.qs.length}</span><button class="back" data-act="tsclose" style="min-height:0;padding:0">Выйти</button></div><div class="q" style="margin-top:6px">${esc(q.text)}</div>${ctl}${dock}`;
+}
+
+function chapter(){
+ const c=st.cs,m=CH.zvuki;
+ const body=c.tab==='theory'?theory():c.tab==='train'?train():c.tab==='classic'?classic():tests();
+ return `<div class="chead"><button class="ib" data-act="cback" aria-label="К оглавлению">${CHEV_L}</button><div class="mid"><b>${m.t}</b><small>Глава ${m.num} · Ступень 1 · Звуки</small></div><button class="ib" data-act="mode" aria-label="Режим объяснения и размер текста">${I.aa}</button></div>
+ <div class="ctabs"><div class="seg" role="tablist" aria-label="Разделы главы">${[['theory','Теория'],['train','Тренажёр'],['classic','Упражнения'],['tests','Тесты']].map(t=>`<button role="tab" data-act="ctab" data-v="${t[0]}" aria-pressed="${c.tab===t[0]}" aria-selected="${c.tab===t[0]}">${t[1]}</button>`).join('')}</div></div>
+ ${body}`;
+}
+
+/* ---------- Справочник ---------- */
+function findAll(q,chip){
+ q=q.trim().toLowerCase();const out=[];const has=s=>s.toLowerCase().includes(q);
+ if(chip==='all'||chip==='chap')order.forEach(id=>{const c=CH[id];if(q&&(has(c.t)||has(c.s)))out.push({k:'Глава',t:c.t,s:c.s,id,type:'chap'})});
+ if(chip==='all'||chip==='term')D.terms.forEach(t=>{if(!q||has(t[0])||has(t[1]))out.push({k:'Термин',t:t[0],s:t[1],type:'term',d:t})});
+ if(chip==='all'||chip==='word')D.words.forEach(w=>{if(!q||has(w[0])||has(w[3]))out.push({k:'Слово',t:w[1],s:w[3],type:'word',d:w})});
+ if(chip==='all'||chip==='spell')SPELL.forEach(w=>{if(!q||has(w[0])||has(w[1]))out.push({k:'Пишем',t:w[0],s:w[1],type:'spell',d:w})});
+ return out;
+}
+function resultsHTML(){
+ const r=findAll(st.q,st.chip);
+ if(!r.length)return `<p class="empty">Ничего не нашлось. Попробуйте часть слова: «причаст», «ударен», «кафт».</p>`;
+ return r.slice(0,30).map((x,i)=>`<button class="row" data-act="hit" data-i="${i}"><span class="tag">${x.k}</span><span class="b"><b>${esc(x.t)}</b><small>${esc(x.s.length>86?x.s.slice(0,84)+'…':x.s)}</small></span>${I.chev}</button>`).join('');
+}
+function ref(){
+ return `${topbar()}<h1 class="h1">Справочник</h1><p class="sub">Термины, слова, правописание и карточки в одном месте.</p>
+ <input class="search" id="q" type="search" value="${esc(st.q)}" placeholder="Термин, слово или правило" autocomplete="off" aria-label="Поиск" style="margin-top:10px">
+ <div class="tiles"><button class="tile" data-act="chip" data-v="term"><b>Термины</b><small>603 определения со ссылками на главы</small></button><button class="tile" data-act="chip" data-v="word"><b>Школьный словарь</b><small>6 407 слов: значение, ударение, пометы</small></button><button class="tile" data-act="chip" data-v="spell"><b>Правописание</b><small>Слова, которые надо запомнить</small></button><button class="tile" data-act="decks"><b>Карточки</b><small>Повторение через дни: «Н и НН», «Ударения»</small></button></div>
+ <div class="chips" role="group" aria-label="Где искать">${[['all','Всё'],['term','Термины'],['word','Слова'],['spell','Правописание'],['chap','Главы']].map(c=>`<button data-act="chip" data-v="${c[0]}" aria-pressed="${st.chip===c[0]}">${c[1]}</button>`).join('')}</div>
+ <div id="res">${st.q||st.chip!=='all'?resultsHTML():'<p class="empty">Введите слово или выберите раздел выше.</p>'}</div>`;
+}
+/* ---------- Я и автор ---------- */
+const PROJ=[['Интерактивный русский','Этот учебник: теория, упражнения, словари и интерактивные задания в одном месте.','#c2693a','И','https://veracerkof-debug.github.io/interactive.russian/'],
+ ['Библиотека Филолога 2.0','Сборник нужной литературы в одной группе Telegram.','#2f7fb0','Б','https://t.me/+Nfi89Owq-VE3Zjhi'],
+ ['Deixis','Трансляция презентации или текста на любой экран с управлением с телефона.','#6b5bb0','D','https://veracerkof-debug.github.io/deixis-app/'],
+ ['Melete','Приложение для музыканта: все инструменты в одном месте, без рекламы и трекинга.','#3f8f6b','M','https://veracerkof-debug.github.io/melete-app/show/']];
+const MAIL='kim.alexandr.alexandrovich@gmail.com';
+function me(){
+ const mast=st.mastered;
+ return `<header class="top">${brand()}</header>
+ <h1 class="h1">Я</h1>
+ <button class="authrow" data-act="about"><span class="ava">А</span><span class="b"><b>Об авторе · Александр Ким</b><small>Кто сделал учебник, как написать, другие проекты</small></span>${I.chev}</button>
+ <div class="card"><b style="font-size:15px">Как вас зовут?</b><p class="sub" style="margin-top:2px">Только для приветствия. Хранится на этом устройстве.</p>
+  <div class="name"><input class="search" id="nm" value="${esc(st.name)}" placeholder="Имя" autocomplete="off" aria-label="Имя"></div></div>
+ <div class="stats"><div class="stat"><b>${mast}</b><span>из ${NLES} уроков освоено</span></div><div class="stat"><b>${st.doneToday?14:8}</b><span>мин за неделю</span></div><div class="stat"><b>${2+(st.doneToday?1:0)}</b><span>${plural(2+(st.doneToday?1:0),'день','дня','дней')} подряд</span></div></div>
+ <div class="card"><b style="font-size:15px">Что значат уровни</b><p class="sub" style="margin-top:4px;line-height:1.45">Знакомо — урок прочитан. Уверенно — 4–5 верных из 7. Освоено — 6 и больше верных. Это не оценка, а ориентир для вас.</p></div>
+ <div class="card"><b style="font-size:15px">Книга и данные</b>
+  <div class="lnk"><span>Печатная книга: теория, упражнения, тесты</span><span><a href="https://veracerkof-debug.github.io/interactive.russian/download/uchebnik.pdf" target="_blank" rel="noopener noreferrer">PDF</a> · <a href="https://veracerkof-debug.github.io/interactive.russian/download/uchebnik.fb2.zip" target="_blank" rel="noopener noreferrer">FB2</a></span></div>
+  <div class="lnk"><span>Данные хранятся только на этом устройстве</span></div></div>`;
+}
+function about(){
+ return `<div class="lhead"><button class="back" data-act="back-about">‹ Назад</button><div class="mid"><b>Об авторе</b>и о проекте</div><span style="width:42px"></span></div>
+ <div class="logo-big"><span style="color:var(--tint-text)">${LOGO.replace('width="30" height="30"','width="64" height="64"')}</span><span class="wm">Интерактивный<br><em>русский</em></span></div>
+ <div class="card"><p style="font-weight:700;font-size:17px">Александр Ким</p><p class="lp" style="margin-top:6px;font-size:15px">Литератор, магистрант первого курса; преподаёт русский язык. Учебник написан и выстроен автором с помощью Claude (Anthropic): сбор, проверка и оформление материала.</p>
+  <p class="sub">Учебник бесплатный, данные ученика хранятся только на его устройстве. Нашли ошибку или есть предложение? Напишите.</p>
+  <div class="lnk" style="margin-top:6px"><span>Telegram</span><a href="https://t.me/Alxdrkm" target="_blank" rel="noopener noreferrer">@Alxdrkm</a></div>
+  <div class="lnk"><span style="min-width:0;overflow-wrap:anywhere">${MAIL}</span><button class="cp" data-act="copy">Копировать</button></div></div>
+ <div class="kick" style="margin:18px 0 0">Другие проекты</div>
+ <div class="card" style="margin-top:8px;padding-block:6px">${PROJ.map(p=>`<a class="proj" href="${p[4]}" target="_blank" rel="noopener noreferrer"><span class="pico" style="--pc:${p[2]}">${p[3]}</span><span><b>${p[0]}${p[3]==='И'?' · вы здесь':''}</b><small>${p[1]}</small></span></a>`).join('')}</div>`;
+}
+
+/* ---------- каркас ---------- */
+function render(){
+ const ph=$('#phone'),wide=st.view==='wide';
+ ph.classList.toggle('wide',wide);$('#pw').classList.toggle('wide',wide);$('#stage').classList.toggle('wide',wide);
+ ph.classList.toggle('nolab',st.about);
+ let html;
+ if(st.about)html=about();else if(st.tab==='book'&&st.cOpen)html=chapter();else html=({home,book,ref,me})[st.tab]();
+ $('#scr').innerHTML=`<div class="pg">${html}</div>`;
+ $('#tabs').innerHTML=[['home','Главная',I.sun],['book','Учебник',I.book],['ref','Справочник',I.search],['me','Я',I.me]].map(t=>`<button data-act="tab" data-v="${t[0]}" ${st.tab===t[0]?'aria-current="page"':''}>${t[2]}${t[1]}</button>`).join('');
+ const sh=$('#sheet');if(st.sheet){sh.hidden=false;sh.innerHTML=st.sheet}else{sh.hidden=true;sh.innerHTML=''}
+}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2400)}
+const sheetOf=h=>`<div class="in"><div class="grab"></div>${h}<div style="height:10px"></div><button class="big ghost" data-act="sheet-close">Закрыть</button></div>`;
+function openChapter(tab,les){st.tab='book';st.cOpen=true;if(tab)st.cs.tab=tab;if(les)st.cs.les=les;st.about=false;render();$('#scr').scrollTop=0}
+function modeSheet(){
+ const M=[['easy','Проще','Короткое объяснение вместо полного текста'],['normal','Обычно','Полный текст урока с таблицами и схемами'],['deep','Глубже','Полный текст и слой «Углублённо»: уровень первого курса']];
+ st.sheet=`<div class="in"><div class="grab"></div><h3>Как объяснять</h3><p class="sub">Выберите один способ. Он действует во всех главах.</p><div class="mode">${M.map(m=>`<button data-act="setmode" data-v="${m[0]}" aria-pressed="${st.mode===m[0]}"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>
+ <b style="display:block;margin:16px 0 6px;font-size:15px">Размер текста</b><div class="seg" style="margin:0">${[['Мельче',0],['Обычный',1],['Крупнее',2]].map(f=>`<button data-act="fs" data-v="${f[1]}" aria-pressed="${st.fs===f[1]}">${f[0]}</button>`).join('')}</div>
+ <div style="height:10px"></div><button class="big ghost" data-act="sheet-close">Готово</button></div>`;render();
+}
+function openHit(i){
+ const r=findAll(st.q,st.chip)[i];if(!r)return;
+ if(r.type==='chap'){if(r.id==='zvuki')openChapter('theory');else toast('В прототипе открыта только глава 1.1');return}
+ let h='';
+ if(r.type==='term')h=`<span class="kick">Термин</span><h3>${esc(r.d[0])}</h3><p class="lp" style="margin-top:6px">${esc(r.d[1])}</p>${r.d[2]&&CH[r.d[2]]?`<button class="row" data-act="goch" data-id="${r.d[2]}"><span class="b"><b>Изучается полностью</b><small>Глава ${CH[r.d[2]].num} «${esc(CH[r.d[2]].t)}»</small></span>${I.chev}</button>`:''}`;
+ else if(r.type==='spell')h=`<span class="kick">Правописание</span><h3>${esc(r.d[0])}</h3><p class="lp" style="margin-top:6px">${esc(r.d[1])}</p>`;
+ else h=`<span class="kick">Школьный словарь${r.d[4]?' · '+esc(r.d[4]):''}</span><h3>${esc(r.d[1])}</h3><p class="sub">${esc(r.d[2])}</p><p class="lp" style="margin-top:8px">${esc(r.d[3])}</p>`;
+ st.sheet=sheetOf(h);render();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act,v=b.dataset.v,c=st.cs;
+ const R=()=>render();
+ if(a==='sheet-close'){st.sheet=null;R()}
+ else if(a==='tab'){st.tab=v;st.about=false;if(v!=='book')st.cOpen=false;else if(st.tab==='book'&&st.cOpen&&b.getAttribute('aria-current')==='page')st.cOpen=false;st.mood=st.doneToday?'happy':(hr>=23||hr<5)?'sleep':'nudge';R();$('#scr').scrollTop=0}
+ else if(a==='about'){st.about=true;R();$('#scr').scrollTop=0}
+ else if(a==='back-about'){st.about=false;R()}
+ else if(a==='search'){st.tab='ref';st.about=false;st.cOpen=false;R();const q=$('#q');if(q)q.focus()}
+ else if(a==='bseg'){st.seg=v;R()}
+ else if(a==='part'){st.openPart=st.openPart===+b.dataset.n?0:+b.dataset.n;R()}
+ else if(a==='chap'){if(b.dataset.id==='zvuki')openChapter();else toast('В прототипе открыта только глава 1.1 «Звуки и буквы»')}
+ else if(a==='continue'){openChapter(c.tab,c.les)}
+ else if(a==='hw'){c.cl.nums='1–3, 8';c.cl.stars=[];c.cl.lf='all';openChapter('classic')}
+ else if(a==='review')toast('Откроется короткий повтор по уроку «Слог и перенос»');
+ else if(a==='poke'){st.mood='happy';R();setTimeout(()=>{if(st.tab==='home'){st.mood=st.doneToday?'happy':'nudge';R()}},1400)}
+ else if(a==='cback'){st.cOpen=false;R();$('#scr').scrollTop=0}
+ else if(a==='ctab'){c.tab=v;R();$('#scr').scrollTop=0}
+ else if(a==='les'){c.les=+v;st.mood='think';R();$('#scr').scrollTop=0}
+ else if(a==='lessheet'){st.sheet=`<div class="in"><div class="grab"></div><h3>Уроки главы</h3><div class="lsl" style="margin-top:8px">${lesList()}</div><div style="height:10px"></div><button class="big ghost" data-act="sheet-close">Закрыть</button></div>`;R()}
+ else if(a==='fold'){c.fold[v]=c.fold[v]?0:1;R()}
+ else if(a==='labw'){st.lab={w:+v,pick:null};R()}
+ else if(a==='labp'){const w=LAB[st.lab.w];st.lab.pick=+v;st.mood=+v===w[2]?'happy':'oops';R()}
+ else if(a==='term'){const t=X.terms[b.dataset.id];if(t)st.sheet=sheetOf(`<span class="kick">Термин</span><h3>${esc(t.t)}</h3><p class="lp" style="margin-top:6px">${esc(t.d)}</p>${t.ch&&CH[t.ch]?`<p class="sub">Изучается полностью: глава ${CH[t.ch].num} «${esc(CH[t.ch].t)}»</p>`:''}`);else toast('Карточка термина откроется здесь');R()}
+ else if(a==='gocl'){c.cl.lf=v;c.cl.nums='';c.cl.stars=[];c.tab='classic';R();$('#scr').scrollTop=0}
+ else if(a==='gotr'){c.trl=v;c.tr=null;c.tab='train';R();$('#scr').scrollTop=0}
+ else if(a==='gots'){c.tab='tests';tsStart(+v);R();$('#scr').scrollTop=0}
+ else if(a==='trl'){c.trl=v;c.tr=null;R()}
+ else if(a==='trp'){const T=c.tr;if(T.picked!==null)return;T.picked=v;const g=v===T.qs[T.i].a;if(g)T.ok++;st.mood=g?'happy':'oops';R()}
+ else if(a==='trnext'){const T=c.tr;T.i++;T.picked=null;if(T.i>=T.qs.length){T.done=true;st.mood=T.ok>=8?'cheer':'happy'}else st.mood='think';R();$('#scr').scrollTop=0}
+ else if(a==='trnew'){c.tr=null;R();$('#scr').scrollTop=0}
+ else if(a==='star'){const s=+v,i=c.cl.stars.indexOf(s);if(i<0)c.cl.stars.push(s);else c.cl.stars.splice(i,1);R()}
+ else if(a==='lf'){c.cl.lf=v;R()}
+ else if(a==='exo'){c.cl.open=c.cl.open===+v?null:+v;R()}
+ else if(a==='exdone'){const n=+v;if(c.cl.done[n])delete c.cl.done[n];else{c.cl.done[n]=1;st.mood='happy';toast('Отмечено: упражнение '+n)}R()}
+ else if(a==='tsstart'){if(!b.disabled){tsStart(+v);R();$('#scr').scrollTop=0}}
+ else if(a==='tsclose'){c.ts=null;R()}
+ else if(a==='tsone'){c.ts.sel={v};R()}
+ else if(a==='tsmany'){const m=c.ts.sel.m||[];const i=m.indexOf(v);if(i<0)m.push(v);else m.splice(i,1);c.ts.sel={m};R()}
+ else if(a==='tssort'){const s=c.ts.sel.s||{};s[b.dataset.k]=v;c.ts.sel={s};R()}
+ else if(a==='tscheck'){const T=c.ts,q=T.qs[T.i];let g=false;
+  if(q.k==='one')g=T.sel.v===q.a;
+  else if(q.k==='many'){const m=T.sel.m||[];g=m.length===q.a.length&&q.a.every(x=>m.includes(x))}
+  else if(q.k==='type'){const val=($('#tin')||{value:''}).value.trim().toLowerCase();T.sel={t:val};g=val===q.a.toLowerCase()}
+  else g=q.items.every((it,k)=>T.sel.s[k]===it[1]);
+  T.checked=true;T.good=g;if(g)T.ok++;else T.miss.push(q);st.mood=g?'happy':'oops';R()}
+ else if(a==='tsnext'){const T=c.ts;T.i++;T.checked=false;T.sel={};if(T.i>=T.qs.length){T.end=true;c.tdone[T.l]=T.ok;st.mood=T.ok>=7?'cheer':'happy'}else st.mood='think';R();$('#scr').scrollTop=0}
+ else if(a==='mode')modeSheet();
+ else if(a==='setmode'){st.mode=v;st.sheet=null;R()}
+ else if(a==='fs'){st.fs=+v;$('#phone').style.setProperty('--fs',[.92,1,1.14][st.fs]);modeSheet()}
+ else if(a==='chip'){st.chip=v;R();const q=$('#q');if(q&&!st.q)q.focus()}
+ else if(a==='hit')openHit(+b.dataset.i);
+ else if(a==='goch'){st.sheet=null;if(b.dataset.id==='zvuki')openChapter('theory');else{st.tab='book';st.cOpen=false;R()}}
+ else if(a==='decks'){st.sheet=sheetOf(`<span class="kick">Карточки</span><h3>Колоды для повторения</h3><p class="sub">Повторение через 1, 3, 7 и 16 дней.</p><button class="row" data-act="sheet-close"><span class="b"><b>Н и НН</b><small>слова главы 6.3</small></span>${I.chev}</button><button class="row" data-act="sheet-close"><span class="b"><b>Ударения</b><small>слова главы 1.3</small></span>${I.chev}</button>`);R()}
+ else if(a==='finish'){R()}
+ else if(a==='copy'){try{navigator.clipboard.writeText(MAIL).then(()=>toast('Почта скопирована'),()=>toast('Выделите адрес и скопируйте вручную'))}catch(err){toast('Выделите адрес и скопируйте вручную')}}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='q'){st.q=e.target.value;$('#res').innerHTML=st.q||st.chip!=='all'?resultsHTML():'<p class="empty">Введите слово или выберите раздел выше.</p>'}
+ if(e.target.id==='bq'){st.bq=e.target.value;const p=e.target.selectionStart;render();const x=$('#bq');if(x){x.focus();x.setSelectionRange(p,p)}}
+ if(e.target.id==='nums'){st.cs.cl.nums=e.target.value;const p=e.target.selectionStart;render();const x=$('#nums');if(x){x.focus();x.setSelectionRange(p,p)}}
+ if(e.target.id==='nm'){st.name=e.target.value;lsSet('nr-name',st.name)}
+});
+$('#phone').addEventListener('contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault()});
+
+/* ---------- пояснения ---------- */
+function notes(){
+ const ms=Object.keys(MOODS);
+ $('#notes').innerHTML=`
+ <h2>Учебник остаётся учебником</h2>
+ <div class="nc"><span class="kick">Что не тронуто</span>
+  <p>Всё содержание на месте: полный текст урока с таблицами и схемами, «Тонкости», слой «Углублённо», режим «Проще», тренажёр, упражнения в тетрадь с номерами и звёздами, тесты четырёх форматов, словари. Любую главу можно читать подряд, как книгу, и открывать с любого места.</p>
+  <ul><li>Глава: вкладки <b>Теория · Тренажёр · Упражнения · Тесты</b>, как и было.</li>
+  <li>Теория показывает один урок за раз, с полным текстом. Список уроков главы — кнопка вверху, а на компьютере постоянная колонка слева.</li>
+  <li>Упражнения: поле «Номер» для домашнего задания («1–3, 8»), фильтр по звёздам, отметка «сделано». Ответов на экране нет, они у учителя.</li></ul></div>
+ <div class="nc"><span class="kick">Что убрано: шум, а не материал</span>
+  <div class="ba"><div><small>Было</small><b>8–9</b>входов на главной</div><div class="new"><small>Стало</small><b>1 + 2</b>«Продолжить», «Задано», «Повторить»</div>
+  <div><small>Было</small><b>≈420 px</b>шапка главы до текста</div><div class="new"><small>Стало</small><b>≈150 px</b>название, четыре вкладки, урок</div></div>
+  <ul><li>«Проще» и «Углублённо» стали одним выбором «Как объяснять» (значок Аа) с пояснением и размером текста.</li>
+  <li>«Термины», «Словарь», «Словарик», «Карточки» собраны во вкладку <b>Справочник</b> с одним поиском.</li>
+  <li>Содержание: разделы или маршрут по ступеням, поиск главы над списком.</li></ul></div>
+ <div class="nc"><span class="kick">Автор и выделение текста</span>
+  <p>К странице автора три пути: логотип в шапке, вкладка «Я» (карточка сразу под заголовком) и сама страница с контактами и проектами. Выделение при долгом нажатии выключено: в учебнике это три строки CSS (<b>user-select: none</b>, <b>-webkit-touch-callout: none</b>, исключение для полей ввода). Нажатие на термин по-прежнему открывает карточку.</p></div>
+ <h2 style="margin-top:6px">Ёшка</h2>
+ <div class="nc"><span class="kick">Маскот</span>
+  <p>Буква «ё»: дуга буквы — тело, две точки над ней — глаза со зрачками, которые следят за пальцем. Рот и взгляд меняются от ситуации. Он радуется верному ответу, говорит «давай посмотрим» при ошибке, не штрафует и не считает потери.</p>
+  <div class="mstage"><div class="mbig" id="mbig"></div><div class="mstates">${ms.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===st.stateDemo}">${MOODS[m][0]}</button>`).join('')}</div></div>
+  <p class="mcap" id="mcap"></p></div>
+ <div class="nc"><span class="kick">Что в прототипе настоящее</span>
+  <p class="mut">Настоящие данные: 51 глава, 9 разделов и 14 ступеней; уроки 1 и 2 главы «Звуки и буквы» с полным текстом, «Тонкостями» и слоем «Углублённо»; 29 упражнений в тетрадь (в главе их 100); 99 заданий тренажёра; 16 слотов тестов; термины и слова словаря. Условное: серия дней, минуты, «Повторить», «Задано». Схемы «Ударный и безударные» сделана упрощённо, остальные подключаются так же.</p></div>`;
+ mstate(st.stateDemo);
+}
+function mstate(m){st.stateDemo=m;$('#mbig').innerHTML=yo(m,110);$('#mcap').textContent=MOODS[m][1];document.querySelectorAll('.mstates button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+$('#notes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mstate(b.dataset.m)});
+$('#theme').addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=dark?'light':'dark'});
+$('#viewseg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;st.view=b.dataset.view;document.querySelectorAll('#viewseg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.view===st.view));render()});
+notes();render();
+
+</script>

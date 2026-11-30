@@ -44,14 +44,35 @@ function contHTML(){
 // Маскот «Ёшка» — минималистичный, в духе Мелеты и Notion: круг и несколько тонких линий, без украшений и букв.
 // Состояния: happy (сегодня занимались) — глаза-дуги и улыбка; nudge (серия идёт, сегодня ещё нет) — глаза-точки и ровный рот;
 // calm (серии нет) — закрытые глаза и лёгкая улыбка. Цвет — токены темы: светлая и тёмная.
-function mascotHTML(st){
- const L=d=>`<path class="mk-l" d="${d}"/>`,D=(x,y)=>`<circle class="mk-d" cx="${x}" cy="${y}" r="3.4"/>`;
- const f=st==='happy'?L('M30 46q5-8 10 0')+L('M60 46q5-8 10 0')+L('M36 63q14 16 28 0')
-  :st==='nudge'?D(36,46)+D(64,46)+L('M40 68h20')
-  :L('M30 46q5 6 10 0')+L('M60 46q5 6 10 0')+L('M41 66q9 6 18 0');
- return `<svg class="mk mk-${st}" viewBox="0 0 100 100" width="76" height="76" role="img" aria-label="${st==='happy'?'Ёшка радуется':st==='nudge'?'Ёшка ждёт':'Ёшка спокоен'}">
- <circle class="mk-ring" cx="50" cy="50" r="46"/>${f}</svg>`;
+// Маскот «Ёшка» — буква «ё»: дуга буквы — тело, две точки над ней — глаза со зрачками (следят за пальцем), рот меняется от настроения.
+// Настроения: calm (спокоен), nudge (ждёт), happy (рад), cheer (праздник), think (думает), oops (ошибка), sleep (спит). Без штрафов и грустных лиц.
+const YO_NAME={calm:'спокоен',nudge:'ждёт',happy:'рад',cheer:'радуется',think:'думает',oops:'ой, давай посмотрим',sleep:'спит'};
+function yoHTML(mood,size){
+ const E=(x,y)=>`<circle class="sc" cx="${x}" cy="${y}" r="8.5"/>`;
+ const sh={think:[-2.4,-2.6],oops:[0,2.2],nudge:[2.6,1.6]}[mood]||[0,0];
+ const P=(x,y)=>`<circle class="pu" cx="${x+sh[0]}" cy="${y+sh[1]}" r="3.7"/>`;
+ let eyes,mouth;
+ if(mood==='happy'||mood==='cheer'){
+  eyes='<path class="a" d="M28.5 21q8.5-12 17 0"/><path class="a" d="M54.5 21q8.5-12 17 0"/>';
+  mouth=mood==='cheer'?'<path class="mo" d="M41 46q9 13 18 0z"/>':'<path class="m" d="M41 47q9 10 18 0"/>'}
+ else if(mood==='sleep'){
+  eyes='<path class="a" d="M28.5 20h17"/><path class="a" d="M54.5 20h17"/>';
+  mouth='<path class="m" d="M45 50q5 3 10 0"/><text class="z" x="74" y="12">z</text>'}
+ else{
+  eyes=E(37,20)+E(63,20)+`<g class="look">${P(37,20)}${P(63,20)}</g>`;
+  mouth=mood==='oops'?'<path class="m" d="M41 51q4.5-4 9 0t9 0"/>':mood==='think'?'<path class="m" d="M44 50h12"/>':mood==='nudge'?'<path class="m" d="M43 48q7 6 14 0"/>':'<path class="m" d="M42 47q8 8 16 0"/>'}
+ return `<svg class="yo yo-${mood}" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="Ёшка ${YO_NAME[mood]}"><ellipse class="sh" cx="50" cy="96" rx="30" ry="3.4"/>`+
+  `<g class="body"><path class="e" d="M23 62H77A27 27 0 1 0 68.5 81"/>${mouth}</g><g class="eyes">${eyes}</g></svg>`;
 }
+// значок-плитка (логотип приложения): буква «ё» на тёплом фоне; зрачков нет
+const yoIcon=(size,cls)=>`<svg class="yo-ico ${cls||''}" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><rect width="100" height="100" rx="24"/><g transform="translate(50 50) scale(.68) translate(-50 -59)"><path d="M26 70H74A24 24 0 1 0 66 88"/><circle cx="37" cy="27" r="7.5"/><circle cx="63" cy="27" r="7.5"/></g></svg>`;
+const mascotHTML=st=>yoHTML(st==='calm'?'calm':st,76);
+// зрачки Ёшки следят за курсором или пальцем
+document.addEventListener('pointermove',e=>{
+ document.querySelectorAll('.yo').forEach(s=>{const r=s.getBoundingClientRect();if(!r.width)return;
+  const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.3);
+  s.style.setProperty('--lx',(Math.max(-1,Math.min(1,dx/200))*3).toFixed(1)+'px');
+  s.style.setProperty('--ly',(Math.max(-1,Math.min(1,dy/200))*2.4).toFixed(1)+'px')})});
 const dayWord=n=>plural(n,'день','дня','дней');
 function streakHTML(me){
  const k=streakInfo();
@@ -76,7 +97,7 @@ const PROJ=[
 const projIco=p=>p.im?`<span class="pico img"><img src="${p.im}" alt="" width="48" height="48"></span>`:`<span class="pico" style="--pc:${p.c}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.g}</svg></span>`;
 function aboutHTML(){
  return `<div class="bkhbar"><div class="in"><button class="back" data-hgo="home">‹ Главная</button><span class="tools"><button class="ibtn" data-hgo="toc">${ico('book',18)}Учебник</button></span></div></div>
- <div class="wrap about"><div class="abrand"><svg class="logo-mk" viewBox="0 0 96 96" width="64" height="64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="90" height="90" rx="16" stroke-width="2.2"/><rect x="10" y="10" width="76" height="76" rx="10" stroke-width="1"/><path d="M48 22v52M38 22h20M38 74h20M32 34h32" stroke-width="5.2"/><path d="M48 50h8a11 11 0 0 1 0 24h-8" stroke-width="5.2"/><path d="M10 48h4M82 48h4M48 10v4M48 82v4" stroke-width="1.4"/></svg><div><h1 class="wordmark">Интерактивный <em>русский</em></h1><div class="sub">Учебник русского языка</div></div></div><header class="chhead"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h2>Об авторе</h2><div class="sub">${AUTH.name}</div></div></header>
+ <div class="wrap about"><div class="abrand">${yoIcon(64,'logo-mk')}<div><h1 class="wordmark">Интерактивный <em>русский</em></h1><div class="sub">Учебник русского языка</div></div></div><header class="chhead"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h2>Об авторе</h2><div class="sub">${AUTH.name}</div></div></header>
  <section class="auth card"><p class="an">${AUTH.name}</p><p>Литератор, магистрант первого курса; преподаёт русский язык. «Интерактивный русский» написан и выстроен автором с помощью Claude (Anthropic): сбор, проверка и оформление материала.</p><p>Учебник бесплатный; данные ученика хранятся только на его устройстве. Нашли ошибку или есть предложение? Напишите — отвечу.</p><p class="al">${authLinks()}</p><p class="am">${AUTH.mail}</p></section>
  <div class="kick" style="margin-top:14px">Печатная книга</div><p class="note">Вся теория, упражнения и тесты одним файлом (в конце — глоссарий и школьный словарь): можно читать без интернета, печатать и пересылать. <a href="download/uchebnik.pdf" download>PDF</a> · <a href="download/uchebnik.fb2.zip" download>FB2 для читалки</a> (на сайте; в файле без сети ссылки не работают).</p>
  <div class="kick" style="margin-top:14px">Другие проекты</div><div class="projs">${PROJ.map(p=>`<a class="proj" href="${p.u}" target="_blank" rel="noopener noreferrer">${projIco(p)}<span class="b"><b>${p.t}${p.me?' · вы здесь':''}</b><small>${p.d}</small></span></a>`).join('')}</div></div>`;
@@ -102,18 +123,12 @@ function todayHTML(){
 function homeHTML(){
  const ready=ALLCH.filter(m=>CHAPTERS[m.id]),nles=ready.reduce((s,m)=>s+CHAPTERS[m.id].lessons.length,0);
  const hasName=!!((S.prof||{}).name||'').trim(),dl=dateLine();
- let h=`<div class="wrap hm" id="hmwrap"><header class="hmtop"><div class="hmhi"><h1>${greet()}</h1><div class="sub">${dl}${hasName?'':`${dl?'<span class="hmdot"></span>':''}<button class="linkbtn" data-hgo="me" data-hname>Указать имя</button>`}</div></div>
+ let h=`<div class="wrap hm" id="hmwrap"><div class="hmbrand">${brandHTML()}</div><header class="hmtop"><div class="hmhi"><h1>${greet()}</h1><div class="sub">${dl}${hasName?'':`${dl?'<span class="hmdot"></span>':''}<button class="linkbtn" data-hgo="me" data-hname>Указать имя</button>`}</div></div>
  <button class="hmava" data-hgo="me" aria-label="Мои результаты и профиль" title="Мои результаты">${avaHTML('ava')}</button></header>
  <div class="hmgrid"><div class="hmcol">${contHTML()}
  <input class="bsearch" id="q" type="search" placeholder="Найти тему, урок, термин или слово" autocomplete="off" aria-label="Поиск по учебнику">
  <div class="sres" id="sres"></div>
- <section class="hmbook" aria-label="Учебник">
-  <button class="hmbig" data-hgo="toc">${ico('book',24)}<span class="b"><b>Учебник</b><small>${ready.length} ${plural(ready.length,'глава','главы','глав')} · ${nles} ${plural(nles,'урок','урока','уроков')}</small></span>${HI.chev}</button>
-  <div class="hmref" role="group" aria-label="Словари и термины">
-   <button data-view="gloss">${ico('gloss',20)}<b>Термины</b></button>
-   <button data-view="dict">${ico('dict',20)}<b>Словарь</b></button>
-   <button data-view="cards">${ico('cards',20)}<b>Карточки</b></button></div>
- </section></div><div class="hmcol">${nextHTML()}`;
+</div><div class="hmcol">${nextHTML()}`;
  // одним списком: заданное, что повторить, что не доведено — не больше четырёх строк
  const rows=[];
  recentList().slice(0,1).forEach(x=>{const m=chById(x.ch),list=clParse(CHAPTERS[x.ch],String(x.r).replace(/,/g,', '));if(!list.length)return;
@@ -245,6 +260,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.hgo){if(d.hgo==='me'){ME={edit:'hname' in d,bk:'',pv:null,err:'',wipe:0}}
   if(d.hgo==='toc'){S.view='book';save()}
+  if(d.hgo==='ref'){if(!['gloss','dict','cards'].includes(S.view))S.view='dict';save();go({v:'toc'});return}
   go({v:d.hgo});if('hname' in d){const i=document.querySelector('[data-meform] input');if(i)i.focus()}return}
  if('hcont' in d){goCont();return}
  if(d.hrep){const L=LES[d.hrep];if(L)goTrainLes(L.ch,L.n);return}
@@ -265,3 +281,24 @@ document.addEventListener('click',e=>{
   if(k===3){wipeAll();ME={edit:false,bk:'',pv:null,err:'',wipe:0};go({v:'home'});toast('Все данные стёрты');return}
   ME.wipe=k;meRe(k?'.mewipe .mebox [data-wipe="0"]':null);return}
 });
+
+// ---------- нижняя панель разделов: Главная · Учебник · Справочник · Я ----------
+const TB_ICO={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>',
+ ref:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+ me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>'};
+function shellTab(){
+ if(route.v==='home')return 'home';
+ if(route.v==='me'||route.v==='about')return 'me';
+ if(route.v==='toc')return (S.view||'book')==='book'?'book':'ref';
+ if(route.v==='word'||route.v==='deck'||route.v==='study')return 'ref';
+ return 'book';
+}
+function shellMount(){
+ let t=document.getElementById('tabbar');
+ if(!t){t=document.createElement('nav');t.id='tabbar';t.className='tabbar';t.setAttribute('aria-label','Разделы');document.body.appendChild(t)}
+ const cur=shellTab();
+ t.innerHTML=[['home','Главная'],['book','Учебник'],['ref','Справочник'],['me','Я']].map(([k,n])=>`<button data-hgo="${k==='book'?'toc':k}" ${cur===k?'aria-current="page"':''}>${TB_ICO[k]}${n}</button>`).join('');
+}
+const brandHTML=()=>`<button class="hbrand" data-hgo="about" aria-label="Об авторе и проекте">${yoIcon(30)}<span class="wordmark">Интерактивный <em>русский</em></span></button>`;

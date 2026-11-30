@@ -26,6 +26,7 @@ jobs:
         run: |
           npm install
           npx cap add android
+          npx @capacitor/assets generate --android --assetPath assets || echo "значок не сгенерирован, остался стандартный"
           npx cap sync android
       - name: Gradle assembleDebug
         working-directory: android

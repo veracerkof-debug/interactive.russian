@@ -176,15 +176,33 @@
 .hmsk .hmh{margin:0 0 2px}
 .hmsk .hmnote{margin:2px 0}
 .hmnote.sm{font-size:12px;color:var(--l3)}
-.mk{flex:0 0 auto;width:72px;height:72px;overflow:visible}
-.mk-ring{fill:color-mix(in srgb,var(--tint) 22%,var(--cell));stroke:color-mix(in srgb,var(--tint) 75%,var(--ink));stroke-width:2}
-.mk-l{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.mk-d{fill:var(--ink)}
-.mk-a{fill:var(--tint-text);font-family:Georgia,"Times New Roman",serif;font-weight:700;text-anchor:middle}
-.mk-happy{animation:mkhop 2.4s ease-in-out 1}
-@keyframes mkhop{0%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}60%{transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){.mk-happy{animation:none}}
-@media (max-width:380px){.hmsk{gap:10px}.mk{width:60px;height:60px}}
+.yo{display:block;flex:0 0 auto;overflow:visible;width:76px;height:76px;transform-origin:50% 92%}
+.yo .e{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.yo .sh{fill:var(--ink);opacity:.09}
+.yo .sc{fill:var(--cell);stroke:var(--tint);stroke-width:4}
+.yo .pu{fill:var(--ink)}
+.yo .a{fill:none;stroke:var(--tint);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.yo .m{fill:none;stroke:var(--ink);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.yo .mo{fill:var(--ink)}
+.yo .z{fill:var(--tint);font:700 15px var(--font)}
+.yo .look{transform:translate(var(--lx,0px),var(--ly,0px));transition:transform .12s ease-out}
+.yo .eyes,.yo .body{transform-box:fill-box;transform-origin:center;transition:transform .25s}
+.yo-calm .eyes,.yo-nudge .eyes,.yo-think .eyes{animation:yoblink 5.5s infinite}
+@keyframes yoblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.yo-happy{animation:yohop .7s ease-out}
+.yo-cheer{animation:yohop .55s ease-out 3}
+@keyframes yohop{0%{transform:translateY(0)}35%{transform:translateY(-9px) rotate(-3deg)}70%{transform:translateY(0) rotate(2deg)}100%{transform:translateY(0)}}
+.yo-nudge .body{animation:yotilt 3.2s ease-in-out infinite}
+@keyframes yotilt{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+.yo-think .body{transform:rotate(5deg)}.yo-oops .body{transform:rotate(-5deg)}.yo-sleep .body{transform:rotate(-3deg)}
+.yo-sleep .z{animation:yozz 2.4s ease-in-out infinite}
+@keyframes yozz{0%,100%{opacity:.35;transform:translateY(2px)}50%{opacity:1;transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.yo,.yo *{animation:none!important;transition:none!important}}
+/* значок-плитка (логотип приложения) */
+.yo-ico{display:block}.yo-ico rect{fill:#9C7242}
+.yo-ico g{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.yo-ico g circle{fill:#fff;stroke:none}
+@media (max-width:380px){.hmsk{gap:10px}.yo{width:60px;height:60px}}
 
 /* ---------- минималистичная главная ---------- */
 .hm .bsearch{margin:0}
@@ -194,7 +212,7 @@
 .hmref button{min-height:60px;align-items:center;text-align:center;padding:8px 6px}
 .hmref b{font-size:14px}
 .hmref svg{margin-bottom:2px}
-.hmtoday .mk{width:52px;height:52px}
+.hmtoday .yo{width:52px;height:52px}
 .hmtoday .hmsk{gap:12px}
 .hmtoday .hmh{font-size:16px}
 .hmtoday .hmday i{width:32px;height:32px}
@@ -259,7 +277,7 @@
 .hm .hmact{min-height:32px;padding:0 10px;font-size:13px}
 .hmtoday{padding:10px 12px;gap:0}
 .hmtoday .hmsk{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-areas:"m b" "d d";gap:2px 10px;align-items:center}
-.hmtoday .mk{grid-area:m;width:44px;height:44px}
+.hmtoday .yo{grid-area:m;width:44px;height:44px}
 .hmtoday .b{grid-area:b}
 .hmtoday .hmdays{grid-area:d;margin-top:2px}
 .hmtoday .hmh{font-size:15px;margin:0}
@@ -283,9 +301,6 @@
 @media (max-height:760px){.hm[data-rows] .hmnext{display:none}}
 @media (max-height:690px){.hm .hmbook .hmbig small,.hm .hmtop .sub{display:none}.hmcont .hmcta{min-height:40px}.hm .bsearch{min-height:40px}.wrap.hm{gap:8px}.hmtoday .hmday small{display:none}}
 
-/* минималистичный маскот: линии тоньше, круг без заливки-акцента */
-.mk-ring{fill:var(--cell);stroke:color-mix(in srgb,var(--ink) 80%,transparent);stroke-width:2.2}
-.mk-l{stroke-width:3;stroke:var(--ink)}
 /* главная занимает весь экран: свободное место делится между блоками, подпись — внизу */
 .wrap.hm{min-height:100vh;min-height:100dvh;box-sizing:border-box;gap:clamp(10px,calc(2.4dvh - 10px),26px)}
 .wrap.hm{justify-content:space-between}
@@ -303,12 +318,12 @@
 @media(min-width:900px){.projs{display:grid;grid-template-columns:1fr 1fr}}
 .pico.img{background:none;overflow:hidden}.pico.img img{width:48px;height:48px;border-radius:14px;display:block}
 
-/* логотип: ять (Ѣ) в рамке-экслибрисе и надпись в старом книжном стиле */
+/* логотип: Ёшка (буква «ё») в плитке и надпись в старом книжном стиле */
 .logo-mk{display:block}
 .wordmark{font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;font-weight:600;font-variant:small-caps;letter-spacing:.8px;line-height:1.15;color:var(--ink)}
 .wordmark em{font-style:italic;color:var(--tint-text);font-weight:600}
 #splash h1.wordmark{font-size:30px;margin:16px 0 0}
 .sp-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 6px;color:var(--tint-text);animation:spIn .7s .16s ease both}
 .sp-orn i{display:block;width:44px;height:1px;background:currentColor;opacity:.55}.sp-orn b{font-size:10px;font-weight:400}
-.abrand{display:flex;align-items:center;gap:14px;margin:4px 0 14px}.abrand .logo-mk{width:64px;height:64px;flex:none;color:var(--tint-text)}
+.abrand{display:flex;align-items:center;gap:14px;margin:4px 0 14px}.abrand .logo-mk{width:64px;height:64px;flex:none}
 .abrand .wordmark{font-size:23px;margin:0}

@@ -4,6 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 const ROOT=path.resolve(__dirname,'../..');const T=path.join(ROOT,'dist','_smoke.html');const U='file://'+T;
 // теория показывает один урок за раз; большинству проверок нужны все уроки на экране — их показываем стилем (отдельный блок в конце проверяет настоящее поведение)
 const SA=()=>{document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.bktext.one .bkles:not(.on){display:flex!important}';document.head.appendChild(st)})};
+const toSetup=async pg=>{if(await pg.$('[data-trsetup]'))await pg.click('[data-trsetup]');while(await pg.$('[data-trl][aria-pressed="false"]'))await pg.click('[data-trl][aria-pressed="false"]')}; // тренажёр запускается сразу; настройки — по кнопке
 const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
 (async()=>{
  fs.writeFileSync(T,'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+fs.readFileSync(path.join(ROOT,'dist/index.html'),'utf8')+'</body></html>');
@@ -16,7 +17,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  check(await p.evaluate(()=>document.querySelectorAll('.bterm').length)>50,'автоссылки терминов');
  // тренажёр
  await p.click('[data-tab="train"]');
- for(const m of ['pick','cols','err']){await p.click(`[data-trm="${m}"]`);await p.click('[data-trc="20"]');await p.click('[data-trgo]');let steps=0;
+ for(const m of ['pick','cols','err']){await toSetup(p);await p.click(`[data-trm="${m}"]`);await p.click('[data-trc="20"]');await p.click('[data-trgo]');let steps=0;
   for(let k=0;k<25;k++){
    if(await p.$('[data-trp]:not([disabled])')) await p.click('[data-trp]:not([disabled])');
    if(await p.$('[data-trp]:not([disabled])')&&!(await p.$('[data-trnext]'))) await p.click('[data-trp]:not([disabled])');
@@ -30,7 +31,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  await p.click('[data-cls="0"]');const nAll=await p.evaluate(()=>document.querySelectorAll('.clex').length);
  check(nAll>=40&&n5>0&&n5<nAll,`упражнения: всего ${nAll}, ★★★★★ ${n5}`);
  // глава Н и НН
- await p.goto(U+'#ch-nn');await p.click('[data-tab="train"]');
+ await p.goto(U+'#ch-nn');await p.click('[data-tab="train"]');await toSetup(p);
  check((await p.evaluate(()=>document.querySelector('#trainer').innerText)).includes('в банке 89 '),'тренажёр «Н и НН»: 89 заданий');
  // оглавление → урок
  await p.goto(U+'#toc');await p.click('[data-ojump2="pr4"]');await p.waitForTimeout(500);
@@ -164,7 +165,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   check(oldMe&&(await q.innerText('.hmcont')).includes('Причастие')&&!!await q.$('[data-hun="prichastie"]'),'старое сохранение без новых полей открывается: «Продолжить», «Не доведено до конца», кабинет');
   await q.click('[data-hcont]');await q.waitForTimeout(150);check((await hash())==='#ch-prichastie/theory/pr2','«Продолжить» ведёт к уроку, на котором остановился');
   // ответы тренажёра → S.ans (первая попытка, по уроку)
-  await q.goto(U+'#ch-prichastie/train');await q.click('[data-trm="pick"]');await q.click('[data-trgo]');
+  await q.goto(U+'#ch-prichastie/train');await toSetup(q);await q.click('[data-trm="pick"]');await q.click('[data-trgo]');
   for(let k=0;k<4;k++){await q.click('[data-trp]:not([disabled])');await q.click('[data-trnext]')}
   let s=await LS();const an=Object.values(s.ans||{}),sum=an.reduce((x,a)=>x+a.n,0);
   check(sum===4&&an.every(a=>/^[01]+$/.test(a.r)&&a.r.length===a.n&&a.ok<=a.n)&&Object.keys(s.ans).every(k=>/^pr\d$/.test(k)),`после 4 ответов в тренажёре в S.ans — 4 записи по урокам (${sum})`);
@@ -342,7 +343,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.click('[data-tab="classic"]');await q.waitForTimeout(150);
   check(!!await q.$('#cl201'),'«Углублённо»: упражнения от 201 в списке');
   await q.click('[data-tab="train"]');await q.waitForTimeout(150);
-  check(!(await q.$('[data-trm="cols"]'))&&!(await q.$('[data-trm="err"]')),'«Углублённо»: без заданий с пропуском нет «Столбиков» и «Найти ошибку»');
+  await toSetup(q);check(!(await q.$('[data-trm="cols"]'))&&!(await q.$('[data-trm="err"]')),'«Углублённо»: без заданий с пропуском нет «Столбиков» и «Найти ошибку»');
   await q.click('[data-tab="tests"]');await q.waitForTimeout(150);
   check((await q.$$('#tests [data-tsgo]')).length>=6,'«Углублённо»: тесты по урокам открываются');
   await q.click('[data-adv]');await q.waitForTimeout(100);

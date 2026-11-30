@@ -410,9 +410,9 @@ document.addEventListener('click',e=>{
  if(d.trl){const l=+d.trl;TR.les=TR.les.includes(l)?TR.les.filter(x=>x!==l):[...TR.les,l].sort();if(!TR.les.length)TR.les=[l];route.l=TR.les.length===1&&TR.les.length<CC().lessons.length?CC().lessons[TR.les[0]-1].id:undefined;syncHash();trRe();return}
  if(d.trm){TR.mode=d.trm;trRe();return}
  if(d.trc){TR.cnt=d.trc==='all'?'all':+d.trc;trRe();return}
- if('trgo' in d){if(route.v==='step')stepTrStart(route.n);else trStart();trRe(true);return}
+ if('trgo' in d){TR.setup=false;if(route.v==='step')stepTrStart(route.n);else trStart();trRe(true);return}
  if('trerr' in d){const w=TR.run.wrong;trStart(shuffle(w));trRe(true);return}
- if('trsetup' in d){TR.run=null;trRe(true);return}
+ if('trsetup' in d){TR.run=null;TR.setup=true;trRe(true);return}
  if(d.trp){const t=TR.run.tasks[TR.run.i];if(S.easy&&!t.hinted&&d.trp!==t.it.a){t.hinted=true;t.first=d.trp;trScore([[t.it,false]]);trRe();return}t.ans=d.trp;if(!t.hinted)trScore([[t.it,d.trp===t.it.a]]);trRe();return}
  if(d.tre!==undefined){const t=TR.run.tasks[TR.run.i];t.pick=+d.tre;trScore([[t.items[t.bad],t.pick===t.bad]]);trRe();return}
  if(d.trset!==undefined){const t=TR.run.tasks[TR.run.i];t.set[+d.trset]=d.v;trRe();return}

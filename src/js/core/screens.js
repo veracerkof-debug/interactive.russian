@@ -13,7 +13,8 @@ function hashFor(r){
  if(r.v==='word')return 'w-'+encodeURIComponent(r.id);
  if(r.v==='deck')return 'deck-'+r.id;
  if(r.v==='study')return 'study-'+r.id;
- if(r.v==='home'||r.v==='me'||r.v==='about')return r.v;
+ if(r.v==='home'||r.v==='me'||r.v==='about'||r.v==='klist')return r.v;
+ if(r.v==='k')return 'k-'+r.l+(r.ph&&r.ph!=='read'?'/'+r.ph:'');
  if(r.v==='step')return 'step-'+r.n;
  if(r.v==='opc')return 'opc-'+r.id;
  if(r.v!=='ch')return viewHash();
@@ -56,6 +57,9 @@ function fromHash(){const h=location.hash.slice(1);
  if(sm&&STEPS[sm[1]-1]){route={v:'step',n:+sm[1]};TSV=TS&&TS.step===route.n?'run':'list';return}
  const om=h.match(/^opc-([a-z0-9_]+)$/);
  if(om&&opcOk(om[1])){route={v:'opc',id:om[1]};TSV=TS&&TS.opc===om[1]?'run':'list';return}
+ const km=h.match(/^k-([\w]+)(?:\/(read|train|check))?$/);
+ if(km&&LES[km[1]]&&typeof kEnter==='function'){kEnter(km[1],km[2]);return}
+ if(h==='klist'&&typeof kListHTML==='function'){route={v:'klist'};return}
  if(h===''||h==='home'){route={v:'home'};return}
  if(h==='me'){route={v:'me'};return}
  if(h==='about'){route={v:'about'};return}
@@ -300,13 +304,16 @@ function render(){
  else if(route.v==='deck') app.innerHTML=deckHTML(route.id);
  else if(route.v==='study') app.innerHTML=studyHTML();
  else if(route.v==='word') app.innerHTML=wordHTML(route.id);
- else if(route.v==='home') app.innerHTML=homeHTML();
+ else if(route.v==='home') app.innerHTML=VARIANT==='kurs'?kHomeHTML():homeHTML();
+ else if(route.v==='k') app.innerHTML=kLessonHTML();
+ else if(route.v==='klist') app.innerHTML=kListHTML();
  else if(route.v==='me') app.innerHTML=meHTML();
  else if(route.v==='about') app.innerHTML=aboutHTML();
  else if(route.v==='step') app.innerHTML=stepHTML(route.n);
  else if(route.v==='opc') app.innerHTML=opcHTML(route.id);
  else app.innerHTML=tocHTML();
  if(route.v==='ch')statWhere();
+ if(route.v==='k')kPost();
  shellMount();
  meBind();
  const q=$('#q'); if(q){q.addEventListener('input',search);}

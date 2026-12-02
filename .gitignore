@@ -11,3 +11,8 @@ dist/print/
 
 dist/kurs.html
 www-kurs/
+
+dist/chunks/
+www-kurs/
+dist/index.html
+dist/kurs.html

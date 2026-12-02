@@ -66,7 +66,9 @@ function clList(c,list,books){
 }
 
 function classicHTML(){
- const c=CC(),CL=c.classic,LN=c.lnames;
+ const c=CC();
+ if(c.nclassic&&(!kzReady(c.id,'classic')||kzAdvPending(c)))return kzLoadingHTML('Упражнения',c.id+':'+(kzReady(c.id,'classic')?'adv':'classic'));
+ const CL=c.classic,LN=c.lnames;
  const doneN=CL.filter(e=>S.done[clKey(e)]).length;
  // вид «задание»: только выбранные номера
  if(CLR&&CLR.length){

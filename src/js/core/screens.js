@@ -100,7 +100,7 @@ function tocHTML(){
 }
 
 // вкладки главы: только то, что в главе уже есть (глава может быть пока только теорией)
-const chTabs=ch=>[['theory','Теория'],...(ch.bank&&ch.bank.length||ch.wk?[['train','Тренажёр']]:[]),...(ch.classic&&ch.classic.length?[['classic','Упражнения']]:[]),...(ch.tests?[['tests','Тесты']]:[])];
+const chTabs=ch=>[['theory','Теория'],...(ch.bank&&ch.bank.length||ch.wk?[['train','Тренажёр']]:[]),...(ch.nclassic>0?[['classic','Упражнения']]:[]),...(ch.tests?[['tests','Тесты']]:[])];
 const chTab=ch=>{const t=S.tab||'theory';return chTabs(ch).some(x=>x[0]===t)?t:'theory'};
 function chapterHTML(id){
  const meta=chById(id); const ch=CHAPTERS[id];
@@ -153,8 +153,8 @@ function chapterHTML(id){
 function chSide(id){
  const ch=CHAPTERS[id],tab=chTab(ch),d=ch.lessons.filter(l=>S.done[l.id]).length;
  const tabs=`<div class="stabs">${chTabs(ch).map(([k,t])=>`<button class="ghost" data-otab="${k}" aria-pressed="${tab===k}">${t}</button>`).join('')}</div>`;
- if(tab==='classic'){const dn=ch.classic.filter(e=>S.done['cl-'+id+'-'+e.n]).length;
-  return `<aside class="chside" aria-label="Упражнения главы">${NAVSIDE}<div class="kick">Упражнения · выполнено ${dn} из ${ch.classic.length}</div>${clFindHTML(1)}${clMapHTML(ch)}${tabs}</aside>`}
+ if(tab==='classic'&&kzReady(id,'classic')){const dn=clDoneN(ch);
+  return `<aside class="chside" aria-label="Упражнения главы">${NAVSIDE}<div class="kick">Упражнения · выполнено ${dn} из ${ch.nclassic}</div>${clFindHTML(1)}${clMapHTML(ch)}${tabs}</aside>`}
  return `<aside class="chside" aria-label="Содержание главы">${NAVSIDE}<div class="kick">Содержание · ${d} из ${ch.lessons.length}</div>
  <ol class="otl sotl">${ch.lessons.map((l,i)=>`<li><button data-ojump="${l.id}" data-sl="${l.id}" class="${S.done[l.id]?'dn':''}"><span class="on">${i+1}</span><span>${l.t}</span>${S.done[l.id]?'<span class="ok">✓</span>':''}</button>
   ${S.easy||tab!=='theory'?'':`<ol>${secs(l).map(x=>`<li><button data-ojump="${x.id}">${x.t}</button></li>`).join('')}</ol>`}</li>`).join('')}</ol>
@@ -169,7 +169,7 @@ const NV_MODE={theory:['Теория','прочитать правило'],train
 function nvHas(ch,k,l){
  if(k==='theory')return true;
  if(k==='train')return !!(ch.bank&&ch.bank.length||ch.wk)&&(!l||(ch.bank||[]).some(b=>b.l===l)||!!(ch.wk&&mAvail(ch,[l]).length));
- if(k==='classic')return !!(ch.classic&&ch.classic.length)&&(!l||ch.classic.some(e=>e.l===l));
+ if(k==='classic')return ch.nclassic>0&&(!l||!kzReady(ch.id,'classic')||ch.classic.some(e=>e.l===l));
  if(k==='tests')return !!ch.tests&&(!l||ch.tests.some(t=>t.l===l));
 }
 function nvCur(ch){ // урок, на котором ученик сейчас
@@ -300,6 +300,9 @@ function studyHTML(){
 
 function render(){
  const app=$('#app');
+ if(KZ_LAZY){ // нужные куски — срочно: упражнения и «Углублённо» открытой главы, большой словарь на экране словаря
+  if((route.v==='ch'||route.v==='k')&&CHAPTERS[route.id]){kzNeed(route.id,'classic',true);if(S.adv)kzNeed(route.id,'adv',true)}
+  if(route.v==='toc'&&S.view==='dict')kzNeed('big','big',true)}
  if(route.v==='ch') app.innerHTML=chapterHTML(route.id);
  else if(route.v==='deck') app.innerHTML=deckHTML(route.id);
  else if(route.v==='study') app.innerHTML=studyHTML();
@@ -331,9 +334,14 @@ function search(e){
  const res=[],R=(ty,t,sub,attr)=>res.push(`<button ${attr}><span class="ty">${ty}</span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</button>`);
  // упражнение по номеру: «12», «упр. 12», «4.6.12»
  const xm=v.match(/^(?:упр[а-яё]*\.?\s*|№\s*)?(?:(\d)\.(\d+)[.\s]+)?(\d+)$/);
+ let kzWait=false;
  if(xm)ALLCH.forEach(c=>{const ch=CHAPTERS[c.id];if(!ch)return;const i=c.part.ch.indexOf(c);
-  if(xm[1]&&(+xm[1]!==c.part.n||+xm[2]!==i+1))return;const e=ch.classic.find(x=>x.n===+xm[3]);
+  if(xm[1]&&(+xm[1]!==c.part.n||+xm[2]!==i+1))return;
+  if(ch.nclassic&&!kzReady(c.id,'classic')){kzWait=true;kzNeed(c.id,'classic',false);return}
+  const e=(ch.classic||[]).find(x=>x.n===+xm[3]);
   if(e)R('Упражнение',`Упражнение ${e.n}`,`Глава ${c.part.n}.${i+1} · ${c.t}`,`data-exgo="${c.id}:${e.n}"`)});
+ if(kzWait){KZ.subs.push(()=>search(e));R('Загрузка','Упражнения загружаются…','','disabled')}
+ if(KZ_LAZY)kzNeed('big','big',false);
  ALLCH.forEach(c=>{if((c.t+' '+c.s).toLowerCase().includes(v))R('Глава',c.t,c.part.t+(CHAPTERS[c.id]?'':' · готовится'),`data-ch="${c.id}"`)});
  Object.values(CHAPTERS).forEach(ch=>ch.lessons.forEach(l=>{
   if(l.t.toLowerCase().includes(v))R('Урок',l.t,lesName(l.id),`data-ojump2="${l.id}"`);
@@ -443,4 +451,6 @@ function rerenderEx(les){const old=document.getElementById('ex-'+les.id);const o
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.sheet'))closeSheet(true)});
 window.addEventListener('popstate',onLoc);
 window.addEventListener('hashchange',onLoc);
-fromHash();if(!location.hash&&route.v==='home')syncHash();render();if(route.v==='ch')setTimeout(restoreScroll,0);
+// запуск: в обычном режиме сразу; с ?eager (или window.__EAGER — автоматические проверки, печатная книга) — когда загружены все куски
+const boot=()=>{fromHash();if(!location.hash&&route.v==='home')syncHash();render();if(route.v==='ch')setTimeout(restoreScroll,0);if(KZ_LAZY)setTimeout(kzPrefetch,1500);termWarmup()};
+if(KZ_LAZY&&(window.__EAGER||/[?&]eager\b/.test(location.search)))kzAll().then(boot);else boot();

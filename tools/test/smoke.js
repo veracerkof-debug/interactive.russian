@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const ROOT=path.resolve(__dirname,'../..');const T=path.join(ROOT,'dist','_smoke.html');const U='file://'+T;
 // теория показывает один урок за раз; большинству проверок нужны все уроки на экране — их показываем стилем (отдельный блок в конце проверяет настоящее поведение)
-const SA=()=>{document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.bktext.one .bkles:not(.on){display:flex!important}';document.head.appendChild(st)})};
+const SA=()=>{window.__EAGER=1;document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.bktext.one .bkles:not(.on){display:flex!important}';document.head.appendChild(st)})};
 const toSetup=async pg=>{if(await pg.$('[data-trsetup]'))await pg.click('[data-trsetup]');while(await pg.$('[data-trl][aria-pressed="false"]'))await pg.click('[data-trl][aria-pressed="false"]')}; // тренажёр запускается сразу; настройки — по кнопке
 const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
 (async()=>{
@@ -150,7 +150,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  check(!!(await p.$('#trainer .card')),'серия «все виды вперемешку» запускается');
 
  // ---------- главная, кабинет, статистика на устройстве ----------
- {const ctx=await b.newContext({viewport:{width:400,height:900},acceptDownloads:true});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('главная: '+e.message));
+ {const ctx=await b.newContext({viewport:{width:400,height:900},acceptDownloads:true});await ctx.addInitScript(()=>{window.__EAGER=1});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('главная: '+e.message));
   const LS=()=>q.evaluate(()=>JSON.parse(localStorage.getItem('rus-uchebnik-v1')||'{}'));const hash=()=>q.evaluate(()=>location.hash);
   await q.goto(U);
   check(!!await q.$('.hm .hmcont')&&(await hash())==='#home','главная открывается по умолчанию (#home)');
@@ -234,7 +234,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   check((await LS()).prof.sur==='Каримов','копия загружается из файла');
   await ctx.close();}
  // ---------- маршрут: метки ступеней, «Следующая по маршруту», плашка опор, «Повторение ступени» ----------
- {const ctx=await b.newContext({viewport:{width:400,height:900}});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('маршрут: '+e.message));q.on('dialog',d=>d.accept());
+ {const ctx=await b.newContext({viewport:{width:400,height:900}});await ctx.addInitScript(()=>{window.__EAGER=1});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('маршрут: '+e.message));q.on('dialog',d=>d.accept());
   const LS=()=>q.evaluate(()=>JSON.parse(localStorage.getItem('rus-uchebnik-v1')||'{}'));const hash=()=>q.evaluate(()=>location.hash);
   await q.goto(U+'?selftest#toc');
   check(await q.evaluate(()=>window.__T.stepsCheck())==='','ступени (STEPS) совпадают с порядком глав COURSE_ORDER');
@@ -332,7 +332,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.goto(U+'#toc');await q.reload();check(!!await q.$('.tstep')&&!!await q.$('.tparts'),'старое сохранение без S.steps и S.needx открывается');
   await ctx.close();}
  // ---------- режим «Углублённо» (docs/plans/uglublenno.md): vtor — образец ----------
- {const ctx=await b.newContext({viewport:{width:400,height:900}});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('Углублённо: '+e.message));
+ {const ctx=await b.newContext({viewport:{width:400,height:900}});await ctx.addInitScript(()=>{window.__EAGER=1});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('Углублённо: '+e.message));
   await q.goto(U+'#ch-vtor');await q.waitForTimeout(200);
   check(!!await q.$('[data-adv]'),'«Углублённо»: переключатель в шапке главы');
   await q.click('[data-adv]');await q.waitForTimeout(150);
@@ -349,7 +349,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.click('[data-adv]');await q.waitForTimeout(100);
   check((await q.$$('.advbox')).length===0&&!await q.$('#cl201'),'«Углублённо»: выключается обратно, обычные данные возвращаются');
   await ctx.close();}
-  {const ctx=await b.newContext({viewport:{width:400,height:900}});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('один урок: '+e.message));
+  {const ctx=await b.newContext({viewport:{width:400,height:900}});await ctx.addInitScript(()=>{window.__EAGER=1});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('один урок: '+e.message));
    const vis=()=>q.evaluate(()=>[...document.querySelectorAll('.bkles')].filter(x=>x.offsetParent!==null).map(x=>x.id));
    await q.goto(U+'#ch-prichastie');await q.reload();
    check((await vis()).length===1,'теория: виден один урок');

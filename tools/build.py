@@ -354,7 +354,7 @@ JS = [p for p in JS if not (p.startswith('src/chapters/') and p.split('/')[2] in
 _adv = sorted(os.path.join('src/chapters', d, 'adv.js') for d in os.listdir(os.path.join(ROOT, 'src/chapters'))
               if d not in DRAFT and os.path.exists(os.path.join(ROOT, 'src/chapters', d, 'adv.js')))
 _k = JS.index('src/js/core/advmode.js')
-JS = JS[:_k] + _adv + JS[_k:]
+JS = JS[:_k] + _adv + ['src/js/core/lazy.js'] + JS[_k:]
 def read(p):
     with open(os.path.join(ROOT, p), encoding='utf-8') as f: return f.read()
 # ключи упражнений в тетрадь: поле key:'…' в src/chapters/*/classic.js
@@ -363,16 +363,102 @@ VARIANT = 'kurs' if '--variant=kurs' in sys.argv or ('--variant' in sys.argv and
 if VARIANT == 'kurs':   # «Курс»: тот же материал, другая оболочка (src/js/core/kurs.js, src/css/kurs.css)
     JS.insert(JS.index('src/js/core/screens.js'), 'src/js/core/kurs.js')
     CSS.insert(CSS.index('src/css/end.css'), 'src/css/kurs.css')
-def js_for(teacher, files=None):
-    out = ['const TEACHER=%s;\nconst VARIANT=\'%s\';\n' % ('true' if teacher else 'false', VARIANT)]
-    for p in (files or JS):
+import hashlib, json, subprocess
+CLASSIC_NAME_RE = re.compile(r'^const (\w*CLASSIC\w*)=\[', re.M)
+LNAMES_RE = re.compile(r'^const \w*LNAMES\b', re.M)
+def lazy_split(files, teacher):
+    """Постепенная загрузка (версия ученика): упражнения в тетрадь, «Углублённо» и большой словарь уходят в отдельные файлы chunks/*.js,
+    в основной файл остаются названия уроков и ссылки на книги (lnames, bookref). Возвращает (тексты файлов для основной сборки, чанки)."""
+    texts, chunks, names = {}, {}, {}
+    for p in files:
         t = read(p)
-        if not teacher and (p.endswith('/classic.js') or p.endswith('/adv.js')) and p.startswith('src/chapters/'):
+        if p.startswith('src/chapters/') and (p.endswith('/classic.js') or p.endswith('/adv.js')):
             t, n = KEY_RE.subn('', t)
-            t = re.sub(r",(\s*)\}", r"\1}", t)        # хвостовая запятая перед } после вырезанного key
+            t = re.sub(r",(\s*)\}", r"\1}", t)
             assert "key:" not in t, p + ': ключ не вырезан'
-        out.append(t if t.endswith('\n') else t + '\n')
-    return ''.join(out)
+        texts[p] = t
+    for p in files:
+        if p.startswith('src/chapters/') and p.endswith('/classic.js'):
+            cid = p.split('/')[2]
+            t = texts[p]
+            m = LNAMES_RE.search(t)
+            lazy_part, eager_part = (t[:m.start()], t[m.start():]) if m else (t, '')
+            name = CLASSIC_NAME_RE.search(lazy_part).group(1)
+            names[cid] = name
+            chunks[cid + '.classic'] = lazy_part + '\nreturn ' + name + ';\n'
+            texts[p] = eager_part
+        elif p.startswith('src/chapters/') and p.endswith('/adv.js'):
+            cid = p.split('/')[2]
+            chunks[cid + '.adv'] = 'const CHAPTERS_ADV={};\n' + texts[p] + '\nreturn CHAPTERS_ADV[Object.keys(CHAPTERS_ADV)[0]];\n'
+            texts[p] = ''
+        elif p == 'src/data/dictionary/big.js':
+            chunks['big.big'] = texts[p] + '\nreturn BIG;\n'
+            texts[p] = ''
+    for p, t in list(texts.items()):     # связка «Object.assign(X,{…classic:X_CLASSIC…})» больше не видит упражнений
+        if p.startswith('src/chapters/'):
+            cid = p.split('/')[2]
+            if cid in names:
+                texts[p] = re.sub(r'classic:\s*%s\s*,?' % re.escape(names[cid]), '', t)
+    return texts, chunks
+def chunk_files(chunks):
+    """чанк → (имя файла с хэшем, текст файла)"""
+    out = {}
+    for key, code in chunks.items():
+        body = '(window.__KZ=window.__KZ||{})["%s"]=(function(){\n%s})();\n' % (key.replace('.', ':', 1), code)
+        h = hashlib.sha1(body.encode('utf-8')).hexdigest()[:8]
+        out[key] = ('%s.%s.js' % (key, h), body, h)
+    return out
+META_JS = r"""
+const fs=require('fs'),vm=require('vm'),path=require('path');const dir=process.argv[1];const out={};
+for(const f of fs.readdirSync(dir)){if(!f.endsWith('.js'))continue;const m=f.match(/^(.+)\.(classic|adv|big)\.[0-9a-f]+\.js$/);if(!m)continue;
+ const w={};vm.runInNewContext(fs.readFileSync(path.join(dir,f),'utf8').replace(/\u00a4/g,'\u0301'),{window:w},{timeout:20000});
+ const d=w.__KZ[m[1]+':'+m[2]];(out[m[1]]=out[m[1]]||{})[m[2]]=m[2]==='classic'?d.length:m[2]==='big'?d.length:1}
+process.stdout.write(JSON.stringify(out));
+"""
+def kz_meta(files):
+    """число упражнений у главы, есть ли «Углублённо», число слов большого словаря; хэши файлов — для адресов"""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        for k, (fn, body, h) in files.items():
+            open(os.path.join(d, fn), 'w', encoding='utf-8').write(body)
+        raw = subprocess.run(['node', '-e', META_JS, d], capture_output=True, text=True)
+        if raw.returncode: sys.exit('Ошибка метаданных чанков:\n' + raw.stderr[:800])
+        counts = json.loads(raw.stdout)
+    meta = {'ch': {}, 'big': {}}
+    for k, (fn, body, h) in files.items():
+        cid, kind = k.split('.', 1)
+        if kind == 'big':
+            meta['big'] = {'n': counts['big']['big'], 'h': h}
+        else:
+            e = meta['ch'].setdefault(cid, {})
+            if kind == 'classic': e['nc'] = counts[cid]['classic']; e['hc'] = h
+            else: e['adv'] = 1; e['ha'] = h
+    return meta
+def js_for(teacher, files=None, lazy=False):
+    """lazy=True — версия ученика с постепенной загрузкой: возвращает (JS, файлы чанков)"""
+    files = files or JS
+    chunks, meta = {}, None
+    if lazy:
+        texts, chunks = lazy_split(files, teacher)
+        cf = chunk_files(chunks)
+        meta = kz_meta(cf)
+        prelude = 'const KZ_LAZY=true;const KZ_META=%s;\n' % json.dumps(meta, separators=(',', ':'))
+    else:
+        texts = {}
+        for p in files:
+            t = read(p)
+            if not teacher and (p.endswith('/classic.js') or p.endswith('/adv.js')) and p.startswith('src/chapters/'):
+                t, n = KEY_RE.subn('', t)
+                t = re.sub(r",(\s*)\}", r"\1}", t)        # хвостовая запятая перед } после вырезанного key
+                assert "key:" not in t, p + ': ключ не вырезан'
+            texts[p] = t
+        cf = {}
+        prelude = 'const KZ_LAZY=false;const KZ_META={ch:{},big:{}};\n'
+    out = ['const TEACHER=%s;\nconst VARIANT=\'%s\';\n%s' % ('true' if teacher else 'false', VARIANT, prelude)]
+    for p in files:
+        t = texts[p]
+        if t: out.append(t if t.endswith('\n') else t + '\n')
+    return (''.join(out), cf) if lazy else ''.join(out)
 DECL_RE = re.compile(r'^(?:const|let|var|function|class)\s+([A-Za-z_$][\w$]*)', re.M)
 def check_js():
     """Защита от поломки всего учебника: одно имя верхнего уровня в двух файлах и синтаксические ошибки."""
@@ -395,22 +481,36 @@ def page(t):
     return ('<!doctype html><html lang="ru"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
             '</head><body>' + t + '</body></html>\n')
+def write_chunks(cf, *dirs):
+    for d in dirs:
+        full = os.path.join(ROOT, d, 'chunks')
+        if os.path.isdir(full):
+            for f in os.listdir(full):
+                if f.endswith('.js'): os.remove(os.path.join(full, f))
+        os.makedirs(full, exist_ok=True)
+        for k, (fn, body, h) in cf.items():
+            open(os.path.join(full, fn), 'w', encoding='utf-8').write(body)
 def build():
     check_js()
     tpl = read('src/index.html').replace('/*@CSS*/\n', ''.join(read(p) for p in CSS))
     if VARIANT == 'kurs':
         tpl = tpl.replace('<title>Интерактивный русский</title>', '<title>Интерактивный курс</title>').replace('Интерактивный <em>русский</em>', 'Интерактивный <em>курс</em>').replace('Учебник русского языка', 'Курс русского языка')
-        t = tpl.replace('/*@JS*/\n', js_for(False))
+        js, cf = js_for(False, lazy=True)
+        t = tpl.replace('/*@JS*/\n', js)
         write(os.path.join(ROOT, 'dist', 'kurs.html'), t)
         write(os.path.join(ROOT, 'www-kurs', 'index.html'), page(t))   # для Pages второго репозитория
-        print('dist/kurs.html', len(t.encode('utf-8')) // 1024, 'КБ', '(Курс, без ответов)')
+        write_chunks(cf, 'dist', 'www-kurs')
+        print('dist/kurs.html', len(t.encode('utf-8')) // 1024, 'КБ', '(Курс, без ответов; чанков: %d)' % len(cf))
         return
     for teacher, name in ((False, 'index'), (True, 'teacher')):
-        t = tpl.replace('/*@JS*/\n', js_for(teacher))
         if teacher:
+            t = tpl.replace('/*@JS*/\n', js_for(True))            # версия учителя — одним файлом, всё сразу
             write(os.path.join(ROOT, 'dist', 'teacher.html'), page(t))
         else:
+            js, cf = js_for(False, lazy=True)
+            t = tpl.replace('/*@JS*/\n', js)
             write(os.path.join(ROOT, 'dist', 'index.html'), t)
-            write(os.path.join(ROOT, 'www', 'index.html'), page(t))   # полная страница для Pages и Android
-        print('dist/%s.html' % name, len(t.encode('utf-8')) // 1024, 'КБ', '(учитель, с ответами)' if teacher else '(ученик, без ответов)')
+            write(os.path.join(ROOT, 'www', 'index.html'), page(t))   # полная страница для Pages и Android (рядом — www/chunks)
+            write_chunks(cf, 'dist', 'www')
+        print('dist/%s.html' % name, len(t.encode('utf-8')) // 1024, 'КБ', '(учитель, с ответами)' if teacher else '(ученик, без ответов; чанков: %d)' % len(cf))
 if __name__ == '__main__': build()

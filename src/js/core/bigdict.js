@@ -1,6 +1,8 @@
 // ---------- большой школьный словарь: краткие статьи (данные — src/data/dictionary/big.js) ----------
 const BIGL=typeof BIG!=='undefined'?BIG:[];
 const BW={};BIGL.forEach(e=>{BW[e.w]=e});
+// в сборке с постепенной загрузкой словарь приходит отдельным файлом (lazy.js)
+function bigInit(a){BIGL.length=0;a.forEach(e=>{BIGL.push(e);BW[e.w]=e})}
 let BQ='';
 const bigNorm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/́/g,'');
 const bigPmarks=e=>(e.p&&e.p.length)?`<span class="bpm">${e.p.map(esc).join(', ')}</span> `:'';
@@ -19,7 +21,7 @@ function bigList(){
  return `<div class="dlist">${L.map(e=>`<div class="dw"><div class="dmain"><span class="dword">${stressHTML(e.s||e.w)}</span><span class="dnote">${bigPmarks(e)}${esc(e.d[0])}</span></div><div class="dside"><span class="dtag t-запомнить">${esc(e.o)}</span><button class="dcard" data-word="${esc(e.w)}">статья</button></div></div>`).join('')}</div>`;
 }
 function bigBlock(){
- if(!BIGL.length)return '';
+ if(!BIGL.length)return KZ_LAZY&&KZ_META.big.n?`<div class="kick" style="margin-top:4px">Большой школьный словарь · ${KZ_META.big.n} слов</div><p class="note">Словарь загружается…</p>`:'';
  return `<div class="kick" style="margin-top:4px">Большой школьный словарь · ${BIGL.length} слов</div>
  <p class="note">Слова из художественной литературы и школьных текстов: значение простыми словами и пример из классики.</p>
  <input class="bsearch" id="bq" type="search" placeholder="Найти слово" value="${esc(BQ)}" autocomplete="off" aria-label="Поиск по большому словарю">

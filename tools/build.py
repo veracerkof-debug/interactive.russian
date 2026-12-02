@@ -359,8 +359,12 @@ def read(p):
     with open(os.path.join(ROOT, p), encoding='utf-8') as f: return f.read()
 # ключи упражнений в тетрадь: поле key:'…' в src/chapters/*/classic.js
 KEY_RE = re.compile(r"""\s*key:(?:'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")""")
+VARIANT = 'kurs' if '--variant=kurs' in sys.argv or ('--variant' in sys.argv and sys.argv[sys.argv.index('--variant') + 1:][:1] == ['kurs']) else 'ucheb'
+if VARIANT == 'kurs':   # «Курс»: тот же материал, другая оболочка (src/js/core/kurs.js, src/css/kurs.css)
+    JS.insert(JS.index('src/js/core/screens.js'), 'src/js/core/kurs.js')
+    CSS.insert(CSS.index('src/css/end.css'), 'src/css/kurs.css')
 def js_for(teacher, files=None):
-    out = ['const TEACHER=%s;\n' % ('true' if teacher else 'false')]
+    out = ['const TEACHER=%s;\nconst VARIANT=\'%s\';\n' % ('true' if teacher else 'false', VARIANT)]
     for p in (files or JS):
         t = read(p)
         if not teacher and (p.endswith('/classic.js') or p.endswith('/adv.js')) and p.startswith('src/chapters/'):
@@ -394,6 +398,13 @@ def page(t):
 def build():
     check_js()
     tpl = read('src/index.html').replace('/*@CSS*/\n', ''.join(read(p) for p in CSS))
+    if VARIANT == 'kurs':
+        tpl = tpl.replace('<title>Интерактивный русский</title>', '<title>Интерактивный русский — Курс</title>').replace('Учебник русского языка', 'Курс русского языка')
+        t = tpl.replace('/*@JS*/\n', js_for(False))
+        write(os.path.join(ROOT, 'dist', 'kurs.html'), t)
+        write(os.path.join(ROOT, 'www-kurs', 'index.html'), page(t))   # для Pages второго репозитория
+        print('dist/kurs.html', len(t.encode('utf-8')) // 1024, 'КБ', '(Курс, без ответов)')
+        return
     for teacher, name in ((False, 'index'), (True, 'teacher')):
         t = tpl.replace('/*@JS*/\n', js_for(teacher))
         if teacher:

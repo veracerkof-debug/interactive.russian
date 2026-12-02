@@ -9,7 +9,7 @@ const chNum=m=>`${m.part.n}.${m.part.ch.indexOf(m)+1}`;
 const initials=()=>{const p=S.prof||{};return ((p.name||'').trim().charAt(0)+(p.sur||'').trim().charAt(0)).toUpperCase()};
 const avaHTML=cls=>{const i=initials();return `<span class="${cls}${i?'':' no'}" aria-hidden="true">${i?esc(i):HI.user}</span>`};
 function greet(){const h=new Date().getHours(),n=((S.prof||{}).name||'').trim();
- const g=h>=5&&h<12?'Доброе утро':h>=12&&h<18?'Добрый день':h>=18&&h<23?'Добрый вечер':'Здравствуй';
+ const g=h>=5&&h<12?'Доброе утро':h>=12&&h<18?'Добрый день':h>=18&&h<23?'Добрый вечер':'Доброй ночи';
  return n?`${g}, ${esc(n)}!`:g+'!'}
 const dateLine=()=>{try{return new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}catch(e){return ''}};
 
@@ -99,6 +99,7 @@ function aboutHTML(){
  return `<div class="bkhbar"><div class="in"><button class="back" data-hgo="home">‹ Главная</button><span class="tools"><button class="ibtn" data-hgo="toc">${ico('book',18)}Учебник</button></span></div></div>
  <div class="wrap about"><div class="abrand">${yoIcon(64,'logo-mk')}<div><h1 class="wordmark">Интерактивный <em>русский</em></h1><div class="sub">Учебник русского языка</div></div></div><header class="chhead"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h2>Об авторе</h2><div class="sub">${AUTH.name}</div></div></header>
  <section class="auth card"><p class="an">${AUTH.name}</p><p>Литератор, магистрант первого курса; преподаёт русский язык. «Интерактивный русский» написан и выстроен автором с помощью Claude (Anthropic): сбор, проверка и оформление материала.</p><p>Учебник бесплатный; данные ученика хранятся только на его устройстве. Нашли ошибку или есть предложение? Напишите — отвечу.</p><p class="al">${authLinks()}</p><p class="am">${AUTH.mail}</p></section>
+ <div class="kick" style="margin-top:14px">Две версии</div><p class="note">${VARIANT==='kurs'?'Это «Курс»: уроки по шагам — читать, потренироваться, проверить себя. Тот же материал целиком, как справочник и учебник, — на сайте <a href="https://veracerkof-debug.github.io/interactive.russian/" target="_blank" rel="noopener noreferrer">«Учебник-справочник»</a>.':'Это учебник-справочник: весь материал, как в книге. Тот же материал по шагам, урок за уроком, — «<a href="https://veracerkof-debug.github.io/russian.interactive.course/" target="_blank" rel="noopener noreferrer">Курс</a>».'} Результаты на двух сайтах не общие: перенести их можно файлом: «Я → Сохранить копию», затем на втором сайте — «Загрузить копию».</p>
  <div class="kick" style="margin-top:14px">Печатная книга</div><p class="note">Вся теория, упражнения и тесты одним файлом (в конце — глоссарий и школьный словарь): можно читать без интернета, печатать и пересылать. <a href="download/uchebnik.pdf" download>PDF</a> · <a href="download/uchebnik.fb2.zip" download>FB2 для читалки</a> (на сайте; в файле без сети ссылки не работают).</p>
  <div class="kick" style="margin-top:14px">Другие проекты</div><div class="projs">${PROJ.map(p=>`<a class="proj" href="${p.u}" target="_blank" rel="noopener noreferrer">${projIco(p)}<span class="b"><b>${p.t}${p.me?' · вы здесь':''}</b><small>${p.d}</small></span></a>`).join('')}</div></div>`;
 }
@@ -289,6 +290,7 @@ const TB_ICO={
  ref:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
  me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>'};
 function shellTab(){
+ if(VARIANT==='kurs'&&(route.v==='k'||route.v==='klist'||route.v==='ch'||route.v==='step'||route.v==='opc'||(route.v==='toc'&&(S.view||'book')==='book')))return route.v==='k'?'home':'klist';
  if(route.v==='home')return 'home';
  if(route.v==='me'||route.v==='about')return 'me';
  if(route.v==='toc')return (S.view||'book')==='book'?'book':'ref';
@@ -299,6 +301,7 @@ function shellMount(){
  let t=document.getElementById('tabbar');
  if(!t){t=document.createElement('nav');t.id='tabbar';t.className='tabbar';t.setAttribute('aria-label','Разделы');document.body.appendChild(t)}
  const cur=shellTab();
- t.innerHTML=[['home','Главная'],['book','Учебник'],['ref','Справочник'],['me','Я']].map(([k,n])=>`<button data-hgo="${k==='book'?'toc':k}" ${cur===k?'aria-current="page"':''}>${TB_ICO[k]}${n}</button>`).join('');
+ const kurs=VARIANT==='kurs';
+ t.innerHTML=(kurs?[['home','Курс'],['klist','Уроки'],['ref','Справочник'],['me','Я']]:[['home','Главная'],['book','Учебник'],['ref','Справочник'],['me','Я']]).map(([k,n])=>`<button ${k==='klist'?'data-klist':`data-hgo="${k==='book'?'toc':k}"`} ${cur===k?'aria-current="page"':''}>${TB_ICO[k==='klist'?'book':k]}${n}</button>`).join('');
 }
-const brandHTML=()=>`<button class="hbrand" data-hgo="about" aria-label="Об авторе и проекте">${yoIcon(30)}<span class="wordmark">Интерактивный <em>русский</em></span></button>`;
+const brandHTML=()=>`<button class="hbrand" data-hgo="about" aria-label="Об авторе и проекте">${yoIcon(30)}<span class="wordmark">Интерактивный <em>русский</em>${VARIANT==='kurs'?' <small class="vk">Курс</small>':''}</span></button>`;

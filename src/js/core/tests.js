@@ -77,6 +77,7 @@ function testsHTML(){
  if(route.v==='step')return stepTestsHTML();
  if(route.v==='opc')return opcTestsHTML();
  const c=CC();
+ if(kzAdvPending(c))return `<div id="tests" class="bktext">${kzLoadingHTML('Тесты «Углублённо»',c.id+':adv')}</div>`;
  if(TS&&TS.ch===c.id&&TSV==='run')return `<div id="tests" class="bktext">${TS.res?tResHTML(c):tRunHTML(c)}</div>`;
  const paused=TS&&TS.ch===c.id&&!TS.res?`<div class="tsrow tspause"><div class="tsinfo"><b>Начатый тест: ${TS.title.replace('Тест по уроку','урок')}</b><span>Отвечено ${TS.ans.filter((a,i)=>tAnswered(TS.qs[i],a)).length} из ${TS.qs.length}</span></div><button class="bkldone" data-tsgo="${TS.key}" data-tscont>Продолжить</button></div>`:'';
  const all=tAll(c),pass=all.filter(k=>tPassed(c,k)).length,done=chTestsDone(c);

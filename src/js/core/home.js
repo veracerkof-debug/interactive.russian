@@ -186,10 +186,10 @@ function meTimeHTML(){
  <p class="hmnote">Считается только время, когда ты что-то делаешь: читаешь, отвечаешь, листаешь. Перерыв дольше пяти минут не идёт в счёт. Время — не оценка.</p></div></section>`;
 }
 function meNoteHTML(){
- const rows=ALLCH.map(m=>[m,CHAPTERS[m.id]]).filter(([m,c])=>c&&c.classic&&clDoneN(c)),tot=rows.reduce((s,[m,c])=>s+clDoneN(c),0);
+ const rows=ALLCH.map(m=>[m,CHAPTERS[m.id]]).filter(([m,c])=>c&&c.nclassic&&clDoneN(c)),tot=rows.reduce((s,[m,c])=>s+clDoneN(c),0);
  return `<section class="mesec"><h2 class="hmh">Упражнения в тетрадь</h2><div class="mec menote">
  <p class="menb"><b>${tot}</b><span>отмечено сделанными<small>по твоим отметкам — проверяет их учитель</small></span></p>
- ${rows.length?`<div class="menl">${rows.map(([m,c])=>`<button data-ch="${m.id}" data-tabto="classic"><span>${m.t}</span><span>${clDoneN(c)} из ${c.classic.length}</span></button>`).join('')}</div>`:''}</div></section>`;
+ ${rows.length?`<div class="menl">${rows.map(([m,c])=>`<button data-ch="${m.id}" data-tabto="classic"><span>${m.t}</span><span>${clDoneN(c)} из ${c.nclassic}</span></button>`).join('')}</div>`:''}</div></section>`;
 }
 function meDataHTML(){
  const pv=ME.pv;

@@ -13,7 +13,7 @@ const SEED=()=>{const C=window.__T.CHAPTERS,day=Math.floor(Date.now()/864e5),p=n
  fs.writeFileSync(TMP,'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+fs.readFileSync(path.join(ROOT,'dist/index.html'),'utf8')+'</body></html>');
  const b=await chromium.launch();let bad=0,P=null;const errs=[];
  for(const W of [360,768,1280]){
-  const p=await b.newPage({viewport:{width:W,height:900}});P=p;p.on('pageerror',e=>errs.push(W+' '+e.message));
+  const p=await b.newPage({viewport:{width:W,height:900}});await p.addInitScript(()=>{window.__EAGER=1});P=p;p.on('pageerror',e=>errs.push(W+' '+e.message));
   const routes=['home','me','toc','opc-glag','step-1','step-11','step-14','glossary','dict','cards','deck-nn','deck-udar'];
   for(const ch of ['nn','prichastie'])for(const tab of ['theory','train','classic'])routes.push('ch-'+ch+'|'+tab);
   // главы — если они в сборке (черновики DRAFT из tools/build.py в неё не входят)

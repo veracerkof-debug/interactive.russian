@@ -24,7 +24,7 @@ jobs:
       - name: Сборка
         run: |
           python3 tools/build.py
-          mkdir -p _site && cp www/index.html _site/index.html
+          mkdir -p _site && cp www/index.html _site/index.html && cp -r www/chunks _site/chunks   # основной файл и куски постепенной загрузки (chunks/)
       # печатная книга (PDF и FB2): теория → упражнения → тесты → глоссарий и словарь; на сайт в download/; сбой не мешает выкладке сайта
       - uses: actions/setup-node@v4
         with:

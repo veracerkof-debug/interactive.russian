@@ -103,7 +103,7 @@ function partProgress(p){
  let n=0,conf=0,fam=0;p.ch.forEach(m=>{const c=CHAPTERS[m.id];if(!c)return;c.lessons.forEach(l=>{n++;const lv=lessonLevel(l.id).lv;if(lv>=3)conf++;else if(lv===2)fam++})});
  return {n,conf,fam};
 }
-const clDoneN=c=>(c.classic||[]).filter(e=>S.done['cl-'+c.id+'-'+e.n]).length;
+const clDoneN=c=>{const p='cl-'+c.id+'-';let n=0;for(const k in S.done)if(S.done[k]&&k.startsWith(p))n++;return n};
 
 // ----- где остановился и недавние задания -----
 function statWhere(){

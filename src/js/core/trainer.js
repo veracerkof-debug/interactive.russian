@@ -110,6 +110,7 @@ function trRunHTML(){
 // каждый ответ — первая попытка на задание; в статистику урока (statAns, stats.js) идёт один раз, повтор ошибок — не идёт
 function trScore(list){const r=TR.run;list.forEach(([it,ok])=>{r.tot++;if(ok)r.ok++;else r.wrong.push(it);if(!r.re)statAns(it.c||CC(),it.l,ok)})}
 function trainerHTML(){if(route.v==='step')return stepTrHTML(route.n);trSync();
+ if(kzAdvPending(CC()))return `<div class="study" id="trainer">${kzLoadingHTML('Задания «Углублённо»',CC().id+':adv')}</div>`;
  if(!TR.run&&!TR.setup){const c=CC(),can=trIsMech(TR.mode)?mAvail(c,TR.les).length>0:trPool().length>0;if(can)trStart()}
  return `<div class="study" id="trainer">${TR.run?trRunHTML():trSetupHTML()}</div>`}
 

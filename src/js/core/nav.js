@@ -6,9 +6,26 @@ const GLA=[...GL].sort((a,b)=>a.t.localeCompare(b.t,'ru'));
 const LES={};Object.values(CHAPTERS).forEach(ch=>ch.lessons.forEach((l,i)=>{LES[l.id]={ch:ch.id,i,t:l.t,n:i+1}}));
 const lesName=id=>{const L=LES[id];if(!L)return '';const m=chById(L.ch);return `${m?m.t:''} · урок ${L.n}`};
 const strip=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\[\[\w+\|([^\]]+)\]\]/g,'$1').replace(/\{\{[^}]+\}\}/g,' ');
-// где встречается каждый термин
-const TUSE={};GL.forEach(g=>{TUSE[g.id]=[];if(!g.re)return;Object.values(CHAPTERS).forEach(ch=>ch.lessons.forEach(l=>{
- const txt=strip(l.h+' '+(l.deep||''));if(g.re.test(txt)||new RegExp('\\[\\['+g.id+'\\|').test(l.h))TUSE[g.id].push(l.id)}))});
+// где встречается каждый термин: считается по урокам и только когда нужно (раньше — всё сразу при запуске, это занимало 6 секунд);
+// после запуска — понемногу в фоне (termWarmup), чтобы карточка термина открывалась мгновенно
+const LT={};
+const lesTerms=l=>{
+ if(LT[l.id])return LT[l.id];
+ const txt=strip(l.h+' '+(l.deep||'')),a=new Set();
+ GL.forEach(g=>{if(g.re&&(g.re.test(txt)||String(l.h).includes('[['+g.id+'|')))a.add(g.id)});
+ return LT[l.id]=a;
+};
+const TUC={};
+const tuse=id=>{
+ if(TUC[id])return TUC[id];
+ const r=[];Object.values(CHAPTERS).forEach(ch=>ch.lessons.forEach(l=>{if(lesTerms(l).has(id))r.push(l.id)}));
+ return TUC[id]=r;
+};
+function termWarmup(){
+ const all=[];Object.values(CHAPTERS).forEach(ch=>ch.lessons.forEach(l=>all.push(l)));let i=0;
+ const tick=()=>{const t0=performance.now();while(i<all.length&&performance.now()-t0<12)lesTerms(all[i++]);if(i<all.length)setTimeout(tick,30)};
+ setTimeout(tick,2500);
+}
 // разделы уроков (h4) для оглавления
 const secs=l=>[...String(l.h).matchAll(/<h4>([^<]+)<\/h4>/g)].map((m,k)=>({id:l.id+'-s'+k,t:m[1].trim()}));
 const h4ids=(h,lid)=>{let k=0;return h.replace(/<h4>/g,()=>`<h4 id="${lid}-s${k++}">`)};
@@ -65,7 +82,7 @@ function sheet(id,push){
  let s=document.querySelector('.sheet');
  if(!s){const bg=document.createElement('div');bg.className='sheetbg';bg.onclick=()=>closeSheet(true);s=document.createElement('div');s.className='sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.tabIndex=-1;document.body.append(bg,s);ovPush();s.focus({preventScroll:true})}
  s.setAttribute('aria-label',g.t);
- const use=(TUSE[id]||[]).filter(l=>l!==g.at),hm=g.ch?chById(g.ch):null;   // hm — глава, где понятие изучается полностью (может быть ещё не написана)
+ const use=tuse(id).filter(l=>l!==g.at),hm=g.ch?chById(g.ch):null;   // hm — глава, где понятие изучается полностью (может быть ещё не написана)
  s.innerHTML=`<div class="grab"></div>
  <div class="shead">${SH.length>1?`<button class="linkbtn" data-shback>‹ ${GLOSS[SH[SH.length-2]].t}</button>`:'<span></span>'}<span class="gcat">${g.cat}</span></div>
  <div class="t">${g.t}</div><div class="d">${g.d}</div>${g.ex?`<div class="gex">${esc(g.ex)}</div>`:''}
@@ -104,7 +121,7 @@ function outline(chId){
  const ch=CHAPTERS[chId],meta=chById(chId);closeSheet();
  const bg=document.createElement('div');bg.className='sheetbg';bg.onclick=()=>closeSheet(true);
  const s=document.createElement('div');s.className='sheet tall';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.tabIndex=-1;s.setAttribute('aria-label','Содержание главы');ovPush();
- const terms=GLA.filter(g=>ch.lessons.some(l=>(TUSE[g.id]||[]).includes(l.id)));
+ const terms=GLA.filter(g=>ch.lessons.some(l=>lesTerms(l).has(g.id)));
  if((S.tab||'theory')==='classic'){
   s.innerHTML=`<div class="grab"></div><div class="kick">Глава ${meta.part.n}.${meta.part.ch.indexOf(meta)+1} · ${meta.t}</div><div class="t">Упражнения</div>${clFindHTML()}${clMapHTML(ch)}
   <div class="big2"><button class="ghost" data-otab="theory">Теория</button><button class="ghost" data-otab="train">Тренажёр</button>${ch.tests?'<button class="ghost" data-otab="tests">Тесты</button>':''}</div>

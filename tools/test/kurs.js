@@ -6,7 +6,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
 (async()=>{
  fs.writeFileSync(T,'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+fs.readFileSync(path.join(ROOT,'dist/kurs.html'),'utf8')+'</body></html>');
  const b=await chromium.launch();const errs=[];
- const ctx=await b.newContext({viewport:{width:400,height:900}});const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));
+ const ctx=await b.newContext({viewport:{width:400,height:900}});await ctx.addInitScript(()=>{window.__EAGER=1});const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));
  const hash=()=>q.evaluate(()=>location.hash);
  await q.goto(U+'#home');await q.reload();
  check((await q.title())==='Интерактивный курс','заголовок: «Интерактивный курс»');
@@ -43,7 +43,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  check(!!await q.$('.about'),'страница автора открывается');
  await ctx.close();
  for(const W of [360,768,1280]){
-  const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>errs.push(W+' '+e.message));
+  const p=await b.newPage({viewport:{width:W,height:900}});await p.addInitScript(()=>{window.__EAGER=1});p.on('pageerror',e=>errs.push(W+' '+e.message));
   for(const h of ['home','klist','k-zv1','k-zv1/train','k-zv1/check','me','dict']){
    await p.goto(U+'#'+h);await p.reload();await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));await p.waitForTimeout(40);
    const r=await p.evaluate(()=>{const vw=document.documentElement.clientWidth;const out=[];if(document.documentElement.scrollWidth>vw+1)out.push('page '+document.documentElement.scrollWidth);

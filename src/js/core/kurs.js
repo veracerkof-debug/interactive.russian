@@ -40,6 +40,7 @@ function kHomeHTML(){
   <span class="t">${esc(l.t)}</span><span class="s">Глава ${kNum(e.ch)} «${esc(m.t)}» · ступень ${e.step}</span><span class="ksegs" aria-hidden="true">${segs}</span>
   <span class="hmcta">${v.lv?'Продолжить':'Начать урок'}${HI.chev}</span></button>
  <p class="hmnote">Пройдено уроков: <b>${known}</b> из ${KL.length}. Урок состоит из трёх шагов: читать, потренироваться, проверить себя.</p>
+ <input class="bsearch" id="kq" type="search" placeholder="Найти урок или тему" autocomplete="off" aria-label="Поиск урока"><div class="sres" id="kres"></div>
  ${rep}${todayHTML()}${kStepsHTML()}
  ${authorHTML(false)}</div>`;
 }
@@ -47,9 +48,16 @@ function kHomeHTML(){
 function kListHTML(){
  const cur=kCurIdx(),cs=KL[cur].step;
  return `<div class="bkhbar"><div class="in">${brandHTML()}</div></div><div class="wrap"><section class="bhero"><div class="row"><div><h1>Уроки</h1><div class="sub">${KL.length} уроков по порядку изучения. Можно открыть любой.</div></div></div></section>
+ <p class="note klegend">Точки у урока: ${stepsHTML(1)} начат · ${stepsHTML(2)} знакомо (не меньше ${ST.FAM_N} ответов в тренажёре, ${Math.round(ST.FAM_P*100)} % верных) · ${stepsHTML(3)} уверенно (тест сдан с оценкой ${ST.CONF_G} и выше).</p>
  ${STEPS.map(s=>`<details class="kstep" ${s.n===cs?'open':''}><summary><span class="sn">${s.n}</span><b>${esc(s.t)}</b><small>${KL.filter(x=>x.step===s.n&&lessonLevel(x.id).lv>=2).length} из ${KL.filter(x=>x.step===s.n).length}</small></summary>
   ${s.ch.filter(id=>CHAPTERS[id]).map(id=>`<div class="kch"><div class="kchh">${kNum(id)} · ${esc(chById(id).t)}</div>${CHAPTERS[id].lessons.map((l,j)=>`<button class="krow ${l.id===KL[cur].id?'cur':''}" data-kgo="${l.id}"><span class="n">${j+1}</span><span class="t">${esc(l.t)}</span>${stepsHTML(lessonLevel(l.id).lv)}</button>`).join('')}</div>`).join('')}</details>`).join('')}
  ${authorHTML(false)}</div>`;
+}
+// ---- упражнение в тетрадь прямо в уроке: условие, материал, образец, отметка «сделано» (ответов нет) ----
+function kExHTML(c,e){
+ const dn=S.done['cl-'+c.id+'-'+e.n];
+ return `<details class="kexd"><summary><span class="exn${dn?' dn':''}">${dn?'✓':e.n}</span><span class="t">${e.task}</span><span class="stars" aria-label="Сложность ${e.st} из 5">${'★'.repeat(e.st)}</span></summary>
+ <div class="exb">${e.body?`<div class="body">${e.body}</div>`:''}${e.obr?`<p class="obr"><b>Образец.</b> ${e.obr}</p>`:''}<button class="kdone" data-cldone="${e.n}">${dn?'Снять отметку':'Отметить: сделано'}</button></div></details>`;
 }
 // ---- экран урока ----
 function kLessonHTML(){
@@ -67,8 +75,8 @@ function kLessonHTML(){
   +`<details class="bkhelp"><summary>Проще</summary><div class="body"><p>${l.easy}</p></div></details>
    <details class="bkhelp fix"><summary>Если не получается</summary><div class="body"><p>${l.fix}</p></div></details>
    ${l.deep&&!S.easy?`<details class="bkhelp deep"${S.adv?' open':''}><summary>Тонкости</summary><div class="body">${l.deep}</div></details>`:''}</section></article>`;
-  const cl=(c.classic||[]).filter(e=>e.l===L.n);
-  if(cl.length)h+=`<p class="note">Упражнения в тетрадь к этому уроку: № ${cl[0].n}–${cl[cl.length-1].n}. <button class="linkbtn" data-clto="${L.n}">Открыть ›</button></p>`;
+  const cl=(c.classic||[]).filter(e=>e.l===L.n).sort((a,b)=>a.n-b.n);
+  if(cl.length)h+=`<section class="kex"><h3>Упражнения в тетрадь</h3><p class="note">Выполнить в тетради, затем отметить. Ответы — у учителя.</p>${cl.slice(0,10).map(e=>kExHTML(c,e)).join('')}${cl.length>10?`<p class="note">Ещё ${cl.length-10} — в разделе «Упражнения» главы. <button class="linkbtn" data-clto="${L.n}">Открыть ›</button></p>`:''}</section>`;
   h+=`<div class="knext"><button class="kbig" data-kph="train">Потренироваться</button></div>`;
  }else if(ph==='train'){
   h+=nvHas(c,'train',L.n)?trainerHTML():'<p class="note">Для этого урока тренажёра нет.</p>';
@@ -90,4 +98,10 @@ document.addEventListener('click',e=>{
  if(d.kgo){kEnter(d.kgo,d.kto||'read');go(route);return}
  if(d.kph&&route.v==='k'){kEnter(route.l,d.kph);go(route);return}
  if('klist' in d){go({v:'klist'});return}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id!=='kq')return;const v=e.target.value.trim().toLowerCase().replace(/\u0301/g,''),box=$('#kres');if(!box)return;
+ if(v.length<2){box.innerHTML='';return}
+ const r=KL.filter(x=>(CHAPTERS[x.ch].lessons[x.i].t+' '+chById(x.ch).t).toLowerCase().includes(v)).slice(0,10);
+ box.innerHTML=r.map(x=>`<button data-kgo="${x.id}"><span class="ty">Глава ${kNum(x.ch)} · урок ${x.n}</span><b>${esc(CHAPTERS[x.ch].lessons[x.i].t)}</b><small>${esc(chById(x.ch).t)}</small></button>`).join('')||'<div class="note">Ничего не найдено. Попробуйте часть слова.</div>';
 });

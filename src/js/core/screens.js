@@ -84,7 +84,7 @@ function tocHTML(){
  const V=S.view||'book',book=V==='book';
  let h=`<div class="bkhbar"><div class="in">${brandHTML()}</div></div><div class="wrap">
  <section class="bhero"><div class="row">
- <div><h1>${book?'Учебник':'Справочник'}</h1><div class="sub">${book?'51 глава, 310 уроков. Главы идут по порядку изучения; можно открыть любую.':'Термины, слова и карточки в одном месте.'}</div></div></div>
+ <div><h1>${book?'Главы':(VARIANT==='kurs'?'Словарь':'Справочник')}</h1><div class="sub">${book?'51 глава, 310 уроков. Читайте любую главу целиком: теория, тренажёр, упражнения, тесты.':(VARIANT==='kurs'?'Подсказки к урокам: термины, слова и карточки.':'Термины, слова и карточки в одном месте.')}</div></div></div>
  <input class="bsearch" id="q" type="search" placeholder="${book?'Найти тему, урок, термин или слово':'Найти термин, слово или правило'}" autocomplete="off" aria-label="Поиск по учебнику">
  <div class="sres" id="sres"></div>
  ${book?'':`<div class="seg" role="radiogroup" aria-label="Раздел справочника">${[['gloss','Термины'],['dict','Слова'],['cards','Карточки']].map(([k,t])=>`<button role="radio" class="si" data-view="${k}" aria-pressed="${V===k}">${ico(k,16)}${t}</button>`).join('')}</div>`}

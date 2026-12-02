@@ -199,9 +199,7 @@
 @keyframes yozz{0%,100%{opacity:.35;transform:translateY(2px)}50%{opacity:1;transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.yo,.yo *{animation:none!important;transition:none!important}}
 /* значок-плитка (логотип приложения) */
-.yo-ico{display:block}.yo-ico rect{fill:#9C7242}
-.yo-ico g{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
-.yo-ico g circle{fill:#fff;stroke:none}
+.yo-ico{display:block}
 @media (max-width:380px){.hmsk{gap:10px}.yo{width:60px;height:60px}}
 
 /* ---------- минималистичная главная ---------- */

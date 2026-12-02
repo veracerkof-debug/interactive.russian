@@ -42,7 +42,7 @@ function kHomeHTML(){
  <p class="hmnote">Пройдено уроков: <b>${known}</b> из ${KL.length}. Урок состоит из трёх шагов: читать, потренироваться, проверить себя.</p>
  <input class="bsearch" id="kq" type="search" placeholder="Найти урок или тему" autocomplete="off" aria-label="Поиск урока"><div class="sres" id="kres"></div>
  ${rep}${todayHTML()}${kStepsHTML()}
- ${authorHTML(false)}</div>`;
+${otherHTML()} ${authorHTML(false)}</div>`;
 }
 // ---- список всех уроков ----
 function kListHTML(){

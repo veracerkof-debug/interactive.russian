@@ -399,7 +399,7 @@ def build():
     check_js()
     tpl = read('src/index.html').replace('/*@CSS*/\n', ''.join(read(p) for p in CSS))
     if VARIANT == 'kurs':
-        tpl = tpl.replace('<title>Интерактивный русский</title>', '<title>Интерактивный русский — Курс</title>').replace('Учебник русского языка', 'Курс русского языка')
+        tpl = tpl.replace('<title>Интерактивный русский</title>', '<title>Интерактивный курс</title>').replace('Интерактивный <em>русский</em>', 'Интерактивный <em>курс</em>').replace('Учебник русского языка', 'Курс русского языка')
         t = tpl.replace('/*@JS*/\n', js_for(False))
         write(os.path.join(ROOT, 'dist', 'kurs.html'), t)
         write(os.path.join(ROOT, 'www-kurs', 'index.html'), page(t))   # для Pages второго репозитория

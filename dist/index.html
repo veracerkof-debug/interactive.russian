@@ -1,5 +1,5 @@
 <title>Интерактивный русский</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%239C7242%22/%3E%3Cg transform=%22translate%2850 50%29 scale%28.68%29 translate%28-50 -59%29%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M26 70H74A24 24 0 1 0 66 88%22 stroke-width=%2210%22/%3E%3Ccircle cx=%2237%22 cy=%2227%22 r=%227.5%22 fill=%22%23FFFFFF%22 stroke=%22none%22/%3E%3Ccircle cx=%2263%22 cy=%2227%22 r=%227.5%22 fill=%22%23FFFFFF%22 stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%239C7242%22/%3E%3Cg transform=%22translate%2850 50%29 scale%28.78%29 translate%28-50 -51%29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M23 62H77A27 27 0 1 0 68.5 81%22 stroke=%22%23fff%22 stroke-width=%2210%22/%3E%3Ccircle cx=%2237%22 cy=%2220%22 r=%228.5%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2263%22 cy=%2220%22 r=%228.5%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2237%22 cy=%2220%22 r=%223.7%22 fill=%22%233a2a14%22/%3E%3Ccircle cx=%2263%22 cy=%2220%22 r=%223.7%22 fill=%22%233a2a14%22/%3E%3Cpath d=%22M42 47q8 8 16 0%22 stroke=%22%23fff%22 stroke-width=%223.6%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Одна колонка ≤72ch, схемы в тексте; цвет только по смыслу. Токены по образцу учебника Melete. */
@@ -910,9 +910,7 @@ h4[id],.bkles{scroll-margin-top:72px}
 @keyframes yozz{0%,100%{opacity:.35;transform:translateY(2px)}50%{opacity:1;transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.yo,.yo *{animation:none!important;transition:none!important}}
 /* значок-плитка (логотип приложения) */
-.yo-ico{display:block}.yo-ico rect{fill:#9C7242}
-.yo-ico g{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
-.yo-ico g circle{fill:#fff;stroke:none}
+.yo-ico{display:block}
 @media (max-width:380px){.hmsk{gap:10px}.yo{width:60px;height:60px}}
 
 /* ---------- минималистичная главная ---------- */
@@ -1202,13 +1200,15 @@ input,textarea,[contenteditable],.selectable{-webkit-user-select:text;user-selec
 /* Ёшка в ответе тренажёра */
 .aa.yoaa{display:flex;align-items:center;gap:12px}.aa.yoaa>.yo{width:40px;height:40px}
 .tsyo{display:flex;align-items:center;gap:14px}.tsyo .yo{width:72px;height:72px}
+.hmother{font-size:13.5px;color:var(--l2);text-align:center;margin:2px 0}.hmother a{color:var(--tint-text);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--tint) 40%,transparent)}
+.about .note a{color:var(--tint-text);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <div id="app"></div>
 
 <div id="splash" role="status" aria-label="Загрузка">
-  <div class="sp-mark" aria-hidden="true"><svg class="yo-ico yo-ico-lg" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#9C7242"/><g transform="translate(50 50) scale(.68) translate(-50 -59)" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"><path d="M26 70H74A24 24 0 1 0 66 88" stroke-width="10"/><circle cx="37" cy="27" r="7.5" fill="#FFFFFF" stroke="none"/><circle cx="63" cy="27" r="7.5" fill="#FFFFFF" stroke="none"/></g></svg></div>
+  <div class="sp-mark" aria-hidden="true"><svg class="yo yo-calm" style="width:120px;height:120px" viewBox="0 0 100 100" aria-hidden="true"><ellipse class="sh" cx="50" cy="96" rx="30" ry="3.4"/><g class="body"><path class="e" d="M23 62H77A27 27 0 1 0 68.5 81"/><path class="m" d="M42 47q8 8 16 0"/></g><g class="eyes"><circle class="sc" cx="37" cy="20" r="8.5"/><circle class="sc" cx="63" cy="20" r="8.5"/><g class="look"><circle class="pu" cx="37" cy="20" r="3.7"/><circle class="pu" cx="63" cy="20" r="3.7"/></g></g></svg></div>
   <h1 class="wordmark">Интерактивный <em>русский</em></h1>
   <p class="sp-orn" aria-hidden="true"><i></i><b>◆</b><i></i></p>
   <p class="sp-sub">Учебник русского языка</p>
@@ -90504,8 +90504,8 @@ function yoHTML(mood,size){
  return `<svg class="yo yo-${mood}" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="Ёшка ${YO_NAME[mood]}"><ellipse class="sh" cx="50" cy="96" rx="30" ry="3.4"/>`+
   `<g class="body"><path class="e" d="M23 62H77A27 27 0 1 0 68.5 81"/>${mouth}</g><g class="eyes">${eyes}</g></svg>`;
 }
-// значок-плитка (логотип приложения): буква «ё» на тёплом фоне; зрачков нет
-const yoIcon=(size,cls)=>`<svg class="yo-ico ${cls||''}" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><rect width="100" height="100" rx="24"/><g transform="translate(50 50) scale(.68) translate(-50 -59)"><path d="M26 70H74A24 24 0 1 0 66 88"/><circle cx="37" cy="27" r="7.5"/><circle cx="63" cy="27" r="7.5"/></g></svg>`;
+// значок-плитка (логотип приложения): Ёшка — буква «ё» с глазами и ртом на тёплом фоне
+const yoIcon=(size,cls)=>`<svg class="yo-ico ${cls||''}" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#9C7242"/><g transform="translate(50 50) scale(.78) translate(-50 -51)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M23 62H77A27 27 0 1 0 68.5 81" stroke="#fff" stroke-width="10"/><circle cx="37" cy="20" r="8.5" fill="#fff"/><circle cx="63" cy="20" r="8.5" fill="#fff"/><circle cx="37" cy="20" r="3.7" fill="#3a2a14"/><circle cx="63" cy="20" r="3.7" fill="#3a2a14"/><path d="M42 47q8 8 16 0" stroke="#fff" stroke-width="3.6"/></g></svg>`;
 const mascotHTML=st=>yoHTML(st==='calm'?'calm':st,76);
 // зрачки Ёшки следят за курсором или пальцем
 document.addEventListener('pointermove',e=>{
@@ -90536,19 +90536,19 @@ const PROJ=[
 ];
 const projIco=p=>p.im?`<span class="pico img"><img src="${p.im}" alt="" width="48" height="48"></span>`:`<span class="pico" style="--pc:${p.c}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.g}</svg></span>`;
 function aboutHTML(){
- return `<div class="bkhbar"><div class="in"><button class="back" data-hgo="home">‹ Главная</button><span class="tools"><button class="ibtn" data-hgo="toc">${ico('book',18)}Учебник</button></span></div></div>
- <div class="wrap about"><div class="abrand">${yoIcon(64,'logo-mk')}<div><h1 class="wordmark">Интерактивный <em>русский</em></h1><div class="sub">Учебник русского языка</div></div></div><header class="chhead"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h2>Об авторе</h2><div class="sub">${AUTH.name}</div></div></header>
- <section class="auth card"><p class="an">${AUTH.name}</p><p>Литератор, магистрант первого курса; преподаёт русский язык. «Интерактивный русский» написан и выстроен автором с помощью Claude (Anthropic): сбор, проверка и оформление материала.</p><p>Учебник бесплатный; данные ученика хранятся только на его устройстве. Нашли ошибку или есть предложение? Напишите — отвечу.</p><p class="al">${authLinks()}</p><p class="am">${AUTH.mail}</p></section>
- <div class="kick" style="margin-top:14px">Две версии</div><p class="note">${VARIANT==='kurs'?'Это «Курс»: уроки по шагам — читать, потренироваться, проверить себя. Тот же материал целиком, как справочник и учебник, — на сайте <a href="https://veracerkof-debug.github.io/interactive.russian/" target="_blank" rel="noopener noreferrer">«Учебник-справочник»</a>.':'Это учебник-справочник: весь материал, как в книге. Тот же материал по шагам, урок за уроком, — «<a href="https://veracerkof-debug.github.io/russian.interactive.course/" target="_blank" rel="noopener noreferrer">Курс</a>».'} Результаты на двух сайтах не общие: перенести их можно файлом: «Я → Сохранить копию», затем на втором сайте — «Загрузить копию».</p>
+ return `<div class="bkhbar"><div class="in"><button class="back" data-hgo="home">‹ Главная</button><span class="tools">${VARIANT==='kurs'?`<button class="ibtn" data-klist>${ico('book',18)}Уроки</button>`:`<button class="ibtn" data-hgo="toc">${ico('book',18)}Главы</button>`}</span></div></div>
+ <div class="wrap about"><div class="abrand">${yoIcon(64,'logo-mk')}<div><h1 class="wordmark">${VARIANT==='kurs'?'Интерактивный <em>курс</em>':'Интерактивный <em>русский</em>'}</h1><div class="sub">${VARIANT==='kurs'?'Курс русского языка: урок за уроком':'Учебник и справочник русского языка'}</div></div></div><header class="chhead"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h2>Об авторе</h2><div class="sub">${AUTH.name}</div></div></header>
+ <section class="auth card"><p class="an">${AUTH.name}</p><p>Литератор, магистрант первого курса; преподаёт русский язык. ${VARIANT==='kurs'?'«Интерактивный курс»':'«Интерактивный русский»'} написан и выстроен автором с помощью Claude (Anthropic): сбор, проверка и оформление материала.</p><p>${VARIANT==='kurs'?'Курс':'Учебник'} бесплатный; данные ученика хранятся только на его устройстве. Нашли ошибку или есть предложение? Напишите — отвечу.</p><p class="al">${authLinks()}</p><p class="am">${AUTH.mail}</p></section>
+ <div class="kick" style="margin-top:14px">Две версии</div><p class="note">${VARIANT==='kurs'?'Это «Интерактивный курс»: уроки по шагам — читать, потренироваться, проверить себя. Тот же материал целиком, как учебник и справочник, — «<a href="https://veracerkof-debug.github.io/interactive.russian/" target="_blank" rel="noopener noreferrer">Интерактивный русский</a>».':'Это «Интерактивный русский»: учебник и справочник, весь материал, как в книге. Тот же материал по шагам, урок за уроком, — «<a href="https://veracerkof-debug.github.io/russian.interactive.course/" target="_blank" rel="noopener noreferrer">Интерактивный курс</a>».'} Результаты на двух сайтах не общие: перенести их можно файлом: «Я → Сохранить копию», затем на втором сайте — «Загрузить копию».</p>
  <div class="kick" style="margin-top:14px">Печатная книга</div><p class="note">Вся теория, упражнения и тесты одним файлом (в конце — глоссарий и школьный словарь): можно читать без интернета, печатать и пересылать. <a href="download/uchebnik.pdf" download>PDF</a> · <a href="download/uchebnik.fb2.zip" download>FB2 для читалки</a> (на сайте; в файле без сети ссылки не работают).</p>
  <div class="kick" style="margin-top:14px">Другие проекты</div><div class="projs">${PROJ.map(p=>`<a class="proj" href="${p.u}" target="_blank" rel="noopener noreferrer">${projIco(p)}<span class="b"><b>${p.t}${p.me?' · вы здесь':''}</b><small>${p.d}</small></span></a>`).join('')}</div></div>`;
 }
 const authLinks=()=>`<a href="https://t.me/${AUTH.tg}" target="_blank" rel="noopener noreferrer">Telegram&nbsp;@${AUTH.tg}</a><span class="hmdot"></span><a href="mailto:${AUTH.mail}">Написать на почту</a>`;
 function authorHTML(full){
- if(!full)return `<footer class="auth line" aria-label="Об авторе"><p>Автор учебника — <b>${AUTH.name}</b></p><p class="al">${authLinks()}</p></footer>`;
+ if(!full)return `<footer class="auth line" aria-label="Об авторе"><p>Автор ${VARIANT==='kurs'?'курса':'учебника'} — <b>${AUTH.name}</b></p><p class="al">${authLinks()}</p></footer>`;
  return `<section class="auth card" aria-label="Об авторе"><span class="kick">Об авторе</span>
  <p class="an">${AUTH.name}</p>
- <p>Учитель русского языка. Учебник написан и выстроен автором — с помощью Claude (Anthropic), который помогал со сбором, проверкой и оформлением материала.</p>
+ <p>Учитель русского языка. ${VARIANT==='kurs'?'Курс':'Учебник'} написан и выстроен автором — с помощью Claude (Anthropic), который помогал со сбором, проверкой и оформлением материала.</p>
  <p>Нашли ошибку или есть предложение? Напишите — отвечу.</p>
  <p class="al">${authLinks()}<span class="hmdot"></span><button class="linkbtn" data-hgo="about">Другие проекты автора</button></p><p class="am">${AUTH.mail}</p></section>`;
 }
@@ -90566,9 +90566,9 @@ function homeHTML(){
  const hasName=!!((S.prof||{}).name||'').trim(),dl=dateLine();
  let h=`<div class="wrap hm" id="hmwrap"><div class="hmbrand">${brandHTML()}</div><header class="hmtop"><div class="hmhi"><h1>${greet()}</h1><div class="sub">${dl}${hasName?'':`${dl?'<span class="hmdot"></span>':''}<button class="linkbtn" data-hgo="me" data-hname>Указать имя</button>`}</div></div>
  <button class="hmava" data-hgo="me" aria-label="Мои результаты и профиль" title="Мои результаты">${avaHTML('ava')}</button></header>
- <div class="hmgrid"><div class="hmcol">${contHTML()}
- <input class="bsearch" id="q" type="search" placeholder="Найти тему, урок, термин или слово" autocomplete="off" aria-label="Поиск по учебнику">
+ <div class="hmgrid"><div class="hmcol"><input class="bsearch" id="q" type="search" placeholder="Найти правило, главу или слово" autocomplete="off" aria-label="Поиск по учебнику">
  <div class="sres" id="sres"></div>
+ ${contHTML()}
 </div><div class="hmcol">${nextHTML()}`;
  // одним списком: заданное, что повторить, что не доведено — не больше четырёх строк
  const rows=[];
@@ -90582,7 +90582,7 @@ function homeHTML(){
   rows.push(`<button class="hmrow" data-hun="${u.c.id}"><span class="b"><b>${m.t}</b><small>не доведено · осталось: ${leftText(u.left)}</small></span><span class="hmact">К тестам</span></button>`)});
  if(rows.length)h+=`<section class="hmsec hmmore2"><h2 class="hmh">Дальше</h2><div class="hmlist">${rows.slice(0,2).join('')}</div></section>`;
  h+=todayHTML();
- return (h+`</div></div>${authorHTML(false)}</div>`).replace(' id="hmwrap"',rows.length?' data-rows="1"':'');
+ return (h+`</div></div>${otherHTML()}${authorHTML(false)}</div>`).replace(' id="hmwrap"',rows.length?' data-rows="1"':'');
 }
 
 // ---------- кабинет ----------
@@ -90742,9 +90742,14 @@ function shellMount(){
  if(!t){t=document.createElement('nav');t.id='tabbar';t.className='tabbar';t.setAttribute('aria-label','Разделы');document.body.appendChild(t)}
  const cur=shellTab();
  const kurs=VARIANT==='kurs';
- t.innerHTML=(kurs?[['home','Курс'],['klist','Уроки'],['ref','Справочник'],['me','Я']]:[['home','Главная'],['book','Учебник'],['ref','Справочник'],['me','Я']]).map(([k,n])=>`<button ${k==='klist'?'data-klist':`data-hgo="${k==='book'?'toc':k}"`} ${cur===k?'aria-current="page"':''}>${TB_ICO[k==='klist'?'book':k]}${n}</button>`).join('');
+ t.innerHTML=(kurs?[['home','Курс'],['klist','Уроки'],['ref','Словарь'],['me','Я']]:[['home','Главная'],['book','Главы'],['ref','Справочник'],['me','Я']]).map(([k,n])=>`<button ${k==='klist'?'data-klist':`data-hgo="${k==='book'?'toc':k}"`} ${cur===k?'aria-current="page"':''}>${TB_ICO[k==='klist'?'book':k]}${n}</button>`).join('');
 }
-const brandHTML=()=>`<button class="hbrand" data-hgo="about" aria-label="Об авторе и проекте">${yoIcon(30)}<span class="wordmark">Интерактивный <em>русский</em>${VARIANT==='kurs'?' <small class="vk">Курс</small>':''}</span></button>`;
+const brandHTML=()=>`<button class="hbrand" data-hgo="about" aria-label="Об авторе и проекте">${yoIcon(30)}<span class="wordmark">${VARIANT==='kurs'?'Интерактивный <em>курс</em>':'Интерактивный <em>русский</em>'}</span></button>`;
+
+// ссылка на соседнюю версию: каждая версия — про своё, перейти в другую можно с главной и со страницы «Об авторе»
+const otherHTML=()=>VARIANT==='kurs'
+ ?`<p class="hmother">Нужна вся теория главы, как в книге? <a href="https://veracerkof-debug.github.io/interactive.russian/" target="_blank" rel="noopener noreferrer">Интерактивный русский ›</a></p>`
+ :`<p class="hmother">Хотите учиться по шагам, урок за уроком? <a href="https://veracerkof-debug.github.io/russian.interactive.course/" target="_blank" rel="noopener noreferrer">Интерактивный курс ›</a></p>`;
 // ---------- маршрут: ступени, «Следующая по маршруту», плашка опор, «Повторение ступени» (#step-<n>) ----------
 // Ступени (STEPS) и опоры глав (OPORY) заданы в levels.js. Ничего не блокируется: всё — подсказки и необязательные страницы.
 // Поля S (только добавляются): S.needx {<глава>:1} — плашка «здесь нужна тема…» закрыта; S.steps {<n>:{best,last,tries,at}} — итоговый тест ступени.
@@ -112822,7 +112827,7 @@ function tocHTML(){
  const V=S.view||'book',book=V==='book';
  let h=`<div class="bkhbar"><div class="in">${brandHTML()}</div></div><div class="wrap">
  <section class="bhero"><div class="row">
- <div><h1>${book?'Учебник':'Справочник'}</h1><div class="sub">${book?'51 глава, 310 уроков. Главы идут по порядку изучения; можно открыть любую.':'Термины, слова и карточки в одном месте.'}</div></div></div>
+ <div><h1>${book?'Главы':(VARIANT==='kurs'?'Словарь':'Справочник')}</h1><div class="sub">${book?'51 глава, 310 уроков. Читайте любую главу целиком: теория, тренажёр, упражнения, тесты.':(VARIANT==='kurs'?'Подсказки к урокам: термины, слова и карточки.':'Термины, слова и карточки в одном месте.')}</div></div></div>
  <input class="bsearch" id="q" type="search" placeholder="${book?'Найти тему, урок, термин или слово':'Найти термин, слово или правило'}" autocomplete="off" aria-label="Поиск по учебнику">
  <div class="sres" id="sres"></div>
  ${book?'':`<div class="seg" role="radiogroup" aria-label="Раздел справочника">${[['gloss','Термины'],['dict','Слова'],['cards','Карточки']].map(([k,t])=>`<button role="radio" class="si" data-view="${k}" aria-pressed="${V===k}">${ico(k,16)}${t}</button>`).join('')}</div>`}

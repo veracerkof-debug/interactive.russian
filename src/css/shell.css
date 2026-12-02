@@ -49,3 +49,5 @@ input,textarea,[contenteditable],.selectable{-webkit-user-select:text;user-selec
 /* Ёшка в ответе тренажёра */
 .aa.yoaa{display:flex;align-items:center;gap:12px}.aa.yoaa>.yo{width:40px;height:40px}
 .tsyo{display:flex;align-items:center;gap:14px}.tsyo .yo{width:72px;height:72px}
+.hmother{font-size:13.5px;color:var(--l2);text-align:center;margin:2px 0}.hmother a{color:var(--tint-text);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--tint) 40%,transparent)}
+.about .note a{color:var(--tint-text);font-weight:600}

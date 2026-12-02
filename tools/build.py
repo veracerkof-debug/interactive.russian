@@ -490,20 +490,22 @@ def write_chunks(cf, *dirs):
         os.makedirs(full, exist_ok=True)
         for k, (fn, body, h) in cf.items():
             open(os.path.join(full, fn), 'w', encoding='utf-8').write(body)
-FONTS = [('ost-normal-400', 'normal', 400), ('ost-normal-700', 'normal', 700), ('ost-italic-400', 'italic', 400)]
+CYR = 'U+0301,U+0400-045F,U+0490-0491,U+2116'
+CYR_EXT = 'U+0460-0489'   # ять (ѣ), фита, ижица и другие буквы старой кириллицы
+FONTS = [('ost-normal-400', 'normal', 400, CYR), ('ost-normal-700', 'normal', 700, CYR), ('ost-italic-400', 'italic', 400, CYR), ('ost-ext-italic-400', 'italic', 400, CYR_EXT)]
 def fonts_css():
     """Old Standard TT (кириллица, OFL): шрифт названия в духе дореволюционных книг — встроен в файл, сети не нужно"""
     import base64
     out = []
-    for name, style, weight in FONTS:
+    for name, style, weight, rng in FONTS:
         with open(os.path.join(ROOT, 'assets', 'fonts', name + '.woff2'), 'rb') as f: b = base64.b64encode(f.read()).decode()
-        out.append("@font-face{font-family:'Old Standard TT';font-style:%s;font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}\n" % (style, weight, b))
+        out.append("@font-face{font-family:'Old Standard TT';font-style:%s;font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}\n" % (style, weight, b, rng))
     return ''.join(out)
 def build():
     check_js()
     tpl = read('src/index.html').replace('/*@CSS*/\n', fonts_css() + ''.join(read(p) for p in CSS))
     if VARIANT == 'kurs':
-        tpl = tpl.replace('<title>Интерактивный русскій</title>', '<title>Интерактивный курсъ</title>').replace('Интерактивный <em>русскій</em>', 'Интерактивный <em>курсъ</em>').replace('Учебникъ и справочникъ русскаго языка', 'Курсъ русскаго языка: урокъ за урокомъ')
+        tpl = tpl.replace('<title>Интерактивный русский</title>', '<title>Интерактивный курсъ</title>').replace('Интерактивный <em>русский</em>', 'Интерактивный <em>курсъ</em>').replace('Учебникъ и справочникъ русскаго языка', 'Курсъ русскаго языка: урокъ за урокомъ')
         js, cf = js_for(False, lazy=True)
         t = tpl.replace('/*@JS*/\n', js)
         write(os.path.join(ROOT, 'dist', 'kurs.html'), t)

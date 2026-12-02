@@ -318,8 +318,8 @@
 
 /* логотип: Ёшка (буква «ё») в плитке и надпись в старом книжном стиле */
 .logo-mk{display:block}
-.wordmark{font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;font-weight:600;font-variant:small-caps;letter-spacing:.8px;line-height:1.15;color:var(--ink)}
-.wordmark em{font-style:italic;color:var(--tint-text);font-weight:600}
+.wordmark{font-family:"Old Standard TT","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;font-weight:700;font-variant:small-caps;letter-spacing:.8px;line-height:1.15;color:var(--ink)}
+.wordmark em{font-style:italic;color:var(--tint-text);font-weight:400}
 #splash h1.wordmark{font-size:30px;margin:16px 0 0}
 .sp-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 6px;color:var(--tint-text);animation:spIn .7s .16s ease both}
 .sp-orn i{display:block;width:44px;height:1px;background:currentColor;opacity:.55}.sp-orn b{font-size:10px;font-weight:400}

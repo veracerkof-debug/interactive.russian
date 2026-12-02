@@ -9,7 +9,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  const ctx=await b.newContext({viewport:{width:400,height:900}});await ctx.addInitScript(()=>{window.__EAGER=1});const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));
  const hash=()=>q.evaluate(()=>location.hash);
  await q.goto(U+'#home');await q.reload();
- check((await q.title())==='Интерактивный курс','заголовок: «Интерактивный курс»');
+ check((await q.title())==='Интерактивный курсъ','заголовок: «Интерактивный курсъ»');
  check(!!await q.$('.hmcont[data-kgo]')&&(await q.innerText('.hmcont')).includes('урок 1 из'),'главная: одна кнопка «Начать» с номером урока');
  check((await q.$$('#tabbar button')).length===4&&(await q.innerText('#tabbar')).includes('Уроки')&&(await q.innerText('#tabbar')).includes('Словарь'),'панель: Курс · Уроки · Словарь · Я');
  check((await q.innerText('.hbrand')).includes('курс')&&!!await q.$('.hmother'),'шапка: «Интерактивный курс», ссылка на «Интерактивный русский»');

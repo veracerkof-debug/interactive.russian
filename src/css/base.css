@@ -117,8 +117,8 @@ b.m{color:var(--tint-text)}
 
 /* Термин */
 /* Термин: обычный цвет текста + пунктир цвета акцента — заметно, что можно нажать, но текст не пестрит */
-.bterm{color:inherit;text-decoration:underline dotted color-mix(in srgb,var(--tint) 75%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;font:inherit;border-radius:3px}
-.bterm:hover,.bterm:focus-visible{color:var(--tint-text);text-decoration-style:solid;background:color-mix(in srgb,var(--tint) 10%,transparent)}
+.bterm{color:inherit;text-decoration:none;cursor:inherit;background:none;border:0;padding:0;font:inherit;border-radius:3px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bterm:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
 
 /* Схема */
 .blab{background:var(--cell);border:1px solid var(--sep);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;container-type:inline-size}

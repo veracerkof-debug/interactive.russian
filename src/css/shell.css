@@ -73,3 +73,8 @@ input,textarea,[contenteditable],.selectable{-webkit-user-select:text;user-selec
 
 /* ять в заставке — «немножко инфографики»: украшение в духе старой книги (логотип — Ёшка) */
 .sp-orn b{font-family:"Old Standard TT",Georgia,serif;font-style:italic;font-weight:400;font-size:26px;line-height:1;color:var(--tint-text)}
+
+/* подсказка о долгом нажатии: один раз, пока человек не нажал «Понятно» или не открыл слово */
+.lphint{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13.5px;line-height:1.35;color:var(--l2);background:var(--fill);border-radius:12px;padding:8px 8px 8px 12px;margin:2px 0 6px}
+.lphint button{all:unset;cursor:pointer;flex:0 0 auto;font-weight:600;color:var(--tint-text);padding:6px 10px;border-radius:10px;background:var(--cell);min-height:32px;display:inline-flex;align-items:center}
+.lphint button:focus-visible{outline:2px solid var(--tint)}

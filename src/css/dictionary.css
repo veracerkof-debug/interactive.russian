@@ -2,6 +2,7 @@
 /* Умный словарь */
 .wl{all:unset;cursor:pointer;border-bottom:1.5px dotted color-mix(in srgb,var(--S) 70%,transparent);color:inherit}
 .wl:hover{color:var(--S)}
+.ex .wl{border-bottom:0;cursor:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.ex .wl:hover{color:inherit}.ex .wl:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
 .wpage{max-width:860px}
 .whead{display:flex;flex-direction:column;gap:2px}
 .wtitle{font-size:34px;letter-spacing:.2px}

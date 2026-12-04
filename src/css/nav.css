@@ -2,7 +2,6 @@
 /* Навигация */
 .xref{all:unset;cursor:pointer;color:var(--tint-text);font-weight:600;border-bottom:1.5px solid color-mix(in srgb,var(--tint) 45%,transparent)}
 .xref:hover{border-bottom-color:var(--tint)}
-.bterm:hover{text-decoration-style:solid}
 .flash{background:color-mix(in srgb,var(--tint) 25%,transparent)!important;border-radius:6px;transition:background 1.8s}
 h4[id],.bkles{scroll-margin-top:72px}
 .bkhbar .tools{display:flex;align-items:center;gap:6px}

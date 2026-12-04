@@ -123,7 +123,7 @@ function chapterHTML(id){
   else {
   // теория показывает один урок за раз (остальные скрыты, но на месте: печать, поиск по странице, ссылки); активный — из адреса, иначе последний прочитанный
   const ACT=lesIdx(ch,route.l)?lesIdx(ch,route.l)-1:(S.last&&LES[S.last]&&LES[S.last].ch===id?LES[S.last].i:0);
-  h+=`<nav class="bklnav" aria-label="Уроки">`+ch.lessons.map((l,i)=>`<button class="pill ${S.done[l.id]?'done':''}" data-jump="${l.id}" aria-current="${i===ACT}">${S.done[l.id]?'✓ ':''}${i+1}. ${l.t}</button>`).join('')+`</nav><article class="bktext one">`;
+  h+=lpHint()+`<nav class="bklnav" aria-label="Уроки">`+ch.lessons.map((l,i)=>`<button class="pill ${S.done[l.id]?'done':''}" data-jump="${l.id}" aria-current="${i===ACT}">${S.done[l.id]?'✓ ':''}${i+1}. ${l.t}</button>`).join('')+`</nav><article class="bktext one">`;
   ch.lessons.forEach((l,i)=>{
    h+=`<section class="bkles${i===ACT?' on':''}" id="${l.id}"><div class="bklh"><span class="kick">Урок ${i+1}</span><span class="t">${S.done[l.id]?'✓ ':''}${l.t}</span></div>`;
    h+=h4ids(termify(S.easy&&l.lite?l.lite:l.h),l.id).replace('{{table}}',ch.table||'').replace(/\{\{lab:(\w+)\}\}/g,(m,id)=>labHTML(id));
@@ -361,6 +361,7 @@ function jump(id){let el=document.getElementById(id);if(!el&&/-s\d+$/.test(id))e
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
+ if(e.detail>0&&b.matches(LP_SEL))return;      // слова в тексте открываются долгим нажатием (lp.js)
  if(d.tchap){tocToggle(b);return}
  if(b.closest('.sheet.navs'))return; // навигатор — свой обработчик выше
  if('close' in d){closeSheet(true);return}

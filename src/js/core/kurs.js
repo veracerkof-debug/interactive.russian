@@ -68,7 +68,7 @@ function kLessonHTML(){
  <div class="kph" role="group" aria-label="Шаги урока">${KPH.map(([p,t],j)=>`<button data-kph="${p}" aria-current="${p===ph?'step':'false'}" class="${j<pi?'dn':''}"><i aria-hidden="true">${j<pi?'✓':j+1}</i><span>${t}${j<pi?' (пройдено)':''}</span></button>`).join('')}</div>`;
  const next=`<div class="knext">${nx?`<button class="kbig" data-kgo="${nx.id}">К следующему уроку: ${esc(CHAPTERS[nx.ch].lessons[nx.i].t)}</button>`:'<p class="note">Это последний урок курса.</p>'}<button class="linkbtn" data-hgo="home">На главную</button></div>`;
  if(ph==='read'){
-  h+=`<div class="modes" role="group" aria-label="Как объяснять"><button data-norm aria-pressed="${!S.easy&&!S.adv}">Обычно</button><button data-easy aria-pressed="${!!S.easy}">Проще</button><button data-adv aria-pressed="${!!S.adv}">Углублённо</button></div>
+  h+=lpHint()+`<div class="modes" role="group" aria-label="Как объяснять"><button data-norm aria-pressed="${!S.easy&&!S.adv}">Обычно</button><button data-easy aria-pressed="${!!S.easy}">Проще</button><button data-adv aria-pressed="${!!S.adv}">Углублённо</button></div>
   <article class="bktext one"><section class="bkles on" id="${l.id}">`
   +h4ids(termify(S.easy&&l.lite?l.lite:l.h),l.id).replace('{{table}}',c.table||'').replace(/\{\{lab:(\w+)\}\}/g,(mm,id)=>labHTML(id))
   +termify(advTheory(c,l))

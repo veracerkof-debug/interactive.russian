@@ -5,6 +5,8 @@ const ROOT=path.resolve(__dirname,'../..');const T=path.join(ROOT,'dist','_smoke
 // теория показывает один урок за раз; большинству проверок нужны все уроки на экране — их показываем стилем (отдельный блок в конце проверяет настоящее поведение)
 const SA=()=>{window.__EAGER=1;document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.bktext.one .bkles:not(.on){display:flex!important}';document.head.appendChild(st)})};
 const toSetup=async pg=>{if(await pg.$('[data-trsetup]'))await pg.click('[data-trsetup]');while(await pg.$('[data-trl][aria-pressed="false"]'))await pg.click('[data-trl][aria-pressed="false"]')}; // тренажёр запускается сразу; настройки — по кнопке
+// долгое нажатие на слово в тексте (термин, слово словаря): мышь зажата ≈ 0,65 с
+const hold=async(pg,sel)=>{const b=await pg.$(sel);await b.scrollIntoViewIfNeeded();const r=await b.boundingBox();await pg.mouse.move(r.x+r.width/2,r.y+r.height/2);await pg.mouse.down();await pg.waitForTimeout(650);await pg.mouse.up();await pg.waitForTimeout(800)};  // после долгого нажатия 0,7 с «хвостовые» нажатия не принимаются
 const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
 (async()=>{
  fs.writeFileSync(T,'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+fs.readFileSync(path.join(ROOT,'dist/index.html'),'utf8')+'</body></html>');
@@ -43,7 +45,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  // навигатор главы
  await p.click('.fab');check(!!await p.$('.sheet.navs [data-nvgo]'),'навигатор главы');await p.goBack();await p.waitForTimeout(100);check(!await p.$('.sheet'),'«назад» закрывает навигатор');
  // термин → шторка → урок
- await p.click('#pr4 .bterm');check(!!await p.$('.sheet'),'шторка термина');
+ await hold(p,'#pr4 .bterm');check(!!await p.$('.sheet'),'шторка термина — долгое нажатие на слово');
  if(await p.$('.sheet [data-tsee]')){await p.click('.sheet [data-tsee]');check(!!await p.$('[data-shback]'),'переход к связанному термину')}
  await p.click('[data-close]');
  await p.click('[data-outline]');check(await p.evaluate(()=>document.querySelectorAll('.otl [data-ojump]').length)>7,'содержание главы');await p.click('[data-close]');
@@ -359,6 +361,14 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
    check(await q.evaluate(()=>document.querySelectorAll('.bklnav .pill')[2].getAttribute('aria-current')==='true'),'теория: текущий урок отмечен в списке');
    await q.click('.bkles.on .lespg .nx');await q.waitForTimeout(250);
    const v4=await vis();check(v4.length===1&&v4[0]!==p3,'теория: «Дальше» открывает следующий урок');
+   await q.goto(U+'#ch-prichastie');await q.reload();
+   check(!!await q.$('.lphint'),'слова в тексте: подсказка о долгом нажатии показана');
+   check(await q.evaluate(()=>{const b=document.querySelector('.bktext .bterm');const c=getComputedStyle(b);return c.textDecorationLine==='none'&&c.color===getComputedStyle(b.parentElement).color}),'слова в тексте выглядят как обычный текст (без подчёркивания и цвета)');
+   await q.click('.bktext .bterm >> visible=true >> nth=0');await q.waitForTimeout(150);
+   check(!await q.$('.sheet'),'короткое нажатие на слово ничего не открывает');
+   await hold(q,'.bktext .bterm >> visible=true >> nth=0');await q.waitForTimeout(200);
+   check(!!await q.$('.sheet'),'долгое нажатие открывает карточку термина');
+   check(!await q.$('.lphint'),'после первого раза подсказка исчезает');
    await q.goto(U+'#ch-prichastie/theory/pr2');await q.reload();
    check((await vis()).join()==='pr2','теория: урок из адреса открывается сразу');
    check(await q.evaluate(()=>getComputedStyle(document.body).userSelect==='none'),'долгое нажатие не выделяет текст (user-select: none)');

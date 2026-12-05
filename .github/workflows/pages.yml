@@ -28,9 +28,6 @@ jobs:
           python3 tools/build.py
           mkdir -p _site && cp www/index.html _site/index.html && cp -r www/chunks _site/chunks   # основной файл и куски постепенной загрузки (chunks/)
       # книга для Deixis (формат deixis-book, docs/book/FORMAT.md): без ответов — на сайт в deixis/; с ответами — файлом запуска (Artifacts)
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Книга для Deixis
         continue-on-error: true   # сбой выгрузки не мешает выкладке сайта
         run: |
@@ -58,6 +55,17 @@ jobs:
           (cd dist/print && zip -q uchebnik.fb2.zip uchebnik.fb2)
           mkdir -p _site/download
           cp dist/print/uchebnik.pdf dist/print/uchebnik.fb2.zip _site/download/
+      # учебник в формате книги Deixis (без ответов): его забирает приложение Deixis (Dev → «Учебник с GitHub»); сбой не мешает выкладке сайта
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Книга для Deixis
+        continue-on-error: true
+        run: |
+          node tools/book/textbook-export.js . deixis-book.json
+          mkdir -p _site/deixis
+          gzip -9 -c deixis-book.json > _site/deixis/book.deixis-book.json.gz
+          printf '{"version":"%s","built":"%s","bytes":%s}\n' "$(git rev-parse --short HEAD)" "$(date -u +%Y-%m-%dT%H:%MZ)" "$(stat -c %s deixis-book.json)" > _site/deixis/book.meta.json
       # версия для учителя (с ответами) — не на сайте, а файлом в этом запуске Actions (Artifacts → uchebnik-dlya-uchitelya)
       - uses: actions/upload-artifact@v4
         with:

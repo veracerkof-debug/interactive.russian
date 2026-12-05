@@ -2,6 +2,8 @@ name: Публикация на GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 1 * * 1'   # раз в неделю (пн, 06:17 по Самарканду): книга для Deixis и сайт обновляются, даже если в main ничего не сливали
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,10 +27,25 @@ jobs:
         run: |
           python3 tools/build.py
           mkdir -p _site && cp www/index.html _site/index.html && cp -r www/chunks _site/chunks   # основной файл и куски постепенной загрузки (chunks/)
-      # печатная книга (PDF и FB2): теория → упражнения → тесты → глоссарий и словарь; на сайт в download/; сбой не мешает выкладке сайта
+      # книга для Deixis (формат deixis-book, docs/book/FORMAT.md): без ответов — на сайт в deixis/; с ответами — файлом запуска (Artifacts)
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Книга для Deixis
+        continue-on-error: true   # сбой выгрузки не мешает выкладке сайта
+        run: |
+          REV="$(date -u +%Y-%m-%d)-$(git rev-parse --short HEAD)"
+          mkdir -p _site/deixis dist/deixis
+          node tools/book/textbook-export.js . _site/deixis/interactive-russian.deixis-book.json --manifest _site/deixis/manifest.json --rev "$REV"
+          node tools/book/check.js _site/deixis/interactive-russian.deixis-book.json
+          node tools/book/textbook-export.js . dist/deixis/interactive-russian.teacher.deixis-book.json --rev "$REV" > /dev/null
+          node tools/book/check.js dist/deixis/interactive-russian.teacher.deixis-book.json --teacher
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kniga-dlya-deixis-s-otvetami
+          if-no-files-found: ignore
+          path: dist/deixis/interactive-russian.teacher.deixis-book.json
+      # печатная книга (PDF и FB2): теория → упражнения → тесты → глоссарий и словарь; на сайт в download/; сбой не мешает выкладке сайта
       - name: Печатная книга (PDF, FB2)
         continue-on-error: true
         run: |

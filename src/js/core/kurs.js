@@ -31,11 +31,11 @@ function kHomeHTML(){
  const i=kCurIdx(),e=KL[i],c=CHAPTERS[e.ch],m=chById(e.ch),l=c.lessons[e.i],v=lessonLevel(e.id);
  const known=KL.filter(x=>lessonLevel(x.id).lv>=2).length,nm=((S.prof||{}).name||'').trim();
  const segs=c.lessons.map((x,j)=>`<i class="${lessonLevel(x.id).lv>=2?'on':j===e.i?'cur':''}"></i>`).join('');
- const wk=weakLessons(1)[0];
+ const wk=PROFILE?weakLessons(1)[0]:null;
  const rep=wk?`<button class="hmrow" data-kgo="${wk.id}" data-kto="train"><span class="b"><b>${esc(chById(LES[wk.id].ch).t)}, урок ${LES[wk.id].n}</b><small>повторить · ${wk.g===ST.WEAK_G?'тест пока не сдан':`${wk.bad} ${plural(wk.bad,'ошибка','ошибки','ошибок')} в последних ${wk.of} ответах`}</small></span><span class="hmact">Повторить</span></button>`:'';
  return `<div class="wrap hm kh"><div class="hmbrand">${brandHTML()}</div>
- <header class="hmtop"><div class="hmhi"><h1>${greet()}</h1><div class="sub">${dateLine()}${nm?'':`<span class="hmdot"></span><button class="linkbtn" data-hgo="me" data-hname>Указать имя</button>`}</div></div>
- <button class="hmava" data-hgo="me" aria-label="Мои результаты и профиль" title="Мои результаты">${avaHTML('ava')}</button></header>
+ <header class="hmtop"><div class="hmhi"><h1>${greet()}</h1><div class="sub">${dateLine()}${nm||!PROFILE?'':`<span class="hmdot"></span><button class="linkbtn" data-hgo="me" data-hname>Указать имя</button>`}</div></div>
+ ${PROFILE?`<button class="hmava" data-hgo="me" aria-label="Мои результаты и профиль" title="Мои результаты">${avaHTML('ava')}</button>`:''}</header>
  <button class="hmcont" style="--pc:${m.part.c}" data-kgo="${e.id}"><span class="hmk">${v.lv?'Продолжить':'Начать'} · урок ${i+1} из ${KL.length}</span><span class="hmnum" aria-hidden="true">${kNum(e.ch)}</span>
   <span class="t">${esc(l.t)}</span><span class="s">Глава ${kNum(e.ch)} «${esc(m.t)}» · ступень ${e.step}</span><span class="ksegs" aria-hidden="true">${segs}</span>
   <span class="hmcta">${v.lv?'Продолжить':'Начать урок'}${HI.chev}</span></button>

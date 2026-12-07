@@ -160,35 +160,16 @@ const MODEI0={theory:'<path d="M2 5.5C4.5 4 8.5 4 12 6c3.5-2 7.5-2 10-.5V19c-2.5
 const modeIco=(k,sz=16)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MODEI0[k]}</svg>`;
 const MODEI={theory:modeIco('theory'),train:modeIco('train'),classic:modeIco('classic'),tests:modeIco('tests')};
 function bookTOC(){
- const ready=ALLCH.filter(c=>CHAPTERS[c.id]);
- const allL=ready.flatMap(c=>CHAPTERS[c.id].lessons),dn=allL.filter(l=>S.done[l.id]).length;
- let h='';
- const last=S.last&&LES[S.last]?S.last:null;
- const nextL=allL.find(l=>!S.done[l.id]);
- const cont=last||(nextL&&nextL.id);
-  const contCh=cont?LES[cont].ch:null;
- h+=`<div class="tparts">`;
- PARTS.forEach(p=>{
-  const rN=p.ch.filter(c=>CHAPTERS[c.id]).length;
-  h+=`<section class="tpart" style="--pc:${p.c}"><header><span class="pnum">${p.n}</span><span class="pt">${p.t}</span><span class="pc">${rN?`${rN} из ${p.ch.length} готово`:`${p.ch.length} глав`}</span></header><ol class="tchs">`;
-  p.ch.forEach((c,i)=>{
-   const ch=CHAPTERS[c.id],num=`${p.n}.${i+1}`;
-   if(!ch){h+=`<li class="tch soon"><button data-ch="${c.id}"><span class="cn">${num}</span><span class="cb"><span class="ct">${c.t}</span><span class="cs">${c.s}</span><span class="cstep">${stepLabel(c.id)}</span></span><span class="wait">скоро</span></button></li>`;return}
-   const d=ch.lessons.filter(l=>S.done[l.id]).length,n=ch.lessons.length,fin=chTestsDone(ch),open=tocIsOpen(c.id,contCh);
-   if(CALM(c.id)){h+=`<li class="tch rdy"><button class="tchb" data-ch="${c.id}"><span class="cn">${num}</span><span class="cb"><span class="ct">${c.t}</span><span class="cstep">${stepLabel(c.id)}</span><span class="cpr">${fin?'<span class="chok">✓ завершена</span>':d?`пройдено ${d} из ${n}`:`${n} ${plural(n,'урок','урока','уроков')}`}</span></span><span class="rg">${ringSVG(d/n,p.c)}<i>${d}/${n}</i></span></button></li>`;return}
-   h+=`<li class="tch rdy${open?' open':''}"><button class="tchb" data-tchap="${c.id}" aria-expanded="${open}" aria-controls="tp-${c.id}">
-    <span class="cn">${num}</span><span class="cb"><span class="ct">${c.t}</span><span class="cs">${c.s}</span><span class="cstep">${stepLabel(c.id)}</span>
-    <span class="cpr">${fin?'<span class="chok">✓ глава завершена</span>':d?`пройдено уроков: ${d} из ${n}`:`${n} ${plural(n,'урок','урока','уроков')}`}</span></span>
-    <span class="rg">${ringSVG(d/n,p.c)}<i>${d}/${n}</i></span><span class="chev" aria-hidden="true"></span></button>
-   <div class="tpanel" id="tp-${c.id}"${open?'':' hidden'}>
-   <ol class="tles" aria-label="Уроки главы «${esc(c.t)}»">${ch.lessons.map((l,k)=>{const sc=secs(l).map(x=>x.t).join(' · ');return `<li><button data-ojump2="${l.id}" class="${S.done[l.id]?'dn':''}"${sc?` title="${esc(sc)}"`:''} aria-label="Урок ${k+1}. ${esc(l.t)}${S.done[l.id]?', пройден':''}"><span class="ln">${k+1}</span><span class="lb"><span class="lt">${l.t}</span>${sc?`<span class="ls">${sc}</span>`:''}</span>${S.done[l.id]?'<span class="ok" aria-hidden="true">✓</span>':'<span class="lgo" aria-hidden="true">›</span>'}</button></li>`}).join('')}</ol>
-   <div class="tquick">${chTabs(ch).map(([k,t])=>`<button data-ch="${c.id}" data-tabto="${k}">${MODEI[k]||''}<span>${t}${k==='train'&&ch.bank&&ch.bank.length?`<span class="qn"> · ${ch.bank.length}</span>`:k==='classic'?`<span class="qn"> · ${ch.classic.length}</span>`:''}</span></button>`).join('')}${c.deck?`<button data-deck="${c.deck}">${ico('cards',16)}<span>Карточки</span></button>`:''}</div></div></li>`;
-   const sb=stepBtnHTML(c.id,'sttoc');if(sb)h+=`<li class="tstep">${sb}</li>`;
-  });
-  h+='</ol></section>';
+ // содержание: разделы русского языка — вкладки; в разделе подзаголовки (главы) и темы (уроки)
+ const pi=Math.min(Math.max(+S.tocPart||0,0),PARTS.length-1),p=PARTS[pi];
+ let h=`<div class="tpt" role="tablist" aria-label="Разделы русского языка">${PARTS.map((q,i)=>`<button role="tab" data-tpart="${i}" aria-pressed="${i===pi}" style="--pc:${q.c}">${q.t}</button>`).join('')}</div><div class="tsubs">`;
+ p.ch.forEach((c,i)=>{
+  const ch=CHAPTERS[c.id],num=`${p.n}.${i+1}`;
+  if(!ch){h+=`<section class="tsub soon"><h3><span class="cn">${num}</span>${c.t}<small>скоро</small></h3></section>`;return}
+  h+=`<section class="tsub"><button class="tsh" data-ch="${c.id}"><span class="cn">${num}</span><span class="ct">${c.t}</span><span class="tchv" aria-hidden="true">›</span></button>
+  <ol class="tles">${ch.lessons.map((l,k)=>`<li><button data-ojump2="${l.id}"><span class="n">${k+1}</span><span class="t">${l.t}</span></button></li>`).join('')}</ol></section>`;
  });
- h+='</div>';
- return h;
+ return h+'</div>';
 }
 
 // глоссарий

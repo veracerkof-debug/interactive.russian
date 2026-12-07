@@ -121,11 +121,13 @@ function todayHTML(){
  <div class="hmsk">${mascotHTML(k.st)}<div class="b"><h2 class="hmh">${head}</h2><p class="hmnote hmtime">${msg}</p></div>
  <div class="hmdays" role="img" aria-label="Дни занятий на этой неделе: ${wk.filter(x=>x.on).map(x=>x.wd).join(', ')||'пока нет'}">${wk.map(x=>`<span class="hmday${x.on?' on':''}${x.today?' td':''}${x.fut?' fut':''}" title="${x.wd}: ${x.sec?fmtDur(x.sec):'—'}"><i>${x.on?HI.ok:''}</i><small>${x.wd}</small></span>`).join('')}</div></div></section>`;
 }
+// Профиль, статистика, серия и «кабинет» убраны из интерфейса (07.12.2026, слово владельца); код и данные сохранены — вернуть: PROFILE=true
+const PROFILE=false;
 function homeHTML(){
  const ready=ALLCH.filter(m=>CHAPTERS[m.id]),nles=ready.reduce((s,m)=>s+CHAPTERS[m.id].lessons.length,0);
  const hasName=!!((S.prof||{}).name||'').trim(),dl=dateLine();
- let h=`<div class="wrap hm" id="hmwrap"><div class="hmbrand">${brandHTML()}</div><header class="hmtop"><div class="hmhi"><h1>${greet()}</h1><div class="sub">${dl}${hasName?'':`${dl?'<span class="hmdot"></span>':''}<button class="linkbtn" data-hgo="me" data-hname>Указать имя</button>`}</div></div>
- <button class="hmava" data-hgo="me" aria-label="Мои результаты и профиль" title="Мои результаты">${avaHTML('ava')}</button></header>
+ let h=`<div class="wrap hm" id="hmwrap"><div class="hmbrand">${brandHTML()}</div><header class="hmtop"><div class="hmhi"><h1>${greet()}</h1><div class="sub">${dl}${hasName||!PROFILE?'':`${dl?'<span class="hmdot"></span>':''}<button class="linkbtn" data-hgo="me" data-hname>Указать имя</button>`}</div></div>
+ ${PROFILE?`<button class="hmava" data-hgo="me" aria-label="Мои результаты и профиль" title="Мои результаты">${avaHTML('ava')}</button>`:''}</header>
  <div class="hmgrid"><div class="hmcol"><input class="bsearch" id="q" type="search" placeholder="Найти правило, главу или слово" autocomplete="off" aria-label="Поиск по учебнику">
  <div class="sres" id="sres"></div>
  ${contHTML()}
@@ -135,13 +137,13 @@ function homeHTML(){
  recentList().slice(0,1).forEach(x=>{const m=chById(x.ch),list=clParse(CHAPTERS[x.ch],String(x.r).replace(/,/g,', '));if(!list.length)return;
   const dn=list.filter(n=>S.done['cl-'+x.ch+'-'+n]).length;
   rows.push(`<button class="hmrow" data-hex="${x.ch}:${x.r}"><span class="b"><b>${m.t}, ${list.length>1?'упражнения':'упражнение'} ${clFmt(list)}</b><small>задано · ${list.length>1?`сделано ${dn} из ${list.length}`:dn?'сделано':'в тетрадь'}</small></span><span class="hmact">Открыть</span></button>`)});
- weakLessons(1).forEach(w=>{const L=LES[w.id],m=chById(L.ch);
+ if(PROFILE)weakLessons(1).forEach(w=>{const L=LES[w.id],m=chById(L.ch);
   const why=w.g===ST.WEAK_G?'тест пока не сдан':`${w.bad} ${plural(w.bad,'ошибка','ошибки','ошибок')} в последних ${w.of} ответах`;
   rows.push(`<button class="hmrow" data-hrep="${w.id}"><span class="b"><b>${m.t}, урок ${L.n}</b><small>повторить · ${why}</small></span><span class="hmact">Повторить</span></button>`)});
- unfinished(1).forEach(u=>{const m=chById(u.c.id);
+ if(PROFILE)unfinished(1).forEach(u=>{const m=chById(u.c.id);
   rows.push(`<button class="hmrow" data-hun="${u.c.id}"><span class="b"><b>${m.t}</b><small>не доведено · осталось: ${leftText(u.left)}</small></span><span class="hmact">К тестам</span></button>`)});
  if(rows.length)h+=`<section class="hmsec hmmore2"><h2 class="hmh">Дальше</h2><div class="hmlist">${rows.slice(0,2).join('')}</div></section>`;
- h+=todayHTML();
+ if(PROFILE)h+=todayHTML();
  return (h+`</div></div>${otherHTML()}${authorHTML(false)}</div>`).replace(' id="hmwrap"',rows.length?' data-rows="1"':'');
 }
 
@@ -302,7 +304,7 @@ function shellMount(){
  if(!t){t=document.createElement('nav');t.id='tabbar';t.className='tabbar';t.setAttribute('aria-label','Разделы');document.body.appendChild(t)}
  const cur=shellTab();
  const kurs=VARIANT==='kurs';
- t.innerHTML=(kurs?[['home','Курс'],['klist','Уроки'],['ref','Словарь'],['me','Я']]:[['home','Главная'],['book','Главы'],['ref','Справочник'],['me','Я']]).map(([k,n])=>`<button ${k==='klist'?'data-klist':`data-hgo="${k==='book'?'toc':k}"`} ${cur===k?'aria-current="page"':''}>${TB_ICO[k==='klist'?'book':k]}${n}</button>`).join('');
+ t.innerHTML=(kurs?[['home','Курс'],['klist','Уроки'],['ref','Словарь'],...(PROFILE?[['me','Я']]:[])]:[['home','Главная'],['book','Главы'],['ref','Справочник'],...(PROFILE?[['me','Я']]:[])]).map(([k,n])=>`<button ${k==='klist'?'data-klist':`data-hgo="${k==='book'?'toc':k}"`} ${cur===k?'aria-current="page"':''}>${TB_ICO[k==='klist'?'book':k]}${n}</button>`).join('');
 }
 const brandHTML=()=>`<button class="hbrand" data-hgo="about" aria-label="Об авторе и проекте">${yoIcon(30)}<span class="wordmark">${VARIANT==='kurs'?'Интерактивный <em>курсъ</em>':'Интерактивный <em>русский</em>'}</span></button>`;
 

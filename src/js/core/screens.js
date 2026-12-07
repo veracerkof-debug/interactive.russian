@@ -65,7 +65,7 @@ function fromHash(){const h=location.hash.slice(1);
  if(km&&LES[km[1]]&&typeof kEnter==='function'){kEnter(km[1],km[2]);return}
  if(h==='klist'&&typeof kListHTML==='function'){route={v:'klist'};return}
  if(h===''||h==='home'){route={v:'home'};return}
- if(h==='me'){route={v:'me'};return}
+ if(h==='me'&&PROFILE){route={v:'me'};return}
  if(h==='about'){route={v:'about'};return}
  if(h.startsWith('w-')) route={v:'word',id:decodeURIComponent(h.slice(2))};
  else if(h.startsWith('deck-')&&DECKS[h.slice(5)]) route={v:'deck',id:h.slice(5)};
@@ -417,6 +417,7 @@ document.addEventListener('click',e=>{
  if(d.wstep){WST[d.wstep]=+d.to;go({v:'word',id:d.wstep},true);return}
  if(d.term){sheet(d.term);return}
  if(d.tch){closeSheet();go({v:'ch',id:d.tch});return}
+ if(d.tpart!==undefined){S.tocPart=+d.tpart;save();go({v:'toc'},true);return}
  if(d.tgo){const id=d.tgo,l=d.l;closeSheet();openLesson(l,()=>flashIn(`#${l} .bterm[data-term="${id}"]`));return}
  if(d.gl){const id=d.gl;closeSheet();S.view='gloss';GQ='';GCAT='';save();go({v:'toc'});setTimeout(()=>flashIn('#g-'+id),60);return}
  if(d.gjump){if(!flashIn('#g-'+d.gjump)){GQ='';GCAT='';const el=$('#gq');if(el)el.value='';$('#glist').innerHTML=glossList();flashIn('#g-'+d.gjump)}return}

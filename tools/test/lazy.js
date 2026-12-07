@@ -19,9 +19,9 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await ctx.close();}
  // 2. открытая глава: её упражнения — первыми; экран «загрузка» и затем упражнения (кусок задержан)
  {const {ctx,q,reqs}=await mk();
-  await q.route('**/chunks/nn.classic.*.js',async r=>{await new Promise(x=>setTimeout(x,4000));r.continue()});
-  await q.goto(U+'#ch-nn/classic',{waitUntil:'commit'});await q.waitForSelector('.kzload',{timeout:15000}).catch(()=>{});
-  check(reqs[0]==='nn.classic','открытая глава запрашивает свои упражнения первыми ('+reqs[0]+')');
+  await q.route('**/chunks/prichastie.classic.*.js',async r=>{await new Promise(x=>setTimeout(x,4000));r.continue()});
+  await q.goto(U+'#ch-prichastie/classic',{waitUntil:'commit'});await q.waitForSelector('.kzload',{timeout:15000}).catch(()=>{});
+  check(reqs[0]==='prichastie.classic','открытая глава запрашивает свои упражнения первыми ('+reqs[0]+')');
   check((await q.innerText('#app')).includes('загружаются'),'пока кусок идёт — экран «загружаются», а не пустота');
   check(!!await q.$('.kzload'),'у экрана загрузки есть оформление');
   await q.waitForSelector('[data-cldone]',{timeout:20000});
@@ -29,14 +29,14 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await ctx.close();}
  // 3. вкладка «Упражнения» есть и до загрузки (число упражнений известно из метаданных)
  {const {ctx,q}=await mk();
-  await q.route('**/chunks/nn.classic.*.js',async r=>{await new Promise(x=>setTimeout(x,3000));r.continue()});
-  await q.goto(U+'#ch-nn',{waitUntil:'commit'});await q.waitForSelector('[data-tab]',{timeout:15000});
+  await q.route('**/chunks/prichastie.classic.*.js',async r=>{await new Promise(x=>setTimeout(x,3000));r.continue()});
+  await q.goto(U+'#ch-prichastie',{waitUntil:'commit'});await q.waitForSelector('[data-tab]',{timeout:15000});
   check(!!await q.$('[data-tab="classic"]'),'вкладка «Упражнения» видна, пока упражнения не загружены');
   await ctx.close();}
  // 4. сбой загрузки: понятное сообщение и «Повторить»
  {const {ctx,q}=await mk();let n=0;
-  await q.route('**/chunks/nn.classic.*.js',r=>{n++;if(n===1)r.abort();else r.continue()});
-  await q.goto(U+'#ch-nn/classic');await q.waitForSelector('[data-kzretry]',{timeout:15000});
+  await q.route('**/chunks/prichastie.classic.*.js',r=>{n++;if(n===1)r.abort();else r.continue()});
+  await q.goto(U+'#ch-prichastie/classic');await q.waitForSelector('[data-kzretry]',{timeout:15000});
   check((await q.innerText('#app')).includes('Не получилось загрузить'),'сбой: сообщение «Не получилось загрузить»');
   await q.click('[data-kzretry]');await q.waitForSelector('[data-cldone]',{timeout:15000});
   check(true,'«Повторить» догружает упражнения');

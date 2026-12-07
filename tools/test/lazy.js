@@ -10,9 +10,9 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   q.on('pageerror',e=>errs.push(e.message));q.on('request',r=>{const m=r.url().match(/\/chunks\/([^/]+)\.js$/);if(m)reqs.push(m[1].replace(/\.[0-9a-f]{8}$/,''))});return {ctx,q,reqs}};
  // 1. главная: ни одного куска сразу
  {const {ctx,q,reqs}=await mk();
-  await q.goto(U+'#home');await q.reload();await q.waitForSelector('.hm',{timeout:20000});
+  await q.goto(U+'#home');await q.reload();await q.waitForSelector('.tpt',{timeout:20000});
   check(reqs.length===0,'главная открывается без загрузки кусков (запрошено: '+reqs.length+')');
-  check(!!await q.$('.hmcont'),'главная нарисована до фоновой загрузки');
+  check(!!await q.$('.tpt'),'содержание нарисовано до фоновой загрузки');
   await q.waitForTimeout(2600);
   check(reqs.length>3,'после запуска куски подгружаются в фоне ('+reqs.length+')');
   check(reqs.slice(0,3).every(x=>x.endsWith('.classic')),'в фоне сначала упражнения глав');

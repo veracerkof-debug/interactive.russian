@@ -25,7 +25,7 @@ function markup(s, p) {
   for (let i = 0; i < s.length; i++) {
     const c = s[i];
     if (c === '\\') { if (i === s.length - 1) return E('bad_markup', p, 'хвостовой \\'); i++; continue; }
-    if (c === '{') { const m = s.slice(i).match(/^\{(ex|m|term|go)\|/); if (!m) return E('bad_markup', p, 'неизвестный знак { ' + s.slice(i, i + 12)); br++; st.push(m[1]); i += m[0].length - 1; if (m[1] === 'term' || m[1] === 'go') { const rest = s.slice(i + 1), k = rest.indexOf('|'); if (k < 0) return E('bad_markup', p, '{' + m[1] + '|id}'); const id = rest.slice(0, k); if (m[1] === 'term' && !gloss[id]) W('unknown_term', p, id); i += k + 1; } continue; }
+    if (c === '{') { const m = s.slice(i).match(/^\{(ex|m|m1|m2|m3|term|go)\|/); if (!m) return E('bad_markup', p, 'неизвестный знак { ' + s.slice(i, i + 12)); br++; st.push(m[1]); i += m[0].length - 1; if (m[1] === 'term' || m[1] === 'go') { const rest = s.slice(i + 1), k = rest.indexOf('|'); if (k < 0) return E('bad_markup', p, '{' + m[1] + '|id}'); const id = rest.slice(0, k); if (m[1] === 'term' && !gloss[id]) W('unknown_term', p, id); i += k + 1; } continue; }
     if (c === '}') { if (!br) return E('bad_markup', p, 'лишняя }'); br--; st.pop(); continue; }
     const two = s.slice(i, i + 2);
     if (two === '**' || two === '//' || two === '__' || two === '^^') { if (st[st.length - 1] === two) st.pop(); else st.push(two); i++; }
@@ -33,6 +33,7 @@ function markup(s, p) {
   if (st.length) E('bad_markup', p, 'не закрыто: ' + st[st.length - 1]);
 }
 const txt = (s, p) => { if (typeof s !== 'string' || !s.trim()) E('empty_text', p); else markup(s, p); };
+const plainLen = t => String(t).replace(/\{(?:ex|m\d?)\|/g, '').replace(/\}/g, '').replace(/\\(.)/g, '$1').length;
 const refs = [];
 function block(x, p, depth) {
   switch (x.type) {
@@ -50,6 +51,57 @@ function block(x, p, depth) {
     case 'columns': (x.cols || []).forEach((c, i) => (c.blocks || []).forEach((y, j) => block(y, p + `.cols[${i}].blocks[${j}]`, 1))); break;
     case 'exercise': case 'quiz': refs.push([x.type, x.ref, p]); break;
     case 'interactive': if (!x.name) E('empty_text', p + '.name'); break;
+    case 'scheme': {
+      // пределы и состав — как у BookValidator (scheme_too_big, empty_table, bad_level, bad_mode, no_fallback) + «ячейка ≤ 24 знака» из ТЗ п. 5.2
+      if (!x.id || x.id.length > 64 || !/^[A-Za-z0-9_.-]+$/.test(x.id)) E('bad_id', p + '.id', x.id);
+      const vs = x.variants || [];
+      if (!vs.length) E('empty_table', p + '.variants'); if (vs.length > 12) E('scheme_too_big', p + '.variants', vs.length);
+      if (new Set(vs.map(v => v.id)).size !== vs.length) E('duplicate_id', p + '.variants');
+      if ((x.layers || []).length > 4) E('scheme_too_big', p + '.layers');
+      (x.layers || []).forEach(l => { if (![1, 2, 3].includes(l.level ?? 1)) E('bad_level', p + '.layers'); });
+      if (!['all', 'rows', 'cells'].includes(x.reveal || 'all')) E('bad_mode', p + '.reveal', x.reveal);
+      if (!x.fallback || !x.fallback.length) W('no_fallback', p); else x.fallback.forEach((y, i) => block(y, p + `.fallback[${i}]`, depth));
+      if (x.note) { markup(x.note, p + '.note'); if (plainLen(x.note) > 140) E('scheme_too_big', p + '.note', 'note > 140'); }
+      vs.forEach((v, vi) => {
+        const vp = p + `.variants[${vi}]`, rows = v.rows || [];
+        if (!rows.length) E('empty_table', vp + '.rows'); if (rows.length > 10) E('scheme_too_big', vp + '.rows', rows.length);
+        const cols = (v.head || []).length || Math.max(0, ...rows.map(r => r.reduce((s, c) => s + (c.colspan || 1), 0)));
+        if (cols > 6) E('scheme_too_big', vp, 'столбцов ' + cols);
+        (v.head || []).forEach((t, k) => { markup(t, vp + `.head[${k}]`); });
+        rows.forEach((r, ri) => { if (r.reduce((s, c) => s + (typeof c === 'string' ? 1 : c.colspan || 1), 0) > cols) E('bad_table', vp + `.rows[${ri}]`); r.forEach((c, k) => { const t = typeof c === 'string' ? c : c.text; markup(t, vp + `.rows[${ri}][${k}]`); if (plainLen(t) > 24) E('scheme_too_big', vp + `.rows[${ri}][${k}]`, 'ячейка > 24'); }); });
+      });
+      break;
+    }
+    case 'drill': {
+      if (!x.id || x.id.length > 64 || !/^[A-Za-z0-9_.-]+$/.test(x.id)) E('bad_id', p + '.id', x.id);
+      const its = x.items || [];
+      if (!its.length) E('empty_list', p + '.items'); if (its.length > 12) E('scheme_too_big', p + '.items', its.length);
+      if (!x.fallback || !x.fallback.length) W('no_fallback', p); else x.fallback.forEach((y, i) => block(y, p + `.fallback[${i}]`, depth));
+      its.forEach((it, k) => {
+        const ip = p + `.items[${k}]`; txt(it.w, ip + '.w'); if (it.why) { markup(it.why, ip + '.why'); if (plainLen(it.why) > 200) E('scheme_too_big', ip + '.why', 'why > 200'); }
+        if (!it.steps || !it.steps.length) E('empty_list', ip + '.steps'); else if (it.steps.length > 5) E('scheme_too_big', ip + '.steps', it.steps.length);
+        (it.steps || []).forEach((st, j) => {
+          const sp = ip + `.steps[${j}]`; txt(st.q, sp + '.q');
+          const o = st.options || []; if (o.length < 2 || o.length > 5) E('bad_option_count', sp, o.length);
+          if (!o.includes(st.answer)) E('no_answer', sp, st.answer);
+          o.forEach(t => { markup(t, sp + '.options'); if (plainLen(t) > 40) E('scheme_too_big', sp + '.options', 'вариант > 40: ' + t.slice(0, 20)); });
+        });
+      });
+      break;
+    }
+    case 'scheme': {
+      const vs = x.variants || [];
+      if (!vs.length || vs.length > 12 || (x.layers || []).length > 4) E('scheme_too_big', p, 'вариантов ' + vs.length);
+      vs.forEach((v, i) => { if ((v.rows || []).length > 10 || (v.head || []).length > 6) E('scheme_too_big', p + `.variants[${i}]`, 'строк/столбцов'); (v.rows || []).forEach((r, j) => r.forEach((c, k) => { const t = typeof c === 'string' ? c : c.text; if (t) markup(t, p + `.variants[${i}].rows[${j}][${k}]`); })); });
+      if (!(x.fallback && x.fallback.length)) W('no_fallback', p, x.id); else x.fallback.forEach((y, i) => block(y, p + `.fallback[${i}]`, 1));
+      break;
+    }
+    case 'drill': {
+      if (!x.items || !x.items.length || x.items.length > 12) E('scheme_too_big', p, 'примеров');
+      (x.items || []).forEach((it, i) => { if ((it.steps || []).length > 5) E('scheme_too_big', p + `.items[${i}]`, 'шагов'); (it.steps || []).forEach((st, j) => { if (!(st.options || []).map(String).includes(String(st.answer))) E('no_answer', p + `.items[${i}].steps[${j}]`); if ((st.options || []).length < 2 || st.options.length > 5) E('bad_option_count', p + `.items[${i}].steps[${j}]`, (st.options || []).length); }); });
+      if (!(x.fallback && x.fallback.length)) W('no_fallback', p, x.id); else x.fallback.forEach((y, i) => block(y, p + `.fallback[${i}]`, 1));
+      break;
+    }
     case 'break': case 'image': break;
     default: W('unknown_block', p, String(x.type));
   }
@@ -71,6 +123,8 @@ const KINDS = new Set(['full', 'lite', 'deep', 'easy', 'fix']);
     if (e.lesson && !(c.lessons || []).some(l => l.id === e.lesson)) E('missing_lesson', p, e.lesson);
     if (!e.items && !e.text) E('empty_exercise', p);
     if (!teacher && (e.key !== undefined || e.answers !== undefined)) E('answers_in_public_file', p);
+    if (e.answers && e.items && e.answers.length !== e.items.length) E('answers_mismatch', p, `${e.answers.length} ответов на ${e.items.length} пунктов`);
+    if (teacher && !e.answers && e.key === undefined) W('no_answers', p, e.id);
   });
   (c.quizzes || []).forEach((q, i) => {
     const ids = new Set();
@@ -79,14 +133,24 @@ const KINDS = new Set(['full', 'lite', 'deep', 'easy', 'fix']);
       if (ids.has(x.id)) E('duplicate_id', p); ids.add(x.id);
       if (!x.text) E('empty_text', p);
       if (['single', 'multiple'].includes(x.type)) { const n = (x.options || []).length, ok = (x.options || []).filter(o => o.correct).length; if (n < 2 || n > 8) E('bad_option_count', p, n); if (!ok) E('no_correct', p); if (x.type === 'single' && ok > 1) E('many_correct', p); }
+      if (x.type === 'truefalse' && typeof x.answer !== 'boolean') E('no_answer', p);
+      if (x.type === 'match') { const n = (x.pairs || []).length; if (n < 2 || n > 8) E('bad_pair_count', p, n); if (new Set((x.pairs || []).map(r => r.id)).size !== n || (x.pairs || []).some(r => !r.left || !r.right)) E('bad_pairs', p); if (new Set((x.pairs || []).map(r => r.right)).size !== n) W('dup_match_right', p); }
+      if (x.type === 'fill') { const n = (String(x.text).match(/\{\{[^{}]+\}\}/g) || []).length; if (n < 1 || n > 8) E('bad_blanks', p, n); }
+      if (x.type === 'order' && ((x.options || []).length < 2 || x.options.length > 8)) E('bad_option_count', p);
+      if (!['single', 'multiple', 'truefalse', 'match', 'fill', 'order', 'input', 'poll', 'wordcloud'].includes(x.type)) E('unknown_type', p, x.type);
+      if (String(x.text).length > 1000 || String(x.explanation || '').length > 2000) E('text_too_long', p);
       if (x.type === 'input' && !(x.accepted && x.accepted.length && x.accepted.length <= 10)) E('bad_accepted', p);
     });
+    if ((q.questions || []).length > 40) E('set_over_40', `${cp}.quizzes[${i}]`, q.questions.length);
     if (!q.questions || !q.questions.length || q.questions.length > 200) E('bad_structure', `${cp}.quizzes[${i}]`, 'вопросов 1–200');
   });
   for (const [t, ref, p] of refs.splice(0)) if (!(t === 'exercise' ? ex : qz).has(ref)) E(t === 'exercise' ? 'missing_exercise' : 'missing_quiz', p, ref);
 });
 // ссылки {go|id|…}: на урок или главу; нет такого — предупреждение (глава может быть ещё не выпущена)
 for (const m of raw.matchAll(/\{go\|([\w.-]+)\|/g)) if (!lessonIds.has(m[1]) && !chapIds.has(m[1])) W('unknown_ref', 'go', m[1]);
+// цель ТЗ (п. 7): unknown_ref и unknown_term — 0; нарушение — ошибка выгрузки
+const strict = warns.filter(w => /^(unknown_ref|unknown_term) /.test(w)); strict.slice(0, 20).forEach(w => errs.push(w));
+if (!teacher && /"(?:answers|key)"\s*:/.test(raw.replace(/"(?:text|task|sample|explanation|w|why|q)":"(?:[^"\\]|\\.)*"/g, ''))) E('answers_in_public_file', 'file', 'в публичном файле встретилось поле answers/key');
 const sum = {}; warns.forEach(w => { const c = w.split(' ')[0]; sum[c] = (sum[c] || 0) + 1; });
 console.log(`Книга «${b.title}»: глав ${chapIds.size}, уроков ${lessonIds.size}, ${(Buffer.byteLength(raw) / 1048576).toFixed(1)} МБ; ошибок ${errs.length}, предупреждений ${warns.length}` + (warns.length ? ' ' + JSON.stringify(sum) : ''));
 errs.slice(0, 20).forEach(e => console.log('  ✗ ' + e));

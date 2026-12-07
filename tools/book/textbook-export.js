@@ -9,6 +9,7 @@
  */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const schemes = require('./schemes.js');
 
 const args = process.argv.slice(2);
 const opt = n => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : null; };
@@ -77,9 +78,7 @@ const trimInline = s => s.replace(/^[ \n]+|[ \n]+$/g, '');
 // Длинный текст ячейки — абзацами по предложениям (до ~300 знаков): цельный кусок программа не разделит.
 function cellParas(t, head) {
   const m = t.match(/^\{ex\|([\s\S]*)\}$/), wrapEx = !!m && !/\{ex\|/.test(m[1]), body = wrapEx ? m[1] : t;
-  const parts = []; let cur = '';
-  for (const sent of body.split(/(?<=[.!?…»])\s+/)) { if (cur && (cur + ' ' + sent).length > 300) { parts.push(cur); cur = sent; } else cur = cur ? cur + ' ' + sent : sent; }
-  if (cur) parts.push(cur);
+  const parts = splitText(body, 300, true);
   return parts.map((x, k) => ({ type: 'paragraph', text: (k === 0 && head ? '//' + head + '.// ' : '') + (wrapEx ? '{ex|' + x + '}' : x) }));
 }
 function table(node) {
@@ -102,7 +101,7 @@ function table(node) {
   // Ячейка длиннее ~450 знаков (целый отрывок текста) не поместится на слайд ни при каком кегле: такая таблица становится
   // подзаголовками «первая ячейка → остальные абзацами», иначе программа не сможет её разделить.
   const len = c => (typeof c === 'string' ? c : c.text).length;
-  if (rows.some(r => r.some(c => len(c) > 450))) {
+  if (rows.some(r => r.some(c => len(c) > CELL_MAX))) {
     const flat = c => (typeof c === 'string' ? c : c.text);
     const bl = rows.flatMap(r => { const ps = r.slice(1).filter(c => flat(c).trim()).flatMap((c, i) => cellParas(flat(c), headCells[i + 1])); return ps.length ? [{ type: 'heading', level: 2, text: flat(r[0]).replace(/\*\*/g, '') }, ...ps] : []; });
     if (bl.length) return { type: '#many', blocks: bl };
@@ -121,7 +120,7 @@ function blocks(nodes, chapter) {
       const lab = n.text.match(/\{\{lab:(\w+)\}\}/g), tab = /\{\{table\}\}/.test(n.text);
       if (lab || tab) {
         flush();
-        (lab || []).forEach(l => { const name = l.slice(6, -2); stats.labs[name] = (stats.labs[name] || 0) + 1; out.push({ type: 'interactive', name }); });
+        (lab || []).forEach(l => { const name = l.slice(6, -2); stats.labs[name] = (stats.labs[name] || 0) + 1; out.push(schemes.convert(name, { chapter }) || { type: 'interactive', name }); });
         if (tab && chapter.table) { const tb = table(parseHtml(chapter.table)); if (tb) tb.type === '#many' ? out.push(...tb.blocks) : out.push(tb); }
         const rest = n.text.replace(/\{\{[^}]+\}\}/g, '').trim(); if (rest) loose.push({ tag: '#text', text: rest });
       } else if (n.text.trim()) loose.push(n);
@@ -161,27 +160,9 @@ function blocks(nodes, chapter) {
 // ——— Подсказки для слайдов ———
 // Файл хранит смысл; делит на слайды программа (BookPaginator). Мы лишь ставим `break` там, где начинается новая мысль:
 // перед подзаголовком, если с прошлого разрыва набралось больше ~900 знаков. Заголовок при этом остаётся с абзацем-продолжением.
-const weight = b => {
-  if (!b) return 0;
-  switch (b.type) {
-    case 'paragraph': case 'heading': return (b.text || '').length;
-    case 'list': case 'examples': return (b.items || []).reduce((s, x) => s + (typeof x === 'string' ? x : x.text || '').length + 20, 0);
-    case 'table': return ((b.rows || []).reduce((s, r) => s + r.reduce((q, c) => q + (typeof c === 'string' ? c : c.text).length + 8, 0), 0)) + 120;
-    case 'callout': return (b.blocks || []).reduce((s, x) => s + weight(x), 0) + 60;
-    case 'steps': return (b.items || []).reduce((s, x) => s + (x.text || '').length + 30, 0);
-    case 'columns': return (b.cols || []).reduce((s, c) => s + (c.blocks || []).reduce((q, x) => q + weight(x), 0), 0);
-    case 'interactive': return 200;
-    default: return 100;
-  }
-};
-function addBreaks(list) {
-  const out = []; let acc = 0;
-  for (const b of list) {
-    if (b.type === 'heading' && out.length && acc > 900) { out.push({ type: 'break' }); acc = 0; }
-    out.push(b); acc += weight(b);
-  }
-  return out;
-}
+const CELL_MAX = +(process.env.CELL_MAX || 450);
+const { normalize, addBreaks, violations, splitText } = require('./limits.js');
+const prep = list => addBreaks(normalize(list));
 
 // ——— Загрузка глав ———
 // Каждая глава — в своей «песочнице»: файлы исполняются по одному в порядке сборки; сбой одного файла не роняет главу.
@@ -204,69 +185,7 @@ function loadChapter(dir) {
   if (!ch) return { errs: errs.concat(dir + ': глава не собралась') };
   return { ch, adv: box.CHAPTERS_ADV[ch.id] || null, errs };
 }
-const plain = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-const OPT_ID = i => String.fromCharCode(97 + (i % 26)) + (i >= 26 ? Math.floor(i / 26) : '');
-const splitNumbered = s => {
-  const parts = s.split(/(?:^|\s)(?=\d{1,3}[.)]\s)/).map(x => x.trim()).filter(Boolean);
-  const items = parts.map(x => x.replace(/^\d{1,3}[.)]\s*/, '').trim()).filter(Boolean);
-  return /^\s*1[.)]\s/.test(s) && items.length >= 2 ? items : null;
-};
-const htmlToText = s => String(s || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
-const clip = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
-
-// ——— Вопросы ———
-// Формат вопросов — как у уроков-викторин Deixis (docs/quiz/FORMAT.md). Дубли вариантов убираются, вариантов не больше 8.
-function optionsOf(all, correct) {
-  const seen = new Set(), arr = [];
-  for (const o of all) { const t = String(o); if (!seen.has(t)) { seen.add(t); arr.push(t); } }
-  const fix = [...correct].map(String); for (const c of fix) if (!seen.has(c)) arr.unshift(c);
-  if (arr.length <= 8) return arr;
-  const keep = arr.filter(o => fix.includes(o)), rest = arr.filter(o => !fix.includes(o));
-  return keep.concat(rest.slice(0, 8 - keep.length));
-}
-function single(id, text, why, all, a) {
-  const opts = optionsOf(all, [a]);
-  if (opts.length < 2) return null;
-  if (opts.length > 8 || all.length > 8) return { id, type: 'input', text: clip(text + '  [' + all.join(' / ') + ']', 1500), explanation: String(why || ''), accepted: [String(a)] };
-  return { id, type: 'single', text: clip(text, 1500), explanation: String(why || ''), options: opts.map((o, k) => ({ id: OPT_ID(k), text: o, ...(o === String(a) ? { correct: true } : {}) })) };
-}
-function fromBank(bank, prefix, report) {
-  const byLesson = {};
-  (bank || []).forEach((b, i) => {
-    const it = Array.isArray(b) ? { w: b[0], a: b[1], why: b[2], l: b[3], opts: b[4] } : b;
-    const opts = it.opts && it.opts.length ? it.opts : ['н', 'нн'];
-    if (!it.w || !opts.map(String).includes(String(it.a))) { report.skippedBank++; return; }
-    const q = single(prefix + (it.id || (i + 1)), String(it.w), it.why, opts, it.a);
-    if (q) (byLesson[it.l || 0] = byLesson[it.l || 0] || []).push(q);
-  });
-  return byLesson;
-}
-function fromTests(tests, prefix, report) {
-  const byLesson = {};
-  (tests || []).forEach((s, si) => {
-    const list = s.items || [];
-    list.forEach((raw, k) => {
-      const it = Array.isArray(raw) ? { w: raw[0], a: raw[1], why: raw[2] } : raw;
-      const tpl = s.q[(si + k) % s.q.length], inl = tpl.includes('{w}');
-      const w = it.w || '';
-      const text = inl ? tpl.replace('{w}', w) : (w ? tpl + '\n' + w : tpl);
-      const id = prefix + (si + 1) + '_' + (k + 1);
-      let q = null;
-      if (s.k === 'one') q = single(id, text, it.why || s.why, it.o || s.o || [], it.a);
-      else if (s.k === 'sort') { q = single(id, tpl.replace(/\.$/, '') + ':\n' + raw[0], '', s.cats, raw[1]); if (q) q.explanation = 'Группа: ' + raw[1]; }
-      else if (s.k === 'many') {
-        const ans = it.a || [], opts = optionsOf(it.o || s.o || [], ans);
-        if (opts.length >= 2 && ans.length) q = { id, type: 'multiple', text: clip(text, 1500), explanation: String(it.why || s.why || ''), options: opts.map((o, j) => ({ id: OPT_ID(j), text: o, ...(ans.map(String).includes(o) ? { correct: true } : {}) })) };
-      } else if (s.k === 'type') {
-        const acc = (Array.isArray(it.a) ? it.a : [it.a]).filter(Boolean).map(String).slice(0, 10);
-        if (acc.length) q = { id, type: 'input', text: clip(text, 1500), explanation: String(it.why || s.why || ''), accepted: acc };
-      }
-      if (q) (byLesson[s.l || 0] = byLesson[s.l || 0] || []).push(q);
-      else report.skippedTests++;
-    });
-  });
-  return byLesson;
-}
+const { buildQuizzes, linkLessons, splitNumbered, htmlToText, plain, clip } = require('./quizzes.js');
 
 // ——— Книга ———
 const sel = new Set(only || []);
@@ -287,13 +206,13 @@ for (const part of course.PARTS) {
       const sections = [];
       for (const [kind, key] of [['full', 'h'], ['lite', 'lite'], ['deep', 'deep'], ['easy', 'easy'], ['fix', 'fix']]) {
         if (!l[key] || !String(l[key]).trim()) continue;
-        const b = addBreaks(blocks(parseHtml(String(l[key])).kids, ch));
+        const b = prep(blocks(parseHtml(String(l[key])).kids, ch));
         if (b.length) { sections.push({ kind, blocks: b }); report.blocks += b.length; report.breaks += b.filter(x => x.type === 'break').length; }
       }
       // «Углублённо» — своя теория главы (CHAPTERS_ADV.<глава>.theory[<id урока>]). В формате версии 1 такого вида части нет:
       // выгружается как `deep` с названием «Углублённо» (предложено добавить вид `adv`).
       if (adv && adv.theory && adv.theory[l.id]) {
-        const b = addBreaks(blocks(parseHtml(String(adv.theory[l.id])).kids, ch));
+        const b = prep(blocks(parseHtml(String(adv.theory[l.id])).kids, ch));
         if (b.length) { sections.push({ kind: 'deep', title: 'Углублённо', blocks: b }); report.blocks += b.length; report.advSections++; }
       }
       report.lessons++;
@@ -316,18 +235,11 @@ for (const part of course.PARTS) {
     const exercises = (ch.classic || []).map((e, i) => exOf(e, i, false)).filter(Boolean);
     const advEx = ((adv && adv.classic) || []).map((e, i) => exOf(e, i, true)).filter(Boolean);
     report.exercises += exercises.length; report.advExercises += advEx.length;
+    const nNormal = exercises.length;
     exercises.push(...advEx);
 
-    const quizzes = [];
-    const addQuizzes = (by, idp, title, advTag) => {
-      for (const k of Object.keys(by)) {
-        const qs = by[k]; if (qs.length < 2) continue;
-        quizzes.push({ id: idp + k, title: (advTag ? 'Углублённо — ' : '') + title + (+k ? ': урок ' + k : ': повторение'), ...(lessonOf(+k) ? { lesson: lessonOf(+k) } : {}), questions: qs.slice(0, 200) });
-      }
-    };
-    addQuizzes(fromBank(ch.bank, 'b', report), 'q', 'Тренажёр');
-    addQuizzes(fromTests(ch.tests, 't', report), 'qt', 'Тест');
-    if (adv) { addQuizzes(fromBank(adv.bank, 'ab', report), 'qa', 'Тренажёр', true); addQuizzes(fromTests(adv.tests, 'at', report), 'qat', 'Тест', true); }
+    const quizzes = buildQuizzes({ ch, adv, lessonOf, report });
+    linkLessons(lessons, exercises.slice(0, nNormal), quizzes, report);
     report.quizzes += quizzes.length; report.questions += quizzes.reduce((s, q) => s + q.questions.length, 0);
     chapters.push({ id: ch.id, title: ch.t, ...(ch.s ? { subtitle: esc(plain(ch.s)) } : {}), ...(ch.kicker ? { kicker: ch.kicker } : {}), ...(ch.src ? { source: ch.src } : {}), lessons, ...(exercises.length ? { exercises } : {}), ...(quizzes.length ? { quizzes } : {}) });
     ids.push(ch.id); report.chapters++;
@@ -345,12 +257,27 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const json = JSON.stringify(book);
 fs.writeFileSync(OUT, json);
 const out = { ...report, bytes: json.length, teacher: TEACHER, labs: Object.keys(stats.labs).length, labsTotal: Object.values(stats.labs).reduce((a, b) => a + b, 0), dropped: stats.dropped };
-// Манифест рядом: по нему программа решает, нужно ли скачивать книгу заново (маленький файл).
+// ——— Хвост: контракт файлов (TZ-EXPORT п. 9), манифест, отчёт приёмки (п. 7) ———
+// --gz <путь>      gzip книги (book.deixis-book.json.gz / book-teacher.deixis-book.json.gz)
+// --meta <путь>    book.meta.json {version, built, bytes, teacherVersion, gzBytes, sha256}; version = --rev (по умолчанию короткий хэш git)
+// --manifest <п.>  старый манифест (сохранён для совместимости)
+// --report <путь>  docs/book/REPORT.md (только для публичного файла; перезаписывается при сборке)
+const crypto = require('crypto'), zlib = require('zlib');
+const rev = opt('rev') || (() => { try { return require('child_process').execSync('git rev-parse --short HEAD', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (e) { return new Date().toISOString().slice(0, 10); } })();
+const sha256 = crypto.createHash('sha256').update(json).digest('hex'), built = new Date().toISOString().slice(0, 16) + 'Z';
+let gzBytes = null;
+const gz = opt('gz');
+if (gz) { const z = zlib.gzipSync(json, { level: 9 }); fs.mkdirSync(path.dirname(path.resolve(gz)), { recursive: true }); fs.writeFileSync(path.resolve(gz), z); gzBytes = z.length; }
+const mt = opt('meta');
+if (mt) fs.writeFileSync(path.resolve(mt), JSON.stringify({ version: rev, built, bytes: Buffer.byteLength(json), gzBytes, sha256, teacherVersion: rev }) + '\n');
 const mp = opt('manifest');
 if (mp) {
-  const crypto = require('crypto');
-  const man = { format: 'deixis-book-manifest', version: 1, id: book.id, title: book.title, rev: opt('rev') || new Date().toISOString().slice(0, 10), built: new Date().toISOString(), file: path.basename(OUT),
-    bytes: Buffer.byteLength(json), sha256: crypto.createHash('sha256').update(json).digest('hex'), answers: TEACHER, chapters: report.chapters, lessons: report.lessons, exercises: report.exercises + report.advExercises, questions: report.questions };
+  const man = { format: 'deixis-book-manifest', version: 1, id: book.id, title: book.title, rev, built: new Date().toISOString(), file: gz ? path.basename(gz) : path.basename(OUT),
+    bytes: Buffer.byteLength(json), sha256, answers: TEACHER, chapters: report.chapters, lessons: report.lessons, exercises: report.exercises + report.advExercises, questions: report.questions };
   fs.writeFileSync(path.resolve(mp), JSON.stringify(man, null, 1));
 }
+const rp = opt('report');
+if (rp) require('./report.js').write(path.resolve(rp), { book, stats, report, rev, built, bytes: Buffer.byteLength(json), gzBytes, sha256, teacher: TEACHER });
+out.rev = rev; if (gzBytes) out.gzBytes = gzBytes;
+out.limits = (() => { const r = violations(book); return { ...r.slides, ...Object.fromEntries(Object.entries(r.v).map(([k, a]) => [k, a.length])) }; })();
 console.log(JSON.stringify(out, null, 1));

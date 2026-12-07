@@ -31,17 +31,19 @@ jobs:
       - name: Книга для Deixis
         continue-on-error: true   # сбой выгрузки не мешает выкладке сайта
         run: |
-          REV="$(date -u +%Y-%m-%d)-$(git rev-parse --short HEAD)"
+          # контракт файлов — docs/book/TZ-EXPORT.md п. 9: book.meta.json, book.deixis-book.json.gz (без ответов), REPORT.md; с ответами — только в Artifacts
+          REV="$(git rev-parse --short HEAD)"
           mkdir -p _site/deixis dist/deixis
-          node tools/book/textbook-export.js . _site/deixis/interactive-russian.deixis-book.json --manifest _site/deixis/manifest.json --rev "$REV"
-          node tools/book/check.js _site/deixis/interactive-russian.deixis-book.json
-          node tools/book/textbook-export.js . dist/deixis/interactive-russian.teacher.deixis-book.json --rev "$REV" > /dev/null
-          node tools/book/check.js dist/deixis/interactive-russian.teacher.deixis-book.json --teacher
+          node tools/book/textbook-export.js . dist/deixis/book.deixis-book.json --rev "$REV" --gz _site/deixis/book.deixis-book.json.gz --meta _site/deixis/book.meta.json --manifest _site/deixis/manifest.json --report docs/book/REPORT.md
+          node tools/book/check.js dist/deixis/book.deixis-book.json
+          cp docs/book/REPORT.md _site/deixis/REPORT.md
+          node tools/book/textbook-export.js . dist/deixis/book-teacher.deixis-book.json --teacher --rev "$REV" --gz dist/deixis/book-teacher.deixis-book.json.gz > /dev/null
+          node tools/book/check.js dist/deixis/book-teacher.deixis-book.json --teacher
       - uses: actions/upload-artifact@v4
         with:
           name: kniga-dlya-deixis-s-otvetami
           if-no-files-found: ignore
-          path: dist/deixis/interactive-russian.teacher.deixis-book.json
+          path: dist/deixis/book-teacher.deixis-book.json.gz
       # печатная книга (PDF и FB2): теория → упражнения → тесты → глоссарий и словарь; на сайт в download/; сбой не мешает выкладке сайта
       - name: Печатная книга (PDF, FB2)
         continue-on-error: true
@@ -59,13 +61,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Книга для Deixis
-        continue-on-error: true
-        run: |
-          node tools/book/textbook-export.js . deixis-book.json
-          mkdir -p _site/deixis
-          gzip -9 -c deixis-book.json > _site/deixis/book.deixis-book.json.gz
-          printf '{"version":"%s","built":"%s","bytes":%s}\n' "$(git rev-parse --short HEAD)" "$(date -u +%Y-%m-%dT%H:%MZ)" "$(stat -c %s deixis-book.json)" > _site/deixis/book.meta.json
       # версия для учителя (с ответами) — не на сайте, а файлом в этом запуске Actions (Artifacts → uchebnik-dlya-uchitelya)
       - uses: actions/upload-artifact@v4
         with:

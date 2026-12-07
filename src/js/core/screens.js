@@ -99,6 +99,33 @@ function tocHTML(){
  return h+authorHTML(true)+'</div>';
 }
 
+// ---------- панель урока: один и тот же урок во всех вкладках главы (теория, тренажёр, упражнения, тесты) ----------
+// Раньше вкладки не помнили урок: из теории урока 4 в «Упражнения» ученик попадал в общий список и сам вспоминал номер урока.
+const lastN=ch=>{const L=S.last&&LES[S.last];return L&&L.ch===ch.id?L.i+1:0};
+function lbFilter(ch,tab){ // урок, по которому отфильтрована вкладка; 0 — вся глава
+ if(tab==='train')return TR.ch===ch.id&&TR.les.length===1?TR.les[0]:0;
+ if(tab==='classic')return CLF||0;
+ return lesIdx(ch,route.l)||lastN(ch)||1;
+}
+const ctxN=ch=>{const f=lbFilter(ch,chTab(ch));return f||lesIdx(ch,route.l)||lastN(ch)||1};
+const onN=()=>{const x=document.querySelector('.bkles.on');return x&&LES[x.id]?LES[x.id].i+1:0};
+function lessonBar(ch,tab,over){
+ const N=ch.lessons.length,f=over||(tab==='theory'?(onN()||lesIdx(ch,route.l)||lastN(ch)||1):lbFilter(ch,tab)),L=f?ch.lessons[f-1]:null,wide=(tab==='train'||tab==='classic')&&!f;
+ return `<div class="lbar" role="group" aria-label="Урок"><button data-lstep="-1" ${f>1?'':'disabled'} aria-label="Предыдущий урок">‹</button>
+ <button class="lsel" data-navopen aria-haspopup="dialog"><span class="lk">${L?`Урок ${f} из ${N}`:'Вся глава'}</span><span class="lt">${L?L.t:'выбрать урок'}</span></button>
+ <button data-lstep="1" ${f<N?'':'disabled'} aria-label="Следующий урок">›</button>${(tab==='train'||tab==='classic')&&!wide?'<button class="lall" data-lall>Вся глава</button>':''}</div>`;
+}
+// открыть вкладку k для урока n (0 — вся глава); если для урока в этой вкладке ничего нет, показывается вся глава
+function tabTo(ch,k,n){
+ if(n&&!nvHas(ch,k,n)&&k!=='theory'&&k!=='tests')n=0;
+ const L=n?ch.lessons[n-1]:null;
+ if(k==='theory'){if(L){openLesson(L.id);return}S.tab='theory';save();go({v:'ch',id:ch.id});return}
+ S.tab=k;CLR=null;
+ if(k==='train'){if(route.id!==ch.id)route={v:'ch',id:ch.id};trSync();const ls=n?[n]:ch.lessons.map((_,i)=>i+1);if(TR.les.join()!==ls.join()){TR.les=ls;TR.run=null}}
+ if(k==='classic'){CLF=n;S.cls=0;CLU=false;CLO=false}
+ if(k==='tests')TSV=TS&&TS.ch===ch.id&&!TS.res&&(!n||TS.key===n)?'run':'list';
+ save();go({v:'ch',id:ch.id,l:L?L.id:undefined});
+}
 // вкладки главы: только то, что в главе уже есть (глава может быть пока только теорией)
 const chTabs=ch=>[['theory','Теория'],...(ch.bank&&ch.bank.length||ch.wk?[['train','Тренажёр']]:[]),...(ch.nclassic>0?[['classic','Упражнения']]:[]),...(ch.tests?[['tests','Тесты']]:[])];
 const chTab=ch=>{const t=S.tab||'theory';return chTabs(ch).some(x=>x[0]===t)?t:'theory'};
@@ -116,14 +143,14 @@ function chapterHTML(id){
   if(meta.deck) h+=`<div class="bins bkey"><div class="h">Карточки уже есть</div><p>Для этой темы готова колода «${DECKS[meta.deck].t}».</p><div><button class="linkbtn" data-deck="${meta.deck}">Открыть колоду ›</button></div></div>`;
  } else {
   const tab=chTab(ch);
-  h+=`<div class="seg" role="tablist" aria-label="Раздел главы">${chTabs(ch).map(t=>`<button role="tab" data-tab="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]}</button>`).join('')}</div>`;
+  h+=`<div class="seg" role="tablist" aria-label="Раздел главы">${chTabs(ch).map(t=>`<button role="tab" data-tab="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]}</button>`).join('')}</div>`+lessonBar(ch,tab);
   if(tab==='train'){h+=trainerHTML();}
   else if(tab==='classic'){h+=classicHTML();}
   else if(tab==='tests'&&ch.tests){h+=testsHTML();}
   else {
   // теория показывает один урок за раз (остальные скрыты, но на месте: печать, поиск по странице, ссылки); активный — из адреса, иначе последний прочитанный
   const ACT=lesIdx(ch,route.l)?lesIdx(ch,route.l)-1:(S.last&&LES[S.last]&&LES[S.last].ch===id?LES[S.last].i:0);
-  h+=lpHint()+`<nav class="bklnav" aria-label="Уроки">`+ch.lessons.map((l,i)=>`<button class="pill ${S.done[l.id]?'done':''}" data-jump="${l.id}" aria-current="${i===ACT}">${S.done[l.id]?'✓ ':''}${i+1}. ${l.t}</button>`).join('')+`</nav><article class="bktext one">`;
+  h+=lpHint()+`<article class="bktext one">`;
   ch.lessons.forEach((l,i)=>{
    h+=`<section class="bkles${i===ACT?' on':''}" id="${l.id}"><div class="bklh"><span class="kick">Урок ${i+1}</span><span class="t">${S.done[l.id]?'✓ ':''}${l.t}</span></div>`;
    h+=h4ids(termify(S.easy&&l.lite?l.lite:l.h),l.id).replace('{{table}}',ch.table||'').replace(/\{\{lab:(\w+)\}\}/g,(m,id)=>labHTML(id));
@@ -137,7 +164,7 @@ function chapterHTML(id){
    <details class="bkhelp fix"><summary>Если не получается</summary><div class="body"><p>${l.fix}</p></div></details>
    ${l.deep&&!S.easy?`<details class="bkhelp deep"${S.adv?' open':''}><summary>Тонкости</summary><div class="body">${l.deep}</div></details>`:''}${S.easy?'<div class="bkhint">Полное объяснение со всеми исключениями — если выключить «Проще» вверху главы.</div>':''}
    <button class="bkldone ${S.done[l.id]?'is':''}" data-done="${l.id}">${S.done[l.id]?'✓ Урок пройден':'Урок пройден'}</button></div>
-   <div class="lespg">${i>0?`<button data-jump="${ch.lessons[i-1].id}"><small>Назад</small>${ch.lessons[i-1].t}</button>`:'<span></span>'}${i<ch.lessons.length-1?`<button class="nx" data-jump="${ch.lessons[i+1].id}"><small>Дальше</small>${ch.lessons[i+1].t}</button>`:'<span></span>'}</div></section>`;
+   <div class="lespg">${i<ch.lessons.length-1?`<button class="nx" data-jump="${ch.lessons[i+1].id}"><small>Дальше</small>${ch.lessons[i+1].t}</button>`:'<span></span>'}</div></section>`;
   });
   h+=`</article>`;}
   if(meta.deck&&DECKS[meta.deck])h+=`<div class="bins bkey" style="max-width:72ch"><div class="h">Повторить</div><p>По этой главе есть колода карточек с интервальным повторением.</p><div><button class="linkbtn" data-deck="${meta.deck}">Учить карточки ›</button></div></div>`;
@@ -355,7 +382,7 @@ function search(e){
 // один урок за раз: показать раздел урока и отметить его в списке уроков
 function showLes(sec){const t=sec&&sec.closest('.bktext.one');if(!t)return;
  t.querySelectorAll('.bkles').forEach(x=>x.classList.toggle('on',x===sec));
- document.querySelectorAll('.bklnav .pill').forEach(p=>p.setAttribute('aria-current',String(p.dataset.jump===sec.id)))}
+ const b=document.querySelector('.lbar'),c=CC(),L=LES[sec.id];if(b&&c&&L&&L.ch===c.id){const tmp=document.createElement('div');tmp.innerHTML=lessonBar(c,'theory',L.i+1);b.innerHTML=tmp.firstChild.innerHTML}}
 function jump(id){let el=document.getElementById(id);if(!el&&/-s\d+$/.test(id))el=document.getElementById(id.replace(/-s\d+$/,''));if(el&&el.closest){const sec=el.closest('.bkles');if(sec&&!sec.classList.contains('on'))showLes(sec)}if(el){el.scrollIntoView({behavior:RM()?'auto':'smooth'});if(el.tagName==='H4'){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}}}
 
 document.addEventListener('click',e=>{
@@ -382,7 +409,7 @@ document.addEventListener('click',e=>{
  if(d.dword){S.view='dict';DQ=d.dword;DTAG='';save();go({v:'toc'});return}
  if(d.outline){outline(d.outline);return}
  if(d.ojump){const id=d.ojump;closeSheet();openLesson(id);return}
- if(d.otab){closeSheet();S.tab=d.otab;CLR=null;if(d.otab==='tests')TSV='list';save();go({v:'ch',id:route.id},true);setTimeout(()=>{const t=document.querySelector('.seg[role=tablist]');if(t)t.scrollIntoView({behavior:RM()?'auto':'smooth'})},30);return}
+ if(d.otab){closeSheet();const c=CC();if(c){tabTo(c,d.otab,ctxN(c));return}S.tab=d.otab;CLR=null;save();go({v:'ch',id:route.id},true);setTimeout(()=>{const t=document.querySelector('.seg[role=tablist]');if(t)t.scrollIntoView({behavior:RM()?'auto':'smooth'})},30);return}
  if(d.ojump2){openLesson(d.ojump2);return}
  if(d.tabto&&d.ch){S.tab=d.tabto;if(d.tabto==='tests')TSV='list';save();go({v:'ch',id:d.ch});return}
  if(d.view){S.view=d.view;save();go({v:'toc'});return}
@@ -413,7 +440,9 @@ document.addEventListener('click',e=>{
  if(d.morph!==undefined){mSel=+d.morph;relab('morph');return}
  if(d.chain){cSel=d.chain;relab('chain');return}
  if(d.noun!==undefined){nSel=nSel===+d.noun?null:+d.noun;relab('nouns');return}
- if(d.tab){S.tab=d.tab;CLR=null;if(d.tab==='tests')TSV='list';save();go({v:'ch',id:route.id});return}
+ if(d.tab){const c=CC();if(c){tabTo(c,d.tab,ctxN(c));return}S.tab=d.tab;CLR=null;save();go({v:'ch',id:route.id});return}
+ if(d.lstep){const c=CC();if(c){const t=chTab(c),f=t==='theory'?(onN()||lesIdx(c,route.l)||lastN(c)||1):lbFilter(c,t);tabTo(c,t,Math.min(c.lessons.length,Math.max(1,f+(+d.lstep))));window.scrollTo(0,0)}return}
+ if('lall' in d){const c=CC();if(c)tabTo(c,chTab(c),0);return}
  if(d.trles){S.tab='train';trSync();TR.les=[+d.trles];TR.run=null;save();go({v:'ch',id:route.id,l:CC().lessons[+d.trles-1].id});return}
  if(d.clto){CLR=null;CLF=+d.clto;S.cls=0;CLU=false;S.tab='classic';save();go({v:'ch',id:CC().id,l:CC().lessons[+d.clto-1].id});return}
  if(d.clgo){closeSheet();clJump(+d.clgo);return}
@@ -421,6 +450,7 @@ document.addEventListener('click',e=>{
  if('clcopy' in d){clCopy(clLink(CC(),CLR||[]));return}
  if('clall' in d){CLR=null;go({v:'ch',id:CC().id});return}
  if('clu' in d){CLU=!CLU;const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if('clx' in d){CLX=!clxOn();const y=window.scrollY;render();window.scrollTo(0,y);return}
  if('clo' in d){CLO=!CLO;const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(d.exgo){const [id,n]=d.exgo.split(':');route={v:'ch',id};CLR=[+n];S.tab='classic';save();go({v:'ch',id});return}
  if(d.trl){const l=+d.trl;TR.les=TR.les.includes(l)?TR.les.filter(x=>x!==l):[...TR.les,l].sort();if(!TR.les.length)TR.les=[l];route.l=TR.les.length===1&&TR.les.length<CC().lessons.length?CC().lessons[TR.les[0]-1].id:undefined;syncHash();trRe();return}

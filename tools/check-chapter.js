@@ -4,6 +4,7 @@
 // ОШИБКА — сдавать нельзя; ВНИМАНИЕ — проверить и объяснить в отчёте главы.
 const fs=require('fs'),path=require('path'),vm=require('vm'),cp=require('child_process');
 const ROOT=path.resolve(__dirname,'..');const id=process.argv[2];
+const SZHAT=['zvuki','slog','udar','proizn','leks','omon','fraz','sostav']; // главы со сжатыми упражнениями (решение 34): номера сняты намеренно, упражнений может быть меньше заданий тренажёра
 if(!id){console.log('Запуск: node tools/check-chapter.js <id главы>');process.exit(2)}
 const dir=path.join(ROOT,'src/chapters',id);
 if(!fs.existsSync(dir)){console.log('Нет папки '+dir);process.exit(2)}
@@ -103,8 +104,8 @@ X.forEach(e=>{if(!e||!e.body)return;const n=`упражнение №${e.n}`;
  if(pts.length>=40){const c=[0,0,0];pts.forEach(v=>c[B3(v)]++);const mx=Math.max(...c)/pts.length,mn=Math.min(...c)/pts.length;
   if(mx>0.55||mn<0.12)warn(`место явления: искомое ${NM[c.indexOf(Math.max(...c))]} предложения — ${(mx*100).toFixed(0)} % из ${pts.length} (в начале ${c[0]}, в середине ${c[1]}, в конце ${c[2]}); нужен разброс по всему предложению (норма: каждая треть 12–55 %)`);}
  per.forEach(([n,m])=>{const c=[0,0,0];m.forEach(v=>c[B3(v)]++);if(Math.max(...c)/m.length>=0.85)warn(`упражнение №${n}: всё искомое (${m.length}) ${NM[c.indexOf(Math.max(...c))]} предложений — менять позиции`)})}
-const sorted=[...ns].sort((a,b)=>a-b);if(sorted.length&&sorted[sorted.length-1]!==sorted.length)warn('номера упражнений не идут подряд 1…N (пропуски допустимы, только если номер когда-то удалён)');
-if(!['zvuki','slog','udar'].includes(id)&&X.length<=B.length)err(`упражнений в тетрадь ${X.length}, заданий тренажёра ${B.length}: упражнений должно быть больше (решение владельца)`);
+const sorted=[...ns].sort((a,b)=>a-b);if(!SZHAT.includes(id)&&sorted.length&&sorted[sorted.length-1]!==sorted.length)warn('номера упражнений не идут подряд 1…N (пропуски допустимы, только если номер когда-то удалён)');
+if(!SZHAT.includes(id)&&X.length<=B.length)err(`упражнений в тетрадь ${X.length}, заданий тренажёра ${B.length}: упражнений должно быть больше (решение владельца)`);
 
 // 7. тесты
 T=C.tests||[];const tl={};

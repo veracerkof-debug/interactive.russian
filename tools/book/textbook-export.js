@@ -257,12 +257,27 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const json = JSON.stringify(book);
 fs.writeFileSync(OUT, json);
 const out = { ...report, bytes: json.length, teacher: TEACHER, labs: Object.keys(stats.labs).length, labsTotal: Object.values(stats.labs).reduce((a, b) => a + b, 0), dropped: stats.dropped };
-// Манифест рядом: по нему программа решает, нужно ли скачивать книгу заново (маленький файл).
+// ——— Хвост: контракт файлов (TZ-EXPORT п. 9), манифест, отчёт приёмки (п. 7) ———
+// --gz <путь>      gzip книги (book.deixis-book.json.gz / book-teacher.deixis-book.json.gz)
+// --meta <путь>    book.meta.json {version, built, bytes, teacherVersion, gzBytes, sha256}; version = --rev (по умолчанию короткий хэш git)
+// --manifest <п.>  старый манифест (сохранён для совместимости)
+// --report <путь>  docs/book/REPORT.md (только для публичного файла; перезаписывается при сборке)
+const crypto = require('crypto'), zlib = require('zlib');
+const rev = opt('rev') || (() => { try { return require('child_process').execSync('git rev-parse --short HEAD', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (e) { return new Date().toISOString().slice(0, 10); } })();
+const sha256 = crypto.createHash('sha256').update(json).digest('hex'), built = new Date().toISOString().slice(0, 16) + 'Z';
+let gzBytes = null;
+const gz = opt('gz');
+if (gz) { const z = zlib.gzipSync(json, { level: 9 }); fs.mkdirSync(path.dirname(path.resolve(gz)), { recursive: true }); fs.writeFileSync(path.resolve(gz), z); gzBytes = z.length; }
+const mt = opt('meta');
+if (mt) fs.writeFileSync(path.resolve(mt), JSON.stringify({ version: rev, built, bytes: Buffer.byteLength(json), gzBytes, sha256, teacherVersion: rev }) + '\n');
 const mp = opt('manifest');
 if (mp) {
-  const crypto = require('crypto');
-  const man = { format: 'deixis-book-manifest', version: 1, id: book.id, title: book.title, rev: opt('rev') || new Date().toISOString().slice(0, 10), built: new Date().toISOString(), file: path.basename(OUT),
-    bytes: Buffer.byteLength(json), sha256: crypto.createHash('sha256').update(json).digest('hex'), answers: TEACHER, chapters: report.chapters, lessons: report.lessons, exercises: report.exercises + report.advExercises, questions: report.questions };
+  const man = { format: 'deixis-book-manifest', version: 1, id: book.id, title: book.title, rev, built: new Date().toISOString(), file: gz ? path.basename(gz) : path.basename(OUT),
+    bytes: Buffer.byteLength(json), sha256, answers: TEACHER, chapters: report.chapters, lessons: report.lessons, exercises: report.exercises + report.advExercises, questions: report.questions };
   fs.writeFileSync(path.resolve(mp), JSON.stringify(man, null, 1));
 }
+const rp = opt('report');
+if (rp) require('./report.js').write(path.resolve(rp), { book, stats, report, rev, built, bytes: Buffer.byteLength(json), gzBytes, sha256, teacher: TEACHER });
+out.rev = rev; if (gzBytes) out.gzBytes = gzBytes;
+out.limits = (() => { const r = violations(book); return { ...r.slides, ...Object.fromEntries(Object.entries(r.v).map(([k, a]) => [k, a.length])) }; })();
 console.log(JSON.stringify(out, null, 1));

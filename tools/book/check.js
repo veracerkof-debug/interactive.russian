@@ -89,6 +89,19 @@ function block(x, p, depth) {
       });
       break;
     }
+    case 'scheme': {
+      const vs = x.variants || [];
+      if (!vs.length || vs.length > 12 || (x.layers || []).length > 4) E('scheme_too_big', p, 'вариантов ' + vs.length);
+      vs.forEach((v, i) => { if ((v.rows || []).length > 10 || (v.head || []).length > 6) E('scheme_too_big', p + `.variants[${i}]`, 'строк/столбцов'); (v.rows || []).forEach((r, j) => r.forEach((c, k) => { const t = typeof c === 'string' ? c : c.text; if (t) markup(t, p + `.variants[${i}].rows[${j}][${k}]`); })); });
+      if (!(x.fallback && x.fallback.length)) W('no_fallback', p, x.id); else x.fallback.forEach((y, i) => block(y, p + `.fallback[${i}]`, 1));
+      break;
+    }
+    case 'drill': {
+      if (!x.items || !x.items.length || x.items.length > 12) E('scheme_too_big', p, 'примеров');
+      (x.items || []).forEach((it, i) => { if ((it.steps || []).length > 5) E('scheme_too_big', p + `.items[${i}]`, 'шагов'); (it.steps || []).forEach((st, j) => { if (!(st.options || []).map(String).includes(String(st.answer))) E('no_answer', p + `.items[${i}].steps[${j}]`); if ((st.options || []).length < 2 || st.options.length > 5) E('bad_option_count', p + `.items[${i}].steps[${j}]`, (st.options || []).length); }); });
+      if (!(x.fallback && x.fallback.length)) W('no_fallback', p, x.id); else x.fallback.forEach((y, i) => block(y, p + `.fallback[${i}]`, 1));
+      break;
+    }
     case 'break': case 'image': break;
     default: W('unknown_block', p, String(x.type));
   }
@@ -110,6 +123,8 @@ const KINDS = new Set(['full', 'lite', 'deep', 'easy', 'fix']);
     if (e.lesson && !(c.lessons || []).some(l => l.id === e.lesson)) E('missing_lesson', p, e.lesson);
     if (!e.items && !e.text) E('empty_exercise', p);
     if (!teacher && (e.key !== undefined || e.answers !== undefined)) E('answers_in_public_file', p);
+    if (e.answers && e.items && e.answers.length !== e.items.length) E('answers_mismatch', p, `${e.answers.length} ответов на ${e.items.length} пунктов`);
+    if (teacher && !e.answers && e.key === undefined) W('no_answers', p, e.id);
   });
   (c.quizzes || []).forEach((q, i) => {
     const ids = new Set();
@@ -133,6 +148,9 @@ const KINDS = new Set(['full', 'lite', 'deep', 'easy', 'fix']);
 });
 // ссылки {go|id|…}: на урок или главу; нет такого — предупреждение (глава может быть ещё не выпущена)
 for (const m of raw.matchAll(/\{go\|([\w.-]+)\|/g)) if (!lessonIds.has(m[1]) && !chapIds.has(m[1])) W('unknown_ref', 'go', m[1]);
+// цель ТЗ (п. 7): unknown_ref и unknown_term — 0; нарушение — ошибка выгрузки
+const strict = warns.filter(w => /^(unknown_ref|unknown_term) /.test(w)); strict.slice(0, 20).forEach(w => errs.push(w));
+if (!teacher && /"(?:answers|key)"\s*:/.test(raw.replace(/"(?:text|task|sample|explanation|w|why|q)":"(?:[^"\\]|\\.)*"/g, ''))) E('answers_in_public_file', 'file', 'в публичном файле встретилось поле answers/key');
 const sum = {}; warns.forEach(w => { const c = w.split(' ')[0]; sum[c] = (sum[c] || 0) + 1; });
 console.log(`Книга «${b.title}»: глав ${chapIds.size}, уроков ${lessonIds.size}, ${(Buffer.byteLength(raw) / 1048576).toFixed(1)} МБ; ошибок ${errs.length}, предупреждений ${warns.length}` + (warns.length ? ' ' + JSON.stringify(sum) : ''));
 errs.slice(0, 20).forEach(e => console.log('  ✗ ' + e));

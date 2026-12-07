@@ -8,18 +8,34 @@
 
 После каждого слияния в `main` и раз в неделю (понедельник, 06:17 по Самарканду) `.github/workflows/pages.yml` собирает и проверяет:
 
-| Что | Адрес | Ответы к упражнениям |
-|---|---|---|
-| Книга | `https://veracerkof-debug.github.io/interactive.russian/deixis/interactive-russian.deixis-book.json` (≈ 31 МБ, при передаче сжимается) | **нет** (как на сайте) |
-| Манифест | `…/deixis/manifest.json` (≈ 1 КБ: `rev`, дата, число глав/уроков, размер, `sha256`) | — |
-| Книга с ответами | файл запуска Actions → Artifacts → `kniga-dlya-deixis-s-otvetami` (не публикуется) | да |
+Контракт файлов (`docs/book/TZ-EXPORT.md`, п. 9; имена менять только вместе с Deixis, `BookSync.kt`). База — `https://veracerkof-debug.github.io/interactive.russian/deixis/`:
 
-Программа читает манифест и скачивает книгу, только если `rev` или `sha256` изменились.
+| Что | Файл | Ответы к упражнениям |
+|---|---|---|
+| Версия | `book.meta.json` — `{"version":"<короткий хэш git>","built":"<UTC>","bytes":N,"gzBytes":N,"sha256":"…","teacherVersion":"<тот же хэш>"}` | — |
+| Книга | `book.deixis-book.json.gz` (gzip одного `*.deixis-book.json`; ≈ 38 МБ, gzip ≈ 6 МБ) | **нет** (как на сайте) |
+| Отчёт приёмки | `REPORT.md` (то же, что `docs/book/REPORT.md`; числа п. 7: размер, слайды, нарушители, наборы вопросов, схемы) | — |
+| Манифест (старый, сохранён) | `manifest.json` (≈ 1 КБ: `rev`, дата, число глав/уроков, размер, `sha256`; `file` — имя `.gz`) | — |
+| Книга с ответами | файл запуска Actions → Artifacts → `kniga-dlya-deixis-s-otvetami` (`book-teacher.deixis-book.json.gz`, тот же `rev`; не публикуется) | да |
+
+Один шаг «Книга для Deixis» в `pages.yml` делает всё: выгрузка → `check.js` (ошибка — сбой шага; `unknown_ref`/`unknown_term`/`answers_mismatch`
+— ошибки) → gzip, `book.meta.json`, `REPORT.md`; затем выгрузка с ответами. Программа читает `book.meta.json` и скачивает книгу, только если `version` изменилась.
+Сырой `*.json` на сайт больше не кладётся (Deixis его не использует).
+
+## Мерки слайда (`tools/book/limits.js`)
+
+Выгрузка сама делит блоки по мягким меркам п. 3 ТЗ, не рвя разметку `{ex|…}` `{m|…}` `{term|…}`: абзац > 450 знаков — по предложениям
+(при необходимости по запятым; обёртка `{ex|…}` на весь абзац или после короткого начала — делится внутри и закрывается в каждом куске); список > 10 и примеры > 12
+— на равные части; шаги > 8 — на части; врезка > 500 знаков — на две и более врезки того же вида (у следующих — «(продолжение)»); таблица с ячейкой > 450
+знаков — подзаголовки и абзацы (порог 60 знаков из ТЗ не принят: схлопывает уроки до > 20 слайдов, см. `REPORT.md`). `break` ставится перед `steps`, `scheme`,
+`drill`, перед заголовком уровня 1, перед подзаголовком, если слайд заполнен ≥ 75 % или подзаголовок с абзацем не влезет, и перед целым блоком, который не помещается.
+Оценка числа слайдов — своя (`slidesOf`: 18 «калиброванных» строк на слайд 16:9, 19 на 9:16), откалибрована по настоящему `BookPaginator` (медиана 10, максимум 20). Отчёт — `docs/book/REPORT.md`,
+флаг `--report <путь>`.
 
 ## Команды
 
 ```bash
-node tools/book/textbook-export.js . out.deixis-book.json --manifest manifest.json   # публичная книга (без ответов)
+node tools/book/textbook-export.js . out.deixis-book.json --rev $(git rev-parse --short HEAD) --gz out.json.gz --meta book.meta.json --manifest manifest.json --report docs/book/REPORT.md   # публичная книга (без ответов)
 node tools/book/textbook-export.js . teacher.deixis-book.json --teacher               # с ответами к упражнениям в тетрадь
 node tools/book/textbook-export.js . out.json --chapters nn,prichastie                # только указанные главы
 node tools/book/check.js out.deixis-book.json                                         # проверка (с --teacher — файл с ответами)
@@ -34,7 +50,7 @@ node tools/book/check.js out.deixis-book.json                                   
 | Режим «Углублённо» (`CHAPTERS_ADV.<глава>.theory`) | часть `deep` с названием «Углублённо» (вида `adv` в формате версии 1 нет) |
 | Абзацы, списки, таблицы, «Главное», «Норма», «Совет» | `paragraph`, `list`, `table`, `callout` (`key`, `norm`, `tip`, `note`) |
 | Термин `[[id\|слово]]`, примеры, выделенные буквы | `{term\|id\|слово}`, `{ex\|…}`, `{m\|…}` |
-| Подзаголовки длинной теории | `break` перед подзаголовком, если с прошлого разрыва набралось > ~900 знаков |
+| Подзаголовки длинной теории | `break` по меркам слайда (см. «Мерки слайда») |
 | Таблица с очень длинной ячейкой (отрывок текста) | подзаголовки и абзацы по предложениям (иначе строку нельзя разделить) |
 | Упражнения в тетрадь (`classic`, номера `n`, звёзды `st`) и углублённые (`n ≥ 201`) | `exercises[]` (номер — постоянный, звёзды 1–5); ответы `answers`/`key` — только в файле учителя |
 | Тренажёр (`bank`) и тесты (`tests`) | `quizzes[]` — формат `deixis-quiz`: `single`, `multiple`, `input`; «разложить по группам» → по одному `single` на слово; > 8 вариантов → `input` |

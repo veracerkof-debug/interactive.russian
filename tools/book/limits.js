@@ -53,6 +53,12 @@ function splitText(text, goal = LIM.paraGoal, force = false) {
   // обёртка на весь текст: {ex|…}
   const m = text.match(/^\{ex\|([\s\S]*)\}$/);
   if (m && wholeWrap(text)) return splitText(m[1], goal, force).map(x => '{ex|' + x + '}');
+  // хвост-обёртка после короткого начала: «**Образец.** {ex|…}» — делим внутренность обёртки, начало остаётся при первом куске
+  const k = text.indexOf('{ex|');
+  if (k > 0 && k < 160 && text.endsWith('}') && wholeWrap(text.slice(k)) && !/[{}]/.test(text.slice(0, k).replace(/\\./g, ''))) {
+    const inner = text.slice(k + 4, -1), head = text.slice(0, k);
+    return splitText(inner, Math.min(goal, Math.ceil(plain(text).length / 2) + 20), true).map((x, i) => (i === 0 ? head : '') + '{ex|' + x + '}');
+  }
   let parts = chunksBy(text, SENT, goal);
   parts = parts.flatMap(p => plain(p).length > LIM.para ? chunksBy(p, SOFT, goal) : [p]);
   // слишком короткий хвост приклеиваем к предыдущему, если влезает
@@ -118,8 +124,8 @@ function normalize(list) { return list.flatMap(normBlock); }
 // (бесплатно), либо перед подзаголовком/шагами/схемой, когда слайд уже заполнен больше чем наполовину (ТЗ п. 3: перед h2 и steps).
 const BL = 18, HALF_H = 0.75;
 function addBreaks(list) {
-  const out = []; let used = 0;
-  const brk = () => { if (out.length && out[out.length - 1].type !== 'break') out.push({ type: 'break' }); used = 0; };
+  const out = []; let used = 0, chars = 0;
+  const brk = () => { if (out.length && out[out.length - 1].type !== 'break') out.push({ type: 'break' }); used = 0; chars = 0; };
   for (let i = 0; i < list.length; i++) {
     const b = list[i], h = linesOf(b, 56), prev = out[out.length - 1];
     if (b.type === 'break') { brk(); continue; }
@@ -129,9 +135,9 @@ function addBreaks(list) {
       const need = b.type === 'heading' && list[i + 1] ? h + Math.min(linesOf(list[i + 1], 56), 6) : h;
       if (own || b.type === 'steps') brk();
       else if (b.type === 'heading' && (used >= BL * HALF_H || used + need > BL || b.level === 1)) brk();
-      else if (b.type !== 'paragraph' && h <= BL && used + h > BL) brk();               // целый блок не влезает — на новый слайд
+      else if (b.type !== 'paragraph' && h <= BL && used + h > BL) brk();
     }
-    out.push(b); used += h;
+    out.push(b); used += h; chars += tchars(b);
     if (own) brk(); else if (used > BL) used = used % BL;
   }
   while (out.length && out[out.length - 1].type === 'break') out.pop();
@@ -175,6 +181,17 @@ function slidesOf(blocks, aspect = '16:9') {
   }
   return slides;
 }
+// знаки текста блока без служебной добавки (для проверки «слайд ≤ 900 знаков»)
+function tchars(b) {
+  switch (b.type) {
+    case 'paragraph': case 'heading': return plain(b.text).length;
+    case 'list': case 'examples': return (b.items || []).reduce((s, x) => s + plain(typeof x === 'string' ? x : x.text).length, 0);
+    case 'table': return (b.rows || []).reduce((s, r) => s + r.reduce((q, c) => q + plain(cellText(c)).length, 0), 0);
+    case 'callout': return (b.blocks || []).reduce((s, x) => s + tchars(x), 0) + plain(b.title).length;
+    case 'steps': return (b.items || []).reduce((s, x) => s + plain(x.text).length, 0);
+    default: return 0;
+  }
+}
 const fullSection = l => (l.sections || []).find(s => s.kind === 'full');
 
 // ——— нарушения мягких мерок ———
@@ -195,7 +212,7 @@ function violations(book) {
       walk(s.blocks, '');
       // слайды теории между break
       let acc = 0, start = 0;
-      s.blocks.forEach((b, i) => { if (b.type === 'break') { acc = 0; start = i + 1; } else { acc += weight(b); if (acc > LIM.slide && b.type !== 'scheme' && b.type !== 'drill' && i > start) { v.slide.push(`${l.id} [${s.kind}] #${start}–${i} ${acc}`); acc = -1e9; } } });
+      s.blocks.forEach((b, i) => { if (b.type === 'break') { acc = 0; start = i + 1; } else { acc += tchars(b); if (acc > LIM.slide && b.type !== 'scheme' && b.type !== 'drill' && i > start) { v.slide.push(`${l.id} [${s.kind}] #${start}–${i} ${acc}`); acc = -1e9; } } });
     }
     const f = fullSection(l);
     const w = f ? slidesOf(f.blocks, '16:9') : 0, t = f ? slidesOf(f.blocks, '9:16') : 0;

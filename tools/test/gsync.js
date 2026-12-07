@@ -1,6 +1,6 @@
 // Проверка таблиц gsync: число подтем = числу разделов (h4) урока, каждая подтема существует у упражнений этого урока.
 const fs=require('fs'),vm=require('vm');let bad=0;
-for(const d of ['zvuki','slog','udar']){
+for(const d of ['zvuki','slog','udar','omon']){
  const box={console,queueMicrotask(){},setTimeout(){return 0},CHAPTERS:{},CHAPTERS_ADV:{},LABS:{},localStorage:{getItem(){return null},setItem(){}},document:{querySelector(){return null},addEventListener(){}},window:{}};vm.createContext(box);
  for(const f of ['lessons.js','bank.js','classic.js','tests.js','adv.js','index.js']){const p='src/chapters/'+d+'/'+f;if(fs.existsSync(p))vm.runInContext(fs.readFileSync(p,'utf8'),box)}
  const ch=Object.values(box.CHAPTERS)[0];

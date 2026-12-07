@@ -119,15 +119,39 @@ function lessonBar(ch,tab,over){
  <button data-lstep="1" ${f<N?'':'disabled'} aria-label="Следующий урок">›</button>${(tab==='train'||tab==='classic')&&!wide?'<button class="lall" data-lall>Вся глава</button>':''}</div>`;
 }
 // открыть вкладку k для урока n (0 — вся глава); если для урока в этой вкладке ничего нет, показывается вся глава
+// Синхронизация теории и упражнений по подтемам: у главы поле gsync = {№ урока: [подтема упражнений для каждого раздела h4 теории]}.
+// Из теории в «Упражнения» — к подтеме упражнений текущего раздела; из упражнений в «Теорию» — к первому разделу этой подтемы.
+let SYNCTO=null;
+function curSec(ch,n){ // номер раздела (h4) в видимой теории урока n, 0.. ; -1 — нет данных
+ if(!ch.gsync||!ch.gsync[n]||chTab(ch)!=='theory')return -1;
+ const hs=[...document.querySelectorAll('.bkles.on h4[id]')];if(!hs.length)return -1;
+ let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.5)k=i});return k;
+}
+function curSub(){ // подтема упражнений, видимая сейчас
+ const hs=[...document.querySelectorAll('h4.clsub')];if(!hs.length)return '';
+ let t=hs[0];hs.forEach(h=>{if(h.getBoundingClientRect().top<innerHeight*.5)t=h});return t.textContent.trim();
+}
+function syncScroll(){
+ const t=SYNCTO;SYNCTO=null;if(!t)return;
+ setTimeout(()=>{let el=null;
+  if(t.sub)el=[...document.querySelectorAll('h4.clsub')].find(h=>h.textContent.trim()===t.sub);
+  else if(t.sec!=null)el=document.getElementById(t.lid+'-s'+t.sec);
+  if(el)el.scrollIntoView({block:'start',behavior:'auto'});},60);
+}
 function tabTo(ch,k,n){
+ SYNCTO=null;
+ if(n&&ch.gsync&&ch.gsync[n]){
+  if(k==='classic'){const i=curSec(ch,n);if(i>=0&&ch.gsync[n][i])SYNCTO={sub:ch.gsync[n][i]}}
+  else if(k==='theory'&&chTab(ch)==='classic'){const g=curSub(),i=ch.gsync[n].indexOf(g);if(g&&i>=0)SYNCTO={sec:i,lid:ch.lessons[n-1].id}}
+ }
  if(n&&!nvHas(ch,k,n)&&k!=='theory'&&k!=='tests')n=0;
  const L=n?ch.lessons[n-1]:null;
- if(k==='theory'){if(L){openLesson(L.id);return}S.tab='theory';save();go({v:'ch',id:ch.id});return}
+ if(k==='theory'){if(L){openLesson(L.id);syncScroll();return}S.tab='theory';save();go({v:'ch',id:ch.id});return}
  S.tab=k;CLR=null;
  if(k==='train'){if(route.id!==ch.id)route={v:'ch',id:ch.id};trSync();const ls=n?[n]:ch.lessons.map((_,i)=>i+1);if(TR.les.join()!==ls.join()){TR.les=ls;TR.run=null}}
  if(k==='classic'){CLG='';CLF=n;S.cls=0;CLU=false;CLO=false}
  if(k==='tests')TSV=TS&&TS.ch===ch.id&&!TS.res&&(!n||TS.key===n)?'run':'list';
- save();go({v:'ch',id:ch.id,l:L?L.id:undefined});
+ save();go({v:'ch',id:ch.id,l:L?L.id:undefined});syncScroll();
 }
 // вкладки главы: только то, что в главе уже есть (глава может быть пока только теорией)
 const chTabs=ch=>[['theory','Теория'],...(ch.bank&&ch.bank.length||ch.wk?[['train','Тренажёр']]:[]),...(ch.nclassic>0?[['classic','Упражнения']]:[]),...(ch.tests?[['tests','Тесты']]:[])];
@@ -258,7 +282,7 @@ function navGo(k){
  if(!nvHas(ch,k,l))return;
  if(k==='tests'&&l&&TS&&!TS.res&&!(TS.ch===ch.id&&TS.key===l)&&!confirm('Начать новый тест? Ответы начатого теста не сохранятся.'))return;
  closeSheet();
- if(k==='theory'){if(L){openLesson(L.id);return}S.tab='theory';save();go({v:'ch',id:ch.id});return}
+ if(k==='theory'){if(L){openLesson(L.id);syncScroll();return}S.tab='theory';save();go({v:'ch',id:ch.id});return}
  S.tab=k;CLR=null;
  if(k==='train'){if(route.id!==ch.id)route={v:'ch',id:ch.id};trSync();const ls=l?[l]:ch.lessons.map((_,i)=>i+1);if(TR.les.join()!==ls.join()||TR.run&&TR.run.i>=TR.run.tasks.length){TR.les=ls;TR.run=null}}
  if(k==='classic'){CLG='';CLF=l;S.cls=0;CLU=false;CLO=false}

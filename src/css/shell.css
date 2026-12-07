@@ -126,3 +126,17 @@ input,textarea,[contenteditable],.selectable{-webkit-user-select:text;user-selec
 .tsub .tles button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:13px 16px;font:inherit;font-size:16px;color:inherit;cursor:pointer;min-height:44px}
 .tsub .tles .n{flex:0 0 24px;color:var(--l2);font-size:13px;font-weight:700}
 .tsub.soon h3{font-size:17px;color:var(--l2)}.tsub.soon small{margin-left:8px}
+/* упражнения: меню подтем вместо сетки номеров */
+.clmenu{display:flex;flex-direction:column;gap:18px}
+.cgl h3{margin:0 0 6px;font-size:17px;font-weight:700;display:block !important}
+.cgl h3 b{display:inline !important;font-weight:700}
+.cgl h3 span{display:block;margin-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--l2)}
+.cgl ul{list-style:none;margin:0;padding:0;background:var(--cell);border:1px solid var(--sep);border-radius:16px;overflow:hidden}
+.cgl li+li{border-top:1px solid var(--sep)}
+.cgl li button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;padding:14px 16px;font:inherit;font-size:16px;color:inherit;cursor:pointer;min-height:44px}
+.cgl .k{flex:0 0 auto;font-size:13px;color:var(--l2)}
+.clbynum{margin-top:16px;color:var(--l2);font-size:14px}.clbynum summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.clgh{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 10px}.clgh h3{margin:0;font-size:18px}
+.clgh .back{background:none;border:0;padding:6px 0;font:inherit;font-weight:600;color:var(--tint-text);cursor:pointer}
+.clgv .clhow,.clgv .clbook,.clgv>h3{display:none}
+.clgh h3{font-weight:700}

@@ -5,6 +5,7 @@
 // Задание от учителя («упр. 12–15») открывается отдельным видом: видны только эти упражнения,
 // фильтры не действуют — так ученик не перепутает, что задано.
 let CLF=0;      // фильтр по уроку (0 — все)
+let CLG='';     // выбранная подтема «урок|подтема» (если у упражнений есть поле g); пусто — меню подтем
 let CLR=null;   // показаны только эти номера (массив) — по полю номера или по ссылке
 let CLX=null;   // только комплексные (null — по умолчанию: включено в «Углублённо», выключено в обычном режиме)
 const clxOn=()=>CLX===null?!!S.adv:CLX;
@@ -67,6 +68,16 @@ function clList(c,list,books){
  return h;
 }
 
+// меню подтем (07.12.2026): вместо сетки номеров — уроки по названиям и подтемы с числом упражнений
+const clHasG=c=>c.classic.some(e=>e.g);
+const clGrp=e=>e.l+'|'+(e.g||'Прочее');
+const clLes=(c,l)=>(c.lessons[l-1]&&c.lessons[l-1].t)||c.lnames[l]||('Урок '+l);
+function clMenuHTML(c){
+ const by={};c.classic.forEach(e=>{if(CLF&&e.l!==CLF)return;const o=by[e.l]||(by[e.l]=new Map()),k=clGrp(e);o.set(k,(o.get(k)||[]).concat(e))});
+ return `<div class="clmenu">`+Object.keys(by).map(l=>`<section class="cgl"><h3>${c.lessons[l-1]?`<span>Урок ${l}</span>`:''}<b>${esc(clLes(c,+l))}</b></h3><ul>${[...by[l]].map(([k,L])=>{const dn=L.filter(e=>S.done[clKey(e)]).length;
+  return `<li><button data-clg="${esc(k)}"><span class="g">${esc(k.split('|')[1])}</span><span class="k">${dn===L.length?'✓ ':''}${L.length} ${plural(L.length,'упражнение','упражнения','упражнений')}</span></button></li>`}).join('')}</ul></section>`).join('')+`</div>
+ <details class="clbynum"><summary>Задали по номеру?</summary>${clFindHTML()}</details>`;
+}
 function classicHTML(){
  const c=CC();
  if(c.nclassic&&(!kzReady(c.id,'classic')||kzAdvPending(c)))return kzLoadingHTML('Упражнения',c.id+':'+(kzReady(c.id,'classic')?'adv':'classic'));
@@ -82,11 +93,12 @@ function classicHTML(){
   ${clList(c,L,false)}
   <div class="row"><button class="pill" data-clall>‹ Все упражнения главы</button></div></div>`;
  }
- let h=`<div class="bktext">${TEACHER?'<div class="bins bkey tnote"><div class="h">Версия для учителя</div><p>Ответы к упражнениям открыты. В версии для учеников ответов нет.</p></div>':''}<details class="bins btip clhow"${S.clhow?' open':''} data-clhow><summary class="h">Как работать с упражнениями</summary><p>Упражнения выполняются письменно, в тетради. Проверяет учитель; после выполнения — отметка «Выполнено».</p><p>У каждого упражнения <b>свой постоянный номер</b>. Задали, например, «упражнения 12–15» — ввести номера в поле ниже или открыть ссылку от учителя: на экране останутся только заданные упражнения.</p><p>Сложность — от одной до пяти звёзд: ${STARS(1)} по образцу, ${STARS(2)} простое применение правила, ${STARS(3)} с объяснением, ${STARS(4)} поиск ошибок и разбор, ${STARS(5)} самое сложное — с тонкостями и неочевидными случаями. Пометка <span class="clos">особое</span> — длинные жанры: диктант, сочинение, изложение, работа с текстом; на них уходит больше времени.</p></details>
- <div class="clnav">${clFindHTML()}${clMapHTML(c)}</div>
+ if(clHasG(c)&&!CLG)return `<div class="bktext">${TEACHER?'<div class="bins bkey tnote"><div class="h">Версия для учителя</div><p>Ответы к упражнениям открыты.</p></div>':''}${clMenuHTML(c)}</div>`;
+ let h=`<div class="bktext${CLG?' clgv':''}">${TEACHER?'<div class="bins bkey tnote"><div class="h">Версия для учителя</div><p>Ответы к упражнениям открыты. В версии для учеников ответов нет.</p></div>':''}<details class="bins btip clhow"${S.clhow?' open':''} data-clhow><summary class="h">Как работать с упражнениями</summary><p>Упражнения выполняются письменно, в тетради. Проверяет учитель; после выполнения — отметка «Выполнено».</p><p>У каждого упражнения <b>свой постоянный номер</b>. Задали, например, «упражнения 12–15» — ввести номера в поле ниже или открыть ссылку от учителя: на экране останутся только заданные упражнения.</p><p>Сложность — от одной до пяти звёзд: ${STARS(1)} по образцу, ${STARS(2)} простое применение правила, ${STARS(3)} с объяснением, ${STARS(4)} поиск ошибок и разбор, ${STARS(5)} самое сложное — с тонкостями и неочевидными случаями. Пометка <span class="clos">особое</span> — длинные жанры: диктант, сочинение, изложение, работа с текстом; на них уходит больше времени.</p></details>
+ ${clHasG(c)?`<div class="clgh"><button class="back" data-clg="">‹ Все темы</button><h3>${esc(clLes(c,+CLG.split('|')[0]))} · ${esc(CLG.split('|')[1])}</h3></div>`:`<div class="clnav">${clFindHTML()}${clMapHTML(c)}</div>`}
  <div class="tl">Сложность</div><div class="chips">${[0,1,2,3,4,5].map(s=>`<button class="chipc" data-cls="${s}" aria-pressed="${(S.cls||0)===s}">${s?'★'.repeat(s):'Любая'}</button>`).join('')}${CL.some(e=>e.cx)?`<button class="chipc" data-clx aria-pressed="${clxOn()}">Комплексные</button>`:''}${CL.some(e=>e.os)?`<button class="chipc" data-clo aria-pressed="${CLO}">Особые</button>`:''}<button class="chipc" data-clu aria-pressed="${CLU}">Только невыполненные</button></div>
  <div class="prog"><span>Выполнено ${doneN} из ${CL.length}</span></div><div class="bar"><i style="width:${doneN/CL.length*100}%"></i></div>`;
- const L=CL.filter(e=>(!CLF||e.l===CLF)&&(!S.cls||e.st===S.cls)&&(!CLU||!S.done[clKey(e)])&&(!CLO||e.os)&&(!clxOn()||!CL.some(x=>x.cx)||e.cx)&&!(S.easy&&e.cx));
+ const L=CL.filter(e=>(!CLG||clGrp(e)===CLG)&&(!CLF||e.l===CLF)&&(!S.cls||e.st===S.cls)&&(!CLU||!S.done[clKey(e)])&&(!CLO||e.os)&&(!clxOn()||!CL.some(x=>x.cx)||e.cx)&&!(S.easy&&e.cx));
  h+=L.length?clList(c,L,true):'<p class="note">Под этот отбор упражнений нет.</p>';
  return h+'</div>';
 }
@@ -95,8 +107,8 @@ function classicHTML(){
 function clShow(list){CLR=list.length?list:null;recentEx(CC().id,list);S.tab='classic';save();go({v:'ch',id:CC().id});setTimeout(()=>{const t=document.getElementById('clset');if(t)t.scrollIntoView({block:'start'})},30)}
 function clJump(n){ // к одному упражнению в общем списке: снять мешающие фильтры
  const c=CC(),e=c.classic.find(x=>x.n===n);if(!e)return;
- const hidden=(CLF&&e.l!==CLF)||(S.cls&&e.st!==S.cls)||(CLU&&S.done[clKey(e)])||(CLO&&!e.os)||(clxOn()&&c.classic.some(x=>x.cx)&&!e.cx);
- if(CLR||hidden||(S.tab||'theory')!=='classic'){CLR=null;CLF=0;S.cls=0;CLU=false;CLO=false;CLX=false;S.tab='classic';save();go({v:'ch',id:c.id},true)}
+ const hidden=(CLF&&e.l!==CLF)||(S.cls&&e.st!==S.cls)||(CLU&&S.done[clKey(e)])||(CLO&&!e.os)||(clxOn()&&c.classic.some(x=>x.cx)&&!e.cx)||(CLG&&clGrp(e)!==CLG);
+ if(CLR||hidden||(S.tab||'theory')!=='classic'){CLR=null;CLG='';CLF=0;S.cls=0;CLU=false;CLO=false;CLX=false;S.tab='classic';save();go({v:'ch',id:c.id},true)}
  setTimeout(()=>{const el=document.getElementById('cl'+n);if(!el)return;el.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});el.classList.add('clhl');setTimeout(()=>el.classList.remove('clhl'),1600)},40);
 }
 function clCopy(text){

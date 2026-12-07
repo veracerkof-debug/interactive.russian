@@ -59,7 +59,7 @@ function inline(nodes, wrap) {
     }
     const inner = () => inline(n.kids, wrap);
     switch (n.tag) {
-      case 'b': case 'strong': { const s = inner(); out += has(n, 'm') ? '{m|' + s + '}' : (s.trim() ? '**' + s + '**' : s); break; }
+      case 'b': case 'strong': { const s = inner(); out += has(n, 'm') ? (s ? '{m|' + s + '}' : '') : (s.trim() ? '**' + s + '**' : s); break; }
       case 'i': case 'em': { const s = inner(); out += s.trim() ? '//' + s + '//' : s; break; }
       case 'u': { const s = inner(); out += s.trim() ? '__' + s + '__' : s; break; }
       case 'sup': out += '^^' + inner() + '^^'; break;
@@ -77,6 +77,7 @@ const trimInline = s => s.replace(/^[ \n]+|[ \n]+$/g, '');
 // ——— Блоки ———
 // Длинный текст ячейки — абзацами по предложениям (до ~300 знаков): цельный кусок программа не разделит.
 function cellParas(t, head) {
+  if (t.trim() === '…') t = '(отрывок опущен)';
   const m = t.match(/^\{ex\|([\s\S]*)\}$/), wrapEx = !!m && !/\{ex\|/.test(m[1]), body = wrapEx ? m[1] : t;
   const parts = splitText(body, 300, true);
   return parts.map((x, k) => ({ type: 'paragraph', text: (k === 0 && head ? '//' + head + '.// ' : '') + (wrapEx ? '{ex|' + x + '}' : x) }));
@@ -89,7 +90,7 @@ function table(node) {
   let headRows = rowsOf(thead), bodyRows = tbody ? rowsOf(tbody) : t.kids.filter(k => k.tag === 'tr');
   if (!headRows.length && bodyRows.length && bodyRows[0].kids.every(k => k.tag === 'th')) { headRows = [bodyRows[0]]; bodyRows = bodyRows.slice(1); }
   const cell = c => {
-    let s = trimInline(inline(c.kids));
+    let s = trimInline(inline(c.kids)); if (!s) s = '—';
     if (has(c, 'ex') && s && !s.startsWith('{ex|')) s = '{ex|' + s + '}';
     const cs = +(c.attrs.colspan || 1), rs = +(c.attrs.rowspan || 1);
     return cs > 1 || rs > 1 ? { text: s, colspan: cs, rowspan: rs } : s;
@@ -162,14 +163,57 @@ function blocks(nodes, chapter) {
 // перед подзаголовком, если с прошлого разрыва набралось больше ~900 знаков. Заголовок при этом остаётся с абзацем-продолжением.
 const CELL_MAX = +(process.env.CELL_MAX || 450);
 const { normalize, addBreaks, violations, splitText } = require('./limits.js');
-const prep = list => addBreaks(normalize(list));
+// ——— Блоки «печатный вариант схемы» ———
+// В источнике после {{lab:…}} стоит таблица/список «для печати». В книге у `drill`/`scheme` содержание уже лежит в `fallback`: такие блоки убираются;
+// у `interactive` без своего вида они становятся его `fallback`; без соседней схемы слова «печатный», «для печати» просто убираются из подписи.
+const isLab = b => b && (b.type === 'drill' || b.type === 'scheme' || b.type === 'interactive');
+const PRINT_RE = /(печатный вариант|для печати)/i;
+function printPass(list) {
+  const out = list.slice();
+  const neutral = t => t.replace(/Печатный вариант схемы/gi, 'Памятка').replace(/Печатный вариант таблицы/gi, 'Памятка').replace(/Печатный вариант/gi, 'Памятка').replace(/Алгоритм для печати/gi, 'Алгоритм').replace(/Для печати\.?/gi, 'Памятка.').replace(/\s*\((?:печатный вариант|для печати)[^)]*\)/gi, '');
+  for (let i = 0; i < out.length; i++) {
+    const b = out[i];
+    if (!b || !['heading', 'paragraph', 'callout'].includes(b.type)) continue;
+    const mt = b.type === 'heading' ? b.text : b.type === 'callout' ? (b.title || '') : b.text.slice(0, 90);
+    if (!PRINT_RE.test(mt)) continue;
+    const free = x => x && x.type !== 'heading' && x.type !== 'break' && !isLab(x);
+    let content = [], span = 1;
+    if (b.type === 'heading') { if (free(out[i + 1])) { content = [out[i + 1]]; span = 2; } }
+    else if (b.type === 'callout') content = b.blocks || [];
+    else if (/:\s*$/.test(b.text.trim())) { if (free(out[i + 1])) { content = [out[i + 1]]; span = 2; } }
+    else { const rest = b.text.replace(/^\*\*[^*]*(?:печатный вариант|для печати)[^*]*\*\*\s*/i, '').replace(/^(?:Печатный вариант|Для печати)[^:.—]*[:.—]\s*/i, '').trim(); if (rest && rest !== b.text.trim() && rest.length > 20 && !PRINT_RE.test(rest) && !/(?:ниже|выше)\.?$/.test(rest)) content = [{ type: 'paragraph', text: rest }]; }
+    // ближайшая схема: позади (до трёх блоков, не считая break) или сразу впереди
+    let lab = null, seen = 0;
+    for (let j = i - 1; j >= 0 && seen < 3; j--) { if (out[j].type === 'break') continue; seen++; if (isLab(out[j])) { lab = out[j]; break; } }
+    if (!lab) { let j = i + span; while (out[j] && out[j].type === 'break') j++; if (isLab(out[j])) lab = out[j]; }
+    if (!lab) { out[i] = b.type === 'heading' ? { ...b, text: neutral(b.text) } : b.type === 'callout' ? { ...b, title: neutral(b.title || '') } : { ...b, text: neutral(b.text) }; continue; }
+    if (lab.type === 'interactive' && !lab.fallback && content.length) lab.fallback = content;
+    out.splice(i, span); i--;
+  }
+  // ссылки на «схему ниже/выше» и «интерактивную схему» рядом со схемой без своего вида: убрать фразу
+  const ref = /интерактивн[а-яё]*\s+схем|схем[аыуе]\s+(?:ниже|выше)|печатн[а-яё]+\s+вариант|для печати/i;
+  for (let i = 0; i < out.length; i++) {
+    if (out[i].type !== 'interactive') continue;
+    const re = out[i].fallback ? /интерактивн[а-яё]*\s+схем|печатн[а-яё]+\s+вариант|для печати/i : ref;
+    for (let j = Math.max(0, i - 3); j <= Math.min(out.length - 1, i + 3); j++) {
+      const x = out[j]; if (!x || x.type !== 'paragraph') continue;
+      let t = x.text.replace(/\s*\([^()]*печатн[^()]*\)/gi, '');
+      if (re.test(t)) t = t.split(/(?<=[.!?…])\s+/).filter(z => !re.test(z)).join(' ');
+      x.text = t.trim();
+    }
+  }
+  const ia = /интерактивн[а-яё]*\s+схем/i;
+  for (const x of out) if (x.type === 'paragraph' && ia.test(x.text)) x.text = x.text.split(/(?<=[.!?…])\s+/).filter(z => !ia.test(z)).join(' ').trim();
+  return out.filter(x => !(x.type === 'paragraph' && !x.text));
+}
+const prep = list => addBreaks(normalize(printPass(list)));
 
 // ——— Загрузка глав ———
 // Каждая глава — в своей «песочнице»: файлы исполняются по одному в порядке сборки; сбой одного файла не роняет главу.
 const FILES = ['lessons.js', 'bank.js', 'classic.js', 'tests.js', 'adv.js', 'index.js'];
 function loadChapter(dir) {
   const box = { console, queueMicrotask: () => {}, setTimeout: () => 0, CHAPTERS: {}, CHAPTERS_ADV: {}, LABS: {}, localStorage: { getItem() { return null }, setItem() {} }, document: { querySelector() { return null }, addEventListener() {} }, window: {} };
-  vm.createContext(box);
+  vm.createContext(box); schemes.seedMath(box, 'chapter:' + dir);
   const errs = [];
   for (const f of FILES) {
     const p = path.join(ROOT, 'src/chapters', dir, f);
@@ -207,7 +251,7 @@ for (const part of course.PARTS) {
       for (const [kind, key] of [['full', 'h'], ['lite', 'lite'], ['deep', 'deep'], ['easy', 'easy'], ['fix', 'fix']]) {
         if (!l[key] || !String(l[key]).trim()) continue;
         const b = prep(blocks(parseHtml(String(l[key])).kids, ch));
-        if (b.length) { sections.push({ kind, blocks: b }); report.blocks += b.length; report.breaks += b.filter(x => x.type === 'break').length; }
+        if (b.length) { sections.push({ kind, ...(kind === 'deep' ? { title: 'Тонкости' } : {}), blocks: b }); report.blocks += b.length; report.breaks += b.filter(x => x.type === 'break').length; }
       }
       // «Углублённо» — своя теория главы (CHAPTERS_ADV.<глава>.theory[<id урока>]). В формате версии 1 такого вида части нет:
       // выгружается как `deep` с названием «Углублённо» (предложено добавить вид `adv`).
@@ -224,7 +268,7 @@ for (const part of course.PARTS) {
     const exOf = (e, i, isAdv) => {
       const body = String(e.body || '').trim(), key = String(e.key || '').trim();
       const items = splitNumbered(htmlToText(body)), ans = splitNumbered(htmlToText(key));
-      const x = { id: 'e' + (e.n || i + 1), number: e.n || i + 1, stars: Math.min(5, Math.max(1, e.st || (isAdv ? 4 : 1))), task: esc(htmlToText(e.task)) };
+      const x = { id: 'e' + (e.n || i + 1), number: e.n || i + 1, stars: Math.min(5, Math.max(1, e.st || (isAdv ? 4 : 1))), task: (isAdv ? 'Углублённо. ' : '') + esc(htmlToText(e.task)) };
       const l = lessonOf(e.l); if (l) x.lesson = l;
       if (e.obr) x.sample = esc(htmlToText(e.obr));
       if (items) x.items = items.map(esc); else x.text = esc(htmlToText(body));
@@ -239,7 +283,7 @@ for (const part of course.PARTS) {
     exercises.push(...advEx);
 
     const quizzes = buildQuizzes({ ch, adv, lessonOf, report });
-    linkLessons(lessons, exercises.slice(0, nNormal), quizzes, report);
+    linkLessons(lessons, exercises.slice(0, nNormal), quizzes, report, exercises.slice(nNormal));
     report.quizzes += quizzes.length; report.questions += quizzes.reduce((s, q) => s + q.questions.length, 0);
     chapters.push({ id: ch.id, title: ch.t, ...(ch.s ? { subtitle: esc(plain(ch.s)) } : {}), ...(ch.kicker ? { kicker: ch.kicker } : {}), ...(ch.src ? { source: ch.src } : {}), lessons, ...(exercises.length ? { exercises } : {}), ...(quizzes.length ? { quizzes } : {}) });
     ids.push(ch.id); report.chapters++;

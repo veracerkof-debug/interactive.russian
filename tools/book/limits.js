@@ -21,22 +21,25 @@ const cellText = c => (typeof c === 'string' ? c : (c && c.text) || '');
 // Точка деления допустима, когда: глубина {…} = 0 и нет открытых ** // __ ^^. Внутри обёртки {ex|…} на весь абзац
 // делим «изнутри» и оборачиваем куски заново.
 function splitPoints(s, seps) {
-  const pts = []; let depth = 0; const open = new Set();
+  const pts = []; let depth = 0, par = 0; const open = new Set();
   for (let i = 0; i < s.length; i++) {
     const c = s[i];
     if (c === '\\') { i++; continue; }
     if (c === '{') { depth++; continue; }
     if (c === '}') { depth--; continue; }
+    if (c === '(') par++; else if (c === ')') par = Math.max(0, par - 1);
     const two = s.slice(i, i + 2);
     if (two === '**' || two === '//' || two === '__' || two === '^^') { if (open.has(two)) open.delete(two); else open.add(two); i++; continue; }
     if (depth === 0 && open.size === 0) {
       if (c === '\n' && seps.nl) pts.push(i + 1);
-      else if (c === ' ' && i > 0 && seps.re.test(s[i - 1])) pts.push(i + 1);
+      else if (c === ' ' && i > 0 && seps.re.test(s[i - 1]) && (seps.paren ? par === 0 : !/[а-яёa-z]/.test(s[i + 1] || ''))) pts.push(i + 1);
     }
   }
   return pts;
 }
-const SENT = { re: /[.!?…»"]/, nl: true }, SOFT = { re: /[,;:—–]/, nl: false };
+// Режем только по границе предложения (следующий знак — не строчная буква: «т. е.», «»» посреди фразы не режутся); внутри длинного предложения —
+// сначала по «;» и «:», затем по «,» и «—» (вне скобок), иначе предложение оказалось бы разорванным посреди мысли.
+const SENT = { re: /[.!?…»"]/, nl: true }, SOFT1 = { re: /[;:]/, nl: false, paren: true }, SOFT2 = { re: /[,;:—–]/, nl: false, paren: true };
 function chunksBy(s, seps, goal) {
   const pts = splitPoints(s, seps); if (!pts.length) return [s];
   const pieces = []; let last = 0;
@@ -60,7 +63,8 @@ function splitText(text, goal = LIM.paraGoal, force = false) {
     return splitText(inner, Math.min(goal, Math.ceil(plain(text).length / 2) + 20), true).map((x, i) => (i === 0 ? head : '') + '{ex|' + x + '}');
   }
   let parts = chunksBy(text, SENT, goal);
-  parts = parts.flatMap(p => plain(p).length > LIM.para ? chunksBy(p, SOFT, goal) : [p]);
+  parts = parts.flatMap(p => plain(p).length > LIM.para ? chunksBy(p, SOFT1, goal) : [p]);
+  parts = parts.flatMap(p => plain(p).length > LIM.para ? chunksBy(p, SOFT2, goal) : [p]);
   // слишком короткий хвост приклеиваем к предыдущему, если влезает
   for (let i = parts.length - 1; i > 0; i--) if (plain(parts[i]).length < 80 && plain(parts[i - 1] + ' ' + parts[i]).length <= LIM.para) { parts[i - 1] += ' ' + parts[i]; parts.splice(i, 1); }
   return parts;
@@ -110,7 +114,7 @@ function normBlock(b) {
       // «хвост» из одного короткого блока приклеиваем обратно, если враз не превысит предел заметно
       return groups.map((g, i) => {
         const o = { type: 'callout', kind: b.kind, blocks: g };
-        if (b.title) o.title = i === 0 ? b.title : b.title + ' (продолжение)';
+        if (b.title) o.title = b.title;
         return o;
       });
     }
@@ -123,9 +127,18 @@ function normalize(list) { return list.flatMap(normBlock); }
 // Мерка — строки слайда 16:9 (BL ≈ 900 знаков, предел ТЗ). `break` ставится там, где новая мысль всё равно не влезла бы на этот слайд
 // (бесплатно), либо перед подзаголовком/шагами/схемой, когда слайд уже заполнен больше чем наполовину (ТЗ п. 3: перед h2 и steps).
 const BL = 18, HALF_H = 0.75;
+// «Висящая» вводная строка: абзац на «:» или только жирная строка-подзаголовок. После неё `break` ставить нельзя — он переносится перед ней.
+const isHang = b => b && b.type === 'paragraph' && (/:\s*$/.test(b.text) || /^\*\*[^*]+\*\*$/.test(b.text.trim()));
 function addBreaks(list) {
   const out = []; let used = 0, chars = 0;
-  const brk = () => { if (out.length && out[out.length - 1].type !== 'break') out.push({ type: 'break' }); used = 0; chars = 0; };
+  const brk = () => {
+    let k = out.length; while (k > 0 && isHang(out[k - 1])) k--;
+    if (k < out.length) {   // вводная строка(и) на конце: break — перед ними (если они и так в начале слайда, break не ставим)
+      if (k > 0 && out[k - 1].type !== 'break') out.splice(k, 0, { type: 'break' });
+      used = out.slice(k).reduce((q, x) => q + linesOf(x, 56), 0); chars = out.slice(k).reduce((q, x) => q + tchars(x), 0); return;
+    }
+    if (out.length && out[out.length - 1].type !== 'break') out.push({ type: 'break' }); used = 0; chars = 0;
+  };
   for (let i = 0; i < list.length; i++) {
     const b = list[i], h = linesOf(b, 56), prev = out[out.length - 1];
     if (b.type === 'break') { brk(); continue; }
@@ -134,8 +147,9 @@ function addBreaks(list) {
     if (used > 0 && !afterHeading) {
       const need = b.type === 'heading' && list[i + 1] ? h + Math.min(linesOf(list[i + 1], 56), 6) : h;
       if (own || b.type === 'steps') brk();
-      else if (b.type === 'heading' && (used >= BL * HALF_H || used + need > BL || b.level === 1)) brk();
+      else if (b.type === 'heading' && (used >= BL * HALF_H || used + need > BL || b.level === 1 || chars >= 500)) brk();
       else if (b.type !== 'paragraph' && h <= BL && used + h > BL) brk();
+      else if (chars > 0 && chars + tchars(b) > LIM.slide) brk();   // слайд теории между break — не больше 900 знаков
     }
     out.push(b); used += h; chars += tchars(b);
     if (own) brk(); else if (used > BL) used = used % BL;
@@ -224,7 +238,7 @@ function violations(book) {
   const wide = per.map(p => p.wide), tall = per.map(p => p.tall);
   return { v, per, slides: { wideMedian: med(wide), wideMax: Math.max(0, ...wide), tallMedian: med(tall), tallMax: Math.max(0, ...tall), wideOver20: wide.filter(x => x > 20).length, tallOver36: tall.filter(x => x > 36).length } };
 }
-module.exports = { LIM, plain, weight, normalize, addBreaks, slidesOf, violations, splitText };
+module.exports = { isHang, LIM, plain, weight, normalize, addBreaks, slidesOf, violations, splitText };
 
 if (require.main === module) {
   const b = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8')), r = violations(b);

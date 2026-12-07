@@ -62,6 +62,7 @@ function clExHTML(c,e){
 let clSubOn=false;
 function clList(c,list,books){
  let h='',cur=0,lastG='';clSubOn=!CLR&&clHasG(c);
+ if(clSubOn&&!CLG){const ord={};list.forEach(e=>{const k=e.l+'|'+(e.g||'');if(!(k in ord))ord[k]=Object.keys(ord).length});list=list.map((e,i)=>[e,i]).sort((a,b)=>a[0].l-b[0].l||ord[a[0].l+'|'+(a[0].g||'')]-ord[b[0].l+'|'+(b[0].g||'')]||a[1]-b[1]).map(x=>x[0])} // подтемы идут подряд, заголовок не повторяется
  list.forEach(e=>{
   if(e.l!==cur){cur=e.l;h+=`<h3>${clLabel(c,cur)}${cur<c.lnames.length-1?'. '+c.lnames[cur]:''}</h3>`;
    if(books&&c.bookref&&c.bookref[cur])h+=`<div class="clbook"><b>Ещё — в бумажной книге:</b> ${c.bookref[cur]}. <span>Номера там — по той книге, а не по этому учебнику.</span></div>`}

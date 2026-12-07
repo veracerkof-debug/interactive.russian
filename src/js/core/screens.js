@@ -9,6 +9,8 @@ try{history.scrollRestoration='manual'}catch(e){}
 let LASTH=location.hash.slice(1),REPL=false;
 const viewHash=()=>({cards:'cards',gloss:'glossary',dict:'dict'}[S.view]||'toc');
 const TABS=['theory','train','classic','tests'];
+// «спокойный» интерфейс главы (07.12.2026, пока одна глава): главная страница главы, один шаг за раз, без лишних кнопок
+const CALM=id=>id==='zvuki'&&VARIANT!=='kurs';
 function hashFor(r){
  if(r.v==='word')return 'w-'+encodeURIComponent(r.id);
  if(r.v==='deck')return 'deck-'+r.id;
@@ -18,6 +20,7 @@ function hashFor(r){
  if(r.v==='step')return 'step-'+r.n;
  if(r.v==='opc')return 'opc-'+r.id;
  if(r.v!=='ch')return viewHash();
+ if(r.hub&&CALM(r.id))return 'ch-'+r.id;
  const ch=CHAPTERS[r.id],tab=ch?chTab(ch):'theory';
  if(CLR&&tab==='classic')return 'ex-'+r.id+'-'+clFmt(CLR,true);
  let l=r.l;
@@ -48,6 +51,7 @@ function fromHash(){const h=location.hash.slice(1);
   const id=cm[1],ch=CHAPTERS[id];route={v:'ch',id};if(!ch)return;
   const tab=TABS.includes(cm[2])?cm[2]:'theory',l=cm[3]||'',n=lesIdx(ch,l);
   S.tab=tab;if(!chTabs(ch).some(x=>x[0]===tab))S.tab='theory';
+  if(CALM(id)&&!cm[2])route.hub=true;
   if(n||(S.tab==='tests'&&l==='final'))route.l=l;
   if(S.tab==='train'){trSync();if(n){if(!(TR.les.length===1&&TR.les[0]===n)){TR.les=[n];TR.run=null}}else if(!TR.run)TR.les=ch.lessons.map((_,i)=>i+1)}
   if(S.tab==='classic'){CLF=n}
@@ -84,9 +88,8 @@ function tocHTML(){
  const V=S.view||'book',book=V==='book';
  let h=`<div class="bkhbar"><div class="in">${brandHTML()}</div></div><div class="wrap">
  <section class="bhero"><div class="row">
- <div><h1>${book?'Главы':(VARIANT==='kurs'?'Словарь':'Справочник')}</h1><div class="sub">${book?'51 глава, 310 уроков. Читайте любую главу целиком: теория, тренажёр, упражнения, тесты.':(VARIANT==='kurs'?'Подсказки к урокам: термины, слова и карточки.':'Термины, слова и карточки в одном месте.')}</div></div></div>
- <input class="bsearch" id="q" type="search" placeholder="${book?'Найти тему, урок, термин или слово':'Найти термин, слово или правило'}" autocomplete="off" aria-label="Поиск по учебнику">
- <div class="sres" id="sres"></div>
+ <div><h1>${book?'Главы':(VARIANT==='kurs'?'Словарь':'Справочник')}</h1><div class="sub">${book?'':(VARIANT==='kurs'?'Подсказки к урокам: термины, слова и карточки.':'Термины, слова и карточки в одном месте.')}</div></div></div>
+ <input class="bsearch" id="q" type="search" placeholder="${book?'Найти главу или тему':'Найти термин, слово или правило'}" autocomplete="off" aria-label="Поиск по учебнику"><div class="sres" id="sres"></div>
  ${book?'':`<div class="seg" role="radiogroup" aria-label="Раздел справочника">${[['gloss','Термины'],['dict','Слова'],['cards','Карточки']].map(([k,t])=>`<button role="radio" class="si" data-view="${k}" aria-pressed="${V===k}">${ico(k,16)}${t}</button>`).join('')}</div>`}
  </section>`;
  if(V==='cards'){
@@ -129,15 +132,29 @@ function tabTo(ch,k,n){
 // вкладки главы: только то, что в главе уже есть (глава может быть пока только теорией)
 const chTabs=ch=>[['theory','Теория'],...(ch.bank&&ch.bank.length||ch.wk?[['train','Тренажёр']]:[]),...(ch.nclassic>0?[['classic','Упражнения']]:[]),...(ch.tests?[['tests','Тесты']]:[])];
 const chTab=ch=>{const t=S.tab||'theory';return chTabs(ch).some(x=>x[0]===t)?t:'theory'};
+// главная страница главы в «спокойном» режиме: один главный шаг, три быстрые кнопки, список уроков
+function calmHub(id){
+ const meta=chById(id),ch=CHAPTERS[id],N=ch.lessons.length,last=S.last&&LES[S.last]&&LES[S.last].ch===id?LES[S.last]:null;
+ const nxt=last?ch.lessons[last.i]:ch.lessons.find(l=>!S.done[l.id])||ch.lessons[0],started=!!last||ch.lessons.some(l=>S.done[l.id]);
+ const tools=chTabs(ch).filter(t=>t[0]!=='theory').map(([k,t])=>`<button data-ch="${id}" data-tabto="${k}">${MODEI[k]||''}<span>${t}</span></button>`).join('');
+ return `<div class="bkhbar"><div class="in"><button class="back" data-home>‹ Главы</button></div></div><div class="wrap calm hub">
+ <header class="chhead"><div><div class="kick">Глава ${meta.part.n}.${meta.part.ch.indexOf(meta)+1}${chTestsDone(ch)?' · <span class="chok">✓ завершена</span>':''}</div><h2>${meta.t}</h2></div></header>
+ <button class="cmain" data-ojump2="${nxt.id}"><small>${started?'Продолжить':'Начать'} · урок ${LES[nxt.id].n} из ${N}</small><b>${nxt.t}</b><i aria-hidden="true">›</i></button>
+ <div class="ctools">${tools}</div>
+ <ol class="clist">${ch.lessons.map((l,i)=>`<li><button data-ojump2="${l.id}" class="${S.done[l.id]?'dn':''}"><span class="n">${S.done[l.id]?'✓':i+1}</span><span class="t">${l.t}</span></button></li>`).join('')}</ol>
+ <div class="modes" role="group" aria-label="Как объяснять"><button data-norm aria-pressed="${!S.easy&&!S.adv}">Обычно</button><button data-easy aria-pressed="${!!S.easy}">Проще</button><button data-adv aria-pressed="${!!S.adv}">Углублённо</button></div></div>`;
+}
 function chapterHTML(id){
  const meta=chById(id); const ch=CHAPTERS[id];
+ if(ch&&CALM(id)&&route.hub)return calmHub(id);
+ const calm=!!(ch&&CALM(id));
  const idx=ALLCH.indexOf(meta);
  const prev=ALLCH[idx-1],next=ALLCH[idx+1];
- let h=`<div class="bkhbar"><div class="in"><button class="back" data-home>‹ Оглавление</button><span class="tools"><span class="where">${meta.part.t} · ${meta.part.ch.indexOf(meta)+1} из ${meta.part.ch.length}</span>${ch?`<button class="ibtn" data-outline="${id}" aria-label="Содержание главы"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Содержание</button>`:''}</span></div></div><div class="wrap${ch?' chwide':''}">`;
+ let h=calm?`<div class="bkhbar"><div class="in"><button class="back" data-hub>‹ ${meta.t}</button></div></div><div class="wrap chwide calm">`:`<div class="bkhbar"><div class="in"><button class="back" data-home>‹ Оглавление</button><span class="tools"><span class="where">${meta.part.t} · ${meta.part.ch.indexOf(meta)+1} из ${meta.part.ch.length}</span>${ch?`<button class="ibtn" data-outline="${id}" aria-label="Содержание главы"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Содержание</button>`:''}</span></div></div><div class="wrap${ch?' chwide':''}">`;
  if(ch)h+=`<div class="chgrid">${chSide(id)}<div class="chmain">`;
  h+=`<header class="chhead"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div class="kick">Глава ${meta.part.n}.${meta.part.ch.indexOf(meta)+1} · ${stepLabel(id)}${ch&&chTestsDone(ch)?' · <span class="chok">✓ глава завершена</span>':''}</div><h2>${meta.t}</h2><div class="sub">${ch?ch.s:meta.s}</div></div>${ch?`<div class="modes" role="group" aria-label="Как объяснять"><button data-norm aria-pressed="${!S.easy&&!S.adv}">Обычно</button><button data-easy aria-pressed="${!!S.easy}">Проще</button><button data-adv aria-pressed="${!!S.adv}">Углублённо</button></div>`:''}</header>`;
  if(ch&&S.adv&&!advHas(id))h+=`<div class="bins btip"><div class="h">Углублённо</div><p>Углублённый материал для этой главы готовится. Пока здесь обычный текст и задания.</p></div>`;
- if(ch)h+=needHTML(id)||opcBtnHTML(id);
+ if(ch&&!calm)h+=needHTML(id)||opcBtnHTML(id);
  if(!ch){
   h+=`<div class="bins btip"><div class="h">Глава готовится</div><p>В образце готова одна глава — «Н и НН». На ней показано, как будут устроены все остальные: уроки, схема, упражнения, тонкости и карточки.</p><div><button class="linkbtn" data-ch="nn">Открыть «Н и НН» ›</button></div></div>`;
   if(meta.deck) h+=`<div class="bins bkey"><div class="h">Карточки уже есть</div><p>Для этой темы готова колода «${DECKS[meta.deck].t}».</p><div><button class="linkbtn" data-deck="${meta.deck}">Открыть колоду ›</button></div></div>`;
@@ -150,7 +167,7 @@ function chapterHTML(id){
   else {
   // теория показывает один урок за раз (остальные скрыты, но на месте: печать, поиск по странице, ссылки); активный — из адреса, иначе последний прочитанный
   const ACT=lesIdx(ch,route.l)?lesIdx(ch,route.l)-1:(S.last&&LES[S.last]&&LES[S.last].ch===id?LES[S.last].i:0);
-  h+=lpHint()+`<article class="bktext one">`;
+  h+=(calm?'':lpHint())+`<article class="bktext one">`;
   ch.lessons.forEach((l,i)=>{
    h+=`<section class="bkles${i===ACT?' on':''}" id="${l.id}"><div class="bklh"><span class="kick">Урок ${i+1}</span><span class="t">${S.done[l.id]?'✓ ':''}${l.t}</span></div>`;
    h+=h4ids(termify(S.easy&&l.lite?l.lite:l.h),l.id).replace('{{table}}',ch.table||'').replace(/\{\{lab:(\w+)\}\}/g,(m,id)=>labHTML(id));
@@ -167,12 +184,12 @@ function chapterHTML(id){
    <div class="lespg">${i<ch.lessons.length-1?`<button class="nx" data-jump="${ch.lessons[i+1].id}"><small>Дальше</small>${ch.lessons[i+1].t}</button>`:'<span></span>'}</div></section>`;
   });
   h+=`</article>`;}
-  if(meta.deck&&DECKS[meta.deck])h+=`<div class="bins bkey" style="max-width:72ch"><div class="h">Повторить</div><p>По этой главе есть колода карточек с интервальным повторением.</p><div><button class="linkbtn" data-deck="${meta.deck}">Учить карточки ›</button></div></div>`;
-  h+=stepBtnHTML(id,'stend');
+  if(!calm&&meta.deck&&DECKS[meta.deck])h+=`<div class="bins bkey" style="max-width:72ch"><div class="h">Повторить</div><p>По этой главе есть колода карточек с интервальным повторением.</p><div><button class="linkbtn" data-deck="${meta.deck}">Учить карточки ›</button></div></div>`;
+  if(!calm)h+=stepBtnHTML(id,'stend');
   h+=`<div class="bsrc">По книгам: ${ch.src}</div></div></div>`;
-  h+=`<button class="fab" data-navopen aria-haspopup="dialog" aria-label="Навигатор: урок, тренажёр, упражнения, тесты, другая глава" title="Перейти к уроку, тренажёру, упражнениям или тестам">${NAVICO}</button>`;
+  if(!calm)h+=`<button class="fab" data-navopen aria-haspopup="dialog" aria-label="Навигатор: урок, тренажёр, упражнения, тесты, другая глава" title="Перейти к уроку, тренажёру, упражнениям или тестам">${NAVICO}</button>`;
  }
- h+=`<nav class="bpn"><button data-ch="${prev?prev.id:''}" ${prev?'':'disabled'}>‹ ${prev?prev.t:''}</button><button data-ch="${next?next.id:''}" ${next?'':'disabled'}>${next?next.t:''} ›</button></nav></div>`;
+ if(!calm)h+=`<nav class="bpn"><button data-ch="${prev?prev.id:''}" ${prev?'':'disabled'}>‹ ${prev?prev.t:''}</button><button data-ch="${next?next.id:''}" ${next?'':'disabled'}>${next?next.t:''} ›</button></nav></div>`;
  return h;
 }
 
@@ -413,8 +430,9 @@ document.addEventListener('click',e=>{
  if(d.ojump2){openLesson(d.ojump2);return}
  if(d.tabto&&d.ch){S.tab=d.tabto;if(d.tabto==='tests')TSV='list';save();go({v:'ch',id:d.ch});return}
  if(d.view){S.view=d.view;save();go({v:'toc'});return}
+ if('hub' in d){go({v:'ch',id:route.id,hub:true});return}
  if('home' in d){go({v:'toc'});return}
- if(d.ch!==undefined&&d.ch!==''){const j=d.jumpto;go({v:'ch',id:d.ch});if(j)setTimeout(()=>jump(j),50);return}
+ if(d.ch!==undefined&&d.ch!==''){const j=d.jumpto;go({v:'ch',id:d.ch,hub:CALM(d.ch)&&!j});if(j)setTimeout(()=>jump(j),50);return}
  if(d.deck){go({v:'deck',id:d.deck});return}
  if(d.study){startStudy(d.study);go({v:'study',id:d.study});return}
  if(d.jump){openLesson(d.jump);return}

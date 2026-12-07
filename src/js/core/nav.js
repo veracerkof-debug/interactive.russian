@@ -166,11 +166,8 @@ function bookTOC(){
  const last=S.last&&LES[S.last]?S.last:null;
  const nextL=allL.find(l=>!S.done[l.id]);
  const cont=last||(nextL&&nextL.id);
- if(cont){const L=LES[cont],m=chById(L.ch);
-  h+=`<button class="bcont" style="--pc:${m.part.c}" data-ojump2="${cont}"><span class="kick">${last?'Продолжить':'Начать'}</span><span class="t">${LES[cont].t}</span><span class="s">${m.t} · урок ${L.n} из ${CHAPTERS[L.ch].lessons.length}</span><span class="go">›</span></button>`}
- const contCh=cont?LES[cont].ch:null;
- h+=`<div class="bstat"><div><b>${ready.length}</b> из ${ALLCH.length}<span>глав готово</span></div><div><b>${dn}</b> из ${allL.length}<span>уроков пройдено</span></div><div><b>${GL.length}</b><span>терминов</span></div><div><b>${ALLW.length}</b><span>слов в словарике</span></div></div>`;
- h+=`<div class="kick" style="margin-top:4px">Содержание</div><div class="tparts">`;
+  const contCh=cont?LES[cont].ch:null;
+ h+=`<div class="tparts">`;
  PARTS.forEach(p=>{
   const rN=p.ch.filter(c=>CHAPTERS[c.id]).length;
   h+=`<section class="tpart" style="--pc:${p.c}"><header><span class="pnum">${p.n}</span><span class="pt">${p.t}</span><span class="pc">${rN?`${rN} из ${p.ch.length} готово`:`${p.ch.length} глав`}</span></header><ol class="tchs">`;
@@ -178,6 +175,7 @@ function bookTOC(){
    const ch=CHAPTERS[c.id],num=`${p.n}.${i+1}`;
    if(!ch){h+=`<li class="tch soon"><button data-ch="${c.id}"><span class="cn">${num}</span><span class="cb"><span class="ct">${c.t}</span><span class="cs">${c.s}</span><span class="cstep">${stepLabel(c.id)}</span></span><span class="wait">скоро</span></button></li>`;return}
    const d=ch.lessons.filter(l=>S.done[l.id]).length,n=ch.lessons.length,fin=chTestsDone(ch),open=tocIsOpen(c.id,contCh);
+   if(CALM(c.id)){h+=`<li class="tch rdy"><button class="tchb" data-ch="${c.id}"><span class="cn">${num}</span><span class="cb"><span class="ct">${c.t}</span><span class="cstep">${stepLabel(c.id)}</span><span class="cpr">${fin?'<span class="chok">✓ завершена</span>':d?`пройдено ${d} из ${n}`:`${n} ${plural(n,'урок','урока','уроков')}`}</span></span><span class="rg">${ringSVG(d/n,p.c)}<i>${d}/${n}</i></span></button></li>`;return}
    h+=`<li class="tch rdy${open?' open':''}"><button class="tchb" data-tchap="${c.id}" aria-expanded="${open}" aria-controls="tp-${c.id}">
     <span class="cn">${num}</span><span class="cb"><span class="ct">${c.t}</span><span class="cs">${c.s}</span><span class="cstep">${stepLabel(c.id)}</span>
     <span class="cpr">${fin?'<span class="chok">✓ глава завершена</span>':d?`пройдено уроков: ${d} из ${n}`:`${n} ${plural(n,'урок','урока','уроков')}`}</span></span>
@@ -190,10 +188,6 @@ function bookTOC(){
   h+='</ol></section>';
  });
  h+='</div>';
- h+=`<div class="kick" style="margin-top:6px">Справочник</div><div class="bref">
- <button data-view="gloss">${ico('gloss',24)}<b>Глоссарий</b><span>${GL.length} терминов с определениями и ссылками на уроки</span></button>
- <button data-view="dict">${ico('dict',24)}<b>Словарик</b><span>${ALLW.length} слов: исключения, пары, трудные написания</span></button>
- <button data-view="cards">${ico('cards',24)}<b>Карточки</b><span>Повторение по интервалам</span></button></div>`;
  return h;
 }
 

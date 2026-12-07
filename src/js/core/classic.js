@@ -6,6 +6,8 @@
 // фильтры не действуют — так ученик не перепутает, что задано.
 let CLF=0;      // фильтр по уроку (0 — все)
 let CLR=null;   // показаны только эти номера (массив) — по полю номера или по ссылке
+let CLX=null;   // только комплексные (null — по умолчанию: включено в «Углублённо», выключено в обычном режиме)
+const clxOn=()=>CLX===null?!!S.adv:CLX;
 let CLU=false;  // только невыполненные
 let CLO=false;  // только особые (диктант, сочинение, изложение, работа с текстом — длинные жанры, поле e.os)
 const clKey=e=>'cl-'+CC().id+'-'+e.n;
@@ -51,7 +53,7 @@ const clBody=b=>esc(b).replace(/&lt;br\s*\/?&gt;/g,'<br>')
  .replace(/ (\d{1,2})\. (?=[а-яё«])/g,(m,d)=>/^\s*1\. /.test(b)&&/ 2\. /.test(b)?'<br>'+d+'. ':m).replace(/\(([А-ЯЁ]\. [А-ЯЁ]\. [А-ЯЁа-яё-]+, «[^»]+»)\)/g,'<span class="clsrc">$1</span>').replace(/ Пояснения: (.*)$/,'<span class="clgl"><b>Пояснения:</b> $1</span>');
 function clExHTML(c,e){
  const dn=S.done[clKey(e)];
- return `<section class="clex ${dn?'is':''}" id="cl${e.n}"><div class="clh"><span class="cln">Упражнение ${e.n}</span>${STARS(e.st)}${e.os?`<span class="clos" title="Особое упражнение: длинный жанр">особое · ${e.os}</span>`:''}${dn?'<span class="okm">✓ выполнено</span>':''}<button class="cllink" data-cllink="${e.n}" title="Скопировать ссылку на это упражнение">ссылка</button></div>
+ return `<section class="clex ${dn?'is':''}" id="cl${e.n}"><div class="clh"><span class="cln">Упражнение ${e.n}</span>${STARS(e.st)}${e.cx?'<span class="clcx" title="Комплексное: связный текст, несколько правил, в конце — своё задание">комплексное</span>':''}${e.os?`<span class="clos" title="Особое упражнение: длинный жанр">особое · ${e.os}</span>`:''}${dn?'<span class="okm">✓ выполнено</span>':''}<button class="cllink" data-cllink="${e.n}" title="Скопировать ссылку на это упражнение">ссылка</button></div>
   <p class="task">${e.task}</p>${e.obr?(S.easy?`<div class="obr"><b>Образец.</b> ${e.obr}</div>`:`<details class="bkhelp"><summary>Образец</summary><div class="body"><p>${e.obr}</p></div></details>`):''}<p class="cbody">${clBody(e.body)}</p>
   ${TEACHER&&e.key?`<details class="bkhelp tkey"><summary>Ответы (для учителя)</summary><div class="body"><p>${e.key}</p></div></details>`:''}
   <button class="pill ${dn?'done':''}" data-cldone="${e.n}">${dn?'✓ Выполнено':'Отметить: выполнено'}</button></section>`;
@@ -82,10 +84,9 @@ function classicHTML(){
  }
  let h=`<div class="bktext">${TEACHER?'<div class="bins bkey tnote"><div class="h">Версия для учителя</div><p>Ответы к упражнениям открыты. В версии для учеников ответов нет.</p></div>':''}<details class="bins btip clhow"${S.clhow?' open':''} data-clhow><summary class="h">Как работать с упражнениями</summary><p>Упражнения выполняются письменно, в тетради. Проверяет учитель; после выполнения — отметка «Выполнено».</p><p>У каждого упражнения <b>свой постоянный номер</b>. Задали, например, «упражнения 12–15» — ввести номера в поле ниже или открыть ссылку от учителя: на экране останутся только заданные упражнения.</p><p>Сложность — от одной до пяти звёзд: ${STARS(1)} по образцу, ${STARS(2)} простое применение правила, ${STARS(3)} с объяснением, ${STARS(4)} поиск ошибок и разбор, ${STARS(5)} самое сложное — с тонкостями и неочевидными случаями. Пометка <span class="clos">особое</span> — длинные жанры: диктант, сочинение, изложение, работа с текстом; на них уходит больше времени.</p></details>
  <div class="clnav">${clFindHTML()}${clMapHTML(c)}</div>
- <div class="tl">Урок</div><div class="chips">${LN.map((n,l)=>`<button class="chipc" data-clf="${l}" aria-pressed="${CLF===l}">${l?clLabel(c,l):'Все уроки'}</button>`).join('')}</div>
- <div class="tl">Сложность</div><div class="chips">${[0,1,2,3,4,5].map(s=>`<button class="chipc" data-cls="${s}" aria-pressed="${(S.cls||0)===s}">${s?'★'.repeat(s):'Любая'}</button>`).join('')}${CL.some(e=>e.os)?`<button class="chipc" data-clo aria-pressed="${CLO}">Особые</button>`:''}<button class="chipc" data-clu aria-pressed="${CLU}">Только невыполненные</button></div>
+ <div class="tl">Сложность</div><div class="chips">${[0,1,2,3,4,5].map(s=>`<button class="chipc" data-cls="${s}" aria-pressed="${(S.cls||0)===s}">${s?'★'.repeat(s):'Любая'}</button>`).join('')}${CL.some(e=>e.cx)?`<button class="chipc" data-clx aria-pressed="${clxOn()}">Комплексные</button>`:''}${CL.some(e=>e.os)?`<button class="chipc" data-clo aria-pressed="${CLO}">Особые</button>`:''}<button class="chipc" data-clu aria-pressed="${CLU}">Только невыполненные</button></div>
  <div class="prog"><span>Выполнено ${doneN} из ${CL.length}</span></div><div class="bar"><i style="width:${doneN/CL.length*100}%"></i></div>`;
- const L=CL.filter(e=>(!CLF||e.l===CLF)&&(!S.cls||e.st===S.cls)&&(!CLU||!S.done[clKey(e)])&&(!CLO||e.os));
+ const L=CL.filter(e=>(!CLF||e.l===CLF)&&(!S.cls||e.st===S.cls)&&(!CLU||!S.done[clKey(e)])&&(!CLO||e.os)&&(!clxOn()||!CL.some(x=>x.cx)||e.cx)&&!(S.easy&&e.cx));
  h+=L.length?clList(c,L,true):'<p class="note">Под этот отбор упражнений нет.</p>';
  return h+'</div>';
 }
@@ -94,8 +95,8 @@ function classicHTML(){
 function clShow(list){CLR=list.length?list:null;recentEx(CC().id,list);S.tab='classic';save();go({v:'ch',id:CC().id});setTimeout(()=>{const t=document.getElementById('clset');if(t)t.scrollIntoView({block:'start'})},30)}
 function clJump(n){ // к одному упражнению в общем списке: снять мешающие фильтры
  const c=CC(),e=c.classic.find(x=>x.n===n);if(!e)return;
- const hidden=(CLF&&e.l!==CLF)||(S.cls&&e.st!==S.cls)||(CLU&&S.done[clKey(e)])||(CLO&&!e.os);
- if(CLR||hidden||(S.tab||'theory')!=='classic'){CLR=null;CLF=0;S.cls=0;CLU=false;CLO=false;S.tab='classic';save();go({v:'ch',id:c.id},true)}
+ const hidden=(CLF&&e.l!==CLF)||(S.cls&&e.st!==S.cls)||(CLU&&S.done[clKey(e)])||(CLO&&!e.os)||(clxOn()&&c.classic.some(x=>x.cx)&&!e.cx);
+ if(CLR||hidden||(S.tab||'theory')!=='classic'){CLR=null;CLF=0;S.cls=0;CLU=false;CLO=false;CLX=false;S.tab='classic';save();go({v:'ch',id:c.id},true)}
  setTimeout(()=>{const el=document.getElementById('cl'+n);if(!el)return;el.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});el.classList.add('clhl');setTimeout(()=>el.classList.remove('clhl'),1600)},40);
 }
 function clCopy(text){

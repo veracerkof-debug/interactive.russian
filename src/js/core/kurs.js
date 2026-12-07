@@ -56,7 +56,7 @@ function kListHTML(){
 // ---- упражнение в тетрадь прямо в уроке: условие, материал, образец, отметка «сделано» (ответов нет) ----
 function kExHTML(c,e){
  const dn=S.done['cl-'+c.id+'-'+e.n];
- return `<details class="kexd"><summary><span class="exn${dn?' dn':''}">${dn?'✓':e.n}</span><span class="t">${e.task}</span><span class="stars" aria-label="Сложность ${e.st} из 5">${'★'.repeat(e.st)}</span></summary>
+ return `<details class="kexd"><summary><span class="exn${dn?' dn':''}">${dn?'✓':e.n}</span><span class="t">${e.cx?'<b class="clcx">комплексное</b> ':''}${e.task}</span><span class="stars" aria-label="Сложность ${e.st} из 5">${'★'.repeat(e.st)}</span></summary>
  <div class="exb">${e.body?`<div class="body">${clBody(e.body)}</div>`:''}${e.obr?`<p class="obr"><b>Образец.</b> ${e.obr}</p>`:''}<button class="kdone" data-cldone="${e.n}">${dn?'Снять отметку':'Отметить: сделано'}</button></div></details>`;
 }
 // ---- экран урока ----

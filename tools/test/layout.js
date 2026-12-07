@@ -25,7 +25,7 @@ const SEED=()=>{const C=window.__T.CHAPTERS,day=Math.floor(Date.now()/864e5),p=n
   for(const r0 of routes){const opt=r0[0]==='?',r=opt?'ch-'+r0.slice(1):r0;const [h,tab]=r.split('|');
    await p.goto('file://'+TMP+'#'+h);
    if(opt&&!(await p.$(`[data-tab="${tab}"]`)))continue; // главы нет в сборке или вкладки ещё нет
-   if(tab){await p.click(`[data-tab="${tab}"]`);if(tab==='train'){const g=await p.$('[data-trgo]');if(g){await g.click()}}}
+   if(tab){await p.click(`[data-tab="${tab}"]`);if(tab==='train'){const g=await p.$('[data-trgo]:not([disabled])');if(g){await g.click()}}}
    await p.evaluate(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('.tpanel[hidden]').forEach(x=>x.hidden=false)}); // все главы оглавления раскрыты
    await p.waitForTimeout(30);
    const res=await measure();
@@ -47,7 +47,7 @@ const SEED=()=>{const C=window.__T.CHAPTERS,day=Math.floor(Date.now()/864e5),p=n
  async function measure(){return P.evaluate(()=>{const out=[];const vw=document.documentElement.clientWidth;
     const scrollable=el=>{for(let e=el;e;e=e.parentElement){const o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return true}return false};
     if(document.documentElement.scrollWidth>vw+1)out.push('page scrollWidth '+document.documentElement.scrollWidth);
-    document.querySelectorAll('#app *').forEach(el=>{if(el.closest('.abc,.bklnav'))return;const r=el.getBoundingClientRect();if(!r.width)return;
+    document.querySelectorAll('#app *').forEach(el=>{if(el.closest(".abc,.bklnav"))return;const r=el.getBoundingClientRect();if(!r.width)return;
      const par=el.parentElement.closest('.wsec,.bins,.bklex,.tpart,.gterm,.sheet,.card,.lab,.dlist,.study,.bhero,.clex,.bkles,.mec,.mebox,.hmbox,.hmlist,.hmbook,.hmcont,.hmrow,.merow');
      if(scrollable(el))return;
      if(r.right>vw+1)out.push('viewport: '+el.tagName+'.'+el.className+' «'+(el.textContent||'').trim().slice(0,30)+'» '+Math.round(r.right));

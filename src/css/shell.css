@@ -78,3 +78,17 @@ input,textarea,[contenteditable],.selectable{-webkit-user-select:text;user-selec
 .lphint{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13.5px;line-height:1.35;color:var(--l2);background:var(--fill);border-radius:12px;padding:8px 8px 8px 12px;margin:2px 0 6px}
 .lphint button{all:unset;cursor:pointer;flex:0 0 auto;font-weight:600;color:var(--tint-text);padding:6px 10px;border-radius:10px;background:var(--cell);min-height:32px;display:inline-flex;align-items:center}
 .lphint button:focus-visible{outline:2px solid var(--tint)}
+
+/* панель урока: один урок во всех вкладках главы (теория · тренажёр · упражнения · тесты) */
+.lbar{display:flex;gap:8px;align-items:stretch;margin:2px 0 12px}
+.lbar button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:1px solid var(--sep);background:var(--cell);font-weight:600}
+.lbar button:focus-visible{outline:2px solid var(--tint)}
+.lbar button:disabled{opacity:.35;cursor:default}
+.lbar>button:not(.lsel):not(.lall){flex:0 0 48px;font-size:22px}
+.lbar .lsel{flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;padding:6px 14px;gap:1px;text-align:left}
+.lbar .lk{font-size:11.5px;color:var(--l2);text-transform:uppercase;letter-spacing:.05em}
+.lbar .lt{font-size:15px;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbar .lall{flex:0 0 auto;padding:0 12px;font-size:13.5px;color:var(--tint-text)}
+@media (max-width:480px){.lbar{flex-wrap:wrap}.lbar .lall{flex:1 0 100%;min-height:38px}}
+@media print{.lbar{display:none}}
+.clcx{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--on-tint);background:var(--tint);border-radius:999px;padding:2px 9px}

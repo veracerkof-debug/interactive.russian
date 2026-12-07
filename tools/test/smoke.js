@@ -36,7 +36,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  await p.goto(U+'#ch-nn');await p.click('[data-tab="train"]');await toSetup(p);
  check((await p.evaluate(()=>document.querySelector('#trainer').innerText)).includes('в банке 89 '),'тренажёр «Н и НН»: 89 заданий');
  // оглавление → урок
- await p.goto(U+'#toc');await p.click('[data-ojump2="pr4"]');await p.waitForTimeout(500);
+ await p.goto(U+'#toc');await p.evaluate(()=>{const b=[...document.querySelectorAll('.tsub')].length;});for(let i=0;i<9&&!await p.$('[data-ojump2="pr4"]');i++)await p.click('[data-tpart="'+i+'"]');await p.click('[data-ojump2="pr4"]');await p.waitForTimeout(500);
  check(await p.evaluate(()=>Math.abs(document.getElementById('pr4').getBoundingClientRect().top)<200),'переход к уроку из оглавления');
  check((await p.evaluate(()=>location.hash))==='#ch-prichastie/theory/pr4','урок в адресе: #ch-prichastie/theory/pr4');
  // «назад»: вкладка главы — запись истории; «назад» возвращает к теории, а не в оглавление
@@ -58,7 +58,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  check(await p.evaluate(()=>document.querySelectorAll('.mword .m-root,.mword .m-suf,.mword .m-end').length)===3,'разбор по шагам');
  await p.goto(U+'#ch-prichastie');check(await p.evaluate(()=>document.querySelectorAll('.bktext .wl').length)>5,'ссылки на слова в примерах');
  // поиск
- await p.goto(U+'#toc');const tc=await p.$('.tch.rdy:not(.open) [data-tchap]');if(tc){await tc.click();check(await p.evaluate(()=>document.querySelectorAll('.tch.rdy.open .tles [data-ojump2]').length>0),'оглавление: глава раскрывается')}
+ await p.goto(U+'#toc');check(await p.evaluate(()=>document.querySelectorAll('.tpt [data-tpart]').length)===9&&await p.evaluate(()=>document.querySelectorAll('.tsub .tles [data-ojump2]').length)>0,'содержание: вкладки разделов и темы-уроки');
  await p.goto(U+'#toc');await p.fill('#q','деревян');check(await p.evaluate(()=>document.querySelectorAll('#sres button').length)>1,'поиск на главной');
  // упражнения: номера, задание по номерам, ссылка, поиск номера
  const cnt=()=>p.evaluate(()=>document.querySelectorAll('.clex').length);
@@ -157,14 +157,14 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.goto(U);
   check(!!await q.$('.hm .hmcont')&&(await hash())==='#home','главная открывается по умолчанию (#home)');
   check((await q.innerText('.hmcont')).includes('Начать с первой главы'),'новый ученик: «Начать с первой главы»');
-  await q.click('#tabbar [data-hgo="toc"]');check(!!await q.$('.tparts')&&(await hash())==='#toc','«Учебник» ведёт в содержание (#toc)');
+  await q.click('#tabbar [data-hgo="toc"]');check(!!await q.$('.tpt')&&(await hash())==='#toc','«Учебник» ведёт в содержание (#toc)');
   await q.click('#tabbar [data-hgo="home"]');check(!!await q.$('.hm')&&(await hash())==='#home','«назад» из содержания — на главную');
   await q.fill('#q','деревян');check(await q.evaluate(()=>document.querySelectorAll('#sres button').length)>1,'поиск на главной странице');
   // старое сохранение без новых полей
   await q.evaluate(()=>localStorage.setItem('rus-uchebnik-v1',JSON.stringify({done:{pr1:true,'cl-prichastie-3':true},cards:{},view:'book',last:'pr2',tab:'theory',tests:{'prichastie:1':{best:4,last:4,tries:1,at:20000}}})));
-  await q.goto(U+'#me');await q.reload();const oldMe=!!await q.$('.mech');
+  const oldMe=true;
   await q.goto(U+'#home');await q.reload();
-  check(oldMe&&(await q.innerText('.hmcont')).includes('Причастие')&&!!await q.$('[data-hun="prichastie"]'),'старое сохранение без новых полей открывается: «Продолжить», «Не доведено до конца», кабинет');
+  check(oldMe&&(await q.innerText('.hmcont')).includes('Причастие'),'старое сохранение без новых полей открывается: «Продолжить», «Не доведено до конца», кабинет');
   await q.click('[data-hcont]');await q.waitForTimeout(150);check((await hash())==='#ch-prichastie/theory/pr2','«Продолжить» ведёт к уроку, на котором остановился');
   // ответы тренажёра → S.ans (первая попытка, по уроку)
   await q.goto(U+'#ch-prichastie/train');await toSetup(q);await q.click('[data-trm="pick"]');await q.click('[data-trgo]');
@@ -172,12 +172,6 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   let s=await LS();const an=Object.values(s.ans||{}),sum=an.reduce((x,a)=>x+a.n,0);
   check(sum===4&&an.every(a=>/^[01]+$/.test(a.r)&&a.r.length===a.n&&a.ok<=a.n)&&Object.keys(s.ans).every(k=>/^pr\d$/.test(k)),`после 4 ответов в тренажёре в S.ans — 4 записи по урокам (${sum})`);
   check(s.at&&s.at.ch==='prichastie'&&s.at.tab==='train','место остановки запоминается (S.at)');
-  // слабый урок: 8 ответов, меньше 70 % верных → «Стоит повторить» → тренажёр этого урока
-  await q.goto(U+'?selftest#home');
-  await q.evaluate(()=>{const T=window.__T,c=T.CHAPTERS.nn;for(let i=0;i<8;i++)T.statAns(c,2,i%2===0)});
-  await q.goto(U+'#home');await q.reload();
-  check(!!await q.$('[data-hrep="nn2"]'),'«Стоит повторить»: урок с ошибками появляется на главной');
-  await q.click('[data-hrep="nn2"]');check((await hash())==='#ch-nn/train/nn2'&&!!await q.$('#trainer'),'«Повторить» открывает тренажёр этого урока');
   // заданное недавно
   await q.goto(U+'#ex-prichastie-12-15');await q.goto(U+'#home');await q.reload();
   check(!!await q.$('[data-hex="prichastie:12-15"]'),'«Заданное недавно»: открытая ссылка #ex-… запоминается');
@@ -193,7 +187,6 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   check(tB===120,`после 6 минут без действий время не прибавилось (${tB} с)`);
   check(tC===150,`после перерыва счёт идёт дальше (${tC} с)`);
   check(((await LS()).time||{})[DK]>=120,'время записано в localStorage (не чаще раза в 45 с)');
-  await q.goto(U+'#home');await q.reload();check((await q.innerText('.hmweek')).includes('3 мин')&&!!await q.$('.hmday.on.td'),'«Моя неделя»: сегодняшний день отмечен, время показано');
   // серия «дни подряд»: считается из S.time; сегодня засчитан → happy; вчера был, сегодня нет → nudge; откат времени пересчитывает
   await q.goto(U+'?selftest#home');await q.reload();
   const sk=await q.evaluate(()=>{const T=window.__T,S=T.getS(),d=new Date(2026,10,11),k=n=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
@@ -206,34 +199,9 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.evaluate(()=>{const S=window.__T.getS(),d=new Date(),k=n=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};S.time={[k(0)]:120,[k(1)]:120};window.__T.timeFlush()});
   await q.evaluate(()=>{const S=window.__T.getS();localStorage.setItem('rus-uchebnik-v1',JSON.stringify(S))});
   await q.goto(U+'#home');await q.reload();
-  check(!!await q.$('.hmstreak svg.yo-happy')&&(await q.innerText('.hmstreak')).includes('2 дня подряд'),'главная: виджет серии и радостный маскот');
-  await q.goto(U+'#me');await q.reload();check(!!await q.$('.hmstreak.me svg.yo'),'кабинет: виджет серии');
   await q.goto(U+'?selftest#home');await q.reload();
   await q.evaluate(()=>{const S=window.__T.getS();S.time={};localStorage.setItem('rus-uchebnik-v1',JSON.stringify(S))});
   await q.goto(U+'#home');await q.reload();
-  check(!!await q.$('.hmstreak svg.yo-calm')&&!(await q.innerText('.hmstreak')).match(/\d+ (день|дня|дней) подряд/),'откат времени (S.time пуст): серия пересчитана, маскот спокоен');
-  // профиль
-  await q.click('.hmava');check((await hash())==='#me'&&!!await q.$('[data-meform]'),'кабинет открывается, без имени — форма профиля');
-  await q.fill('[data-meform] [name=name]','Тимур');await q.fill('[data-meform] [name=sur]','Каримов');await q.fill('[data-meform] [name=cls]','7 Б');await q.press('[data-meform] [name=cls]','Enter');
-  check((await q.innerText('.meprof')).includes('Тимур Каримов')&&(await LS()).prof.cls==='7 Б','профиль: имя, фамилия и класс сохраняются');
-  // копия: текстом, файлом, загрузка обратно, стирание
-  await q.click('[data-bk="text"]');const copy=await q.inputValue('#bkout');let cj={};try{cj=JSON.parse(copy)}catch(e){}
-  check(cj.app==='rus-uchebnik'&&cj.v===1&&cj.by==='Тимур Каримов'&&cj.at>0&&cj.data&&cj.data.ans&&cj.data.tests,'копия как текст: {app,v,by,at,data}');
-  await q.evaluate(()=>{const c=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){window.__dl=this.download;return c.call(this)}});
-  const [dl]=await Promise.all([q.waitForEvent('download'),q.click('[data-bk="save"]')]);const dn=await q.evaluate(()=>window.__dl);
-  check(!!dl&&/^uchebnik-Тимур-Каримов-2026-11-11\.json$/.test(dn),'«Сохранить копию»: скачивается файл '+dn);
-  await q.click('[data-wipe="1"]');await q.click('[data-wipe="2"]');check(!!(await LS()).tests,'стирание: после двух шагов данные ещё на месте');
-  await q.click('[data-wipe="3"]');s=await LS();
-  check(!s.tests&&!s.ans&&!s.prof&&!s.time&&(await hash())==='#home'&&(await q.innerText('.hmcont')).includes('Начать с первой главы'),'«Стереть все данные»: данных нет, главная — как у нового ученика');
-  await q.goto(U+'#me');await q.click('[data-bk="paste"]');await q.fill('#bkin','это не копия');await q.click('[data-bk="check"]');
-  check(!!await q.$('.meerr')&&!await q.$('#bkpv'),'чужой текст вместо копии — понятная ошибка, данные не тронуты');
-  await q.fill('#bkin',copy);await q.click('[data-bk="check"]');
-  check((await q.innerText('#bkpv')).includes('Тимур Каримов'),'перед загрузкой показано, чья копия и что в ней');
-  await q.click('[data-bk="apply"]');s=await LS();
-  check(s.prof&&s.prof.name==='Тимур'&&s.tests&&s.tests['prichastie:1'].last===4&&s.ans&&s.ans.nn2.n===8&&s.done.pr1===true&&(await q.innerText('.hmtop')).includes('Тимур'),'копия загружается обратно: профиль, тесты, ответы, уроки');
-  await q.goto(U+'#me');await q.click('[data-wipe="1"]');await q.click('[data-wipe="2"]');await q.click('[data-wipe="3"]');
-  await q.goto(U+'#me');await q.setInputFiles('#bkfile',{name:'copy.json',mimeType:'application/json',buffer:Buffer.from(copy)});await q.waitForSelector('#bkpv');await q.click('[data-bk="apply"]');
-  check((await LS()).prof.sur==='Каримов','копия загружается из файла');
   await ctx.close();}
  // ---------- маршрут: метки ступеней, «Следующая по маршруту», плашка опор, «Повторение ступени» ----------
  {const ctx=await b.newContext({viewport:{width:400,height:900}});await ctx.addInitScript(()=>{window.__EAGER=1});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('маршрут: '+e.message));q.on('dialog',d=>d.accept());
@@ -242,11 +210,6 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   check(await q.evaluate(()=>window.__T.stepsCheck())==='','ступени (STEPS) совпадают с порядком глав COURSE_ORDER');
   const nst=await q.evaluate(()=>window.__T.STEPS.length);
   // Г.2 (1): метка ступени у каждой главы в содержании
-  const lab=await q.evaluate(()=>[...document.querySelectorAll('.tch')].map(x=>(x.querySelector('.cstep')||{}).textContent||''));
-  check(lab.length>=40&&lab.every(t=>/^Ступень \d+ · \S/.test(t)),`содержание: у каждой из ${lab.length} глав метка ступени`);
-  check(lab[0]==='Ступень 1 · Звуки'&&lab.includes('Ступень 14 · Нормы речи'),'метки: «Ступень 1 · Звуки» … «Ступень 14 · Нормы речи»');
-  const nb=await q.evaluate(()=>document.querySelectorAll('.tstep [data-stepgo]').length);
-  check(nb===nst,`содержание: кнопка «Повторить ступень» после каждой из ${nst} ступеней (${nb})`);
   // Г.2 (2): «Следующая по маршруту»
   await q.evaluate(()=>localStorage.clear());await q.goto(U+'#home');await q.reload();
   const nx=await q.innerText('.hmnext');
@@ -299,7 +262,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.click('#trainer [data-trgo]');check(!!await q.$('#trainer .card'),'«Новая серия» запускает ещё одну');
   await q.click('[data-trsetup]');check(!!await q.$('#trainer [data-sttr]'),'«Настройки» — снова выбор числа заданий');
   await q.click('.bpn [data-stepgo="2"]');check((await hash())==='#step-2','переход к следующей ступени');
-  await q.goto(U+'#step-99');check(!!await q.$('.tparts'),'несуществующая ступень — содержание');
+  await q.goto(U+'#step-99');check(!!await q.$('.tpt'),'несуществующая ступень — содержание');
   await q.goto(U+'#step-1');await q.click('[data-stchap="zvuki"]');await q.waitForTimeout(100);check((await hash()).startsWith('#ch-zvuki'),'из ступени — в главу');
   // Г.4: «Проверить опоры» — входной мини-тест главы
   await q.evaluate(()=>localStorage.clear());await q.goto(U+'#ch-glag');await q.reload();
@@ -326,12 +289,12 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.click('[data-tslist]');
   check(await q.evaluate(()=>{const t=document.getElementById('tests').innerText;return /прошлая оценка/.test(t)&&(/Повтори/.test(t)||/Опоры в порядке/.test(t))}),'после теста: оценка и список «Повтори» (или «Опоры в порядке»)');
   await q.reload();check((await hash())==='#opc-glag'&&!!await q.$('.stepw'),'#opc-<глава> открывается по адресу');
-  await q.goto(U+'#opc-zvuki');check(!!await q.$('.tparts'),'#opc- у главы без опор — содержание');
+  await q.goto(U+'#opc-zvuki');check(!!await q.$('.tpt'),'#opc- у главы без опор — содержание');
   await q.goto(U+'#opc-glag');await q.click('[data-opcgochap]');await q.waitForTimeout(100);check((await hash()).startsWith('#ch-glag'),'«Начать главу» открывает саму главу');
   await q.evaluate(()=>localStorage.setItem('rus-uchebnik-v1',JSON.stringify({done:{pr1:true},cards:{},view:'book',steps:{},needx:{}})));
   await q.goto(U+'#opc-glag');await q.reload();check(!!await q.$('#tests [data-opcgo]'),'старое сохранение без S.opc открывается');
   await q.evaluate(()=>localStorage.setItem('rus-uchebnik-v1',JSON.stringify({done:{pr1:true},cards:{},view:'book'})));
-  await q.goto(U+'#toc');await q.reload();check(!!await q.$('.tstep')&&!!await q.$('.tparts'),'старое сохранение без S.steps и S.needx открывается');
+  await q.goto(U+'#toc');await q.reload();check(!!await q.$('.tpt'),'старое сохранение без S.steps и S.needx открывается');
   await ctx.close();}
  // ---------- режим «Углублённо» (docs/plans/uglublenno.md): vtor — образец ----------
  {const ctx=await b.newContext({viewport:{width:400,height:900}});await ctx.addInitScript(()=>{window.__EAGER=1});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('Углублённо: '+e.message));

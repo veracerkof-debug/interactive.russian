@@ -11,7 +11,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  await q.goto(U+'#home');await q.reload();
  check((await q.title())==='Интерактивный курсъ','заголовок: «Интерактивный курсъ»');
  check(!!await q.$('.hmcont[data-kgo]')&&(await q.innerText('.hmcont')).includes('урок 1 из'),'главная: одна кнопка «Начать» с номером урока');
- check((await q.$$('#tabbar button')).length===4&&(await q.innerText('#tabbar')).includes('Уроки')&&(await q.innerText('#tabbar')).includes('Словарь'),'панель: Курс · Уроки · Словарь · Я');
+ check((await q.$$('#tabbar button')).length===3&&(await q.innerText('#tabbar')).includes('Уроки')&&(await q.innerText('#tabbar')).includes('Словарь'),'панель: Курс · Уроки · Словарь');
  check((await q.innerText('.hbrand')).includes('курс')&&!!await q.$('.hmother'),'шапка: «Интерактивный курс», ссылка на «Интерактивный русский»');
  await q.click('.hmcont[data-kgo]');await q.waitForTimeout(150);
  check((await hash()).startsWith('#k-')&&!!await q.$('.kph')&&!!await q.$('.bktext .bkles.on'),'«Начать» открывает урок: шаги и теория');
@@ -44,7 +44,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  await ctx.close();
  for(const W of [360,768,1280]){
   const p=await b.newPage({viewport:{width:W,height:900}});await p.addInitScript(()=>{window.__EAGER=1});p.on('pageerror',e=>errs.push(W+' '+e.message));
-  for(const h of ['home','klist','k-zv1','k-zv1/train','k-zv1/check','me','dict']){
+  for(const h of ['home','klist','k-zv1','k-zv1/train','k-zv1/check','dict']){
    await p.goto(U+'#'+h);await p.reload();await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));await p.waitForTimeout(40);
    const r=await p.evaluate(()=>{const vw=document.documentElement.clientWidth;const out=[];if(document.documentElement.scrollWidth>vw+1)out.push('page '+document.documentElement.scrollWidth);
     document.querySelectorAll('#app *').forEach(el=>{for(let e=el;e;e=e.parentElement){const o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return}const x=el.getBoundingClientRect();if(x.width&&x.right>vw+1)out.push(el.tagName+'.'+el.className+' '+Math.round(x.right))});return [...new Set(out)].slice(0,4)});

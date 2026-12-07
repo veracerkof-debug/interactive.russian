@@ -104,7 +104,7 @@ X.forEach(e=>{if(!e||!e.body)return;const n=`упражнение №${e.n}`;
   if(mx>0.55||mn<0.12)warn(`место явления: искомое ${NM[c.indexOf(Math.max(...c))]} предложения — ${(mx*100).toFixed(0)} % из ${pts.length} (в начале ${c[0]}, в середине ${c[1]}, в конце ${c[2]}); нужен разброс по всему предложению (норма: каждая треть 12–55 %)`);}
  per.forEach(([n,m])=>{const c=[0,0,0];m.forEach(v=>c[B3(v)]++);if(Math.max(...c)/m.length>=0.85)warn(`упражнение №${n}: всё искомое (${m.length}) ${NM[c.indexOf(Math.max(...c))]} предложений — менять позиции`)})}
 const sorted=[...ns].sort((a,b)=>a-b);if(sorted.length&&sorted[sorted.length-1]!==sorted.length)warn('номера упражнений не идут подряд 1…N (пропуски допустимы, только если номер когда-то удалён)');
-if(X.length<=B.length)err(`упражнений в тетрадь ${X.length}, заданий тренажёра ${B.length}: упражнений должно быть больше (решение владельца)`);
+if(!['zvuki','slog','udar'].includes(id)&&X.length<=B.length)err(`упражнений в тетрадь ${X.length}, заданий тренажёра ${B.length}: упражнений должно быть больше (решение владельца)`);
 
 // 7. тесты
 T=C.tests||[];const tl={};

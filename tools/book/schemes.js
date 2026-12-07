@@ -107,12 +107,28 @@ function short(x) {
 const spread = (a, n) => a.length <= n ? a : Array.from({ length: n }, (_, i) => a[Math.floor(i * a.length / n)]);
 
 function fallbackFor(title, items) {
-  const rows = items.map(it => [it.w, it.steps.map((s, i) => (i + 1) + ') ' + s.q + ' — ' + s.answer).join('\n'), it.why || '']);
+  // ячейка длиннее ~450 знаков не помещается на слайд: лишние шаги в запасной таблице опускаются
+  const cellOf = it => { let o = ''; it.steps.forEach((s, i) => { const t = (i + 1) + ') ' + s.q + ' — ' + s.answer; if ((o + '\n' + t).length <= 430) o += (o ? '\n' : '') + t; }); return o || (it.steps[0].q + ' — ' + it.steps[0].answer).slice(0, 430); };
+  const wOf = w => w.length <= 430 ? w : esc(cut(plainOf(w), 430));
+  const rows = items.map(it => [wOf(it.w), cellOf(it), it.why || '']);
   return [{ type: 'table', head: ['Пример', 'Вопрос — ответ', 'Пояснение'], rows, caption: title }];
 }
 
+// Другие «выбери верное» схемы: данные не в *_STEP, а в собственных константах -> единый вид { t, items }
+const DRILLS = {
+  // PZ_Q: {w, o, a, why} с общим вопросом q (произношение)
+  pznorm: pzq('pznorm'), pzcomb: pzq('pzcomb'), pzcht: pzq('pzcht'),
+  // PZ_BINS: [слово, столбик, пояснение, ответ на предварительный вопрос]
+  pzchn: pzbin('pzchn'), pzte: pzbin('pzte'),
+};
+function pzq(n) { return C => { const D = C.PZ_Q && C.PZ_Q[n]; return D && { t: D.t, items: D.items.map(x => ({ w: x.w, why: x.why, steps: [{ q: D.q, o: x.o, a: x.a }] })) }; }; }
+function pzbin(n) { return C => { const D = C.PZ_BINS && C.PZ_BINS[n]; if (!D) return null;
+  return { t: D.t, items: D.items.map(x => ({ w: x[0], why: x[2], steps: (D.pre && x[3] ? [{ q: D.pre.q, o: D.pre.o, a: x[3] }] : []).concat([{ q: 'Как произносится?', o: D.cats, a: x[1] }]) })) }; }; }
+
 function drillOf(name) {
-  const S = stepSource(name); if (!S) return null;
+  let S = stepSource(name);
+  if (!S && DRILLS[name]) { const f = find(name); S = f && DRILLS[name](f.consts); }
+  if (!S) return null;
   const good = S.items.map(drillItem).filter(Boolean);
   if (!good.length) return null;
   const items = spread(good, LIM.items);
@@ -136,6 +152,72 @@ const TABLES = {
       note: 'Окончание показывает спряжение: I — -ешь, -ет, -ем, -ете, -ут/-ют; II — -ишь, -ит, -им, -ите, -ат/-ят.' };
   },
 };
+
+// Общий шаблон «слово — формы по строкам»: variants задают {w, d, head, rows}
+const L1 = { id: 'endings', label: 'Окончания', kind: 'highlight', level: 1, default: false };
+Object.assign(TABLES, {
+  // «Сколько причастий у глагола»: действительные/страдательные × настоящее/прошедшее
+  matrix(C) {
+    const M = C.MATRIX; if (!M) return null;
+    return { title: 'Сколько причастий у глагола', reveal: 'rows',
+      variants: Object.entries(M).map(([v, [vid, per, f]], i) => {
+        const why = k => { if (f[k] === '—') return 'не употребляется'; const pres = k === 0 || k === 2, pas = k >= 2; if (pres && vid === 'сов.') return 'нет: сов. вид'; if (pas && per === 'неперех.') return 'нет: неперех.'; return 'нет'; };
+        const c = k => f[k] && f[k] !== '—' ? esc(f[k]) : esc(why(k));
+        return { id: 'v' + (i + 1), label: v, d: (vid === 'сов.' ? 'совершенный' : 'несовершенный') + ' вид, ' + (per === 'перех.' ? 'переходный' : 'непереходный'),
+          head: ['', 'Настоящее', 'Прошедшее'], rows: [['Действит.', c(0), c(1)], ['Страдат.', c(2), c(3)]] };
+      }),
+      note: 'Настоящее время — только у несовершенного вида. Страдательные причастия — только у переходных глаголов.' };
+  },
+  // Склонение полных причастий: падеж × род/число; окончание — слой
+  decl(C) {
+    const D = C.DECL, K = C.CASES; if (!D || !K) return null;
+    return { title: 'Склонение причастий', reveal: 'rows', layers: [L1],
+      variants: Object.entries(D).map(([w, a], i) => ({ id: 'v' + (i + 1), label: w,
+        head: ['Падеж', 'м. р.', 'ж. р.', 'ср. р.', 'мн. ч.'],
+        rows: K.map((k, r) => [esc(k), ...[1, 2, 3, 4].map(j => esc(a[0]) + '{m|' + esc(a[j][r]) + '}')]), d: a[5] ? 'краткие формы: ' + a[5] : '' })),
+      note: 'Причастие склоняется как прилагательное: окончания зависят от рода, числа и падежа.' };
+  },
+  // Конструктор причастия: основа + суффикс + окончание
+  build(C) {
+    const B = C.BUILD, N = C.FNAMES; if (!B || !N) return null;
+    return { title: 'Конструктор причастия', reveal: 'rows',
+      layers: [{ id: 'suf', label: 'Суффикс', kind: 'highlight', level: 1, default: false }, { id: 'end', label: 'Окончание', kind: 'highlight', level: 2, default: false }],
+      variants: Object.entries(B).map(([v, o], i) => ({ id: 'v' + (i + 1), label: v, head: ['Причастие', 'Форма', 'Образуется от'],
+        rows: N.map((n, k) => { const f = o.f[k]; return f ? [esc(n), esc(f[1].split(' / ').pop()) + '{m|' + esc(f[2]) + '}{m2|' + esc(f[3]) + '}', esc(o[f[0]][0])] : [esc(n), 'нет', '—']; }),
+        d: '' })),
+      note: 'Основа + суффикс + окончание; от формы «они …» или от неопределённой формы.' };
+  },
+  // Склонение существительных: падеж × форма слова
+  sutable(C) {
+    const T = C.SU_TBL, Q = C.SU_TQ; if (!T || !Q) return null;
+    return { title: 'Склонение существительных', reveal: 'rows', layers: [L1],
+      variants: T.map((x, i) => ({ id: 'v' + (i + 1), label: x.w, d: x.d, head: ['Вопрос', 'Форма'],
+        rows: Q.map((q, k) => [esc(q), esc(x.f[k]) + '{m|' + esc(x.e[k]) + '}']) })),
+      note: 'Падежные окончания — слой «Окончания». Склонение определяется по начальной форме.' };
+  },
+  // Звуковая лента: буква — звук (гласные и мягкие согласные — слои)
+  zvtape(C) {
+    const W = C.ZV_W, T = C.ZV_TAPE; if (!W || !T) return null;
+    const V = new Set(['а', 'о', 'у', 'э', 'и', 'ы']);
+    const snd = x => { const st = x.includes('¤'); const b = x.replace('¤', ''); const t = '[' + b + (st ? '́' : '') + ']'; return V.has(b) ? '{m|' + esc(t) + '}' : /'$/.test(b) ? '{m2|' + esc(t) + '}' : esc(t); };
+    const out = [];
+    for (const w of T) { if (!W[w]) continue; const rows = W[w].split('|').map(p => { const [l, ss] = p.split(':'); const sounds = (ss || '').trim() ? ss.trim().split(' ').map(snd).join(' ') : 'нет звука'; return [esc(l), sounds]; }); out.push({ id: 'w' + (out.length + 1), label: w, head: ['Буква', 'Звук'], rows, d: '' }); }
+    return { title: 'Звуковая лента', reveal: 'rows',
+      layers: [{ id: 'vow', label: 'Гласные', kind: 'highlight', level: 1, default: false }, { id: 'soft', label: 'Мягкие согласные', kind: 'highlight', level: 2, default: false }],
+      variants: out.slice(0, 12), note: 'Букв и звуков может быть разное число: е, ё, ю, я после гласных дают два звука, ь и ъ звука не дают.' };
+  },
+  // Разбор слова по составу: часть — морфема
+  scrazbor(C) {
+    const T = C.SC_RAZ_T, N = C.SC_NAME; if (!T || !N) return null;
+    const lay = k => k === 'к' ? 'm' : k === 'о' ? 'm2' : 'm3';
+    const show = x => x.k === 'п' ? x.t + '-' : x.k === 'с' ? '-' + x.t + '-' : x.k === 'ф' ? '-' + x.t + '*' : x.k === 'о' ? '-' + x.t : x.k === 'г' ? '-' + x.t + '-' : x.k === 'х' ? '-' + x.t : x.t;
+    return { title: 'Разбор слова по составу', reveal: 'rows',
+      layers: [{ id: 'root', label: 'Корень', kind: 'highlight', level: 1, default: false }, { id: 'end', label: 'Окончание', kind: 'highlight', level: 2, default: false }, { id: 'aff', label: 'Приставки и суффиксы', kind: 'highlight', level: 3, default: false }],
+      variants: T.slice(0, 12).map((t, i) => ({ id: 'w' + (i + 1), label: t.map(x => x.t === 'ø' ? '' : x.t).join(''), head: ['Часть слова', 'Морфема'],
+        rows: t.slice(0, 10).map(x => [esc(N[x.k]), '{' + lay(x.k) + '|' + esc(show(x)) + '}']) })),
+      note: 'Корень, окончание, приставки и суффиксы включаются по слоям.' };
+  },
+});
 
 function checkScheme(sc) {
   for (const v of sc.variants) {

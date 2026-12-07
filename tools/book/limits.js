@@ -114,22 +114,25 @@ function normBlock(b) {
 function normalize(list) { return list.flatMap(normBlock); }
 
 // ——— разрывы слайдов ———
+// Мерка — строки слайда 16:9 (BL ≈ 900 знаков, предел ТЗ). `break` ставится там, где новая мысль всё равно не влезла бы на этот слайд
+// (бесплатно), либо перед подзаголовком/шагами/схемой, когда слайд уже заполнен больше чем наполовину (ТЗ п. 3: перед h2 и steps).
+const BL = 18, HALF_H = 0.75;
 function addBreaks(list) {
-  const out = []; let acc = 0;
-  const brk = () => { if (out.length && out[out.length - 1].type !== 'break') out.push({ type: 'break' }); acc = 0; };
+  const out = []; let used = 0;
+  const brk = () => { if (out.length && out[out.length - 1].type !== 'break') out.push({ type: 'break' }); used = 0; };
   for (let i = 0; i < list.length; i++) {
-    const b = list[i], w = weight(b), prev = out[out.length - 1];
+    const b = list[i], h = linesOf(b, 56), prev = out[out.length - 1];
     if (b.type === 'break') { brk(); continue; }
     const afterHeading = prev && prev.type === 'heading';
     const own = b.type === 'scheme' || b.type === 'drill';
-    if (!afterHeading && acc > 0) {
-      if (own || b.type === 'steps') brk();                                              // схема и шаги — со своей страницы
-      else if (b.type === 'heading' && (acc >= +(process.env.HB||500) || b.level === 1)) brk();            // новая мысль под подзаголовком
-      else if (acc >= +(process.env.SB||400) && acc + w > +(process.env.SW||850)) brk();                  // набралось — дальше на новый слайд
+    if (used > 0 && !afterHeading) {
+      const need = b.type === 'heading' && list[i + 1] ? h + Math.min(linesOf(list[i + 1], 56), 6) : h;
+      if (own || b.type === 'steps') brk();
+      else if (b.type === 'heading' && (used >= BL * HALF_H || used + need > BL || b.level === 1)) brk();
+      else if (b.type !== 'paragraph' && h <= BL && used + h > BL) brk();               // целый блок не влезает — на новый слайд
     }
-    out.push(b); acc += w;
-    if (own) brk();
-    else if (acc > LIM.slide && b.type !== 'heading') { /* один большой блок: делит программа */ }
+    out.push(b); used += h;
+    if (own) brk(); else if (used > BL) used = used % BL;
   }
   while (out.length && out[out.length - 1].type === 'break') out.pop();
   return out;

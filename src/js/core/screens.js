@@ -54,7 +54,7 @@ function fromHash(){const h=location.hash.slice(1);
   if(CALM(id)&&!cm[2])route.hub=true;
   if(n||(S.tab==='tests'&&l==='final'))route.l=l;
   if(S.tab==='train'){trSync();if(n){if(!(TR.les.length===1&&TR.les[0]===n)){TR.les=[n];TR.run=null}}else if(!TR.run)TR.les=ch.lessons.map((_,i)=>i+1)}
-  if(S.tab==='classic'){CLF=n}
+  if(S.tab==='classic'){CLF=n;CLG=''}
   if(S.tab==='tests'){const k=l==='final'?'final':n;TSV=TS&&TS.ch===id&&k&&TS.key===k?'run':'list'}
   return}
  const sm=h.match(/^step-(\d+)$/);
@@ -125,7 +125,7 @@ function tabTo(ch,k,n){
  if(k==='theory'){if(L){openLesson(L.id);return}S.tab='theory';save();go({v:'ch',id:ch.id});return}
  S.tab=k;CLR=null;
  if(k==='train'){if(route.id!==ch.id)route={v:'ch',id:ch.id};trSync();const ls=n?[n]:ch.lessons.map((_,i)=>i+1);if(TR.les.join()!==ls.join()){TR.les=ls;TR.run=null}}
- if(k==='classic'){CLF=n;S.cls=0;CLU=false;CLO=false}
+ if(k==='classic'){CLG='';CLF=n;S.cls=0;CLU=false;CLO=false}
  if(k==='tests')TSV=TS&&TS.ch===ch.id&&!TS.res&&(!n||TS.key===n)?'run':'list';
  save();go({v:'ch',id:ch.id,l:L?L.id:undefined});
 }
@@ -261,7 +261,7 @@ function navGo(k){
  if(k==='theory'){if(L){openLesson(L.id);return}S.tab='theory';save();go({v:'ch',id:ch.id});return}
  S.tab=k;CLR=null;
  if(k==='train'){if(route.id!==ch.id)route={v:'ch',id:ch.id};trSync();const ls=l?[l]:ch.lessons.map((_,i)=>i+1);if(TR.les.join()!==ls.join()||TR.run&&TR.run.i>=TR.run.tasks.length){TR.les=ls;TR.run=null}}
- if(k==='classic'){CLF=l;S.cls=0;CLU=false;CLO=false}
+ if(k==='classic'){CLG='';CLF=l;S.cls=0;CLU=false;CLO=false}
  if(k==='tests'){if(l){if(!(TS&&TS.ch===ch.id&&TS.key===l&&!TS.res))tStart(ch,l);TSV='run'}else TSV='list'}
  save();go({v:'ch',id:ch.id,l:L?L.id:undefined});
 }
@@ -463,8 +463,9 @@ document.addEventListener('click',e=>{
  if(d.lstep){const c=CC();if(c){const t=chTab(c),f=t==='theory'?(onN()||lesIdx(c,route.l)||lastN(c)||1):lbFilter(c,t);tabTo(c,t,Math.min(c.lessons.length,Math.max(1,f+(+d.lstep))));window.scrollTo(0,0)}return}
  if('lall' in d){const c=CC();if(c)tabTo(c,chTab(c),0);return}
  if(d.trles){S.tab='train';trSync();TR.les=[+d.trles];TR.run=null;save();go({v:'ch',id:route.id,l:CC().lessons[+d.trles-1].id});return}
- if(d.clto){CLR=null;CLF=+d.clto;S.cls=0;CLU=false;S.tab='classic';save();go({v:'ch',id:CC().id,l:CC().lessons[+d.clto-1].id});return}
+ if(d.clto){CLR=null;CLG='';CLF=+d.clto;S.cls=0;CLU=false;S.tab='classic';save();go({v:'ch',id:CC().id,l:CC().lessons[+d.clto-1].id});return}
  if(d.clgo){closeSheet();clJump(+d.clgo);return}
+ if(d.clg!==undefined){CLG=d.clg;save();go({v:'ch',id:route.id});return}
  if(d.cllink){clCopy(clLink(CC(),[+d.cllink]));return}
  if('clcopy' in d){clCopy(clLink(CC(),CLR||[]));return}
  if('clall' in d){CLR=null;go({v:'ch',id:CC().id});return}

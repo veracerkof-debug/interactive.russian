@@ -252,7 +252,7 @@ function goCont(){
  if(tab==='train'&&l){goTrainLes(c.id,l);return}
  route={v:'ch',id:c.id};CLR=null;S.tab=tab;
  if(tab==='train'){trSync();if(!TR.run)TR.les=c.lessons.map((_,i)=>i+1)}
- if(tab==='classic'){CLF=l;CLU=false;CLO=false}
+ if(tab==='classic'){CLG='';CLF=l;CLU=false;CLO=false}
  if(tab==='tests')TSV=TS&&TS.ch===c.id&&!TS.res?'run':'list';
  save();go({v:'ch',id:c.id,l:L?L.id:undefined});
 }

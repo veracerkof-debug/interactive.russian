@@ -4,7 +4,7 @@
 // ОШИБКА — сдавать нельзя; ВНИМАНИЕ — проверить и объяснить в отчёте главы.
 const fs=require('fs'),path=require('path'),vm=require('vm'),cp=require('child_process');
 const ROOT=path.resolve(__dirname,'..');const id=process.argv[2];
-const SZHAT=['zvuki','slog','udar','proizn','leks','omon','fraz','sostav','slovoobr','koren','soglas','pristavki','sush','pril','chisl','mest','glag','narech','deeprich','sluzh','mezhdom','shipyashie','znaki']; // главы со сжатыми упражнениями (решение 34): номера сняты намеренно, упражнений может быть меньше заданий тренажёра
+const SZHAT=['zvuki','slog','udar','proizn','leks','omon','fraz','sostav','slovoobr','koren','soglas','pristavki','sush','pril','chisl','mest','glag','narech','deeprich','sluzh','mezhdom','shipyashie','znaki','nn','ne','slitno','propisn','slovosoch','prostoe','glavn','vtor','odnosost']; // главы со сжатыми упражнениями (решение 34): номера сняты намеренно, упражнений может быть меньше заданий тренажёра
 if(!id){console.log('Запуск: node tools/check-chapter.js <id главы>');process.exit(2)}
 const dir=path.join(ROOT,'src/chapters',id);
 if(!fs.existsSync(dir)){console.log('Нет папки '+dir);process.exit(2)}

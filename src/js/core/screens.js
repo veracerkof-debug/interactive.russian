@@ -64,7 +64,7 @@ function fromHash(){const h=location.hash.slice(1);
  const km=h.match(/^k-([\w]+)(?:\/(read|train|check))?$/);
  if(km&&LES[km[1]]&&typeof kEnter==='function'){kEnter(km[1],km[2]);return}
  if(h==='klist'&&typeof kListHTML==='function'){route={v:'klist'};return}
- if(h===''||h==='home'){route={v:'home'};return}
+ if(h===''||h==='home'){if(noHome()){route={v:'toc'};S.view='book'}else route={v:'home'};return}
  if(h==='me'&&PROFILE){route={v:'me'};return}
  if(h==='about'){route={v:'about'};return}
  if(h.startsWith('w-')) route={v:'word',id:decodeURIComponent(h.slice(2))};
@@ -160,7 +160,7 @@ function chapterHTML(id){
   if(meta.deck) h+=`<div class="bins bkey"><div class="h">Карточки уже есть</div><p>Для этой темы готова колода «${DECKS[meta.deck].t}».</p><div><button class="linkbtn" data-deck="${meta.deck}">Открыть колоду ›</button></div></div>`;
  } else {
   const tab=chTab(ch);
-  h+=`<div class="seg" role="tablist" aria-label="Раздел главы">${chTabs(ch).map(t=>`<button role="tab" data-tab="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]}</button>`).join('')}</div>`+lessonBar(ch,tab);
+  h+=(VARIANT==='kurs'?`<div class="seg" role="tablist" aria-label="Раздел главы">${chTabs(ch).map(t=>`<button role="tab" data-tab="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]}</button>`).join('')}</div>`:'')+lessonBar(ch,tab);
   if(tab==='train'){h+=trainerHTML();}
   else if(tab==='classic'){h+=classicHTML();}
   else if(tab==='tests'&&ch.tests){h+=testsHTML();}
@@ -347,6 +347,7 @@ function render(){
  if(KZ_LAZY){ // нужные куски — срочно: упражнения и «Углублённо» открытой главы, большой словарь на экране словаря
   if((route.v==='ch'||route.v==='k')&&CHAPTERS[route.id]){kzNeed(route.id,'classic',true);if(S.adv)kzNeed(route.id,'adv',true)}
   if(route.v==='toc'&&S.view==='dict')kzNeed('big','big',true)}
+ if(route.v==='home'&&noHome()){route={v:'toc'};S.view='book';syncHash()}
  if(route.v==='ch') app.innerHTML=chapterHTML(route.id);
  else if(route.v==='deck') app.innerHTML=deckHTML(route.id);
  else if(route.v==='study') app.innerHTML=studyHTML();
@@ -503,5 +504,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelec
 window.addEventListener('popstate',onLoc);
 window.addEventListener('hashchange',onLoc);
 // запуск: в обычном режиме сразу; с ?eager (или window.__EAGER — автоматические проверки, печатная книга) — когда загружены все куски
-const boot=()=>{fromHash();if(!location.hash&&route.v==='home')syncHash();render();if(route.v==='ch')setTimeout(restoreScroll,0);if(KZ_LAZY)setTimeout(kzPrefetch,1500);termWarmup()};
+const boot=()=>{fromHash();if(!location.hash&&(route.v==='home'||noHome()))syncHash();render();if(route.v==='ch')setTimeout(restoreScroll,0);if(KZ_LAZY)setTimeout(kzPrefetch,1500);termWarmup()};
 if(KZ_LAZY&&(window.__EAGER||/[?&]eager\b/.test(location.search)))kzAll().then(boot);else boot();

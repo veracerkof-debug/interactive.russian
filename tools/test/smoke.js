@@ -155,17 +155,17 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  {const ctx=await b.newContext({viewport:{width:400,height:900},acceptDownloads:true});await ctx.addInitScript(()=>{window.__EAGER=1});const q=await ctx.newPage();q.on('pageerror',e=>errs.push('главная: '+e.message));
   const LS=()=>q.evaluate(()=>JSON.parse(localStorage.getItem('rus-uchebnik-v1')||'{}'));const hash=()=>q.evaluate(()=>location.hash);
   await q.goto(U);
-  check(!!await q.$('.hm .hmcont')&&(await hash())==='#home','главная открывается по умолчанию (#home)');
-  check((await q.innerText('.hmcont')).includes('Начать с первой главы'),'новый ученик: «Начать с первой главы»');
+  check(!!await q.$('.tpt')&&(await hash())==='#toc','учебник открывается на содержании (#toc), главного экрана нет');
+
   await q.click('#tabbar [data-hgo="toc"]');check(!!await q.$('.tpt')&&(await hash())==='#toc','«Учебник» ведёт в содержание (#toc)');
-  await q.click('#tabbar [data-hgo="home"]');check(!!await q.$('.hm')&&(await hash())==='#home','«назад» из содержания — на главную');
-  await q.fill('#q','деревян');check(await q.evaluate(()=>document.querySelectorAll('#sres button').length)>1,'поиск на главной странице');
+
+  await q.fill('#q','деревян');check(await q.evaluate(()=>document.querySelectorAll('#sres button').length)>1,'поиск в содержании');
   // старое сохранение без новых полей
   await q.evaluate(()=>localStorage.setItem('rus-uchebnik-v1',JSON.stringify({done:{pr1:true,'cl-prichastie-3':true},cards:{},view:'book',last:'pr2',tab:'theory',tests:{'prichastie:1':{best:4,last:4,tries:1,at:20000}}})));
   const oldMe=true;
   await q.goto(U+'#home');await q.reload();
-  check(oldMe&&(await q.innerText('.hmcont')).includes('Причастие'),'старое сохранение без новых полей открывается: «Продолжить», «Не доведено до конца», кабинет');
-  await q.click('[data-hcont]');await q.waitForTimeout(150);check((await hash())==='#ch-prichastie/theory/pr2','«Продолжить» ведёт к уроку, на котором остановился');
+
+
   // ответы тренажёра → S.ans (первая попытка, по уроку)
   await q.goto(U+'#ch-prichastie/train');await toSetup(q);await q.click('[data-trm="pick"]');await q.click('[data-trgo]');
   for(let k=0;k<4;k++){await q.click('[data-trp]:not([disabled])');await q.click('[data-trnext]')}
@@ -174,8 +174,8 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   check(s.at&&s.at.ch==='prichastie'&&s.at.tab==='train','место остановки запоминается (S.at)');
   // заданное недавно
   await q.goto(U+'#ex-prichastie-12-15');await q.goto(U+'#home');await q.reload();
-  check(!!await q.$('[data-hex="prichastie:12-15"]'),'«Заданное недавно»: открытая ссылка #ex-… запоминается');
-  await q.click('[data-hex="prichastie:12-15"]');check((await hash())==='#ex-prichastie-12-15'&&await q.evaluate(()=>document.querySelectorAll('.clex').length)===4,'заданное открывается: только эти упражнения');
+
+
   // активное время: копится между действиями, перерыв от 5 минут не засчитывается
   const t0=new Date(2026,10,11,10,0,0).getTime(),DK='2026-11-11';let now=t0;
   const tick=async sec=>{now+=sec*1000;await q.clock.setFixedTime(now);await q.mouse.click(390,5)};
@@ -212,13 +212,13 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   // Г.2 (1): метка ступени у каждой главы в содержании
   // Г.2 (2): «Следующая по маршруту»
   await q.evaluate(()=>localStorage.clear());await q.goto(U+'#home');await q.reload();
-  const nx=await q.innerText('.hmnext');
-  check(!!await q.$('.hmnext [data-hnext]')&&nx.includes('Ступень 1 · Звуки')&&nx.includes('Слог и перенос'),'главная: «Следующая по маршруту» — вторая глава (первая — «С чего начать»)');
-  await q.click('[data-hnext]');await q.waitForTimeout(150);check((await hash()).startsWith('#ch-slog'),'«Следующая по маршруту» открывает главу');
+
+
+
   await q.goto(U+'?selftest#home');
   await q.evaluate(()=>{const T=window.__T,S=T.getS();['zvuki','slog'].forEach(id=>T.CHAPTERS[id].lessons.forEach(l=>S.done[l.id]=true));S.last=T.CHAPTERS.slog.lessons[0].id;localStorage.setItem('rus-uchebnik-v1',JSON.stringify(S))});
   await q.reload();
-  const nx2=await q.innerText('.hmnext');check(nx2.includes('Ударение')&&!nx2.includes('Слог и перенос'),'пройденные главы пропускаются: следующая — «Ударение»');
+
   // Г.2 (3): плашка опор
   await q.evaluate(()=>localStorage.clear());await q.goto(U+'#ch-slog');await q.reload();
   check(await q.evaluate(()=>{const e=document.querySelector('.needbox');return !!e&&e.innerText.includes('нужна тема «Звуки и буквы»')&&!!e.querySelector('[data-needgo="zvuki"]')}),'плашка: «Здесь нужна тема «Звуки и буквы» — повторить» со ссылкой');
@@ -230,7 +230,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.reload();check(!await q.$('.needbox'),'опора пройдена — плашки нет');
   await q.evaluate(()=>localStorage.clear());await q.goto(U+'#ch-glag');await q.reload();
   check(await q.evaluate(()=>{const e=document.querySelector('.needbox');return !!e&&e.innerText.includes('Здесь нужны темы')}),'несколько опор: «Здесь нужны темы …»');
-  check(await q.evaluate(()=>!!document.querySelector('.chmain [data-tab="train"]')),'плашка не блокирует главу (вкладки на месте)');
+  check(await q.evaluate(()=>!!document.querySelector('#tabbar [data-tab="train"]')),'плашка не блокирует главу (вкладки на месте)');
   // Г.3: страница ступени
   await q.evaluate(()=>localStorage.clear());
   await q.goto(U+'#ch-proizn');await q.reload();

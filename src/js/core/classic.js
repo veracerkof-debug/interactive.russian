@@ -59,11 +59,13 @@ function clExHTML(c,e){
   ${TEACHER&&e.key?`<details class="bkhelp tkey"><summary>Ответы (для учителя)</summary><div class="body"><p>${e.key}</p></div></details>`:''}
   <button class="pill ${dn?'done':''}" data-cldone="${e.n}">${dn?'✓ Выполнено':'Отметить: выполнено'}</button></section>`;
 }
+let clSubOn=false;
 function clList(c,list,books){
- let h='',cur=0;
+ let h='',cur=0,lastG='';clSubOn=!CLR&&clHasG(c);
  list.forEach(e=>{
   if(e.l!==cur){cur=e.l;h+=`<h3>${clLabel(c,cur)}${cur<c.lnames.length-1?'. '+c.lnames[cur]:''}</h3>`;
    if(books&&c.bookref&&c.bookref[cur])h+=`<div class="clbook"><b>Ещё — в бумажной книге:</b> ${c.bookref[cur]}. <span>Номера там — по той книге, а не по этому учебнику.</span></div>`}
+  if(!CLG&&e.g&&clSubOn&&e.l+'|'+e.g!==lastG){lastG=e.l+'|'+e.g;h+=`<h4 class="clsub">${esc(e.g)}</h4>`}
   h+=clExHTML(c,e)});
  return h;
 }
@@ -93,9 +95,9 @@ function classicHTML(){
   ${clList(c,L,false)}
   <div class="row"><button class="pill" data-clall>‹ Все упражнения главы</button></div></div>`;
  }
- if(clHasG(c)&&!CLG)return `<div class="bktext">${TEACHER?'<div class="bins bkey tnote"><div class="h">Версия для учителя</div><p>Ответы к упражнениям открыты.</p></div>':''}${clMenuHTML(c)}</div>`;
- let h=`<div class="bktext${CLG?' clgv':''}">${TEACHER?'<div class="bins bkey tnote"><div class="h">Версия для учителя</div><p>Ответы к упражнениям открыты. В версии для учеников ответов нет.</p></div>':''}<details class="bins btip clhow"${S.clhow?' open':''} data-clhow><summary class="h">Как работать с упражнениями</summary><p>Упражнения выполняются письменно, в тетради. Проверяет учитель; после выполнения — отметка «Выполнено».</p><p>У каждого упражнения <b>свой постоянный номер</b>. Задали, например, «упражнения 12–15» — ввести номера в поле ниже или открыть ссылку от учителя: на экране останутся только заданные упражнения.</p><p>Сложность — от одной до пяти звёзд: ${STARS(1)} по образцу, ${STARS(2)} простое применение правила, ${STARS(3)} с объяснением, ${STARS(4)} поиск ошибок и разбор, ${STARS(5)} самое сложное — с тонкостями и неочевидными случаями. Пометка <span class="clos">особое</span> — длинные жанры: диктант, сочинение, изложение, работа с текстом; на них уходит больше времени.</p></details>
- ${clHasG(c)?`<div class="clgh"><button class="back" data-clg="">‹ Все темы</button><h3>${esc(clLes(c,+CLG.split('|')[0]))} · ${esc(CLG.split('|')[1])}</h3></div>`:`<div class="clnav">${clFindHTML()}${clMapHTML(c)}</div>`}
+ if(clHasG(c)&&!CLG&&!CLF)return `<div class="bktext">${TEACHER?'<div class="bins bkey tnote"><div class="h">Версия для учителя</div><p>Ответы к упражнениям открыты.</p></div>':''}${clMenuHTML(c)}</div>`;
+ let h=`<div class="bktext${CLG||clHasG(c)?' clgv':''}">${TEACHER?'<div class="bins bkey tnote"><div class="h">Версия для учителя</div><p>Ответы к упражнениям открыты. В версии для учеников ответов нет.</p></div>':''}<details class="bins btip clhow"${S.clhow?' open':''} data-clhow><summary class="h">Как работать с упражнениями</summary><p>Упражнения выполняются письменно, в тетради. Проверяет учитель; после выполнения — отметка «Выполнено».</p><p>У каждого упражнения <b>свой постоянный номер</b>. Задали, например, «упражнения 12–15» — ввести номера в поле ниже или открыть ссылку от учителя: на экране останутся только заданные упражнения.</p><p>Сложность — от одной до пяти звёзд: ${STARS(1)} по образцу, ${STARS(2)} простое применение правила, ${STARS(3)} с объяснением, ${STARS(4)} поиск ошибок и разбор, ${STARS(5)} самое сложное — с тонкостями и неочевидными случаями. Пометка <span class="clos">особое</span> — длинные жанры: диктант, сочинение, изложение, работа с текстом; на них уходит больше времени.</p></details>
+ ${clHasG(c)?(CLG?`<div class="clgh"><button class="back" data-clg="">‹ Все темы</button><h3>${esc(clLes(c,+CLG.split('|')[0]))} · ${esc(CLG.split('|')[1])}</h3></div>`:''):`<div class="clnav">${clFindHTML()}${clMapHTML(c)}</div>`}
  <div class="tl">Сложность</div><div class="chips">${[0,1,2,3,4,5].map(s=>`<button class="chipc" data-cls="${s}" aria-pressed="${(S.cls||0)===s}">${s?'★'.repeat(s):'Любая'}</button>`).join('')}${CL.some(e=>e.cx)?`<button class="chipc" data-clx aria-pressed="${clxOn()}">Комплексные</button>`:''}${CL.some(e=>e.os)?`<button class="chipc" data-clo aria-pressed="${CLO}">Особые</button>`:''}<button class="chipc" data-clu aria-pressed="${CLU}">Только невыполненные</button></div>
  <div class="prog"><span>Выполнено ${doneN} из ${CL.length}</span></div><div class="bar"><i style="width:${doneN/CL.length*100}%"></i></div>`;
  const L=CL.filter(e=>(!CLG||clGrp(e)===CLG)&&(!CLF||e.l===CLF)&&(!S.cls||e.st===S.cls)&&(!CLU||!S.done[clKey(e)])&&(!CLO||e.os)&&(!clxOn()||!CL.some(x=>x.cx)||e.cx)&&!(S.easy&&e.cx));

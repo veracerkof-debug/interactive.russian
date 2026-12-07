@@ -140,3 +140,6 @@ input,textarea,[contenteditable],.selectable{-webkit-user-select:text;user-selec
 .clgh .back{background:none;border:0;padding:6px 0;font:inherit;font-weight:600;color:var(--tint-text);cursor:pointer}
 .clgv .clhow,.clgv .clbook,.clgv>h3{display:none}
 .clgh h3{font-weight:700}
+/* нижняя панель в главе — режимы главы; подтемы внутри списка упражнений урока */
+.tabbar.chbar button{font-size:12px}
+.clsub{margin:18px 0 6px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--tint-text)}

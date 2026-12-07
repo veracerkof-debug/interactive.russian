@@ -12,8 +12,16 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '../..');
 
+// Детерминированный Math.random в песочницах vm (в labs.js есть перемешивание): выгрузка должна быть побайтно одинаковой.
+function hash32(str) { let h = 2166136261; for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function seedMath(ctx, seedStr) {
+  let a = hash32(seedStr) || 1;
+  ctx.__rnd = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  vm.runInContext('Math.random = __rnd', ctx);
+}
+
 // ——— пределы формата (docs/book/TZ-EXPORT.md п. 5.2–5.3) ———
-const LIM = { variants: 12, rows: 10, cols: 6, cell: 24, layers: 4, items: 12, steps: 5, optMin: 2, optMax: 5, opt: 40, why: 200, note: 140 };
+const LIM = { variants: 12, rows: 10, cols: 6, cell: 24, layers: 4, items: 12, steps: 5, labels: ['А', 'Б', 'В', 'Г', 'Д'], optMin: 2, optMax: 5, opt: 40, why: 200, note: 140 };
 
 // ——— разметка формата ———
 const esc = s => String(s).replace(/([\\{}*_^|])/g, '\\$1').replace(/\/(?=\/)/g, '\\/');
@@ -21,7 +29,7 @@ const clean = s => String(s).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').rep
 // *слово* в данных учебника — выделение: {m|слово}; «_» — пропуск: «..»
 function fm(s, o) {
   s = clean(s); o = o || {};
-  if (o.gap !== false) s = s.replace(/_/g, '\u0001');
+  if (o.gap !== false) s = s.replace(/[_~]/g, '\u0001');
   let out = '', last = 0, m; const re = /\*([^*]+)\*/g;
   while ((m = re.exec(s))) { out += esc(s.slice(last, m.index)) + '{m|' + esc(m[1]) + '}'; last = re.lastIndex; }
   out += esc(s.slice(last));
@@ -48,7 +56,7 @@ function load() {
     const src = fs.readFileSync(f, 'utf8');
     const names = [...src.matchAll(/^const (\w+)\s*=/gm)].map(m => m[1]);
     const box = { console: { log() {}, warn() {}, error() {} }, LABS: {}, document: { querySelectorAll() { return []; }, querySelector() { return null; }, addEventListener() {} }, window: {}, localStorage: { getItem() { return null; }, setItem() {} } };
-    vm.createContext(box);
+    vm.createContext(box); seedMath(box, 'labs:' + id);
     const grab = names.map(n => `try{__C[${JSON.stringify(n)}]=${n}}catch(e){}`).join(';');
     try { vm.runInContext(src + `\n;globalThis.__C={};${grab};globalThis.__L=Object.keys(typeof LABS!=='undefined'?LABS:{});`, box, { filename: f }); }
     catch (e) { continue; }
@@ -84,31 +92,40 @@ function drillItem(it) {
   // разбор длиннее пяти шагов: берутся первые пять (остальное — в «Тонкостях» и в самой схеме на телефоне ученика)
   for (const st of it.steps.slice(0, LIM.steps)) {
     if (!st || !Array.isArray(st.o)) return null;
-    let o = st.o.map(x => short(fm(x))), a = short(fm(st.a));
-    if (new Set(o).size !== o.length || !o.includes(a)) { o = [...new Set(o)]; if (!o.includes(a)) return null; }
+    let o = st.o.map(x => fm(x)), a = fm(st.a), q = fm(st.q), full = a;
+    if (new Set(o).size !== o.length) o = [...new Set(o)];
+    if (!o.includes(a)) return null;
     o = o.filter(x => x.trim());
     if (o.length > LIM.optMax) { const rest = o.filter(x => x !== a).slice(0, LIM.optMax - 1); o = o.filter(x => x === a || rest.includes(x)); }
     if (o.length < LIM.optMin) return null;
-    steps.push({ q: fm(st.q), options: o, answer: a, ...(st.k ? { keepOrder: true } : {}) });
+    if (o.some(x => vis(x) > LIM.opt)) {
+      // вариант длиннее 40 знаков: чистая обрезка по запятой/скобке/тире, если по всем вариантам выходит однозначно; иначе — подписи А, Б, В,
+      // а сами варианты переносятся в вопрос (обрезка с «…» посреди мысли не годится: по такому варианту нельзя выбрать)
+      const sh = o.map(cleanShort);
+      if (sh.every(Boolean) && new Set(sh).size === sh.length) { a = sh[o.indexOf(a)]; o = sh; }
+      else {
+        if (o.reduce((n, x) => n + vis(x), 0) > 420 || o.length > LIM.labels.length) return null;
+        const lab = LIM.labels.slice(0, o.length), ai = o.indexOf(a);
+        q = q + '\n' + o.map((x, i) => lab[i] + ') ' + x).join('\n');
+        a = lab[ai]; o = lab;
+      }
+    }
+    steps.push({ q, options: o, answer: a, ...(st.k ? { keepOrder: true } : {}), _full: full });
   }
   const why = it.why ? fm(cut(it.why, LIM.why)) : '';
   return { w: fm(it.w), ...(why ? { why } : {}), steps };
 }
-// вариант ответа длиннее 40 знаков: часть до скобки/запятой/тире, иначе — обрезка по слову с «…»
-function short(x) {
+// вариант длиннее 40 знаков: часть до скобки/запятой/тире, если она осмысленна (не короче 8 видимых знаков и скобки разметки парны); иначе null
+function cleanShort(x) {
   if (vis(x) <= LIM.opt) return x;
-  for (const sep of [' (', ', ', ' — ', ': ', '; ']) { const k = x.indexOf(sep); if (k > 3 && vis(x.slice(0, k)) <= LIM.opt && x.slice(0, k).split('{').length === x.slice(0, k).split('}').length) return x.slice(0, k); }
-  let t = x; while (vis(t) > LIM.opt - 1) { const k = t.lastIndexOf(' '); t = k > 3 ? t.slice(0, k) : t.slice(0, -1); }
-  // не оставить непарную разметку
-  t = t.replace(/\\+$/, '');
-  const open = (t.match(/\{(?:m\d?|ex)\|/g) || []).length, close = (t.match(/(?<!\\)\}/g) || []).length;
-  return t + '}'.repeat(Math.max(0, open - close)) + '…';
+  for (const sep of [' (', ', ', ' — ', ': ', '; ']) { const k = x.indexOf(sep); if (k > 7 && vis(x.slice(0, k)) <= LIM.opt && x.slice(0, k).split('{').length === x.slice(0, k).split('}').length) return x.slice(0, k); }
+  return null;
 }
 const spread = (a, n) => a.length <= n ? a : Array.from({ length: n }, (_, i) => a[Math.floor(i * a.length / n)]);
 
 function fallbackFor(title, items) {
   // ячейка длиннее ~450 знаков не помещается на слайд: лишние шаги в запасной таблице опускаются
-  const cellOf = it => { let o = ''; it.steps.forEach((s, i) => { const t = (i + 1) + ') ' + s.q + ' — ' + s.answer; if ((o + '\n' + t).length <= 430) o += (o ? '\n' : '') + t; }); return o || (it.steps[0].q + ' — ' + it.steps[0].answer).slice(0, 430); };
+  const cellOf = it => { let o = ''; it.steps.forEach((s, i) => { const t = (i + 1) + ') ' + s.q.split('\n')[0] + ' — ' + (s._full || s.answer); if ((o + '\n' + t).length <= 430) o += (o ? '\n' : '') + t; }); return o || (it.steps[0].q.split('\n')[0] + ' — ' + (it.steps[0]._full || it.steps[0].answer)).slice(0, 430); };
   const wOf = w => w.length <= 430 ? w : esc(cut(plainOf(w), 430));
   const rows = items.map(it => [wOf(it.w), cellOf(it), it.why || '']);
   return [{ type: 'table', head: ['Пример', 'Вопрос — ответ', 'Пояснение'], rows, caption: title }];
@@ -131,9 +148,11 @@ function drillOf(name) {
   if (!S) return null;
   const good = S.items.map(drillItem).filter(Boolean);
   if (!good.length) return null;
-  const items = spread(good, LIM.items);
+  const items0 = spread(good, LIM.items);
   const title = clean(S.t || name).slice(0, 80);
-  return { type: 'drill', id: name, title, items, fallback: fallbackFor(title, items) };
+  const fallback = fallbackFor(title, items0);
+  const items = items0.map(it => ({ ...it, steps: it.steps.map(({ _full, ...st }) => st) }));
+  return { type: 'drill', id: name, title, items, fallback };
 }
 
 // ——— таблицы -> scheme ———
@@ -244,9 +263,10 @@ function convert(name, ctx) {
   if (name in cache) return cache[name];
   let r = null;
   try { r = schemeOf(name) || drillOf(name); } catch (e) { r = null; }
+  if (r) r = JSON.parse(JSON.stringify(r).replace(/\{m\d?\|\}/g, ''));   // пустое выделение (нулевое окончание) не нужно
   return (cache[name] = r);
 }
-module.exports = { convert, LIM, fm, esc, vis, _find: find, _load: load, _stepSource: stepSource };
+module.exports = { seedMath, hash32, convert, LIM, fm, esc, vis, _find: find, _load: load, _stepSource: stepSource };
 
 // отчёт: node tools/book/schemes.js --report  (виды, числа, что осталось interactive)
 if (require.main === module && process.argv.includes('--report')) {

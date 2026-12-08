@@ -1,0 +1,267 @@
+/* Новый интерфейс (08.12.2026): спокойная бумажная палитра, шрифт с засечками для заголовков, тонкие линии вместо рамок.
+   Подключается после shell.css и переопределяет токены и оформление; образец — прототип «Интерактивный русский — новый интерфейс». */
+:root{
+  --bg:#F6F3EC; --cell:#FFFFFF; --ink:#2A2622; --l2:#7A7468; --l3:#B8AE98;
+  --sep:#E3DDD0; --fill:#EDE5D6; --fill2:#E3DAC6;
+  --tint:#7A5A34; --tint-text:#7A5A34; --on-tint:#FFFFFF;
+  --serif:"Old Standard TT","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17140F; --cell:#221E18; --ink:#F1EBDD; --l2:#A39B8A; --l3:#6E675A;
+  --sep:#3A342A; --fill:#2E2820; --fill2:#3A3226; --tint:#C69A63; --tint-text:#D2A872; --on-tint:#1A0E00}}
+:root[data-theme="dark"]{
+  --bg:#17140F; --cell:#221E18; --ink:#F1EBDD; --l2:#A39B8A; --l3:#6E675A;
+  --sep:#3A342A; --fill:#2E2820; --fill2:#3A3226; --tint:#C69A63; --tint-text:#D2A872; --on-tint:#1A0E00}
+body::before{background:var(--bg)}
+h1,h2,.chhead h2{font-family:var(--serif);font-weight:700}
+h2{font-size:30px}
+
+/* шапка: кольцо-логотип, название, подпись, «Автор — …» */
+.bkhbar{background:var(--bg);border-bottom:0;padding-top:12px;padding-bottom:6px}
+.bkhbar .back{color:var(--tint-text)}
+.hbrand2{display:flex;align-items:center;gap:12px;min-width:0}
+.hlogo{all:unset;cursor:pointer;flex:0 0 auto;width:38px;height:38px;color:var(--tint);border-radius:50%;-webkit-tap-highlight-color:transparent}
+.hlogo:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.hbt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.hbt .wordmark{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.1;margin:0;letter-spacing:0;font-variant:normal}
+.hbt .wordmark em{font-style:normal;font-weight:700;color:inherit}
+.hbt .oldsub{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--l2);letter-spacing:0}
+.hauth{all:unset;cursor:pointer;align-self:flex-start;margin-top:2px;font-size:12px;font-weight:600;color:var(--tint-text);min-height:20px}
+.hauth:focus-visible{outline:2px solid var(--tint);outline-offset:2px;border-radius:4px}
+@media(max-width:360px){.hbt .wordmark{font-size:18px}}
+
+/* нижняя панель */
+.tabbar{background:var(--bg);border-top:1px solid var(--sep)}
+.tabbar button{font-size:12px}
+.tabbar.chbar button{font-size:11px}
+
+/* оглавление: поиск, колонка частей слева, главы справа */
+.wrap.toc2{max-width:860px;padding-left:0;padding-right:0;gap:0}
+.tsearch{padding:0 max(24px,env(safe-area-inset-left,0px)) 4px;position:relative}
+.tsearch .bsearch{all:unset;box-sizing:border-box;width:100%;height:44px;border-bottom:1px solid var(--sep);font-size:15px;color:var(--ink);padding-left:30px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%237A7468' stroke-width='1.8' stroke-linecap='round'><path d='M4 11a7 7 0 1 0 14 0a7 7 0 1 0-14 0M16 16l4.5 4.5'/></svg>") no-repeat 0 center;
+  -webkit-user-select:text;user-select:text}
+.tsearch .bsearch::placeholder{color:var(--l2)}
+.tsearch .bsearch:focus{border-bottom-color:var(--tint)}
+.tsearch .sres{margin-top:6px}
+.tbody{display:flex;align-items:flex-start;margin-top:8px}
+.trail{position:sticky;top:96px;flex:0 0 72px;width:72px;max-height:calc(100dvh - 96px - 70px);overflow:auto;border-right:1px solid var(--sep);display:flex;flex-direction:column;padding-top:4px;scrollbar-width:none}
+.trail::-webkit-scrollbar{display:none}
+.trail button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 9px;color:var(--l2);-webkit-tap-highlight-color:transparent}
+.trail button svg{width:30px;height:30px;opacity:.75}
+.trail button span{font-size:10px;font-weight:500;line-height:1.15;text-align:center}
+.trail button[aria-selected="true"]{color:var(--tint-text)}
+.trail button[aria-selected="true"] svg{opacity:1}
+.trail button[aria-selected="true"] span{font-weight:700}
+.trail button[aria-selected="true"]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 2px 2px 0;background:var(--tint)}
+.trail button:focus-visible{outline:2px solid var(--tint);outline-offset:-3px;border-radius:8px}
+.tmain{flex:1;min-width:0;padding:6px max(20px,env(safe-area-inset-right,0px)) 24px 18px}
+.tpt2{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.1;margin:0;letter-spacing:0}
+.tpm{font-size:13px;color:var(--l2);padding:4px 0 14px}
+.tcont{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;width:100%;padding:13px 14px;border-radius:14px;background:var(--fill)}
+.tcont:focus-visible{outline:2px solid var(--tint)}
+.tcont .tk{grid-column:1;font-size:12px;font-weight:600;color:var(--tint-text)}
+.tcont b{grid-column:1;font-family:var(--serif);font-size:20px;line-height:1.1}
+.tcont .ts{grid-column:1;font-size:13px;color:var(--l2)}
+.tcont i{grid-column:2;grid-row:1/4;font-style:normal;font-size:28px;color:var(--tint-text)}
+.tsubh{font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);margin:22px 0 0;padding-bottom:8px;border-bottom:1.5px solid var(--ink);letter-spacing:0;text-transform:none}
+.trows{display:flex;flex-direction:column}
+.trow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--sep);-webkit-tap-highlight-color:transparent}
+.trow:focus-visible{outline:2px solid var(--tint);outline-offset:-2px;border-radius:6px}
+.trow .tdot{flex:0 0 9px;height:9px;margin-top:8px;border-radius:50%;border:1.5px solid var(--l3);background:transparent}
+.trow .tb{display:flex;flex-direction:column;gap:2px;min-width:0}
+.trow .trt{font-family:var(--serif);font-size:17px;line-height:1.25;color:var(--ink)}
+.trow .trs{font-size:12px;line-height:1.35;color:var(--l2)}
+.trow.st0 .tdot,.trow.st1 .tdot,.trow.st2 .tdot{border-color:var(--tint)}
+.trow.st1 .tdot{background:var(--tint)}
+.trow.st2 .trt{font-weight:700;color:var(--tint-text)}
+.trow.soon{cursor:default}.trow.soon .trt{color:var(--l2)}
+@media(min-width:760px){.tmain{padding-left:32px;padding-right:32px}.trail{flex-basis:92px;width:92px}.trail button span{font-size:11px}.trail button svg{width:32px;height:32px}}
+
+/* подпись «Сделано автором» */
+.auth.foot{margin:6px 0 0;text-align:center}
+.auth.foot button{all:unset;cursor:pointer;display:inline-block;padding:18px 12px 8px;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--l2)}
+.auth.foot button b{font-style:normal;color:var(--tint-text)}
+.auth.foot button:focus-visible{outline:2px solid var(--tint);border-radius:6px}
+.toc2 .auth.foot{padding-bottom:6px}
+
+/* страница автора */
+.about2{max-width:520px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));gap:0}
+.aid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:8px 0 22px}
+.amono{width:84px;height:84px;border-radius:50%;border:1.5px solid var(--tint);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:32px;color:var(--tint-text);letter-spacing:.04em;margin-bottom:8px}
+.aid h1{font-size:32px;line-height:1.1;margin:0}
+.arole{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--l2)}
+.abio{font-size:17px;line-height:1.6}
+.about2 .tsubh{margin-top:28px}
+.alist .arow{display:flex;align-items:center;gap:14px;min-height:60px;border-bottom:1px solid var(--sep);color:var(--ink);text-decoration:none}
+.alist .arow svg{flex:0 0 24px;color:var(--tint)}
+.alist .at{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.alist .at b{font-size:16px}.alist .at small{font-size:13px;color:var(--l2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alist .arow i{font-style:normal;color:var(--l3);font-size:22px}
+.aplus{display:flex;align-items:center;gap:14px;min-height:56px;color:var(--l2);opacity:.8;font-family:var(--serif);font-style:italic;font-size:14px}
+.about2 .projs{display:flex;flex-direction:column;gap:0}
+.about2 .proj{display:flex;align-items:center;gap:14px;padding:12px 0;border:0;border-bottom:1px solid var(--sep);border-radius:0;background:none;text-decoration:none;color:var(--ink)}
+.about2 .proj .b{display:flex;flex-direction:column;gap:2px;min-width:0}
+.about2 .proj .b b{font-family:var(--serif);font-size:18px}
+.about2 .proj .b b em{font-family:var(--font);font-style:normal;font-weight:500;font-size:12px;color:var(--tint-text)}
+.about2 .proj small{font-size:13px;line-height:1.4;color:var(--l2)}
+.about2 .note{font-size:14px;color:var(--l2);margin-top:8px}
+.afoot{padding-top:22px;font-size:13px;line-height:1.55;color:var(--l2)}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;padding:20px 0 4px;color:var(--l3)}
+.orn i{display:block;width:36px;height:1px;background:var(--sep)}
+.orn b{font-family:var(--serif);font-size:18px;font-weight:400}
+
+/* главная страница главы */
+.calm.hub{max-width:560px;gap:0;padding-top:4px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.calm.hub .chhead .kick{font-family:var(--serif);font-style:italic;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--l2)}
+.calm.hub .chhead h2{font-size:42px;line-height:1.1;margin:4px 0 18px}
+.cmain{display:flex;justify-content:center;align-items:center;width:100%;min-height:56px;border-radius:16px;background:var(--tint);color:var(--on-tint)}
+.cmain b{font-size:17px;font-weight:600}
+.calm.hub .tsubh{margin-top:26px}
+.clist{background:none;border:0;border-radius:0;overflow:visible}
+.clist li+li{border-top:0}
+.clist li{border-bottom:1px solid var(--sep)}
+.clist button{padding:0;min-height:54px;gap:14px;font-family:var(--serif);font-size:17px}
+.clist .n{flex:0 0 26px;width:26px;height:26px;border-radius:50%;box-sizing:border-box;background:transparent;border:1.5px solid var(--l3);color:var(--l2);font-family:var(--font);font-size:13px;font-weight:600}
+.clist .dn .n{background:var(--tint);border-color:var(--tint);color:var(--on-tint)}
+.clist .cur .n{border-color:var(--tint);color:var(--tint-text)}
+.clist .cur .t{font-weight:700;color:var(--tint-text)}
+.clink{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:10px;color:var(--tint-text);font-size:16px;font-weight:600}
+.clink:focus-visible{outline:2px solid var(--tint);border-radius:10px}
+.calm.hub .modes{margin-top:22px;align-self:center;background:transparent;border:1px solid var(--sep);border-radius:999px;padding:3px}
+.modes button{border-radius:999px}
+.modes button[aria-pressed="true"]{background:var(--fill);color:var(--tint-text);box-shadow:none}
+.modes button[data-adv][aria-pressed="true"]{color:var(--tint-text)}
+
+/* урок: шапка с номером урока, заголовок с засечками, подзаголовки жирнее глав */
+.bkhbar .where{font-size:14px;color:var(--l2)}
+.bklh{display:flex;flex-direction:column;gap:0;margin:8px 0 10px;align-items:flex-start}
+.bklh .kick{display:none}
+.bklh .t{font-family:var(--serif);font-weight:700;font-size:34px;line-height:1.15;letter-spacing:0}
+.bktext{font-size:18px;line-height:1.65}
+.bktext h4,.bkles h4{font-family:var(--font);font-size:15px;font-weight:700;color:var(--ink);margin:26px 0 8px;padding-bottom:8px;border-bottom:1.5px solid var(--ink);text-transform:none;letter-spacing:0}
+.bins{background:none;border:0;border-left:2px solid var(--tint);border-radius:0;padding:2px 0 2px 16px}
+.bins .h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tint-text)}
+.bins.bkey p{font-family:var(--serif);font-size:20px;line-height:1.4}
+.bins.btip{background:var(--fill);border:0;border-radius:14px;padding:13px 14px}
+.bins.btip .h{color:var(--tint-text)}
+
+/* панель урока: стрелки и название урока без рамок */
+.lbar{align-items:center;gap:2px;margin:0 0 8px}
+.lbar button{border:0;background:none;min-height:44px;border-radius:12px}
+.lbar>button:not(.lsel):not(.lall){flex:0 0 40px;color:var(--tint-text);font-size:24px}
+.lbar .lsel{padding:0 4px;align-items:center;text-align:center}
+.lbar .lk{font-size:11px;letter-spacing:.06em}
+.lbar .lt{font-family:var(--serif);font-size:16px}
+.lbar .lall{flex:0 0 auto;font-size:13.5px;font-weight:600}
+@media (max-width:480px){.lbar{flex-wrap:nowrap}.lbar .lall{flex:0 0 auto;min-height:44px;padding:0 8px}}
+
+/* тренажёр: карточка без рамки, варианты — строки с тонкими линиями */
+.prog{font-size:14px}
+.bar{height:3px;background:var(--sep)}.bar i{background:var(--tint)}
+.card{background:none;border:0;border-radius:0;padding:10px 0;min-height:0}
+.card .ty{font-size:12px;letter-spacing:.08em}
+.card .qq,.tq{font-family:var(--serif);font-size:25px;line-height:1.3;font-weight:700;text-wrap:pretty}
+.card .aa{border-top:0;padding-top:4px}
+.opt{border:0;border-bottom:1px solid var(--sep);border-radius:0;background:none;padding:12px 4px;min-height:56px;font-size:17px;line-height:1.4}
+.opt.on{border:0;border-bottom:1px solid var(--sep);padding:12px 4px;background:var(--fill)}
+.opt.eok{border:0;border-bottom:1px solid var(--sep);background:color-mix(in srgb,#2F6B3F 14%,var(--bg));color:var(--ink)}
+.opt.ebad{border:0;border-bottom:1px solid var(--sep);background:color-mix(in srgb,#A75750 14%,var(--bg));color:var(--ink)}
+.big2 button{border-radius:15px;background:var(--tint);color:var(--on-tint)}
+
+/* упражнения в тетрадь и тесты */
+.chips .chipc{border:0;background:var(--fill);color:var(--ink)}
+.chips .chipc[aria-pressed="true"]{background:var(--tint);color:var(--on-tint)}
+.clsub{font-family:var(--font);font-size:15px;font-weight:700;letter-spacing:0;color:var(--ink);padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
+.clex{border-radius:16px}
+.clh,.clex h3{font-family:var(--serif)}
+.tsrow{border:0;border-bottom:1px solid var(--sep);border-radius:0;background:none}
+.tslist{gap:0}
+
+/* справочник */
+.bhero{background:none;border:0;border-radius:0;padding:0;gap:6px}
+.bhero h1{font-family:var(--serif);font-size:38px;line-height:1.1;margin:0}
+.bhero .sub{color:var(--l2)}
+.bhero .bsearch{all:unset;box-sizing:border-box;width:100%;height:48px;border-bottom:1px solid var(--sep);font-size:16px;color:var(--ink);padding-left:30px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%237A7468' stroke-width='1.8' stroke-linecap='round'><path d='M4 11a7 7 0 1 0 14 0a7 7 0 1 0-14 0M16 16l4.5 4.5'/></svg>") no-repeat 0 center;-webkit-user-select:text;user-select:text}
+.bhero .bsearch::placeholder{color:var(--l2)}
+.seg{background:var(--fill);border-radius:14px;padding:4px}
+.seg .si,.seg button{border-radius:11px}
+.seg [aria-pressed="true"]{background:var(--cell);color:var(--ink);box-shadow:none}
+.bsearch{border-radius:0}
+#glist .gterm,.dw{border-radius:0}
+.clex .task{font-size:17px;font-weight:500;line-height:1.55}
+.bkhbar button.where,.bkhbar .tools button.where{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0 4px;font-size:14px;color:var(--l2);white-space:nowrap}
+.bkhbar button.where:focus-visible{outline:2px solid var(--tint);border-radius:8px}
+@media (max-width:560px){.bkhbar button.where{display:inline-flex}}
+.calm.hub .needbox{margin-top:18px;border:0;background:var(--fill);border-radius:14px}
+
+/* панель ответа в тренажёре: вердикт + «Дальше», закреплена над нижней панелью */
+.fbbar{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px) + 8px);z-index:20;display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px 10px 10px 16px;border-radius:16px;background:var(--cell);border:1px solid var(--sep);box-shadow:0 6px 20px rgba(42,38,34,.10)}
+.fbbar .fbv{flex:1;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink)}
+.fbbar.ok{border-color:#2F6B3F;background:color-mix(in srgb,#2F6B3F 10%,var(--cell))}.fbbar.ok .fbv{color:#2F6B3F}
+.fbbar.bad{border-color:#A75750;background:color-mix(in srgb,#A75750 10%,var(--cell))}.fbbar.bad .fbv{color:#A75750}
+.fbbar button{flex:0 0 auto;min-height:44px;padding:0 22px;border:0;border-radius:13px;background:var(--tint);color:var(--on-tint);font-weight:700;font-size:16px}
+@media (min-width:1100px){.fbbar{bottom:16px}}
+:root[data-theme="dark"] .fbbar.ok .fbv{color:#7FBF8F}:root[data-theme="dark"] .fbbar.bad .fbv{color:#D98C85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fbbar.ok .fbv{color:#7FBF8F}:root:not([data-theme="light"]) .fbbar.bad .fbv{color:#D98C85}}
+
+/* тесты: спокойный вид */
+.tshead{padding-bottom:6px}.tshead .kick{font-weight:700}
+.tscard{padding:14px 0}
+.tsopt{padding:12px 4px;border-bottom:1px solid var(--sep)}
+.tsnav{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px) + 8px);z-index:20;padding:10px;border-radius:16px;background:var(--cell);border:1px solid var(--sep);box-shadow:0 6px 20px rgba(42,38,34,.10)}
+.tsnav .bkldone{margin:0;min-height:44px;padding:0 22px;border-radius:13px;background:var(--tint);color:var(--on-tint);border:0;font-weight:700}
+@media (min-width:1100px){.tsnav{bottom:16px}}
+.tsres{border-radius:0;background:none;border:0;border-bottom:1px solid var(--sep);padding:12px 0}
+.tsm{border-top:0;border-bottom:1px solid var(--sep)}
+
+/* ===== добивка: справочник, колоды, упражнения, «Курс» — тот же спокойный стиль ===== */
+.wcloud .wl{background:var(--fill);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:500}
+.deck{background:none;border:0;border-bottom:1px solid var(--sep);border-radius:0;padding:14px 0}
+.deck::before,.deck::after{display:none}
+.wchip{border:0;border-bottom:1px solid var(--sep);border-radius:0;background:none}
+.wchip.on{background:var(--fill);border-bottom-color:var(--sep)}
+.clex .cbody{background:none;border:0;border-left:2px solid var(--sep);border-radius:0;padding:2px 0 2px 14px}
+.clex{border-radius:0;border-top:1px solid var(--sep)}
+.clex.clhl{border-radius:12px}
+.cgl ul{background:none;border:0;border-radius:0;border-top:1px solid var(--sep)}
+.cgl li+li{border-top:1px solid var(--sep)}
+.cgl li button{padding:14px 2px}
+.cgl h3{font-family:var(--serif)}
+.cgl h3 span{color:var(--tint-text)}
+.clgh h3{font-family:var(--serif)}
+/* карточка «Упражнения N–M» и подсказки — плоские, бумажные */
+.clnote,.clhead{background:var(--fill);border:0;border-radius:16px}
+/* «Курс»: главная и уроки без цветных подложек частей */
+.hmcont{background:var(--fill)!important;border:1px solid var(--sep)!important;box-shadow:none!important}
+.hmcont::before,.hmcont::after{opacity:.35}
+.hmcont .hmnum{color:var(--l3)!important}
+.hmtoday{background:none!important;border:0!important;border-top:1px solid var(--sep)!important;border-radius:0!important;box-shadow:none!important}
+.hmrow{background:none}
+.kbig{border-radius:15px;background:var(--tint);color:var(--on-tint)}
+.kstep,.kstt{border-color:var(--sep)}
+
+/* ступени, смешанный тренажёр, вступление к тестам — плоско, с линиями */
+.stchs{background:none;border:0;border-radius:0;border-top:1px solid var(--sep);overflow:visible}
+.stch{border-radius:0;border-bottom:1px solid var(--sep);background:none}
+.stepw .tsrow,.stepw .study,.stepw .card{background:none;border:0;border-radius:0}
+.stepw .study{padding:6px 0}
+.stepw h1,.stepw .chhead h1{font-family:var(--serif)}
+.tsdone,.tsintro{background:none;border:0;border-left:2px solid var(--tint);border-radius:0;padding:4px 0 4px 14px}
+.tsintro b,.tsintro strong{font-weight:600}
+.study .blab{background:none;border:0;border-radius:0;border-top:1px solid var(--sep);padding:10px 0}
+.study .blab .cap b{font-family:var(--serif)}
+
+/* глоссарий: статьи — без рамок */
+.gterm{background:none;border:0;border-bottom:1px solid var(--sep);border-radius:0;padding:12px 2px}
+
+/* карточка слова умного словаря, упражнения внутри теории — без рамок */
+.wsec{background:none;border:0;border-top:1px solid var(--sep);border-radius:0;padding:14px 0}
+.wsec h3{color:var(--tint-text)}
+.wtitle{font-family:var(--serif)}
+.dcard{background:var(--fill);color:var(--l2)}
+.bklex{background:none;border:0;border-left:2px solid var(--sep);border-radius:0;padding:4px 0 4px 14px}
+.bklex>.top b{font-family:var(--serif)}
+.nvchs .cur{background:var(--fill2,var(--fill));box-shadow:inset 0 0 0 1.5px var(--tint)}
+.nvchs .cn{color:var(--tint-text)}

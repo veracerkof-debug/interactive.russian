@@ -12,7 +12,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  check((await q.title())==='Интерактивный курсъ','заголовок: «Интерактивный курсъ»');
  check(!!await q.$('.hmcont[data-kgo]')&&(await q.innerText('.hmcont')).includes('урок 1 из'),'главная: одна кнопка «Начать» с номером урока');
  check((await q.$$('#tabbar button')).length===3&&(await q.innerText('#tabbar')).includes('Уроки')&&(await q.innerText('#tabbar')).includes('Словарь'),'панель: Курс · Уроки · Словарь');
- check((await q.innerText('.hbrand')).includes('курс')&&!!await q.$('.hmother'),'шапка: «Интерактивный курс», ссылка на «Интерактивный русский»');
+ check((await q.innerText('.hbrand2')).includes('курс')&&!!await q.$('.hmother'),'шапка: «Интерактивный курс», ссылка на «Интерактивный русский»');
  await q.click('.hmcont[data-kgo]');await q.waitForTimeout(150);
  check((await hash()).startsWith('#k-')&&!!await q.$('.kph')&&!!await q.$('.bktext .bkles.on'),'«Начать» открывает урок: шаги и теория');
  check(await q.evaluate(()=>[...document.querySelectorAll('.kph button')].map(b=>b.dataset.kph).join()==='read,train,check'),'три шага: читать, потренироваться, проверить себя');

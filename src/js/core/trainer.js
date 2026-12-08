@@ -64,6 +64,7 @@ function trSetupHTML(){
  <div class="bkhint">${MECH[TR.mode]?MECH[TR.mode].d:TR_DESC[TR.mode]}</div></div>`;
 }
 const ok_=t=>`<b style="color:var(--T)">${t}</b>`,bad_='<b style="color:var(--red)">Неверно.</b>';
+function okState(t){const v=t.k==='m'?(t.res&&t.res.ok):t.k==='pick'?(t.ans===t.it.a):t.k==='err'?(t.pick===t.bad):null;return v===null||v===undefined?'':v?'ok':'bad'}
 function trTaskHTML(t){
  const c=(t.it&&t.it.c)||CC();
  if(t.k==='m')return mechHTML(t);
@@ -104,7 +105,7 @@ function trRunHTML(){
  const allset=t.k==='cols'&&t.items.every((_,i)=>t.set[i]);
  return `<div class="prog"><span>Задание ${r.i+1} из ${r.tasks.length}</span><span>Верно: ${r.ok} из ${r.tot}</span></div><div class="bar"><i style="width:${r.i/r.tasks.length*100}%"></i></div>
  ${trTaskHTML(t)}
- <div class="big2">${done?`<button class="main" data-trnext>Дальше</button>`:t.k==='m'?`<button class="main" data-mcheck ${MECH[t.m].ready(t)?'':'disabled'}>Проверить</button>`:t.k==='cols'?`<button class="main" data-trcheck ${allset?'':'disabled'}>Проверить</button>`:''}</div>
+ ${done?`<div class="fbbar ${okState(t)}"><span class="fbv">${okState(t)==='ok'?'Верно':okState(t)==='bad'?'Неверно':'Проверено'}</span><button class="main" data-trnext>Дальше</button></div>`:''}<div class="big2">${done?'':t.k==='m'?`<button class="main" data-mcheck ${MECH[t.m].ready(t)?'':'disabled'}>Проверить</button>`:t.k==='cols'?`<button class="main" data-trcheck ${allset?'':'disabled'}>Проверить</button>`:''}</div>
  <button class="linkbtn" data-trsetup>Закончить и вернуться к настройкам</button>`;
 }
 // каждый ответ — первая попытка на задание; в статистику урока (statAns, stats.js) идёт один раз, повтор ошибок — не идёт

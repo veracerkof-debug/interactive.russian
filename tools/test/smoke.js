@@ -29,9 +29,9 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
    if(await p.$('[data-trnext]')){await p.click('[data-trnext]');steps++} else break;}
   check(steps>0,'тренажёр, режим '+m);await p.click('[data-trsetup]');}
  // упражнения и звёзды
- await p.click('[data-tab="classic"]');await p.click('[data-lall]');await p.click('[data-cls="5"]');const n5=await p.evaluate(()=>document.querySelectorAll('.clex').length);
+ await p.goto(U+'#ch-prichastie/classic');await p.click('[data-clg]');await p.click('[data-cls="5"]');const n5=await p.evaluate(()=>document.querySelectorAll('.clex').length);
  await p.click('[data-cls="0"]');const nAll=await p.evaluate(()=>document.querySelectorAll('.clex').length);
- check(nAll>=40&&n5>0&&n5<nAll,`упражнения: всего ${nAll}, ★★★★★ ${n5}`);
+ check(nAll>=20&&n5>0&&n5<nAll,`упражнения: всего ${nAll}, ★★★★★ ${n5}`);
  // глава Н и НН
  await p.goto(U+'#ch-nn');await p.click('[data-tab="train"]');await toSetup(p);
  check((await p.evaluate(()=>document.querySelector('#trainer').innerText)).includes('в банке 89 '),'тренажёр «Н и НН»: 89 заданий');

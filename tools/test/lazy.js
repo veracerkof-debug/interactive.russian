@@ -24,8 +24,8 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   check(reqs[0]==='prichastie.classic','открытая глава запрашивает свои упражнения первыми ('+reqs[0]+')');
   check((await q.innerText('#app')).includes('загружаются'),'пока кусок идёт — экран «загружаются», а не пустота');
   check(!!await q.$('.kzload'),'у экрана загрузки есть оформление');
-  await q.waitForSelector('[data-cldone]',{timeout:20000});
-  check((await q.$$('[data-cldone]')).length>20,'после загрузки упражнения на экране');
+  await q.waitForSelector('[data-clg]',{timeout:20000});
+  check((await q.$$('[data-clg]')).length>=4,'после загрузки меню подтем на экране');
   await ctx.close();}
  // 3. вкладка «Упражнения» есть и до загрузки (число упражнений известно из метаданных)
  {const {ctx,q}=await mk();
@@ -38,7 +38,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
   await q.route('**/chunks/prichastie.classic.*.js',r=>{n++;if(n===1)r.abort();else r.continue()});
   await q.goto(U+'#ch-prichastie/classic');await q.waitForSelector('[data-kzretry]',{timeout:15000});
   check((await q.innerText('#app')).includes('Не получилось загрузить'),'сбой: сообщение «Не получилось загрузить»');
-  await q.click('[data-kzretry]');await q.waitForSelector('[data-cldone]',{timeout:15000});
+  await q.click('[data-kzretry]');await q.waitForSelector('[data-clg]',{timeout:15000});
   check(true,'«Повторить» догружает упражнения');
   await ctx.close();}
  // 5. поиск упражнения по номеру ждёт куски и затем находит

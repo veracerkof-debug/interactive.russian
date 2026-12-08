@@ -241,3 +241,14 @@ h2{font-size:30px}
 .hmrow{background:none}
 .kbig{border-radius:15px;background:var(--tint);color:var(--on-tint)}
 .kstep,.kstt{border-color:var(--sep)}
+
+/* ступени, смешанный тренажёр, вступление к тестам — плоско, с линиями */
+.stchs{background:none;border:0;border-radius:0;border-top:1px solid var(--sep);overflow:visible}
+.stch{border-radius:0;border-bottom:1px solid var(--sep);background:none}
+.stepw .tsrow,.stepw .study,.stepw .card{background:none;border:0;border-radius:0}
+.stepw .study{padding:6px 0}
+.stepw h1,.stepw .chhead h1{font-family:var(--serif)}
+.tsdone,.tsintro{background:none;border:0;border-left:2px solid var(--tint);border-radius:0;padding:4px 0 4px 14px}
+.tsintro b,.tsintro strong{font-weight:600}
+.study .blab{background:none;border:0;border-radius:0;border-top:1px solid var(--sep);padding:10px 0}
+.study .blab .cap b{font-family:var(--serif)}

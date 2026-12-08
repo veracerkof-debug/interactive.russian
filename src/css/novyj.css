@@ -255,3 +255,13 @@ h2{font-size:30px}
 
 /* глоссарий: статьи — без рамок */
 .gterm{background:none;border:0;border-bottom:1px solid var(--sep);border-radius:0;padding:12px 2px}
+
+/* карточка слова умного словаря, упражнения внутри теории — без рамок */
+.wsec{background:none;border:0;border-top:1px solid var(--sep);border-radius:0;padding:14px 0}
+.wsec h3{color:var(--tint-text)}
+.wtitle{font-family:var(--serif)}
+.dcard{background:var(--fill);color:var(--l2)}
+.bklex{background:none;border:0;border-left:2px solid var(--sep);border-radius:0;padding:4px 0 4px 14px}
+.bklex>.top b{font-family:var(--serif)}
+.nvchs .cur{background:var(--fill2,var(--fill));box-shadow:inset 0 0 0 1.5px var(--tint)}
+.nvchs .cn{color:var(--tint-text)}

@@ -30,6 +30,7 @@ JS = [
     'src/chapters/prichastie/classic.js',
     'src/chapters/prichastie/tests.js', #   тесты «Причастия»
     'src/chapters/prichastie/workshop.js', # размеченный материал для механик тренажёра
+    'src/chapters/prichastie/index.js',
     'src/chapters/deeprich/lessons.js',  # глава «Деепричастие»: теория
     'src/chapters/deeprich/bank.js',     #   тренажёр
     'src/chapters/deeprich/classic.js',  #   упражнения в тетрадь

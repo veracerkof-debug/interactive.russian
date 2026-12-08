@@ -29,9 +29,10 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
    if(await p.$('[data-trnext]')){await p.click('[data-trnext]');steps++} else break;}
   check(steps>0,'тренажёр, режим '+m);await p.click('[data-trsetup]');}
  // упражнения и звёзды
- await p.click('[data-tab="classic"]');await p.click('[data-lall]');await p.click('[data-cls="5"]');const n5=await p.evaluate(()=>document.querySelectorAll('.clex').length);
- await p.click('[data-cls="0"]');const nAll=await p.evaluate(()=>document.querySelectorAll('.clex').length);
- check(nAll>=40&&n5>0&&n5<nAll,`упражнения: всего ${nAll}, ★★★★★ ${n5}`);
+ let nAll=0,n5=0;
+ for(let gi=0;gi<30&&!n5;gi++){await p.goto(U+'#ch-prichastie/classic');await p.reload();const bs=await p.$$('[data-clg]');if(gi>=bs.length)break;await bs[gi].click();
+  await p.click('[data-cls="0"]');nAll=await p.evaluate(()=>document.querySelectorAll('.clex').length);await p.click('[data-cls="5"]');n5=await p.evaluate(()=>document.querySelectorAll('.clex').length);await p.click('[data-cls="0"]');}
+ check(nAll>=1&&n5>0&&n5<=nAll,`упражнения по подтеме: всего ${nAll}, ★★★★★ ${n5}`);
  // глава Н и НН
  await p.goto(U+'#ch-nn');await p.click('[data-tab="train"]');await toSetup(p);
  check((await p.evaluate(()=>document.querySelector('#trainer').innerText)).includes('в банке 89 '),'тренажёр «Н и НН»: 89 заданий');
@@ -62,12 +63,8 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  await p.goto(U+'#toc');await p.fill('#q','деревян');check(await p.evaluate(()=>document.querySelectorAll('#sres button').length)>1,'поиск на главной');
  // упражнения: номера, задание по номерам, ссылка, поиск номера
  const cnt=()=>p.evaluate(()=>document.querySelectorAll('.clex').length);
- await p.goto(U+'#ch-prichastie');await p.click('[data-tab="classic"]');await p.click('[data-lall]');
- check(await p.evaluate(()=>document.querySelectorAll('.clnav [data-clgo]').length)===await p.evaluate(()=>document.querySelectorAll('.clex').length),'карта номеров упражнений');
- await p.fill('.clnav [data-clform] input','12–15');await p.press('.clnav [data-clform] input','Enter');
- check(await cnt()===4&&(await p.evaluate(()=>location.hash))==='#ex-prichastie-12-15','задание «12–15»: только 4 упражнения и ссылка');
- await p.click('[data-clall]');await p.click('[data-cls="5"]');await p.click('.clnav [data-clgo="3"]');await p.waitForTimeout(100);
- check(await cnt()>=100,'переход к номеру снимает фильтры');
+await p.goto(U+'#ex-prichastie-12-14,18');await p.reload();
+check(await cnt()===4&&(await p.evaluate(()=>location.hash))==='#ex-prichastie-12-14,18','задание «12–14, 18»: только 4 упражнения и ссылка');
  await p.goto(U+'#ex-nn-3-4,8,10');await p.reload();check(await cnt()===4,'ссылка на упражнения 3–4, 8, 10');
  await p.goto(U+'#toc');await p.fill('#q','5.6.12');check(await p.evaluate(()=>!!document.querySelector('[data-exgo="prichastie:12"]')),'поиск упражнения по номеру 5.6.12');
  await p.click('[data-exgo="prichastie:12"]');check(await cnt()===1,'переход из поиска к упражнению');

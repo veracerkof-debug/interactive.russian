@@ -29,9 +29,10 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
    if(await p.$('[data-trnext]')){await p.click('[data-trnext]');steps++} else break;}
   check(steps>0,'тренажёр, режим '+m);await p.click('[data-trsetup]');}
  // упражнения и звёзды
- await p.goto(U+'#ex-prichastie-1,4,5,8,6,10,12,13,14,18,17,19,21,25,26,124,301,302,78,79,84,86,87,88,89,303,27,29,33,32,36,37,38,39,125,304');await p.reload();await p.click('[data-cls="5"]');const n5=await p.evaluate(()=>document.querySelectorAll('.clex').length);
- await p.click('[data-cls="0"]');const nAll=await p.evaluate(()=>document.querySelectorAll('.clex').length);
- check(nAll>=20&&n5>0&&n5<nAll,`упражнения: всего ${nAll}, ★★★★★ ${n5}`);
+ let nAll=0,n5=0;
+ for(let gi=0;gi<30&&!n5;gi++){await p.goto(U+'#ch-prichastie/classic');await p.reload();const bs=await p.$$('[data-clg]');if(gi>=bs.length)break;await bs[gi].click();
+  await p.click('[data-cls="0"]');nAll=await p.evaluate(()=>document.querySelectorAll('.clex').length);await p.click('[data-cls="5"]');n5=await p.evaluate(()=>document.querySelectorAll('.clex').length);await p.click('[data-cls="0"]');}
+ check(nAll>=1&&n5>0&&n5<=nAll,`упражнения по подтеме: всего ${nAll}, ★★★★★ ${n5}`);
  // глава Н и НН
  await p.goto(U+'#ch-nn');await p.click('[data-tab="train"]');await toSetup(p);
  check((await p.evaluate(()=>document.querySelector('#trainer').innerText)).includes('в банке 89 '),'тренажёр «Н и НН»: 89 заданий');

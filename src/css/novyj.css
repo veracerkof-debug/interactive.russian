@@ -195,3 +195,23 @@ h2{font-size:30px}
 .bkhbar button.where:focus-visible{outline:2px solid var(--tint);border-radius:8px}
 @media (max-width:560px){.bkhbar button.where{display:inline-flex}}
 .calm.hub .needbox{margin-top:18px;border:0;background:var(--fill);border-radius:14px}
+
+/* панель ответа в тренажёре: вердикт + «Дальше», закреплена над нижней панелью */
+.fbbar{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px) + 8px);z-index:20;display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px 10px 10px 16px;border-radius:16px;background:var(--cell);border:1px solid var(--sep);box-shadow:0 6px 20px rgba(42,38,34,.10)}
+.fbbar .fbv{flex:1;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink)}
+.fbbar.ok{border-color:#2F6B3F;background:color-mix(in srgb,#2F6B3F 10%,var(--cell))}.fbbar.ok .fbv{color:#2F6B3F}
+.fbbar.bad{border-color:#A75750;background:color-mix(in srgb,#A75750 10%,var(--cell))}.fbbar.bad .fbv{color:#A75750}
+.fbbar button{flex:0 0 auto;min-height:44px;padding:0 22px;border:0;border-radius:13px;background:var(--tint);color:var(--on-tint);font-weight:700;font-size:16px}
+@media (min-width:1100px){.fbbar{bottom:16px}}
+:root[data-theme="dark"] .fbbar.ok .fbv{color:#7FBF8F}:root[data-theme="dark"] .fbbar.bad .fbv{color:#D98C85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fbbar.ok .fbv{color:#7FBF8F}:root:not([data-theme="light"]) .fbbar.bad .fbv{color:#D98C85}}
+
+/* тесты: спокойный вид */
+.tshead{padding-bottom:6px}.tshead .kick{font-weight:700}
+.tscard{padding:14px 0}
+.tsopt{padding:12px 4px;border-bottom:1px solid var(--sep)}
+.tsnav{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px) + 8px);z-index:20;padding:10px;border-radius:16px;background:var(--cell);border:1px solid var(--sep);box-shadow:0 6px 20px rgba(42,38,34,.10)}
+.tsnav .bkldone{margin:0;min-height:44px;padding:0 22px;border-radius:13px;background:var(--tint);color:var(--on-tint);border:0;font-weight:700}
+@media (min-width:1100px){.tsnav{bottom:16px}}
+.tsres{border-radius:0;background:none;border:0;border-bottom:1px solid var(--sep);padding:12px 0}
+.tsm{border-top:0;border-bottom:1px solid var(--sep)}

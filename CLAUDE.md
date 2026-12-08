@@ -64,6 +64,8 @@
 
 > **Решение 49 (08.12.2026): волна 8 серии** (по слову владельца «работай на все проценты»: у него оставалось 23 % недели) — проверка и правка сжатых `proizn`, `leks`, `sostav`, `koren`, `soglas`, `pristavki`, `sush`, `chisl`, `mest`, `glag` проверяющими на Sonnet; исправлены ключи, склеенные упражнения, комплексные n 301–308 и adv n 401–404; `check-chapter` 0 ошибок во всех десяти, `gsync` согласован. Дальше — `narech`, `deeprich`, `sluzh`, `mezhdom`, `shipyashie`, `znaki`, `nn`, `ne`, `slitno`, `propisn`, затем синтаксис.
 
+> **Решение 50 (08.12.2026): волна 9 серии** — проверка и правка сжатых `narech`, `deeprich`, `sluzh`, `mezhdom`, `shipyashie`, `znaki`, `nn`, `ne`, `slitno`, `propisn`; `check-chapter` 0 ошибок, `gsync` согласован. Все главы со сжатием до синтаксиса проверены; дальше — синтаксис (`odnor`, `obos`, `obos2`, `vvod`, `slozhnoe`, `ssp`, `spp`, `spp2`, `bsp`, `raznye`, `znakisvod`, `tekst`, `tipy`, `stili`, `vyraz`, `leknorm`, `slovosoch`, `prostoe`, `glavn`, `vtor`, `odnosost`, `normy`).
+
 > **Решение 43 (08.12.2026): волна 3б+4а серии** — сжатие, `g`, `gsync` и комплексные (n 301–308, 401–404) в `ssp` 100 → 52, `spp` 98 → 53, `spp2` 100 → 53, `bsp` 100 → 55, `raznye` 87 → 48, `rech` 97 → 56, `znakisvod` 100 → 52, `tekst` 98 → 52, `tipy` 97 → 51, `stili` 100 → 55; `SZHAT` — 50 глав. Дальше: `vyraz`, `normy`, `leknorm`, комплексные для ранее сжатых глав.
 
 > **Решение 42 (08.12.2026): волна 3а серии** — сжатие, `g`, `gsync` и комплексные в `odnor` 100 → 55, `obos` 100 → 54, `obos2` 106 → 56, `vvod` 100 → 50, `slozhnoe` 81 → 44; `SZHAT` — 37 глав. Дальше: `ssp`, `spp`, `spp2`, `bsp`, `raznye`, затем волна 4.

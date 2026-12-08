@@ -153,23 +153,42 @@ function tocToggle(b){const id=b.dataset.tchap,li=b.closest('.tch'),pn=document.
  b.setAttribute('aria-expanded',op);li.classList.toggle('open',op);if(pn)pn.hidden=!op;S.tocOpen=S.tocOpen||{};S.tocOpen[id]=op;save();
  if(op&&pn){const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)li.scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'})}}
 // значки режимов: теория, тренажёр, упражнения, тесты
-const MODEI0={theory:'<path d="M2 5.5C4.5 4 8.5 4 12 6c3.5-2 7.5-2 10-.5V19c-2.5-1.5-6.5-1.5-10 .5-3.5-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/>',
- train:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
- classic:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
- tests:'<path d="M9 11l2.5 2.5L16 9"/><rect x="3" y="3" width="18" height="18" rx="4"/>'};
+const MODEI0={theory:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
+ train:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+ classic:'<path d="M5 4h11l3 3v13H5zM9 11h7M9 15h5"/>',
+ tests:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12.5l3 3 5-6"/>'};
 const modeIco=(k,sz=16)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MODEI0[k]}</svg>`;
 const MODEI={theory:modeIco('theory'),train:modeIco('train'),classic:modeIco('classic'),tests:modeIco('tests')};
+// значки девяти частей курса (порядок — как в PARTS) и короткие подписи для левой колонки оглавления
+const PART_ICO=[
+ 'M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4',
+ 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M10 11l2-5 2 5M10.8 9.6h2.4',
+ 'M3 16c0-6 10-6 10 0M15 10h6v7h-6zM3 20h18',
+ 'M13.5 5l3 3L9 15.5l-3.5.5.5-3.5zM3 20h5M11 20h2M16 20h5',
+ 'M4 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M14 4h6v6h-6zM7 14l3.5 6h-7zM17 14l3 3-3 3-3-3z',
+ 'M4 7h9M4 12h6M4 17h9M14 15l2.5 2.5L21 11',
+ 'M3 8h7v8H3zM14 8h7v8h-7zM10 12h4',
+ 'M3 10h6v4H3zM15 5h6v4h-6zM15 15h6v4h-6zM9 12h3M12 7v10M12 7h3M12 17h3',
+ 'M4 5h16v11H9l-4 4v-4H4zM8 9h8M8 12h5'];
+const PART_LBL=['Фонетика','Лексика','Морфемика','Орфография','Морфология','Правописание','Предложение','Сложное','Речь и текст'];
+// состояние главы для точки в списке: 2 — «продолжить», 1 — завершена, 0 — начата, -1 — не начата
+function chState(c,k){
+ const ch=CHAPTERS[c.id];if(!ch)return -2;
+ if(k&&k.meta&&k.meta.id===c.id)return 2;
+ if(chTestsDone(ch)||ch.lessons.every(l=>S.done[l.id]))return 1;
+ if(ch.lessons.some(l=>S.done[l.id])||(S.last&&LES[S.last]&&LES[S.last].ch===c.id))return 0;
+ return -1;
+}
 function bookTOC(){
- // содержание: разделы русского языка — вкладки; в разделе подзаголовки (главы) и темы (уроки)
- const pi=Math.min(Math.max(+S.tocPart||0,0),PARTS.length-1),p=PARTS[pi];
- let h=`<div class="tpt" role="tablist" aria-label="Разделы русского языка">${PARTS.map((q,i)=>`<button role="tab" data-tpart="${i}" aria-pressed="${i===pi}" style="--pc:${q.c}">${q.t}</button>`).join('')}</div><div class="tsubs">`;
- p.ch.forEach((c,i)=>{
-  const ch=CHAPTERS[c.id],num=`${p.n}.${i+1}`;
-  if(!ch){h+=`<section class="tsub soon"><h3><span class="cn">${num}</span>${c.t}<small>скоро</small></h3></section>`;return}
-  h+=`<section class="tsub"><button class="tsh" data-ch="${c.id}"><span class="cn">${num}</span><span class="ct">${c.t}</span><span class="tchv" aria-hidden="true">›</span></button>
-  <ol class="tles">${ch.lessons.map((l,k)=>`<li><button data-ojump2="${l.id}"><span class="n">${k+1}</span><span class="t">${l.t}</span></button></li>`).join('')}</ol></section>`;
- });
- return h+'</div>';
+ // содержание: слева значки девяти частей курса, справа — главы выбранной части (название и подзаголовок)
+ const k=typeof homeCont==='function'?homeCont():null;
+ const pi=Math.min(Math.max(S.tocPart==null&&k?PARTS.indexOf(k.meta.part):+S.tocPart||0,0),PARTS.length-1),p=PARTS[pi];
+ const rail=`<nav class="trail" role="tablist" aria-label="Разделы русского языка">${PARTS.map((q,i)=>`<button role="tab" data-tpart="${i}" aria-selected="${i===pi}" aria-label="${q.t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PART_ICO[i]}"/></svg><span>${PART_LBL[i]}</span></button>`).join('')}</nav>`;
+ const nready=p.ch.filter(c=>CHAPTERS[c.id]).length;
+ const cont=k?`<button class="tcont" data-hcont><span class="tk">Продолжить</span><b>${k.meta.t}</b><span class="ts">${k.L?`Урок ${k.l} · ${k.L.t}`:`Вся глава · ${k.c.lessons.length} ${plural(k.c.lessons.length,'урок','урока','уроков')}`}</span><i aria-hidden="true">›</i></button>`:'';
+ const rows=p.ch.map(c=>{const st=chState(c,k),ch=CHAPTERS[c.id];
+  return `<button class="trow st${st<0?'n':st}${ch?'':' soon'}" ${ch?`data-ch="${c.id}"`:'disabled'}><span class="tdot" aria-hidden="true"></span><span class="tb"><span class="trt">${c.t}</span><span class="trs">${ch?c.s:'готовится'}</span></span></button>`}).join('');
+ return `<div class="tbody">${rail}<div class="tmain"><h1 class="tpt2">${p.t}</h1><div class="tpm">Часть ${p.n} · ${p.ch.length} ${plural(p.ch.length,'глава','главы','глав')}${nready<p.ch.length?` · готово ${nready}`:''}</div>${cont}<h3 class="tsubh">Главы</h3><div class="trows">${rows}</div></div></div>`;
 }
 
 // глоссарий

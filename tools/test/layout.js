@@ -23,9 +23,9 @@ const SEED=()=>{const C=window.__T.CHAPTERS,day=Math.floor(Date.now()/864e5),p=n
   await p.goto('file://'+TMP+'#dict');const ws=await p.evaluate(()=>[...new Set([...document.querySelectorAll('.wcloud [data-word]')].map(b=>b.dataset.word))]);
   ws.forEach(w=>routes.push('w-'+encodeURIComponent(w)));
   for(const r0 of routes){const opt=r0[0]==='?',r=opt?'ch-'+r0.slice(1):r0;const [h,tab]=r.split('|');
-   await p.goto('file://'+TMP+'#'+h);
+   await p.goto('file://'+TMP+'#'+(opt?h+'/'+tab:h));
    if(opt&&!(await p.$(`[data-tab="${tab}"]`)))continue; // главы нет в сборке или вкладки ещё нет
-   if(tab){await p.click(`[data-tab="${tab}"]`);if(tab==='train'){const g=await p.$('[data-trgo]:not([disabled])');if(g){await g.click()}}}
+   if(tab){if(tab==='train'){const g=await p.$('[data-trgo]:not([disabled])');if(g){await g.click()}}}
    await p.evaluate(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('.tpanel[hidden]').forEach(x=>x.hidden=false)}); // все главы оглавления раскрыты
    await p.waitForTimeout(30);
    const res=await measure();

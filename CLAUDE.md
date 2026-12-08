@@ -66,6 +66,8 @@
 
 > **Решение 50 (08.12.2026): волна 9 серии** — проверка и правка сжатых `narech`, `deeprich`, `sluzh`, `mezhdom`, `shipyashie`, `znaki`, `nn`, `ne`, `slitno`, `propisn`; `check-chapter` 0 ошибок, `gsync` согласован. Все главы со сжатием до синтаксиса проверены; дальше — синтаксис (`odnor`, `obos`, `obos2`, `vvod`, `slozhnoe`, `ssp`, `spp`, `spp2`, `bsp`, `raznye`, `znakisvod`, `tekst`, `tipy`, `stili`, `vyraz`, `leknorm`, `slovosoch`, `prostoe`, `glavn`, `vtor`, `odnosost`, `normy`).
 
+> **Решение 52 (08.12.2026): волна 11 серии** — проверка и правка сжатых `znakisvod`, `tekst`, `tipy`, `stili`, `vyraz`; `check-chapter` 0 ошибок, `gsync` согласован. Не сделано в `vyraz`: подбор новых подписанных цитат взамен ≈ 25 межупражнениевых повторов. Осталось непроверенных: `slovosoch`, `prostoe`, `glavn`, `vtor`, `odnosost`, `leknorm`, `normy` (волна 12 после сброса окна).
+
 > **Решение 51 (08.12.2026): волна 10 серии** — проверка и правка сжатых `odnor`, `obos`, `obos2`, `vvod`, `slozhnoe`, `ssp`, `spp`, `spp2`, `bsp`, `raznye`; `check-chapter` 0 ошибок, `gsync` согласован. Осталось непроверенных: `znakisvod`, `tekst`, `tipy`, `stili`, `vyraz`, `leknorm`, `slovosoch`, `prostoe`, `glavn`, `vtor`, `odnosost`, `normy`.
 
 > **Решение 43 (08.12.2026): волна 3б+4а серии** — сжатие, `g`, `gsync` и комплексные (n 301–308, 401–404) в `ssp` 100 → 52, `spp` 98 → 53, `spp2` 100 → 53, `bsp` 100 → 55, `raznye` 87 → 48, `rech` 97 → 56, `znakisvod` 100 → 52, `tekst` 98 → 52, `tipy` 97 → 51, `stili` 100 → 55; `SZHAT` — 50 глав. Дальше: `vyraz`, `normy`, `leknorm`, комплексные для ранее сжатых глав.

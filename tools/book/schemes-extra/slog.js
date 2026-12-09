@@ -28,12 +28,14 @@ module.exports = h => {
   const rot = (arr, i) => { const r = arr.slice(1); r.splice(i % (r.length + 1), 0, arr[0]); return r; };   // верный (arr[0]) на месте i
 
   return { drills: {
-    slcount: C => ({ t: 'Сколько слогов?', items: C.SL_CNT.map(([w, c]) => ({ w, why: c, steps: [{ q: 'Сколько слогов в слове?', o: ['1', '2', '3', '4', '5'], a: String(nV(w)) }] })) }),
+    slcount: C => ({ t: 'Сколько слогов?', items: C.SL_CNT.map(([w, c]) => ({ w, why: c.replace('Ъ и й не считаются', 'Ъ слога не образует'), steps: [{ q: 'Сколько слогов в слове?', o: ['1', '2', '3', '4', '5'], a: String(nV(w)) }] })) }),
 
     slgo: C => ({ t: 'Куда уходит согласный', items: C.SL_GOW.map(([w, path]) => {
       let cur = 'start'; const steps = [];
       for (const j of path) { const n = C.SL_GO[cur]; steps.push({ q: n.q, o: n.o.map(x => sh(x[0])), a: sh(n.o[j][0]) }); cur = n.o[j][1]; }
-      return { w, why: C.SL_GO[cur].t, steps };
+      const why = cur === 'r_disp' ? 'Спорный случай: учёные делят такие слова на слоги по-разному (' + w.slice(0, 2) + '-' + w.slice(2) + ' или ' + w.slice(0, 3) + '-' + w.slice(3) + '). В заданиях на слоги таких слов нет.'
+        : (w === 'маяк' ? 'Буква я после гласной даёт два звука, [й\'а]: [ма-й\'ак]. ' : '') + C.SL_GO[cur].t;
+      return { w, why, steps };
     }) }),
 
     slcut: C => ({ t: 'Режем слово на слоги', items: C.SL_CUT.map((d, i) => {

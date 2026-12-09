@@ -19,10 +19,11 @@ module.exports = h => {
         const items = C.SV_TAP.svkanc.items, reps = items.map(i => i[1]);
         return { t: 'Найти канцеляризм', items: items.map((it, k) => {
           const ws = it[0].split(' '), g = groups(ws)[0], neu = neutral(ws);
-          const alt = pickN(reps.filter((r, i) => i !== k && !r.startsWith(it[1]) && !it[1].startsWith(r)), 3);
-          return { w: flat(it[0]), why: it[2], steps: [
+          const alt = pickN(reps.filter((r, i) => i !== k && r !== 'сейчас' && !r.startsWith(it[1]) && !it[1].startsWith(r)), 3);
+          // «сейчас» — верная замена только для «в данный момент»; к «на сегодняшний день» оно тоже подходит, поэтому неверным не предлагается
+          return { w: flat(it[0]), why: it[2].replace('Мы отдыхали вечером у реки.', 'Мы вечером отдыхали у костра.').replace('в лесу появились первые подснежники', 'в лесу появились подснежники'), steps: [
             { q: 'Какое слово или оборот — канцеляризм?', o: [g.w.join(' '), ...pickN(neu, 3)], a: g.w.join(' ') },
-            { q: 'Чем его лучше заменить?', o: [it[1], ...alt.slice(0, 3)], a: it[1] }] };
+            { q: 'Как проще и естественнее сказать то же самое?', o: [it[1], ...alt.slice(0, 3)], a: it[1] }] };
         }) };
       },
       // части документа по порядку: на каждом месте — роль части (роль — по пояснению why в данных)
@@ -37,6 +38,11 @@ module.exports = h => {
         return { t: 'Собрать документ', items: C.SV_ORD.svdoc.items.filter(it => R[it.w] && R[it.w].length >= 3).map(it => {
           const roles = R[it.w];
           const steps = [];
+          if (it.w === 'Объявление') {
+            // «когда и где» и «что состоится» можно поставить в любом порядке — спрашиваем только о крайних местах
+            steps.push({ q: 'Что стоит на 1-м месте?', o: [roles[1], roles[0], roles[3], roles[2]], a: roles[0] }, { q: 'Что стоит на последнем месте?', o: [roles[0], roles[3], roles[2], roles[1]], a: roles[3] });
+            return { w: 'Документ: объявление', why: 'Призыв к вниманию стоит первым, приглашение — последним; «когда и где» и «что состоится» следуют между ними.', steps };
+          }
           for (let k = 0; k < roles.length - 1 && steps.length < 5; k++) {
             const rem = roles.slice(k); let o = rem.slice(0, 5); o = o.map((_, i) => o[(i + k + 1) % o.length]);
             steps.push({ q: 'Что стоит на ' + (k + 1) + '-м месте?', o, a: roles[k] });

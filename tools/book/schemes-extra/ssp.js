@@ -10,8 +10,7 @@ module.exports = h => ({
       const items = PICK.map((i, k) => S[i]).filter(Boolean).map((x, k) => {
         const [u, g, rel, ex, sign] = x;
         const steps = [{ q: 'К какой группе относится союз «' + u + '»?', o: U.place(g, groups.filter(y => y !== g).slice((k * 2) % 3, (k * 2) % 3 + 3), k), a: g }];
-        if (sign.length <= 38) steps.push({ q: 'Какой знак ставится?', o: U.place(sign, signs.filter(y => y !== sign).slice(k % 3, k % 3 + 2), k + 1), a: sign });
-        return { w: ex, why: 'Союз «' + u + '»: ' + g + '; отношения — ' + rel + '.', steps };
+        return { w: ex, why: 'Союз «' + u + '»: ' + g + '; отношения — ' + rel + '. Знак: ' + sign + '.', steps };
       });
       return { t: 'Союзы в ССП', items };
     }

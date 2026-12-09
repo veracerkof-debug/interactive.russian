@@ -56,7 +56,8 @@ module.exports = h => {
           for (const j of path) { const n = C.NE_T[c]; steps.push({ q: Q[c] || n.q, o: ['да', 'нет'], a: n.o[j][0].startsWith('Да') ? 'да' : 'нет' }); c = n.o[j][1]; }
           const res = C.NE_T[c];
           steps.push({ q: 'Как пишется не?', o: ['слитно', 'раздельно'], a: res.r });
-          return { w, why: res.t, steps };
+          // пример после двоеточия в пояснении относится к другому слову — оставляем только правило
+          return { w, why: res.t.includes(w) ? res.t : res.t.replace(/:\s.*$/, '.'), steps };
         });
         return { t: 'НЕ слитно или раздельно', items };
       }

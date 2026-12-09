@@ -16,7 +16,7 @@ module.exports = h => {
         }) };
       }) }),
       scpair: C => ({ t: 'Форма слова или другое слово?', items: group(C.SC_PAIR, r => r[0]).map(rs => ({
-        w: rs[0][0], why: rs.map(r => r[3]).join(' '),
+        w: rs[0][0], why: rs.map(r => r[3]).join(' ').replace('Суффикс -ник: тот, кто работает в саду.', 'Суффиксы -ов-, -ник-: тот, кто работает в саду.'),
         steps: rs.map(([a, b, ans]) => ({ q: 'Слова «' + a + '» и «' + b + '»: что это?', o: ['форма того же слова', 'другое слово'], a: ans === 'форма' ? 'форма того же слова' : 'другое слово' })) })) }),
       scend: C => ({ t: 'Найти окончание', items: C.SC_END.map(([w, forms, opts, , why]) => ({ w, why,
         steps: [{ q: 'Слово изменяется?', o: ['да', 'нет'], a: forms ? 'да' : 'нет' },
@@ -25,7 +25,7 @@ module.exports = h => {
         const bad = cands.map((_, j) => j).filter(j => !good.includes(j)), gd = good.slice();
         const pick = bad.slice(0, 3); for (const j of gd) if (pick.length < 5) pick.push(j);
         pick.sort((a, b) => a - b);
-        return { w, why, steps: pick.map(j => ({ q: 'Слово «' + cands[j] + '» — с тем же корнем, что «' + w + '»?', o: ['да', 'нет'], a: good.includes(j) ? 'да' : 'нет' })) };
+        return { w, why: why.replace('добавить (добавить)', 'добавить (добавка)'), steps: pick.map(j => ({ q: 'Слово «' + cands[j] + '» — с тем же корнем, что «' + w + '»?', o: ['да', 'нет'], a: good.includes(j) ? 'да' : 'нет' })) };
       }) }),
       scalt: C => ({ t: 'Корень меняется — что произошло?', items: C.SC_ALT.map(([a, b, ans, why], i) => {
         const o = [ans]; for (const x of C.SC_ALTS) { if (o.length >= 4) break; if (x !== ans && (x.charCodeAt(0) + i) % 2 === 0) o.push(x); }
@@ -35,9 +35,10 @@ module.exports = h => {
       scbuild: C => ({ t: 'Собрать слово из частей', items: C.SC_BUILD.map(([m, w, pcs]) => {
         const T = C.scTok(w), word = C.scWord(T), root = T.find(x => x.k === 'к').t;
         const rev = pcs.slice().reverse().join(''), as = pcs.join(''), drop = pcs.slice(0, -1).join(''), swap = pcs.slice(1).concat(pcs[0]).join('');
+        const note = C.scNote(T).replace(/-([^\s-]+)\*/g, '-$1- (формообразующий)');
         const o = uniq([word, rev, as, drop, swap]).filter((x, i) => i === 0 || x !== word).slice(0, 4);
         if (o.length < 2) return null;
-        return { w: m, why: 'Слово «' + word + '». Разбор: ' + C.scNote(T), steps: [
+        return { w: word === 'перебежал' ? 'Бегом пересёк улицу (о нём, в прошедшем времени)' : word === 'бабушка' ? 'Ласково о маме мамы' : m, why: 'Слово «' + word + '». Разбор: ' + note, steps: [
           { q: 'Какое слово получится из частей: ' + pcs.join(', ') + '?', o, a: word },
           { q: 'Какая из частей — корень?', o: uniq(pcs.filter(p => p !== 'ø')), a: root }] };
       }).filter(Boolean) }),

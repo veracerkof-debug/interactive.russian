@@ -206,6 +206,66 @@ function tchars(b) {
     default: return 0;
   }
 }
+
+// ——— Итоговая раскладка по слайдам (после вставки упражнений и тестов) ———
+// Слайд — одна мысль ≈ 600 знаков (потолок ≈ 800). Берём «ленту» блоков между блоками-одиночками и делим динамическим программированием:
+// у каждой группы цена = постоянная (лишний слайд — дорого) + отклонение от 600 знаков + штраф за перебор; перед h1/h2 разрез выгоден;
+// после заголовка или вводной строки на «:» разрезать нельзя. Упражнение и тесты — на своём слайде; схема/тренажёр — со своей вводной строкой.
+const SOLO = new Set(['scheme', 'drill', 'interactive']), PRACT = new Set(['exercise', 'quiz']);
+const SL = { ideal: 600, soft: 800, fixed: 60000 };
+function splitBig(b, max) {
+  const cut = (arr, wt) => { const out = []; let cur = [], w = 0; for (const x of arr) { const wx = wt(x); if (cur.length && w + wx > max) { out.push(cur); cur = []; w = 0; } cur.push(x); w += wx; } if (cur.length) out.push(cur); return out; };
+  if (weight(b) <= max) return [b];
+  if (b.type === 'list' || b.type === 'examples' || b.type === 'steps') {
+    const groups = cut(b.items || [], x => plain(typeof x === 'string' ? x : x.text).length + 20);
+    return groups.length > 1 ? groups.map(g => ({ ...b, items: g })) : [b];
+  }
+  if (b.type === 'table') {
+    const groups = cut(b.rows || [], r => r.reduce((q, c) => q + plain(cellText(c)).length + 8, 0));
+    return groups.length > 1 ? groups.map(g => ({ ...b, rows: g })) : [b];
+  }
+  return [b];
+}
+function layout(list) {
+  const flat = list.filter(b => b.type !== 'break');
+  const slides = [];
+  let run = [], pend = [];
+  const hangTail = arr => { let k = arr.length; while (k > 0 && (arr[k - 1].type === 'heading' || isHang(arr[k - 1]))) k--; return k; };
+  const flushRun = () => {
+    if (!run.length) return;
+    const blocks = run.flatMap(b => splitBig(b, SL.soft - 100));
+    const n = blocks.length, w = blocks.map(weight), pre = [0]; w.forEach((x, i) => pre.push(pre[i] + x));
+    const forbid = j => j > 0 && (blocks[j - 1].type === 'heading' || isHang(blocks[j - 1]));
+    const dp = Array(n + 1).fill(Infinity), from = Array(n + 1).fill(0); dp[0] = 0;
+    for (let i = 1; i <= n; i++) for (let j = i - 1; j >= 0; j--) {
+      const sz = pre[i] - pre[j]; if (sz > SL.soft * 1.6 && j < i - 1) break;
+      if (forbid(j) || (i < n && forbid(i))) continue;
+      const first = blocks[j];
+      const bonus = first.type === 'heading' ? (first.level === 1 ? 45000 : 12000) : 0;
+      const cost = SL.fixed + (SL.ideal - sz) ** 2 + (sz > SL.soft ? (sz - SL.soft) ** 2 * 20 : 0) - bonus;
+      if (dp[j] + cost < dp[i]) { dp[i] = dp[j] + cost; from[i] = j; }
+    }
+    if (!isFinite(dp[n])) { slides.push(blocks); run = []; return; }
+    const cuts = []; for (let i = n; i > 0; i = from[i]) cuts.push([from[i], i]);
+    cuts.reverse().forEach(([a, b]) => slides.push(blocks.slice(a, b))); run = [];
+  };
+  let practRun = null;
+  for (const b of flat) {
+    if (PRACT.has(b.type)) {
+      const k = hangTail(run); pend = run.splice(k); flushRun();
+      if (practRun) practRun.push(b); else { practRun = [...pend, b]; pend = []; slides.push(practRun); }
+      continue;
+    }
+    practRun = null;
+    if (SOLO.has(b.type)) { const k = hangTail(run); pend = run.splice(k); flushRun(); slides.push([...pend, b]); pend = []; continue; }
+    if (pend.length) { run.unshift(...pend); pend = []; }
+    run.push(b);
+  }
+  flushRun();
+  const out = []; slides.forEach((sl, i) => { if (i) out.push({ type: 'break' }); out.push(...sl); });
+  return out;
+}
+
 const fullSection = l => (l.sections || []).find(s => s.kind === 'full');
 
 // ——— нарушения мягких мерок ———
@@ -238,7 +298,7 @@ function violations(book) {
   const wide = per.map(p => p.wide), tall = per.map(p => p.tall);
   return { v, per, slides: { wideMedian: med(wide), wideMax: Math.max(0, ...wide), tallMedian: med(tall), tallMax: Math.max(0, ...tall), wideOver20: wide.filter(x => x > 20).length, tallOver36: tall.filter(x => x > 36).length } };
 }
-module.exports = { isHang, LIM, plain, weight, normalize, addBreaks, slidesOf, violations, splitText };
+module.exports = { layout, isHang, LIM, plain, weight, normalize, addBreaks, slidesOf, violations, splitText };
 
 if (require.main === module) {
   const b = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8')), r = violations(b);

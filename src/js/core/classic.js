@@ -46,16 +46,28 @@ function clMapHTML(c){
 // «Пояснения: …» в конце (значения редких и старых слов в цитатах) — отдельной строкой
 // материал упражнения: экранируется; <br> из данных — разрыв строки; «Ошибки:», «Предложения:» и т. п. в начале строки — подпись блока;
 // перечни «А) … Б) …» — каждый пункт с новой строки
-const clBody=b=>esc(b).replace(/&lt;br\s*\/?&gt;/g,'<br>')
+const clBody0=b=>esc(b).replace(/&lt;br\s*\/?&gt;/g,'<br>')
  .replace(/(^|<br>)\s*([А-ЯЁ][а-яё]+(?: [а-яё]+){0,3}):\s/g,'$1<b class="cllab">$2:</b> ')
  .replace(/ ([Б-Е])\) (?=\S)/g,(m,l)=>/(^|\s|>)А\) /.test(b)?'<br>'+l+') ':m)
  .replace(/ ([2-9]|1\d)\) (?=[А-ЯЁ(«])/g,(m,d)=>/(^|\s|>)1\) /.test(b)?'<br>'+d+') ':m)
  .replace(/ (\d{1,2})\. (?=[А-ЯЁ(])/g,'<br>$1. ')
  .replace(/ (\d{1,2})\. (?=[а-яё«])/g,(m,d)=>/^\s*1\. /.test(b)&&/ 2\. /.test(b)?'<br>'+d+'. ':m).replace(/\(([А-ЯЁ]\. [А-ЯЁ]\. [А-ЯЁа-яё-]+, «[^»]+»)\)/g,'<span class="clsrc">$1</span>').replace(/ Пояснения: (.*)$/,'<span class="clgl"><b>Пояснения:</b> $1</span>');
+
+// выделяемые слова в заданиях (в источнике — «ёлочки») показываются жирным; названия произведений, прямая речь, источники в скобках и теги не трогаются (решение 58)
+function clEmph(t){
+ const keep=[];t=String(t).replace(/<[^>]*>|\([^()]*\)/g,m=>{keep.push(m);return '\u0001'+(keep.length-1)+'\u0001'});
+ t=t.replace(/«([^«»\n\u0001]{1,40})»/g,(m,w,off,all)=>{
+  if(/[.!?…:;—]/.test(w)||/^\s|\s$/.test(w))return m;
+  const before=all.slice(Math.max(0,off-40),off);
+  if(/(роман|повест|рассказ|поэм|стихотворени|басн|пьес|комеди|сказк|очерк|драм|трагеди|газет|журнал|фильм|картин|песн|оп[еи]р|балет|произведени|цикл|книг|баллад|стих)\S*\s*$/i.test(before))return m;
+  return '<b class="clw">'+w+'</b>'});
+ return t.replace(/\u0001(\d+)\u0001/g,(_,i)=>keep[+i]);
+}
+const clBody=b=>clEmph(clBody0(b));
 function clExHTML(c,e){
  const dn=S.done[clKey(e)];
  return `<section class="clex ${dn?'is':''}" id="cl${e.n}"><div class="clh"><span class="cln">Упражнение ${e.n}</span>${STARS(e.st)}${e.cx?'<span class="clcx" title="Комплексное: связный текст, несколько правил, в конце — своё задание">комплексное</span>':''}${e.os?`<span class="clos" title="Особое упражнение: длинный жанр">особое · ${e.os}</span>`:''}${dn?'<span class="okm">✓ выполнено</span>':''}<button class="cllink" data-cllink="${e.n}" title="Скопировать ссылку на это упражнение">ссылка</button></div>
-  <p class="task">${e.task}</p>${e.obr?(S.easy?`<div class="obr"><b>Образец.</b> ${e.obr}</div>`:`<details class="bkhelp"><summary>Образец</summary><div class="body"><p>${e.obr}</p></div></details>`):''}<p class="cbody">${clBody(e.body)}</p>
+  <p class="task">${clEmph(e.task)}</p>${e.obr?(S.easy?`<div class="obr"><b>Образец.</b> ${clEmph(e.obr)}</div>`:`<details class="bkhelp"><summary>Образец</summary><div class="body"><p>${clEmph(e.obr)}</p></div></details>`):''}<p class="cbody">${clBody(e.body)}</p>
   ${TEACHER&&e.key?`<details class="bkhelp tkey"><summary>Ответы (для учителя)</summary><div class="body"><p>${e.key}</p></div></details>`:''}
   <button class="pill ${dn?'done':''}" data-cldone="${e.n}">${dn?'✓ Выполнено':'Отметить: выполнено'}</button></section>`;
 }

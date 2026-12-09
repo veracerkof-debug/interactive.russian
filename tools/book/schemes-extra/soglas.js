@@ -70,7 +70,7 @@ module.exports = h => {
     const D = C.SG_CLUST; if (!D) return null;
     const rows = D.map(([k, l, ex]) => k === 'исключения'
       ? [esc('исключения'), esc('по словарю'), esc('лестница; блеснуть')]
-      : [esc(k), '{m|' + esc(l) + '}', esc(ex.split(/[;,]/)[0].trim())]);
+      : [esc(k), '{m|' + esc(l) + '}', esc(ex.split(/[;,]/)[0].trim().replace('безмолвствовать — безмолвие', 'безмолвие'))]);
     return { title: 'Сочетания с непроизносимыми', reveal: 'rows', layers: [{ id: 'let', label: 'Непроизносимая буква', kind: 'highlight', level: 1, default: false }],
       variants: [{ id: 'v1', label: 'Сочетания', head: ['Сочетание', 'Не слышно', 'Проверка'], rows, d: '' }],
       note: 'Проверка — родственное слово, где согласный слышен. Исключения запоминают.' };

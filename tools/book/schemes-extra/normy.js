@@ -4,7 +4,11 @@ const U = require('./_lib-g6/util');
 module.exports = h => ({
   drills: {
     nmfix: C => { const F = C.NM_FIX; if (!F) return null;
-      return { t: 'Найти слово с ошибкой', items: U.wordStep(F.map(([s, idx, right, why]) => ({ s, idx, why: why + ' Правильно: ' + right + '.' })), 'В каком слове нарушена норма?') };
+      // «выше него» убрано: в живой литературной речи допускают оба варианта
+      const items = U.wordStep(F.filter(([s]) => !/выше него/.test(s)).map(([s, idx, right, why]) => ({ s, idx, why: why + ' Правильно: ' + right + '.' })), 'В каком слове нарушена норма?');
+      // «двое девочек»: после замены двое → две слово «девочек» тоже менялось бы (две девочки) — убираем его из вариантов
+      items.forEach(it => { if (/было двое девочек/.test(it.w)) { it.why = 'С названиями лиц женского пола — две. Правильно: две девочки.'; it.steps[0].o = ['кружке', 'двое', 'было', 'Казани']; } });
+      return { t: 'Найти слово с ошибкой', items };
     }
   },
   tables: {

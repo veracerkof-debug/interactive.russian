@@ -7,6 +7,8 @@ module.exports = h => {
   const sw = n => n === 1 ? 'слог' : n < 5 ? 'слога' : 'слогов';
   const uniq = a => [...new Set(a)];
   const cap = s => s[0].toUpperCase() + s.slice(1);
+  const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
+  const BZ = (nb, ns) => nb + ' ' + pl(nb, 'буква', 'буквы', 'букв') + ', ' + ns + ' ' + pl(ns, 'звук', 'звука', 'звуков');
 
   // Алфавит: гласные и согласные таблицами
   tables.zvalpha = C => {
@@ -73,12 +75,14 @@ module.exports = h => {
       const [nb, ns] = CNT(w), p = P(w);
       const notes = p.map(c => c.s.length === 2 ? c.l + ' — два звука' : !c.s.length ? c.l + ' — без звука' : '').filter(Boolean);
       const o = uniq([ns - 1, ns, ns + 1].filter(x => x >= 1).map(String));
-      return { w, why: TR(w) + ': ' + nb + ' букв, ' + ns + ' звуков' + (notes.length ? '; ' + notes.join('; ') : '') + '.',
+      return { w, why: TR(w) + ': ' + BZ(nb, ns) + (notes.length ? '; ' + notes.join('; ') : '') + '.',
         steps: [{ q: 'Букв: ' + nb + '. Сколько звуков?', o, a: String(ns) },
           { q: 'Чего больше?', o: ['Букв больше', 'Звуков больше', 'Поровну'], a: nb > ns ? 'Букв больше' : ns > nb ? 'Звуков больше' : 'Поровну' }] };
     }) };
   };
 
+  // Пояснение к «сбор»: общий текст данных неясен («часть, которая пишется одинаково»)
+  const fixNote = t => t.startsWith('Буква с здесь') ? 'Буква с здесь — приставка с-: она пишется одинаково, хотя произносится [з] (сбор, сбить, сделать; глава «Приставки»).' : t;
   // Сильная и слабая позиция
   drills.zvpos = C => {
     const D = C.ZV_POS; if (!D) return null;
@@ -88,7 +92,7 @@ module.exports = h => {
       const wi = reason.startsWith('на конце') ? 0 : reason.startsWith('перед глухим') ? 1 : reason.startsWith('перед звонким') ? 2 : 3;
       const steps = [{ q: 'Где стоит согласный «' + l + '»?', o: WHERE, a: WHERE[wi] }, { q: 'Какая это позиция?', o: ['Сильная', 'Слабая'], a: weak ? 'Слабая' : 'Сильная' }];
       if (weak) steps.push({ q: 'Какой звук слышится на месте «' + l + '»?', o: ['[' + snd + ']', '[' + l + ']'], a: '[' + snd + ']' });
-      return { w: w.replace(l, '*' + l + '*'), why: weak ? (rel !== '—' ? 'Проверка: ' + rel + ' ' + rtr + '.' : note || reason) : (note || reason), steps };
+      return { w: w.replace(l, '*' + l + '*'), why: weak ? (rel !== '—' ? 'Проверка: ' + rel + ' ' + rtr + '.' : fixNote(note || reason)) : fixNote(note || reason), steps };
     }) };
   };
 
@@ -109,7 +113,7 @@ module.exports = h => {
         const flipV = flip(good, 'зв.', 'глух.'), flipT = flip(good, 'тв.', 'мягк.');
         steps.push({ q: 'Какой это звук: [' + cs + ']?', o: uniq([good, flipV, flipT]), a: good });
       }
-      return { w, why: tr + ': ' + nb + ' букв, ' + ns + ' звуков.', steps };
+      return { w, why: tr + ': ' + BZ(nb, ns) + '.', steps };
     }) };
   };
 

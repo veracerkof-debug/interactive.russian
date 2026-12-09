@@ -12,10 +12,11 @@ module.exports = h => ({
         note: 'Ъ и ь разделительные дают звук [й\'], ь мягкости делает согласный мягким; после шипящих ь звучание не меняет.' };
     },
     zn2map: C => { const M = C.ZN2_MAP; if (!M) return null;
+      const sh = x => h.vis(h.esc(x)) <= 24 ? x : x.replace(/\s*\(.*$/, '');
       const SHORT = { 'ъ': 'перед е, ё, ю, я', 'ьр': 'перед е, ё, ю, я, и', 'ьм': 'конец слова, перед твёрдым' };
       const variants = M.map((x, i) => {
         const yes = x[3].split(/,\s*/), no = x[4].split(/,\s*/), n = Math.min(Math.max(yes.length, no.length), 5), rows = [];
-        for (let r = 0; r < n; r++) rows.push([h.esc(yes[r] || '—'), h.esc(no[r] || '—')]);
+        for (let r = 0; r < n; r++) rows.push([h.esc(sh(yes[r] || '—')), h.esc(sh(no[r] || '—'))]);
         return { id: 'v' + (i + 1), label: x[1], d: x[2], head: ['Пишется', 'Не пишется'], rows };
       });
       return { title: 'Где какой знак', reveal: 'rows', variants, note: 'Правило каждого случая — в уроках главы: ъ — урок 1, ь разделительный — 2, ь мягкости — 3, ь после шипящих — 4–5.' };

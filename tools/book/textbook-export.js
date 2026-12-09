@@ -162,7 +162,7 @@ function blocks(nodes, chapter) {
 // Файл хранит смысл; делит на слайды программа (BookPaginator). Мы лишь ставим `break` там, где начинается новая мысль:
 // перед подзаголовком, если с прошлого разрыва набралось больше ~900 знаков. Заголовок при этом остаётся с абзацем-продолжением.
 const CELL_MAX = +(process.env.CELL_MAX || 450);
-const { normalize, addBreaks, violations, splitText } = require('./limits.js');
+const { normalize, addBreaks, violations, splitText, layout } = require('./limits.js');
 // ——— Блоки «печатный вариант схемы» ———
 // В источнике после {{lab:…}} стоит таблица/список «для печати». В книге у `drill`/`scheme` содержание уже лежит в `fallback`: такие блоки убираются;
 // у `interactive` без своего вида они становятся его `fallback`; без соседней схемы слова «печатный», «для печати» просто убираются из подписи.
@@ -298,6 +298,7 @@ for (const part of course.PARTS) {
 
     const quizzes = buildQuizzes({ ch, adv, lessonOf, report });
     linkLessons(lessons, exercises.slice(0, nNormal), quizzes, report, exercises.slice(nNormal));
+    for (const l of lessons) for (const sc of l.sections) sc.blocks = layout(sc.blocks);   // итоговое деление на слайды
     report.quizzes += quizzes.length; report.questions += quizzes.reduce((s, q) => s + q.questions.length, 0);
     chapters.push({ id: ch.id, title: ch.t, ...(ch.s ? { subtitle: esc(plain(ch.s)) } : {}), ...(ch.kicker ? { kicker: ch.kicker } : {}), ...(ch.src ? { source: ch.src } : {}), lessons, ...(exercises.length ? { exercises } : {}), ...(quizzes.length ? { quizzes } : {}) });
     ids.push(ch.id); report.chapters++;

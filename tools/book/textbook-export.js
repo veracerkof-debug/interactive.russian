@@ -265,13 +265,27 @@ for (const part of course.PARTS) {
     }).filter(l => l.sections.length);
     const lessonOf = n => (ch.lessons[n - 1] ? ch.lessons[n - 1].id : null);
 
+    // Выделенные слова в заданиях в источнике взяты в «ёлочки»; в книге это жирный шрифт (**…**), как принято в учебниках.
+    // Не трогаем: названия произведений в круглых скобках (источник цитаты), «слово в слове» (вложенные кавычки),
+    // длинные куски и прямую речь (со знаками конца предложения внутри).
+    const emph = t => {
+      const keep = []; t = t.replace(/\([^()]*\)/g, m => { keep.push(m); return '\u0001' + (keep.length - 1) + '\u0001'; });
+      t = t.replace(/«([^«»\n]{1,40})»/g, (m, w, off, all) => {
+        if (/[.!?…:;—]/.test(w) || /^\s|\s$/.test(w)) return m;
+        const before = all.slice(Math.max(0, off - 40), off);
+        if (/(роман|повест|рассказ|поэм|стихотворени|басн|пьес|комеди|сказк|очерк|драм|трагеди|газет|журнал|фильм|картин|песн|оп[еи]р|балет|произведени|цикл|книг|баллад|стих)\S*\s*$/i.test(before)) return m;
+        return '**' + w + '**';
+      });
+      return t.replace(/\u0001(\d+)\u0001/g, (_, i) => keep[+i]);
+    };
+    const E2 = t => emph(esc(htmlToText(t)));
     const exOf = (e, i, isAdv) => {
       const body = String(e.body || '').trim(), key = String(e.key || '').trim();
       const items = splitNumbered(htmlToText(body)), ans = splitNumbered(htmlToText(key));
-      const x = { id: 'e' + (e.n || i + 1), number: e.n || i + 1, stars: Math.min(5, Math.max(1, e.st || (isAdv ? 4 : 1))), task: (isAdv ? 'Углублённо. ' : '') + esc(htmlToText(e.task)) };
+      const x = { id: 'e' + (e.n || i + 1), number: e.n || i + 1, stars: Math.min(5, Math.max(1, e.st || (isAdv ? 4 : 1))), task: (isAdv ? 'Углублённо. ' : '') + E2(e.task) };
       const l = lessonOf(e.l); if (l) x.lesson = l;
-      if (e.obr) x.sample = esc(htmlToText(e.obr));
-      if (items) x.items = items.map(esc); else x.text = esc(htmlToText(body));
+      if (e.obr) x.sample = E2(e.obr);
+      if (items) x.items = items.map(t => emph(esc(t))); else x.text = E2(body);
       if (TEACHER) { if (items && ans && ans.length === items.length) x.answers = ans.map(esc); else if (key) x.key = esc(htmlToText(key)); }
       if (!x.items && !x.text) return null;
       return x;

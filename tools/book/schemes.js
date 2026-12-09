@@ -238,6 +238,17 @@ Object.assign(TABLES, {
   },
 });
 
+// Дополнительные адаптеры по главам: tools/book/schemes-extra/<глава>.js экспортирует функцию h => ({ drills: {имя: C => {t, items}}, tables: {имя: C => схема} }),
+// где C — константы labs.js главы, h = { esc, fm, vis, L1 }. drills — пошаговые «выбери верное» (items: [{w, why, steps:[{q, o, a}]}]), tables — таблицы со слоями.
+{
+  const EX = path.join(__dirname, 'schemes-extra');
+  if (fs.existsSync(EX)) for (const f of fs.readdirSync(EX).sort()) {
+    if (!f.endsWith('.js')) continue;
+    try { const m = require(path.join(EX, f))({ esc, fm, vis, L1 }); Object.assign(DRILLS, m.drills || {}); Object.assign(TABLES, m.tables || {}); }
+    catch (e) { console.error('schemes-extra/' + f + ': ' + e.message); }
+  }
+}
+
 function checkScheme(sc) {
   for (const v of sc.variants) {
     if (v.rows.length > LIM.rows || v.rows.length < 1) return false;

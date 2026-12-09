@@ -15,7 +15,7 @@ module.exports = h => {
     swpair: C => ({ t: 'Какое слово производящее?', items: C.SW_PAIR.filter((_, i) => ![7, 13, 14].includes(i)).map(([x, y, r, why]) => ({ w: x + ' — ' + y, why,
       steps: [{ q: 'Какое слово производящее?', o: [x + ' — производящее', y + ' — производящее', 'ни одно не образовано от другого'], a: r === 'a' ? x + ' — производящее' : r === 'b' ? y + ' — производящее' : 'ни одно не образовано от другого' }] })) }),
     // цепочка: сначала непроизводное слово, затем каждое следующее
-    swchain: C => ({ t: 'Цепочка образования слов', items: C.SW_CHAIN.map((ch, i) => { const mix = C.SW_CHAIN_MIX[i].map(k => ch[k]);
+    swchain: C => ({ t: 'Цепочка образования слов', items: C.SW_CHAIN.map((ch, i) => ({ ch, i })).filter(z => z.ch[0] !== 'порт').map(({ ch, i }) => { const mix = C.SW_CHAIN_MIX[i].map(k => ch[k]);
       const steps = [{ q: 'Какое слово непроизводное — начало цепочки?', o: mix, a: ch[0] }];
       for (let k = 1; k < ch.length - 1; k++) steps.push({ q: 'Какое слово образовано от «' + ch[k - 1] + '»?', o: mix.filter(x => ch.indexOf(x) >= k), a: ch[k] });
       return { w: mix.join(' · '), why: 'Цепочка: ' + ch.join(' → ') + '.', steps }; }) }),
@@ -24,7 +24,7 @@ module.exports = h => {
       const T = C.SW_TREE, items = [];
       const walk = (key, path) => T[key].o.forEach(([txt, nx], j) => {
         const st = { q: T[key].q, o: SHORT[key], a: SHORT[key][j] }, np = path.concat([st]);
-        if (nx.startsWith('r:')) { const [t, ex] = nx.slice(2).split('|'); items.push({ w: ex, why: 'Способ: ' + t.toLowerCase() + '.', steps: np.map(s => ({ ...s, o: pick5(s.o, s.a) })) }); }
+        if (nx.startsWith('r:')) { const [t, ex] = nx.slice(2).split('|'); items.push({ w: ex.replace('долг — долг', 'лук — лук'), why: 'Способ: ' + t.toLowerCase() + '.', steps: np.map(s => ({ ...s, o: pick5(s.o, s.a) })) }); }
         else walk(nx, np);
       });
       walk('start', []);
@@ -36,8 +36,8 @@ module.exports = h => {
       return { t: 'Способ словообразования (все способы)', items: C.SW_SP2.filter((_, i) => ![12, 13, 14, 15].includes(i)).map(([w, r, why]) => ({ w, why,
         steps: [{ q: 'Каким способом образовано слово?', o: rot(NEW.filter(x => x !== r).concat(['суффиксальный']), 0).concat([r]).sort((a, b) => C.SW_SPOSOB2.indexOf(a) - C.SW_SPOSOB2.indexOf(b)), a: r }] })) };
     },
-    swbuild: C => ({ t: 'Конструктор: слово из слова', items: C.SW_BUILD.map(([p, val, opts, ok, res, sp, why]) => ({ w: p + ' + ? → «' + val + '»', why: why + ' Получается: ' + res + '.',
-      steps: [{ q: 'Какое средство словообразования нужно?', o: opts, a: opts[ok] }, { q: 'Каким способом образовано «' + res + '»?', o: C.SW_SPOSOB.slice(0, 3), a: sp }] })) }),
+    swbuild: C => ({ t: 'Конструктор: слово из слова', items: C.SW_BUILD.map(([p, val, opts0, ok, res, sp, why]) => { const opts = opts0.map(o => (res === 'тракторист' && o === '-щик') ? '-ёр' : o); return ({ w: p + ' + ? → «' + val + '»', why: why + ' Получается: ' + res + '.',
+      steps: [{ q: 'Какое средство словообразования нужно?', o: opts, a: opts[ok] }, { q: 'Каким способом образовано «' + res + '»?', o: C.SW_SPOSOB.slice(0, 3), a: sp }] }); }) }),
     swabbr: C => ({ t: 'Какая это аббревиатура?', items: C.SW_ABBR.map(([w, full, r]) => ({ w, why: full + ': ' + r + ' аббревиатура — ' + C.SW_ABBR_READ[r] + '.',
       steps: [{ q: 'Какая это аббревиатура?', o: C.SW_ABBR_OPT, a: r }] })) }),
     swtrans: C => ({ t: 'Переход в другую часть речи', items: C.SW_TRANS.map(([w, s1, s2, tgt], i) => { const S = [s1, s2], ord = C.SW_TRANS_ORD[i], L = ['А', 'Б'];

@@ -6,7 +6,19 @@ window.RKI_COURSE={
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
-   sub:{ru:"Шесть букв А Е К М О Т, слоги, первые слова, вывески",uz:"Oltita harf А Е К М О Т, boʻgʻinlar, birinchi soʻzlar, peshtaxtalar",en:"Six letters А Е К М О Т, syllables, first words, signs"}},
+   sub:{ru:"Шесть букв А Е К М О Т, слоги, первые слова, вывески",uz:"Oltita harf А Е К М О Т, boʻgʻinlar, birinchi soʻzlar, peshlavhalar",en:"Six letters А Е К М О Т, syllables, first words, signs"}},
+  {id:"a1-0-2",n:"A1-0.2",module:"A1-0",title:{ru:"Ложные друзья: В Н Р С У Х",uz:"Yolgʻon doʻstlar: В Н Р С У Х",en:"False friends: В Н Р С У Х"},
+   sub:{ru:"Шесть букв, похожих на латинские, но читаемых иначе",uz:"Lotin harflariga oʻxshash, lekin boshqacha oʻqiladigan oltita harf",en:"Six letters that look Latin but sound different"}},
+  {id:"a1-0-3",n:"A1-0.3",module:"A1-0",title:{ru:"Новые буквы: Б Г Д Л П И",uz:"Yangi harflar: Б Г Д Л П И",en:"New letters: Б Г Д Л П И"},
+   sub:{ru:"Шесть новых букв, слоги, слова",uz:"Oltita yangi harf, boʻgʻinlar, soʻzlar",en:"Six new letters, syllables, words"}},
+  {id:"a1-0-4",n:"A1-0.4",module:"A1-0",title:{ru:"Новые буквы: Ж З Ф Ц Ч Ш Щ",uz:"Yangi harflar: Ж З Ф Ц Ч Ш Щ",en:"New letters: Ж З Ф Ц Ч Ш Щ"},
+   sub:{ru:"Семь букв: шипящие и другие",uz:"Yetti harf: shivirlovchi va boshqalar",en:"Seven letters: hushing sounds and others"}},
+  {id:"a1-0-5",n:"A1-0.5",module:"A1-0",title:{ru:"Гласные Э Ю Я Й и Ё",uz:"Э Ю Я Й va Ё harflari",en:"Letters Э Ю Я Й and Ё"},
+   sub:{ru:"«Двойные» гласные и краткое Й",uz:"«Qoʻsh» unlilar va qisqa Й",en:"Double vowels and short Й"}},
+  {id:"a1-0-6",n:"A1-0.6",module:"A1-0",title:{ru:"Ударение и редукция гласных",uz:"Urgʻu va unlilarning qisqarishi",en:"Stress and vowel reduction"},
+   sub:{ru:"молоко → [малако]: слышим и читаем по правилу",uz:"молоко → [малако]: eshitamiz va qoida boʻyicha oʻqiymiz",en:"молоко → [малако]: we hear and read by the rule"}},
+  {id:"a1-0-7",n:"A1-0.7",module:"A1-0",title:{ru:"Твёрдые и мягкие согласные. Мягкий знак",uz:"Qattiq va yumshoq undoshlar. Yumshoq belgi",en:"Hard and soft consonants. The soft sign"},
+   sub:{ru:"Пары т–т′, н–н′, знак Ь",uz:"т–т′, н–н′ juftliklari, Ь belgisi",en:"Pairs т–т′, н–н′, the sign Ь"}},
   {id:"a1-1-1",n:"A1-1.1",module:"A1-1",title:{ru:"Это… Кто это? Что это?",uz:"Bu… Bu kim? Bu nima?",en:"This is… Who is this? What is this?"},
    sub:{ru:"Кто это? Что это? Да, нет, не; слова по ситуациям",uz:"Kim bu? Nima bu? Ha, yoʻq, emas; vaziyatlar boʻyicha soʻzlar",en:"Who is this? What is this? Yes, no, not; words by situation"}}
  ]

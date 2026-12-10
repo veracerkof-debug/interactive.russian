@@ -12,11 +12,11 @@ LESSON.gn={
  "Похожие слова":["Oʻxshash soʻzlar","Similar words"],
  "Пропущенная буква":["Tushib qolgan harf","The missing letter"],
  "Письмо":["Yozuv","Writing"],
- "Вывески и меню":["Peshtaxtalar va menyu","Signs and menus"],
+ "Вывески и меню":["Peshlavhalar va menyu","Signs and menus"],
  "Правильное написание":["Toʻgʻri yozilishi","Correct spelling"],
  "Читаем предложения":["Gaplarni oʻqiymiz","Reading sentences"],
  "Устно и в паре":["Ogʻzaki va juftlikda","Spoken and in pairs"],
- "Свои вывески и фразы":["Oʻz peshtaxtalarim va iboralarim","My own signs and phrases"]
+ "Свои вывески и фразы":["Oʻz peshlavhalarim va iboralarim","My own signs and phrases"]
 };
 LESSON.textT=["Oʻqiymiz: «Там…»","Reading: «Там…»"];
 LESSON.sample=["Namuna javob:","Sample answer:"];

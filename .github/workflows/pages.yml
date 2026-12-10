@@ -26,7 +26,7 @@ jobs:
       - name: Сборка
         run: |
           python3 tools/build.py
-          mkdir -p _site && cp www/index.html _site/index.html && cp -r www/chunks _site/chunks   # основной файл и куски постепенной загрузки (chunks/)
+          mkdir -p _site && cp www/index.html _site/index.html && cp -r www/chunks _site/chunks && cp -r rki _site/rki   # пробный урок «Интерактивный Русский (как иностранный)»; основной файл и куски постепенной загрузки (chunks/)
       # книга для Deixis (формат deixis-book, docs/book/FORMAT.md): без ответов — на сайт в deixis/; с ответами — файлом запуска (Artifacts)
       - name: Книга для Deixis
         continue-on-error: true   # сбой выгрузки не мешает выкладке сайта

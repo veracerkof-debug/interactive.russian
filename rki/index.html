@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Интерактивный Русский (как иностранный)</title>
+<meta name="theme-color" content="#F6F3EC">
+<style>
+@font-face{font-family:"Old Standard TT";font-weight:400;font-style:normal;src:url(fonts/ost-normal-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Old Standard TT";font-weight:700;font-style:normal;src:url(fonts/ost-normal-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-style:italic;src:url(fonts/ost-italic-400.woff2) format("woff2");font-display:swap}
+:root{--bg:#F6F3EC;--cell:#FFFFFF;--ink:#2A2622;--l2:#7A7468;--l3:#B8AE98;--sep:#E3DDD0;--fill:#EDE5D6;--fill2:#E3DAC6;--tint:#7A5A34;--tint-text:#7A5A34;--on-tint:#FFFFFF;--ok:#3D7A4A;--okbg:#E4F0E4;--bad:#B0432F;--badbg:#F7E3DE;--serif:"Old Standard TT","Palatino Linotype",Palatino,Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17140F;--cell:#221E18;--ink:#F1EBDD;--l2:#A39B8A;--l3:#6E675A;--sep:#3A342A;--fill:#2E2820;--fill2:#3A3226;--tint:#C69A63;--tint-text:#D2A872;--on-tint:#1A0E00;--ok:#8CCB98;--okbg:#22331F;--bad:#E58B77;--badbg:#3A211B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17140F;--cell:#221E18;--ink:#F1EBDD;--l2:#A39B8A;--l3:#6E675A;--sep:#3A342A;--fill:#2E2820;--fill2:#3A3226;--tint:#C69A63;--tint-text:#D2A872;--on-tint:#1A0E00;--ok:#8CCB98;--okbg:#22331F;--bad:#E58B77;--badbg:#3A211B;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:84px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px)) 0 max(18px,env(safe-area-inset-right,0px))}
+header{padding:14px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:2px solid var(--tint);color:var(--tint);display:grid;place-items:center;font:700 24px/1 var(--serif)}
+.hbt{display:flex;flex-direction:column;min-width:0;flex:1}
+.wordmark{font:700 21px/1.1 var(--serif)}
+.oldsub{font:italic 13px var(--serif);color:var(--l2)}
+.lang{display:flex;gap:2px;background:var(--fill);border-radius:10px;padding:2px}
+.lang button{all:unset;cursor:pointer;font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;color:var(--l2)}
+.lang button[aria-pressed="true"]{background:var(--cell);color:var(--tint-text);box-shadow:0 0 0 1px var(--sep)}
+.crumb{font-size:13px;color:var(--l2);padding:6px 0 0}
+h1{font:700 30px/1.15 var(--serif);margin:6px 0 4px}
+h2{font:700 22px/1.2 var(--serif);margin:26px 0 8px}
+h3{font-size:15px;margin:16px 0 6px;color:var(--tint-text)}
+p{margin:8px 0}
+.card{background:var(--cell);border:1px solid var(--sep);border-radius:14px;padding:14px 16px;margin:12px 0}
+.goal{background:var(--fill);border-radius:14px;padding:12px 16px;margin:12px 0;font-size:15px}
+.goal b{font-family:var(--serif)}
+.dlg p{margin:6px 0;display:flex;gap:10px}
+.dlg .who{flex:0 0 22px;color:var(--l2);font-weight:700}
+.tr{display:block;font-size:13px;color:var(--l2);font-style:italic}
+.tr:empty{display:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--sep);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--l2)}
+.words td:first-child{font:700 19px var(--serif);white-space:nowrap}
+.tw{overflow-x:auto}
+.note{border-left:3px solid var(--tint);padding:4px 0 4px 12px;margin:12px 0;font-size:15px}
+.note b{color:var(--tint-text)}
+.mark{font-weight:700;color:var(--tint-text)}
+.ru{font-family:var(--serif);font-size:18px}
+.btn{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--tint);color:var(--on-tint);font-weight:700;font-size:15px;-webkit-tap-highlight-color:transparent}
+.btn.sec{background:var(--fill);color:var(--ink)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.tabbar button:focus-visible,.lang button:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.opts{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.opt{all:unset;cursor:pointer;box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid var(--sep);border-radius:12px;background:var(--cell);font-size:16px}
+.opt.sel{border-color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.q{font:400 21px/1.35 var(--serif);margin:10px 0}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--l2);margin-top:14px}
+.bar{height:4px;background:var(--fill);border-radius:2px;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--tint);border-radius:2px;transition:width .2s}
+.fb{margin:12px 0;padding:12px 14px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{all:unset;cursor:pointer;padding:9px 14px;border:1px solid var(--sep);border-radius:10px;background:var(--cell);font:18px var(--serif)}
+.chip.used{opacity:.35}
+.ans{min-height:48px;border-bottom:2px solid var(--sep);padding:8px 0;font:20px var(--serif);display:flex;gap:6px;flex-wrap:wrap}
+.sortrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--sep)}
+.sortrow .w{flex:1;font:19px var(--serif)}
+.sortrow button{all:unset;cursor:pointer;padding:7px 12px;border:1px solid var(--sep);border-radius:10px;font-size:14px;font-weight:600;background:var(--cell)}
+.sortrow button.sel{background:var(--tint);color:var(--on-tint);border-color:var(--tint)}
+.sortrow.ok button.sel{background:var(--ok);border-color:var(--ok);color:#fff}
+.sortrow.bad button.sel{background:var(--bad);border-color:var(--bad);color:#fff}
+input.txt{all:unset;box-sizing:border-box;width:100%;max-width:260px;border-bottom:2px solid var(--tint);font:22px var(--serif);padding:6px 2px;-webkit-user-select:text;user-select:text}
+.ex{background:var(--cell);border:1px solid var(--sep);border-radius:14px;padding:14px 16px;margin:12px 0}
+.ex h3{margin:0 0 6px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;color:var(--ink)}
+.stars{color:var(--tint);letter-spacing:2px;font-size:13px}
+.tag{font-size:11px;background:var(--fill);border-radius:6px;padding:2px 7px;color:var(--l2)}
+.ex ol{padding-left:22px;margin:8px 0}
+.ex li{margin:4px 0}
+.ex .obr{font-size:14px;color:var(--l2);background:var(--fill);border-radius:10px;padding:8px 12px;margin:8px 0}
+details.key{margin-top:8px}
+details.key summary{cursor:pointer;color:var(--tint-text);font-weight:600;font-size:14px;min-height:32px}
+details.key div{font-size:15px;padding-top:6px}
+.check{list-style:none;padding:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"☐";position:absolute;left:0;color:var(--tint)}
+.big{font:700 64px/1 var(--serif);color:var(--tint-text);margin:10px 0}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--sep);display:flex;justify-content:center;padding:0 0 env(safe-area-inset-bottom,0px);z-index:5}
+.tabbar nav{display:flex;width:100%;max-width:760px}
+.tabbar button{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;color:var(--l2);font-size:11px;-webkit-tap-highlight-color:transparent}
+.tabbar button svg{width:24px;height:24px}
+.tabbar button[aria-selected="true"]{color:var(--tint-text);font-weight:700}
+.foot{font-size:12px;color:var(--l2);text-align:center;padding:26px 0 8px}
+@media(min-width:700px){h1{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="logo" aria-hidden="true">ё</div>
+ <div class="hbt"><div class="wordmark">Интерактивный Русский</div><div class="oldsub">как иностранный · A1 · пробный урок</div></div>
+ <div class="lang" role="group" aria-label="Язык подсказок">
+  <button data-l="ru" aria-pressed="false">RU</button><button data-l="uz" aria-pressed="true">RU + UZ</button><button data-l="en" aria-pressed="false">RU + EN</button>
+ </div>
+</header>
+<div class="crumb">Модуль 1 «Знакомство» · урок 1 из 5</div>
+<main id="app"></main>
+<div class="foot">Пробная версия. Иллюстраций и звука пока нет. Автор — Александр Ким.</div>
+</div>
+<div class="tabbar"><nav id="tabs"></nav></div>
+
+<script>
+(()=>{
+"use strict";
+const ac=s=>String(s).replace(/'/g,"́");
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const SK="rki-a1-m1-u1";
+let S={lang:"uz",tab:"teor",done:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(SK)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+
+/* ---------- данные урока ---------- */
+// слова: русское слово (' — ударение), uz (латиница 1995), en
+const WORDS=[
+ ["дом","uy","house"],["стол","stol","table"],["окно'","deraza","window"],["кни'га","kitob","book"],
+ ["ру'чка","ruchka","pen"],["су'мка","sumka","bag"],["ма'ма","ona","mum"],["па'па","ota","dad"],
+ ["друг","doʻst","friend"],["студе'нт","talaba (yigit)","student (male)"],["студе'нтка","talaba (qiz)","student (female)"],["учи'тель","oʻqituvchi","teacher"]
+];
+const PEOPLE=["ма'ма","па'па","друг","студе'нт","студе'нтка","учи'тель"];
+const DLG=[
+ {t:"Диалог 1. Что это?",l:[
+  ["— ","Это дом?","Bu uy-mi?","Is this a house?"],
+  ["— ","Да, это дом.","Ha, bu uy.","Yes, this is a house."],
+  ["— ","Это стол?","Bu stol-mi?","Is this a table?"],
+  ["— ","Нет, это не стол. Это окно'.","Yoʻq, bu stol emas. Bu deraza.","No, this is not a table. This is a window."]]},
+ {t:"Диалог 2. Кто это?",l:[
+  ["— ","Кто это?","Bu kim?","Who is this?"],
+  ["— ","Это А'нна. Это студе'нтка.","Bu Anna. U talaba.","This is Anna. She is a student."],
+  ["— ","А это кто?","Bu esa kim?","And who is this?"],
+  ["— ","Это Ахма'д. Это студе'нт.","Bu Ahmad. U talaba.","This is Ahmad. He is a student."]]}
+];
+const LANGTIP={
+ uz:"<b>Для тех, кто говорит по-узбекски.</b> В узбекском «Bu uy» — «это дом»; в русском тоже нет слова «есть». Не говорите «Это есть дом». Вопрос <i>-mi</i> в русском передаётся только голосом: «Это дом?» (голос поднимается на слове «дом»).",
+ en:"<b>For English speakers.</b> «This is a house» in Russian is just «Это дом»: there is no word for «is» and no articles (a/the). Do not say «Это есть дом». A yes/no question is made by the voice alone: «Это дом?» — the voice rises on «дом»."
+};
+
+/* ---------- тренажёр: 15 заданий ---------- */
+const KT=["Кто","Что"];
+const TR=[
+ {t:"choice",q:"___ это? — Это мама.",o:["Кто","Что"],a:0,why:"Мама — человек. О людях спрашивают «Кто это?»."},
+ {t:"choice",q:"___ это? — Это окно.",o:["Кто","Что"],a:1,why:"Окно — предмет. О предметах спрашивают «Что это?»."},
+ {t:"choice",q:"___ это? — Это студент.",o:["Кто","Что"],a:0,why:"Студент — человек: «Кто это?»."},
+ {t:"choice",q:"___ это? — Это сумка.",o:["Кто","Что"],a:1,why:"Сумка — предмет: «Что это?»."},
+ {t:"choice",q:"— Это дом? — ___, это дом.",o:["Да","Нет","Не"],a:0,why:"Дом — это дом, ответ положительный: «Да, это дом»."},
+ {t:"choice",q:"— Это стол? — Нет, это ___ стол. Это окно.",o:["не","нет","есть"],a:0,why:"Отрицание перед словом — «не»: «Это не стол»."},
+ {t:"choice",q:"Как правильно?",o:["Это дом.","Это есть дом.","Дом это есть."],a:0,why:"В русском предложении «Это дом» нет слова «есть»."},
+ {t:"sort",q:"Нажмите: кто это или что это?",items:[["друг",0],["книга",1],["учитель",0],["дом",1],["мама",0],["ручка",1]],why:"Люди — «Кто?», предметы — «Что?»."},
+ {t:"order",q:"Составьте предложение.",w:["стол","не","Это"],a:"Это не стол",end:".",why:"Порядок: Это + не + слово."},
+ {t:"order",q:"Составьте вопрос.",w:["это","Кто"],a:"Кто это",end:"?",why:"Вопросительное слово — на первом месте: «Кто это?»."},
+ {t:"order",q:"Составьте ответ.",w:["окно","это","Нет,","не","дом."],a:"Нет, это не дом.",end:"",raw:1,why:"«Нет» + запятая + «это не» + слово."},
+ {t:"type",q:"Вставьте букву: кни_а",a:["г"],why:"кни́га — буква «г»."},
+ {t:"type",q:"Вставьте букву: су_ка",a:["м"],why:"су́мка — буква «м»."},
+ {t:"type",q:"Вставьте букву: студе_тка",a:["н"],why:"студе́нтка — буква «н»."},
+ {t:"choice",q:"«Кто это? — Это стол». Верно?",o:["Верно","Неверно"],a:1,why:"Стол — предмет. Нужно спросить: «Что это?»."}
+];
+
+/* ---------- упражнения в тетрадь ---------- */
+const EX=[
+ {n:1,st:1,g:"Кто или что?",task:"Вставить вопросительное слово «Кто» или «Что».",obr:"… это? Это мама. → Кто это? Это мама.",items:["… это? Это папа.","… это? Это книга.","… это? Это учитель.","… это? Это окно.","… это? Это друг.","… это? Это сумка.","… это? Это студентка.","… это? Это ручка."],key:"1) Кто; 2) Что; 3) Кто; 4) Что; 5) Кто; 6) Что; 7) Кто; 8) Что."},
+ {n:2,st:1,g:"Кто или что?",task:"Разделить слова на две группы: «Кто это?» и «Что это?».",obr:"мама — Кто это? Это мама.",items:["дом","друг","стол","учитель","сумка","студент","окно","папа","ручка","книга"],key:"Кто это? — друг, учитель, студент, папа. Что это? — дом, стол, сумка, окно, ручка, книга."},
+ {n:3,st:2,g:"Да и нет",task:"Ответить на вопросы. Если в скобках «да» — ответить «Да, это …», если «нет» — «Нет, это не …».",obr:"Это стол? (да) → Да, это стол. Это стол? (нет, окно) → Нет, это не стол. Это окно.",items:["Это дом? (да)","Это книга? (нет, ручка)","Это сумка? (да)","Это окно? (нет, стол)","Это студент? (да)"],key:"1) Да, это дом. 2) Нет, это не книга. Это ручка. 3) Да, это сумка. 4) Нет, это не окно. Это стол. 5) Да, это студент."},
+ {n:4,st:2,g:"Порядок слов",task:"Составить предложения из слов и поставить знак в конце.",obr:"дом / Это → Это дом.",items:["окно / это / не","Кто / это","сумка / Это","Что / это","не / это / учитель / Это"],key:"1) Это не окно. 2) Кто это? 3) Это сумка. 4) Что это? 5) Это не учитель."},
+ {n:5,st:2,g:"Перевод слов",task:"Записать по-русски. Слова — на выбранном языке подсказок (RU + UZ или RU + EN).",obr:"uy / house → дом",items:"LANGWORDS",key:"1) дом; 2) стол; 3) окно; 4) книга; 5) ручка; 6) сумка; 7) мама; 8) папа."},
+ {n:6,st:3,g:"Найди ошибку",task:"Найти ошибку в предложении и исправить его.",obr:"Что это? Это мама. → Кто это? Это мама.",items:["Что это? Это папа.","Это есть дом.","Кто это? Это окно.","Это не стол есть.","Это нет книга."],key:"1) Кто это? Это папа. 2) Это дом. 3) Что это? Это окно. 4) Это не стол. 5) Это не книга."},
+ {n:7,st:4,g:"Диалог",task:"Составить диалог из четырёх реплик по образцу. Использовать слова «стол» и «окно» или другие два слова урока.",obr:"— Это сумка? — Да, это сумка. — Это ручка? — Нет, это не ручка. Это книга.",items:[],key:"Образец ответа: — Это стол? — Да, это стол. — Это окно? — Нет, это не окно. Это дверь.",check:["есть вопрос «Это …?»","есть ответ «Да, это …»","есть ответ «Нет, это не …»","в конце каждого предложения знак"]},
+ {n:8,st:4,g:"О себе",task:"Написать три предложения о том, что и кто рядом с вами. Использовать «Это …», «Это не …» и «Кто это?» / «Что это?».",obr:"Это стол. Это не окно. Кто это? Это мама.",items:[],key:"Автоматической проверки нет — сверьте с образцом и чек-листом.",check:["три предложения","есть «Это …»","есть «Это не …»","заглавная буква и знак в конце"]}
+];
+
+/* ---------- тест: 8 слотов ---------- */
+const TE=[
+ {k:"one",q:"___ это? — Это папа.",o:["Кто","Что"],a:0,why:"Папа — человек: «Кто это?»."},
+ {k:"one",q:"Какой вопрос подходит к ответу «Это учитель»?",o:["Что это?","Кто это?","Это есть?"],a:1,why:"Учитель — человек: «Кто это?»."},
+ {k:"many",q:"Выберите слова, о которых спрашивают «Кто это?»",o:["друг","стол","мама","окно","учитель"],a:[0,2,4],why:"Друг, мама, учитель — люди."},
+ {k:"one",q:"— Это стол? — Нет, это окно. Как правильно ответить?",o:["Нет, это не стол. Это окно.","Нет, это стол не. Это окно.","Не, это не окно."],a:0,why:"«Нет, это не стол. Это окно.»"},
+ {k:"one",q:"Выберите правильное предложение.",o:["Это есть дом.","Это дом.","Дом это есть."],a:1,why:"В русском «Это дом» — без слова «есть»."},
+ {k:"type",q:"___ это? Это книга. (Кто / Что)",a:["что"],why:"Книга — предмет: «Что это?»."},
+ {k:"type",q:"Вставьте букву: су_ка",a:["м"],why:"су́мка."},
+ {k:"one",q:"В вопросе «Это дом?» голос поднимается на слове…",o:["Это","дом"],a:1,why:"В вопросе без вопросительного слова голос поднимается на том слове, о котором спрашивают."}
+];
+
+/* ---------- вспомогательные ---------- */
+const norm=s=>String(s).trim().toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tr=(u,e)=>S.lang==="ru"?"":(S.lang==="uz"?u:e);
+const trSpan=(u,e)=>{const t=tr(u,e);return t?`<span class="tr">${esc(t)}</span>`:""};
+const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+
+/* ---------- вкладки ---------- */
+const TABS=[
+ ["teor","Теория",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>'],
+ ["trn","Тренажёр",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'],
+ ["exr","Упражнения",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20l1-4 10-10 3 3-10 10zM14 8l3 3"/></svg>'],
+ ["tst","Тест",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9l2 2 4-4M9 15h6"/></svg>']
+];
+function drawTabs(){$("#tabs").innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${S.tab===t[0]}">${t[2]}<span>${t[1]}</span></button>`).join("")}
+
+/* ---------- теория ---------- */
+function teor(){
+ const dlg=DLG.map(d=>`<h3>${d.t}</h3><div class="card dlg">${d.l.map(r=>`<p><span class="who">${r[0]}</span><span><span class="ru">${ac(esc(r[1]))}</span>${trSpan(r[2],r[3])}</span></p>`).join("")}</div>`).join("");
+ const rows=WORDS.map(w=>`<tr><td>${ac(esc(w[0]))}</td><td>${S.lang==="en"?esc(w[2]):S.lang==="uz"?esc(w[1]):""}</td></tr>`).join("");
+ return `<h1>Это… Кто это? Что это?</h1>
+<div class="goal"><b>Цель урока.</b> Назвать предмет и человека, задать вопрос «Кто это? Что это?» и ответить «Да» или «Нет».</div>
+<h2>1. Слушаем и читаем</h2>${dlg}
+<h2>2. Слова урока</h2>
+<div class="card tw"><table class="words"><tr><th>Слово</th><th>${S.lang==="en"?"English":S.lang==="uz"?"Oʻzbekcha":""}</th></tr>${rows}</table></div>
+<p class="tr" style="display:block">Знак ́ показывает ударение. Слова без знака состоят из одного слога.</p>
+<h2>3. Кто? Что?</h2>
+<div class="card tw"><table><tr><th>О ком или о чём</th><th>Вопрос</th><th>Ответ</th></tr>
+<tr><td>человек</td><td class="ru"><span class="mark">Кто</span> это?</td><td class="ru">Это ма́ма. Это студе́нт.</td></tr>
+<tr><td>предмет</td><td class="ru"><span class="mark">Что</span> это?</td><td class="ru">Это дом. Это окно́.</td></tr></table></div>
+<div class="note"><b>Запомните.</b> Слово «это» не меняется: <span class="ru">Это дом. Это мама. Это окно.</span> Слова «есть» в таких предложениях нет.</div>
+<h2>4. Да и нет</h2>
+<div class="card tw"><table><tr><th>Вопрос</th><th>«Да»</th><th>«Нет»</th></tr>
+<tr><td class="ru">Это стол?</td><td class="ru">Да, это стол.</td><td class="ru">Нет, это <span class="mark">не</span> стол. Это окно́.</td></tr></table></div>
+<div class="note"><b>Интонация.</b> В вопросе «Это дом?» голос поднимается на слове <span class="ru">дом</span>. В ответе голос спускается: «Да, это дом».</div>
+${LANGTIP[S.lang]?`<div class="note">${LANGTIP[S.lang]}</div>`:""}
+<h2>5. Что делать дальше</h2>
+<p>Откройте «Тренажёр» (15 заданий, ответ сразу), затем «Упражнения» (8 заданий в тетрадь, ключи под каждым) и «Тест» (8 вопросов).</p>
+<p><button class="btn" data-go="trn">К тренажёру</button></p>`;
+}
+
+/* ---------- тренажёр ---------- */
+let T=null;
+function tStart(){T={i:0,ok:0,res:null,sel:[],ord:[],val:"",sorted:{}};}
+function tView(){
+ if(!T)tStart();
+ const n=TR.length;
+ if(T.i>=n){const pct=Math.round(T.ok/n*100);S.done.trn=pct;save();
+  return `<h1>Тренажёр</h1><div class="card"><div class="big">${T.ok} / ${n}</div><p>${pct>=80?"Хорошо! Переходите к упражнениям.":"Повторите теорию и пройдите ещё раз."}</p><p><button class="btn" data-a="trs">Ещё раз</button> <button class="btn sec" data-go="exr">К упражнениям</button></p></div>`}
+ const q=TR[T.i];let body="",ready=false;
+ if(q.t==="choice"){body=`<div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt ${T.res?(j===q.a?"ok":(T.sel[0]===j?"bad":"")):(T.sel[0]===j?"sel":"")}" data-a="pick" data-j="${j}">${esc(o)}</button>`).join("")}</div>`;ready=T.sel.length>0}
+ else if(q.t==="sort"){body=`<div class="q">${esc(q.q)}</div>`+q.items.map((it,j)=>{const c=T.sorted[j];const cls=T.res?(c===it[1]?"ok":"bad"):"";return `<div class="sortrow ${cls}"><span class="w">${esc(it[0])}</span>${KT.map((k,m)=>`<button class="${c===m?"sel":""}" data-a="srt" data-j="${j}" data-m="${m}" ${T.res?"disabled":""}>${k}?</button>`).join("")}</div>`}).join("");ready=Object.keys(T.sorted).length===q.items.length}
+ else if(q.t==="order"){if(!T.ord.length&&!T.res&&!T.init){T.pool=shuffle(q.w.map((w,j)=>j));T.init=1}
+  body=`<div class="q">${esc(q.q)}</div><div class="ans">${T.ord.map(j=>`<button class="chip" data-a="unord" data-j="${j}" ${T.res?"disabled":""}>${esc(q.w[j])}</button>`).join("")}</div><div class="chips">${T.pool.map(j=>`<button class="chip ${T.ord.includes(j)?"used":""}" data-a="ord" data-j="${j}" ${T.ord.includes(j)||T.res?"disabled":""}>${esc(q.w[j])}</button>`).join("")}</div>`;ready=T.ord.length===q.w.length}
+ else if(q.t==="type"){body=`<div class="q">${esc(q.q)}</div><input class="txt" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(T.val)}" ${T.res?"disabled":""} aria-label="Ответ">`;ready=T.val.trim().length>0}
+ let fb="";
+ if(T.res){fb=`<div class="fb ${T.res.ok?"ok":"bad"}"><b>${T.res.ok?"Верно":"Неверно"}</b>${T.res.right?`Правильно: <span class="ru">${esc(T.res.right)}</span><br>`:""}${esc(q.why)}</div>`}
+ const btn=T.res?`<button class="btn" data-a="next">${T.i===n-1?"Результат":"Дальше"}</button>`:`<button class="btn" data-a="chk" ${ready?"":"disabled"}>Проверить</button>`;
+ return `<h1>Тренажёр</h1><div class="meta"><span>Задание ${T.i+1} из ${n}</span><span>Верно: ${T.ok}</span></div><div class="bar"><i style="width:${T.i/n*100}%"></i></div><div class="card">${body}${fb}<p>${btn}</p></div>`;
+}
+function tCheck(){
+ const q=TR[T.i];let ok=false,right="";
+ if(q.t==="choice"){ok=T.sel[0]===q.a;right=q.o[q.a]}
+ else if(q.t==="sort"){ok=q.items.every((it,j)=>T.sorted[j]===it[1])}
+ else if(q.t==="order"){const s=T.ord.map(j=>q.w[j]).join(" ");ok=norm(s)===norm(q.a);right=q.a+(q.raw?"":q.end)}
+ else if(q.t==="type"){ok=q.a.includes(norm(T.val));right=q.a[0]}
+ if(ok)T.ok++;T.res={ok,right:ok?"":right};
+}
+
+/* ---------- упражнения ---------- */
+function exr(){
+ const lw=WORDS.slice(0,8).map((w,i)=>`${i+1}) ${S.lang==="en"?w[2]:w[1]}`);
+ return `<h1>Упражнения в тетрадь</h1><p class="tr" style="display:block">Выполняйте письменно. Ключ — под каждым упражнением. Звёзды — сложность (★ — самое лёгкое).</p>`+EX.map(e=>{
+  const items=e.items==="LANGWORDS"?lw.map(x=>x):e.items;
+  return `<div class="ex"><h3>№ ${e.n} <span class="stars">${stars(e.st)}</span> <span class="tag">${esc(e.g)}</span></h3><p>${esc(e.task)}</p><div class="obr">Образец: ${esc(e.obr)}</div>${items.length?`<ol>${items.map(i=>`<li class="ru">${esc(i)}</li>`).join("")}</ol>`:""}${e.check?`<p>Проверьте себя:</p><ul class="check">${e.check.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}<details class="key"><summary>Показать ключ</summary><div>${esc(e.key)}</div></details></div>`}).join("");
+}
+
+/* ---------- тест ---------- */
+let TS=null;
+function ts0(){TS={i:0,pts:0,res:null,sel:[],val:"",order:TE.map((q,i)=>i)};TS.opt=TE.map(q=>q.o?shuffle(q.o.map((_,j)=>j)):null)}
+function tsView(){
+ if(!TS)ts0();const n=TE.length;
+ if(TS.i>=n){const p=TS.pts/n*100;const g=p>=90?5:p>=75?4:p>=50?3:2;S.done.tst=g;save();
+  return `<h1>Тест</h1><div class="card"><div class="big">${g}</div><p>Верно ${TS.pts} из ${n} (${Math.round(p)} %). ${g>=3?"Урок сдан.":"Повторите урок и попробуйте снова."}</p><p><button class="btn" data-a="tsr">Ещё раз</button> <button class="btn sec" data-go="teor">К теории</button></p></div>`}
+ const q=TE[TS.i];let body="",ready=false;
+ if(q.k==="one"||q.k==="many"){body=`<div class="q">${esc(q.q)}</div>${q.k==="many"?`<p class="tr" style="display:block">Можно выбрать несколько ответов.</p>`:""}<div class="opts">${TS.opt[TS.i].map(j=>{const cor=q.k==="one"?j===q.a:q.a.includes(j);const s=TS.sel.includes(j);return `<button class="opt ${TS.res?(cor?"ok":(s?"bad":"")):(s?"sel":"")}" data-a="tpick" data-j="${j}">${esc(q.o[j])}</button>`}).join("")}</div>`;ready=TS.sel.length>0}
+ else{body=`<div class="q">${esc(q.q)}</div><input class="txt" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(TS.val)}" ${TS.res?"disabled":""} aria-label="Ответ">`;ready=TS.val.trim().length>0}
+ const fb=TS.res?`<div class="fb ${TS.res.ok?"ok":"bad"}"><b>${TS.res.ok?"Верно":"Неверно"}</b>${esc(q.why)}</div>`:"";
+ const btn=TS.res?`<button class="btn" data-a="tnext">${TS.i===n-1?"Результат":"Дальше"}</button>`:`<button class="btn" data-a="tchk" ${ready?"":"disabled"}>Ответить</button>`;
+ return `<h1>Тест</h1><div class="meta"><span>Вопрос ${TS.i+1} из ${n}</span><span>без подсказок</span></div><div class="bar"><i style="width:${TS.i/n*100}%"></i></div><div class="card">${body}${fb}<p>${btn}</p></div>`;
+}
+function tsCheck(){
+ const q=TE[TS.i];let ok=false;
+ if(q.k==="one")ok=TS.sel[0]===q.a;
+ else if(q.k==="many")ok=TS.sel.length===q.a.length&&q.a.every(j=>TS.sel.includes(j));
+ else ok=q.a.includes(norm(TS.val));
+ if(ok)TS.pts++;TS.res={ok};
+}
+
+/* ---------- отрисовка и события ---------- */
+function render(keepFocus){
+ drawTabs();
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===S.lang)));
+ const v={teor,trn:tView,exr,tst:tsView}[S.tab];
+ $("#app").innerHTML=v();
+ const inp=$("#tin");if(inp&&keepFocus){inp.focus();const l=inp.value.length;inp.setSelectionRange(l,l)}
+}
+function go(t){S.tab=t;save();history.replaceState(null,"","#"+t);render();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{
+ const lb=e.target.closest(".lang button");if(lb){S.lang=lb.dataset.l;save();render();return}
+ const tb=e.target.closest("#tabs button");if(tb){go(tb.dataset.t);return}
+ const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+ const b=e.target.closest("[data-a]");if(!b)return;
+ const a=b.dataset.a,j=+b.dataset.j;
+ if(S.tab==="trn"){
+  const q=TR[T.i]||{};
+  if(a==="trs"){tStart()}
+  else if(a==="pick"&&!T.res){T.sel=[j]}
+  else if(a==="srt"&&!T.res){T.sorted[j]=+b.dataset.m}
+  else if(a==="ord"&&!T.res){T.ord.push(j)}
+  else if(a==="unord"&&!T.res){T.ord=T.ord.filter(x=>x!==j)}
+  else if(a==="chk"){tCheck()}
+  else if(a==="next"){T.i++;T.res=null;T.sel=[];T.ord=[];T.val="";T.sorted={};T.init=0}
+  render(false);
+ }else if(S.tab==="tst"){
+  if(a==="tsr"){ts0()}
+  else if(a==="tpick"&&!TS.res){const q=TE[TS.i];if(q.k==="one")TS.sel=[j];else TS.sel=TS.sel.includes(j)?TS.sel.filter(x=>x!==j):[...TS.sel,j]}
+  else if(a==="tchk"){tsCheck()}
+  else if(a==="tnext"){TS.i++;TS.res=null;TS.sel=[];TS.val=""}
+  render(false);
+ }
+});
+document.addEventListener("input",e=>{
+ if(e.target.id!=="tin")return;
+ if(S.tab==="trn"){T.val=e.target.value}else if(S.tab==="tst"){TS.val=e.target.value}
+ const bt=document.querySelector('[data-a="chk"],[data-a="tchk"]');if(bt)bt.disabled=!e.target.value.trim();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&e.target.id==="tin"){const bt=document.querySelector('[data-a="chk"]:not([disabled]),[data-a="tchk"]:not([disabled])');if(bt)bt.click()}
+});
+const h=location.hash.slice(1);if(["teor","trn","exr","tst"].includes(h))S.tab=h;
+render();
+})();
+</script>
+</body>
+</html>

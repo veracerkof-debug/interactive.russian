@@ -212,16 +212,22 @@ function tchars(b) {
 // у каждой группы цена = постоянная (лишний слайд — дорого) + отклонение от 600 знаков + штраф за перебор; перед h1/h2 разрез выгоден;
 // после заголовка или вводной строки на «:» разрезать нельзя. Упражнение и тесты — на своём слайде; схема/тренажёр — со своей вводной строкой.
 const SOLO = new Set(['scheme', 'drill', 'interactive']), PRACT = new Set(['exercise', 'quiz']);
-const SL = { ideal: 600, soft: 800, fixed: 60000 };
+const SL = { ideal: 560, soft: 760, fixed: 75000 };
 function splitBig(b, max) {
-  const cut = (arr, wt) => { const out = []; let cur = [], w = 0; for (const x of arr) { const wx = wt(x); if (cur.length && w + wx > max) { out.push(cur); cur = []; w = 0; } cur.push(x); w += wx; } if (cur.length) out.push(cur); return out; };
-  if (weight(b) <= max) return [b];
+  // ровное деление: сначала число частей, затем равный вес — без «хвоста» из одной строки
+  const cut = (arr, wt, maxN = 1e9) => {
+    const ws = arr.map(wt), tot = ws.reduce((a, b) => a + b, 0), k = Math.max(Math.ceil(tot / max), Math.ceil(arr.length / maxN), 1), tgt = tot / k;
+    const out = []; let cur = [], w = 0;
+    arr.forEach((x, i) => { const left = arr.length - i; if (cur.length && out.length < k - 1 && (w + ws[i] / 2 > tgt || left <= k - out.length - 1)) { out.push(cur); cur = []; w = 0; } cur.push(x); w += ws[i]; });
+    if (cur.length) out.push(cur); return out;
+  };
+  if (weight(b) <= max && !(b.type === 'table' && (b.rows || []).length > 8)) return [b];
   if (b.type === 'list' || b.type === 'examples' || b.type === 'steps') {
     const groups = cut(b.items || [], x => plain(typeof x === 'string' ? x : x.text).length + 20);
     return groups.length > 1 ? groups.map(g => ({ ...b, items: g })) : [b];
   }
   if (b.type === 'table') {
-    const groups = cut(b.rows || [], r => r.reduce((q, c) => q + plain(cellText(c)).length + 8, 0));
+    const groups = cut(b.rows || [], r => r.reduce((q, c) => q + plain(cellText(c)).length + 8, 0), 8);
     return groups.length > 1 ? groups.map(g => ({ ...b, rows: g })) : [b];
   }
   return [b];
@@ -235,13 +241,14 @@ function layout(list) {
     if (!run.length) return;
     const blocks = run.flatMap(b => splitBig(b, SL.soft - 100));
     const n = blocks.length, w = blocks.map(weight), pre = [0]; w.forEach((x, i) => pre.push(pre[i] + x));
-    const forbid = j => j > 0 && (blocks[j - 1].type === 'heading' || isHang(blocks[j - 1]));
+    const lead = j => { const a = blocks[j - 1], nx = blocks[j]; return a && nx && a.type === 'paragraph' && plain(a.text).length <= 260 && ['table', 'list', 'examples', 'steps'].includes(nx.type); };
+    const forbid = j => j > 0 && (blocks[j - 1].type === 'heading' || isHang(blocks[j - 1]) || lead(j));
     const dp = Array(n + 1).fill(Infinity), from = Array(n + 1).fill(0); dp[0] = 0;
     for (let i = 1; i <= n; i++) for (let j = i - 1; j >= 0; j--) {
       const sz = pre[i] - pre[j]; if (sz > SL.soft * 1.6 && j < i - 1) break;
       if (forbid(j) || (i < n && forbid(i))) continue;
       const first = blocks[j];
-      const bonus = first.type === 'heading' ? (first.level === 1 ? 45000 : 12000) : 0;
+      const bonus = first.type === 'heading' ? (first.level === 1 ? 70000 : 40000) : 0;
       const cost = SL.fixed + (SL.ideal - sz) ** 2 + (sz > SL.soft ? (sz - SL.soft) ** 2 * 20 : 0) - bonus;
       if (dp[j] + cost < dp[i]) { dp[i] = dp[j] + cost; from[i] = j; }
     }

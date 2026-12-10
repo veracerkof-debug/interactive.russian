@@ -8,8 +8,8 @@ import kit
 from kit import K, svg_file
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(ROOT, 'rki', 'img')
-LESSONS = {'a1-0-1': 'scenes_a1_0_1', 'a1-1-1': 'scenes_a1_1_1'}
-LESSON_NAME = {'a1-0-1': 'A1-0.1', 'a1-1-1': 'A1-1.1'}
+LESSONS = {'a1-0-1': 'scenes_a1_0_1', 'a1-0-2': 'scenes_a1_0_2', 'a1-0-3': 'scenes_a1_0_3', 'a1-0-4': 'scenes_a1_0_4', 'a1-0-5': 'scenes_a1_0_5', 'a1-0-6': 'scenes_a1_0_6', 'a1-0-7': 'scenes_a1_0_7', 'a1-1-1': 'scenes_a1_1_1'}
+LESSON_NAME = {'a1-0-1': 'A1-0.1', 'a1-0-2': 'A1-0.2', 'a1-0-3': 'A1-0.3', 'a1-0-4': 'A1-0.4', 'a1-0-5': 'A1-0.5', 'a1-0-6': 'A1-0.6', 'a1-0-7': 'A1-0.7', 'a1-1-1': 'A1-1.1'}
 
 
 def build(which=None):
@@ -17,7 +17,10 @@ def build(which=None):
     for lid, modname in LESSONS.items():
         if which and lid not in which:
             continue
-        mod = importlib.import_module(modname)
+        try:
+            mod = importlib.import_module(modname)
+        except ModuleNotFoundError:
+            continue
         os.makedirs(os.path.join(OUT, lid), exist_ok=True)
         for sc in mod.SCENES:
             K.used = set(); K.texts = []; K.lw = 3.0

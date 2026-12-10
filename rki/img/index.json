@@ -23,7 +23,7 @@
     "en": "Two people with name badges: TOM (a man) and TOMA (a woman).",
     "ru": "Двое людей с бейджами: ТОМ (мужчина) и ТОМА (женщина)."
    },
-   "bytes": 9502,
+   "bytes": 9735,
    "texts": [
     "ТОМ",
     "ТОМА"
@@ -49,7 +49,7 @@
     "en": "Cover of the alphabet module: a teacher and a new student wave beside the letters A, E, K, M, O, T.",
     "ru": "Обложка модуля: преподаватель и новичок машут рукой рядом с плитками с буквами А Е К М О Т."
    },
-   "bytes": 9335,
+   "bytes": 9496,
    "texts": [
     "А",
     "Е",
@@ -78,11 +78,11 @@
     "mood": "спокойно"
    },
    "alt": {
-    "uz": "Kafe: menyuda KAKAO (bir piyola kakao) va KETA (baliq). Ofitsiant peshlavha oldida, mijoz menyuni koʻrsatadi.",
+    "uz": "Kafe: menyuda KAKAO (bir piyola kakao) va KETA (baliq). Ofitsiant peshtaxta oldida, mijoz menyuni koʻrsatadi.",
     "en": "A cafe: the menu shows KAKAO (a cup of cocoa) and KETA (a fish). A waiter stands at the counter, a customer points at the menu.",
     "ru": "Кафе: в меню КАКАО (чашка) и КЕТА (рыба). Официант у стойки, посетитель показывает на меню."
    },
-   "bytes": 12084,
+   "bytes": 12485,
    "texts": [
     "КАКАО",
     "КЕТА"
@@ -113,7 +113,7 @@
     "en": "A classroom: the teacher points at the letters A, E, K, M, O, T on the board; two students sit with notebooks.",
     "ru": "Класс: преподаватель показывает на доске буквы А Е К М О Т, двое учеников сидят с тетрадями."
    },
-   "bytes": 19116,
+   "bytes": 19589,
    "texts": [
     "А",
     "Е",
@@ -144,11 +144,755 @@
     "en": "A street with three signs: KATOK (skates), KOMETA (a comet), ATOM (an atom). A man looks up and points.",
     "ru": "Улица с тремя вывесками: КАТОК (коньки), КОМЕТА (комета), АТОМ (атом). Мужчина смотрит вверх и показывает."
    },
-   "bytes": 10099,
+   "bytes": 10692,
    "texts": [
     "АТОМ",
     "КАТОК",
     "КОМЕТА"
+   ]
+  },
+  {
+   "id": "a1-0-2-bejdzhi2",
+   "file": "img/a1-0-2/bejdzhi2.svg",
+   "lesson": "A1-0.2",
+   "scene": {
+    "place": "класс, утро",
+    "roles": [
+     "учитель",
+     "новый ученик",
+     "пятеро детей"
+    ],
+    "props": [
+     "бейджи ВОВА РОМА МАКС ВЕРА НАТА",
+     "пустой бейдж"
+    ],
+    "mood": "знакомство, тепло"
+   },
+   "alt": {
+    "uz": "Sinf: oʻqituvchi, koʻkragida ismlari yozilgan besh bola (ВОВА, РОМА, МАКС, ВЕРА, НАТА) va nishoni boʻsh yangi oʻquvchi.",
+    "en": "A class: a teacher, five children with badges (ВОВА, РОМА, МАКС, ВЕРА, НАТА) and a new student whose badge is still empty.",
+    "ru": "Класс: учитель, пятеро детей с бейджами (ВОВА, РОМА, МАКС, ВЕРА, НАТА) и новичок с пустым бейджем."
+   },
+   "bytes": 28912,
+   "texts": [
+    "ВЕРА",
+    "ВОВА",
+    "МАКС",
+    "НАТА",
+    "РОМА"
+   ]
+  },
+  {
+   "id": "a1-0-2-cover",
+   "file": "img/a1-0-2/cover.svg",
+   "lesson": "A1-0.2",
+   "scene": {
+    "place": "обложка урока",
+    "roles": [
+     "преподаватель",
+     "ученик-новичок"
+    ],
+    "props": [
+     "плитки В Н Р С У Х"
+    ],
+    "mood": "приветливо"
+   },
+   "alt": {
+    "uz": "Dars muqovasi: oʻqituvchi va yangi oʻquvchi В, Н, Р, С, У, Х harflari yonida qoʻl silkitadi.",
+    "en": "Lesson cover: a teacher and a new student wave beside the letters В, Н, Р, С, У, Х.",
+    "ru": "Обложка урока: преподаватель и новичок машут рядом с плитками В Н Р С У Х."
+   },
+   "bytes": 9604,
+   "texts": [
+    "В",
+    "Н",
+    "Р",
+    "С",
+    "У",
+    "Х"
+   ]
+  },
+  {
+   "id": "a1-0-2-kafe2",
+   "file": "img/a1-0-2/kafe2.svg",
+   "lesson": "A1-0.2",
+   "scene": {
+    "place": "кафе",
+    "roles": [
+     "официант",
+     "посетительница"
+    ],
+    "props": [
+     "меню СОК КАКАО КЕТА",
+     "стойка",
+     "стакан сока"
+    ],
+    "mood": "спокойно, вежливо"
+   },
+   "alt": {
+    "uz": "Kafe: menyuda СОК (sharbat), КАКАО va КЕТА (baliq). Ofitsiant peshtaxta yonida, mijoz ayol.",
+    "en": "A cafe: the menu shows СОК (juice), КАКАО (cocoa) and КЕТА (a fish). A waiter stands at the counter, a woman is the customer.",
+    "ru": "Кафе: в меню СОК, КАКАО, КЕТА. Официант у стойки, посетительница."
+   },
+   "bytes": 13431,
+   "texts": [
+    "КАКАО",
+    "КЕТА",
+    "СОК"
+   ]
+  },
+  {
+   "id": "a1-0-2-ulica",
+   "file": "img/a1-0-2/ulica.svg",
+   "lesson": "A1-0.2",
+   "scene": {
+    "place": "городская улица",
+    "roles": [
+     "мама",
+     "мальчик"
+    ],
+    "props": [
+     "вывеска МЕТРО",
+     "вывеска РЕСТОРАН",
+     "вывеска КАТОК"
+    ],
+    "mood": "любопытство, движение"
+   },
+   "alt": {
+    "uz": "Shahar koʻchasi: uchta peshlavha — МЕТРО, РЕСТОРАН, КАТОК. Ona va oʻgʻil bola oʻtib ketmoqda.",
+    "en": "A city street with three signs: МЕТРО (metro), РЕСТОРАН (restaurant), КАТОК (skating rink). A mother and a boy walk past.",
+    "ru": "Городская улица с вывесками МЕТРО, РЕСТОРАН, КАТОК; мимо идут мама и мальчик."
+   },
+   "bytes": 12945,
+   "texts": [
+    "КАТОК",
+    "М",
+    "МЕТРО",
+    "РЕСТОРАН"
+   ]
+  },
+  {
+   "id": "a1-0-3-bejdzhi",
+   "file": "img/a1-0-3/bejdzhi.svg",
+   "lesson": "A1-0.3",
+   "scene": {
+    "place": "класс (знакомство)",
+    "roles": [
+     "четверо учеников"
+    ],
+    "props": [
+     "бейджи ДИМА ЛИДА ТИМУР ДИЛДОРА"
+    ],
+    "mood": "тепло, знакомство"
+   },
+   "alt": {
+    "uz": "Koʻkraklarida ismlari yozilgan toʻrt tabassumli oʻquvchi: ДИМА, ЛИДА, ТИМУР, ДИЛДОРА.",
+    "en": "Four smiling students with name badges: ДИМА, ЛИДА, ТИМУР, ДИЛДОРА.",
+    "ru": "Четверо улыбающихся учеников с бейджами ДИМА, ЛИДА, ТИМУР, ДИЛДОРА."
+   },
+   "bytes": 15750,
+   "texts": [
+    "ДИЛДОРА",
+    "ДИМА",
+    "ЛИДА",
+    "ТИМУР"
+   ]
+  },
+  {
+   "id": "a1-0-3-cover",
+   "file": "img/a1-0-3/cover.svg",
+   "lesson": "A1-0.3",
+   "scene": {
+    "place": "класс",
+    "roles": [
+     "преподаватель",
+     "ученик-новичок"
+    ],
+    "props": [
+     "доска с буквами Б Г Д Л П И"
+    ],
+    "mood": "спокойно, любопытно"
+   },
+   "alt": {
+    "uz": "Dars muqovasi: oʻqituvchi doskadagi Б, Г, Д, Л, П, И harflarini koʻrsatadi, yangi oʻquvchi qoʻl silkitadi.",
+    "en": "Lesson cover: a teacher points at the letters Б, Г, Д, Л, П, И on the board; a new student waves.",
+    "ru": "Обложка урока: преподаватель показывает на доске буквы Б Г Д Л П И, новичок машет."
+   },
+   "bytes": 8912,
+   "texts": [
+    "Б",
+    "Г",
+    "Д",
+    "И",
+    "Л",
+    "П"
+   ]
+  },
+  {
+   "id": "a1-0-3-kafe",
+   "file": "img/a1-0-3/kafe.svg",
+   "lesson": "A1-0.3",
+   "scene": {
+    "place": "кафе",
+    "roles": [
+     "продавец",
+     "посетитель"
+    ],
+    "props": [
+     "меню ПЛОВ МОЛОКО",
+     "тарелка плова",
+     "молоко"
+    ],
+    "mood": "тепло"
+   },
+   "alt": {
+    "uz": "Kafe: menyuda ПЛОВ va МОЛОКО. Sotuvchi tabassum qiladi, mijoz menyuni koʻrsatadi.",
+    "en": "A cafe: the menu shows ПЛОВ (plov) and МОЛОКО (milk). The seller smiles, the customer points at the menu.",
+    "ru": "Кафе: в меню ПЛОВ и МОЛОКО. Продавец улыбается, посетитель показывает на меню."
+   },
+   "bytes": 13890,
+   "texts": [
+    "МОЛОКО",
+    "ПЛОВ"
+   ]
+  },
+  {
+   "id": "a1-0-3-klass",
+   "file": "img/a1-0-3/klass.svg",
+   "lesson": "A1-0.3",
+   "scene": {
+    "place": "класс",
+    "roles": [
+     "преподаватель"
+    ],
+    "props": [
+     "доска «Б б Г г Д д»",
+     "бейджи ДИМА ЛИДА ТИМУР ДИЛДОРА на партах",
+     "тетрадь"
+    ],
+    "mood": "спокойно"
+   },
+   "alt": {
+    "uz": "Sinf: oʻqituvchi doska yonida, ikki partada ДИМА, ЛИДА, ТИМУР, ДИЛДОРА nishonlari turibdi.",
+    "en": "A classroom: the teacher by the board; four name cards ДИМА, ЛИДА, ТИМУР, ДИЛДОРА on two desks.",
+    "ru": "Класс: преподаватель у доски, на двух партах бейджи ДИМА, ЛИДА, ТИМУР, ДИЛДОРА."
+   },
+   "bytes": 10839,
+   "texts": [
+    "Б б  Г г  Д д",
+    "ДИЛДОРА",
+    "ДИМА",
+    "ЛИДА",
+    "ТИМУР"
+   ]
+  },
+  {
+   "id": "a1-0-3-vyveski",
+   "file": "img/a1-0-3/vyveski.svg",
+   "lesson": "A1-0.3",
+   "scene": {
+    "place": "улица",
+    "roles": [
+     "мужчина"
+    ],
+    "props": [
+     "вывеска БАНК",
+     "вывеска БИЛЕТ",
+     "указатель ГОРОД"
+    ],
+    "mood": "удивление"
+   },
+   "alt": {
+    "uz": "Koʻcha: peshlavhalar — БАНК, БИЛЕТ, ГОРОД. Yigit tepaga qarab koʻrsatmoqda.",
+    "en": "A street with signs БАНК (bank), БИЛЕТ (ticket office), ГОРОД (city). A man looks up and points.",
+    "ru": "Улица: вывески БАНК, БИЛЕТ, ГОРОД. Мужчина смотрит вверх и показывает."
+   },
+   "bytes": 10639,
+   "texts": [
+    "БАНК",
+    "БИЛЕТ",
+    "ГОРОД"
+   ]
+  },
+  {
+   "id": "a1-0-4-cover",
+   "file": "img/a1-0-4/cover.svg",
+   "lesson": "A1-0.4",
+   "scene": {
+    "place": "обложка урока",
+    "roles": [
+     "преподаватель",
+     "ученик-новичок"
+    ],
+    "props": [
+     "плитки Ж З Ф Ц Ч Ш Щ"
+    ],
+    "mood": "приветливо"
+   },
+   "alt": {
+    "uz": "Dars muqovasi: oʻqituvchi va yangi oʻquvchi Ж, З, Ф, Ц, Ч, Ш, Щ harflari yonida qoʻl silkitadi.",
+    "en": "Lesson cover: a teacher and a new student wave beside the letters Ж, З, Ф, Ц, Ч, Ш, Щ.",
+    "ru": "Обложка урока: преподаватель и новичок машут рядом с плитками Ж З Ф Ц Ч Ш Щ."
+   },
+   "bytes": 9944,
+   "texts": [
+    "Ж",
+    "З",
+    "Ф",
+    "Ц",
+    "Ч",
+    "Ш",
+    "Щ"
+   ]
+  },
+  {
+   "id": "a1-0-4-kafe",
+   "file": "img/a1-0-4/kafe.svg",
+   "lesson": "A1-0.4",
+   "scene": {
+    "place": "кафе",
+    "roles": [
+     "официант",
+     "посетительница"
+    ],
+    "props": [
+     "меню БОРЩ ОГУРЕЦ ФРУКТ",
+     "тарелка борща",
+     "чашка",
+     "шапка на крючке"
+    ],
+    "mood": "уютно"
+   },
+   "alt": {
+    "uz": "Kafe: menyuda БОРЩ, ОГУРЕЦ, ФРУКТ. Stolda likopcha va piyola, ilgakda shapka; ofitsiant va mijoz.",
+    "en": "A cafe: the menu shows БОРЩ (borscht), ОГУРЕЦ (cucumber), ФРУКТ (fruit). A plate and a cup on the table, a hat on a hook, a waiter and a customer.",
+    "ru": "Кафе: в меню БОРЩ, ОГУРЕЦ, ФРУКТ. На столе тарелка и чашка, на крючке шапка, официант и посетительница."
+   },
+   "bytes": 14546,
+   "texts": [
+    "БОРЩ",
+    "ОГУРЕЦ",
+    "ФРУКТ"
+   ]
+  },
+  {
+   "id": "a1-0-4-klass",
+   "file": "img/a1-0-4/klass.svg",
+   "lesson": "A1-0.4",
+   "scene": {
+    "place": "класс",
+    "roles": [
+     "преподаватель",
+     "ученик-новичок"
+    ],
+    "props": [
+     "бейджи ЗИНА ФОМА ЖАННА на партах",
+     "ручка",
+     "фото на стене"
+    ],
+    "mood": "спокойно, дружелюбно"
+   },
+   "alt": {
+    "uz": "Sinf: oʻqituvchi va yangi oʻquvchi; partalarda ЗИНА, ФОМА, ЖАННА nishonlari, devorda surat.",
+    "en": "A classroom: a teacher and a new student; name cards ЗИНА, ФОМА, ЖАННА on the desks, a photo on the wall.",
+    "ru": "Класс: преподаватель и новичок; на партах бейджи ЗИНА, ФОМА, ЖАННА, на стене фото."
+   },
+   "bytes": 12918,
+   "texts": [
+    "Ж ж  З з  Ф ф",
+    "ЖАННА",
+    "ЗИНА",
+    "ФОМА"
+   ]
+  },
+  {
+   "id": "a1-0-4-ulica",
+   "file": "img/a1-0-4/ulica.svg",
+   "lesson": "A1-0.4",
+   "scene": {
+    "place": "улица, солнечно",
+    "roles": [
+     "мальчик в плаще"
+    ],
+    "props": [
+     "вывеска ШКОЛА",
+     "вывеска ЗООПАРК",
+     "вывеска ФОТО",
+     "жук на листе"
+    ],
+    "mood": "весело"
+   },
+   "alt": {
+    "uz": "Quyoshli koʻcha: peshlavhalar ШКОЛА, ЗООПАРК, ФОТО. Yomgʻirpoʻsh kiygan bola; bargda qoʻngʻiz.",
+    "en": "A sunny street with signs ШКОЛА (school), ЗООПАРК (zoo), ФОТО (photo shop). A boy in a raincoat; a beetle on a leaf.",
+    "ru": "Солнечная улица с вывесками ШКОЛА, ЗООПАРК, ФОТО; мальчик в плаще, жук на листе."
+   },
+   "bytes": 14630,
+   "texts": [
+    "ЗООПАРК",
+    "ФОТО",
+    "ШКОЛА"
+   ]
+  },
+  {
+   "id": "a1-0-5-cover",
+   "file": "img/a1-0-5/cover.svg",
+   "lesson": "A1-0.5",
+   "scene": {
+    "place": "обложка урока",
+    "roles": [
+     "преподаватель",
+     "ученик-новичок"
+    ],
+    "props": [
+     "плитки Э Ю Я Й Ё"
+    ],
+    "mood": "приветливо"
+   },
+   "alt": {
+    "uz": "Dars muqovasi: oʻqituvchi va yangi oʻquvchi Э, Ю, Я, Й, Ё harflari yonida qoʻl silkitadi.",
+    "en": "Lesson cover: a teacher and a new student wave beside the letters Э, Ю, Я, Й, Ё.",
+    "ru": "Обложка урока: преподаватель и новичок машут рядом с плитками Э Ю Я Й Ё."
+   },
+   "bytes": 9107,
+   "texts": [
+    "Ё",
+    "Й",
+    "Э",
+    "Ю",
+    "Я"
+   ]
+  },
+  {
+   "id": "a1-0-5-kafe",
+   "file": "img/a1-0-5/kafe.svg",
+   "lesson": "A1-0.5",
+   "scene": {
+    "place": "кафе",
+    "roles": [
+     "официант",
+     "посетительница"
+    ],
+    "props": [
+     "меню МЕНЮ ЧАЙ МЯСО ЯБЛОКО",
+     "чашка чая"
+    ],
+    "mood": "уютно, приветливо"
+   },
+   "alt": {
+    "uz": "Kafe menyusi: МЕНЮ — ЧАЙ, МЯСО, ЯБЛОКО. Ofitsiant peshtaxta yonida, mijoz ayol.",
+    "en": "A cafe: the board МЕНЮ lists ЧАЙ (tea), МЯСО (meat), ЯБЛОКО (apple). A waiter at the counter and a woman customer.",
+    "ru": "Кафе: в МЕНЮ ЧАЙ, МЯСО, ЯБЛОКО. Официант у стойки, посетительница."
+   },
+   "bytes": 13037,
+   "texts": [
+    "МЕНЮ",
+    "МЯСО",
+    "ЧАЙ",
+    "ЯБЛОКО"
+   ]
+  },
+  {
+   "id": "a1-0-5-klass",
+   "file": "img/a1-0-5/klass.svg",
+   "lesson": "A1-0.5",
+   "scene": {
+    "place": "класс",
+    "roles": [
+     "учитель",
+     "новичок",
+     "четверо детей"
+    ],
+    "props": [
+     "доска ЭХО ПОЭТ ЮМОР",
+     "бейджи ЮРА ЯНА ЭММА ЭДИК"
+    ],
+    "mood": "спокойно, дружелюбно"
+   },
+   "alt": {
+    "uz": "Sinf: doskada ЭХО, ПОЭТ, ЮМОР; toʻrt bolaning nishonlarida ЮРА, ЯНА, ЭММА, ЭДИК; oʻqituvchi va yangi oʻquvchi.",
+    "en": "A classroom: the board shows ЭХО, ПОЭТ, ЮМОР; four children wear badges ЮРА, ЯНА, ЭММА, ЭДИК; a teacher and a new student.",
+    "ru": "Класс: на доске ЭХО, ПОЭТ, ЮМОР; четверо детей с бейджами ЮРА, ЯНА, ЭММА, ЭДИК; учитель и новичок."
+   },
+   "bytes": 25688,
+   "texts": [
+    "ПОЭТ",
+    "ЭДИК",
+    "ЭММА",
+    "ЭХО",
+    "ЮМОР",
+    "ЮРА",
+    "ЯНА"
+   ]
+  },
+  {
+   "id": "a1-0-5-ulica",
+   "file": "img/a1-0-5/ulica.svg",
+   "lesson": "A1-0.5",
+   "scene": {
+    "place": "городская улица, остановка",
+    "roles": [
+     "женщина",
+     "ребёнок"
+    ],
+    "props": [
+     "МУЗЕЙ",
+     "ТРАМВАЙ",
+     "ЁЛКА",
+     "афиша ПОЛЁТ"
+    ],
+    "mood": "тепло, неторопливо"
+   },
+   "alt": {
+    "uz": "Koʻcha: muzey (МУЗЕЙ), tramvay bekati (ТРАМВАЙ), archa (ЁЛКА), raketali afisha (ПОЛЁТ). Ayol bola bilan ketmoqda.",
+    "en": "A street: a museum (МУЗЕЙ), a tram stop (ТРАМВАЙ), a fir tree (ЁЛКА), a poster with a rocket (ПОЛЁТ). A woman walks with a child.",
+    "ru": "Улица: МУЗЕЙ, остановка ТРАМВАЙ, ЁЛКА, афиша ПОЛЁТ с ракетой; женщина идёт с ребёнком."
+   },
+   "bytes": 12347,
+   "texts": [
+    "ЁЛКА",
+    "МУЗЕЙ",
+    "ПОЛЁТ",
+    "ТРАМВАЙ"
+   ]
+  },
+  {
+   "id": "a1-0-6-kafe",
+   "file": "img/a1-0-6/kafe.svg",
+   "lesson": "A1-0.6",
+   "scene": {
+    "place": "кафе у школы",
+    "roles": [
+     "преподаватель",
+     "ученик-новичок"
+    ],
+    "props": [
+     "молоко",
+     "вода",
+     "какао",
+     "яйцо"
+    ],
+    "mood": "спокойно, любопытно"
+   },
+   "alt": {
+    "uz": "Kafe peshtaxtasi: sut (МОЛОКО), suv (ВОДА), kakao (КАКАО), tuxum (ЯЙЦО). Oʻqituvchi va yangi oʻquvchi.",
+    "en": "A cafe counter: МОЛОКО (milk), ВОДА (water), КАКАО (cocoa), ЯЙЦО (egg). A teacher and a new student.",
+    "ru": "Стойка кафе: МОЛОКО, ВОДА, КАКАО, ЯЙЦО. Преподаватель и новичок."
+   },
+   "bytes": 12570,
+   "texts": [
+    "ВОДА",
+    "КАКАО",
+    "МОЛОКО",
+    "ЯЙЦО"
+   ]
+  },
+  {
+   "id": "a1-0-6-klass",
+   "file": "img/a1-0-6/klass.svg",
+   "lesson": "A1-0.6",
+   "scene": {
+    "place": "класс",
+    "roles": [
+     "преподаватель",
+     "ученик"
+    ],
+    "props": [
+     "окно",
+     "доска ШКОЛА",
+     "парта"
+    ],
+    "mood": "сосредоточенно"
+   },
+   "alt": {
+    "uz": "Sinf: deraza (ОКНО), doskada ШКОЛА, oʻquvchi boshini (ГОЛОВА) ushlaydi.",
+    "en": "A classroom: a window (ОКНО), the board with ШКОЛА, a student touches his head (ГОЛОВА).",
+    "ru": "Класс: окно (ОКНО), доска со словом ШКОЛА, ученик касается головы (ГОЛОВА)."
+   },
+   "bytes": 11860,
+   "texts": [
+    "ГОЛОВА",
+    "ОКНО",
+    "ШКОЛА"
+   ]
+  },
+  {
+   "id": "a1-0-6-semya",
+   "file": "img/a1-0-6/semya.svg",
+   "lesson": "A1-0.6",
+   "scene": {
+    "place": "дом, комната",
+    "roles": [
+     "мама",
+     "сестра",
+     "ученик"
+    ],
+    "props": [
+     "бейдж МАМА",
+     "бейдж СЕСТРА",
+     "два стула",
+     "фото"
+    ],
+    "mood": "тепло"
+   },
+   "alt": {
+    "uz": "Uy: ona (МАМА), opa-singil (СЕСТРА) va oʻquvchi. Ikki stul va surat.",
+    "en": "A home: a mother (МАМА), a sister (СЕСТРА) and a student; two chairs and a photo on the wall.",
+    "ru": "Дом: мама (МАМА), сестра (СЕСТРА) и ученик; два стула и фото."
+   },
+   "bytes": 14590,
+   "texts": [
+    "МАМА",
+    "СЕСТРА"
+   ]
+  },
+  {
+   "id": "a1-0-6-ulica",
+   "file": "img/a1-0-6/ulica.svg",
+   "lesson": "A1-0.6",
+   "scene": {
+    "place": "улица города весной",
+    "roles": [
+     "преподаватель",
+     "ученик"
+    ],
+    "props": [
+     "дорога",
+     "река",
+     "трава",
+     "собака",
+     "табличка УЛИЦА"
+    ],
+    "mood": "светло"
+   },
+   "alt": {
+    "uz": "Bahor koʻchasi: yoʻl (ДОРОГА), daryo (РЕКА), oʻt (ТРАВА), it, tabliqa УЛИЦА. Oʻqituvchi oʻquvchi bilan ketmoqda.",
+    "en": "A spring street: a road (ДОРОГА), a river (РЕКА), grass (ТРАВА), a dog, the sign УЛИЦА. A teacher walks with a student.",
+    "ru": "Весенняя улица: ДОРОГА, РЕКА, ТРАВА, собака, табличка УЛИЦА. Преподаватель идёт с учеником."
+   },
+   "bytes": 12211,
+   "texts": [
+    "ВЕСНА",
+    "ДОРОГА",
+    "РЕКА",
+    "ТРАВА",
+    "УЛИЦА"
+   ]
+  },
+  {
+   "id": "a1-0-7-kafe",
+   "file": "img/a1-0-7/kafe.svg",
+   "lesson": "A1-0.7",
+   "scene": {
+    "place": "кафе",
+    "roles": [
+     "преподаватель",
+     "ученик"
+    ],
+    "props": [
+     "меню СОЛЬ ЛУК",
+     "карточка ДЕНЬ"
+    ],
+    "mood": "спокойно"
+   },
+   "alt": {
+    "uz": "Kafe: menyuda СОЛЬ va ЛУК, devorda ДЕНЬ kartochkasi. Oʻqituvchi va oʻquvchi menyuni oʻqiydi.",
+    "en": "A cafe: the menu shows СОЛЬ (salt) and ЛУК (onion); a card ДЕНЬ hangs on the wall. A teacher and a student read the menu.",
+    "ru": "Кафе: в меню СОЛЬ и ЛУК, на стене карточка ДЕНЬ. Преподаватель и ученик читают меню."
+   },
+   "bytes": 11792,
+   "texts": [
+    "ДЕНЬ",
+    "ЛУК",
+    "СОЛЬ"
+   ]
+  },
+  {
+   "id": "a1-0-7-klass",
+   "file": "img/a1-0-7/klass.svg",
+   "lesson": "A1-0.7",
+   "scene": {
+    "place": "класс",
+    "roles": [
+     "преподаватель",
+     "ученик-новичок"
+    ],
+    "props": [
+     "доска ДЕНЬ ПЯТЬ СЕМЬ ВОСЕМЬ",
+     "тетрадь ПИСЬМО",
+     "словарь"
+    ],
+    "mood": "тепло, спокойно"
+   },
+   "alt": {
+    "uz": "Sinf: oʻqituvchi doskaga ДЕНЬ, ПЯТЬ, СЕМЬ, ВОСЕМЬ yozgan; oʻquvchi daftar bilan oʻqiydi, stolda lugʻat.",
+    "en": "A classroom: the teacher has written ДЕНЬ, ПЯТЬ, СЕМЬ, ВОСЕМЬ on the board; a student reads aloud, a notebook with ПИСЬМО and a dictionary lie on the desk.",
+    "ru": "Класс: на доске ДЕНЬ, ПЯТЬ, СЕМЬ, ВОСЕМЬ; ученик читает вслух, на столе тетрадь ПИСЬМО и словарь."
+   },
+   "bytes": 11221,
+   "texts": [
+    "ВОСЕМЬ",
+    "ДЕНЬ",
+    "ПИСЬМО",
+    "ПЯТЬ",
+    "СЕМЬ",
+    "СЛОВАРЬ"
+   ]
+  },
+  {
+   "id": "a1-0-7-pismo",
+   "file": "img/a1-0-7/pismo.svg",
+   "lesson": "A1-0.7",
+   "scene": {
+    "place": "стол ученика",
+    "roles": [],
+    "props": [
+     "тетрадь ПИСЬМО",
+     "словарь СЛОВАРЬ",
+     "ручка",
+     "лампа"
+    ],
+    "mood": "сосредоточенно"
+   },
+   "alt": {
+    "uz": "Oʻquvchi stoli: daftarda ПИСЬМО, lugʻat СЛОВАРЬ, qalam va chiroq.",
+    "en": "A student's desk: a notebook with ПИСЬМО (a letter), a dictionary СЛОВАРЬ, a pen and a lamp.",
+    "ru": "Стол ученика: тетрадь со словом ПИСЬМО, словарь СЛОВАРЬ, ручка и лампа."
+   },
+   "bytes": 9457,
+   "texts": [
+    "ПИСЬМО",
+    "СЛОВАРЬ"
+   ]
+  },
+  {
+   "id": "a1-0-7-ulica",
+   "file": "img/a1-0-7/ulica.svg",
+   "lesson": "A1-0.7",
+   "scene": {
+    "place": "угол квартала",
+    "roles": [
+     "мать с дочерью",
+     "мальчик"
+    ],
+    "props": [
+     "вывеска УГОЛ",
+     "вывеска УГОЛЬ и мешки угля",
+     "витрина СЛОВАРЬ",
+     "люк"
+    ],
+    "mood": "любопытство"
+   },
+   "alt": {
+    "uz": "Kvartal burchagi: doʻkon УГОЛ, koʻmir doʻkoni УГОЛЬ (qoplar), kitob doʻkoni СЛОВАРЬ, quduq qopqogʻi. Ona, qizi va oʻgʻil bola.",
+    "en": "A street corner: a small shop УГОЛ (corner), a coal shop УГОЛЬ (sacks of coal), a bookshop window СЛОВАРЬ (dictionary), a manhole. A mother with her daughter and a boy.",
+    "ru": "Угол квартала: магазинчик УГОЛ, УГОЛЬ с мешками угля, витрина СЛОВАРЬ, люк. Мать с дочерью и мальчик."
+   },
+   "bytes": 17674,
+   "texts": [
+    "СЛОВАРЬ",
+    "УГОЛ",
+    "УГОЛЬ"
    ]
   },
   {
@@ -175,7 +919,7 @@
     "en": "A room with a sofa, a lamp, a window and a table. A girl sits on the sofa.",
     "ru": "Комната: диван, лампа, окно и стол. На диване сидит девочка."
    },
-   "bytes": 12644,
+   "bytes": 13429,
    "texts": []
   },
   {
@@ -200,7 +944,7 @@
     "en": "On the table: tea, juice, bread, milk, water and an apple.",
     "ru": "На столе: чай, сок, хлеб, молоко, вода и яблоко."
    },
-   "bytes": 10360,
+   "bytes": 10569,
    "texts": []
   },
   {
@@ -226,7 +970,7 @@
     "en": "A city street: a shop, a park, a bus, a car and a man walking.",
     "ru": "Городская улица: магазин, парк, автобус, машина и идущий мужчина."
    },
-   "bytes": 11428,
+   "bytes": 12021,
    "texts": []
   },
   {
@@ -254,7 +998,7 @@
     "en": "A classroom: a board, a desk, a chair, a notebook, a book, a pen, a bag, a window and a door.",
     "ru": "Класс: доска, стол, стул, тетрадь, книга, ручка, сумка, окно и дверь."
    },
-   "bytes": 8682,
+   "bytes": 9131,
    "texts": []
   },
   {
@@ -284,7 +1028,7 @@
     "en": "A family in a row: grandmother, grandfather, mother, father, sister and brother.",
     "ru": "Семья в ряд: бабушка, дедушка, мама, папа, сестра и брат."
    },
-   "bytes": 24917,
+   "bytes": 25438,
    "texts": []
   },
   {
@@ -308,7 +1052,7 @@
     "en": "Five animals: a cat, a dog, a bird, a fish and a mouse.",
     "ru": "Пять животных: кошка, собака, птица, рыба и мышь."
    },
-   "bytes": 9603,
+   "bytes": 10052,
    "texts": []
   }
  ]

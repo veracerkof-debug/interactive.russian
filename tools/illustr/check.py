@@ -9,6 +9,9 @@ import build, kit
 from kit import PAL, contrast
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); OUT = os.path.join(ROOT, 'rki', 'img')
 bad = 0
+ACC = ['АЕКМОТ', 'ВНРСУХ', 'БГДЛПИ', 'ЖЗФЦЧШЩ', 'ЭЮЯЙЁ', '', 'Ь']
+ACC = [''.join(ACC[:i+1]) for i in range(len(ACC))]
+ACC = [ACC[0]] + ACC  # индекс n = номер урока 0.n
 def fail(m):
     global bad; bad += 1; print('ОШИБКА:', m)
 
@@ -18,9 +21,12 @@ for e in idx:
     texts = re.findall(r'<text[^>]*>(.*?)</text>', s)
     rest = re.sub(r'<text[^>]*>.*?</text>', '', s)
     if re.search('[А-Яа-яЁё]', rest): fail(f"{e['id']}: кириллица вне <text>")
-    if e['id'].startswith('a1-0-1'):
+    if e['id'].startswith('a1-0-'):
+        n = int(e['id'].split('-')[2])
+        allowed = set(ACC[n]) 
         for t in texts:
-            if set(t) - set('АЕКМОТ'): fail(f"{e['id']}: лишние буквы в «{t}»")
+            tt = t.replace(' ', '')
+            if set(tt.upper()) - allowed: fail(f"{e['id']}: лишние буквы в «{t}»: {sorted(set(tt.upper()) - allowed)}")
     elif texts: fail(f"{e['id']}: надписи в картинке A1-1.1 не нужны")
     if e['bytes'] > 60*1024: fail(f"{e['id']}: {e['bytes']} байт > 60 КБ")
     for (t, fg, bg) in e['_contrast']:
@@ -31,7 +37,8 @@ for e in idx:
     print(f"{e['id']:22} {e['bytes']/1024:5.1f} КБ  надписи: {sorted(set(texts))}")
 # линия на основных поверхностях
 for n in ('wall', 'wall2', 'wall3', 'floor', 'paper', 'sky', 'pave', 'skin1', 'skin2', 'skin3', 'cream'):
-    print(f"  ink/{n}: светлая {contrast(PAL['ink'][0], PAL[n][0]):.1f}, тёмная {contrast(PAL['ink'][1], PAL[n][1]):.1f}")
+    print(f"  контур/{n}: светлая {contrast(PAL['ink'][0], PAL[n][0]):.1f}, тёмная (inkbg, осветлён) {contrast(PAL['inkbg'][1], PAL[n][1]):.1f}")
+    if contrast(PAL['inkbg'][1], PAL[n][1]) < 3 and n in ('wall','wall2','wall3','floor','sky','pave'): fail('контур на тёмном фоне < 3: ' + n)
 m = json.load(open(os.path.join(OUT, 'index.json'), encoding='utf-8'))
 for im in m['images']:
     if not os.path.exists(os.path.join(ROOT, 'rki', im['file'])): fail('нет файла ' + im['file'])

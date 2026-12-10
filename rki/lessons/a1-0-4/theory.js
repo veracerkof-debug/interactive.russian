@@ -7,6 +7,8 @@ const T3p=y=>`<p>${MT(y.ru,y.uz,y.en)}</p>`;
 const T3N=y=>`<p>${MT(y.ru.replace("{N}",L.prevLetters.length),y.uz.replace("{N}",L.prevLetters.length),y.en.replace("{N}",L.prevLetters.length))}</p>`;
 const T3ti=k=>HD("h3","",TH.titles[k].ru,TH.titles[k].uz,TH.titles[k].en);
 const T3no=(k,arr)=>`<div class="note"><b>${MT(TH.titles[k].ru,TH.titles[k].uz,TH.titles[k].en)}.</b>${arr.map(T3p).join("")}</div>`;
+// иллюстрации: показываем, только если сцена подключена в LESSON.scenes
+const pic=k=>(Array.isArray(L.scenes)?L.scenes.includes(k):L.scenes&&L.scenes[k])?E.img(k):"";
 function teor(){
  const nW=WORDS.length,nC=WORDS.filter(isCore).length,nX=nW-nC;
  const lang=S.lang;
@@ -29,6 +31,7 @@ function teor(){
  return `<h1>${esc(nat("Yangi harflar: Ж З Ф Ц Ч Ш Щ","New letters: Ж З Ф Ц Ч Ш Щ","Новые буквы: Ж З Ф Ц Ч Ш Щ"))}</h1>
 <div class="goal"><b>${esc(nat(TH.titles.goal.uz,TH.titles.goal.en,TH.titles.goal.ru))}.</b> ${MT(goalRu,goalUz,goalEn)}</div>
 <div class="goal">${MT(`План на два захода (≈ ${tot} минут): теория и слова — 25 минут, «Тренажёр» — 10, ${nR} обязательных упражнений — ≈ ${mR} минут, тест — 10. Основных слов в «Словаре»: ${nC}. Остальное — по желанию.`,`Ikki bosqichli reja (≈ ${tot} daqiqa): nazariya va soʻzlar — 25 daqiqa, «Trenajyor» — 10, ${nR} ta majburiy mashq — ≈ ${mR} daqiqa, test — 10. «Lugʻat»da ${nC} ta asosiy soʻz. Qolgani — ixtiyoriy.`,`A plan in two sittings (≈ ${tot} minutes): theory and words — 25 minutes, the «Trainer» — 10, ${nR} required exercises — ≈ ${mR} minutes, the test — 10. Core words in «Words»: ${nC}. The rest is optional.`)}</div>
+${pic("cover")}
 ${E.preface()}
 ${HD("h2","part","Часть 1. Читаем","1-qism. Oʻqiymiz","Part 1. Reading")}
 ${T3ti("why")}${TH.why.map(T3N).join("")}
@@ -46,9 +49,9 @@ ${T3ti("words")}
 <p><button class="btn sec" data-go="voc">${BT("Весь словарь и карточки","Butun lugʻat va kartochkalar","Full word list and flashcards")}</button></p>
 ${T3ti("read")}${TH.read.map(T3p).join("")}
 ${T3ti("sit")}
-<div class="card"><h3 style="margin-top:0">${MT("В классе","Sinfda","In the class")}</h3><p>${MT("На бейджах написаны имена.","Nishonlarda ismlar yozilgan.","Names are written on the badges.")}</p>${badges}<p>${MT("Зина и Жанна — имена девочек, Фома — имя мальчика. Слова для урока: школа, час, ручка, фото.","Зина va Жанна — qiz bolalarning ismlari, Фома — oʻgʻil bolaning ismi. Dars soʻzlari: школа (maktab), час (soat), ручка, фото.","Зина and Жанна are girls, Фома is a boy. Words for a lesson: школа (school), час (hour), ручка (pen), фото (photo).")}</p></div>
-<div class="card"><h3 style="margin-top:0">${MT("На улице","Koʻchada","In the street")}</h3><p>${MT("На улице вывески пишут заглавными буквами:","Koʻchada peshlavhalar bosh harflar bilan yoziladi:","In the street signs are written in capital letters:")}</p>${signs(SIGNS)}<p>${MT("Ещё на улице: плащ, зима, жара, жук.","Koʻchada yana: плащ (plash), зима (qish), жара (jazirama issiq), жук (qoʻngʻiz).","Also in the street: плащ (raincoat), зима (winter), жара (hot weather), жук (beetle).")}</p></div>
-<div class="card"><h3 style="margin-top:0">${MT("В кафе","Kafeda","In the café")}</h3><p>${MT("В меню слова тоже заглавными:","Menyuda soʻzlar ham bosh harflar bilan:","On the menu the words are in capital letters too:")}</p>${menu}<p>${MT("На столе: чашка. На голове — шапка (в классе она не нужна).","Stolda: чашка (piyola). Bosh kiyim — шапка (sinfda kerak emas).","On the table: чашка (cup). A hat — шапка — is for the head (not needed in class).")}</p></div>
+<div class="card"><h3 style="margin-top:0">${MT("В классе","Sinfda","In the class")}</h3><p>${MT("На бейджах написаны имена.","Nishonlarda ismlar yozilgan.","Names are written on the badges.")}</p>${badges}<p>${MT("Зина и Жанна — имена девочек, Фома — имя мальчика. Слова для урока: школа, час, ручка, фото.","Зина va Жанна — qiz bolalarning ismlari, Фома — oʻgʻil bolaning ismi. Dars soʻzlari: школа (maktab), час (soat), ручка, фото.","Зина and Жанна are girls, Фома is a boy. Words for a lesson: школа (school), час (hour), ручка (pen), фото (photo).")}</p>${pic("klass")}</div>
+<div class="card"><h3 style="margin-top:0">${MT("На улице","Koʻchada","In the street")}</h3><p>${MT("На улице вывески пишут заглавными буквами:","Koʻchada peshlavhalar bosh harflar bilan yoziladi:","In the street signs are written in capital letters:")}</p>${signs(SIGNS)}<p>${MT("Ещё на улице: плащ, зима, жара, жук.","Koʻchada yana: плащ (plash), зима (qish), жара (jazirama issiq), жук (qoʻngʻiz).","Also in the street: плащ (raincoat), зима (winter), жара (hot weather), жук (beetle).")}</p>${pic("ulica")}</div>
+<div class="card"><h3 style="margin-top:0">${MT("В кафе","Kafeda","In the café")}</h3><p>${MT("В меню слова тоже заглавными:","Menyuda soʻzlar ham bosh harflar bilan:","On the menu the words are in capital letters too:")}</p>${menu}<p>${MT("На столе: чашка. На голове — шапка (в классе она не нужна).","Stolda: чашка (piyola). Bosh kiyim — шапка (sinfda kerak emas).","On the table: чашка (cup). A hat — шапка — is for the head (not needed in class).")}</p>${pic("kafe")}</div>
 ${T3ti("phr")}${phr}
 <div class="card"><h3 style="margin-top:0">${esc(nat(TEXTT[0],TEXTT[1],TEXT.t))}</h3>${TEXT.s.map((x,i)=>`<p><span class="ru">${fmt(x)}</span>${trF(TEXT.u[i],TEXT.e[i])}</p>`).join("")}</div>
 ${HD("h2","part","Часть 2. Запоминаем","2-qism. Yodlaymiz","Part 2. Remembering")}

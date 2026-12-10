@@ -1,0 +1,315 @@
+{
+ "version": 1,
+ "viewBox": "0 0 800 520",
+ "images": [
+  {
+   "id": "a1-0-1-bejdzhi",
+   "file": "img/a1-0-1/bejdzhi.svg",
+   "lesson": "A1-0.1",
+   "scene": {
+    "place": "класс (знакомство)",
+    "roles": [
+     "ученик-новичок",
+     "сокурсница"
+    ],
+    "props": [
+     "бейдж ТОМ",
+     "бейдж ТОМА"
+    ],
+    "mood": "знакомство"
+   },
+   "alt": {
+    "uz": "Ikki odam koʻkragida ism yozilgan nishon: TOM va TOMA.",
+    "en": "Two people with name badges: TOM (a man) and TOMA (a woman).",
+    "ru": "Двое людей с бейджами: ТОМ (мужчина) и ТОМА (женщина)."
+   },
+   "bytes": 9502,
+   "texts": [
+    "ТОМ",
+    "ТОМА"
+   ]
+  },
+  {
+   "id": "a1-0-1-cover",
+   "file": "img/a1-0-1/cover.svg",
+   "lesson": "A1-0.1",
+   "scene": {
+    "place": "обложка модуля A1-0",
+    "roles": [
+     "преподаватель",
+     "ученик-новичок"
+    ],
+    "props": [
+     "плитки с буквами А Е К М О Т"
+    ],
+    "mood": "приветливо"
+   },
+   "alt": {
+    "uz": "Alifbo moduli muqovasi: oʻqituvchi va yangi oʻquvchi A, E, K, M, O, T harflari yonida qoʻl silkitadi.",
+    "en": "Cover of the alphabet module: a teacher and a new student wave beside the letters A, E, K, M, O, T.",
+    "ru": "Обложка модуля: преподаватель и новичок машут рукой рядом с плитками с буквами А Е К М О Т."
+   },
+   "bytes": 9335,
+   "texts": [
+    "А",
+    "Е",
+    "К",
+    "М",
+    "О",
+    "Т"
+   ]
+  },
+  {
+   "id": "a1-0-1-kafe",
+   "file": "img/a1-0-1/kafe.svg",
+   "lesson": "A1-0.1",
+   "scene": {
+    "place": "кафе",
+    "roles": [
+     "официант",
+     "посетитель"
+    ],
+    "props": [
+     "меню КАКАО",
+     "меню КЕТА",
+     "стойка",
+     "чашка какао"
+    ],
+    "mood": "спокойно"
+   },
+   "alt": {
+    "uz": "Kafe: menyuda KAKAO (bir piyola kakao) va KETA (baliq). Ofitsiant peshtaxta oldida, mijoz menyuni koʻrsatadi.",
+    "en": "A cafe: the menu shows KAKAO (a cup of cocoa) and KETA (a fish). A waiter stands at the counter, a customer points at the menu.",
+    "ru": "Кафе: в меню КАКАО (чашка) и КЕТА (рыба). Официант у стойки, посетитель показывает на меню."
+   },
+   "bytes": 12084,
+   "texts": [
+    "КАКАО",
+    "КЕТА"
+   ]
+  },
+  {
+   "id": "a1-0-1-klass",
+   "file": "img/a1-0-1/klass.svg",
+   "lesson": "A1-0.1",
+   "scene": {
+    "place": "класс",
+    "roles": [
+     "преподаватель",
+     "ученик-новичок",
+     "сокурсник"
+    ],
+    "props": [
+     "доска",
+     "буквы А Е К М О Т",
+     "парта",
+     "тетради",
+     "часы"
+    ],
+    "mood": "спокойно, учимся"
+   },
+   "alt": {
+    "uz": "Sinf: oʻqituvchi doskadagi A, E, K, M, O, T harflarini koʻrsatadi, ikki oʻquvchi daftar bilan oʻtiribdi.",
+    "en": "A classroom: the teacher points at the letters A, E, K, M, O, T on the board; two students sit with notebooks.",
+    "ru": "Класс: преподаватель показывает на доске буквы А Е К М О Т, двое учеников сидят с тетрадями."
+   },
+   "bytes": 19116,
+   "texts": [
+    "А",
+    "Е",
+    "К",
+    "М",
+    "О",
+    "Т"
+   ]
+  },
+  {
+   "id": "a1-0-1-vyveski",
+   "file": "img/a1-0-1/vyveski.svg",
+   "lesson": "A1-0.1",
+   "scene": {
+    "place": "улица с вывесками",
+    "roles": [
+     "ученик-новичок"
+    ],
+    "props": [
+     "вывеска КАТОК (коньки)",
+     "вывеска КОМЕТА (комета)",
+     "вывеска АТОМ (атом)"
+    ],
+    "mood": "удивление, находка"
+   },
+   "alt": {
+    "uz": "Koʻcha: uch doʻkon vitrinasi — KATOK (konkilar), KOMETA (kometa), ATOM (atom). Yigit tepaga qaraydi.",
+    "en": "A street with three signs: KATOK (skates), KOMETA (a comet), ATOM (an atom). A man looks up and points.",
+    "ru": "Улица с тремя вывесками: КАТОК (коньки), КОМЕТА (комета), АТОМ (атом). Мужчина смотрит вверх и показывает."
+   },
+   "bytes": 10099,
+   "texts": [
+    "АТОМ",
+    "КАТОК",
+    "КОМЕТА"
+   ]
+  },
+  {
+   "id": "a1-1-1-dom",
+   "file": "img/a1-1-1/dom.svg",
+   "lesson": "A1-1.1",
+   "scene": {
+    "place": "дом (комната)",
+    "roles": [
+     "девочка"
+    ],
+    "props": [
+     "диван",
+     "лампа",
+     "окно",
+     "стол",
+     "картина",
+     "шкаф"
+    ],
+    "mood": "уютно"
+   },
+   "alt": {
+    "uz": "Xona: divan, chiroq, deraza va stol. Qiz divanda oʻtiribdi.",
+    "en": "A room with a sofa, a lamp, a window and a table. A girl sits on the sofa.",
+    "ru": "Комната: диван, лампа, окно и стол. На диване сидит девочка."
+   },
+   "bytes": 12644,
+   "texts": []
+  },
+  {
+   "id": "a1-1-1-eda",
+   "file": "img/a1-1-1/eda.svg",
+   "lesson": "A1-1.1",
+   "scene": {
+    "place": "кухня (стол)",
+    "roles": [],
+    "props": [
+     "чай",
+     "сок",
+     "хлеб",
+     "молоко",
+     "вода",
+     "яблоко"
+    ],
+    "mood": "вкусно"
+   },
+   "alt": {
+    "uz": "Stol ustida: choy, sharbat, non, sut, suv va olma.",
+    "en": "On the table: tea, juice, bread, milk, water and an apple.",
+    "ru": "На столе: чай, сок, хлеб, молоко, вода и яблоко."
+   },
+   "bytes": 10360,
+   "texts": []
+  },
+  {
+   "id": "a1-1-1-gorod",
+   "file": "img/a1-1-1/gorod.svg",
+   "lesson": "A1-1.1",
+   "scene": {
+    "place": "город (улица)",
+    "roles": [
+     "прохожий"
+    ],
+    "props": [
+     "магазин",
+     "парк",
+     "автобус",
+     "машина",
+     "дом"
+    ],
+    "mood": "день, движение"
+   },
+   "alt": {
+    "uz": "Shahar koʻchasi: doʻkon, bogʻ (park), avtobus, mashina va piyoda yurgan yigit.",
+    "en": "A city street: a shop, a park, a bus, a car and a man walking.",
+    "ru": "Городская улица: магазин, парк, автобус, машина и идущий мужчина."
+   },
+   "bytes": 11428,
+   "texts": []
+  },
+  {
+   "id": "a1-1-1-klass",
+   "file": "img/a1-1-1/klass.svg",
+   "lesson": "A1-1.1",
+   "scene": {
+    "place": "класс",
+    "roles": [],
+    "props": [
+     "доска",
+     "стол",
+     "стул",
+     "тетрадь",
+     "книга",
+     "ручка",
+     "сумка",
+     "окно",
+     "дверь"
+    ],
+    "mood": "спокойно"
+   },
+   "alt": {
+    "uz": "Sinf: doska, stol, stul, daftar, kitob, ruchka, sumka, deraza va eshik.",
+    "en": "A classroom: a board, a desk, a chair, a notebook, a book, a pen, a bag, a window and a door.",
+    "ru": "Класс: доска, стол, стул, тетрадь, книга, ручка, сумка, окно и дверь."
+   },
+   "bytes": 8682,
+   "texts": []
+  },
+  {
+   "id": "a1-1-1-semya",
+   "file": "img/a1-1-1/semya.svg",
+   "lesson": "A1-1.1",
+   "scene": {
+    "place": "дом (семья)",
+    "roles": [
+     "бабушка",
+     "дедушка",
+     "мама",
+     "папа",
+     "сестра",
+     "брат"
+    ],
+    "props": [
+     "картина",
+     "окно",
+     "часы",
+     "цветок"
+    ],
+    "mood": "тепло, вместе"
+   },
+   "alt": {
+    "uz": "Oila: buvi, bobo, ona, ota, singil (opa) va aka (uka) yonma-yon turibdi.",
+    "en": "A family in a row: grandmother, grandfather, mother, father, sister and brother.",
+    "ru": "Семья в ряд: бабушка, дедушка, мама, папа, сестра и брат."
+   },
+   "bytes": 24917,
+   "texts": []
+  },
+  {
+   "id": "a1-1-1-zhivotnye",
+   "file": "img/a1-1-1/zhivotnye.svg",
+   "lesson": "A1-1.1",
+   "scene": {
+    "place": "дом и двор (животные)",
+    "roles": [],
+    "props": [
+     "кошка",
+     "собака",
+     "птица",
+     "рыба",
+     "мышь"
+    ],
+    "mood": "спокойно"
+   },
+   "alt": {
+    "uz": "Beshta hayvon: mushuk, it, qush, baliq va sichqon.",
+    "en": "Five animals: a cat, a dog, a bird, a fish and a mouse.",
+    "ru": "Пять животных: кошка, собака, птица, рыба и мышь."
+   },
+   "bytes": 9603,
+   "texts": []
+  }
+ ]
+}

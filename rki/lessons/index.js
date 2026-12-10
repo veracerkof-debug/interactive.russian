@@ -19,6 +19,12 @@ window.RKI_COURSE={
    sub:{ru:"молоко → [малако]: слышим и читаем по правилу",uz:"молоко → [малако]: eshitamiz va qoida boʻyicha oʻqiymiz",en:"молоко → [малако]: we hear and read by the rule"}},
   {id:"a1-0-7",n:"A1-0.7",module:"A1-0",title:{ru:"Твёрдые и мягкие согласные. Мягкий знак",uz:"Qattiq va yumshoq undoshlar. Yumshoq belgi",en:"Hard and soft consonants. The soft sign"},
    sub:{ru:"Пары т–т′, н–н′, знак Ь",uz:"т–т′, н–н′ juftliklari, Ь belgisi",en:"Pairs т–т′, н–н′, the sign Ь"}},
+  {id:"a1-0-8",n:"A1-0.8",module:"A1-0",title:{ru:"Ы и И. Ж, Ш, Ц",uz:"Ы va И. Ж, Ш, Ц",en:"Ы and И. Ж, Ш, Ц"},
+   sub:{ru:"Буква Ы, пара ы–и, твёрдые шипящие",uz:"Ы harfi, ы–и juftligi, qattiq shivirlovchilar",en:"Letter Ы, the ы–и pair, always-hard Ж Ш Ц"}},
+  {id:"a1-0-9",n:"A1-0.9",module:"A1-0",title:{ru:"Звонкие и глухие. Оглушение. Ъ",uz:"Jarangli va jarangsiz. Ъ",en:"Voiced and voiceless. Ъ"},
+   sub:{ru:"Пары б–п, в–ф…, оглушение, Ъ",uz:"б–п, в–ф… juftliklari, ogʻizlanish, Ъ",en:"Pairs б–п, в–ф…, final devoicing, Ъ"}},
+  {id:"a1-0-10",n:"A1-0.10",module:"A1-0",title:{ru:"Чтение и интонация. Итог модуля",uz:"Oʻqish va ohang. Modul yakuni",en:"Reading and intonation. Module review"},
+   sub:{ru:"ИК-1, ИК-2, ИК-3, повторение алфавита",uz:"ИК-1, ИК-2, ИК-3, alifboni takrorlash",en:"ИК-1, ИК-2, ИК-3, alphabet review"}},
   {id:"a1-1-1",n:"A1-1.1",module:"A1-1",title:{ru:"Это… Кто это? Что это?",uz:"Bu… Bu kim? Bu nima?",en:"This is… Who is this? What is this?"},
    sub:{ru:"Кто это? Что это? Да, нет, не; слова по ситуациям",uz:"Kim bu? Nima bu? Ha, yoʻq, emas; vaziyatlar boʻyicha soʻzlar",en:"Who is this? What is this? Yes, no, not; words by situation"}}
  ]

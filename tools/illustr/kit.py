@@ -89,19 +89,34 @@ def _sw(sw):
     return f' stroke-width="{round(K.lw*sw, 2)}"'
 
 
+_AS = {}
+def _auto(fill):
+    """Контур на тёмной (в тёмной теме) заливке: inkbg (светлеет в тёмной теме), иначе ink. Волосы и кожа не трогаем."""
+    if fill in (None, 'none') or fill.startswith('url(') or fill.startswith('h_') or fill.startswith('skin') or fill in ('eyew', 'mouth', 'blush'):
+        return ''
+    if fill not in _AS:
+        _AS[fill] = contrast(PAL['ink'][1], PAL[fill][1]) < 3.0
+    if _AS[fill]:
+        K.used.add('inkbg')
+        return ' stroke="var(--i-inkbg)"'
+    return ''
+
+
 def ln(d, fill='none', sw=1, op=None, stroke=None):
     if sw == 0:
         return f'<path d="{d}"{_fill(fill)} stroke="none"' + (f' opacity="{op}"' if op else '') + '/>'
     s = ''
     if stroke:
         K.used.add(stroke); s = f' stroke="var(--i-{stroke})"'
+    else:
+        s = _auto(fill)
     return f'<path d="{d}"{_fill(fill)}{_sw(sw)}{s}' + (f' opacity="{op}"' if op else '') + '/>'
 
 
 def ell(cx, cy, rx, ry, fill, sw=1, op=None):
     if sw == 0:
         return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"{_fill(fill)} stroke="none"' + (f' opacity="{op}"' if op else '') + '/>'
-    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"{_fill(fill)}{_sw(sw)}' + (f' opacity="{op}"' if op else '') + '/>'
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"{_fill(fill)}{_sw(sw)}{_auto(fill)}' + (f' opacity="{op}"' if op else '') + '/>'
 
 
 def circ(cx, cy, r, fill, sw=1, op=None):
@@ -111,7 +126,7 @@ def circ(cx, cy, r, fill, sw=1, op=None):
 def rect(x, y, w, h, fill, r=0, sw=1, op=None):
     if sw == 0:
         return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"{_fill(fill)} stroke="none"' + (f' opacity="{op}"' if op else '') + '/>'
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"{_fill(fill)}{_sw(sw)}' + (f' opacity="{op}"' if op else '') + '/>'
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"{_fill(fill)}{_sw(sw)}{_auto(fill)}' + (f' opacity="{op}"' if op else '') + '/>'
 
 
 def shadow(cx, cy, rx, ry, op=.16):

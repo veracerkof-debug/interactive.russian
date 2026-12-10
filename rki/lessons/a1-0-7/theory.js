@@ -6,6 +6,8 @@ const TH=L.th,SIGNS=L.signs,MENU=L.menu,PH=L.ph,TEXT=L.text,TEXTT=L.textT;
 const T3p=y=>`<p>${MT(y.ru,y.uz,y.en)}</p>`;
 const T3ti=k=>HD("h3","",TH.titles[k].ru,TH.titles[k].uz,TH.titles[k].en);
 const T3no=(k,arr)=>`<div class="note"><b>${MT(TH.titles[k].ru,TH.titles[k].uz,TH.titles[k].en)}.</b>${arr.map(T3p).join("")}</div>`;
+// иллюстрации: показываем, только если сцена подключена в LESSON.scenes
+const pic=k=>(Array.isArray(L.scenes)?L.scenes.includes(k):L.scenes&&L.scenes[k])?E.img(k):"";
 function teor(){
  const nW=WORDS.length,nC=WORDS.filter(isCore).length,nX=nW-nC;
  const lang=S.lang;
@@ -40,7 +42,7 @@ ${T3ti("soft")}${TH.soft.map(T3p).join("")}${sndTbl}
 <p class="hint">${MT("Безударные о, е читаются по правилу урока A1-0.6 (о → а, е → и): угол — [у́гал], учитель — [учи́тил′].","Urgʻusiz о, е A1-0.6 darsi qoidasi boʻyicha oʻqiladi (о → а, е → и): угол — [у́гал], учитель — [учи́тил′].","Unstressed о, е are read by the rule of lesson A1-0.6 (о → а, е → и): угол — [у́гал], учитель — [учи́тил′].")}</p>
 ${TH.pairsT.map(T3p).join("")}
 ${T3ti("how")}${TH.how.map(T3p).join("")}
-${T3ti("write")}${TH.write.map(T3p).join("")}<p><span class="cs"><span>Ь ь</span></span></p>
+${T3ti("write")}${TH.write.map(T3p).join("")}${pic("pismo")}<p><span class="cs"><span>Ь ь</span></span></p>
 ${T3ti("syl")}${TH.syl.map(T3p).join("")}
 ${T3ti("words")}
 <p>${MT(`Слов: ${nW}. Основных (учите): ${nC}. Дополнительных (читайте, учить по желанию): ${nX}.`,`Soʻzlar: ${nW} ta. Asosiy (yodlang): ${nC} ta. Qoʻshimcha (oʻqing, xohlasangiz yodlang): ${nX} ta.`,`Words: ${nW}. Core (learn them): ${nC}. Extra (read them; learning is optional): ${nX}.`)}</p>
@@ -48,9 +50,9 @@ ${T3ti("words")}
 <p class="hint">${yh(TH.stressnote)}</p>
 <p><button class="btn sec" data-go="voc">${BT("Весь словарь и карточки","Butun lugʻat va kartochkalar","Full word list and flashcards")}</button></p>
 ${T3ti("sit")}
-<div class="card"><h3 style="margin-top:0">${MT("В классе","Sinfda","In the class")}</h3><p>${MT("Преподаватель пишет на доске слова. Новичок читает их вслух.","Oʻqituvchi doskaga soʻzlarni yozadi. Yangi oʻquvchi ularni ovoz chiqarib oʻqiydi.","The teacher writes words on the board. The beginner reads them aloud.")}</p>${board}<p>${MT("Слова для класса: учитель, мальчик, словарь, письмо.","Sinf uchun soʻzlar: учитель, мальчик, словарь, письмо.","Words for the class: учитель, мальчик, словарь, письмо.")}</p></div>
-<div class="card"><h3 style="margin-top:0">${MT("На улице","Koʻchada","In the street")}</h3><p>${MT("На улице вывески пишут заглавными буквами:","Koʻchada peshlavhalar bosh harflar bilan yoziladi:","In the street signs are written in capital letters:")}</p>${signs(SIGNS)}</div>
-<div class="card"><h3 style="margin-top:0">${MT("В кафе","Kafeda","In the café")}</h3><p>${MT("В меню слова тоже заглавными:","Menyuda soʻzlar ham bosh harflar bilan:","On the menu the words are in capital letters too:")}</p>${menu}</div>
+<div class="card"><h3 style="margin-top:0">${MT("В классе","Sinfda","In the class")}</h3><p>${MT("Преподаватель пишет на доске слова. Новичок читает их вслух.","Oʻqituvchi doskaga soʻzlarni yozadi. Yangi oʻquvchi ularni ovoz chiqarib oʻqiydi.","The teacher writes words on the board. The beginner reads them aloud.")}</p>${board}<p>${MT("Слова для класса: учитель, мальчик, словарь, письмо.","Sinf uchun soʻzlar: учитель, мальчик, словарь, письмо.","Words for the class: учитель, мальчик, словарь, письмо.")}</p>${pic("klass")}</div>
+<div class="card"><h3 style="margin-top:0">${MT("На улице","Koʻchada","In the street")}</h3><p>${MT("На улице вывески пишут заглавными буквами:","Koʻchada peshlavhalar bosh harflar bilan yoziladi:","In the street signs are written in capital letters:")}</p>${signs(SIGNS)}${pic("ulica")}</div>
+<div class="card"><h3 style="margin-top:0">${MT("В кафе","Kafeda","In the café")}</h3><p>${MT("В меню слова тоже заглавными:","Menyuda soʻzlar ham bosh harflar bilan:","On the menu the words are in capital letters too:")}</p>${menu}${pic("kafe")}</div>
 ${T3ti("phr")}${phr}
 <div class="card"><h3 style="margin-top:0">${esc(nat(TEXTT[0],TEXTT[1],TEXT.t))}</h3>${TEXT.s.map((x,i)=>`<p><span class="ru">${fmt(x)}</span>${trF(TEXT.u[i],TEXT.e[i])}</p>`).join("")}</div>
 ${HD("h2","part","Часть 2. Запоминаем","2-qism. Yodlaymiz","Part 2. Remembering")}

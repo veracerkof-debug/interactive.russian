@@ -2,7 +2,7 @@
 // Снятые номера (не переиспользовать): 3, 4, 5, 6, 7, 8, 9, 12, 16, 17, 18, 19, 33, 35, 39, 43, 44, 48.
 /* ---------- данные урока ---------- */
 // слова: [русское слово (' — ударение), uz (латиница 1995), en, 0 — человек / 1 — предмет]
-const DLG=[
+LESSON.dlg=[
  {t:"Диалог 1. Что это?",l:[
   ["— ","Это дом?","Bu uymi?","Is this a house?"],
   ["— ","Да, это дом.","Ha, bu uy.","Yes, this is a house."],
@@ -19,16 +19,16 @@ const DLG=[
   ["— ","А это что? Это маши'на?","Bu esa nima? Bu mashinami?","And what is this? Is this a car?"],
   ["— ","Нет, это не маши'на. Это телефо'н.","Yoʻq, bu mashina emas. Bu telefon.","No, this is not a car. This is a phone."]]}
 ];
-const SIT=[
+LESSON.sit=[
  {t:"В классе",l:[["— Кто это? — Это учи'тель.","— Bu kim? — Bu oʻqituvchi.","— Who is this? — This is the teacher."],["— Что это? — Это стол и стул.","— Bu nima? — Bu stol va stul.","— What is this? — This is a table and a chair."]]},
  {t:"В семье",l:[["— Кто это? — Это ма'ма. А это па'па.","— Bu kim? — Bu ona. Bu esa ota.","— Who is this? — This is mum. And this is dad."],["— Что это? — Это телефо'н.","— Bu nima? — Bu telefon.","— What is this? — This is a phone."]]},
  {t:"В городе",l:[["— Кто это? — Это соба'ка. А это ко'шка.","— Bu nima? (rus tilida: Кто?) — Bu it. Bu esa mushuk.","— What is this? (in Russian: Кто?) — This is a dog. And this is a cat."],["— Что это? — Это маши'на. А это шко'ла.","— Bu nima? — Bu mashina. Bu esa maktab.","— What is this? — This is a car. And this is a school."]]},
  {t:"Дома",l:[["— Кто это? — Это друг Ахма'д.","— Bu kim? — Bu doʻst Ahmad.","— Who is this? — This is Ahmad, a friend."],["— А это что? — Это ключ и су'мка.","— Bu esa nima? — Bu kalit va sumka.","— And what is this? — This is a key and a bag."]]}
 ];
-const TEXT={t:"Читаем: «Это класс»",s:["Это класс. Это стол и стул. Это окно'.","Это учи'тель. Это студе'нт и студе'нтка.","Это кни'га и ру'чка. Это не су'мка. Это тетра'дь."],
+LESSON.text={t:"Читаем: «Это класс»",s:["Это класс. Это стол и стул. Это окно'.","Это учи'тель. Это студе'нт и студе'нтка.","Это кни'га и ру'чка. Это не су'мка. Это тетра'дь."],
  u:["Bu sinf. Bu stol va stul. Bu deraza.","Bu oʻqituvchi. Bu yigit talaba va qiz talaba.","Bu kitob va ruchka. Bu sumka emas. Bu daftar."],
  e:["This is a classroom. This is a table and a chair. This is a window.","This is a teacher. This is a male student and a female student.","This is a book and a pen. This is not a bag. This is a notebook."]};
-const LANGTIP={
+LESSON.langtip={
  uz:"<b>Oʻzbek tilida soʻzlashuvchilar uchun.</b> «Bu uy» — «Это дом»: rus tilida ham «есть» kerak emas («Это есть дом» — xato). <b>Inkor:</b> oʻzbekcha «emas» soʻzdan KEYIN keladi (<i>bu stol emas</i>), ruscha «не» soʻzdan OLDIN turadi: «Это не стол» («Это стол не» — xato). «Yoʻq» = «нет» (alohida javob), «emas» = «не» (gap ichida). <b>Savol:</b> «-mi» oʻrniga rus tilida faqat ohang: «Это дом?» (ovoz «дом» soʻzida koʻtariladi). <b>Diqqat:</b> oʻzbekchada hayvon haqida koʻpincha «nima?» deyiladi, ruscha esa «Кто?»: «Кто это? Это ко́шка.» «Va» = «и»: «стол и стул». «А» = «esa» (bu esa kim? — А это кто?). «Что» [што] deb oʻqiladi.",
  en:"<b>For English speakers.</b> «This is a house» in Russian is just «Это дом»: there is no word for «is» and no articles (a/the). Do not say «Это есть дом». <b>Negation:</b> «не» stands BEFORE the word: «Это не стол» («Это стол не» is wrong). A yes/no question is made by the voice alone: «Это дом?» — the voice rises on «дом». <b>Attention:</b> in English you ask «What is this?» about an animal too; in Russian animals take «Кто?»: «Кто это? Это ко́шка.» «И» means «and»: «стол и стул». «А» means «and / but»: «А это кто?» «Что» is read [што]."
 };
@@ -36,7 +36,7 @@ const LANGTIP={
 /* ---------- дополнительные блоки теории (ru / uz / en) ---------- */
 // Правила: ASCII-апостроф ' после гласной — знак ударения (как в остальных данных; показывать через ac()). В uz/en апострофов ASCII нет.
 // Строки — простой текст без HTML. Русские слова-примеры внутри uz/en-строк тоже с ' (ударение).
-const DATA_EXTRA={
+LESSON.extra={
  titles:{
   goal:{ru:"Цель урока",uz:"Darsning maqsadi",en:"Aim of the lesson"},
   svc:{ru:"Маленькие слова урока",uz:"Darsning kichik soʻzlari",en:"The small words of the lesson"},
@@ -121,7 +121,7 @@ const DATA_EXTRA={
 };
 
 /* ---------- упражнения в тетрадь ---------- */
-const EX=[
+RKI.add("exercises",[
  {"n":1,"st":1,"g":"Кто или что?","task":"Вставить вопросительное слово «Кто» или «Что».","tu":"«Кто» yoki «Что» soʻroq soʻzini qoʻying.","te":"Insert the question word «Кто» or «Что».","obr":"… это? Это де́вочка. → Кто это? Это де́вочка.","items":["… это? Это па́па.","… это? Это стул.","… это? Это я́блоко.","… это? Это ма́ма.","… это? Это друг.","… это? Это молоко́.","… это? Это окно́.","… это? Это студе́нтка.","… это? Это ко́шка.","… это? Это дом."],"key":"1) Кто; 2) Что; 3) Что; 4) Кто; 5) Кто; 6) Что; 7) Что; 8) Кто; 9) Кто; 10) Что.","ku":"«Кто» — odam va hayvon uchun (kim?). «Что» — narsa, ovqat, joy uchun (nima?).","ke":"«Кто» is for people and animals (who?). «Что» is for things, food and places (what?)."},
  {"n":2,"st":1,"g":"Кто или что?","task":"Разделить слова на две группы: «Кто это?» и «Что это?».","tu":"Soʻzlarni ikki guruhga ajrating: «Кто это?» (kim bu) va «Что это?» (nima bu).","te":"Sort the words into two groups: «Кто это?» (who) and «Что это?» (what).","obr":"подру́га — Кто это? Это подру́га.","items":["дом","друг","я́блоко","ко́шка","су́мка","студе́нт","па́па","окно́","брат","шко́ла"],"key":"Кто это? — друг, ко́шка, студе́нт, па́па, брат. Что это? — дом, я́блоко, су́мка, окно́, шко́ла.","ku":"«Кто это?» — kim bu? (odam, hayvon). «Что это?» — nima bu? (narsa, ovqat, joy).","ke":"«Кто это?» — who is this? (people, animals). «Что это?» — what is this? (things, food, places)."},
  {"n":10,"st":3,"g":"Закончи диалог","task":"Вставить пропущенные слова: Кто, Что, Да, Нет, не, и.","tu":"Tushib qolgan soʻzlarni qoʻying: Кто, Что, Да, Нет, не, и.","te":"Fill in the missing words: Кто, Что, Да, Нет, не, и.","obr":"— … это? — Это ма́льчик. → — Кто это? — Это ма́льчик.","items":["— … это? — Это хлеб.","— Это дверь? — …, это дверь.","— Это маши́на? — Нет, это … маши́на. Это авто́бус.","— … это? — Это А́нна.","— Это ключ? — …, это не ключ. Это ру́чка.","— … это? — Это челове́к.","— Что это? — Это ру́чка … тетра́дь.","— Это ма́ма? — …, это не ма́ма. Это се́стра."],"key":"1) Что; 2) Да; 3) не; 4) Кто; 5) Нет; 6) Кто; 7) и; 8) Нет.","ku":"«Кто» — odam; «Что» — narsa; «Да» — ha; «Нет» — yoʻq; «не» — emas (soʻzdan oldin turadi); «и» — va.","ke":"«Кто» — a person; «Что» — a thing; «Да» — yes; «Нет» — no; «не» — not (it stands before the word); «и» — and."},
@@ -129,4 +129,4 @@ const EX=[
  {"n":13,"st":4,"g":"Диалог","task":"Составить диалог из шести реплик по образцу. Использовать слова «яблоко» и «молоко» или другие два слова урока.","tu":"Namuna boʻyicha oltita replikali dialog tuzing. «яблоко» va «молоко» yoki darsdagi boshqa ikki soʻzdan foydalaning.","te":"Write a six-line dialogue following the model. Use «яблоко» and «молоко» or any two other words from the lesson.","obr":"— Это су́мка? — Да, это су́мка. — Это ру́чка? — Нет, это не ру́чка. Это кни́га. — Это тетра́дь? — Да, это тетра́дь.","items":[],"key":"Образец ответа: — Это я́блоко? — Да, это я́блоко. — Это молоко́? — Нет, это не молоко́. Это вода́. — Это сок? — Да, это сок.","check":["шесть реплик","есть вопрос «Это …?»","есть ответ «Да, это …»","есть ответ «Нет, это не …»","в конце каждого предложения знак"],"cu":["oltita replika","«Это …?» savoli bor","«Да, это …» javobi bor","«Нет, это не …» javobi bor","har bir gapning oxirida belgi bor"],"ce":["six lines","there is a question «Это …?»","there is an answer «Да, это …»","there is an answer «Нет, это не …»","a mark at the end of every sentence"],"ku":"Namuna javob. Avtomatik tekshiruv yoʻq: roʻyxat boʻyicha oʻzingizni tekshiring yoki juftingizga koʻrsating.","ke":"A model answer. There is no automatic check: use the checklist or show it to your partner."},
  {"n":14,"st":4,"g":"О себе","task":"Написать четыре предложения о том, что и кто рядом с вами. Использовать «Это …», «Это не …», вопрос «Кто это?» или «Что это?» и ответ на него.","tu":"Oʻzingiz atrofidagi narsa va odamlar haqida toʻrtta gap yozing. «Это …», «Это не …», «Кто это?» yoki «Что это?» savoli va unga javobdan foydalaning.","te":"Write four sentences about what and who is around you. Use «Это …», «Это не …», a question «Кто это?» or «Что это?» and its answer.","obr":"Это стул. Это не окно́. Кто это? Это друг.","items":[],"key":"Образец ответа: Это стол. Это не дверь. Что это? Это ру́чка.","check":["четыре предложения","есть «Это …»","есть «Это не …»","есть вопрос и ответ","заглавная буква и знак в конце"],"cu":["toʻrtta gap","«Это …» bor","«Это не …» bor","savol va javob bor","bosh harf va oxirida belgi bor"],"ce":["four sentences","«Это …» is used","«Это не …» is used","a question and an answer","a capital letter and a mark at the end"],"ku":"Namuna javob. Avtomatik tekshiruv yoʻq: roʻyxat boʻyicha oʻzingizni tekshiring.","ke":"A model answer. There is no automatic check: use the checklist."},
  {"n":15,"st":5,"g":"Комната","task":"Написать 5–7 предложений «Комната»: назвать предметы (не меньше пяти), использовать «и», «не», «Это …», один вопрос.","tu":"«Комната» haqida 5–7 ta gap yozing: kamida beshta narsani ayting, «и», «не», «Это …» va bitta savoldan foydalaning.","te":"Write 5–7 sentences «Комната» (a room): name at least five things; use «и», «не», «Это …» and one question.","obr":"Это ко́мната. Это стол и стул. Это окно́. Это не кни́га. Это телефо́н. Это ру́чка? Да, это ру́чка.","items":[],"key":"Образец ответа: Это ко́мната. Это стол и стул. Это окно́. Это кни́га и ру́чка. Это не су́мка. Что это? Это телефо́н.","check":["пять предметов","есть «и»","есть «не»","есть вопрос","заглавные буквы и знаки"],"cu":["beshta narsa","«и» bor","«не» bor","savol bor","bosh harflar va belgilar"],"ce":["five things","«и» is used","«не» is used","a question","capital letters and marks"],"ku":"Namuna javob. Avtomatik tekshiruv yoʻq: roʻyxat boʻyicha oʻzingizni tekshiring.","ke":"A model answer. There is no automatic check: use the checklist."}
-];
+]);

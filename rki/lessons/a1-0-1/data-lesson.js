@@ -2,7 +2,7 @@
 // Русские слова-примеры — только из букв А Е К М О Т (остальное — метаязык, он переведён; список — TH.gloss).
 // Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); в англ. строках апострофов нет.
 const T3=(ru,uz,en)=>({ru,uz,en});
-const TH={
+LESSON.th={
  titles:{
   goal:T3("Цель урока","Darsning maqsadi","Aim of the lesson"),
   why:T3("Почему русские буквы похожи на латинские","Nega rus harflari lotin harflariga oʻxshaydi","Why Russian letters look like Latin ones"),
@@ -172,14 +172,14 @@ const TH={
  stressnote:T3("Знак ´ показывает ударную гласную. Нет знака — в слове один слог.","Belgi ´ urgʻuli unlini koʻrsatadi. Belgi yoʻq — soʻzda bitta boʻgʻin bor.","The mark ´ shows the stressed vowel. No mark — the word has one syllable.")
 };
 // таблицы слогов
-const SYL1=[["ка","ко","ке"],["ма","мо","ме"],["та","то","те"]];     // согласная + гласная
-const SYL2=[["ак","ок"],["ам","ом"],["ат","от"]];                    // гласная + согласная
-const SYL3=[["мак","кот","ток"],["том","там","так"],["как","кто"]];  // закрытые слоги и стечение
+LESSON.syl1=[["ка","ко","ке"],["ма","мо","ме"],["та","то","те"]];     // согласная + гласная
+LESSON.syl2=[["ак","ок"],["ам","ом"],["ат","от"]];                    // гласная + согласная
+LESSON.syl3=[["мак","кот","ток"],["том","там","так"],["как","кто"]];  // закрытые слоги и стечение
 // «вывески» и «меню»: [текст на вывеске / в меню]
-const SIGNS=[["КАТОК"],["КОМЕТА"],["АТОМ"]];
-const MENU=[["КАКАО"],["КЕТА"]];
+LESSON.signs=[["КАТОК"],["КОМЕТА"],["АТОМ"]];
+LESSON.menu=[["КАКАО"],["КЕТА"]];
 // маленькие фразы: [ru, uz, en]
-const PH=[
+LESSON.ph=[
  ["Там кот.","U yerda mushuk.","There is a cat there."],
  ["Там мама.","Ona u yerda.","Mum is there."],
  ["Там Том.","Tom u yerda.","Tom is there."],
@@ -188,6 +188,6 @@ const PH=[
  ["Там каток.","U yerda konkida uchish maydoni bor.","There is a rink there."],
  ["Там Тома.","Toma u yerda.","Toma is there."]
 ];
-const TEXT={t:"Читаем: «Там…»",s:["— Кто там?","— Там мама.","— Там Том?","— Там Том. Там кот."],
+LESSON.text={t:"Читаем: «Там…»",s:["— Кто там?","— Там мама.","— Там Том?","— Там Том. Там кот."],
  u:["— Kim u yerda?","— U yerda ona.","— Tom u yerdami?","— Tom u yerda. U yerda mushuk."],
  e:["— Who is there?","— Mum is there.","— Is Tom there?","— Tom is there. A cat is there."]};

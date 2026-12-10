@@ -1,8 +1,9 @@
+LESSON.vocab=LESSON.vocab||{};
 // Метаязык урока A1-1.1 на родных языках (ступень Л0, решение 10.12.2026). Русские поля метаязыка в данных остаются как исходник; на экране не показываются.
 // ' после гласной — знак ударения (показывается через ac()).
-const LL=0;                       // ступень языка инструкций (0 — только родной; см. docs/plans/rki-printsipy.md §0)
+LESSON.LL=0;                       // ступень языка инструкций (0 — только родной; см. docs/plans/rki-printsipy.md §0)
 // названия групп упражнений: ключ — русское g из данных → [uz, en]
-const GN={
+LESSON.gn={
  "Кто или что?":["Kim yoki nima?","Who or what?"],"Закончи диалог":["Dialogni tugatish","Finish the dialogue"],"Чтение":["Oʻqish","Reading"],
  "Диалог":["Dialog","Dialogue"],"О себе":["Oʻzim haqimda","About me"],"Комната":["Xona","A room"],"Слово и перевод":["Soʻz va tarjima","Word and translation"],
  "Пропущенная буква":["Tushib qolgan harf","Missing letter"],"Где ударение":["Urgʻu qayerda","Where is the stress"],"Найди лишнее слово":["Ortiqcha soʻzni toping","Find the odd word"],
@@ -18,14 +19,14 @@ const GN={
  "В паре: угадай слово":["Juftlikda: soʻzni toping","In pairs: guess the word"]
 };
 // названия ситуаций словаря: индекс как в SITS
-const SITN=[["Sinfda","Oilada","Uyda","Shaharda","Hayvonlar","Odamlar","Ovqat va ichimliklar"],["In the classroom","In the family","At home","In the city","Animals","People","Food and drinks"]];
+LESSON.vocab.sitN=[["Sinfda","Oilada","Uyda","Shaharda","Hayvonlar","Odamlar","Ovqat va ichimliklar"],["In the classroom","In the family","At home","In the city","Animals","People","Food and drinks"]];
 // заголовки диалогов, ситуаций и текста
-const DLGT=[["1-dialog. Bu nima?","Dialogue 1. What is this?"],["2-dialog. Bu kim?","Dialogue 2. Who is this?"],["3-dialog. Bu onami? Bu mashinami?","Dialogue 3. Is this mum? Is this a car?"]];
-const SITT=[["Sinfda","In the classroom"],["Oilada","In the family"],["Shaharda","In the city"],["Uyda","At home"]];
-const TEXTT=["Oʻqiymiz: «Это класс»","We read: «Это класс»"];
+LESSON.dlgT=[["1-dialog. Bu nima?","Dialogue 1. What is this?"],["2-dialog. Bu kim?","Dialogue 2. Who is this?"],["3-dialog. Bu onami? Bu mashinami?","Dialogue 3. Is this mum? Is this a car?"]];
+LESSON.sitT=[["Sinfda","In the classroom"],["Oilada","In the family"],["Shaharda","In the city"],["Uyda","At home"]];
+LESSON.textT=["Oʻqiymiz: «Это класс»","We read: «Это класс»"];
 // Переопределения полей упражнений там, где русское поле смешивает инструкцию и материал.
 // Значение: строка/массив (для обоих языков) или {uz,en}. Поля: task, obr, items, key, ku, mat (материал — русский текст под заданием).
-const OVR={
+LESSON.ovr={
  11:{mat:"Это класс. Это стол и стул. Это окно'. Это учи'тель. Это студе'нт и студе'нтка. Это кни'га и ру'чка. Это не су'мка. Это тетра'дь."},
  20:{obr:{uz:"у'лица — koʻcha. Shunday yozing: 1—д.",en:"у'лица — street. Write like this: 1—д."}},
  23:{obr:{uz:"подру'га, друг, чай, брат → ortiqcha: чай. Кто это?",en:"подру'га, друг, чай, брат → the odd one: чай. Кто это?"}},
@@ -75,4 +76,30 @@ const OVR={
   key:{uz:"Hayvonlar. — Это соба'ка? — Нет, это не соба'ка. — Это ры'ба? — Нет, это не ры'ба. — Это ко'шка? — Да, это ко'шка.",en:"Animals. — Это соба'ка? — Нет, это не соба'ка. — Это ры'ба? — Нет, это не ры'ба. — Это ко'шка? — Да, это ко'шка."}}
 };
 // подписи «образец ответа» в ключах: ведущая русская фраза убирается, вместо неё — родная
-const SAMPLE=["Namuna javob:","Sample answer:"];
+LESSON.sample=["Namuna javob:","Sample answer:"];
+
+/* ---------- настройки урока для движка ---------- */
+// знак ударения подставляется в русский текст при показе (по словарю урока и этим именам)
+LESSON.stress={extra:[["анна","а'нна"],["ахмад","ахма'д"],["мария","мари'я"],["алишер","али'шер"],["цветок","цвето'к"],["дерево","де'рево"],["мишка","ми'шка"]]};
+LESSON.cats=["Кто","Что"];   // кнопки в задании-сортировке
+// слова-варианты ответов: рядом даём перевод
+LESSON.optTr={"Кто":["kim","who"],"Что":["nima","what"],"Да":["ha","yes"],"Нет":["yoʻq","no"],"Не":["emas","not"],"не":["emas","not"],"есть":["bor","there is"],"Да, так":["ha, shunday","yes, so"],"Нет, не так":["yoʻq, unday emas","no, not so"],"Кто это?":["bu kim?","who is this?"],"Что это?":["bu nima?","what is this?"],"и":["va","and"]};
+LESSON.optN={"Да, так":["Ha, shunday","Yes, it is so"],"Нет, не так":["Yoʻq, unday emas","No, it is not so"]};
+// инструкции к заданиям [uz, en, ru]
+(function(){
+const INS={choice:["Toʻgʻri javobni tanlang.","Choose the correct answer."],sort:["Har bir soʻz uchun tanlang: «Кто это?» (kim) yoki «Что это?» (nima).","For each word choose «Кто это?» (who) or «Что это?» (what)."],order:["Soʻzlarni toʻgʻri tartibga qoʻying.","Put the words in the right order."],type:["Yetishmayotgan harfni yozing.","Type the missing letter."],many:["Bir nechta javob boʻlishi mumkin.","More than one answer is possible."],txt:["Javobni yozing.","Type the answer."],tr:["Soʻzning tarjimasini tanlang.","Choose the translation of the word."]};
+const INSR={choice:"Выберите правильный ответ.",sort:"Для каждого слова выберите: «Кто это?» или «Что это?».",order:"Расставьте слова в правильном порядке.",type:"Впишите пропущенную букву.",many:"Возможно несколько ответов.",txt:"Впишите ответ.",tr:"Выберите перевод слова."};
+ LESSON.ins={};Object.keys(INS).forEach(k=>{LESSON.ins[k]=[INS[k][0],INS[k][1],INSR[k]]});
+})();
+// упражнение с items:"LANGWORDS": список слов урока по-родному
+(function(){const LWID=["город","яблоко","стул","хлеб","книга","ручка","сумка","вода","дверь","комната","машина","магазин"];
+ LESSON.special={LANGWORDS:E=>LWID.map((id,i)=>`${i+1}) ${E.tl(E.findW(id))}`)}})();
+// словарь: порядок «основные слова сначала», ситуация — индекс w[4]
+LESSON.vocab=LESSON.vocab||{};
+LESSON.vocab.sitOf=w=>w[4];
+LESSON.vocab.coreFirst=true;
+LESSON.vocab.newPer=8;
+LESSON.vocab.tags=(w,E)=>`<span class="tag">${w[3]===0?"Кто?":"Что?"}</span>`;
+LESSON.vocab.example=(w,E)=>E.fmt(w[3]===0?`Кто это? — Это ${E.P(w)}.`:`Что это? — Это ${E.P(w)}.`);
+LESSON.vocab.card=(w,E)=>`<p class="tag-line"><span class="tag">${w[3]===0?"Кто это?":"Что это?"}</span> <span class="tag">${E.esc(E.sitN(w[4]))}</span></p><p class="ru">${LESSON.vocab.example(w,E)}</p>`;
+LESSON.keyRu=true;   // ключи упражнений показываются шрифтом русского материала (в них смешаны русский и родной текст)

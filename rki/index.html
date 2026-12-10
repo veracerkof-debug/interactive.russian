@@ -586,7 +586,7 @@ function render(keepFocus){
  drawTabs();
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===S.lang)));
  const cr=$("#crumb");if(cr)cr.innerHTML=`Модуль 1 «Первые слова» · урок 1 из 5${S.lang==="ru"?"":` · ${S.lang==="uz"?"1-modul «Birinchi soʻzlar» · 1-dars, 5 tadan":"Module 1 «First words» · lesson 1 of 5"}`}`;
- const ft=$("#foot");if(ft)ft.innerHTML=`Пробная версия. Иллюстраций и звука пока нет. Автор — Александр Ким.${S.lang==="ru"?"":` ${S.lang==="uz"?"Sinov nusxasi. Rasmlar va ovoz hozircha yoʻq.":"Trial version. No pictures or sound yet."}`}`;
+ const ft=$("#foot");if(ft)ft.innerHTML=`Пробная версия. Иллюстраций и звука пока нет. <a href="a1-0-1/index.html">Урок A1-0.1: буквы</a>. Автор — Александр Ким.${S.lang==="ru"?"":` ${S.lang==="uz"?"Sinov nusxasi. Rasmlar va ovoz hozircha yoʻq.":"Trial version. No pictures or sound yet."}`}`;
  const v={teor,voc,trn:tView,exr,tst:tsView}[S.tab];
  $("#app").innerHTML=v();
  const inp=$("#tin")||(keepFocus&&$("#vfind")||keepFocus&&$("#exn"));if(inp&&keepFocus){inp.focus();const l=inp.value.length;try{inp.setSelectionRange(l,l)}catch(e){}}

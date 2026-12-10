@@ -356,7 +356,7 @@ function tCheck(){
 }
 
 /* ---------- упражнения ---------- */
-const LWID=["дом","стол","стул","окно","книга","ручка","сумка","телефон","ключ","комната","машина","школа"];
+const LWID=["город","яблоко","стул","хлеб","книга","ручка","сумка","вода","дверь","комната","машина","магазин"];
 const findW=id=>WORDS.find(w=>P(w)===id);
 function parseNums(s){const set=new Set();String(s).split(/[,;\s]+/).forEach(p=>{const m=p.match(/^(\d+)(?:[–-](\d+))?$/);if(m){const a=+m[1],b=+(m[2]||m[1]);for(let i=a;i<=b&&i<500;i++)set.add(i)}});return set}
 function exr(){
@@ -368,7 +368,7 @@ function exr(){
  const body=list.map(e=>{
   const items=e.items==="LANGWORDS"?lw:e.items;
   const g=e.g!==lastG?"":"";lastG=e.g;
-  return `<div class="ex"><h3>№ ${e.n} <span class="stars">${stars(e.st)}</span> <span class="tag">${esc(e.g)}</span>${e.cx?' <span class="tag">комплексное</span>':""}</h3><p>${esc(e.task).replace(/\\n|\n/g,"<br>")}${trSpan(e.tu,e.te)}</p>${e.obr?`<div class="obr">Образец: ${esc(e.obr).replace(/\\n|\n/g,"<br>")}</div>`:""}${items&&items.length?`<ol>${items.map(i=>`<li class="ru">${esc(i).replace(/\\n|\n/g,"<br>")}</li>`).join("")}</ol>`:""}${e.check?`<p>Проверьте себя:</p><ul class="check">${e.check.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}<details class="key"><summary>Показать ключ</summary><div>${esc(e.key).replace(/\\n|\n/g,"<br>")}</div></details></div>`}).join("");
+  return `<div class="ex"><h3>№ ${e.n} <span class="stars">${stars(e.st)}</span> <span class="tag">${esc(e.g)}</span>${e.cx?' <span class="tag">комплексное</span>':""}</h3><p>${esc(e.task).replace(/\\n|\n/g,"<br>")}${trSpan(e.tu,e.te)}</p>${e.obr?`<div class="obr">Образец: ${esc(e.obr).replace(/\\n|\n/g,"<br>")}</div>`:""}${items&&items.length?`<ol>${items.map(i=>`<li class="ru">${esc(i).replace(/\\n|\n/g,"<br>")}</li>`).join("")}</ol>`:""}${e.check?`<p>Проверьте себя:</p><ul class="check">${e.check.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}<details class="key"><summary>Показать ключ</summary><div>${esc(e.key).replace(/\\n|\n/g,"<br>")}${trSpan(e.ku,e.ke)}</div></details></div>`}).join("");
  return `<h1>Упражнения в тетрадь</h1><p class="tr" style="display:block">${ALL.length} упражнений. Выполняйте письменно. Ключ — под каждым. Звёзды — сложность (★ — самое лёгкое). Задали по номеру? Впишите: 3–7, 12.</p>
  <div class="chips">${chips}</div><input class="txt" style="max-width:220px" id="exn" placeholder="№ (например 3–7, 12)" value="${esc(S.exn||"")}" aria-label="Номера упражнений">
  <p class="tr" style="display:block">Показано: ${list.length}</p>${body||'<div class="card">Нет упражнений по этому фильтру.</div>'}`;

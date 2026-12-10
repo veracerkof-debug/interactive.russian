@@ -54,6 +54,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--l2)}
 .opt.sel{border-color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint)}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}
 .opt.bad{border-color:var(--bad);background:var(--badbg)}
+h2.part{border-top:1px solid var(--sep);padding-top:18px;margin-top:30px}
 .q{font:400 21px/1.35 var(--serif);margin:10px 0}
 .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--l2);margin-top:14px}
 .bar{height:4px;background:var(--fill);border-radius:2px;margin:6px 0 10px}
@@ -234,6 +235,27 @@ function buildTE(){
  {const w=rnd(WORDS);const x=P(w);T.push({k:"type",q:`— Это ${x}? — ... , это не ${x}. (Да / Нет)`,a:["нет"],why:"Ответ отрицательный: «Нет, это не "+x+"»."})}
  return T.slice(0,24);
 }
+const TRKI_TXT="Это класс. Это стол и стул. Это доска. Это не окно, это дверь. Это учитель. Это студент и студентка. Это не врач.";
+function buildTRKI(){
+ const P1=TRKI_TXT;const T=[];
+ const tf=(q,a,why)=>T.push({k:"one",p:P1,q,o:["Верно","Неверно"],a,why});
+ tf("Это стол и стул.",0,"В тексте: «Это стол и стул».");
+ tf("Это окно.",1,"В тексте: «Это не окно, это дверь».");
+ tf("Это врач.",1,"В тексте: «Это не врач».");
+ tf("Это учитель.",0,"В тексте: «Это учитель».");
+ tf("Это собака.",1,"О собаке в тексте ничего нет: это неверно.");
+ const c=(q,o,a,why)=>T.push({k:"one",q,o,a,why});
+ c("___ это? — Это врач.",["Кто","Что","Это"],0,"Врач — человек: «Кто?».");
+ c("___ это? — Это окно.",["Кто","Что","Это"],1,"Окно — вещь: «Что?».");
+ c("— Это чай? — Нет, ___ чай. Это сок.",["это не","не это","это"],0,"«Нет, это не чай».");
+ c("Это стол ___ стул.",["и","не","есть"],0,"Слова соединяет «и».");
+ c("Выберите вопрос к ответу «Это кошка.»",["Кто это?","Что это?","Это есть?"],0,"Кошка — животное: «Кто это?».");
+ c("Выберите правильное предложение.",["Это есть книга.","Это книга.","Книга это есть."],1,"«Это книга» — без слова «есть».");
+ c("— Это школа? — ___",["Да, это школа.","Да, это не школа.","Это школа да."],0,"Ответ «Да» — «Да, это школа».");
+ c("Выберите слово, которое отвечает на вопрос «Кто это?»",["бабушка","дверь","сок"],0,"Бабушка — человек.");
+ T.push({k:"type",q:"— Это сок? — ___, это сок. (Да / Нет)",a:["да"],why:"Ответ положительный: «Да, это сок»."});
+ return T;
+}
 let TE=buildTE();
 
 /* ---------- вкладки ---------- */
@@ -253,31 +275,31 @@ function teor(){
  const rows=first.map(w=>`<tr><td>${ac(esc(w[0]))}</td><td>${S.lang==="ru"?"":esc(tl(w))}</td></tr>`).join("");
  return `<h1>Это… Кто это? Что это?</h1>
 <div class="goal"><b>Цель урока.</b> Назвать предмет, человека и животное, задать вопрос «Кто это? Что это?» и ответить «Да» или «Нет». Выучить ${WORDS.length} слов (вкладка «Словарь»).</div>
-<h2>1. Слушаем и читаем</h2>${dlg}
-<h2>2. Слова урока</h2>
+<h2 class="part">Часть 1. Читаем</h2><h3>Диалоги</h3>${dlg}
+<h3>Слова урока</h3>
 <p class="tr" style="display:block">Здесь — слова из ситуации «В классе». Все ${WORDS.length} слов, по ситуациям, с карточками для заучивания — во вкладке «Словарь».</p>
 <div class="card tw"><table class="words"><tr><th>Слово</th><th>${S.lang==="en"?"English":S.lang==="uz"?"Oʻzbekcha":""}</th></tr>${rows}</table></div>
 <p><button class="btn sec" data-go="voc">Весь словарь и карточки</button></p>
 <p class="tr" style="display:block">Знак ́ показывает ударение. Слова без знака состоят из одного слога (или в слове есть «ё»).</p>
-<h2>3. Читаем</h2>
+<h3>Текст</h3>
 <div class="card"><h3 style="margin-top:0">${TEXT.t}</h3>${TEXT.s.map((x,i)=>`<p><span class="ru">${ac(esc(x))}</span>${trSpan(TEXT.u[i],TEXT.e[i])}</p>`).join("")}</div>
-<h2>4. Кто? Что?</h2>
+<h3>Одна тема — четыре ситуации</h3>
+<p>Сначала примеры, правило — во второй части. Мы смотрим на одну и ту же тему — «Кто?» и «Что?» — в разных местах. Слова разные, правило одно: <b>о людях и животных — «Кто?», о вещах — «Что?»</b>.</p>
+${SIT.map(x=>`<div class="card"><h3 style="margin-top:0">${x.t}</h3>${x.l.map(r=>`<p><span class="ru">${ac(esc(r[0]))}</span>${trSpan(r[1],r[2])}</p>`).join("")}</div>`).join("")}
+<h2 class="part">Часть 2. Запоминаем</h2><h3>Кто? Что?</h3>
 <div class="card tw"><table><tr><th>О ком или о чём</th><th>Вопрос</th><th>Ответ</th></tr>
 <tr><td>человек или животное</td><td class="ru"><span class="mark">Кто</span> это?</td><td class="ru">Это ма́ма. Это ко́шка.</td></tr>
 <tr><td>предмет, вещь</td><td class="ru"><span class="mark">Что</span> это?</td><td class="ru">Это дом. Это окно́.</td></tr></table></div>
 <div class="note"><b>Запомните.</b> Слово «это» не меняется: <span class="ru">Это дом. Это мама. Это окно.</span> Слова «есть» в таких предложениях нет. «Кто?» — о людях <b>и животных</b>: <span class="ru">Кто это? Это ко́шка.</span></div>
-<h2>5. Одна тема — четыре ситуации</h2>
-<p>Мы смотрим на одну и ту же тему — «Кто?» и «Что?» — в разных местах. Слова разные, правило одно: <b>о людях и животных — «Кто?», о вещах — «Что?»</b>.</p>
-${SIT.map(x=>`<div class="card"><h3 style="margin-top:0">${x.t}</h3>${x.l.map(r=>`<p><span class="ru">${ac(esc(r[0]))}</span>${trSpan(r[1],r[2])}</p>`).join("")}</div>`).join("")}
 <div class="note"><b>Кто? Что? — это вопросительные местоимения.</b> Слова «кто» и «что» — не просто вопрос: они показывают, живое это или неживое. Эту разницу мы будем использовать в каждой теме курса.</div>
-<h2>6. Да и нет</h2>
+<h3>Да и нет</h3>
 <div class="card tw"><table><tr><th>Вопрос</th><th>«Да»</th><th>«Нет»</th></tr>
 <tr><td class="ru">Это стол?</td><td class="ru">Да, это стол.</td><td class="ru">Нет, это <span class="mark">не</span> стол. Это окно́.</td></tr></table></div>
 <div class="note"><b>Интонация.</b> В вопросе «Это дом?» голос поднимается на слове <span class="ru">дом</span>. В ответе голос спускается: «Да, это дом».</div>
 ${LANGTIP[S.lang]?`<div class="note">${LANGTIP[S.lang]}</div>`:""}
-<h2>7. Проверьте себя</h2>
+<h2 class="part">Часть 3. Проверьте себя</h2>
 <ul class="chk"><li>Я могу назвать 5 предметов: «Это …».</li><li>Я знаю, когда «Кто?», а когда «Что?».</li><li>Я могу ответить «Да, это …» и «Нет, это не …».</li><li>Я могу составить 3 предложения о классе.</li></ul>
-<h2>8. Что делать дальше</h2>
+<h3>Что делать дальше</h3>
 <ol><li>Выучите слова: «Словарь» → «Учить» (10 минут в день).</li><li>«Тренажёр»: ${TR_ALL.length} заданий, пять тем; можно «Микс» из 20.</li><li>«Упражнения»: ${ALL.length} заданий в тетрадь, ключи под каждым.</li><li>«Тест»: ${TE.length} вопросов без подсказок.</li></ol>
 <p><button class="btn" data-go="voc">К словарю</button></p>`;
 }
@@ -378,17 +400,19 @@ function exr(){
 
 /* ---------- тест ---------- */
 let TS=null;
-function ts0(){TE=buildTE();TS={i:0,pts:0,res:null,sel:[],val:"",opt:TE.map(q=>q.o?shuffle(q.o.map((_,j)=>j)):null)}}
+function ts0(m){m=m||(TS&&TS.mode)||"lesson";TE=m==="trki"?buildTRKI():buildTE();TS={mode:m,i:0,pts:0,res:null,sel:[],val:"",opt:TE.map(q=>q.o?shuffle(q.o.map((_,j)=>j)):null)}}
 function tsView(){
  if(!TS)ts0();const n=TE.length;
- if(TS.i>=n){const p=TS.pts/n*100;const g=p>=90?5:p>=75?4:p>=50?3:2;S.done.tst=Math.max(S.done.tst||0,g);save();
-  return `<h1>Тест</h1><div class="card"><div class="big">${g}</div><p>Верно ${TS.pts} из ${n} (${Math.round(p)} %). ${g>=3?"Урок сдан.":"Повторите урок и попробуйте снова."}</p><p><button class="btn" data-a="tsr">Ещё раз (новые вопросы)</button> <button class="btn sec" data-go="teor">К теории</button></p></div>`}
+ if(TS.i>=n){const p=TS.pts/n*100;const g=p>=90?5:p>=75?4:p>=50?3:2;if(TS.mode!=="trki"){S.done.tst=Math.max(S.done.tst||0,g);save()}
+  return `<h1>Тест</h1><div class="card"><div class="big">${g}</div><p>Верно ${TS.pts} из ${n} (${Math.round(p)} %). ${TS.mode==="trki"?(g>=3?"Блок пройден.":"Повторите урок и попробуйте снова."):(g>=3?"Урок сдан.":"Повторите урок и попробуйте снова.")}</p><p><button class="btn" data-a="tsr">Ещё раз</button> <button class="btn sec" data-go="teor">К теории</button></p></div>`}
  const q=TE[TS.i];let body="",ready=false;
- if(q.k==="one"||q.k==="many"){body=`${ins(q.k==="many"?"many":"choice")}<div class="q">${esc(q.q)}</div><div class="opts">${TS.opt[TS.i].map(j=>{const cor=q.k==="one"?j===q.a:q.a.includes(j);const s=TS.sel.includes(j);return `<button class="opt ${TS.res?(cor?"ok":(s?"bad":"")):(s?"sel":"")}" data-a="tpick" data-j="${j}">${esc(q.o[j])}</button>`}).join("")}</div>`;ready=TS.sel.length>0}
+ const sw=`<p class="mode"><button class="btn ${TS.mode==="trki"?"sec":""}" data-a="tmode" data-m="lesson">Тест урока</button> <button class="btn ${TS.mode==="trki"?"":"sec"}" data-a="tmode" data-m="trki">Формат ТРКИ</button></p>`;
+ const pas=q.p?`<div class="card ru" style="background:var(--tint)">${ac(esc(q.p))}</div>`:"";
+ if(q.k==="one"||q.k==="many"){body=`${pas}${ins(q.k==="many"?"many":"choice")}<div class="q">${esc(q.q)}</div><div class="opts">${TS.opt[TS.i].map(j=>{const cor=q.k==="one"?j===q.a:q.a.includes(j);const s=TS.sel.includes(j);return `<button class="opt ${TS.res?(cor?"ok":(s?"bad":"")):(s?"sel":"")}" data-a="tpick" data-j="${j}">${esc(q.o[j])}</button>`}).join("")}</div>`;ready=TS.sel.length>0}
  else{body=`${ins("txt")}<div class="q">${esc(q.q)}</div><input class="txt" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(TS.val)}" ${TS.res?"disabled":""} aria-label="Ответ">`;ready=TS.val.trim().length>0}
  const fb=TS.res?`<div class="fb ${TS.res.ok?"ok":"bad"}"><b>${TS.res.ok?"Верно":"Неверно"}</b>${esc(q.why)}</div>`:"";
  const btn=TS.res?`<button class="btn" data-a="tnext">${TS.i===n-1?"Результат":"Дальше"}</button>`:`<button class="btn" data-a="tchk" ${ready?"":"disabled"}>Ответить</button>`;
- return `<h1>Тест</h1><div class="meta"><span>Вопрос ${TS.i+1} из ${n}</span><span>без подсказок</span></div><div class="bar"><i style="width:${TS.i/n*100}%"></i></div><div class="card">${body}${fb}<p>${btn}</p></div>`;
+ return `<h1>Тест</h1>${sw}<div class="meta"><span>Вопрос ${TS.i+1} из ${n}</span><span>${TS.mode==="trki"?"формат ТРКИ · без подсказок":"без подсказок"}</span></div><div class="bar"><i style="width:${TS.i/n*100}%"></i></div><div class="card">${body}${fb}<p>${btn}</p></div>`;
 }
 function tsCheck(){
  const q=TE[TS.i];let ok=false;
@@ -434,6 +458,7 @@ document.addEventListener("click",e=>{
   render(false);
  }else if(S.tab==="tst"){
   if(a==="tsr"){ts0()}
+  else if(a==="tmode"){ts0(b.dataset.m)}
   else if(a==="tpick"&&!TS.res){const q=TE[TS.i];if(q.k==="one")TS.sel=[j];else TS.sel=TS.sel.includes(j)?TS.sel.filter(x=>x!==j):[...TS.sel,j]}
   else if(a==="tchk"){tsCheck()}
   else if(a==="tnext"){TS.i++;TS.res=null;TS.sel=[];TS.val=""}

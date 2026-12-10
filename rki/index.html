@@ -94,6 +94,22 @@ details.key div{font-size:15px;padding-top:6px}
 .tabbar button[aria-selected="true"]{color:var(--tint-text);font-weight:700}
 .foot{font-size:12px;color:var(--l2);text-align:center;padding:26px 0 8px}
 @media(min-width:700px){h1{font-size:36px}}
+.vcard{text-align:center;padding:26px 16px}
+.vword{font:700 38px/1.2 var(--serif)}
+.vword.v2{font:400 26px/1.3 var(--serif);color:var(--tint-text)}
+.tag-line{margin:12px 0 4px}
+.vlist{padding:4px 12px}
+.vrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sep);flex-wrap:wrap;cursor:pointer}
+.vrow:last-child{border-bottom:0}
+.vdot{width:10px;height:10px;border-radius:50%;flex:0 0 10px;border:2px solid var(--l3)}
+.vdot.learn{background:var(--tint);border-color:var(--tint)}
+.vdot.done{background:var(--ok);border-color:var(--ok)}
+.vru{font:700 19px var(--serif);min-width:110px}
+.vtr{flex:1;color:var(--l2);font-size:14px;min-width:80px}
+.vex{flex:0 0 100%;padding-left:20px;font-size:16px}
+.chip.sel{background:var(--tint);color:var(--on-tint);border-color:var(--tint)}
+.chips .chip{font:14px var(--serif);padding:7px 12px}
+.tabbar button span{font-size:10.5px}
 </style>
 </head>
 <body>
@@ -111,157 +127,119 @@ details.key div{font-size:15px;padding-top:6px}
 </div>
 <div class="tabbar"><nav id="tabs"></nav></div>
 
+<script src="data-vocab.js"></script>
+<script src="data-lesson.js"></script>
+<script src="ex-a.js" onerror="void 0"></script>
+<script src="ex-b.js" onerror="void 0"></script>
+<script src="ex-c.js" onerror="void 0"></script>
 <script>
 (()=>{
 "use strict";
 const ac=s=>String(s).replace(/'/g,"́");
+const plain=s=>String(s).replace(/'/g,"");
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const SK="rki-a1-m1-u1";
-let S={lang:"uz",tab:"teor",done:{}};
+let S={lang:"uz",tab:"teor",done:{},vocab:{},exf:[],exn:""};
 try{Object.assign(S,JSON.parse(localStorage.getItem(SK)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
-
-/* ---------- данные урока ---------- */
-// слова: [русское слово (' — ударение), uz (латиница 1995), en, 0 — человек / 1 — предмет]
-const WORDS=[
- ["дом","uy","house",1],["стол","stol","table",1],["стул","stul","chair",1],["окно'","deraza","window",1],
- ["кни'га","kitob","book",1],["ру'чка","ruchka","pen",1],["су'мка","sumka","bag",1],["телефо'н","telefon","phone",1],
- ["ключ","kalit","key",1],["ко'мната","xona","room",1],["маши'на","mashina","car",1],["шко'ла","maktab","school",1],
- ["го'род","shahar","city",1],["класс","sinf","class",1],["ко'шка","mushuk","cat",0],["соба'ка","it","dog",0],
- ["ма'ма","ona","mum",0],["па'па","ota","dad",0],["брат","aka / uka","brother",0],["се'стра","opa / singil","sister",0],
- ["друг","doʻst","friend",0],["студе'нт","talaba (yigit)","student (male)",0],["студе'нтка","talaba (qiz)","student (female)",0],["учи'тель","oʻqituvchi","teacher",0]
-];
-const W=(i)=>WORDS.find(w=>w[0].replace(/'/g,"")===i);
-const DLG=[
- {t:"Диалог 1. Что это?",l:[
-  ["— ","Это дом?","Bu uy-mi?","Is this a house?"],
-  ["— ","Да, это дом.","Ha, bu uy.","Yes, this is a house."],
-  ["— ","Это стол?","Bu stol-mi?","Is this a table?"],
-  ["— ","Нет, это не стол. Это окно'.","Yoʻq, bu stol emas. Bu deraza.","No, this is not a table. This is a window."]]},
- {t:"Диалог 2. Кто это?",l:[
-  ["— ","Кто это?","Bu kim?","Who is this?"],
-  ["— ","Это А'нна. Это студе'нтка.","Bu Anna. U talaba.","This is Anna. She is a student."],
-  ["— ","А это кто?","Bu esa kim?","And who is this?"],
-  ["— ","Это Ахма'д. Это студе'нт.","Bu Ahmad. U talaba.","This is Ahmad. He is a student."]]},
- {t:"Диалог 3. Это ты?",l:[
-  ["— ","Это ма'ма?","Bu ona-mi?","Is this your mum?"],
-  ["— ","Нет, это не ма'ма. Это се'стра.","Yoʻq, bu ona emas. Bu singil / opa.","No, this is not my mum. This is my sister."],
-  ["— ","А это что? Это маши'на?","Bu esa nima? Bu mashina-mi?","And what is this? Is this a car?"],
-  ["— ","Нет, это не маши'на. Это телефо'н.","Yoʻq, bu mashina emas. Bu telefon.","No, this is not a car. This is a phone."]]}
-];
-const SIT=[
- {t:"В классе",l:[["— Кто это? — Это учи'тель.","— Bu kim? — Bu oʻqituvchi.","— Who is this? — This is the teacher."],["— Что это? — Это стол и стул.","— Bu nima? — Bu stol va stul.","— What is this? — This is a table and a chair."]]},
- {t:"В семье",l:[["— Кто это? — Это ма'ма. А это па'па.","— Bu kim? — Bu ona. Bu esa ota.","— Who is this? — This is mum. And this is dad."],["— Что это? — Это телефо'н.","— Bu nima? — Bu telefon.","— What is this? — This is a phone."]]},
- {t:"На улице",l:[["— Кто это? — Это соба'ка. А это ко'шка.","— Bu kim? — Bu it. Bu esa mushuk.","— Who is this? — This is a dog. And this is a cat."],["— Что это? — Это маши'на. А это шко'ла.","— Bu nima? — Bu mashina. Bu esa maktab.","— What is this? — This is a car. And this is a school."]]},
- {t:"В гостях",l:[["— Кто это? — Это друг Ахма'д.","— Bu kim? — Bu doʻst Ahmad.","— Who is this? — This is my friend Ahmad."],["— А это что? — Это ключ и су'мка.","— Bu esa nima? — Bu kalit va sumka.","— And what is this? — This is a key and a bag."]]}
-];
-const TEXT={t:"Читаем: «Это класс»",s:["Это класс. Это стол и стул. Это окно'.","Это учи'тель. Это студе'нт и студе'нтка.","Это кни'га и ру'чка. Это не су'мка. Это не телефо'н."],
- u:["Bu sinf. Bu stol va stul. Bu deraza.","Bu oʻqituvchi. Bu talaba yigit va talaba qiz.","Bu kitob va ruchka. Bu sumka emas. Bu telefon emas."],
- e:["This is a class. This is a table and a chair. This is a window.","This is a teacher. This is a (male) student and a (female) student.","This is a book and a pen. This is not a bag. This is not a phone."]};
-const LANGTIP={
- uz:"<b>Для тех, кто говорит по-узбекски.</b> В узбекском «Bu uy» — «это дом»; в русском тоже нет слова «есть». Не говорите «Это есть дом». Вопрос <i>-mi</i> в русском передаётся только голосом: «Это дом?» (голос поднимается на слове «дом»). Слово «и» (<i>va</i>) соединяет слова: «стол и стул».",
- en:"<b>For English speakers.</b> «This is a house» in Russian is just «Это дом»: there is no word for «is» and no articles (a/the). Do not say «Это есть дом». A yes/no question is made by the voice alone: «Это дом?» — the voice rises on «дом». «И» means «and»: «стол и стул»."
-};
-
-/* ---------- тренажёр ---------- */
-const KT=["Кто","Что"];
-const plain=s=>s.replace(/'/g,"");
-const wq=(i,n)=>{const w=WORDS[i];return {t:"choice",q:"___ это? — Это "+plain(w[0])+".",o:["Кто","Что"],a:w[3]?1:0,why:`${plain(w[0])} — ${w[3]?"предмет: «Что это?»":(i===14||i===15?"живое существо (животное): «Кто это?»":"человек: «Кто это?»")}.`}};
-const letter=(q,a,why)=>({t:"type",q:"Вставьте букву: "+q,a:[a],why});
-const sortSet=(arr)=>({t:"sort",q:"Нажмите: «Кто это?» или «Что это?»",items:arr.map(x=>[x,W(x)[3]]),why:"О людях и животных спрашивают «Кто?», о предметах — «Что?»."});
-const TR=[
- // 1. Кто или что — 12
- ...[16,0,21,2,23,4,18,7,14,19,9,15].map((i,k)=>wq(i,k)),
- // 2. Сортировка — 4 набора по 6 слов
- sortSet(["друг","книга","учитель","дом","мама","ручка"]),
- sortSet(["брат","стул","окно","сестра","телефон","студент"]),
- sortSet(["папа","город","студентка","школа","класс","друг"]),
- sortSet(["машина","сумка","ключ","комната","кошка","собака"]),
- // 3. Да и нет — 8
- {t:"choice",q:"— Это дом? — ___, это дом.",o:["Да","Нет","Не"],a:0,why:"Это дом — ответ положительный: «Да, это дом»."},
- {t:"choice",q:"— Это кошка? — ___, это кошка.",o:["Да","Нет","Не"],a:0,why:"«Да» подтверждает: «Да, это кошка»."},
- {t:"choice",q:"— Это школа? — ___, это не школа. Это класс.",o:["Да","Нет","Не"],a:1,why:"Ответ отрицательный: «Нет, это не школа»."},
- {t:"choice",q:"— Это брат? — ___, это не брат. Это друг.",o:["Да","Нет","Не"],a:1,why:"«Нет, это не брат»."},
- {t:"choice",q:"— Это машина? — Да, это ___.",o:["машина","машину","есть машина"],a:0,why:"После «это» слово стоит в начальной форме: «Это машина»."},
- {t:"choice",q:"— Это стол? — Нет, это ___ стол. Это стул.",o:["не","нет","есть"],a:0,why:"Отрицание перед словом — «не»."},
- {t:"choice",q:"— Это собака? — Нет, это ___ собака. Это кошка.",o:["нет","не","да"],a:1,why:"«Нет, это не собака»."},
- {t:"choice",q:"— Это ключ? — Нет, это ___ ключ. Это телефон.",o:["не","нет","есть"],a:0,why:"«Это не ключ»."},
- // 4. Как правильно — 3
- {t:"choice",q:"Как правильно?",o:["Это дом.","Это есть дом.","Дом это есть."],a:0,why:"В русском предложении «Это дом» нет слова «есть»."},
- {t:"choice",q:"Как правильно?",o:["Это стол и стул.","Это стол есть стул.","Это стол стул."],a:0,why:"Слова соединяет «и»: «стол и стул»."},
- {t:"choice",q:"Как правильно спросить о человеке?",o:["Кто это?","Что это?","Это кто есть?"],a:0,why:"О человеке и животном спрашивают «Кто это?»."},
- // 5. Порядок слов — 8
- {t:"order",q:"Составьте предложение.",w:["стол","не","Это"],a:"Это не стол",end:".",why:"Порядок: Это + не + слово."},
- {t:"order",q:"Составьте вопрос.",w:["это","Кто"],a:"Кто это",end:"?",why:"Вопросительное слово — на первом месте."},
- {t:"order",q:"Составьте вопрос.",w:["это","Что"],a:"Что это",end:"?",why:"О предмете: «Что это?»."},
- {t:"order",q:"Составьте предложение.",w:["и","Это","стул","стол"],a:"Это стол и стул",end:".",why:"«Это стол и стул»: слова соединяет «и»."},
- {t:"order",q:"Составьте ответ.",w:["окно","это","Нет,","не","дом."],a:"Нет, это не дом.",end:"",raw:1,why:"«Нет» + запятая + «это не» + слово."},
- {t:"order",q:"Составьте предложение.",w:["Анна","Это"],a:"Это Анна",end:".",why:"«Это» + имя: «Это Анна»."},
- {t:"order",q:"Составьте вопрос.",w:["школа","Это"],a:"Это школа",end:"?",why:"Вопрос без вопросительного слова: порядок тот же, меняется интонация."},
- {t:"order",q:"Составьте ответ.",w:["Да,","это","друг."],a:"Да, это друг.",end:"",raw:1,why:"«Да» + запятая + «это» + слово."},
- // 6. Вставьте букву — 8
- letter("кни_а","г","кни́га."),letter("су_ка","м","су́мка."),letter("студе_тка","н","студе́нтка."),letter("ру_ка","ч","ру́чка."),
- letter("ко_ка","ш","ко́шка."),letter("шко_а","л","шко́ла."),letter("телефо_","н","телефо́н."),letter("го_од","р","го́род."),
- // 7. Верно / неверно — 4
- {t:"choice",q:"«Кто это? — Это стол». Верно?",o:["Верно","Неверно"],a:1,why:"Стол — предмет. Нужно спросить: «Что это?»."},
- {t:"choice",q:"«Что это? — Это мама». Верно?",o:["Верно","Неверно"],a:1,why:"Мама — человек. Нужно спросить: «Кто это?»."},
- {t:"choice",q:"«Это не окно. Это дом». Верно ли это предложение по-русски?",o:["Верно","Неверно"],a:0,why:"Так можно сказать: отрицание «не» стоит перед словом."},
- {t:"choice",q:"«Это есть сумка». Верно?",o:["Верно","Неверно"],a:1,why:"Слова «есть» здесь нет: «Это сумка»."}
-];
-// небольшое перемешивание порядка групп (чётные и нечётные группы чередуются) — вручную не нужно: идём по списку как есть
-
-/* ---------- упражнения в тетрадь ---------- */
-const WL=WORDS.map(w=>plain(w[0]));
-const EX=[
- {n:1,st:1,g:"Кто или что?",task:"Вставить вопросительное слово «Кто» или «Что».",tu:"«Кто» yoki «Что» soʻroq soʻzini qoʻying.",te:"Insert the question word «Кто» or «Что».",obr:"… это? Это мама. → Кто это? Это мама.",items:["… это? Это папа.","… это? Это книга.","… это? Это учитель.","… это? Это окно.","… это? Это друг.","… это? Это сумка.","… это? Это студентка.","… это? Это ручка.","… это? Это сестра.","… это? Это город."],key:"1) Кто; 2) Что; 3) Кто; 4) Что; 5) Кто; 6) Что; 7) Кто; 8) Что; 9) Кто; 10) Что."},
- {n:2,st:1,g:"Кто или что?",task:"Разделить слова на две группы: «Кто это?» и «Что это?».",tu:"Soʻzlarni ikki guruhga ajrating: «Кто это?» (kim bu) va «Что это?» (nima bu).",te:"Sort the words into two groups: «Кто это?» (who) and «Что это?» (what).",obr:"мама — Кто это? Это мама.",items:["дом","друг","стол","учитель","сумка","студент","окно","папа","ручка","книга","брат","телефон","сестра","школа"],key:"Кто это? — друг, учитель, студент, папа, брат, сестра. Что это? — дом, стол, сумка, окно, ручка, книга, телефон, школа."},
- {n:3,st:1,g:"Ударение",task:"Прочитать слова вслух. Подчеркнуть ударный слог (в слове с одним слогом ударение не ставят). Сверить с ключом.",tu:"Soʻzlarni ovoz chiqarib oʻqing. Urgʻuli boʻgʻinni chizing (bir boʻgʻinli soʻzda urgʻu qoʻyilmaydi). Kalit bilan solishtiring.",te:"Read the words aloud. Underline the stressed syllable (one-syllable words have no stress mark). Check with the key.",obr:"книга → кни́га",items:["окно","книга","ручка","сумка","мама","папа","студент","студентка","учитель","телефон","комната","машина"],key:"окно́, кни́га, ру́чка, су́мка, ма́ма, па́па, студе́нт, студе́нтка, учи́тель, телефо́н, ко́мната, маши́на."},
- {n:4,st:2,g:"Да и нет",task:"Ответить на вопросы. Если в скобках «да» — ответить «Да, это …», если «нет» — «Нет, это не …» и назвать другое слово.",tu:"Savollarga javob bering. Qavsda «да» boʻlsa — «Да, это …», «нет» boʻlsa — «Нет, это не …» deb javob bering va boshqa soʻzni ayting.",te:"Answer the questions. If the brackets say «да», answer «Да, это …»; if «нет», answer «Нет, это не …» and name another word.",obr:"Это стол? (да) → Да, это стол. Это стол? (нет, окно) → Нет, это не стол. Это окно.",items:["Это дом? (да)","Это книга? (нет, ручка)","Это сумка? (да)","Это окно? (нет, стол)","Это студент? (да)","Это кошка? (нет, собака)","Это школа? (да)","Это телефон? (нет, ключ)"],key:"1) Да, это дом. 2) Нет, это не книга. Это ручка. 3) Да, это сумка. 4) Нет, это не окно. Это стол. 5) Да, это студент. 6) Нет, это не кошка. Это собака. 7) Да, это школа. 8) Нет, это не телефон. Это ключ."},
- {n:5,st:2,g:"Порядок слов",task:"Составить предложения из слов и поставить знак в конце.",tu:"Soʻzlardan gap tuzing va oxiriga tinish belgisini qoʻying.",te:"Make sentences from the words and put a punctuation mark at the end.",obr:"дом / Это → Это дом.",items:["окно / это / не","Кто / это","сумка / Это","Что / это","не / это / учитель / Это","и / Это / стул / стол","Это / школа","Анна / Это"],key:"1) Это не окно. 2) Кто это? 3) Это сумка. 4) Что это? 5) Это не учитель. 6) Это стол и стул. 7) Это школа. (или: Это школа?) 8) Это Анна."},
- {n:6,st:2,g:"Перевод слов",task:"Записать по-русски. Слова — на выбранном языке подсказок (RU + UZ или RU + EN). Если выбран «RU» — переключите язык вверху страницы.",tu:"Rus tilida yozing. Soʻzlar tanlangan tilda berilgan (yuqoridagi tugma).",te:"Write in Russian. The words are given in your chosen language (button at the top).",obr:"uy / house → дом",items:"LANGWORDS",key:"1) дом; 2) стол; 3) стул; 4) окно; 5) книга; 6) ручка; 7) сумка; 8) телефон; 9) ключ; 10) комната; 11) машина; 12) школа."},
- {n:7,st:2,g:"Вставь букву",task:"Вставить пропущенные буквы.",tu:"Tushib qolgan harflarni qoʻying.",te:"Fill in the missing letters.",obr:"кни_а → книга",items:["кни_а","су_ка","студе_тка","ру_ка","ко_ка","шко_а","телефо_","го_од","соба_а","ма_ина"],key:"книга, сумка, студентка, ручка, кошка, школа, телефон, город, собака, машина."},
- {n:8,st:3,g:"Вопрос к ответу",task:"К каждому ответу задать вопрос «Кто это?» или «Что это?».",tu:"Har bir javobga «Кто это?» yoki «Что это?» savolini bering.",te:"Ask the question «Кто это?» or «Что это?» for each answer.",obr:"Это дом. → Что это?",items:["Это Ахмад.","Это стул.","Это сестра.","Это ключ.","Это учитель.","Это машина.","Это Анна.","Это комната."],key:"1) Кто это? 2) Что это? 3) Кто это? 4) Что это? 5) Кто это? 6) Что это? 7) Кто это? 8) Что это?"},
- {n:9,st:3,g:"Найди ошибку",task:"Найти ошибку в предложении и исправить его.",tu:"Gapdagi xatoni toping va toʻgʻrilang.",te:"Find the mistake in each sentence and correct it.",obr:"Что это? Это мама. → Кто это? Это мама.",items:["Что это? Это папа.","Это есть дом.","Кто это? Это окно.","Это не стол есть.","Это нет книга.","Это сумка не.","Что это? Это учитель.","Это машина и есть телефон."],key:"1) Кто это? Это папа. 2) Это дом. 3) Что это? Это окно. 4) Это не стол. 5) Это не книга. 6) Это не сумка. 7) Кто это? Это учитель. 8) Это машина и телефон."},
- {n:10,st:3,g:"Закончи диалог",task:"Вставить пропущенные слова: Кто, Что, Да, Нет, не.",tu:"Tushib qolgan soʻzlarni qoʻying: Кто, Что, Да, Нет, не.",te:"Fill in the missing words: Кто, Что, Да, Нет, не.",obr:"— … это? — Это мама. → — Кто это? — Это мама.",items:["— … это? — Это стол.","— Это окно? — …, это окно.","— Это школа? — Нет, это … школа. Это класс.","— … это? — Это Анна.","— Это ключ? — …, это не ключ. Это телефон."],key:"1) Что; 2) Да; 3) не; 4) Кто; 5) Нет."},
- {n:11,st:3,g:"Чтение",task:"Прочитать текст «Это класс» (в теории) и ответить на вопросы. Ответы — полными предложениями.",tu:"«Это класс» matnini oʻqing (nazariyada) va savollarga javob bering. Javoblar — toʻliq gaplar bilan.",te:"Read the text «Это класс» (in the theory) and answer the questions. Answer in full sentences.",obr:"Это дом? → Нет, это не дом.",items:["Это класс?","Это окно?","Кто это — учитель или друг?","Что это — книга или ручка?","Это сумка?","Это телефон?"],key:"1) Да, это класс. 2) Да, это окно. 3) Это учитель. 4) Это книга и ручка. 5) Нет, это не сумка. 6) Нет, это не телефон."},
- {n:12,st:3,g:"Слова по группам",task:"Выписать из текста «Это класс» (в теории): а) слова, которые отвечают на вопрос «Кто это?»; б) слова, которые отвечают на вопрос «Что это?».",tu:"«Это класс» matnidan: a) «Кто это?» savoliga javob boʻladigan soʻzlarni; b) «Что это?» savoliga javob boʻladigan soʻzlarni yozib oling.",te:"From the text «Это класс» write out: a) the words that answer «Кто это?»; b) the words that answer «Что это?».",obr:"Кто это? — учитель. Что это? — стол.",items:[],key:"а) учитель, студент, студентка; б) класс, стол, стул, окно, книга, ручка, сумка, телефон."},
- {n:13,st:4,g:"Диалог",task:"Составить диалог из четырёх реплик по образцу. Использовать слова «стол» и «окно» или другие два слова урока.",tu:"Namuna boʻyicha toʻrt replikali dialog tuzing. «стол» va «окно» yoki darsdagi boshqa ikki soʻzdan foydalaning.",te:"Write a four-line dialogue following the model. Use «стол» and «окно» or any two other words from the lesson.",obr:"— Это сумка? — Да, это сумка. — Это ручка? — Нет, это не ручка. Это книга.",items:[],key:"Образец ответа: — Это стол? — Да, это стол. — Это окно? — Нет, это не окно. Это дверь.",check:["есть вопрос «Это …?»","есть ответ «Да, это …»","есть ответ «Нет, это не …»","в конце каждого предложения знак"]},
- {n:14,st:4,g:"О себе",task:"Написать три предложения о том, что и кто рядом с вами. Использовать «Это …», «Это не …» и «Кто это?» / «Что это?».",tu:"Oʻzingiz atrofidagi narsa va odamlar haqida uchta gap yozing. «Это …», «Это не …» va «Кто это?» / «Что это?» dan foydalaning.",te:"Write three sentences about what and who is around you. Use «Это …», «Это не …» and «Кто это?» / «Что это?».",obr:"Это стол. Это не окно. Кто это? Это мама.",items:[],key:"Автоматической проверки нет — сверьте с образцом и чек-листом.",check:["три предложения","есть «Это …»","есть «Это не …»","заглавная буква и знак в конце"]},
- {n:15,st:5,g:"Моя комната",task:"Написать 5–6 предложений «Это моя комната»: назвать предметы (не меньше пяти), использовать «и», «не», «Это …», один вопрос.",tu:"«Это комната» haqida 5–6 gap yozing: kamida beshta narsani ayting, «и», «не», «Это …» va bitta savoldan foydalaning.",te:"Write 5–6 sentences about your room: name at least five things; use «и», «не», «Это …» and one question.",obr:"Это комната. Это стол и стул. Это окно. Это не книга. Это телефон. А это кто?",items:[],key:"Автоматической проверки нет. Образец: Это комната. Это стол и стул. Это окно. Это книга и ручка. Это не сумка. Что это? Это телефон.",check:["пять предметов","есть «и»","есть «не»","есть вопрос","заглавные буквы и знаки"]},
- {n:16,st:5,g:"Комплексное",task:"Комплексное задание. 1) Прочитать диалог. 2) Найти три ошибки и исправить. 3) Записать исправленный диалог. 4) Придумать своё окончание из двух реплик.\n— Кто это? — Это есть мама. — Что это? — Это стул не. — Это школа? — Нет, это школа.",tu:"Murakkab topshiriq. 1) Dialogni oʻqing. 2) Uchta xatoni toping va toʻgʻrilang. 3) Toʻgʻrilangan dialogni yozing. 4) Oʻzingizning ikki replikali tugatishingizni oʻylab toping.",te:"Complex task. 1) Read the dialogue. 2) Find three mistakes and correct them. 3) Write the corrected dialogue. 4) Make up your own ending of two lines.",obr:"— Кто это? — Это мама.",items:[],key:"Ошибки: «Это есть мама» → «Это мама»; «Это стул не» → «Это не стул»; «Нет, это школа» → «Нет, это не школа». Исправленный диалог: — Кто это? — Это мама. — Что это? — Это не стул. — Это школа? — Нет, это не школа.",check:["три ошибки найдены","диалог записан правильно","есть своё окончание","знаки препинания"]}
-];
-
-/* ---------- тест: 14 слотов ---------- */
-const TE=[
- {k:"one",q:"___ это? — Это папа.",o:["Кто","Что"],a:0,why:"Папа — человек: «Кто это?»."},
- {k:"one",q:"Какой вопрос подходит к ответу «Это учитель»?",o:["Что это?","Кто это?","Это есть?"],a:1,why:"Учитель — человек: «Кто это?»."},
- {k:"many",q:"Выберите слова, о которых спрашивают «Кто это?»",o:["друг","стол","мама","окно","учитель"],a:[0,2,4],why:"Друг, мама, учитель — люди."},
- {k:"many",q:"Выберите слова, о которых спрашивают «Что это?»",o:["ключ","сестра","город","студентка","телефон"],a:[0,2,4],why:"Ключ, город, телефон — предметы."},
- {k:"one",q:"— Это стол? — Нет, это окно. Как правильно ответить?",o:["Нет, это не стол. Это окно.","Нет, это стол не. Это окно.","Не, это не окно."],a:0,why:"«Нет, это не стол. Это окно.»"},
- {k:"one",q:"Выберите правильное предложение.",o:["Это есть дом.","Это дом.","Дом это есть."],a:1,why:"В русском «Это дом» — без слова «есть»."},
- {k:"one",q:"Выберите правильное предложение.",o:["Это стол и стул.","Это стол есть стул.","Это стол стул."],a:0,why:"Слова соединяет «и»."},
- {k:"type",q:"___ это? Это книга. (Кто / Что)",a:["что"],why:"Книга — предмет: «Что это?»."},
- {k:"type",q:"___ это? Это Анна. (Кто / Что)",a:["кто"],why:"Анна — человек: «Кто это?»."},
- {k:"type",q:"Вставьте букву: су_ка",a:["м"],why:"су́мка."},
- {k:"type",q:"Вставьте букву: шко_а",a:["л"],why:"шко́ла."},
- {k:"type",q:"— Это дом? — … , это не дом. (Да / Нет)",a:["нет"],why:"Ответ отрицательный: «Нет, это не дом»."},
- {k:"one",q:"В вопросе «Это дом?» голос поднимается на слове…",o:["Это","дом"],a:1,why:"В вопросе без вопросительного слова голос поднимается на том слове, о котором спрашивают."},
- {k:"one",q:"Какое слово лишнее в ряду: мама, папа, брат, стол?",o:["мама","папа","брат","стол"],a:3,why:"Мама, папа, брат — люди («Кто?»), стол — предмет («Что?»)."}
-];
-
-/* ---------- вспомогательные ---------- */
 const norm=s=>String(s).trim().toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ");
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const sample=(a,n)=>shuffle(a).slice(0,n);
+const tl=w=>S.lang==="uz"?w[1]:w[2];                    // перевод слова на выбранном языке (для «RU» — английский)
 const tr=(u,e)=>S.lang==="ru"?"":(S.lang==="uz"?u:e);
 const trSpan=(u,e)=>{const t=tr(u,e);return t?`<span class="tr">${esc(t)}</span>`:""};
-const INS={choice:["Toʻgʻri javobni tanlang.","Choose the correct answer."],sort:["Har bir soʻz uchun tanlang: «Кто это?» (kim) yoki «Что это?» (nima).","For each word choose «Кто это?» (who) or «Что это?» (what)."],order:["Soʻzlarni toʻgʻri tartibga qoʻying.","Put the words in the right order."],type:["Yetishmayotgan harfni yozing.","Type the missing letter."],many:["Bir nechta javob boʻlishi mumkin.","More than one answer is possible."],txt:["Javobni yozing.","Type the answer."]};
-const ins=k=>{const x=INS[k];return x?trSpan(x[0],x[1]):""};
 const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+const KT=["Кто","Что"];
+const P=w=>plain(w[0]);                                  // слово без знака ударения
+const isWho=w=>w[3]===0;
+const ANIMAL=new Set(["кошка","собака","птица","рыба","мышь"]);
+const kindOf=w=>ANIMAL.has(P(w))?"animal":(isWho(w)?"person":"thing");
+const whyKto=w=>{const k=kindOf(w);return `${P(w)} — ${k==="thing"?"предмет: «Что это?»":k==="animal"?"животное, живое существо: «Кто это?»":"человек: «Кто это?»"}.`};
+const byWho=(who)=>WORDS.filter(w=>isWho(w)===who);
+const ALL=EXALL();
+function EXALL(){return EX.concat(typeof EXA!=="undefined"?EXA:[],typeof EXB!=="undefined"?EXB:[],typeof EXC!=="undefined"?EXC:[]).sort((a,b)=>a.n-b.n)}
+const INS={choice:["Toʻgʻri javobni tanlang.","Choose the correct answer."],sort:["Har bir soʻz uchun tanlang: «Кто это?» (kim) yoki «Что это?» (nima).","For each word choose «Кто это?» (who) or «Что это?» (what)."],order:["Soʻzlarni toʻgʻri tartibga qoʻying.","Put the words in the right order."],type:["Yetishmayotgan harfni yozing.","Type the missing letter."],many:["Bir nechta javob boʻlishi mumkin.","More than one answer is possible."],txt:["Javobni yozing.","Type the answer."],tr:["Soʻzning tarjimasini tanlang.","Choose the translation of the word."]};
+const ins=k=>{const x=INS[k];return x?trSpan(x[0],x[1]):""};
+
+/* ---------- генератор заданий тренажёра ---------- */
+let SEED=11;const R=()=>{SEED|=0;SEED=SEED+0x6D2B79F5|0;let t=Math.imul(SEED^SEED>>>15,1|SEED);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pk=a=>a[Math.floor(R()*a.length)];
+function buildTR(){
+ const out=[];const add=(g,o)=>out.push(Object.assign({g},o));
+ // 1. Кто или что — каждое слово
+ sh(WORDS).forEach((w,i)=>{const t=i%4,x=P(w);
+  const q=t===0?`___ это? — Это ${x}.`:t===1?`А это ___? — Это ${x}.`:t===2?`— ___ это? — ${x[0].toUpperCase()+x.slice(1)}.`:`Слово «${x}». Какой вопрос?  ___ это?`;
+  add("kto",{t:"choice",q,o:["Кто","Что"],a:isWho(w)?0:1,why:whyKto(w)})});
+ // 2. Сортировка
+ for(let k=0;k<8;k++){const who=sh(byWho(true)).slice(0,3),th=sh(byWho(false)).slice(0,3);if(k%2===0){who[0]=pk(WORDS.filter(w=>ANIMAL.has(P(w))))}
+  const it=sh([...who,...th]).map(w=>[P(w),isWho(w)?0:1]);add("kto",{t:"sort",q:"Нажмите: «Кто это?» или «Что это?»",items:it,why:"О людях и животных спрашивают «Кто?», о вещах — «Что?»."})}
+ // 3. Верно / неверно
+ sh(WORDS).slice(0,14).forEach((w,i)=>{const ok=i%2===0;const q=ok?(isWho(w)?"Кто":"Что"):(isWho(w)?"Что":"Кто");
+  add("kto",{t:"choice",q:`«${q} это? — Это ${P(w)}». Верно?`,o:["Верно","Неверно"],a:ok?0:1,why:whyKto(w)})});
+ // 4. Да / нет / не
+ const pool=sh(WORDS);
+ for(let i=0;i<10;i++){const w=pool[i];add("da",{t:"choice",q:`— Это ${P(w)}? — ___, это ${P(w)}.`,o:["Да","Нет","Не"],a:0,why:`Это ${P(w)} — ответ положительный: «Да, это ${P(w)}».`})}
+ for(let i=10;i<22;i++){const w=pool[i],v=pool[i+20];add("da",{t:"choice",q:`— Это ${P(w)}? — ___, это не ${P(w)}. Это ${P(v)}.`,o:["Да","Нет","Не"],a:1,why:`Ответ отрицательный: «Нет, это не ${P(w)}».`})}
+ for(let i=22;i<32;i++){const w=pool[i],v=pool[i+10];add("da",{t:"choice",q:`— Это ${P(w)}? — Нет, это ___ ${P(w)}. Это ${P(v)}.`,o:["не","нет","есть"],a:0,why:"Отрицание перед словом — «не»: «Это не "+P(w)+"»."})}
+ for(let i=32;i<38;i++){const w=pool[i];const bad=["Это есть "+P(w)+".","Это "+P(w)+" есть."];add("da",{t:"choice",q:"Как правильно?",o:sh(["Это "+P(w)+".",bad[i%2],"Есть это "+P(w)+"."]),a:null,right:"Это "+P(w)+".",why:"В русском предложении «Это "+P(w)+"» нет слова «есть»."})}
+ // 5. Порядок слов
+ for(let k=0;k<12;k++){const w=pool[k+5],v=pool[k+25];const x=P(w),y=P(v);const C=s=>s[0].toUpperCase()+s.slice(1);const m=k%6;
+  if(m===0)add("ord",{t:"order",q:"Составьте предложение.",w:["это","Это"].slice(1).concat([x]),a:"Это "+x,end:".",why:"«Это» + слово."});
+  else if(m===1)add("ord",{t:"order",q:"Составьте предложение.",w:["Это","не",x],a:"Это не "+x,end:".",why:"Порядок: Это + не + слово."});
+  else if(m===2)add("ord",{t:"order",q:"Составьте предложение.",w:["Это",x,"и",y],a:["Это "+x+" и "+y,"Это "+y+" и "+x],end:".",why:"Слова соединяет «и»: «Это "+x+" и "+y+"»."});
+  else if(m===3)add("ord",{t:"order",q:"Составьте вопрос.",w:["Это",x],a:"Это "+x,end:"?",why:"Порядок слов в вопросе тот же, меняется интонация."});
+  else if(m===4)add("ord",{t:"order",q:"Составьте ответ.",w:["Нет,","это","не",x+"."],a:"Нет, это не "+x+".",end:"",raw:1,why:"«Нет» + запятая + «это не» + слово."});
+  else add("ord",{t:"order",q:"Составьте ответ.",w:["Да,","это",x+"."],a:"Да, это "+x+".",end:"",raw:1,why:"«Да» + запятая + «это» + слово."})}
+ add("ord",{t:"order",q:"Составьте вопрос.",w:["это","Кто"],a:"Кто это",end:"?",why:"Вопросительное слово — на первом месте."});
+ add("ord",{t:"order",q:"Составьте вопрос.",w:["это","Что"],a:"Что это",end:"?",why:"Вопросительное слово — на первом месте."});
+ // 6. Буквы
+ const lw=WORDS.filter(w=>P(w).length>=4&&!/ё/.test(P(w)));
+ sh(lw).slice(0,14).forEach(w=>{const x=P(w);const cons=[...x].map((c,i)=>[c,i]).filter(([c,i])=>/[бвгджзклмнпрстфхцчшщ]/.test(c)&&i>0&&i<x.length-1);if(!cons.length)return;const [c,i]=pk(cons);
+  add("let",{t:"type",q:"Вставьте букву: "+x.slice(0,i)+"_"+x.slice(i+1),a:[c],why:ac(w[0])+"."})});
+ // 7. Ударение
+ sh(WORDS.filter(w=>/'/.test(w[0])&&!/ё/.test(w[0]))).slice(0,14).forEach(w=>{const x=P(w);const vows=[...x].map((c,i)=>[c,i]).filter(([c])=>/[аеиоуыэюя]/.test(c));if(vows.length<2)return;
+  const at=w[0].indexOf("'")-1;const mark=i=>x.slice(0,i+1)+"́"+x.slice(i+1);const right=mark(at);
+  const others=sh(vows.map(v=>v[1]).filter(i=>i!==at)).slice(0,2).map(mark);
+  add("let",{t:"choice",q:"Где ударение в слове «"+x+"»?",o:sh([right,...others]),a:null,right,why:"Правильно: "+right+"."})});
+ // 8. Перевод
+ sh(WORDS).slice(0,16).forEach(w=>{const others=sh(WORDS.filter(v=>v!==w)).slice(0,2);add("tr",{t:"tr",w,opts:sh([w,...others]).map(v=>WORDS.indexOf(v))})});
+ return out;
+}
+const TR_ALL=buildTR();
+const MODES=[["mix","Микс — 20 заданий"],["kto","Кто? Что?"],["da","Да, нет, не"],["ord","Порядок слов"],["let","Буквы и ударение"],["tr","Слова и перевод"]];
+const modeTasks=m=>m==="mix"?sample(TR_ALL,20):shuffle(TR_ALL.filter(q=>q.g===m));
+const cnt=m=>m==="mix"?TR_ALL.length:TR_ALL.filter(q=>q.g===m).length;
+
+/* ---------- генератор заданий теста ---------- */
+function buildTE(){
+ const T=[];const W1=byWho(true),W0=byWho(false);
+ const kq=()=>{const w=rnd(WORDS);return {k:"one",q:`___ это? — Это ${P(w)}.`,o:["Кто","Что"],a:isWho(w)?0:1,why:whyKto(w)}};
+ T.push(kq(),kq(),kq());
+ {const w=rnd(WORDS);T.push({k:"one",q:`Какой вопрос подходит к ответу «Это ${P(w)}»?`,o:["Кто это?","Что это?","Это есть?"],a:isWho(w)?0:1,why:whyKto(w)})}
+ {const a=sample(W1,3),b=sample(W0,2);const o=shuffle([...a,...b]);T.push({k:"many",q:"Выберите слова, о которых спрашивают «Кто это?»",o:o.map(P),a:o.map((w,i)=>isWho(w)?i:-1).filter(i=>i>=0),why:"О людях и животных спрашивают «Кто?»: "+a.map(P).join(", ")+"."})}
+ {const a=sample(W0,3),b=sample(W1,2);const o=shuffle([...a,...b]);T.push({k:"many",q:"Выберите слова, о которых спрашивают «Что это?»",o:o.map(P),a:o.map((w,i)=>isWho(w)?-1:i).filter(i=>i>=0),why:"О вещах спрашивают «Что?»: "+a.map(P).join(", ")+"."})}
+ {const a=sample(WORDS.filter(w=>ANIMAL.has(P(w))),1)[0];const o=shuffle([a,...sample(W0,2),sample(W1.filter(w=>!ANIMAL.has(P(w))),1)[0]]);T.push({k:"many",q:"Выберите слова, о которых спрашивают «Кто это?»",o:o.map(P),a:o.map((w,i)=>isWho(w)?i:-1).filter(i=>i>=0),why:"Люди и животные — «Кто?», вещи — «Что?»."})}
+ for(let i=0;i<2;i++){const w=rnd(WORDS),v=rnd(WORDS.filter(x=>x!==w));T.push({k:"one",q:`— Это ${P(w)}? — Нет, это ${P(v)}. Как правильно ответить?`,o:[`Нет, это не ${P(w)}. Это ${P(v)}.`,`Нет, это ${P(w)} не. Это ${P(v)}.`,`Не, это не ${P(v)}.`],a:0,why:`«Нет, это не ${P(w)}. Это ${P(v)}.»`})}
+ for(let i=0;i<2;i++){const w=rnd(WORDS);T.push({k:"one",q:"Выберите правильное предложение.",o:[`Это есть ${P(w)}.`,`Это ${P(w)}.`,`${P(w)} это есть.`],a:1,why:"В русском «Это "+P(w)+"» — без слова «есть»."})}
+ {const w=rnd(WORDS),v=rnd(WORDS.filter(x=>x!==w));T.push({k:"one",q:"Выберите правильное предложение.",o:[`Это ${P(w)} и ${P(v)}.`,`Это ${P(w)} есть ${P(v)}.`,`Это ${P(w)} ${P(v)}.`],a:0,why:"Слова соединяет «и»."})}
+ for(let i=0;i<2;i++){const w=rnd(WORDS);T.push({k:"type",q:`___ это? Это ${P(w)}. (Кто / Что)`,a:[isWho(w)?"кто":"что"],why:whyKto(w)})}
+ {const lw=sample(WORDS.filter(w=>P(w).length>=4&&!/ё/.test(P(w))),2);lw.forEach(w=>{const x=P(w);const c=[...x].map((c,i)=>[c,i]).filter(([c,i])=>/[бвгджзклмнпрстфхцчшщ]/.test(c)&&i>0&&i<x.length-1);const [ch,i]=rnd(c);T.push({k:"type",q:"Вставьте букву: "+x.slice(0,i)+"_"+x.slice(i+1),a:[ch],why:ac(w[0])+"."})})}
+ sample(WORDS.filter(w=>/'/.test(w[0])&&!/ё/.test(w[0])&&[...P(w)].filter(c=>/[аеиоуыэюя]/.test(c)).length>=2),2).forEach(w=>{const x=P(w);const vows=[...x].map((c,i)=>[c,i]).filter(([c])=>/[аеиоуыэюя]/.test(c));const at=w[0].indexOf("'")-1;const mark=i=>x.slice(0,i+1)+"́"+x.slice(i+1);const others=sample(vows.map(v=>v[1]).filter(i=>i!==at),2).map(mark);const o=shuffle([mark(at),...others]);T.push({k:"one",q:"Где ударение в слове «"+x+"»?",o,a:o.indexOf(mark(at)),why:"Правильно: "+mark(at)+"."})});
+ for(let i=0;i<2;i++){const w=rnd(WORDS);const o=sample(WORDS.filter(v=>v!==w),2);const op=shuffle([w,...o]);T.push({k:"one",q:`Что значит «${P(w)}»?`,o:op.map(v=>tl(v)),a:op.indexOf(w),why:`${P(w)} — ${tl(w)}.`,lang:1})}
+ {const w=rnd(WORDS);T.push({k:"one",q:`В вопросе «Это ${P(w)}?» голос поднимается на слове…`,o:["Это",P(w)],a:1,why:"В вопросе без вопросительного слова голос поднимается на том слове, о котором спрашивают."})}
+ for(let i=0;i<2;i++){const who=i%2===0;const same=sample(byWho(who),3);const odd=rnd(byWho(!who));const o=shuffle([...same,odd]);T.push({k:"one",q:"Какое слово лишнее?",o:o.map(P),a:o.indexOf(odd),why:`${same.map(P).join(", ")} — ${who?"«Кто?»":"«Что?»"}, ${P(odd)} — ${who?"«Что?»":"«Кто?»"}.`})}
+ {const w=rnd(WORDS);const x=P(w);T.push({k:"type",q:`— Это ${x}? — ... , это не ${x}. (Да / Нет)`,a:["нет"],why:"Ответ отрицательный: «Нет, это не "+x+"»."})}
+ return T.slice(0,24);
+}
+let TE=buildTE();
 
 /* ---------- вкладки ---------- */
 const TABS=[
  ["teor","Теория",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>'],
+ ["voc","Словарь",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5"/></svg>'],
  ["trn","Тренажёр",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'],
  ["exr","Упражнения",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20l1-4 10-10 3 3-10 10zM14 8l3 3"/></svg>'],
  ["tst","Тест",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9l2 2 4-4M9 15h6"/></svg>']
@@ -271,18 +249,21 @@ function drawTabs(){$("#tabs").innerHTML=TABS.map(t=>`<button role="tab" data-t=
 /* ---------- теория ---------- */
 function teor(){
  const dlg=DLG.map(d=>`<h3>${d.t}</h3><div class="card dlg">${d.l.map(r=>`<p><span class="who">${r[0]}</span><span><span class="ru">${ac(esc(r[1]))}</span>${trSpan(r[2],r[3])}</span></p>`).join("")}</div>`).join("");
- const rows=WORDS.map(w=>`<tr><td>${ac(esc(w[0]))}</td><td>${S.lang==="en"?esc(w[2]):S.lang==="uz"?esc(w[1]):""}</td></tr>`).join("");
+ const first=WORDS.filter(w=>w[4]===0);
+ const rows=first.map(w=>`<tr><td>${ac(esc(w[0]))}</td><td>${S.lang==="ru"?"":esc(tl(w))}</td></tr>`).join("");
  return `<h1>Это… Кто это? Что это?</h1>
-<div class="goal"><b>Цель урока.</b> Назвать предмет и человека, задать вопрос «Кто это? Что это?» и ответить «Да» или «Нет».</div>
+<div class="goal"><b>Цель урока.</b> Назвать предмет, человека и животное, задать вопрос «Кто это? Что это?» и ответить «Да» или «Нет». Выучить ${WORDS.length} слов (вкладка «Словарь»).</div>
 <h2>1. Слушаем и читаем</h2>${dlg}
-<h2>2. Слова урока (${WORDS.length})</h2>
+<h2>2. Слова урока</h2>
+<p class="tr" style="display:block">Здесь — слова из ситуации «В классе». Все ${WORDS.length} слов, по ситуациям, с карточками для заучивания — во вкладке «Словарь».</p>
 <div class="card tw"><table class="words"><tr><th>Слово</th><th>${S.lang==="en"?"English":S.lang==="uz"?"Oʻzbekcha":""}</th></tr>${rows}</table></div>
-<p class="tr" style="display:block">Знак ́ показывает ударение. Слова без знака состоят из одного слога.</p>
+<p><button class="btn sec" data-go="voc">Весь словарь и карточки</button></p>
+<p class="tr" style="display:block">Знак ́ показывает ударение. Слова без знака состоят из одного слога (или в слове есть «ё»).</p>
 <h2>3. Читаем</h2>
 <div class="card"><h3 style="margin-top:0">${TEXT.t}</h3>${TEXT.s.map((x,i)=>`<p><span class="ru">${ac(esc(x))}</span>${trSpan(TEXT.u[i],TEXT.e[i])}</p>`).join("")}</div>
 <h2>4. Кто? Что?</h2>
 <div class="card tw"><table><tr><th>О ком или о чём</th><th>Вопрос</th><th>Ответ</th></tr>
-<tr><td>человек или животное</td><td class="ru"><span class="mark">Кто</span> это?</td><td class="ru">Это ма́ма. Это студе́нт.</td></tr>
+<tr><td>человек или животное</td><td class="ru"><span class="mark">Кто</span> это?</td><td class="ru">Это ма́ма. Это ко́шка.</td></tr>
 <tr><td>предмет, вещь</td><td class="ru"><span class="mark">Что</span> это?</td><td class="ru">Это дом. Это окно́.</td></tr></table></div>
 <div class="note"><b>Запомните.</b> Слово «это» не меняется: <span class="ru">Это дом. Это мама. Это окно.</span> Слова «есть» в таких предложениях нет. «Кто?» — о людях <b>и животных</b>: <span class="ru">Кто это? Это ко́шка.</span></div>
 <h2>5. Одна тема — четыре ситуации</h2>
@@ -295,55 +276,113 @@ ${SIT.map(x=>`<div class="card"><h3 style="margin-top:0">${x.t}</h3>${x.l.map(r=
 <div class="note"><b>Интонация.</b> В вопросе «Это дом?» голос поднимается на слове <span class="ru">дом</span>. В ответе голос спускается: «Да, это дом».</div>
 ${LANGTIP[S.lang]?`<div class="note">${LANGTIP[S.lang]}</div>`:""}
 <h2>7. Что делать дальше</h2>
-<p>Откройте «Тренажёр» (${TR.length} заданий, ответ сразу), затем «Упражнения» (${EX.length} заданий в тетрадь, ключи под каждым) и «Тест» (${TE.length} вопросов).</p>
-<p><button class="btn" data-go="trn">К тренажёру</button></p>`;
+<ol><li>Выучите слова: «Словарь» → «Учить» (10 минут в день).</li><li>«Тренажёр»: ${TR_ALL.length} заданий, пять тем; можно «Микс» из 20.</li><li>«Упражнения»: ${ALL.length} заданий в тетрадь, ключи под каждым.</li><li>«Тест»: ${TE.length} вопросов без подсказок.</li></ol>
+<p><button class="btn" data-go="voc">К словарю</button></p>`;
+}
+
+/* ---------- словарь и карточки ---------- */
+const today=()=>Math.floor(Date.now()/864e5);
+const GAP=[0,1,3,7,16];
+const vs=w=>S.vocab[P(w)]||null;
+const stOf=w=>{const v=vs(w);return !v?"new":(v.b>=4?"done":"learn")};
+const ex1=w=>isWho(w)?`Кто это? — Это ${P(w)}.`:`Что это? — Это ${P(w)}.`;
+let V={q:null,i:0,flip:false,dir:"ru",known:0,miss:0,open:null,find:""};
+function vStart(){
+ const t=today();const due=WORDS.filter(w=>{const v=vs(w);return v&&v.d<=t&&v.b<4});
+ const nw=WORDS.filter(w=>!vs(w));
+ const q=[...shuffle(due).slice(0,20),...nw.slice(0,8)];
+ if(!q.length){V.q=[];return}
+ V.q=shuffle(q).map(w=>P(w));V.i=0;V.flip=false;V.known=0;V.miss=0;
+}
+function vAnswer(ok){
+ const x=V.q[V.i];const t=today();const v=S.vocab[x]||{b:0,d:t};
+ if(ok){v.b=Math.min(v.b+1,4);v.d=t+GAP[v.b];V.known++}
+ else{v.b=1;v.d=t;V.miss++;V.q.push(x)}
+ S.vocab[x]=v;save();V.i++;V.flip=false;
+}
+function voc(){
+ const t=today();const total=WORDS.length;
+ const nNew=WORDS.filter(w=>stOf(w)==="new").length,nDone=WORDS.filter(w=>stOf(w)==="done").length,nLearn=total-nNew-nDone;
+ const nDue=WORDS.filter(w=>{const v=vs(w);return v&&v.d<=t&&v.b<4}).length;
+ if(V.q){ // сессия
+  if(V.i>=V.q.length){return `<h1>Карточки</h1><div class="card"><div class="big">${V.known}</div><p>Знаю: ${V.known} · Повторить: ${V.miss}. Слова вернутся в нужный день: 1, 3, 7, 16 дней.</p><p><button class="btn" data-a="vstart">Ещё</button> <button class="btn sec" data-a="vexit">К словарю</button></p></div>`}
+  const w=WORDS.find(w=>P(w)===V.q[V.i]);const front=V.dir==="ru"?`<div class="vword">${ac(esc(w[0]))}</div>`:`<div class="vword v2">${esc(tl(w))}</div>`;
+  const back=V.dir==="ru"?`<div class="vword v2">${esc(tl(w))}</div>`:`<div class="vword">${ac(esc(w[0]))}</div>`;
+  const ext=`<p class="tag-line"><span class="tag">${isWho(w)?"Кто это?":"Что это?"}</span> <span class="tag">${SITS[w[4]]}</span></p><p class="ru">${ac(esc(ex1(w)).replace(P(w),w[0]))}</p>`;
+  return `<h1>Карточки</h1><div class="meta"><span>Карточка ${V.i+1} из ${V.q.length}</span><span>Знаю: ${V.known}</span></div><div class="bar"><i style="width:${V.i/V.q.length*100}%"></i></div>
+  <div class="card vcard">${front}${V.flip?`<hr style="border:0;border-top:1px solid var(--sep);margin:14px 0">${back}${ext}`:""}</div>
+  <p>${V.flip?`<button class="btn sec" data-a="vno">Не знаю</button> <button class="btn" data-a="vyes">Знаю</button>`:`<button class="btn" data-a="vflip">Показать</button>`} <button class="btn sec" data-a="vexit">Выйти</button></p>`}
+ const f=norm(V.find);
+ const list=SITS.map((s,i)=>{const ws=WORDS.filter(w=>w[4]===i&&(!f||norm(P(w)).includes(f)||norm(tl(w)).includes(f)));if(!ws.length)return"";
+  return `<h3>${s} <span class="tr" style="display:inline">${ws.length}</span></h3><div class="card vlist">${ws.map(w=>`<div class="vrow" data-a="vopen" data-w="${P(w)}"><span class="vdot ${stOf(w)}" title="${stOf(w)==="new"?"новое":stOf(w)==="done"?"выучено":"учу"}"></span><span class="vru">${ac(esc(w[0]))}</span><span class="vtr">${S.lang==="ru"?"":esc(tl(w))}</span><span class="tag">${isWho(w)?"Кто?":"Что?"}</span>${V.open===P(w)?`<div class="vex ru">${ac(esc(ex1(w)).replace(P(w),w[0]))}<span class="tr">${esc(w[1])} · ${esc(w[2])}</span></div>`:""}</div>`).join("")}</div>`}).join("");
+ return `<h1>Словарь урока</h1>
+ <div class="goal"><b>${total} слов.</b> Новых ${nNew} · учу ${nLearn} · выучено ${nDone}${nDue?` · на повторение сегодня ${nDue}`:""}.<br><span class="tr" style="display:block">Карточки показывают слово, а потом перевод; «Знаю» отодвигает повторение на 1, 3, 7, 16 дней.</span></div>
+ <p><button class="btn" data-a="vstart">Учить</button> <button class="btn sec" data-a="vdir">${V.dir==="ru"?"русский → перевод":"перевод → русский"}</button></p>
+ <input class="txt" style="max-width:100%" data-a="vfind" id="vfind" placeholder="Поиск по слову или переводу" value="${esc(V.find)}" aria-label="Поиск">${list}`;
 }
 
 /* ---------- тренажёр ---------- */
 let T=null;
-function tStart(){T={i:0,ok:0,res:null,sel:[],ord:[],val:"",sorted:{}};}
+function tMenu(){return `<h1>Тренажёр</h1><p class="tr" style="display:block">В банке ${TR_ALL.length} заданий. «Микс» — 20 случайных; темы — все задания темы подряд.</p><div class="opts">${MODES.map(m=>`<button class="opt" data-a="tmode" data-m="${m[0]}">${m[1]} <span class="tr" style="display:inline">· ${m[0]==="mix"?20:cnt(m[0])}</span></button>`).join("")}</div>`}
+function tStart(m){T={m,list:modeTasks(m),i:0,ok:0,res:null,sel:[],ord:[],val:"",sorted:{},init:0,miss:0}}
+function qOf(q){ // «tr»-задание строится при показе (язык подсказок может меняться)
+ if(q.t!=="tr")return q;
+ return {t:"choice",q:`Что значит «${P(q.w)}»?`,o:q.opts.map(i=>tl(WORDS[i])),a:q.opts.indexOf(WORDS.indexOf(q.w)),why:`${P(q.w)} — ${tl(q.w)}.`,tr:1}
+}
 function tView(){
- if(!T)tStart();
- const n=TR.length;
- if(T.i>=n){const pct=Math.round(T.ok/n*100);S.done.trn=pct;save();
-  return `<h1>Тренажёр</h1><div class="card"><div class="big">${T.ok} / ${n}</div><p>${pct>=80?"Хорошо! Переходите к упражнениям.":"Повторите теорию и пройдите ещё раз."}</p><p><button class="btn" data-a="trs">Ещё раз</button> <button class="btn sec" data-go="exr">К упражнениям</button></p></div>`}
- const q=TR[T.i];let body="",ready=false;
- if(q.t==="choice"){body=`${ins("choice")}<div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt ${T.res?(j===q.a?"ok":(T.sel[0]===j?"bad":"")):(T.sel[0]===j?"sel":"")}" data-a="pick" data-j="${j}">${esc(o)}</button>`).join("")}</div>`;ready=T.sel.length>0}
+ if(!T)return tMenu();
+ const n=T.list.length;
+ if(T.i>=n){const pct=Math.round(T.ok/n*100);S.done.trn=Math.max(S.done.trn||0,pct);save();
+  return `<h1>Тренажёр</h1><div class="card"><div class="big">${T.ok} / ${n}</div><p>${pct>=80?"Хорошо! Идите дальше.":"Повторите слова и теорию, потом ещё раз."}</p><p><button class="btn" data-a="trs">Ещё раз</button> <button class="btn sec" data-a="trm">Темы</button> <button class="btn sec" data-go="exr">К упражнениям</button></p></div>`}
+ const q=qOf(T.list[T.i]);let body="",ready=false;
+ const corr=q.a===null?q.o.indexOf(q.right):q.a;
+ if(q.t==="choice"){body=`${ins(q.tr?"tr":"choice")}<div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt ${T.res?(j===corr?"ok":(T.sel[0]===j?"bad":"")):(T.sel[0]===j?"sel":"")}" data-a="pick" data-j="${j}">${esc(o)}</button>`).join("")}</div>`;ready=T.sel.length>0}
  else if(q.t==="sort"){body=`${ins("sort")}<div class="q">${esc(q.q)}</div>`+q.items.map((it,j)=>{const c=T.sorted[j];const cls=T.res?(c===it[1]?"ok":"bad"):"";return `<div class="sortrow ${cls}"><span class="w">${esc(it[0])}</span>${KT.map((k,m)=>`<button class="${c===m?"sel":""}" data-a="srt" data-j="${j}" data-m="${m}" ${T.res?"disabled":""}>${k}?</button>`).join("")}</div>`}).join("");ready=Object.keys(T.sorted).length===q.items.length}
- else if(q.t==="order"){if(!T.ord.length&&!T.res&&!T.init){T.pool=shuffle(q.w.map((w,j)=>j));T.init=1}
+ else if(q.t==="order"){if(!T.init){T.pool=shuffle(q.w.map((w,j)=>j));T.init=1}
   body=`${ins("order")}<div class="q">${esc(q.q)}</div><div class="ans">${T.ord.map(j=>`<button class="chip" data-a="unord" data-j="${j}" ${T.res?"disabled":""}>${esc(q.w[j])}</button>`).join("")}</div><div class="chips">${T.pool.map(j=>`<button class="chip ${T.ord.includes(j)?"used":""}" data-a="ord" data-j="${j}" ${T.ord.includes(j)||T.res?"disabled":""}>${esc(q.w[j])}</button>`).join("")}</div>`;ready=T.ord.length===q.w.length}
  else if(q.t==="type"){body=`${ins("type")}<div class="q">${esc(q.q)}</div><input class="txt" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(T.val)}" ${T.res?"disabled":""} aria-label="Ответ">`;ready=T.val.trim().length>0}
  let fb="";
  if(T.res){fb=`<div class="fb ${T.res.ok?"ok":"bad"}"><b>${T.res.ok?"Верно":"Неверно"}</b>${T.res.right?`Правильно: <span class="ru">${esc(T.res.right)}</span><br>`:""}${esc(q.why)}</div>`}
  const btn=T.res?`<button class="btn" data-a="next">${T.i===n-1?"Результат":"Дальше"}</button>`:`<button class="btn" data-a="chk" ${ready?"":"disabled"}>Проверить</button>`;
- return `<h1>Тренажёр</h1><div class="meta"><span>Задание ${T.i+1} из ${n}</span><span>Верно: ${T.ok}</span></div><div class="bar"><i style="width:${T.i/n*100}%"></i></div><div class="card">${body}${fb}<p>${btn}</p></div>`;
+ return `<h1>Тренажёр</h1><div class="meta"><span>Задание ${T.i+1} из ${n}</span><span>Верно: ${T.ok}</span></div><div class="bar"><i style="width:${T.i/n*100}%"></i></div><div class="card">${body}${fb}<p>${btn} <button class="btn sec" data-a="trm">Темы</button></p></div>`;
 }
 function tCheck(){
- const q=TR[T.i];let ok=false,right="";
- if(q.t==="choice"){ok=T.sel[0]===q.a;right=q.o[q.a]}
+ const q=qOf(T.list[T.i]);let ok=false,right="";
+ if(q.t==="choice"){const c=q.a===null?q.o.indexOf(q.right):q.a;ok=T.sel[0]===c;right=q.o[c]}
  else if(q.t==="sort"){ok=q.items.every((it,j)=>T.sorted[j]===it[1])}
- else if(q.t==="order"){const s=T.ord.map(j=>q.w[j]).join(" ");ok=norm(s)===norm(q.a);right=q.a+(q.raw?"":q.end)}
+ else if(q.t==="order"){const s=T.ord.map(j=>q.w[j]).join(" ");const A=[].concat(q.a);ok=A.some(a=>norm(a)===norm(s));right=A[0]+(q.raw?"":q.end)}
  else if(q.t==="type"){ok=q.a.includes(norm(T.val));right=q.a[0]}
  if(ok)T.ok++;T.res={ok,right:ok?"":right};
 }
 
 /* ---------- упражнения ---------- */
+const LWID=["город","яблоко","стул","хлеб","книга","ручка","сумка","вода","дверь","комната","машина","магазин"];
+const findW=id=>WORDS.find(w=>P(w)===id);
+function parseNums(s){const set=new Set();String(s).split(/[,;\s]+/).forEach(p=>{const m=p.match(/^(\d+)(?:[–-](\d+))?$/);if(m){const a=+m[1],b=+(m[2]||m[1]);for(let i=a;i<=b&&i<500;i++)set.add(i)}});return set}
 function exr(){
- const lw=WORDS.slice(0,12).map((w,i)=>`${i+1}) ${S.lang==="en"?w[2]:w[1]}`);
- return `<h1>Упражнения в тетрадь</h1><p class="tr" style="display:block">Выполняйте письменно. Ключ — под каждым упражнением. Звёзды — сложность (★ — самое лёгкое).</p>`+EX.map(e=>{
-  const items=e.items==="LANGWORDS"?lw.map(x=>x):e.items;
-  return `<div class="ex"><h3>№ ${e.n} <span class="stars">${stars(e.st)}</span> <span class="tag">${esc(e.g)}</span></h3><p>${esc(e.task).replace(/\n/g,"<br>")}${trSpan(e.tu,e.te)}</p><div class="obr">Образец: ${esc(e.obr)}</div>${items.length?`<ol>${items.map(i=>`<li class="ru">${esc(i)}</li>`).join("")}</ol>`:""}${e.check?`<p>Проверьте себя:</p><ul class="check">${e.check.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}<details class="key"><summary>Показать ключ</summary><div>${esc(e.key)}</div></details></div>`}).join("");
+ const nums=parseNums(S.exn);const sf=S.exf||[];
+ let list=ALL.filter(e=>(!nums.size||nums.has(e.n))&&(!sf.length||(sf.includes(e.st)||(sf.includes(0)&&e.cx))));
+ const chips=[1,2,3,4,5].map(i=>`<button class="chip ${sf.includes(i)?"sel":""}" data-a="exf" data-s="${i}">${"★".repeat(i)}</button>`).join("")+`<button class="chip ${sf.includes(0)?"sel":""}" data-a="exf" data-s="0">комплексные</button>`;
+ const lw=LWID.map((id,i)=>`${i+1}) ${tl(findW(id))}`);
+ let lastG="";
+ const body=list.map(e=>{
+  const items=e.items==="LANGWORDS"?lw:e.items;
+  const g=e.g!==lastG?"":"";lastG=e.g;
+  return `<div class="ex"><h3>№ ${e.n} <span class="stars">${stars(e.st)}</span> <span class="tag">${esc(e.g)}</span>${e.cx?' <span class="tag">комплексное</span>':""}</h3><p>${esc(e.task).replace(/\\n|\n/g,"<br>")}${trSpan(e.tu,e.te)}</p>${e.obr?`<div class="obr">Образец: ${esc(e.obr).replace(/\\n|\n/g,"<br>")}</div>`:""}${items&&items.length?`<ol>${items.map(i=>`<li class="ru">${esc(i).replace(/\\n|\n/g,"<br>")}</li>`).join("")}</ol>`:""}${e.check?`<p>Проверьте себя:</p><ul class="check">${e.check.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}<details class="key"><summary>Показать ключ</summary><div>${esc(e.key).replace(/\\n|\n/g,"<br>")}${trSpan(e.ku,e.ke)}</div></details></div>`}).join("");
+ return `<h1>Упражнения в тетрадь</h1><p class="tr" style="display:block">${ALL.length} упражнений. Выполняйте письменно. Ключ — под каждым. Звёзды — сложность (★ — самое лёгкое). Задали по номеру? Впишите: 3–7, 12.</p>
+ <div class="chips">${chips}</div><input class="txt" style="max-width:220px" id="exn" placeholder="№ (например 3–7, 12)" value="${esc(S.exn||"")}" aria-label="Номера упражнений">
+ <p class="tr" style="display:block">Показано: ${list.length}</p>${body||'<div class="card">Нет упражнений по этому фильтру.</div>'}`;
 }
 
 /* ---------- тест ---------- */
 let TS=null;
-function ts0(){TS={i:0,pts:0,res:null,sel:[],val:"",order:TE.map((q,i)=>i)};TS.opt=TE.map(q=>q.o?shuffle(q.o.map((_,j)=>j)):null)}
+function ts0(){TE=buildTE();TS={i:0,pts:0,res:null,sel:[],val:"",opt:TE.map(q=>q.o?shuffle(q.o.map((_,j)=>j)):null)}}
 function tsView(){
  if(!TS)ts0();const n=TE.length;
- if(TS.i>=n){const p=TS.pts/n*100;const g=p>=90?5:p>=75?4:p>=50?3:2;S.done.tst=g;save();
-  return `<h1>Тест</h1><div class="card"><div class="big">${g}</div><p>Верно ${TS.pts} из ${n} (${Math.round(p)} %). ${g>=3?"Урок сдан.":"Повторите урок и попробуйте снова."}</p><p><button class="btn" data-a="tsr">Ещё раз</button> <button class="btn sec" data-go="teor">К теории</button></p></div>`}
+ if(TS.i>=n){const p=TS.pts/n*100;const g=p>=90?5:p>=75?4:p>=50?3:2;S.done.tst=Math.max(S.done.tst||0,g);save();
+  return `<h1>Тест</h1><div class="card"><div class="big">${g}</div><p>Верно ${TS.pts} из ${n} (${Math.round(p)} %). ${g>=3?"Урок сдан.":"Повторите урок и попробуйте снова."}</p><p><button class="btn" data-a="tsr">Ещё раз (новые вопросы)</button> <button class="btn sec" data-go="teor">К теории</button></p></div>`}
  const q=TE[TS.i];let body="",ready=false;
- if(q.k==="one"||q.k==="many"){body=`${ins(q.k==="many"?"many":"choice")}<div class="q">${esc(q.q)}</div>${q.k==="many"?`<p class="tr" style="display:block">Можно выбрать несколько ответов.</p>`:""}<div class="opts">${TS.opt[TS.i].map(j=>{const cor=q.k==="one"?j===q.a:q.a.includes(j);const s=TS.sel.includes(j);return `<button class="opt ${TS.res?(cor?"ok":(s?"bad":"")):(s?"sel":"")}" data-a="tpick" data-j="${j}">${esc(q.o[j])}</button>`}).join("")}</div>`;ready=TS.sel.length>0}
+ if(q.k==="one"||q.k==="many"){body=`${ins(q.k==="many"?"many":"choice")}<div class="q">${esc(q.q)}</div><div class="opts">${TS.opt[TS.i].map(j=>{const cor=q.k==="one"?j===q.a:q.a.includes(j);const s=TS.sel.includes(j);return `<button class="opt ${TS.res?(cor?"ok":(s?"bad":"")):(s?"sel":"")}" data-a="tpick" data-j="${j}">${esc(q.o[j])}</button>`}).join("")}</div>`;ready=TS.sel.length>0}
  else{body=`${ins("txt")}<div class="q">${esc(q.q)}</div><input class="txt" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(TS.val)}" ${TS.res?"disabled":""} aria-label="Ответ">`;ready=TS.val.trim().length>0}
  const fb=TS.res?`<div class="fb ${TS.res.ok?"ok":"bad"}"><b>${TS.res.ok?"Верно":"Неверно"}</b>${esc(q.why)}</div>`:"";
  const btn=TS.res?`<button class="btn" data-a="tnext">${TS.i===n-1?"Результат":"Дальше"}</button>`:`<button class="btn" data-a="tchk" ${ready?"":"disabled"}>Ответить</button>`;
@@ -361,20 +400,29 @@ function tsCheck(){
 function render(keepFocus){
  drawTabs();
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===S.lang)));
- const v={teor,trn:tView,exr,tst:tsView}[S.tab];
+ const v={teor,voc,trn:tView,exr,tst:tsView}[S.tab];
  $("#app").innerHTML=v();
- const inp=$("#tin");if(inp&&keepFocus){inp.focus();const l=inp.value.length;inp.setSelectionRange(l,l)}
+ const inp=$("#tin")||(keepFocus&&$("#vfind")||keepFocus&&$("#exn"));if(inp&&keepFocus){inp.focus();const l=inp.value.length;try{inp.setSelectionRange(l,l)}catch(e){}}
 }
 function go(t){S.tab=t;save();history.replaceState(null,"","#"+t);render();window.scrollTo(0,0)}
 document.addEventListener("click",e=>{
  const lb=e.target.closest(".lang button");if(lb){S.lang=lb.dataset.l;save();render();return}
  const tb=e.target.closest("#tabs button");if(tb){go(tb.dataset.t);return}
  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
- const b=e.target.closest("[data-a]");if(!b)return;
+ const b=e.target.closest("[data-a]");if(!b||b.tagName==="INPUT")return;
  const a=b.dataset.a,j=+b.dataset.j;
- if(S.tab==="trn"){
-  const q=TR[T.i]||{};
-  if(a==="trs"){tStart()}
+ if(S.tab==="voc"){
+  if(a==="vstart"){vStart()}else if(a==="vexit"){V.q=null}else if(a==="vflip"){V.flip=true}
+  else if(a==="vyes"){vAnswer(true)}else if(a==="vno"){vAnswer(false)}
+  else if(a==="vdir"){V.dir=V.dir==="ru"?"tr":"ru"}
+  else if(a==="vopen"){V.open=V.open===b.dataset.w?null:b.dataset.w}
+  render(false);
+ }else if(S.tab==="exr"){
+  if(a==="exf"){const s=+b.dataset.s;S.exf=(S.exf||[]).includes(s)?S.exf.filter(x=>x!==s):[...(S.exf||[]),s];save();render(false)}
+ }else if(S.tab==="trn"){
+  if(a==="tmode"){tStart(b.dataset.m)}
+  else if(a==="trs"){tStart(T.m)}
+  else if(a==="trm"){T=null}
   else if(a==="pick"&&!T.res){T.sel=[j]}
   else if(a==="srt"&&!T.res){T.sorted[j]=+b.dataset.m}
   else if(a==="ord"&&!T.res){T.ord.push(j)}
@@ -391,14 +439,17 @@ document.addEventListener("click",e=>{
  }
 });
 document.addEventListener("input",e=>{
- if(e.target.id!=="tin")return;
+ const id=e.target.id;
+ if(id==="vfind"){V.find=e.target.value;render(true);return}
+ if(id==="exn"){S.exn=e.target.value;save();render(true);return}
+ if(id!=="tin")return;
  if(S.tab==="trn"){T.val=e.target.value}else if(S.tab==="tst"){TS.val=e.target.value}
  const bt=document.querySelector('[data-a="chk"],[data-a="tchk"]');if(bt)bt.disabled=!e.target.value.trim();
 });
 document.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&e.target.id==="tin"){const bt=document.querySelector('[data-a="chk"]:not([disabled]),[data-a="tchk"]:not([disabled])');if(bt)bt.click()}
 });
-const h=location.hash.slice(1);if(["teor","trn","exr","tst"].includes(h))S.tab=h;
+const h=location.hash.slice(1);if(["teor","voc","trn","exr","tst"].includes(h))S.tab=h;
 render();
 })();
 </script>

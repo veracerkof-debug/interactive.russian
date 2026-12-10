@@ -154,8 +154,8 @@ const TH={
   T3("Я пишу имя с заглавной буквы и ставлю точку в конце предложения.","Men ismni bosh harf bilan yozaman va gap oxiriga nuqta qoʻyaman.","I write a name with a capital letter and put a full stop at the end of a sentence.")
  ],
  next:[
-  T3("Выучите основные слова: вкладка «Словарь» → «Учить» (10 минут в день).","Asosiy soʻzlarni oʻrganing: «Словарь» boʻlimi → «Учить» (kuniga 10 daqiqa).","Learn the core words: the «Словарь» tab → «Учить» (10 minutes a day)."),
-  T3("Сделайте «Тренажёр» («Микс — 20 заданий»), потом обязательные упражнения в тетрадь и тест. Упражнения с пометкой «по желанию» — если есть время.","«Тренажёр» ni bajaring («Микс — 20 заданий»), soʻng daftarga majburiy mashqlarni va testni. «Ixtiyoriy» belgili mashqlar — vaqt boʻlsa.","Do the «Тренажёр» («Микс — 20 заданий»), then the required exercises for your notebook and the test. Exercises marked «optional» are for when you have time."),
+  T3("Выучите основные слова: вкладка «Словарь» → «Учить» (10 минут в день).","Asosiy soʻzlarni oʻrganing: «Lugʻat» boʻlimi → «Oʻrganish» (kuniga 10 daqiqa).","Learn the core words: the «Words» tab → «Learn» (10 minutes a day)."),
+  T3("Сделайте «Тренажёр» («Микс — 20 заданий»), потом обязательные упражнения в тетрадь и тест. Упражнения с пометкой «по желанию» — если есть время.","«Trenajyor» ni bajaring («Aralash — 20 ta topshiriq»), soʻng daftarga majburiy mashqlarni va testni. «Ixtiyoriy» belgili mashqlar — vaqt boʻlsa.","Do the «Trainer» («Mix — 20 tasks»), then the required exercises for your notebook and the test. Exercises marked «optional» are for when you have time."),
   T3("Следующий урок (A1-0.2): буквы, которые выглядят как латинские, но читаются иначе: В, Н, Р, С, У, Х.","Keyingi dars (A1-0.2): lotincha harflarga oʻxshaydi, lekin boshqacha oʻqiladigan harflar: В, Н, Р, С, У, Х.","Next lesson (A1-0.2): letters that look like Latin ones but are read differently: В, Н, Р, С, У, Х.")
  ],
  kbd:T3("В тренажёре и тесте буквы нажимайте на экране («экранная клавиатура» — шесть букв урока) или печатайте на клавиатуре компьютера. Для упражнений в тетрадь клавиатура не нужна.",
@@ -166,8 +166,8 @@ const TH={
      "Ekrandagi mini-klaviatura doim ishlaydi: bu dars uchun rus klaviaturasi shart emas. Keyinroq ruscha yozishda rus klaviaturasini qoʻshing.",
      "The on-screen mini keyboard always works: this lesson does not need a Russian layout. Later, when you type in Russian, add the Russian layout."),
   T3("Android: Настройки → Язык и ввод → Экранная клавиатура → Добавить клавиатуру → Русский. iPhone: Настройки → Основные → Клавиатура → Клавиатуры → Новые клавиатуры → Русская. Windows: Win + Пробел. Mac: Системные настройки → Клавиатура → Источники ввода → «+» → Русская.",
-     "Android: Sozlamalar → Til va kiritish → Ekran klaviaturasi → Klaviatura qoʻshish → Русский. iPhone: Sozlamalar → Asosiy → Klaviatura → Klaviaturalar → Yangi klaviatura → Русская. Windows: Win + Probel. Mac: Tizim sozlamalari → Klaviatura → Kiritish manbalari → «+» → Русская.",
-     "Android: Settings → Language and input → On-screen keyboard → Add keyboard → Русский. iPhone: Settings → General → Keyboard → Keyboards → Add New Keyboard → Russian. Windows: Win + Space. Mac: System Settings → Keyboard → Input Sources → «+» → Russian.")
+     "Android: Sozlamalar → Til va kiritish → Ekran klaviaturasi → Klaviatura qoʻshish → «Русский». iPhone: Sozlamalar → Asosiy → Klaviatura → Klaviaturalar → Yangi klaviatura → «Русская». Windows: Win + Probel. Mac: Tizim sozlamalari → Klaviatura → Kiritish manbalari → «+» → «Русская».",
+     "Android: Settings → Language and input → On-screen keyboard → Add keyboard → «Русский». iPhone: Settings → General → Keyboard → Keyboards → Add New Keyboard → Russian. Windows: Win + Space. Mac: System Settings → Keyboard → Input Sources → «+» → Russian.")
  ],
  stressnote:T3("Знак ´ показывает ударную гласную. Нет знака — в слове один слог.","Belgi ´ urgʻuli unlini koʻrsatadi. Belgi yoʻq — soʻzda bitta boʻgʻin bor.","The mark ´ shows the stressed vowel. No mark — the word has one syllable.")
 };

@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Интерактивный Русский (как иностранный) — A1-0.1</title>
+<meta name="theme-color" content="#F6F3EC">
+<style>
+@font-face{font-family:"Old Standard TT";font-weight:400;font-style:normal;src:url(../fonts/ost-normal-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Old Standard TT";font-weight:700;font-style:normal;src:url(../fonts/ost-normal-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-style:italic;src:url(../fonts/ost-italic-400.woff2) format("woff2");font-display:swap}
+:root{--bg:#F6F3EC;--cell:#FFFFFF;--ink:#2A2622;--l2:#6B655A;--l3:#B8AE98;--sep:#E3DDD0;--fill:#EDE5D6;--fill2:#E3DAC6;--tint:#7A5A34;--tint-text:#7A5A34;--on-tint:#FFFFFF;--ok:#2F6B3C;--okbg:#E4F0E4;--bad:#A23B28;--badbg:#F7E3DE;--serif:"Old Standard TT","Palatino Linotype",Palatino,Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17140F;--cell:#221E18;--ink:#F1EBDD;--l2:#A39B8A;--l3:#6E675A;--sep:#3A342A;--fill:#2E2820;--fill2:#3A3226;--tint:#C69A63;--tint-text:#D2A872;--on-tint:#1A0E00;--ok:#8CCB98;--okbg:#22331F;--bad:#E58B77;--badbg:#3A211B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17140F;--cell:#221E18;--ink:#F1EBDD;--l2:#A39B8A;--l3:#6E675A;--sep:#3A342A;--fill:#2E2820;--fill2:#3A3226;--tint:#C69A63;--tint-text:#D2A872;--on-tint:#1A0E00;--ok:#8CCB98;--okbg:#22331F;--bad:#E58B77;--badbg:#3A211B;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:84px;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px)) 0 max(18px,env(safe-area-inset-right,0px))}
+header{padding:14px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:2px solid var(--tint);color:var(--tint);display:grid;place-items:center;font:700 24px/1 var(--serif)}
+.hbt{display:flex;flex-direction:column;min-width:0;flex:1}
+.wordmark{font:700 21px/1.1 var(--serif)}
+.oldsub{font:italic 13px var(--serif);color:var(--l2)}
+.lang{display:flex;gap:2px;background:var(--fill);border-radius:10px;padding:2px}
+.lang button{all:unset;cursor:pointer;font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;color:var(--l2)}
+.lang button[aria-pressed="true"]{background:var(--cell);color:var(--tint-text);box-shadow:0 0 0 1px var(--sep)}
+.crumb{font-size:13px;color:var(--l2);padding:6px 0 0}
+h1{font:700 30px/1.15 var(--serif);margin:6px 0 4px}
+h2{font:700 22px/1.2 var(--serif);margin:26px 0 8px}
+h3{font-size:15px;margin:16px 0 6px;color:var(--tint-text)}
+p{margin:8px 0}
+.card{background:var(--cell);border:1px solid var(--sep);border-radius:14px;padding:14px 16px;margin:12px 0}
+.goal{background:var(--fill);border-radius:14px;padding:12px 16px;margin:12px 0;font-size:15px}
+.goal b{font-family:var(--serif)}
+.tr{display:block;font-size:13px;color:var(--l2);font-style:italic}
+.tr:empty{display:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--sep);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--l2)}
+.tw{overflow-x:auto}
+.note{border-left:3px solid var(--tint);padding:4px 0 4px 12px;margin:12px 0;font-size:15px}
+.note b{color:var(--tint-text)}
+.mark{font-weight:700;color:var(--tint-text)}
+.ru{font-family:var(--serif);font-size:18px}
+.btn{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--tint);color:var(--on-tint);font-weight:700;font-size:15px;-webkit-tap-highlight-color:transparent}
+.btn.sec{background:var(--fill);color:var(--ink)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.key:focus-visible,.tabbar button:focus-visible,.lang button:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.opts{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.opt{all:unset;cursor:pointer;box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid var(--sep);border-radius:12px;background:var(--cell);font-size:16px}
+.opt.sel{border-color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+h2.part{border-top:1px solid var(--sep);padding-top:18px;margin-top:30px}
+.q{font:400 21px/1.35 var(--serif);margin:10px 0}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--l2);margin-top:14px}
+.bar{height:4px;background:var(--fill);border-radius:2px;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--tint);border-radius:2px;transition:width .2s}
+.fb{margin:12px 0;padding:12px 14px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{all:unset;cursor:pointer;padding:9px 14px;border:1px solid var(--sep);border-radius:10px;background:var(--cell);font:18px var(--serif)}
+.chip.used{opacity:.35}
+.ans{min-height:48px;border-bottom:2px solid var(--sep);padding:8px 0;font:20px var(--serif);display:flex;gap:6px;flex-wrap:wrap}
+input.txt{all:unset;box-sizing:border-box;width:100%;max-width:260px;border-bottom:2px solid var(--tint);font:22px var(--serif);padding:6px 2px;-webkit-user-select:text;user-select:text}
+.ex{background:var(--cell);border:1px solid var(--sep);border-radius:14px;padding:14px 16px;margin:12px 0}
+.ex h3{margin:0 0 6px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;color:var(--ink)}
+.stars{color:var(--tint-text);letter-spacing:2px;font-size:13px}
+.tag{font-size:11px;background:var(--fill);border-radius:6px;padding:2px 7px;color:var(--l2)}
+.ex ol{padding-left:22px;margin:8px 0}
+.ex li{margin:4px 0;overflow-wrap:anywhere}
+.ex p{overflow-wrap:anywhere}
+.ex .obr{font-size:14px;color:var(--l2);background:var(--fill);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-wrap:anywhere}
+details.key{margin-top:8px}
+details.key summary{cursor:pointer;color:var(--tint-text);font-weight:600;font-size:14px;min-height:32px}
+details.key div{font-size:15px;padding-top:6px;overflow-wrap:anywhere}
+.check{list-style:none;padding:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"☐";position:absolute;left:0;color:var(--tint)}
+.big{font:700 64px/1 var(--serif);color:var(--tint-text);margin:10px 0}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--sep);display:flex;justify-content:center;padding:0 0 env(safe-area-inset-bottom,0px);z-index:5}
+.tabbar nav{display:flex;width:100%;max-width:760px}
+.tabbar button{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;color:var(--l2);font-size:11px;-webkit-tap-highlight-color:transparent}
+.tabbar button svg{width:24px;height:24px}
+.tabbar button[aria-selected="true"]{color:var(--tint-text);font-weight:700}
+.foot{font-size:12px;color:var(--l2);text-align:center;padding:26px 0 8px}
+.foot a{color:var(--tint-text)}
+@media(min-width:700px){h1{font-size:36px}}
+.vcard{text-align:center;padding:26px 16px}
+.vword{font:700 38px/1.2 var(--serif)}
+.vword.v2{font:400 26px/1.3 var(--serif);color:var(--tint-text)}
+.tag-line{margin:12px 0 4px}
+.vlist{padding:4px 12px}
+.vrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sep);flex-wrap:wrap;cursor:pointer}
+.vrow:last-child{border-bottom:0}
+.vru{font:700 19px var(--serif);min-width:100px}
+.vtr{flex:1;color:var(--l2);font-size:14px;min-width:80px}
+.vex{flex:0 0 100%;padding-left:2px;font-size:16px}
+.chips .chip{font:14px var(--serif);padding:7px 12px}
+.chip.sel{background:var(--tint);color:var(--on-tint);border-color:var(--tint)}
+.tabbar button span{font-size:10.5px}
+.btn small,.b2{display:block;font-weight:400;font-size:11px;opacity:.9;line-height:1.2}
+.btn{flex-direction:column;padding-top:4px;padding-bottom:4px}
+.o2{color:var(--l2);font-size:13px}
+.tabbar button span.s2{font-size:9.5px;font-weight:400;opacity:.85;margin-top:-2px}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:8px 0}
+.wg div{display:flex;flex-direction:column;border-bottom:1px solid var(--sep);padding:4px 0;min-width:0;overflow-wrap:anywhere}
+.wg b{font:700 19px var(--serif)}
+.wg i{font-size:13px;color:var(--l2);font-style:normal}
+.wg em{font-size:12px;color:var(--l2);font-style:normal}
+.h2tr,.h3tr{font:italic 400 14px var(--serif);color:var(--l2)}
+.kb{font-size:12px;color:var(--l2);margin:6px 0}
+.hint{font-size:13px;color:var(--l2);margin:6px 0}
+.pas{background:var(--fill);color:var(--ink);border:1px solid var(--sep)}
+.pre{border-left:4px solid var(--tint)}
+/* буквы, слоги, вывески, бейджи, меню */
+.lt td.bl{font:700 30px/1 var(--serif);white-space:nowrap}
+.lt td.nm{font:italic 17px var(--serif);white-space:nowrap}
+.syt td{font:700 24px/1.2 var(--serif);text-align:center;padding:6px 4px}
+.syt td i{display:block;font:italic 400 12px var(--serif);color:var(--l2)}
+.signs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.sg{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.sign{display:inline-block;border:2px solid var(--tint);border-radius:6px;padding:6px 14px;font:700 22px/1.1 var(--serif);letter-spacing:.08em;background:var(--cell);max-width:100%;overflow-wrap:anywhere}
+.badge{display:inline-block;border:2px solid var(--ink);border-radius:12px;padding:8px 18px;font:700 22px/1.1 var(--serif);letter-spacing:.04em;background:var(--cell)}
+.menu{background:var(--fill);border-radius:12px;padding:10px 14px}
+.menu p{margin:4px 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.menu b{font:700 20px var(--serif);letter-spacing:.06em}
+.mkb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.key{all:unset;cursor:pointer;box-sizing:border-box;min-width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--sep);border-radius:10px;background:var(--cell);font:700 24px var(--serif);-webkit-tap-highlight-color:transparent}
+.key:active{background:var(--fill)}
+.cs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cs span{font:700 26px/1 var(--serif);border:1px solid var(--sep);border-radius:10px;padding:8px 12px;background:var(--cell)}
+.cs small{font:italic 12px var(--serif);color:var(--l2);margin-left:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="logo" aria-hidden="true">ё</div>
+ <div class="hbt"><div class="wordmark">Интерактивный Русский</div><div class="oldsub">как иностранный · A1-0 · урок 1</div></div>
+ <div class="lang" role="group" aria-label="Язык подсказок">
+  <button data-l="ru" aria-pressed="false">RU</button><button data-l="uz" aria-pressed="true">RU + UZ</button><button data-l="en" aria-pressed="false">RU + EN</button>
+ </div>
+</header>
+<div class="crumb" id="crumb"></div>
+<main id="app"></main>
+<div class="foot" id="foot"></div>
+</div>
+<div class="tabbar"><nav id="tabs"></nav></div>
+
+<script src="data-vocab.js"></script>
+<script src="data-lesson.js"></script>
+<script src="ex-a.js" onerror="void 0"></script>
+<script src="ex-b.js" onerror="void 0"></script>
+<script src="ex-c.js" onerror="void 0"></script>
+<script src="../preface.js" onerror="void 0"></script>
+<script>
+(()=>{
+"use strict";
+const ac=s=>String(s).replace(/'/g,"́");
+const plain=s=>String(s).replace(/['́]/g,"");
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const SK="rki-a1-0-1";
+let S={lang:"uz",tab:"teor",done:{},vocab:{},exf:[],exn:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem(SK)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+/* сравнение ответов: без регистра, без «ё», без знаков препинания и ударения; латинские «двойники» читаем как русские */
+const norm=s=>String(s).trim().toLowerCase().replace(/ё/g,"е").replace(/['́]/g,"").replace(/[.,!?;:«»"“”()—–]/g,"").replace(/\s+/g," ").trim();
+const LAT={a:"а",c:"с",e:"е",k:"к",m:"м",o:"о",p:"р",t:"т",x:"х",y:"у",b:"в",h:"н"};
+const cyr=s=>String(s).replace(/[a-z]/gi,ch=>LAT[ch.toLowerCase()]||ch);
+const hasLat=s=>/[a-z]/i.test(String(s));
+const norm2=s=>norm(cyr(s));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const shufNI=n=>{const id=[...Array(n).keys()];let a=shuffle(id);for(let k=0;k<20&&n>1&&a.every((v,i)=>v===i);k++)a=shuffle(id);return a};
+const tl=w=>S.lang==="uz"?w[1]:w[2];                    // перевод слова (для «RU» — английский: перевод нужен в заданиях «Что значит…»)
+const tr=(u,e)=>S.lang==="ru"?"":(S.lang==="uz"?u:e);
+const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+const P=w=>plain(w[0]);
+const findW=id=>WORDS.find(w=>P(w)===id);
+const idxW=id=>WORDS.findIndex(w=>P(w)===id);
+const pl=(n,a,b,c)=>{const m=n%100,k=n%10;return n+" "+((m>10&&m<20)?c:k===1?a:(k>1&&k<5)?b:c)};
+const fmt=s=>ac(esc(s));
+const fmtN=fmt;
+const trF=(u,e,f)=>{const t=tr(u,e);return t?`<span class="tr">${(f||fmt)(t)}</span>`:""};
+const BT=(ru,uz,en)=>ru+(S.lang==="ru"?"":`<small class="b2">${esc(S.lang==="uz"?uz:en)}</small>`);
+const HD=(tag,cls,ru,uz,en)=>`<${tag}${cls?` class="${cls}"`:""}>${ru}${S.lang==="ru"?"":` <span class="${tag==="h2"?"h2tr":"h3tr"}">· ${esc(S.lang==="uz"?uz:en)}</span>`}</${tag}>`;
+const Y=(ru,uz,en)=>({ru,uz,en});
+const yh=(y,f)=>{f=f||fmt;return typeof y==="string"?f(y):f(y.ru)+(y.uz?trF(y.uz,y.en,f):"")};
+const OPTTR={"Да, так":["ha, shunday","yes, so"],"Нет, не так":["yoʻq, unday emas","no, not so"]};
+const opH=(o,f)=>{const t=OPTTR[o];return (f||fmt)(o)+(t&&S.lang!=="ru"?` <span class="o2">— ${esc(S.lang==="uz"?t[0]:t[1])}</span>`:"")};
+const ALL=EXALL();
+function EXALL(){return [].concat(typeof EXA!=="undefined"?EXA:[],typeof EXB!=="undefined"?EXB:[],typeof EXC!=="undefined"?EXC:[]).sort((a,b)=>a.n-b.n)}
+const INS={choice:["Toʻgʻri javobni tanlang.","Choose the correct answer."],order:["Qismlarni toʻgʻri tartibga qoʻying.","Put the parts in the right order."],type:["Javobni ekran klaviaturasida yozing.","Type the answer with the on-screen keyboard."],many:["Bir nechta javob boʻlishi mumkin.","More than one answer is possible."],tr:["Tarjimani tanlang.","Choose the translation."]};
+const ins=k=>{const x=INS[k];return x?trF(x[0],x[1]):""};
+/* экранная мини-клавиатура: только буквы урока */
+const KB=()=>`<div class="mkb" role="group" aria-label="Клавиатура / Klaviatura / Keyboard">${LET.map(l=>`<button class="key" data-a="key" data-k="${l[1]}">${l[1]}</button>`).join("")}<button class="key" data-a="bks" aria-label="Стереть / Oʻchirish / Delete">⌫</button></div><p class="kb">${fmt("Нажимайте буквы на экране.")}${trF("Harflarni ekranda bosing.","Tap the letters on the screen.")}</p>`;
+
+/* ---------- ГЕНЕРАТОРЫ (заданные seed → воспроизводимо; в странице seed берётся случайный) ---------- */
+function mkRng(seed){let s=(seed>>>0)||1;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const shR=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pkR=(r,a)=>a[Math.floor(r()*a.length)];
+const mkO=(r,o,right)=>{const s=shR(r,o);return {o:s,a:s.indexOf(right)}};
+const LATV={а:"a",е:"e",о:"o",к:"k",м:"m",т:"t"};
+const latSyl=s=>[...s].map(c=>LATV[c]).join("");
+const VOW=["а","о","е"],CON=["к","м","т"];
+const CVS=[],VCS=[];CON.forEach(c=>VOW.forEach(v=>{CVS.push(c+v);VCS.push(v+c)}));
+const lc=l=>l[0]+" "+l[1];
+const sylsOf=w=>w[5].split("-");
+const STRIDX=w=>sylsOf(w).findIndex(s=>/'/.test(s));
+// слова, в которых пропуск буквы даёт единственное слово (проверено словарём pymorphy3, без форм и редких слов)
+const CLEAN={"кто":[1,2],"каток":[2],"комета":[0,1,3,4],"какао":[0,1,2,3,4]};
+const WORDS2=WORDS.filter(w=>sylsOf(w).length>=2&&P(w)!=="мама");   // слова для сборки из слогов (без «мама»: два одинаковых слога)
+const FIRSTK=WORDS.filter(w=>P(w)[0]==="к"),FIRSTT=WORDS.filter(w=>P(w)[0]==="т");
+const cName=(r,l)=>{const m=mkO(r,[l,...shR(r,LET.filter(x=>x!==l)).slice(0,2)].map(lc),lc(l));return {g:"bukv",t:"choice",q:`Название буквы — «${l[2]}». Какая это буква?`,o:m.o,a:m.a,why:Y(`Буква «${lc(l)}» называется «${l[2]}».`,`«${lc(l)}» harfining nomi — «${l[2]}».`,`The letter «${lc(l)}» is called «${l[2]}».`)}};
+const cCase=(r,l,up)=>{const m=mkO(r,[l,...shR(r,LET.filter(x=>x!==l)).slice(0,2)].map(x=>up?x[0]:x[1]),up?l[0]:l[1]);
+ return {g:"bukv",t:"choice",q:up?`Какая прописная (большая) буква соответствует строчной «${l[1]}»?`:`Какая строчная (маленькая) буква соответствует прописной «${l[0]}»?`,o:m.o,a:m.a,why:Y(`Пара: «${l[0]}» и «${l[1]}».`,`Juftlik: «${l[0]}» va «${l[1]}».`,`The pair: «${l[0]}» and «${l[1]}».`)}};
+const cInW=(r,w)=>{const x=P(w),inW=[...new Set([...x])],out=LET.map(l=>l[1]).filter(c=>!inW.includes(c));const c=pkR(r,inW);const m=mkO(r,[c,...shR(r,out).slice(0,2)],c);
+ return {g:"bukv",t:"choice",q:`Какая буква есть в слове «${w[0]}»?`,o:m.o,a:m.a,why:Y(`В слове «${w[0]}» есть буква «${c}».`,`«${w[0]}» soʻzida «${c}» harfi bor.`,`The word «${w[0]}» contains the letter «${c}».`)}};
+const cSylRead=(r,s,pool)=>{const m=mkO(r,[s,...shR(r,pool.filter(x=>x!==s)).slice(0,2)],s);
+ return {g:"slog",t:"choice",q:`Слог читается «${latSyl(s)}». Какой это слог?`,o:m.o,a:m.a,why:Y(`«${latSyl(s)}» — это «${s}».`,`«${latSyl(s)}» — bu «${s}».`,`«${latSyl(s)}» is «${s}».`)}};
+const cSylBuild=(r,c,v)=>{const cv=c+v,vc=v+c,other=c+pkR(r,VOW.filter(x=>x!==v));const m=mkO(r,[cv,vc,other],cv);
+ return {g:"slog",t:"choice",q:`${c} + ${v} = ?`,o:m.o,a:m.a,why:Y(`Согласная + гласная: ${c} + ${v} = ${cv}.`,`Undosh + unli: ${c} + ${v} = ${cv}.`,`Consonant + vowel: ${c} + ${v} = ${cv}.`)}};
+const cOrder=(r,w)=>{const sy=sylsOf(w);let ord=shR(r,sy.map((_,i)=>i));if(sy.length===2&&ord[0]===0)ord=[1,0];
+ return {g:"slog",t:"order",q:"Составьте слово из слогов.",w:ord.map(i=>sy[i]),pl:ord.map(i=>plain(sy[i])),a:[P(w)],end:"",join:"",hi:WORDS.indexOf(w),why:Y(`Слово: ${w[0]} (${w[5]}).`,`Soʻz: ${w[0]} (${w[5]}).`,`The word: ${w[0]} (${w[5]}).`)}};
+const cTr=(r,w,pool)=>{const o=[w,...shR(r,(pool||WORDS).filter(v=>v!==w)).slice(0,2)].map(v=>WORDS.indexOf(v));return {g:"slova",t:"tr",wi:WORDS.indexOf(w),opts:shR(r,o)}};
+const cRt=(r,w)=>{const o=[w,...shR(r,WORDS.filter(v=>v!==w)).slice(0,2)].map(v=>WORDS.indexOf(v));return {g:"slova",t:"rt",wi:WORDS.indexOf(w),opts:shR(r,o)}};
+const cRead=(r,w)=>{const o=[w,...shR(r,WORDS.filter(v=>v!==w)).slice(0,2)];const m=mkO(r,o.map(v=>v[0]),w[0]);return {g:"slova",t:"choice",q:`Слово читается «${w[4]}». Какое это слово?`,o:m.o,a:m.a,why:Y(`«${w[4]}» — это «${w[0]}».`,`«${w[4]}» — bu «${w[0]}».`,`«${w[4]}» is «${w[0]}».`)}};
+const cOdd=(r,X)=>{const same=X==="к"?FIRSTK:FIRSTT;const s3=shR(r,same).slice(0,3),odd=pkR(r,WORDS.filter(w=>P(w)[0]!==X));const m=mkO(r,[...s3,odd].map(w=>w[0]),odd[0]);
+ return {g:"slova",t:"choice",q:`Какое слово начинается не на «${X}»?`,o:m.o,a:m.a,why:Y(`Слово «${odd[0]}» начинается не на «${X}»: ${s3.map(w=>w[0]).join(", ")} — на «${X}».`,`«${odd[0]}» soʻzi «${X}» bilan boshlanmaydi: ${s3.map(w=>w[0]).join(", ")} — «${X}» bilan.`,`The word «${odd[0]}» does not start with «${X}»: ${s3.map(w=>w[0]).join(", ")} start with «${X}».`)}};
+const cGap=(r,w)=>{const x=P(w),i=pkR(r,CLEAN[x]);return {g:"slova",t:"type",q:`Вставьте букву: ${x.slice(0,i)}_${x.slice(i+1)}`,a:[x[i]],ns:1,hi:WORDS.indexOf(w),why:Y(`${w[0]} — буква «${x[i]}».`,`${w[0]} — «${x[i]}» harfi.`,`${w[0]} — the letter «${x[i]}».`)}};
+const cPhr=(r,pi)=>{const o=[pi,...shR(r,[0,1,2,3,4,5].filter(i=>i!==pi)).slice(0,2)];return {g:"chit",t:"trp",pi,opts:shR(r,o)}};
+const cAns=(r,x)=>{const good=`Там ${x}.`;const m=mkO(r,[good,"Как? Так.","Кто там?"],good);return {g:"chit",t:"choice",q:"— Кто там? — …",o:m.o,a:m.a,why:Y(`На вопрос «Кто там?» отвечают: «${good}»`,`«Кто там?» (kim u yerda?) savoliga shunday javob beriladi: «${good}»`,`To «Кто там?» (who is there?) we answer: «${good}»`)}};
+const cOrd2=(r,x)=>{const w=[x,"Там"];return {g:"chit",t:"order",q:"Составьте предложение.",w,pl:w.slice(),a:[`Там ${x}`,`${x} там`],end:".",why:Y(`«Там ${x}.» или «${C1(x)} там.» — оба порядка правильны.`,`«Там ${x}.» yoki «${C1(x)} там.» — ikkala tartib ham toʻgʻri.`,`«Там ${x}.» or «${C1(x)} там.» — both orders are correct.`)}};
+const C1=s=>s[0].toUpperCase()+s.slice(1);
+function buildTR(seed){
+ const r=mkRng(seed==null?(Date.now()^Math.floor(Math.random()*1e9)):seed);const out=[];
+ // 1. Буквы (14): названия 6 + прописная/строчная 6 + «буква в слове» 2
+ const L=shR(r,LET);L.forEach(l=>out.push(cName(r,l)));
+ shR(r,LET).forEach((l,i)=>out.push(cCase(r,l,i<3)));
+ shR(r,WORDS.filter(w=>P(w)!=="комета"&&[...new Set([...P(w)])].length<=4)).slice(0,2).forEach(w=>out.push(cInW(r,w)));
+ // 2. Слоги (14): чтение 6 + «согласная+гласная» 4 + из слогов в слово 4
+ shR(r,CVS).slice(0,4).forEach(s=>out.push(cSylRead(r,s,CVS)));shR(r,VCS).slice(0,2).forEach(s=>out.push(cSylRead(r,s,VCS)));
+ shR(r,CON.flatMap(c=>VOW.map(v=>[c,v]))).slice(0,4).forEach(([c,v])=>out.push(cSylBuild(r,c,v)));
+ shR(r,WORDS2).slice(0,4).forEach(w=>out.push(cOrder(r,w)));
+ // 3. Слова (15): перевод 5 + обратный 1 + чтение 4 + лишнее 3 + пропуск буквы 2
+ const ws=shR(r,WORDS);ws.slice(0,5).forEach(w=>out.push(cTr(r,w)));out.push(cRt(r,ws[5]));
+ shR(r,WORDS).slice(0,4).forEach(w=>out.push(cRead(r,w)));
+ ["к","т","к"].forEach(X=>out.push(cOdd(r,X)));
+ shR(r,Object.keys(CLEAN)).slice(0,2).forEach(x=>out.push(cGap(r,findW(x))));
+ // 4. Читаем фразы (14): перевод фразы 6 + ответ на «Кто там?» 4 + порядок слов 4
+ [0,1,2,3,4,5].forEach(i=>out.push(cPhr(r,i)));
+ shR(r,["кот","мама","Том","Тома"]).forEach(x=>out.push(cAns(r,x)));
+ shR(r,["кот","мама","Том","Тома","мак","каток","комета"]).slice(0,4).forEach(x=>out.push(cOrd2(r,x)));
+ return out;
+}
+const MODES=[["mix","Микс — 20 заданий","Aralash — 20 ta topshiriq","Mix — 20 tasks"],["bukv","Буквы","Harflar","Letters"],["slog","Слоги","Boʻgʻinlar","Syllables"],["slova","Слова и перевод","Soʻzlar va tarjima","Words and translation"],["chit","Читаем фразы","Iboralarni oʻqiymiz","Reading phrases"]];
+let TR_ALL=buildTR();
+const modeTasks=m=>{if(m==="mix"){const r=mkRng(Date.now()&0xffffff);let o=[];["bukv","slog","slova","chit"].forEach(g=>o=o.concat(shR(r,TR_ALL.filter(q=>q.g===g)).slice(0,5)));return shR(r,o)}return shuffle(TR_ALL.filter(q=>q.g===m))};
+const cnt=m=>m==="mix"?20:TR_ALL.filter(q=>q.g===m).length;
+
+/* ---------- тест урока (17 вопросов) ---------- */
+function buildTE(seed){
+ const r=mkRng(seed==null?(Date.now()^Math.floor(Math.random()*1e9)):seed);const T=[];const used=new Set();
+ const fresh=pool=>{pool=pool||WORDS;const c=pool.filter(w=>!used.has(P(w)));const w=pkR(r,c.length?c:pool);used.add(P(w));return w};
+ T.push(cName(r,pkR(r,LET)));                                                  // 1
+ T.push(cCase(r,pkR(r,LET),r()<.5));                                           // 2
+ {const k=shR(r,FIRSTK).slice(0,2+Math.floor(r()*2)),o=shR(r,WORDS.filter(w=>P(w)[0]!=="к")).slice(0,5-k.length);const all=shR(r,[...k,...o]);
+  all.forEach(w=>used.add(P(w)));
+  T.push({t:"many",q:"Выберите все слова, которые начинаются на «к».",o:all.map(w=>w[0]),a:all.map((w,i)=>P(w)[0]==="к"?i:-1).filter(i=>i>=0),why:Y(`На «к» начинаются: ${k.map(w=>w[0]).join(", ")}.`,`«к» bilan boshlanadi: ${k.map(w=>w[0]).join(", ")}.`,`These start with «к»: ${k.map(w=>w[0]).join(", ")}.`)})}  // 3
+ T.push(cSylRead(r,pkR(r,CVS),CVS));                                           // 4
+ {const w=fresh(WORDS.filter(x=>sylsOf(x).length>=2||P(x).length>=3));const n=sylsOf(w).length;const m=mkO(r,["1","2","3"],String(n));
+  T.push({t:"choice",q:`Сколько слогов в слове «${w[0]}»?`,o:m.o,a:m.a,why:Y(`В слове «${w[0]}» ${pl(n,"слог","слога","слогов")}: ${w[5]}.`,`«${w[0]}» soʻzida ${n} ta boʻgʻin bor: ${w[5]}.`,`The word «${w[0]}» has ${n} syllable${n===1?"":"s"}: ${w[5]}.`)})}   // 5
+ {const w=fresh(WORDS.filter(x=>{const q=sylsOf(x).map(plain);return q.length>=2&&new Set(q).size===q.length}));const sy=sylsOf(w),si=STRIDX(w);const m=mkO(r,sy.map(plain),plain(sy[si]));
+  T.push({t:"choice",q:`Где ударение в слове «${plain(w[0])}»?`,o:m.o,a:m.a,ns:1,why:Y(`Правильно: ${w[5]} (ударный слог — «${plain(sy[si])}»).`,`Toʻgʻri: ${w[5]} (urgʻuli boʻgʻin — «${plain(sy[si])}»).`,`Correct: ${w[5]} (the stressed syllable is «${plain(sy[si])}»).`)})}   // 6
+ {const w=fresh();T.push(cTr(r,w));}                                           // 7
+ {const w=fresh();T.push(cTr(r,w));}                                           // 8
+ {const w=fresh();T.push(cRead(r,w));}                                         // 9
+ T.push(cOdd(r,pkR(r,["к","т"])));                                             // 10
+ {const a=fresh(Object.keys(CLEAN).map(findW)),b=fresh(Object.keys(CLEAN).map(findW));T.push(cGap(r,a),cGap(r,b))}   // 11, 12
+ T.push(cPhr(r,pkR(r,[0,1,2,3,4,5])));                                         // 13
+ {const m=mkO(r,["Том","том","тОм"],"Том");T.push({t:"choice",q:"Как правильно написать имя мальчика?",o:m.o,a:m.a,why:Y("Имя пишем с заглавной буквы: Том.","Ismni bosh harf bilan yozamiz: Том.","A name is written with a capital letter: Том.")})}   // 14
+ {const m=mkO(r,["Кто там?","Кто там.","кто там?"],"Кто там?");T.push({t:"choice",q:"Выберите правильное предложение.",o:m.o,a:m.a,why:Y("Вопрос: заглавная буква в начале и «?» в конце.","Savol: boshida bosh harf, oxirida «?».","A question: a capital letter at the start and «?» at the end.")})}   // 15
+ {const w=fresh(WORDS.filter(x=>sylsOf(x).length>=2&&P(x)!=="мама"&&P(x)!=="какао"));const sy=sylsOf(w).map(plain);T.push({t:"type",q:`${sy.join(" + ")} = ?`,a:[P(w)],ns:1,why:Y(`${sy.join(" + ")} = ${w[0]}.`,`${sy.join(" + ")} = ${w[0]}.`,`${sy.join(" + ")} = ${w[0]}.`)})}   // 16
+ {const m=mkO(r,["Там","Кто","Том"],"Там");T.push({t:"choice",q:"— Кто там? — … мама.",o:m.o,a:m.a,why:Y("«Там мама.» — так отвечают на вопрос «Кто там?».","«Там мама.» — «Кто там?» savoliga shunday javob beriladi.","«Там мама.» — this is how we answer «Кто там?».")})}  // 17
+ return T;
+}
+/* ---------- «Формат ТРКИ» (12 вопросов) ---------- */
+function buildTRKI(seed){
+ const r=mkRng(seed==null?(Date.now()^Math.floor(Math.random()*1e9)):seed);const T=[];
+ const P1="Там мама. Там кот. Там Том.",P2="КАТОК   КОМЕТА   АТОМ",P3="КАКАО   КЕТА   МАК";
+ const YN=["Да, так","Нет, не так"];
+ const tf=(s,a,why)=>T.push({t:"choice",p:P1,q:`Так ли в тексте? «${s}»`,o:YN,a,why});
+ tf("Там мама.",0,Y("В тексте: «Там мама».","Matnda: «Там мама».","In the text: «Там мама»."));
+ tf("Там Тома.",1,Y("В тексте нет слова «Тома». Там Том.","Matnda «Тома» yoʻq. U yerda Том.","The text has no «Тома». Том is there."));
+ tf("Там кот.",0,Y("В тексте: «Там кот».","Matnda: «Там кот».","In the text: «Там кот»."));
+ tf("Там Том.",0,Y("В тексте: «Там Том».","Matnda: «Там Том».","In the text: «Там Том»."));
+ tf("Там тема.",1,Y("В тексте нет слова «тема».","Matnda «тема» yoʻq.","The text has no «тема»."));
+ {const m=mkO(r,["КАТОК","КОМЕТА","АТОМ"],"АТОМ");T.push({t:"choice",p:P2,q:"Какое слово начинается на «а»?",o:m.o,a:m.a,why:Y("На «а» начинается слово АТОМ.","«а» bilan АТОМ soʻzi boshlanadi.","The word АТОМ starts with «а».")})}
+ {const m=mkO(r,["2","3","4"],"3");T.push({t:"choice",p:P2,q:"Сколько слогов в слове «КОМЕТА»?",o:m.o,a:m.a,why:Y("КО-МЕ-ТА — три слога.","КО-МЕ-ТА — uchta boʻgʻin.","КО-МЕ-ТА — three syllables.")})}
+ T.push({t:"tr",p:P2,wi:idxW("каток"),opts:shR(r,[idxW("каток"),idxW("комета"),idxW("атом")]),tq:"КАТОК"});
+ {const m=mkO(r,["КАТОК","КОМЕТА","АТОМ"],"КАТОК");T.push({t:"choice",p:P2,q:"Какое слово начинается на «к» и состоит из двух слогов?",o:m.o,a:m.a,why:Y("КА-ТОК — два слога. В слове КОМЕТА три слога.","КА-ТОК — ikki boʻgʻin. КОМЕТА da uchta boʻgʻin bor.","КА-ТОК has two syllables. КОМЕТА has three.")})}
+ T.push({t:"tr",p:P3,wi:idxW("кета"),opts:shR(r,[idxW("кета"),idxW("какао"),idxW("мак")]),tq:"КЕТА"});
+ {const m=mkO(r,["КАКАО","КЕТА","МАК"],"МАК");T.push({t:"choice",p:P3,q:"Какое слово начинается на «м»?",o:m.o,a:m.a,why:Y("На «м» начинается слово МАК.","«м» bilan МАК soʻzi boshlanadi.","The word МАК starts with «м».")})}
+ {const m=mkO(r,["4","5","6"],"5");T.push({t:"choice",p:P3,q:"Сколько букв в слове «КАКАО»?",o:m.o,a:m.a,why:Y("К-А-К-А-О — пять букв.","К-А-К-А-О — besh harf.","К-А-К-А-О — five letters.")})}
+ return T;
+}
+const TESTN=buildTE(1).length;
+
+/* ---------- вкладки ---------- */
+const TABS=[
+ ["teor","Теория","Nazariya","Theory",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>'],
+ ["voc","Словарь","Lugʻat","Words",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5"/></svg>'],
+ ["trn","Тренажёр","Trenajyor","Trainer",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>'],
+ ["exr","Упражнения","Mashqlar","Exercises",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20l1-4 10-10 3 3-10 10zM14 8l3 3"/></svg>'],
+ ["tst","Тест","Test","Test",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9l2 2 4-4M9 15h6"/></svg>']
+];
+function drawTabs(){$("#tabs").innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${S.tab===t[0]}">${t[4]}<span>${t[1]}</span>${S.lang==="ru"?"":`<span class="s2">${S.lang==="uz"?t[2]:t[3]}</span>`}</button>`).join("")}
+
+/* ---------- теория ---------- */
+const NOTE=(ru,uz,en)=>`<div class="note">${ru}${trF(uz,en)}</div>`;
+const T3p=y=>`<p>${fmt(y.ru)}${trF(y.uz,y.en)}</p>`;
+const T3ti=k=>HD("h3","",fmt(TH.titles[k].ru),TH.titles[k].uz,TH.titles[k].en);
+const T3no=(k,arr)=>`<div class="note"><b>${fmt(TH.titles[k].ru)}.</b>${S.lang==="ru"?"":` <b class="h3tr">${esc(S.lang==="uz"?TH.titles[k].uz:TH.titles[k].en)}.</b>`}${arr.map(T3p).join("")}</div>`;
+function prefaceHTML(){
+ if(typeof PREFACE==="undefined"||!PREFACE)return "";
+ const v=PREFACE;let body="";
+ const para=x=>typeof x==="string"?`<p>${esc(x)}</p>`:(x&&typeof x==="object"?`<p>${esc(x.ru||x.t||"")}${trF(x.uz,x.en,esc)}</p>`:"");
+ if(typeof v==="string")body=v.split(/\n+/).map(para).join("");
+ else if(Array.isArray(v))body=v.map(para).join("");
+ else if(typeof v==="object"){body=Array.isArray(v.items)?v.items.map(para).join(""):para(v)}
+ return `<div class="card pre" id="preface">${HD("h2","","Предисловие","Soʻzboshi","Preface")}${body}</div>`;
+}
+function teor(){
+ const nW=WORDS.length;
+ const lang=S.lang;
+ const letRows=LET.map((l,i)=>`<tr><td class="bl">${l[0]} ${l[1]}</td><td class="nm">${l[2]}</td><td>${l[3]}${lang==="ru"?"":`<span class="tr">${esc(lang==="uz"?TH.letHint[i][0]:TH.letHint[i][1])}</span>`}</td></tr>`).join("");
+ const sylT=(a,rev)=>`<div class="card tw"><table class="syt">${a.map(row=>`<tr>${row.map(s=>`<td>${s}<i>${latSyl(s)}</i></td>`).join("")}</tr>`).join("")}</table></div>`;
+ const grid=`<div class="wg">${WORDS.map(w=>`<div><b>${fmt(w[0])}</b><em>${esc(w[4])} · ${fmt(w[5])}</em>${lang==="ru"?"":`<i>${esc(tl(w))}</i>`}</div>`).join("")}</div>`;
+ const signs=(arr)=>`<div class="signs">${arr.map(s=>{const w=findW(s[0].toLowerCase());return `<div class="sg"><span class="sign">${s[0]}</span>${lang==="ru"||!w?"":`<span class="tr">${esc(tl(w))}</span>`}</div>`}).join("")}</div>`;
+ const menu=`<div class="menu">${MENU.map(s=>{const w=findW(s[0].toLowerCase());return `<p><b>${s[0]}</b>${lang==="ru"||!w?"":`<span class="tr" style="display:inline">${esc(tl(w))}</span>`}</p>`}).join("")}</div>`;
+ const phr=`<div class="card">${PH.map(x=>`<p><span class="ru">${fmt(x[0])}</span>${trF(x[1],x[2])}</p>`).join("")}</div>`;
+ const caseRow=`<div class="cs">${LET.map(l=>`<span>${l[0]} ${l[1]}</span>`).join("")}</div>`;
+ const mother=lang==="ru"?"":`<div class="note"><b>${fmt(TH.titles.mother.ru)}.</b> <b class="h3tr">${esc(lang==="uz"?TH.titles.mother.uz:TH.titles.mother.en)}.</b>${(lang==="uz"?TH.mother.uz:TH.mother.en).map(t=>`<p>${esc(t)}</p>`).join("")}</div>`;
+ const goalRu=`Прочитать шесть русских букв А, Е, К, М, О, Т; читать слоги и ${pl(nW,"слово","слова","слов")} из этих букв; писать эти буквы прописными и строчными; читать вывески и имена на бейджах.`;
+ const goalUz=`Oltita rus harfini oʻqish: А, Е, К, М, О, Т; shu harflardan iborat boʻgʻinlar va ${nW} ta soʻzni oʻqish; bu harflarni bosh va kichik shaklda yozish; vyveskalar va nishonlardagi ismlarni oʻqish.`;
+ const goalEn=`To read six Russian letters А, Е, К, М, О, Т; to read syllables and ${nW} words made of these letters; to write these letters in capital and small forms; to read signs and names on badges.`;
+ return `<h1>Знакомые буквы</h1><p class="tr" style="display:block;font-style:normal">${esc(lang==="uz"?"Tanish harflar":lang==="en"?"Familiar letters":"")}</p>
+<div class="goal"><b>${fmt(TH.titles.goal.ru)}.</b>${lang==="ru"?"":` <b class="h3tr">${esc(lang==="uz"?TH.titles.goal.uz:TH.titles.goal.en)}.</b>`} ${fmt(goalRu)}${trF(goalUz,goalEn)}</div>
+${prefaceHTML()}
+${HD("h2","part","Часть 1. Читаем","1-qism. Oʻqiymiz","Part 1. Reading")}
+${T3ti("why")}${TH.why.map(T3p).join("")}
+${T3ti("letters")}
+<div class="card tw"><table class="lt"><tr><th>${BT("Буква","Harf","Letter")}</th><th>${BT("Название","Nomi","Name")}</th><th>${BT("Звук (латиницей)","Tovush (lotincha)","Sound (in Latin script)")}</th></tr>${letRows}</table></div>
+<p class="hint">${fmt("Названия и звуки даны латиницей приблизительно: звука в курсе пока нет.")}${trF("Nomlar va tovushlar lotin harflarida taxminan berilgan: kursda hozircha ovoz yoʻq.","Names and sounds are given approximately in Latin script: the course has no audio yet.")}</p>
+${T3ti("syl")}${TH.syl.map(T3p).join("")}${sylT(SYL1)}${sylT(SYL2)}
+<p class="hint">${fmt("Под слогом — как он читается латиницей (приблизительно).")}${trF("Boʻgʻin ostida — uning lotincha oʻqilishi (taxminan).","Under each syllable — how it is read in Latin script (approximately).")}</p>
+${T3ti("words")}
+<p>${fmt(`${pl(nW,"слово","слова","слов")} из букв А, Е, К, М, О, Т. Все слова — основные: выучите их все.`)}${trF(`А, Е, К, М, О, Т harflaridan iborat ${nW} ta soʻz. Hammasi asosiy soʻz: hammasini yodlang.`,`${nW} words made of the letters А, Е, К, М, О, Т. All of them are core words: learn them all.`)}</p>
+<div class="card">${grid}</div>
+<p class="hint">${fmt("Под словом: чтение латиницей и слоги; знак ´ — ударный слог. «кто» и «как» — вопросительные слова, «там» и «так» — маленькие слова, остальные — названия людей, животных и вещей.")}${trF("Soʻz ostida: lotincha oʻqilishi va boʻgʻinlar; ´ belgisi — urgʻuli boʻgʻin. «кто» va «как» — soʻroq soʻzlar, «там» va «так» — kichik soʻzlar, qolganlari — odamlar, hayvonlar va narsalarning nomlari.","Under each word: the reading in Latin script and the syllables; the mark ´ is the stressed syllable. «кто» and «как» are question words, «там» and «так» are small words, the rest are names of people, animals and things.")}</p>
+<p><button class="btn sec" data-go="voc">${BT("Весь словарь и карточки","Butun lugʻat va kartochkalar","Full word list and flashcards")}</button></p>
+${T3ti("read")}${TH.read.map(T3p).join("")}
+${T3ti("sit")}
+<div class="card"><h3 style="margin-top:0">${fmt("В классе")}${trF("Sinfda","In the class")}</h3><p>${fmt("На бейджах написаны имена.")}${trF("Nishonlarda ismlar yozilgan.","Names are written on the badges.")}</p><p><span class="badge">ТОМ</span> <span class="badge">ТОМА</span></p><p>${fmt("Том — имя мальчика, Тома — имя девочки. Слова из школьных предметов: тема, том, атом, ток.")}${trF("Том — oʻgʻil bolaning ismi, Тома — qiz bolaning ismi. Maktab fanlariga oid soʻzlar: тема, том, атом, ток.","Том is a boy, Тома is a girl. Words from school subjects: тема, том, атом, ток.")}</p></div>
+<div class="card"><h3 style="margin-top:0">${fmt("На улице")}${trF("Koʻchada","In the street")}</h3><p>${fmt("На улице вывески пишут заглавными буквами:")}${trF("Koʻchada vyveskalar bosh harflar bilan yoziladi:","In the street signs are written in capital letters:")}</p>${signs(SIGNS)}</div>
+<div class="card"><h3 style="margin-top:0">${fmt("В кафе")}${trF("Kafeda","In the café")}</h3><p>${fmt("В меню слова тоже заглавными:")}${trF("Menyuda soʻzlar ham bosh harflar bilan:","On the menu the words are in capital letters too:")}</p>${menu}</div>
+${T3ti("phr")}${phr}
+<div class="card"><h3 style="margin-top:0">${fmt(TEXT.t)}</h3>${TEXT.s.map((x,i)=>`<p><span class="ru">${fmt(x)}</span>${trF(TEXT.u[i],TEXT.e[i])}</p>`).join("")}</div>
+${HD("h2","part","Часть 2. Запоминаем","2-qism. Yodlaymiz","Part 2. Remembering")}
+${T3ti("stress")}${TH.stress.map(T3p).join("")}<p class="hint">${yh(TH.stressnote)}</p>
+${T3ti("o")}${TH.o.map(T3p).join("")}
+${T3ti("e")}${TH.e.map(T3p).join("")}
+${T3ti("kt")}${TH.kt.map(T3p).join("")}
+${T3ti("case")}${caseRow}${TH.caseTxt.map(T3p).join("")}
+${T3ti("hand")}${TH.hand.map(T3p).join("")}
+${T3no("punct",TH.punct)}
+${mother}
+${HD("h2","part","Часть 3. Проверьте себя","3-qism. Oʻzingizni tekshiring","Part 3. Check yourself")}
+<ul class="check">${TH.chk.map(r=>`<li>${fmt(r.ru)}${trF(r.uz,r.en)}</li>`).join("")}</ul>
+${T3ti("next")}<ol>${TH.next.map(r=>`<li>${fmt(r.ru)}${trF(r.uz,r.en)}</li>`).join("")}</ol>
+<div class="note"><b>${fmt(TH.titles.kbd.ru)}.</b>${lang==="ru"?"":` <b class="h3tr">${esc(lang==="uz"?TH.titles.kbd.uz:TH.titles.kbd.en)}.</b>`} ${fmt(TH.kbd.ru)}${trF(TH.kbd.uz,TH.kbd.en)}</div>
+<p>${fmt(`Сейчас в уроке: ${pl(nW,"слово","слова","слов")}, ${pl(ALL.length,"упражнение","упражнения","упражнений")}, ${pl(TESTN,"вопрос","вопроса","вопросов")} в тесте.`)}${trF(`Darsda: ${nW} ta soʻz, ${ALL.length} ta mashq, testda ${TESTN} ta savol.`,`In the lesson: ${nW} words, ${ALL.length} exercises, ${TESTN} questions in the test.`)}</p>
+<p><button class="btn" data-go="voc">${BT("К словарю","Lugʻatga","To the words")}</button></p>`;
+}
+
+/* ---------- словарь и карточки ---------- */
+const today=()=>Math.floor(Date.now()/864e5);
+const GAP=[0,1,3,7,16];
+const vs=w=>S.vocab[P(w)]||null;
+const stOf=w=>{const v=vs(w);return !v?"new":(v.b>=4?"done":"learn")};
+let V={q:null,i:0,flip:false,dir:"ru",known:0,miss:0,open:null,find:""};
+const NEWPER=8;
+function vStart(){
+ const t=today();const due=WORDS.filter(w=>{const v=vs(w);return v&&v.d<=t&&v.b<4});
+ const nw=WORDS.filter(w=>!vs(w)).slice(0,NEWPER);
+ const q=[...shuffle(due).slice(0,20),...nw];
+ if(!q.length){V.q=[];return}
+ V.q=shuffle(q).map(w=>P(w));V.i=0;V.flip=false;V.known=0;V.miss=0;
+}
+function vAnswer(ok){
+ const x=V.q[V.i];const t=today();const v=S.vocab[x]||{b:0,d:t};
+ if(ok){v.b=Math.min(v.b+1,4);v.d=t+GAP[v.b];V.known++}
+ else{v.b=1;v.d=t;V.miss++;V.q.push(x)}
+ S.vocab[x]=v;save();V.i++;V.flip=false;
+}
+function voc(){
+ const t=today();const total=WORDS.length;
+ const nNew=WORDS.filter(w=>stOf(w)==="new").length,nDone=WORDS.filter(w=>stOf(w)==="done").length,nLearn=total-nNew-nDone;
+ const nDue=WORDS.filter(w=>{const v=vs(w);return v&&v.d<=t&&v.b<4}).length;
+ if(V.q){
+  if(V.i>=V.q.length){return `<h1>${fmt("Карточки")}</h1><div class="card"><div class="big">${V.known}</div><p>${fmt(`Знаю: ${V.known} · Повторить: ${V.miss}. Слова вернутся в нужный день: через 1, 3, 7 и 16 дней.`)}${trF(`Bilaman: ${V.known} · Takrorlash: ${V.miss}. Soʻzlar kerakli kuni qaytadi: 1, 3, 7 va 16 kundan keyin.`,`Known: ${V.known} · To repeat: ${V.miss}. The words come back on the right day: after 1, 3, 7 and 16 days.`)}</p><p><button class="btn" data-a="vstart">${BT(`Ещё ${NEWPER} слов`,`Yana ${NEWPER} ta soʻz`,`${NEWPER} more words`)}</button> <button class="btn sec" data-a="vexit">${BT("К словарю","Lugʻatga","To the words")}</button></p></div>`}
+  const w=WORDS.find(w=>P(w)===V.q[V.i]);const front=V.dir==="ru"?`<div class="vword">${fmt(w[0])}</div>`:`<div class="vword v2">${esc(tl(w))}</div>`;
+  const back=V.dir==="ru"?`<div class="vword v2">${esc(tl(w))}</div>`:`<div class="vword">${fmt(w[0])}</div>`;
+  const ext=`<p class="tag-line"><span class="tag">${esc(w[4])}</span> <span class="tag">${fmt(w[5])}</span> <span class="tag">${SITS[w[3]]}</span></p>${w[6]?`<p class="ru">${fmt(w[6])}</p>`:""}`;
+  return `<h1>${fmt("Карточки")}</h1><div class="meta"><span>${fmt(`Карточка ${V.i+1} из ${V.q.length}`)}</span><span>${fmt(`Знаю: ${V.known}`)}</span></div><div class="bar"><i style="width:${V.i/V.q.length*100}%"></i></div>
+  <div class="card vcard">${front}${V.flip?`<hr style="border:0;border-top:1px solid var(--sep);margin:14px 0">${back}${ext}`:""}</div>
+  <p>${V.flip?`<button class="btn sec" data-a="vno">${BT("Не знаю","Bilmayman","I do not know")}</button> <button class="btn" data-a="vyes">${BT("Знаю","Bilaman","I know")}</button>`:`<button class="btn" data-a="vflip">${BT("Показать","Koʻrsatish","Show")}</button>`} <button class="btn sec" data-a="vexit">${BT("Выйти","Chiqish","Exit")}</button></p>`}
+ const f=norm(V.find);
+ const stName={learn:["учу","oʻrganmoqda","learning"],done:["выучено","oʻrganilgan","learned"]};
+ const stT=s=>S.lang==="ru"?stName[s][0]:(S.lang==="uz"?stName[s][1]:stName[s][2]);
+ const list=SITS.map((s,i)=>{const ws=WORDS.filter(w=>w[3]===i&&(!f||norm(P(w)).includes(f)||norm(tl(w)).includes(f)||norm(w[4]).includes(f)));if(!ws.length)return"";
+  return `<h3>${s} <span class="tr" style="display:inline">${ws.length}</span></h3><div class="card vlist">${ws.map(w=>`<div class="vrow" data-a="vopen" data-w="${P(w)}"><span class="vru">${fmt(w[0])}</span><span class="vtr">${S.lang==="ru"?"":esc(tl(w))}</span><span class="tag">${esc(w[4])}</span>${stOf(w)!=="new"?`<span class="tag">${stT(stOf(w))}</span>`:""}${V.open===P(w)?`<div class="vex ru">${fmt(w[5])}${w[6]?` · ${fmt(w[6])}`:""}</div>`:""}</div>`).join("")}</div>`}).join("");
+ return `<h1>${fmt("Словарь урока")}</h1>
+ <div class="goal"><b>${pl(total,"слово","слова","слов")}</b> ${fmt(`— все основные. Новых ${nNew} · учу ${nLearn} · выучено ${nDone}`)}${nDue?` · ${fmt(`на повторение сегодня ${nDue}`)}`:""}.${trF(`${total} ta soʻz — hammasi asosiy. Yangi ${nNew} · oʻrganilmoqda ${nLearn} · oʻrganilgan ${nDone}${nDue?` · bugun takrorlash: ${nDue}`:""}.`,`${total} words — all core. New ${nNew} · learning ${nLearn} · learned ${nDone}${nDue?` · to repeat today: ${nDue}`:""}.`)}
+ <span class="tr" style="display:block">${fmt("Карточка показывает слово, потом перевод. «Знаю» — слово вернётся через 1, 3, 7 и 16 дней.")}</span>${trF("Kartochka avval soʻzni, keyin tarjimani koʻrsatadi. «Знаю» — soʻz 1, 3, 7 va 16 kundan keyin qaytadi.","A card shows the word first, then the translation. «Знаю» — the word comes back after 1, 3, 7 and 16 days.")}</div>
+ <p><button class="btn" data-a="vstart">${BT("Учить","Oʻrganish","Learn")}</button> <button class="btn sec" data-a="vdir">${V.dir==="ru"?BT("Показывать сначала перевод","Avval tarjimani koʻrsatish","Show the translation first"):BT("Показывать сначала русское слово","Avval ruscha soʻzni koʻrsatish","Show the Russian word first")}</button></p>
+ <p class="hint">${fmt(`Учить: ${pl(NEWPER,"новое слово","новых слова","новых слов")} за раз. Сейчас карточка начинается ${V.dir==="ru"?"с русского слова":"с перевода"}.`)}${trF(`Bir martada ${NEWPER} ta yangi soʻz. Hozir kartochka ${V.dir==="ru"?"ruscha soʻzdan":"tarjimadan"} boshlanadi.`,`${NEWPER} new words at a time. Now a card starts with ${V.dir==="ru"?"the Russian word":"the translation"}.`)}</p>
+ <input class="txt" style="max-width:100%" data-a="vfind" id="vfind" placeholder="Поиск по слову, чтению или переводу" value="${esc(V.find)}" aria-label="Поиск">${list}`;
+}
+
+/* ---------- тренажёр ---------- */
+let T=null;
+const rfmt=q=>q.ns?plainF:fmt;
+const plainF=s=>esc(plain(s));
+const PHT=(i)=>S.lang==="uz"?PH[i][1]:PH[i][2];
+function tMenu(){return `<h1>${fmt("Тренажёр")}</h1><p class="hint">${fmt("Начните с «Микса» — 20 заданий из всех тем. В темах задания идут подряд.")}${trF("«Микс» dan boshlang — barcha mavzulardan 20 ta topshiriq. Mavzularda topshiriqlar ketma-ket keladi.","Start with «Микс» — 20 tasks from all topics. In a topic the tasks go one after another.")}</p><div class="opts">${MODES.map(m=>`<button class="opt" data-a="tmode" data-m="${m[0]}">${m[1]}${S.lang==="ru"?"":` <span class="o2">— ${esc(S.lang==="uz"?m[2]:m[3])}</span>`} <span class="tr" style="display:inline">· ${cnt(m[0])}</span></button>`).join("")}</div>`}
+function tStart(m){T={m,list:modeTasks(m),i:0,ok:0,res:null,sel:[],ord:[],val:"",init:0}}
+function qOf(q){ // задания с переводом строятся при показе: язык подсказок может меняться
+ if(q.t==="tr")return {t:"choice",p:q.p,q:`Что значит «${q.tq||WORDS[q.wi][0]}»?`,o:q.opts.map(i=>tl(WORDS[i])),a:q.opts.indexOf(q.wi),why:Y(`${WORDS[q.wi][0]} — ${tl(WORDS[q.wi])}.`),pl:1,tr:1};
+ if(q.t==="rt")return {t:"choice",q:`Какое слово значит «${tl(WORDS[q.wi])}»?`,o:q.opts.map(i=>WORDS[i][0]),a:q.opts.indexOf(q.wi),why:Y(`${WORDS[q.wi][0]} — ${tl(WORDS[q.wi])}.`),tr:1};
+ if(q.t==="trp")return {t:"choice",q:`Что значит «${PH[q.pi][0]}»?`,o:q.opts.map(PHT),a:q.opts.indexOf(q.pi),why:Y(`${PH[q.pi][0]} — ${PHT(q.pi)}`),pl:1,tr:1};
+ return q;
+}
+const resultMsg=good=>good?`${fmt("Хорошо! Идите дальше.")}${trF("Yaxshi! Davom eting.","Good! Go on.")}`:`${fmt("Повторите слова и теорию, потом ещё раз.")}${trF("Soʻzlar va nazariyani takrorlang, keyin yana urinib koʻring.","Repeat the words and the theory, then try again.")}`;
+const OKH=ok=>ok?`Верно${S.lang==="ru"?"":` <small>· ${S.lang==="uz"?"Toʻgʻri":"Correct"}</small>`}`:`Неверно${S.lang==="ru"?"":` <small>· ${S.lang==="uz"?"Notoʻgʻri":"Wrong"}</small>`}`;
+const hintHTML=q=>q.hi!=null?`<p class="hint">${fmt("Подсказка — перевод:")} <b>${esc(tl(WORDS[q.hi]))}</b>${trF("Maslahat — tarjima.","Hint — the translation.")}</p>`:"";
+function qBody(q,o,st){ // общий показ вопроса (тренажёр и тест)
+ const F=rfmt(q);let body="",ready=false;
+ const pas=q.p?`<div class="card ru pas">${fmt(q.p)}</div>`:"";
+ if(q.t==="choice"||q.t==="many"){
+  const cor=j=>q.t==="many"?q.a.includes(j):j===q.a;
+  const items=st.opt?st.opt:q.o.map((_,j)=>j);
+  body=`${pas}${ins(q.tr?"tr":q.t==="many"?"many":"choice")}<div class="q">${F(q.q)}</div><div class="opts">${items.map(j=>`<button class="opt ${o.res?(cor(j)?"ok":(o.sel.includes(j)?"bad":"")):(o.sel.includes(j)?"sel":"")}" data-a="${st.pick}" data-j="${j}">${q.pl?esc(q.o[j]):opH(q.o[j],F)}</button>`).join("")}</div>`;ready=o.sel.length>0}
+ else if(q.t==="order"){
+  body=`${ins("order")}<div class="q">${fmt(q.q)}</div>${hintHTML(q)}<div class="ans">${o.ord.map(j=>`<button class="chip" data-a="unord" data-j="${j}" ${o.res?"disabled":""}>${fmt(q.w[j])}</button>`).join("")}${q.end?`<span>${q.end}</span>`:""}</div><div class="chips">${o.pool.map(j=>`<button class="chip ${o.ord.includes(j)?"used":""}" data-a="ord" data-j="${j}" ${o.ord.includes(j)||o.res?"disabled":""}>${fmt(q.w[j])}</button>`).join("")}</div>`;ready=o.ord.length===q.w.length}
+ else if(q.t==="type"){
+  body=`${ins("type")}<div class="q">${plainF(q.q)}</div>${hintHTML(q)}<input class="txt" id="tin" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(o.val)}" ${o.res?"disabled":""} aria-label="Ответ">${o.res?"":KB()}`;ready=o.val.trim().length>0}
+ return {body,ready};
+}
+function tView(){
+ if(!T)return tMenu();
+ const n=T.list.length;
+ if(T.i>=n){const pct=Math.round(T.ok/n*100);S.done.trn=Math.max(S.done.trn||0,pct);save();
+  return `<h1>${fmt("Тренажёр")}</h1><div class="card"><div class="big">${T.ok} / ${n}</div><p>${resultMsg(pct>=80)}</p><p><button class="btn" data-a="trs">${BT("Ещё раз","Yana bir marta","Again")}</button> <button class="btn sec" data-a="trm">${BT("Темы","Mavzular","Topics")}</button> <button class="btn sec" data-go="exr">${BT("К упражнениям","Mashqlarga","To exercises")}</button></p></div>`}
+ const q=qOf(T.list[T.i]);const F=rfmt(q);
+ if(q.t==="order"&&!T.init){T.pool=shufNI(q.w.length);T.init=1}
+ const {body,ready}=qBody(q,T,{pick:"pick"});
+ let fb="";
+ if(T.res){fb=`<div class="fb ${T.res.ok?"ok":"bad"}"><b>${OKH(T.res.ok)}</b>${T.res.right&&!q.nr?`${fmt("Правильно:")} <span class="ru">${(q.t==="choice"&&q.pl)?esc(T.res.right):F(T.res.right)}</span><br>`:""}${yh(q.why,F===plainF?fmt:F)}${T.res.lat?`<br>${fmt("Вы набрали латинские буквы. Нажимайте русские буквы на экране.")}${trF("Siz lotin harflarini yozdingiz. Ekrandagi rus harflarini bosing.","You typed Latin letters. Tap the Russian letters on the screen.")}`:""}</div>`}
+ const btn=T.res?`<button class="btn" data-a="next">${T.i===n-1?BT("Результат","Natija","Result"):BT("Дальше","Keyingi","Next")}</button>`:`<button class="btn" data-a="chk" ${ready?"":"disabled"}>${BT("Проверить","Tekshirish","Check")}</button>`;
+ return `<h1>${fmt("Тренажёр")}</h1><div class="meta"><span>${fmt(`Задание ${T.i+1} из ${n}`)}</span><span>${fmt(`Верно: ${T.ok}`)}</span></div><div class="bar"><i style="width:${T.i/n*100}%"></i></div><div class="card">${body}${fb}<p>${btn} <button class="btn sec" data-a="trm">${BT("Темы","Mavzular","Topics")}</button></p></div>`;
+}
+function checkQ(q,o){
+ let ok=false,right="",lat=false;
+ if(q.t==="choice"){ok=o.sel[0]===q.a;right=q.o[q.a]}
+ else if(q.t==="many"){ok=o.sel.length===q.a.length&&q.a.every(j=>o.sel.includes(j));right=q.a.map(j=>q.o[j]).join(", ")}
+ else if(q.t==="order"){const s=o.ord.map(j=>q.pl[j]).join(q.join==null?" ":q.join);const A=[].concat(q.a);ok=A.some(a=>norm(a)===norm(s));right=A[0]+(q.end||"")}
+ else if(q.t==="type"){ok=q.a.map(norm).includes(norm2(o.val));right=q.a[0];lat=hasLat(o.val)}
+ return {ok,right:ok?"":right,lat};
+}
+function tCheck(){const q=qOf(T.list[T.i]);const r=checkQ(q,T);if(r.ok)T.ok++;T.res=r}
+
+/* ---------- упражнения ---------- */
+function parseNums(s){const set=new Set();String(s).split(/[,;\s]+/).forEach(p=>{const m=p.match(/^(\d+)(?:[–-](\d+))?$/);if(m){const a=+m[1],b=+(m[2]||m[1]);for(let i=a;i<=b&&i<500;i++)set.add(i)}});return set}
+function exr(){
+ const nums=parseNums(S.exn);const sf=S.exf||[];
+ const list=ALL.filter(e=>(!nums.size||nums.has(e.n))&&(!sf.length||sf.includes(e.st)));
+ const chips=[1,2,3,4,5].map(i=>`<button class="chip ${sf.includes(i)?"sel":""}" data-a="exf" data-s="${i}">${"★".repeat(i)}</button>`).join("");
+ const body=list.map(e=>{
+  const F=fmt;const tt=(u,en)=>trF(u,en,F);
+  const nl=s=>F(s).replace(/\\n|\n/g,"<br>");
+  return `<div class="ex"><h3>№ ${e.n} <span class="stars">${stars(e.st)}</span> <span class="tag">${esc(e.g)}</span>${e.fmt?` <span class="tag">${e.fmt==="oral"?(S.lang==="uz"?"ogʻzaki":S.lang==="en"?"spoken":"устно"):(S.lang==="uz"?"juftlikda":S.lang==="en"?"in pairs":"в паре")}</span>`:""}</h3><p>${nl(e.task)}${tt(e.tu,e.te)}</p>${e.obr?`<div class="obr">${S.lang==="ru"?"Образец":S.lang==="uz"?"Namuna":"Model"}: ${nl(e.obr)}</div>`:""}${e.items&&e.items.length?`<ol style="list-style:none;padding-left:0">${e.items.map(i=>`<li class="ru">${nl(i)}</li>`).join("")}</ol>`:""}${e.check?`<p>${fmt("Проверьте себя:")}${trF("Oʻzingizni tekshiring:","Check yourself:")}</p><ul class="check">${e.check.map((c,k)=>`<li>${F(c)}${e.cu||e.ce?tt(e.cu&&e.cu[k],e.ce&&e.ce[k]):""}</li>`).join("")}</ul>`:""}${e.fmt?`<p class="hint">${fmt("Автоматической проверки нет: сверьте с образцом и чек-листом.")}${trF("Avtomatik tekshiruv yoʻq: namuna va roʻyxat bilan solishtiring.","There is no automatic check: compare with the model and the checklist.")}</p>`:""}<details class="key"><summary>${BT("Проверить по ключу","Kalit bilan tekshirish","Check with the key")}</summary><div>${nl(e.key)}${tt(e.ku,e.ke)}</div></details></div>`}).join("");
+ return `<h1>${fmt("Упражнения в тетрадь")}</h1><p class="tr" style="display:block">${fmt(`${pl(ALL.length,"упражнение","упражнения","упражнений")}. Выполняйте письменно. Ключ — под каждым. Звёзды — сложность (★ — самое лёгкое). Задали по номеру? Впишите: 1–2, 10.`)}</p>${trF(`${ALL.length} ta mashq. Daftarga yozma bajaring. Har birining tagida kalit bor. Yulduzchalar — murakkablik (★ — eng oson). Raqam boʻyicha berilganmi? Yozing: 1–2, 10.`,`${ALL.length} exercises. Do them in writing. A key is under each one. Stars show difficulty (★ is the easiest). Given by number? Type: 1–2, 10.`)}
+ <div class="chips">${chips}</div><input class="txt" style="max-width:220px" id="exn" placeholder="№ (например 1–2, 10)" value="${esc(S.exn||"")}" aria-label="Номера упражнений">
+ <p class="tr" style="display:block">${fmt(`Показано: ${list.length}`)}</p>${body||`<div class="card">${fmt("Нет упражнений по этому фильтру.")}</div>`}`;
+}
+
+/* ---------- тест ---------- */
+let TE=buildTE(),TS=null;
+function qT(q){return qOf(q)}
+function ts0(m){m=m||(TS&&TS.mode)||"lesson";TE=m==="trki"?buildTRKI():buildTE();TS={mode:m,i:0,pts:0,res:null,sel:[],ord:[],val:"",wrong:[]}}
+function tsView(){
+ if(!TS)ts0();const n=TE.length;
+ if(TS.i>=n){const p=TS.pts/n*100;const g=p>=90?5:p>=75?4:p>=50?3:2;if(TS.mode!=="trki"){S.done.tst=Math.max(S.done.tst||0,g);save()}
+  const msg=g>=4?["Урок сдан.","Dars topshirildi.","Lesson passed."]:g===3?["Хорошо. Повторите ошибки и попробуйте ещё раз.","Yaxshi. Xatolarni takrorlang va yana urinib koʻring.","Good. Review your mistakes and try again."]:["Повторите урок и попробуйте снова.","Darsni takrorlang va yana urinib koʻring.","Repeat the lesson and try again."];
+  const wr=TS.wrong.length?`<h3>${fmt("Что повторить")}${S.lang==="ru"?"":` <span class="h3tr">· ${S.lang==="uz"?"Nimani takrorlash kerak":"What to review"}</span>`}</h3><ul>${TS.wrong.slice(0,8).map(q=>`<li>${yh(qT(q).why)}</li>`).join("")}</ul>`:"";
+  return `<h1>${fmt("Тест")}</h1><div class="card"><div class="big">${g}</div><p>${fmt(`Верно ${TS.pts} из ${n} (${Math.round(p)} %).`)}${trF(`Toʻgʻri: ${TS.pts} / ${n} (${Math.round(p)} %).`,`Correct: ${TS.pts} of ${n} (${Math.round(p)} %).`)}</p><p>${fmt(msg[0])}${trF(msg[1],msg[2])}</p>${wr}<p><button class="btn" data-a="tsr">${BT("Ещё раз","Yana bir marta","Again")}</button> <button class="btn sec" data-go="teor">${BT("К теории","Nazariyaga","To the theory")}</button></p></div>`}
+ const q=qT(TE[TS.i]);const F=rfmt(q);
+ const sw=`<p class="mode"><button class="btn ${TS.mode==="trki"?"sec":""}" data-a="tmode" data-m="lesson">${BT("Тест урока","Dars testi","Lesson test")}</button> <button class="btn ${TS.mode==="trki"?"":"sec"}" data-a="tmode" data-m="trki">${BT("Формат ТРКИ","TRKI formati","TRKI format")}</button></p>`;
+ const trkiNote=TS.mode==="trki"?`<p class="hint">${fmt("ТРКИ — Тест по русскому языку как иностранному. Сначала прочитайте текст, потом отвечайте на вопросы.")}${trF("TRKI — «Chet til sifatida rus tili testi». Avval matnni oʻqing, keyin savollarga javob bering.","TRKI is the Test of Russian as a Foreign Language. Read the text first, then answer the questions.")}</p>`:"";
+ if(q.t==="order"&&!TS.init){TS.pool=shufNI(q.w.length);TS.init=1}
+ const {body,ready}=qBody(q,TS,{pick:"tpick"});
+ const fb=TS.res?`<div class="fb ${TS.res.ok?"ok":"bad"}"><b>${OKH(TS.res.ok)}</b>${TS.res.right&&q.t==="type"?`${fmt("Правильно:")} <span class="ru">${F(TS.res.right)}</span><br>`:""}${yh(q.why,F===plainF?fmt:F)}${TS.res.lat?`<br>${fmt("Вы набрали латинские буквы. Нажимайте русские буквы на экране.")}${trF("Siz lotin harflarini yozdingiz. Ekrandagi rus harflarini bosing.","You typed Latin letters. Tap the Russian letters on the screen.")}`:""}</div>`:"";
+ const btn=TS.res?`<button class="btn" data-a="tnext">${TS.i===n-1?BT("Результат","Natija","Result"):BT("Дальше","Keyingi","Next")}</button>`:`<button class="btn" data-a="tchk" ${ready?"":"disabled"}>${BT("Ответить","Javob berish","Answer")}</button>`;
+ return `<h1>${fmt("Тест")}</h1>${sw}${trkiNote}<div class="meta"><span>${fmt(`Вопрос ${TS.i+1} из ${n}`)}</span><span>${TS.mode==="trki"?fmt("формат ТРКИ · без подсказок до ответа"):fmt("без подсказок до ответа")}</span></div><div class="bar"><i style="width:${TS.i/n*100}%"></i></div><div class="card">${body}${fb}<p>${btn}</p></div>`;
+}
+function tsCheck(){const q=qT(TE[TS.i]);const r=checkQ(q,TS);if(r.ok)TS.pts++;else TS.wrong.push(TE[TS.i]);TS.res=r}
+
+/* ---------- отрисовка и события ---------- */
+function render(keepFocus){
+ drawTabs();
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===S.lang)));
+ const cr=$("#crumb");if(cr)cr.innerHTML=`Модуль A1-0 «Алфавит и звуки» · урок 1 из 8${S.lang==="ru"?"":` · ${S.lang==="uz"?"A1-0 «Alifbo va tovushlar» moduli · 1-dars, 8 tadan":"Module A1-0 «Alphabet and sounds» · lesson 1 of 8"}`}`;
+ const ft=$("#foot");if(ft)ft.innerHTML=`Пробная версия. Иллюстраций и звука пока нет. Автор — Александр Ким. <a href="../">Пробный урок A1-1.1</a>${S.lang==="ru"?"":` ${S.lang==="uz"?"Sinov nusxasi. Rasmlar va ovoz hozircha yoʻq. Sinov darsi A1-1.1.":"Trial version. No pictures or sound yet. Trial lesson A1-1.1."}`}`;
+ const v={teor,voc,trn:tView,exr,tst:tsView}[S.tab];
+ $("#app").innerHTML=v();
+ const inp=keepFocus&&($("#vfind")||$("#exn"));if(inp){inp.focus();const l=inp.value.length;try{inp.setSelectionRange(l,l)}catch(e){}}
+}
+function go(t){S.tab=t;save();history.replaceState(null,"","#"+t);render();window.scrollTo(0,0)}
+function keyIn(a,k){const o=S.tab==="trn"?T:TS;if(!o||o.res)return;o.val=a==="bks"?o.val.slice(0,-1):o.val+k;const inp=$("#tin");if(inp)inp.value=o.val;const bt=document.querySelector('[data-a="chk"],[data-a="tchk"]');if(bt)bt.disabled=!o.val.trim()}
+document.addEventListener("click",e=>{
+ const lb=e.target.closest(".lang button");if(lb){S.lang=lb.dataset.l;save();render();return}
+ const tb=e.target.closest("#tabs button");if(tb){go(tb.dataset.t);return}
+ const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+ const b=e.target.closest("[data-a]");if(!b||b.tagName==="INPUT")return;
+ const a=b.dataset.a,j=+b.dataset.j;
+ if(a==="key"||a==="bks"){keyIn(a,b.dataset.k);return}
+ if(S.tab==="voc"){
+  if(a==="vstart"){vStart()}else if(a==="vexit"){V.q=null}else if(a==="vflip"){V.flip=true}
+  else if(a==="vyes"){vAnswer(true)}else if(a==="vno"){vAnswer(false)}
+  else if(a==="vdir"){V.dir=V.dir==="ru"?"tr":"ru"}
+  else if(a==="vopen"){V.open=V.open===b.dataset.w?null:b.dataset.w}
+  render(false);
+ }else if(S.tab==="exr"){
+  if(a==="exf"){const s=+b.dataset.s;S.exf=(S.exf||[]).includes(s)?S.exf.filter(x=>x!==s):[...(S.exf||[]),s];save();render(false)}
+ }else if(S.tab==="trn"){
+  if(a==="tmode"){tStart(b.dataset.m)}
+  else if(a==="trs"){tStart(T.m)}
+  else if(a==="trm"){T=null}
+  else if(a==="pick"&&!T.res){T.sel=[j]}
+  else if(a==="ord"&&!T.res){T.ord.push(j)}
+  else if(a==="unord"&&!T.res){T.ord=T.ord.filter(x=>x!==j)}
+  else if(a==="chk"){tCheck()}
+  else if(a==="next"){T.i++;T.res=null;T.sel=[];T.ord=[];T.val="";T.init=0}
+  render(false);
+ }else if(S.tab==="tst"){
+  if(a==="tsr"){ts0()}
+  else if(a==="tmode"){ts0(b.dataset.m)}
+  else if(a==="tpick"&&!TS.res){const q=qT(TE[TS.i]);if(q.t==="many")TS.sel=TS.sel.includes(j)?TS.sel.filter(x=>x!==j):[...TS.sel,j];else TS.sel=[j]}
+  else if(a==="ord"&&!TS.res){TS.ord.push(j)}
+  else if(a==="unord"&&!TS.res){TS.ord=TS.ord.filter(x=>x!==j)}
+  else if(a==="tchk"){tsCheck()}
+  else if(a==="tnext"){TS.i++;TS.res=null;TS.sel=[];TS.ord=[];TS.val="";TS.init=0}
+  render(false);
+ }
+});
+document.addEventListener("input",e=>{
+ const id=e.target.id;
+ if(id==="vfind"){V.find=e.target.value;render(true);return}
+ if(id==="exn"){S.exn=e.target.value;save();render(true);return}
+ if(id!=="tin")return;
+ if(S.tab==="trn"){T.val=e.target.value}else if(S.tab==="tst"){TS.val=e.target.value}
+ const bt=document.querySelector('[data-a="chk"],[data-a="tchk"]');if(bt)bt.disabled=!e.target.value.trim();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&e.target.id==="tin"){const bt=document.querySelector('[data-a="chk"]:not([disabled]),[data-a="tchk"]:not([disabled])');if(bt)bt.click()}
+});
+const h=location.hash.slice(1);if(["teor","voc","trn","exr","tst"].includes(h))S.tab=h;
+window.__rki={buildTR,buildTE,buildTRKI,qOf,checkQ,WORDS,PH,mkRng,ALL,get TR_ALL(){return TR_ALL}};
+render();
+})();
+</script>
+</body>
+</html>

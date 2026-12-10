@@ -13,11 +13,10 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  # сборка и выкладка — две задачи: выкладка начинается, когда файл сайта (github-pages) уже виден GitHub;
+  # в одной задаче deploy-pages иногда не находил только что загруженный файл («No artifacts named github-pages»)
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,6 +43,7 @@ jobs:
           name: kniga-dlya-deixis-s-otvetami
           if-no-files-found: ignore
           path: dist/deixis/book-teacher.deixis-book.json.gz
+          retention-days: 14   # хранить 2 недели, а не 90 дней: копии от каждого слияния переполняли хранилище Actions
       # печатная книга (PDF и FB2): теория → упражнения → тесты → глоссарий и словарь; на сайт в download/; сбой не мешает выкладке сайта
       - name: Печатная книга (PDF, FB2)
         continue-on-error: true
@@ -66,9 +66,17 @@ jobs:
         with:
           name: uchebnik-dlya-uchitelya
           path: dist/teacher.html
+          retention-days: 14   # хранить 2 недели, а не 90 дней: копии от каждого слияния переполняли хранилище Actions
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

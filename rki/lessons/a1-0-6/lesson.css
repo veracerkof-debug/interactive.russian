@@ -1,0 +1,11 @@
+/* стили, нужные только уроку A1-0.6 (слоги с ударным слогом, таблицы чтения) */
+.sv{display:inline-flex;align-items:baseline;gap:3px;font-family:var(--serif)}
+.sv i{font-style:normal;font-size:17px;font-weight:400;color:var(--l2)}
+.sv b{font-size:26px;font-weight:700;color:var(--ink)}
+.wt th.wh{width:34%;text-align:left;vertical-align:top;font-weight:600;font-size:14px;padding:8px 8px 8px 0}
+.wt td{padding:6px 0}
+.wv{display:inline-block;margin:0 14px 6px 0;vertical-align:top}
+.lt td.bl{font:700 26px/1 var(--serif);white-space:nowrap}
+.wr td.la{font:600 14px/1.2 var(--serif);white-space:nowrap}
+.wr td.ru,.lt td.ru{font-family:var(--serif);font-size:17px}
+.wr th,.lt th{font-size:13px;text-align:left}

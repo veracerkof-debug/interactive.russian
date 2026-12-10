@@ -128,7 +128,7 @@ LESSON.th={
  // мини-глоссарий: слова, которые встречаются в заданиях (русский метаязык)
  gloss:[
   ["буква","harf","letter"],["слог","boʻgʻin","syllable"],["слово","soʻz","word"],["предложение","gap","sentence"],
-  ["имя","ism","name"],["мальчик / девочка","oʻgʻil bola / qiz bola","boy / girl"],["вывеска","peshtaxta (vyveska)","sign (over a shop)"],["меню","menyu","menu"],
+  ["имя","ism","name"],["мальчик / девочка","oʻgʻil bola / qiz bola","boy / girl"],["вывеска","peshlavha (vyveska)","sign (over a shop)"],["меню","menyu","menu"],
   ["ряд","qator","row"],["реплика","replika (dialogdagi gap)","line (of a dialogue)"],["рамка","ramka","frame"],["ключ","kalit (javoblar)","key (answers)"],
   ["образец","namuna","model"],["прописная буква","bosh (katta) harf","capital letter"],["строчная буква","kichik harf","small letter"],["ударение","urgʻu","stress"],
   ["выберите","tanlang","choose"],["вставьте","qoʻying","put in"],["составьте","tuzing","make"],["найдите","toping","find"],

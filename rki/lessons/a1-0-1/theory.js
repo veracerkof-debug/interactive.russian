@@ -20,7 +20,7 @@ function teor(){
  const mother=lang==="ru"?"":`<div class="note"><b>${esc(nat(TH.titles.mother.uz,TH.titles.mother.en))}.</b>${(lang==="uz"?TH.mother.uz:TH.mother.en).map(t=>`<p>${esc(t).replace(/´/g,"́")}</p>`).join("")}</div>`;
  const gloss=lang==="ru"?"":`<div class="card tw"><table class="gl"><tr><th>Русский</th><th>${lang==="uz"?"Oʻzbekcha":"English"}</th></tr>${TH.gloss.map(g=>`<tr><td class="ru">${fmt(g[0])}</td><td>${esc(lang==="uz"?g[1]:g[2])}</td></tr>`).join("")}</table></div>`;
  const goalRu=`Прочитать шесть русских букв А, Е, К, М, О, Т; читать слоги и ${pl(nW,"слово","слова","слов")} из этих букв; писать эти буквы прописными и строчными; читать вывески и имена на бейджах.`;
- const goalUz=`Oltita rus harfini oʻqish: А, Е, К, М, О, Т; shu harflardan iborat boʻgʻinlar va ${nW} ta soʻzni oʻqish; bu harflarni bosh va kichik shaklda yozish; peshtaxtalar va nishonlardagi ismlarni oʻqish.`;
+ const goalUz=`Oltita rus harfini oʻqish: А, Е, К, М, О, Т; shu harflardan iborat boʻgʻinlar va ${nW} ta soʻzni oʻqish; bu harflarni bosh va kichik shaklda yozish; peshlavhalar va nishonlardagi ismlarni oʻqish.`;
  const goalEn=`To read six Russian letters А, Е, К, М, О, Т; to read syllables and ${nW} words made of these letters; to write these letters in capital and small forms; to read signs and names on badges.`;
  const nR=ALL.filter(e=>e.req).length,mR=ALL.filter(e=>e.req).reduce((a,e)=>a+e.min,0);
  return `<h1>${esc(nat("Tanish harflar","Familiar letters","Знакомые буквы"))}</h1>
@@ -45,7 +45,7 @@ ${T3ti("words")}
 ${T3ti("read")}${TH.read.map(T3p).join("")}
 ${T3ti("sit")}
 <div class="card"><h3 style="margin-top:0">${MT("В классе","Sinfda","In the class")}</h3><p>${MT("На бейджах написаны имена.","Nishonlarda ismlar yozilgan.","Names are written on the badges.")}</p><p><span class="badge">ТОМ</span> <span class="badge">ТОМА</span></p>${img("bejdzhi")}<p>${MT("Том — имя мальчика, Тома — имя девочки. Слова для урока: тема, том (книга), атом, ток.","Том — oʻgʻil bolaning ismi, Тома — qiz bolaning ismi. Dars soʻzlari: тема (mavzu), том (kitob jildi), атом, ток.","Том is a boy, Тома is a girl. Words for a lesson: тема (topic), том (a volume of a book), атом, ток.")}</p></div>
-<div class="card"><h3 style="margin-top:0">${MT("На улице","Koʻchada","In the street")}</h3><p>${MT("На улице вывески пишут заглавными буквами:","Koʻchada peshtaxtalar bosh harflar bilan yoziladi:","In the street signs are written in capital letters:")}</p>${signs(SIGNS)}${img("vyveski")}</div>
+<div class="card"><h3 style="margin-top:0">${MT("На улице","Koʻchada","In the street")}</h3><p>${MT("На улице вывески пишут заглавными буквами:","Koʻchada peshlavhalar bosh harflar bilan yoziladi:","In the street signs are written in capital letters:")}</p>${signs(SIGNS)}${img("vyveski")}</div>
 <div class="card"><h3 style="margin-top:0">${MT("В кафе","Kafeda","In the café")}</h3><p>${MT("В меню слова тоже заглавными:","Menyuda soʻzlar ham bosh harflar bilan:","On the menu the words are in capital letters too:")}</p>${menu}${img("kafe")}</div>
 ${T3ti("phr")}${phr}
 <div class="card"><h3 style="margin-top:0">${esc(nat(TEXTT[0],TEXTT[1],TEXT.t))}</h3>${TEXT.s.map((x,i)=>`<p><span class="ru">${fmt(x)}</span>${trF(TEXT.u[i],TEXT.e[i])}</p>`).join("")}</div>

@@ -1,0 +1,26 @@
+/* стили, нужные только уроку A1-0.1 (буквы, слоги, вывески, бейджи, меню) */
+.gl{width:100%;font-size:14px}
+.wg em{font-size:12px;color:var(--l2);font-style:normal}
+.lt td.bl{font:700 30px/1 var(--serif);white-space:nowrap}
+.lt td.nm{font:italic 17px var(--serif);white-space:nowrap}
+.syt td{font:700 24px/1.2 var(--serif);text-align:center;padding:6px 4px}
+.syt td i{display:block;font:italic 400 12px var(--serif);color:var(--l2)}
+.signs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.sg{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.sign{display:inline-block;border:2px solid var(--tint);border-radius:6px;padding:6px 14px;font:700 22px/1.1 var(--serif);letter-spacing:.08em;background:var(--cell);max-width:100%;overflow-wrap:anywhere}
+.badge{display:inline-block;border:2px solid var(--ink);border-radius:12px;padding:8px 18px;font:700 22px/1.1 var(--serif);letter-spacing:.04em;background:var(--cell)}
+.menu{background:var(--fill);border-radius:12px;padding:10px 14px}
+.menu p{margin:4px 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.menu b{font:700 20px var(--serif);letter-spacing:.06em}
+.cs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cs span{font:700 26px/1 var(--serif);border:1px solid var(--sep);border-radius:10px;padding:8px 12px;background:var(--cell)}
+.cs small{font:italic 12px var(--serif);color:var(--l2);margin-left:4px}
+.dbl{width:100%;font-size:14px}
+.dbl td.bl{font:700 26px/1 var(--serif);white-space:nowrap}
+.dbl td.ex{font:700 18px/1.2 var(--serif)}
+.dbl td i{display:block;font:italic 400 12px var(--serif);color:var(--l2)}
+.sy2{width:100%}
+.sy2 td{font:700 24px/1.2 var(--serif);text-align:center;padding:6px 4px}
+.sy2 td i{display:block;font:italic 400 12px var(--serif);color:var(--l2)}
+.sy2 td.ar{font:400 18px var(--serif);color:var(--l2)}
+.sch{font:700 22px/1.3 var(--serif);text-align:center;margin:8px 0}

@@ -5,7 +5,7 @@ const DLG=L.dlg,SIT=L.sit,TEXT=L.text,DLGT=L.dlgT,SITT=L.sitT,MODELS=L.models;
 const ru=S.lang==="ru";
 const P=(a,b,c)=>`<p>${MT(a,b,c)}</p>`;
 // таблица: head — [ru,uz,en] столбцов; rows — [ячейка, …], ячейка — строка (русский материал) или [uz,en] (метаязык)
-const TBL=(head,rows)=>`<div class="card tw"><table>${head?`<tr>${head.map(h=>`<th>${BT(h[0],h[1],h[2])}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(c=>typeof c==="string"?`<td class="ru">${fmt(c)}</td>`:`<td>${ru?"":esc(nat(c[0],c[1],""))}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const TBL=(head,rows)=>`<div class="card tw"><table>${head?`<tr>${head.map(h=>`<th>${BT(h[0],h[1],h[2])}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(c=>typeof c==="string"?`<td class="ru">${fmt(c)}</td>`:`<td>${ru?esc(c[2]||""):esc(nat(c[0],c[1],""))}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const EXL=(lines)=>`<div class="card">${lines.map(r=>`<p><span class="ru">${fmt(r[0])}</span>${trF(r[1],r[2])}</p>`).join("")}</div>`;
 const NOTE=(title,body)=>`<div class="note"><b>${title}.</b> ${body}</div>`;
 const nW=WORDS.length,nC=WORDS.filter(isCore).length;
@@ -61,13 +61,13 @@ ${HD("h3","","Вопрос про возраст","Yosh haqida savol","A questio
 ${TBL([["Вопрос","Savol","Question"],["Ответ","Javob","Answer"]],[["Сколько тебе лет?","Мне 19 лет."],["Сколько ему лет?","Ему 48 лет."],["Сколько ей лет?","Ей 45 лет."]])}
 ${HD("h3","","4. Рассказ о семье","4. Oila haqida hikoya","4. A story about the family")}
 ${P("Схема из пяти шагов. Шаги 3–5 повторяются для каждого человека.","Besh qadamli sxema. 3–5-qadamlar har bir odam uchun takrorlanadi.","A scheme of five steps. Steps 3–5 are repeated for each person.")}
-${TBL([["Шаг","Qadam","Step"],["Что сказать","Nima deymiz","What to say"],["Образец","Namuna","Model"]],[["1",["Oila: «Это моя семья.»","The family: «Это моя семья.»"],"Это моя семья."],["2",["Kim: «Это мой / моя …»","Who: «Это мой / моя …»"],"Это мой папа."],["3",["Yosh: «Ему / Ей … лет»","Age: «Ему / Ей … лет»"],"Ему 45 лет."],["4",["Kasb: «Он / Она …»","Profession: «Он / Она …»"],"Он врач."],["5",["Qayerda yoki nima qiladi","Where or what he does"],"Он работает в больнице."]])}
+${TBL([["Шаг","Qadam","Step"],["Что сказать","Nima deymiz","What to say"],["Образец","Namuna","Model"]],[["1",["Oila: «Это моя семья.»","The family: «Это моя семья.»","Семья: «Это моя семья.»"],"Это моя семья."],["2",["Kim: «Это мой / моя …»","Who: «Это мой / моя …»","Кто: «Это мой / моя …»"],"Это мой папа."],["3",["Yosh: «Ему / Ей … лет»","Age: «Ему / Ей … лет»","Возраст: «Ему / Ей … лет»"],"Ему 45 лет."],["4",["Kasb: «Он / Она …»","Profession: «Он / Она …»","Профессия: «Он / Она …»"],"Он врач."],["5",["Qayerda yoki nima qiladi","Where or what he does","Где или что делает"],"Он работает в больнице."]])}
 ${HD("h3","","Образцы","Namunalar","Models")}
 <div class="card">${MODELS.map(m=>`<p><span class="ru">${fmt(m.ru)}</span>${trF(m.uz,m.en)}</p>`).join("")}</div>
 ${HD("h3","","Пишем правильно","Toʻgʻri yozamiz","Writing correctly")}
 <ul class="check">
 <li>${MT("Имя и первое слово предложения — с заглавной буквы: Анна, Это моя семья. В конце — точка или «?».","Ism va gapning birinchi soʻzi bosh harf bilan yoziladi: Анна, Это моя семья. Oxirida — nuqta yoki «?».","A name and the first word of a sentence start with a capital letter: Анна, Это моя семья. At the end — a full stop or «?».")}</li>
-<li>${MT("Между двумя существительными вместо «is / are» ставим тире: Эта девочка — моя сестра. После «Это» тире не нужно: Это моя сестра.","Ikki ot orasiga «is / are» oʻrniga tire qoʻyamiz: Эта девочка — моя сестра. «Это» dan keyin tire kerak emas: Это моя сестра.","Between two nouns, instead of «is / are» we put a dash: Эта девочка — моя сестра. After «Это» a dash is not needed: Это моя сестра.")}</li>
+<li>${MT("Между двумя существительными вместо «is / are» ставим тире: Эта девочка — моя сестра. После «Это» тире не нужно: Это моя сестра.","Rus tilida ikki ot orasida bogʻlovchi feʼl yoʻq, oʻrniga tire qoʻyamiz: Эта девочка — моя сестра. «Это» dan keyin tire kerak emas: Это моя сестра.","Between two nouns, instead of «is / are» we put a dash: Эта девочка — моя сестра. After «Это» a dash is not needed: Это моя сестра.")}</li>
 <li>${MT("«Ему» и «ей» стоят в начале предложения с заглавной: Ему 12 лет. Но в вопросе — с маленькой: Сколько ему лет?","«Ему» va «ей» gap boshida bosh harf bilan yoziladi: Ему 12 лет. Savolda esa kichik harf bilan: Сколько ему лет?","«Ему» and «ей» at the start of a sentence have a capital letter: Ему 12 лет. But in a question — a small one: Сколько ему лет?")}</li></ul>
 ${compare}
 ${HD("h2","part","Часть 3. Расскажи о своей семье","3-qism. Oʻz oilangiz haqida gapirib bering","Part 3. Tell about your family")}

@@ -7,7 +7,7 @@ LESSON.vocab.words=[
  ["тетра'дь","daftar","notebook",1,0],["кни'га","kitob","book",1,0],["ру'чка","ruchka","pen",1,0],["су'мка","sumka","bag",1,0],["уро'к","dars","lesson",1,0],
  ["учи'тель","oʻqituvchi","teacher",0,0],["студе'нт","yigit talaba","student (male)",0,0],["студе'нтка","qiz talaba","student (female)",0,0],
  // 1 В семье
- ["ма'ма","ona","mum",0,1],["па'па","ota","dad",0,1],["брат","aka / uka","brother",0,1],["се'стра","opa / singil","sister",0,1],
+ ["ма'ма","ona","mum",0,1],["па'па","ota","dad",0,1],["брат","aka / uka","brother",0,1],["сестра'","opa / singil","sister",0,1],
  ["ба'бушка","buvi","grandmother",0,1],["де'душка","bobo","grandfather",0,1],["ребёнок","bola","child",0,1],["семья'","oila","family",1,1],
  // 2 Дома
  ["дом","uy","house",1,2],["ко'мната","xona","room",1,2],["окно'","deraza","window",1,2],["дверь","eshik","door",1,2],

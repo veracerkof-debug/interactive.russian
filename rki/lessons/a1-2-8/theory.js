@@ -86,7 +86,7 @@ ${HD("h3","","Образцы","Namunalar","Models")}
 ${HD("h3","","Как готовиться","Qanday tayyorlanish kerak","How to prepare")}
 <ol>
 <li>${MT("Прочитайте образец вслух два раза.","Namunani ikki marta ovoz chiqarib oʻqing.","Read a model aloud twice.")}</li>
-<li>${MT("Замените слова своими: имя, дела утром, днём и вечером, хобби.","Soʻzlarni oʻzinikiga almashtiring: ism, ertalab, kunduzi va kechqurun ishlar, xobbi.","Replace the words with your own: name, what you do in the morning, afternoon and evening, your hobby.")}</li>
+<li>${MT("Замените слова своими: «Меня зовут …», утром, днём и вечером, хобби.","Soʻzlarni oʻzinikiga almashtiring: ism, ertalab, kunduzi va kechqurun ishlar, xobbi.","Replace the words with your own: name, what you do in the morning, afternoon and evening, your hobby.")}</li>
 <li>${MT("Напишите три-пять предложений (упражнение 22, потом 24). Проверьте по списку: заглавные буквы, точки, «и», формы глаголов.","Uch-besh gap yozing (22-mashq, keyin 24-mashq). Roʻyxat boʻyicha tekshiring: bosh harflar, nuqtalar, «и», feʼl shakllari.","Write three to five sentences (exercise 22, then 24). Check by the list: capital letters, full stops, «и», verb forms.")}</li>
 <li>${MT("Скажите вслух без текста (упражнение 27) и расскажите партнёру (упражнения 26, 28, 29).","Matnsiz ovoz chiqarib ayting (27-mashq) va sherigingizga gapirib bering (26, 28, 29-mashqlar).","Say it aloud without the text (exercise 27) and tell your partner (exercises 26, 28, 29).")}</li></ol>
 ${HD("h2","part","Часть 4. Проверьте себя","4-qism. Oʻzingizni tekshiring","Part 4. Check yourself")}

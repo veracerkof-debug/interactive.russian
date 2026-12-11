@@ -5,7 +5,7 @@ RKI.gen(function(E){
 const {P,Y,I,ac,shuffle,sample,rnd,WORDS,findW,idxW,tl}=E;
 /* ---------- данные ---------- */
 const NAMES={m:["Ахмад","Алишер"],f:["Анна","Нодира","Мария"]};
-const okTr=(v,w)=>!((["в","на"].includes(v[0]))&&(["в","на"].includes(w[0])));
+const VN=["в","на"];const okTr=(v,w)=>!((VN.includes(v[0])&&(VN.includes(w[0])||w[0]==="где"))||(VN.includes(w[0])&&v[0]==="где"));
 const ALLN=NAMES.m.concat(NAMES.f);
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // глаголы: формы я, ты, он/она, мы, вы, они; uz/en — подсказка (перевод инфинитива)

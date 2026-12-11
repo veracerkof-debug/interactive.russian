@@ -1,0 +1,9 @@
+/* стили, нужные только уроку A1-1.2 (таблицы «он / она / оно») */
+.gt td.bl{font:700 22px/1.1 var(--serif);white-space:nowrap;vertical-align:top;color:var(--tint-text)}
+.gt td.ex{font:600 17px/1.35 var(--serif);overflow-wrap:anywhere}
+.gt td.ex i{display:block;font:italic 400 12px var(--serif);color:var(--l2)}
+.gt th{font:600 12px var(--sans,system-ui);color:var(--l2);text-align:left;padding:4px 6px}
+.gt td{padding:6px;border-top:1px solid var(--sep)}
+.gg{margin:10px 0 2px;font:700 20px var(--serif);color:var(--tint-text)}
+.cs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cs span{font:700 24px/1 var(--serif);border:1px solid var(--sep);border-radius:10px;padding:8px 12px;background:var(--cell)}

@@ -2,7 +2,8 @@
 window.RKI_COURSE={
  modules:{
   "A1-0":{ru:"Алфавит и звуки",uz:"Alifbo va tovushlar",en:"Alphabet and sounds"},
-  "A1-1":{ru:"Первые слова",uz:"Birinchi soʻzlar",en:"First words"}
+  "A1-1":{ru:"Первые слова",uz:"Birinchi soʻzlar",en:"First words"},
+  "A1-2":{ru:"Действие",uz:"Harakat",en:"Action"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -34,6 +35,16 @@ window.RKI_COURSE={
   {id:"a1-1-4",n:"A1-1.4",module:"A1-1",title:{ru:"Откуда вы? Страны и национальности",uz:"Siz qayerdansiz? Mamlakatlar va millatlar",en:"Where are you from? Countries and nationalities"},
    sub:{ru:"«Я из …», национальности",uz:"«Я из …», millatlar",en:"«Я из …», nationalities"}},
   {id:"a1-1-5",n:"A1-1.5",module:"A1-1",title:{ru:"Профессии. Расскажи о себе",uz:"Kasblar. Oʻzingiz haqingizda gapirib bering",en:"Professions. Tell about yourself"},
-   sub:{ru:"«Я работаю», «Я учусь», итог модуля",uz:"«Я работаю», «Я учусь», modul yakuni",en:"«Я работаю», «Я учусь», module review"}}
+   sub:{ru:"«Я работаю», «Я учусь», итог модуля",uz:"«Я работаю», «Я учусь», modul yakuni",en:"«Я работаю», «Я учусь», module review"}},
+  {id:"a1-2-1",n:"A1-2.1",module:"A1-2",title:{ru:"Инфинитив. Говорить по-русски",uz:"Infinitiv. Ruscha gapirish",en:"The infinitive. Speaking Russian"},
+   sub:{ru:"Что делать? «Я говорю по-…»",uz:"Nima qilmoq? «Я говорю по-…»",en:"What to do? «Я говорю по-…»"}},
+  {id:"a1-2-2",n:"A1-2.2",module:"A1-2",title:{ru:"I спряжение: «Я читаю», «Они читают»",uz:"I tuslanish: «Я читаю», «Они читают»",en:"First conjugation: «Я читаю», «Они читают»"},
+   sub:{ru:"читать, работать, знать…",uz:"читать, работать, знать…",en:"читать, работать, знать…"}},
+  {id:"a1-2-3",n:"A1-2.3",module:"A1-2",title:{ru:"II группа глаголов: говорить, учить, смотреть",uz:"Feʼllar: II guruh (говорить, учить, смотреть)",en:"Verbs: group II (говорить, учить, смотреть)"},
+   sub:{ru:"я говорю, ты говоришь, они говорят",uz:"я говорю, ты говоришь, они говорят",en:"я говорю, ты говоришь, они говорят"}},
+  {id:"a1-2-4",n:"A1-2.4",module:"A1-2",title:{ru:"Любить, хотеть, мочь + инфинитив",uz:"Любить, хотеть, мочь + infinitiv",en:"Любить, хотеть, мочь + the infinitive"},
+   sub:{ru:"Я люблю / хочу / могу + инфинитив",uz:"Я люблю / хочу / могу + infinitiv",en:"Я люблю / хочу / могу + infinitive"}},
+  {id:"a1-2-5",n:"A1-2.5",module:"A1-2",title:{ru:"Глаголы на -овать / -евать. Хобби",uz:"-овать / -евать feʼllari. Xobbi",en:"Verbs in -овать / -евать. Hobbies"},
+   sub:{ru:"Что ты любишь делать?",uz:"Что ты любишь делать?",en:"Что ты любишь делать?"}}
  ]
 };

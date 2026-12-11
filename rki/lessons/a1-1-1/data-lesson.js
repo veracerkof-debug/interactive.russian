@@ -15,7 +15,7 @@ LESSON.dlg=[
   ["— ","Это студе'нт Ахма'д.","Bu yigit talaba Ahmad.","This is Ahmad, a male student."]]},
  {t:"Диалог 3. Это мама? Это машина?",l:[
   ["— ","Это ма'ма?","Bu onami?","Is this mum?"],
-  ["— ","Нет, это не ма'ма. Это се'стра.","Yoʻq, bu ona emas. Bu opa yoki singil.","No, this is not mum. This is a sister."],
+  ["— ","Нет, это не ма'ма. Это сестра'.","Yoʻq, bu ona emas. Bu opa yoki singil.","No, this is not mum. This is a sister."],
   ["— ","А это что? Это маши'на?","Bu esa nima? Bu mashinami?","And what is this? Is this a car?"],
   ["— ","Нет, это не маши'на. Это телефо'н.","Yoʻq, bu mashina emas. Bu telefon.","No, this is not a car. This is a phone."]]}
 ];

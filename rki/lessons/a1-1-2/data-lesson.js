@@ -142,7 +142,7 @@ LESSON.th={
  },
  // слова из заданий: [ru (' — ударение), uz, en] — слова из уроков A1-0 и A1-1.1, нужные в упражнениях
  gloss:[
-  ["брат","aka / uka","brother"],["се'стра","opa / singil","sister"],["друг","doʻst (yigit)","friend (male)"],["подру'га","dugona","friend (female)"],
+  ["брат","aka / uka","brother"],["сестра'","opa / singil","sister"],["друг","doʻst (yigit)","friend (male)"],["подру'га","dugona","friend (female)"],
   ["де'душка","bobo","grandfather"],["ба'бушка","buvi","grandmother"],["день","kun","day"],["мать","ona","mother"],["дочь","qiz (farzand)","daughter"],["соль","tuz","salt"],
   ["учи'тель","oʻqituvchi","teacher"],["метро'","metro","metro"],["семья'","oila","family"],["где","qayerda","where"],["вот","mana","here is"],["здесь","boʻsha yerda","here"],["там","oʻsha yerda","there"],
   ["А'нна, Ахма'д, Мари'я, Али'шер","ismlar","names"]

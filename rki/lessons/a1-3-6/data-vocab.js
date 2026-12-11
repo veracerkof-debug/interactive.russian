@@ -5,7 +5,7 @@ LESSON.vocab=LESSON.vocab||{};
 LESSON.vocab.sits=["Семья: новое — отец","Повторение: возраст","Повторение: мой, твой, этот"];
 LESSON.vocab.words=[
  // 0 Семья
- ["роди'тели","ota-onalar","parents",0,0],
+ ["роди'тели","ota-ona","parents",0,0],
  ["оте'ц","ota","father",0,0],
  ["муж","er","husband",0,0],
  ["жена'","xotin","wife",0,0],

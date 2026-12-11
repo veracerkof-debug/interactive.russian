@@ -1,6 +1,6 @@
 // Данные урока A1-4.5: диалоги, ситуации, текст, таблицы «Какой? В каком?», модели. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Правила: ' после гласной — знак ударения. Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
-// Граница знаний: слова A1-0 … A1-4.3 и слова этого урока. Формы «где?» — готовые модели (падежной теории нет); прилагательные вводятся здесь.
+// Граница знаний: слова A1-0 … A1-4.3 и слова этого урока. Формы «где?» — готовые модели (падежной теории нет); прилагательные 4.4 повторяются, семь новых вводятся здесь.
 LESSON.dlg=[
  {
   "t": "Диало'г 1. Где ты живёшь?",
@@ -25,9 +25,9 @@ LESSON.dlg=[
    ],
    [
     "— ",
-    "В но'вом райо'не. Я живу' в большо'м до'ме.",
-    "Yangi tumanda. Men katta uyda yashayman.",
-    "In a new district. I live in a big house."
+    "В но'вом райо'не. Он зелёный и ти'хий. Я живу' в большо'м до'ме.",
+    "Yangi tumanda. U yashil va tinch. Men katta uyda yashayman.",
+    "In a new district. It is green and quiet. I live in a big house."
    ],
    [
     "— ",
@@ -72,9 +72,9 @@ LESSON.dlg=[
    ],
    [
     "— ",
-    "В краси'вом кафе' на ти'хой у'лице. Здесь о'чень хорошо'!",
-    "Chiroyli kafeda, tinch koʻchada. Bu yerda juda yaxshi!",
-    "In a beautiful café on a quiet street. It is very nice here!"
+    "В совреме'нном кафе' на ти'хой у'лице. Здесь о'чень хорошо'!",
+    "Zamonaviy kafeda, tinch koʻchada. Bu yerda juda yaxshi!",
+    "In a modern café on a quiet street. It is very nice here!"
    ]
   ]
  },
@@ -160,9 +160,9 @@ LESSON.sit=[
     "Mum is in a new pharmacy. Dad is in a big shop."
    ],
    [
-    "Ноди'ра в краси'вой библиоте'ке. Али'шер на ста'ром стадио'не.",
-    "Nodira chiroyli kutubxonada. Alisher eski stadionda.",
-    "Nodira is in a beautiful library. Alisher is at an old stadium."
+    "Ноди'ра в интере'сном музе'е. Али'шер на шу'мном стадио'не.",
+    "Nodira qiziqarli muzeyda. Alisher shovqinli stadionda.",
+    "Nodira is in an interesting museum. Alisher is at a noisy stadium."
    ]
   ]
  },
@@ -175,9 +175,9 @@ LESSON.sit=[
     "Alisher is in a dark forest. Kate is on an old bridge."
    ],
    [
-    "Ахма'д на высо'ком берегу'.",
-    "Ahmad baland qirgʻoqda.",
-    "Ahmad is on a high bank."
+    "Ахма'д на высо'ком берегу'. А'нна в зелёном па'рке.",
+    "Ahmad baland qirgʻoqda. Anna yashil parkda.",
+    "Ahmad is on a high bank. Anna is in a green park."
    ]
   ]
  }
@@ -186,42 +186,42 @@ LESSON.text={
  "t": "Чита'ем: «Мой дом»",
  "s": [
   "Меня' зову'т Ахма'д. Я живу' в Ташке'нте.",
-  "Я живу' в большо'м до'ме. Э'то краси'вый райо'н.",
+  "Я живу' в совреме'нном до'ме. Э'то зелёный райо'н.",
   "Моя' ко'мната све'тлая и ти'хая. В ко'мнате большо'е окно'.",
-  "Ве'чером я в но'вом кафе'. Э'то ма'ленькое кафе' на ти'хой у'лице.",
-  "Ноди'ра живёт в Самарка'нде, в ста'ром общежи'тии."
+  "Ве'чером я в но'вом кафе'. Э'то ма'ленькое кафе' на шу'мной у'лице.",
+  "Ноди'ра живёт в Самарка'нде, в ста'ром общежи'тии. Ве'чером она' в изве'стном музе'е."
  ],
  "u": [
   "Mening ismim Ahmad. Men Toshkentda yashayman.",
-  "Men katta uyda yashayman. Bu chiroyli tuman.",
+  "Men zamonaviy uyda yashayman. Bu yashil tuman.",
   "Mening xonam yorugʻ va tinch. Xonada katta deraza bor.",
-  "Kechqurun men yangi kafedaman. Bu tinch koʻchadagi kichik kafe.",
-  "Nodira Samarqandda, eski yotoqxonada yashaydi."
+  "Kechqurun men yangi kafedaman. Bu shovqinli koʻchadagi kichik kafe.",
+  "Nodira Samarqandda, eski yotoqxonada yashaydi. Kechqurun u mashhur muzeyda."
  ],
  "e": [
   "My name is Ahmad. I live in Tashkent.",
-  "I live in a big house. This is a beautiful district.",
+  "I live in a modern house. This is a green district.",
   "My room is light and quiet. There is a big window in the room.",
-  "In the evening I am in a new café. It is a small café on a quiet street.",
-  "Nodira lives in Samarkand, in an old dormitory."
+  "In the evening I am in a new café. It is a small café on a noisy street.",
+  "Nodira lives in Samarkand, in an old dormitory. In the evening she is in a famous museum."
  ]
 };
-LESSON.nomRows=[["большо'й дом","больша'я ко'мната","большо'е окно'"],["но'вый го'род","но'вая шко'ла","но'вое кафе'"],["ма'ленький парк","ма'ленькая кварти'ра","ма'ленькое общежи'тие"]];
 LESSON.prepRows=[["како'й дом?","в како'м до'ме?","он"],["како'е кафе'?","в како'м кафе'?","оно'"],["кака'я кварти'ра?","в како'й кварти'ре?","она'"],["большо'й дом","в большо'м до'ме","он"],["но'вое кафе'","в но'вом кафе'","оно'"],["но'вая кварти'ра","в но'вой кварти'ре","она'"]];
-LESSON.adjRows=[["большо'й","в большо'м до'ме","в большо'й ко'мнате"],["ма'ленький","в ма'леньком го'роде","в ма'ленькой кварти'ре"],["но'вый","в но'вом па'рке","в но'вой шко'ле"],["ста'рый","в ста'ром музе'е","в ста'рой библиоте'ке"],["краси'вый","в краси'вом теа'тре","в краси'вой гости'нице"],["высо'кий","на высо'ком мосту'","в высо'кой ко'мнате"],["све'тлый","в све'тлом кла'ссе","в све'тлой спа'льне"],["тёмный","в тёмном лесу'","в тёмной ко'мнате"],["ти'хий","в ти'хом райо'не","на ти'хой у'лице"],["удо'бный","в удо'бном кабине'те","в удо'бной гости'нице"],["интере'сный","в интере'сном музе'е","в интере'сной кни'ге"]];
+LESSON.adjOldRows=[["большо'й","в большо'м до'ме","в большо'й ко'мнате"],["ма'ленький","в ма'леньком го'роде","в ма'ленькой кварти'ре"],["но'вый","в но'вом па'рке","в но'вой шко'ле"],["ста'рый","в ста'ром музе'е","в ста'рой библиоте'ке"],["краси'вый","в краси'вом па'рке","в краси'вой гости'нице"],["све'тлый","в све'тлом кабине'те","в све'тлой спа'льне"],["тёмный","в тёмном лесу'","в тёмной ко'мнате"],["удо'бный","в удо'бном кабине'те","в удо'бной гости'нице"]];
+LESSON.adjRows=[["высо'кий","на высо'ком мосту'","в высо'кой ко'мнате"],["ти'хий","в ти'хом райо'не","на ти'хой у'лице"],["шу'мный","в шу'мном го'роде","на шу'мной у'лице"],["зелёный","в зелёном па'рке","на зелёной у'лице"],["интере'сный","в интере'сном музе'е","в интере'сной кни'ге"],["совреме'нный","в совреме'нном до'ме","в совреме'нной шко'ле"],["изве'стный","в изве'стном музе'е","в изве'стной библиоте'ке"]];
 LESSON.excRows=[["лес","в тёмном лесу'","qorongʻi oʻrmonda","in a dark forest"],["шкаф","в большо'м шкафу'","katta shkafda","in a big wardrobe"],["мост","на ста'ром мосту'","eski koʻprikda","on an old bridge"],["бе'рег","на высо'ком берегу'","baland qirgʻoqda","on a high bank"],["пол","на све'тлом полу'","yorugʻ polda","on a light floor"]];
 LESSON.iiRows=[["общежи'тие","в большо'м общежи'тии","yotoqxona","dormitory"],["ста'нция","на но'вой ста'нции","stansiya","station"],["Росси'я","в большо'й Росси'и","Rossiya","Russia"],["Ита'лия","в краси'вой Ита'лии","Italiya","Italy"],["Арме'ния","в ма'ленькой Арме'нии","Armaniston","Armenia"]];
 LESSON.zhit=[["я","живу'","men yashayman","I live"],["ты","живёшь","sen yashaysan","you live"],["он, она'","живёт","u yashaydi","he, she lives"],["мы","живём","biz yashaymiz","we live"],["вы","живёте","siz yashaysiz","you live"],["они'","живу'т","ular yashaydi","they live"]];
 LESSON.models=[
  {
-  "ru": "Меня' зову'т А'нна. Я живу' в Москве', в но'вой кварти'ре. Э'то ти'хий райо'н. Моя' ко'мната све'тлая.",
-  "uz": "Mening ismim Anna. Men Moskvada, yangi kvartirada yashayman. Bu tinch tuman. Mening xonam yorugʻ.",
-  "en": "My name is Anna. I live in Moscow, in a new flat. This is a quiet district. My room is light."
+  "ru": "Меня' зову'т А'нна. Я живу' в Москве', в но'вой кварти'ре. Э'то ти'хий и зелёный райо'н. Моя' ко'мната све'тлая.",
+  "uz": "Mening ismim Anna. Men Moskvada, yangi kvartirada yashayman. Bu tinch va yashil tuman. Mening xonam yorugʻ.",
+  "en": "My name is Anna. I live in Moscow, in a new flat. This is a quiet and green district. My room is light."
  },
  {
-  "ru": "Э'то Кейт. Она' живёт в Москве', в ма'ленькой кварти'ре. Она' рабо'тает в большо'й шко'ле.",
-  "uz": "Bu Keyt. U Moskvada, kichik kvartirada yashaydi. U katta maktabda ishlaydi.",
-  "en": "This is Kate. She lives in Moscow, in a small flat. She works in a big school."
+  "ru": "Э'то Кейт. Она' живёт в Москве', в ма'ленькой кварти'ре. Она' рабо'тает в совреме'нной шко'ле.",
+  "uz": "Bu Keyt. U Moskvada, kichik kvartirada yashaydi. U zamonaviy maktabda ishlaydi.",
+  "en": "This is Kate. She lives in Moscow, in a small flat. She works in a modern school."
  },
  {
   "ru": "Э'то Ноди'ра. Она' живёт в Самарка'нде, в ста'ром общежи'тии. Ве'чером она' в краси'вой библиоте'ке.",

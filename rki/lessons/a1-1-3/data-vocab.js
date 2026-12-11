@@ -13,7 +13,7 @@ LESSON.vocab.words=[
  ["он","u (erkak)","he",0,"Он студент.","U yigit talaba.","He is a student."],
  ["она'","u (ayol)","she",0,"Она студентка.","U qiz talaba.","She is a student."],
  ["мы","biz","we",0,"Мы здесь.","Biz bu yerdamiz.","We are here."],
- ["они'","ular","they",0,"Они там.","Ular u yerda.","They are there."],
+ ["они'","ular","they",0,"Они там.","Ular oʻsha yerda.","They are there."],
  // 1 Приветствие
  ["здра'вствуйте","assalomu alaykum (hurmat bilan)","hello (polite)",1,"Здра'вствуйте!","Assalomu alaykum!","Hello!"],
  ["приве'т","salom (doʻstga)","hi (to a friend)",1,"Приве'т!","Salom!","Hi!"],

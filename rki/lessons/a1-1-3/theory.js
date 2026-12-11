@@ -31,7 +31,7 @@ const nm=[
  ["Меня' зову'т А'нна.","О'чень прия'тно.","О'чень прия'тно."]
 ];
 const nmT=`<div class="card tw"><table>${nm.map(r=>`<tr><td class="ru">${fmt(r[0])}</td><td class="ru">${fmt(r[1])}</td></tr>`).join("")}</table></div>`;
-const ex=[["Я студе'нт.","Men talabaman.","I am a student."],["Ты студе'нт?","Sen talabamisan?","Are you a student?"],["Он врач.","U shifokor.","He is a doctor."],["Она' студе'нтка.","U qiz talaba.","She is a student."],["Мы здесь.","Biz bu yerdamiz.","We are here."],["Они' там.","Ular u yerda.","They are there."],["Я не врач.","Men shifokor emasman.","I am not a doctor."]];
+const ex=[["Я студе'нт.","Men talabaman.","I am a student."],["Ты студе'нт?","Sen talabamisan?","Are you a student?"],["Он врач.","U shifokor.","He is a doctor."],["Она' студе'нтка.","U qiz talaba.","She is a student."],["Мы здесь.","Biz bu yerdamiz.","We are here."],["Они' там.","Ular oʻsha yerda.","They are there."],["Я не врач.","Men shifokor emasman.","I am not a doctor."]];
 const exT=`<div class="card">${ex.map(r=>`<p><span class="ru">${fmt(r[0])}</span>${trF(r[1],r[2])}</p>`).join("")}</div>`;
 return `<h1>${MT("Я, ты, вы… Здравствуйте!","Men, sen, siz… Assalomu alaykum!","I, you, he, she… Hello!")}</h1>
 <div class="goal">${BTITLE("goal")}${tm(EXT.goal)} ${esc(coreN)}</div>

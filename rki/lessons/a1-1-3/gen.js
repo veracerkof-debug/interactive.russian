@@ -10,10 +10,18 @@ const mkE=(o,r)=>{const s=shuffle(o);return {o:s,a:s.indexOf(r)}};
 const C1=s=>s[0].toUpperCase()+s.slice(1);
 /* адресаты: [uz, en, ru, ответ] */
 const TY=[
- ["doʻstingiz","your friend","друг","ты"],["opangiz yoki singlingiz","your sister","сестра","ты"],["akangiz yoki ukangiz","your brother","брат","ты"],["dugonangiz","your (girl) friend","подруга","ты"],["bola (8 yoshli oʻgʻil)","a boy (8 years old)","мальчик","ты"],
- ["oʻqituvchingiz","your teacher","учитель","вы"],["shifokor","a doctor","врач","вы"],["notanish odam","a stranger","незнакомый человек","вы"],["ikkita doʻstingiz (ikkalasi birga)","two friends (both together)","два друга","вы"],["bir necha talaba","several students","несколько студентов","вы"]
+ ["Siz doʻstingizga murojaat qilyapsiz.","You speak to your friend.","Перед вами друг.","ты"],
+ ["Siz dugonangizga murojaat qilyapsiz.","You speak to your (girl) friend.","Перед вами подруга.","ты"],
+ ["Siz kichik ukangizga murojaat qilyapsiz.","You speak to your younger brother.","Перед вами младший брат.","ты"],
+ ["Siz kichik singlingizga murojaat qilyapsiz.","You speak to your younger sister.","Перед вами младшая сестра.","ты"],
+ ["Siz 8 yoshli oʻgʻil bolaga murojaat qilyapsiz.","You speak to a boy (8 years old).","Перед вами мальчик.","ты"],
+ ["Siz oʻqituvchingizga murojaat qilyapsiz.","You speak to your teacher.","Перед вами учитель.","вы"],
+ ["Siz shifokorga murojaat qilyapsiz.","You speak to a doctor.","Перед вами врач.","вы"],
+ ["Siz notanish odamga murojaat qilyapsiz.","You speak to a stranger.","Перед вами незнакомый человек.","вы"],
+ ["Siz ikki doʻstingizga (ikkalasiga birga) murojaat qilyapsiz.","You speak to two friends (both together).","Перед вами два друга.","вы"],
+ ["Siz bir necha talabaga murojaat qilyapsiz.","You speak to several students.","Перед вами несколько студентов.","вы"]
 ];
-const TYT=a=>I(`Siz ${a[0]}ga murojaat qilyapsiz.`,`You speak to ${a[1]}.`,`Вы говорите: ${a[2]}.`);
+const TYT=a=>I(a[0],a[1],a[2]);
 const WHYTY=a=>a[3]==="ты"?Y("Свой человек — «ты».","Oʻzimizniki — «ты» (sen).","Your own person — «ты» (you, informal)."):Y("Учитель, врач, незнакомый человек, несколько людей — «вы».","Oʻqituvchi, shifokor, notanish odam, bir necha kishi — «вы» (siz).","A teacher, a doctor, a stranger, several people — «вы» (polite or plural).");
 /* люди: имя, ответ-местоимение */
 const PM=[["Ахмад","он"],["Алишер","он"],["Анна","она"],["Мария","она"]];
@@ -39,8 +47,8 @@ const GB=[
 const DL=[
  ["— Здра'вствуйте! Как вас зову'т?","Меня' зову'т А'нна.",["О'чень прия'тно.","До свида'ния!"]],
  ["— Приве'т! Как тебя' зову'т?","Меня' зову'т Али'шер.",["Здра'вствуйте!","О'чень прия'тно."]],
- ["— Меня' зову'т Мари'я.","О'чень прия'тно.",["Как тебя' зову'т?","Я не врач."]],
- ["— Меня' зову'т Ахма'д. О'чень прия'тно.","О'чень прия'тно.",["Меня' зову'т А'нна.","Как вас зову'т?"]],
+ ["— Меня' зову'т Мари'я.","О'чень прия'тно.",["До свида'ния!","Я не врач."]],
+ ["— Меня' зову'т Ахма'д. О'чень прия'тно.","О'чень прия'тно.",["Я не врач.","Здра'вствуйте!"]],
  ["— Здра'вствуйте!","Здра'вствуйте!",["До свида'ния!","О'чень прия'тно."]],
  ["— До свида'ния!","До свида'ния!",["Здра'вствуйте!","Как тебя' зову'т?"]]
 ];
@@ -53,7 +61,7 @@ function buildTR(){
  const out=[];const add=(g,o)=>out.push(Object.assign({g},o));
  // 1. Ты или вы? (14): приветствие 5, местоимение 5, вопрос об имени 4
  sh(GF.filter(x=>x[3]==="Приве'т!").concat(GF.filter(x=>x[3]!=="Приве'т!"))).slice(0,6).forEach(x=>{const m=mk([x[3],...x[4]],x[3]);
-  add("ty",{t:"choice",q:I(x[0]+" Qaysi soʻz?",x[1]+" Which word?",x[2]+". Что вы говорите?"),o:m.o,a:m.a,why:x[3]==="Приве'т!"?Y("Своему человеку: «Приве'т!».","Oʻzimizniki uchun: «Приве'т!» (salom).","To your own person: «Приве'т!» (hi)."):Y("Учителю, врачу, незнакомому человеку: «Здра'вствуйте!». «Приве'т» им не говорят.","Oʻqituvchiga, shifokorga, notanish odamga: «Здра'вствуйте!». Ularga «Приве'т» deyilmaydi.","To a teacher, a doctor, a stranger: «Здра'вствуйте!». We do not say «Приве'т» to them.")})});
+  add("ty",{t:"choice",q:I(x[0]+" Qaysi soʻz?",x[1]+" Which word?",x[2]+" Что вы говорите?"),o:m.o,a:m.a,why:x[3]==="Приве'т!"?Y("Своему человеку: «Приве'т!».","Oʻzimizniki uchun: «Приве'т!» (salom).","To your own person: «Приве'т!» (hi)."):Y("Учителю, врачу, незнакомому человеку: «Здра'вствуйте!». «Приве'т» им не говорят.","Oʻqituvchiga, shifokorga, notanish odamga: «Здра'вствуйте!». Ularga «Приве'т» deyilmaydi.","To a teacher, a doctor, a stranger: «Здра'вствуйте!». We do not say «Приве'т» to them.")})});
  sh(TY).slice(0,5).forEach(a=>add("ty",{t:"choice",q:[TYT(a),"___ здесь?"],o:["ты","вы"],a:a[3]==="ты"?0:1,why:WHYTY(a),ns:0}));
  sh(TY).slice(0,3).forEach(a=>add("ty",{t:"choice",q:[TYT(a),"Как ___ зову'т?"],o:["тебя'","вас"],a:a[3]==="ты"?0:1,why:a[3]==="ты"?Y("Свой человек: «Как тебя зовут?».","Oʻzimizniki: «Как тебя зовут?».","Your own person: «Как тебя зовут?».") :Y("Вежливо: «Как вас зовут?».","Hurmat bilan: «Как вас зовут?».","Polite: «Как вас зовут?».")}));
  // 2. Он, она, они (14): имя 6, группа 4, ввод 4
@@ -68,7 +76,7 @@ function buildTR(){
  DL.slice(2,4).forEach(x=>{const m=mk([x[1],...x[2]],x[1]);add("zov",{t:"choice",q:[I("Javobni tanlang.","Choose the reply.","Выберите ответ."),x[0]],o:m.o,a:m.a,why:Y(`Ответ: «${x[1]}».`)})});
  // 4. Приветствие (14)
  sh(GB).forEach(x=>{const m=mk(["До свида'ния!",...x[3]],"До свида'ния!");add("dlg",{t:"choice",q:I(x[0]+" Qaysi soʻz?",x[1]+" Which word?",x[2]+" Что вы говорите?"),o:m.o,a:m.a,why:Y("Прощаемся: «До свидания!» — и «ты», и «вы».","Xayrlashamiz: «До свидания!» — «ты» ga ham, «вы» ga ham.","We say goodbye: «До свидания!» — to «ты» and to «вы».")})});
- sh(GF).slice(0,5).forEach(x=>{const m=mk([x[3],...x[4]],x[3]);add("dlg",{t:"choice",q:I(x[0]+" Qaysi soʻz?",x[1]+" Which word?",x[2]+". Что вы говорите?"),o:m.o,a:m.a,why:x[3]==="Приве'т!"?Y("Своему: «Приве'т!».","Oʻzimizniki: «Приве'т!».","To your own: «Приве'т!».") :Y("Вежливо: «Здра'вствуйте!».","Hurmat bilan: «Здра'вствуйте!».","Politely: «Здра'вствуйте!».")})});
+ sh(GF).slice(0,5).forEach(x=>{const m=mk([x[3],...x[4]],x[3]);add("dlg",{t:"choice",q:I(x[0]+" Qaysi soʻz?",x[1]+" Which word?",x[2]+" Что вы говорите?"),o:m.o,a:m.a,why:x[3]==="Приве'т!"?Y("Своему: «Приве'т!».","Oʻzimizniki: «Приве'т!».","To your own: «Приве'т!».") :Y("Вежливо: «Здра'вствуйте!».","Hurmat bilan: «Здра'вствуйте!».","Politely: «Здра'вствуйте!».")})});
  DL.forEach(x=>{const m=mk([x[1],...x[2]],x[1]);add("dlg",{t:"choice",q:[I("Javobni tanlang.","Choose the reply.","Выберите ответ."),x[0]],o:m.o,a:m.a,why:Y(`Ответ: «${x[1]}».`)})});
  // 5. Слова и перевод: каждое слово один раз
  sh(WORDS).forEach(w=>{const op=sh(trOpts(w,3));add("tr",{t:"tr",w,opts:op.map(v=>WORDS.indexOf(v))})});
@@ -84,8 +92,8 @@ function buildTE(){
  tw();tw();
  {const a=rnd(PM);const m=mkE(["он","она","они"],a[1]);one(`${a[0]} здесь. ___ здесь.`,m.o,m.a,PW(a))}
  {const a=rnd(GR);const m=mkE(["мы","они","он"],a[1]);one(`${a[0]} там. ___ там.`,m.o,m.a,GW(a))}
- {const x=rnd(GF.filter(g=>g[3]==="Приве'т!"));const m=mkE([x[3],...x[4]],x[3]);one(I(x[0]+" Qaysi soʻz?",x[1]+" Which word?",x[2]+". Что вы говорите?"),m.o,m.a,Y("Своему: «Приве'т!».","Oʻzimizniki: «Приве'т!».","To your own: «Приве'т!»."))}
- {const x=rnd(GF.filter(g=>g[3]!=="Приве'т!"));const m=mkE([x[3],...x[4]],x[3]);one(I(x[0]+" Qaysi soʻz?",x[1]+" Which word?",x[2]+". Что вы говорите?"),m.o,m.a,Y("Вежливо: «Здра'вствуйте!».","Hurmat bilan: «Здра'вствуйте!».","Politely: «Здра'вствуйте!»."))}
+ {const x=rnd(GF.filter(g=>g[3]==="Приве'т!"));const m=mkE([x[3],...x[4]],x[3]);one(I(x[0]+" Qaysi soʻz?",x[1]+" Which word?",x[2]+" Что вы говорите?"),m.o,m.a,Y("Своему: «Приве'т!».","Oʻzimizniki: «Приве'т!».","To your own: «Приве'т!»."))}
+ {const x=rnd(GF.filter(g=>g[3]!=="Приве'т!"));const m=mkE([x[3],...x[4]],x[3]);one(I(x[0]+" Qaysi soʻz?",x[1]+" Which word?",x[2]+" Что вы говорите?"),m.o,m.a,Y("Вежливо: «Здра'вствуйте!».","Hurmat bilan: «Здра'вствуйте!».","Politely: «Здра'вствуйте!»."))}
  {const x=rnd(GB);const m=mkE(["До свида'ния!",...x[3]],"До свида'ния!");one(I(x[0]+" Qaysi soʻz?",x[1]+" Which word?",x[2]+" Что вы говорите?"),m.o,m.a,Y("«До свидания!» — прощание.","«До свидания!» — xayrlashish.","«До свидания!» — goodbye."))}
  {const a=rnd(TY.filter(x=>x[3]==="вы"));const m=mkE(["вас","тебя'"],"вас");one([TYT(a),"Как ___ зовут?"],m.o,m.a,WHYTY(a))}
  {const a=rnd(TY.filter(x=>x[3]==="ты"));const m=mkE(["ты","вы"],"ты");one([TYT(a),"___ здесь?"],m.o,m.a,WHYTY(a))}

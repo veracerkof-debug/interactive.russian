@@ -139,9 +139,10 @@ const shS=a=>shuffle(a),pkS=a=>rnd(a);
 function buildTE(){
  const B=bank(shS,pkS);const T=[];
  {const w=rnd(WORDS);const others=sample(WORDS.filter(v=>v!==w&&tl(v)!==tl(w)),2);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
- T.push(B.gName(),B.gForm(),B.profAns(),B.verb(false),B.verb(true),B.place(),B.place(),B.whereAns(),B.no());
- T.push(B.ord(rnd([0,1,2,3,4,5,6,7,8,9])));
- T.push(B.kto(),B.pron(),B.iz(),B.zov());
+ const add=fn=>{let o;for(let i=0;i<40;i++){o=fn();if(!T.some(x=>sig(x)===sig(o)))break}T.push(o)};
+ [B.gName,B.gForm,B.profAns,()=>B.verb(false),()=>B.verb(true),B.place,B.place,B.whereAns,B.no].forEach(add);
+ add(()=>B.ord(rnd([0,1,2,3,4,5,6,7,8,9])));
+ [B.kto,B.pron,B.iz,B.zov].forEach(add);
  {const x=rnd(Object.keys(BL).filter(k=>BL[k]));const w=findW(x);T.push({t:"type",q:[I("Rus tilida yozing (maslahat — tarjima):","Write it in Russian (hint — the translation):","Напишите по-русски (подсказка — перевод):"),"___"],a:[x],hi:idxW(x),ns:1,why:Y(ac(w[0])+".")})}
  T.push(B.cap());
  return T.slice(0,17);

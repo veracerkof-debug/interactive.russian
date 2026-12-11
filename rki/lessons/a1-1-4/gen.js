@@ -21,8 +21,9 @@ const natOf=(c,s)=>s==="m"?c.m:c.f;
 const gensOther=(c)=>C.filter(x=>x!==c).map(x=>x.g).filter(g=>g!==c.g);
 // три варианта «после из»: верный, начальная форма (если отличается), форма другой страны
 const opts3=(c)=>{const o=[c.g];if(c.n!==c.g)o.push(c.n);for(const g of sh(gensOther(c))){if(o.length>=3)break;if(!o.includes(g))o.push(g)}return o};
-const whyG=c=>Y(`После «из» конец слова меняется: «${c.n}» → «из ${c.g}».`,`«из» dan keyin soʻz oxiri oʻzgaradi: «${c.n}» → «из ${c.g}» (${c.uz}).`,`After «из» the end of the word changes: «${c.n}» → «из ${c.g}» (${c.en}).`);
+const whyG=c=>c.n===c.g?Y(`«США» после «из» не меняется: «из США».`,`«США» «из» dan keyin oʻzgarmaydi: «из США» (${c.uz}).`,`«США» does not change after «из»: «из США» (${c.en}).`):Y(`После «из» конец слова меняется: «${c.n}» → «из ${c.g}».`,`«из» dan keyin soʻz oxiri oʻzgaradi: «${c.n}» → «из ${c.g}» (${c.uz}).`,`After «из» the end of the word changes: «${c.n}» → «из ${c.g}» (${c.en}).`);
 const whyN=(c,s)=>{const w=natOf(c,s);return s==="m"?Y(`Мужчина: «${w}». Женщина: «${c.f}».`,`Erkak: «${w}». Ayol: «${c.f}».`,`A man: «${w}». A woman: «${c.f}».`):Y(`Женщина: «${w}». Мужчина: «${c.m}».`,`Ayol: «${w}». Erkak: «${c.m}».`,`A woman: «${w}». A man: «${c.m}».`)};
+const instrG=c=>I(c.n===c.g?"Mamlakat nomi oʻzgarmaydi. Toʻgʻri shaklni tanlang.":"Mamlakat nomi oʻzgaradi. Toʻgʻri shaklni tanlang.",c.n===c.g?"The country name does not change. Choose the correct form.":"The country name changes. Choose the correct form.","Выберите правильную форму.");
 const C1=s=>s[0].toUpperCase()+s.slice(1);
 // Пропуски букв: только там, где подстановка любой другой буквы не даёт другого слова; позиции в слове с нуля
 const BL=[["Узбекистан",[6]],["Россия",[2,3]],["Англия",[1,3]],["Китай",[2,3]],["Турция",[2,3]],["узбек",[2,3]],["узбечка",[4,5]],["русский",[2,3]],["русская",[2,3]],["англичанин",[5,6]],["англичанка",[6,7]],["американец",[3,5,8]],["американка",[3,5,7]],["китаец",[2,4]],["китаянка",[2,6]],["турок",[2,3]],["турчанка",[3,6]]];
@@ -32,7 +33,7 @@ const stressQ=(pick,shf)=>{const w=pick(STRESS);const x=w.replace("'","");const 
 function buildTR(){
  const out=[];const add=(g,o)=>out.push(Object.assign({g},o));
  // 1. «Откуда? Я из …» (14): 6 + 4 + 4
- sh(C).forEach(c=>{const m=mk(opts3(c),c.g);add("from",{t:"choice",q:[`${c.n} → Я из ___.`,I("Mamlakat nomi oʻzgaradi. Toʻgʻri shaklni tanlang.","The country name changes. Choose the correct form.","Выберите правильную форму.")],o:m.o,a:m.a,why:whyG(c)})});
+ sh(C).forEach(c=>{const m=mk(opts3(c),c.g);add("from",{t:"choice",q:[`${c.n} → Я из ___.`,instrG(c)],o:m.o,a:m.a,why:whyG(c)})});
  sh(PEOPLE).slice(0,4).forEach(p=>{const m=mk(opts3(p.c),p.c.g);add("from",{t:"choice",q:[`${p.name} — ${p.c.n}.`,`— Откуда ${p.name}? — ${p.name} из ___.`],o:m.o,a:m.a,why:whyG(p.c)})});
  sh(C).slice(0,4).forEach(c=>add("from",{t:"type",q:[I("Yozing:","Type:","Впишите:"),`${c.n} → Я из ___.`],a:[c.g.toLowerCase()],ns:1,why:whyG(c)}));
  // 2. Он и она (14): 6 + 4 + 4
@@ -40,8 +41,7 @@ function buildTR(){
  sh(C).slice(0,4).forEach(c=>{const m=mk([c.m,c.f,pk(C.filter(x=>x!==c)).m],c.m);add("fm",{t:"choice",q:[`Она ${c.f}. Он — ___.`,I("Erkak uchun soʻz.","The word for a man.","Слово для мужчины.")],o:m.o,a:m.a,why:whyN(c,"f")})});
  sh(C).slice(0,4).forEach(c=>add("fm",{t:"type",q:[I("Yozing:","Type:","Впишите:"),`Он ${c.m}. Она — ___.`],a:[c.f],ns:1,why:whyN(c,"m")}));
  // 3. Страна и человек (14): 6 + 4 + 2 sort + 2
- sh(PEOPLE).slice(0,6).forEach(p=>{const m=mk([p.nat,p.alt,pk(C.filter(x=>x!==p.c))[p.s==="m"?"m":"f"]],p.nat);add("who",{t:"choice",q:[`${p.name} из ${p.c.g}. ${p.he} ___.`,I("Jadval boʻyicha: mamlakat → millat.","By the table: country → nationality.","По таблице: страна → национальность.")],o:m.o,a:m.a,why:whyN(p.c,p.s)})});
- sh(PEOPLE).slice(0,4).forEach(p=>{const m=mk(opts3(p.c),p.c.g);add("who",{t:"choice",q:[`${p.name} — ${p.nat}. ${p.he} из ___.`,I("Jadval boʻyicha: millat → mamlakat.","By the table: nationality → country.","По таблице: национальность → страна.")],o:m.o,a:m.a,why:whyG(p.c)})});
+ sh(PEOPLE).slice(0,10).forEach(p=>{const m=mk([p.nat,p.alt,pk(C.filter(x=>x!==p.c))[p.s==="m"?"m":"f"]],p.nat);add("who",{t:"choice",q:[`${p.name} из ${p.c.g}. ${p.he} ___.`,I("Jadval boʻyicha: mamlakat → millat.","By the table: country → nationality.","По таблице: страна → национальность.")],o:m.o,a:m.a,why:whyN(p.c,p.s)})});
  for(let k=0;k<2;k++){const cs=sh(C).slice(0,3),ns=sh(C).slice(0,3).map((c,i)=>i%2?c.f:c.m);add("who",{t:"sort",q:[I("Har bir soʻz uchun bosing:","For each word press:","Нажмите:"),"«Кто э'то?» / «Что э'то?»"],items:sh([...cs.map(c=>[c.n,1]),...ns.map(w=>[w,0])]),why:Y("Страна — «Что?», человек (национальность) — «Кто?».","Mamlakat — «Что?», odam (millat) — «Кто?».","A country is «Что?», a person (nationality) is «Кто?».")})}
  for(let k=0;k<2;k++){const c=pk(C),isP=k===0;const x=isP?(R()<.5?c.m:c.f):c.n;add("who",{t:"choice",q:`___ это? — Это ${x}.`,o:["Кто","Что"],a:isP?0:1,why:isP?Y(`«${x}» — человек: «Кто э'то?».`,`«${x}» — odam: «Кто э'то?» (kim?).`,`«${x}» is a person: «Кто э'то?» (who?).`):Y(`«${x}» — страна: «Что э'то?».`,`«${x}» — mamlakat: «Что э'то?» (nima?).`,`«${x}» is a country: «Что э'то?» (what?).`)})}
  // 4. Вопрос и ответ (14): 5 + 5 + 4
@@ -66,7 +66,7 @@ function buildTR(){
  // 6. Буквы и ударение (14): 7 + 7
  const LQ=sh(BL.flatMap(([x,pos])=>pos.map(i=>[x,i])));const seenL=new Set();const LQs=[];for(const [x,i] of LQ){if(LQs.length>=7)break;if(seenL.has(x))continue;seenL.add(x);LQs.push([x,i])}
  for(let k=0;k<7;k++){const [x,i]=LQs[k];const b={x,c:x[i],q:x.slice(0,i)+"_"+x.slice(i+1)};add("let",{t:"type",q:[I("Harf qoʻying:","Insert the letter:","Вставьте букву:"),b.q],a:[b.c],ns:1,why:Y(ac(STRESS.find(w=>w.replace("'","")===b.x)||b.x))})}
- const STs=sh(STRESS).slice(0,7);for(let k=0;k<7;k++){const s=stressQ(()=>STs[k],sh);add("let",{t:"choice",q:[I("Urgʻu qayerda?","Where is the stress?","Где ударение?"),`«${s.x}»`],o:sh([s.right,...s.others]),a:null,right:s.right,ns:1,nr:1,why:Y("Правильно: "+s.right+".","Toʻgʻri: "+s.right+".","Correct: "+s.right+".")})}
+ const STs=sh(STRESS.filter(w=>(w.match(/[аеиоуыэюя]/g)||[]).length>=3)).slice(0,7);for(let k=0;k<7;k++){const s=stressQ(()=>STs[k],sh);add("let",{t:"choice",q:[I("Urgʻu qayerda?","Where is the stress?","Где ударение?"),`«${s.x}»`],o:sh([s.right,...s.others]),a:null,right:s.right,ns:1,nr:1,why:Y("Правильно: "+s.right+".","Toʻgʻri: "+s.right+".","Correct: "+s.right+".")})}
  // 7. Слова и перевод (15)
  WORDS.forEach(w=>{const others=sh(WORDS.filter(v=>v!==w)).slice(0,2);add("tr",{t:"tr",w,opts:sh([w,...others]).map(v=>WORDS.indexOf(v))})});
  return out;
@@ -77,7 +77,7 @@ function buildTE(){
  const T=[];
  const cs=shuffle(C);const used=new Set();
  const fc=()=>{const c=cs.find(x=>!used.has(x.n))||rnd(C);used.add(c.n);return c};
- for(let i=0;i<3;i++){const c=fc();T.push({k:"one",q:[`${c.n} → Я из ___.`,I("Mamlakat nomi oʻzgaradi. Toʻgʻri shaklni tanlang.","The country name changes. Choose the correct form.","Выберите правильную форму.")],o:opts3(c),a:0,why:whyG(c)})}
+ for(let i=0;i<3;i++){const c=fc();T.push({k:"one",q:[`${c.n} → Я из ___.`,instrG(c)],o:opts3(c),a:0,why:whyG(c)})}
  T.push({k:"one",q:[I("«Я из Росси'и.» — qaysi savolga javob?","Which question does «Я из Росси'и.» answer?","Какой вопрос к ответу «Я из Росси'и.»?")],o:["Откуда ты?","Кто это?","Что это?"],a:0,why:Y("На «Я из …» отвечают на вопрос «Откуда ты?».","«Я из …» — «Откуда ты?» savoliga javob.","«Я из …» is the answer to «Откуда ты?».")});
  for(let i=0;i<2;i++){const c=fc();T.push({k:"one",q:[`Он ${c.m}. Она — ___.`,I("Ayol uchun soʻz.","The word for a woman.","Слово для женщины.")],o:[c.f,c.m,rnd(C.filter(x=>x!==c)).f],a:0,why:whyN(c,"m")})}
  {const c=fc();T.push({k:"one",q:[`Она ${c.f}. Он — ___.`,I("Erkak uchun soʻz.","The word for a man.","Слово для мужчины.")],o:[c.m,c.f,rnd(C.filter(x=>x!==c)).m],a:0,why:whyN(c,"f")})}
@@ -90,7 +90,7 @@ function buildTE(){
  {const p=rnd(PEOPLE);T.push({k:"one",q:[I("Qaysi javob toʻgʻri?","Which answer is correct?","Какой ответ верный?"),`— Вы ${p.nat}? — Нет, …`],o:[`я не ${p.nat}.`,`я ${p.nat} не.`,`не я ${p.nat}.`],a:0,why:Y(`«не» стоит перед словом: «я не ${p.nat}».`,`«не» soʻzdan OLDIN turadi: «я не ${p.nat}».`,`«не» goes before the word: «я не ${p.nat}».`)})}
  {const w=rnd(WORDS);const others=sample(WORDS.filter(v=>v!==w),2);const op=shuffle([w,...others]);T.push({k:"one",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w)})}
  {const b=letterQ(rnd);T.push({k:"type",q:[I("Harf qoʻying:","Insert the letter:","Вставьте букву:"),b.q],a:[b.c],ns:1,why:Y(ac(STRESS.find(w=>w.replace("'","")===b.x)||b.x))})}
- {const p=rnd(PEOPLE);T.push({k:"type",q:[`— Вы ${p.nat}? — … , я ${p.nat}.`,I("Yozing: Да / Нет","Type: Да / Нет","Впишите: Да / Нет")],a:["да"],why:Y(`«Да, я ${p.nat}.» — так отвечают, когда верно.`,`«Да, я ${p.nat}.» — toʻgʻri boʻlsa shunday javob beriladi (ha).`,`You say «Да, я ${p.nat}.» when it is true.`)})}
+ {const p=rnd(PEOPLE);const no=Math.random()<.5;const o=C.find(x=>x!==p.c);const ot=p.s==="m"?o.m:o.f;T.push({k:"type",q:[no?`— Вы ${p.nat}? — … , я не ${p.nat}. Я ${ot}.`:`— Вы ${p.nat}? — … , я ${p.nat}.`,I("Yozing: Да / Нет","Type: Да / Нет","Впишите: Да / Нет")],a:[no?"нет":"да"],why:no?Y(`«Нет, я не ${p.nat}.» — так отвечают, когда неверно.`,`«Нет, я не ${p.nat}.» — notoʻgʻri boʻlsa shunday javob beriladi (yoʻq).`,`You say «Нет, я не ${p.nat}.» when it is not true.`):Y(`«Да, я ${p.nat}.» — так отвечают, когда верно.`,`«Да, я ${p.nat}.» — toʻgʻri boʻlsa shunday javob beriladi (ha).`,`You say «Да, я ${p.nat}.» when it is true.`)})}
  return T.slice(0,18);
 }
 const TRKI_TXT="Это Ван. Он из Китая. Он китаец. Это Мэй. Она из Китая. Она китаянка. Это Мурат. Он турок. Он из Турции. Это Элис. Она американка. Она не из Англии. Она из США.";
@@ -107,11 +107,11 @@ function buildTRKI(){
  c("Мэй — ___.",["китаянка","китаец","американка"],0,Y("Мэй — женщина: «китаянка».","Mey — ayol: «китаянка».","Mey is a woman: «китаянка»."));
  c("___ из США.",["Мурат","Ван","Элис"],2,Y("В тексте: «Она из США» — это Элис.","Matnda: «Она из США» — bu Элис.","In the text: «Она из США» — this is Элис."));
  c("Это Элис. Она ___.",["американка","американец","китаянка"],0,Y("Элис — женщина: «американка».","Элис — ayol: «американка».","Элис is a woman: «американка»."));
- c("Я из ___.",["Россия","России","Росси"],1,Y("После «из»: «России».","«из» dan keyin: «России».","After «из»: «России»."));
- c("— Вы турок? — Нет, я ___ турок.",["не","нет","из"],0,Y("«не» стоит перед словом: «я не турок».","«не» soʻzdan oldin turadi: «я не турок».","«не» goes before the word: «я не турок»."));
- c("— Откуда вы? — ___",["Я из Китая.","Да, я из Китая.","Я китаец из."],0,Y("На «Откуда?» отвечают «Я из …».","«Откуда?» savoliga «Я из …» deb javob beriladi.","We answer «Откуда?» with «Я из …»."));
- c(I("«Я из Англии.» — qaysi savolga javob?","Which question does «Я из Англии.» answer?","Какой вопрос к ответу «Я из Англии.»?"),["Откуда ты?","Кто это?","Что это?"],0,Y("«Я из …» — ответ на «Откуда ты?».","«Я из …» — «Откуда ты?» savoliga javob.","«Я из …» answers «Откуда ты?»."));
- T.push({k:"type",q:["— Откуда вы? — Я ___ Китая.",I("Yozing: из","Type: из","Впишите: из")],a:["из"],why:Y("«Я из Китая»: слово «из» стоит перед страной.","«Я из Китая»: «из» mamlakatdan oldin turadi.","«Я из Китая»: «из» stands before the country.")});
+ c("Мэй из ___.",["Китая","Китай","Турции"],0,Y("В тексте: «Она из Китая».","Matnda: «Она из Китая».","In the text: «Она из Китая»."));
+ c("Ван ___ турок. Он китаец.",["не","нет","из"],0,Y("В тексте: «Он китаец». «не» стоит перед словом: «не турок».","Matnda: «Он китаец». «не» soʻzdan oldin turadi: «не турок».","In the text: «Он китаец». «не» goes before the word: «не турок»."));
+ c("— Откуда Мурат? — ___",["Он из Турции.","Он из Китая.","Да, он из Турции."],0,Y("В тексте: «Он из Турции». На «Откуда?» «Да» не нужно.","Matnda: «Он из Турции». «Откуда?» ga «Да» kerak emas.","In the text: «Он из Турции». «Да» is not needed after «Откуда?»."));
+ c(I("Matn boʻyicha: «Она из США.» — qaysi savolga javob?","By the text: which question does «Она из США.» answer?","Какой вопрос к ответу «Она из США.» (Элис)?"),["Откуда Элис?","Кто это?","Что это?"],0,Y("«Она из США» — ответ на «Откуда Элис?».","«Она из США» — «Откуда Элис?» savoliga javob.","«Она из США» answers «Откуда Элис?»."));
+ T.push({k:"type",q:["— Откуда Мэй? — Она ___ Китая.",I("Soʻzni yozing (-dan)","Type the word (from)","Впишите слово")],a:["из"],why:Y("«Я из Китая»: слово «из» стоит перед страной.","«Я из Китая»: «из» mamlakatdan oldin turadi.","«Я из Китая»: «из» stands before the country.")});
  return T;
 }
 /* задания «слово → перевод» строятся при показе: язык подсказок может меняться */

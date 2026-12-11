@@ -52,7 +52,8 @@ function buildTR(E0,seed){
  sh(WORDS).slice(0,14).forEach(w=>{const right=comboOf(w);const wrong=sh(COMBO.filter(c=>c!==right)).slice(0,3);const m=mk([right,...wrong],right);
   add("kto",{t:"choice",q:[I("Kim yoki nima? Qaysi olmosh?","Who or what? Which pronoun?","Кто или что? Какое местоимение?"),`«${P(w)}»`],o:m.o,a:m.a,why:whyKto(w)})});
  // 5. Так или не так: 7 верных, 7 с ошибкой в местоимении
- sh(WORDS).slice(0,14).forEach((w,i)=>{const x=P(w),g=w[3];const ok=i%2===0;const g2=ok?g:pk([0,1,2].filter(k=>k!==g));
+ const okF=sh([1,1,1,1,1,1,1,0,0,0,0,0,0,0]);
+ sh(WORDS).slice(0,14).forEach((w,i)=>{const x=P(w),g=w[3];const ok=okF[i]===1;const g2=ok?g:pk([0,1,2].filter(k=>k!==g));
   const q=i%4<2?`«Это ${x}. ${PRON[g2]} здесь.»`:`«— Где ${x}? — Вот ${pr(g2)}.»`;
   add("ok",{t:"choice",q:[q,I("Shunday toʻgʻrimi?","Is this correct?","Так правильно?")],o:["Да, так","Нет, не так"],a:ok?0:1,why:whyG(w)})});
  // 6. Слова и перевод (все слова)
@@ -109,9 +110,9 @@ function buildTRKI(){
  const T=[];const P1=TRKI_TXT;
  const tf=(s,a,why)=>T.push({k:"one",p:P1,q:[`«${s}»`,I("Matnda shundaymi?","Is it so in the text?","Так ли в тексте?")],o:["Да, так","Нет, не так"],a,why});
  tf("Это класс. Он здесь.",0,Y("В тексте: «Это класс. Он здесь».","Matnda: «Это класс. Он здесь».","In the text: «Это класс. Он здесь»."));
- tf("Это окно. Оно там.",1,Y("В тексте: «Оно здесь, а она там». Окно — здесь, дверь — там.","Matnda: «Оно здесь, а она там». Deraza — bu yerda, eshik — u yerda.","In the text: «Оно здесь, а она там». The window is here, the door is there."));
- tf("Это дверь. Она там.",0,Y("В тексте: «Оно здесь, а она там». Дверь — там.","Matnda: «Оно здесь, а она там». Eshik — u yerda.","In the text: «Оно здесь, а она там». The door is there."));
- tf("Это мама. Она там.",1,Y("В тексте: «Она здесь, а он там». Мама — здесь, папа — там.","Matnda: «Она здесь, а он там». Ona — bu yerda, ota — u yerda.","In the text: «Она здесь, а он там». Mum is here, dad is there."));
+ tf("Это окно. Оно там.",1,Y("В тексте: «Оно здесь, а она там». Окно — здесь, дверь — там.","Matnda: «Оно здесь, а она там». Deraza — boʻsha yerda, eshik — oʻsha yerda.","In the text: «Оно здесь, а она там». The window is here, the door is there."));
+ tf("Это дверь. Она там.",0,Y("В тексте: «Оно здесь, а она там». Дверь — там.","Matnda: «Оно здесь, а она там». Eshik — oʻsha yerda.","In the text: «Оно здесь, а она там». The door is there."));
+ tf("Это мама. Она там.",1,Y("В тексте: «Она здесь, а он там». Мама — здесь, папа — там.","Matnda: «Она здесь, а он там». Ona — boʻsha yerda, ota — oʻsha yerda.","In the text: «Она здесь, а он там». Mum is here, dad is there."));
  tf("Это кафе. Оно там.",0,Y("В тексте: «Это кафе. Оно там».","Matnda: «Это кафе. Оно там».","In the text: «Это кафе. Оно там»."));
  const c=(q,o,a,why)=>{const s=shuffle(o.map((x,i)=>[x,i]));T.push({k:"one",p:P1,q,o:s.map(v=>v[0]),a:s.findIndex(v=>v[1]===a),why})};
  c("Это Анна. ___ студентка.",["Он","Она","Оно"],1,Y("Анна — девушка: она.","Anna — qiz: она.","Anna is a woman: она."));
@@ -122,7 +123,7 @@ function buildTRKI(){
  c("— Где мама? — ___ здесь.",["Он","Она","Оно"],1,Y("Мама — она.","Mama — она.","Мама is она (she)."));
  c("— Где класс? — ___ здесь.",["Он","Она","Оно"],0,Y("Класс — он.","Sinf — он.","Класс is он (it)."));
  c("— Где дверь? — ___ там.",["Он","Она","Оно"],1,Y("Дверь — она.","Eshik — она.","Дверь is она (it)."));
- c(I("Matnda qaysi soʻz — «оно»?","Which word in the text is «оно»?","Какое слово в тексте — «оно»?"),["окно","дверь","студент"],0,Y("Окно — оно.","Deraza — оно.","Окно is оно."));
+ c(I("Qaysi soʻz uchun «оно» deymiz?","For which word do we say «оно»?","Про какое слово мы говорим «оно»?"),["окно","дверь","студент"],0,Y("Окно — оно.","Deraza — оно.","The window is «оно»."));
  return T;
 }
 /* задания «слово → перевод» строятся при показе: язык подсказок может меняться */

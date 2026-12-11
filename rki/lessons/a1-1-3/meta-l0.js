@@ -32,9 +32,9 @@ LESSON.textT=["Oʻqiymiz: «Привет!»","We read: «Привет!»"];
 // переопределения полей упражнений (ключ — n): {uz,en} или строка для обоих языков; поля: mat, items, key
 LESSON.ovr={
  1:{mat:{uz:"а) biz\nб) u (erkak)\nв) sen\nг) men\nд) ular\nе) u (ayol)",en:"а) we\nб) he\nв) you (to a friend)\nг) I\nд) they\nе) she"}},
- 7:{mat:{uz:"а) Ular u yerda.\nб) U shifokor emas.\nв) Bu biz.\nг) Sen talabamisan?\nд) Men talabaman.\nе) Biz bu yerdamiz.\nж) U qiz talaba.\nз) Siz shifokormisiz?",en:"а) They are there.\nб) He is not a doctor.\nв) This is us.\nг) Are you a student?\nд) I am a student.\nе) We are here.\nж) She is a student.\nз) Are you a doctor? (polite)"}},
+ 7:{mat:{uz:"а) Ular oʻsha yerda.\nб) U shifokor emas.\nв) Bu biz.\nг) Sen talabamisan?\nд) Men talabaman.\nе) Biz bu yerdamiz.\nж) U qiz talaba.\nз) Siz shifokormisiz?",en:"а) They are there.\nб) He is not a doctor.\nв) This is us.\nг) Are you a student?\nд) I am a student.\nе) We are here.\nж) She is a student.\nз) Are you a doctor? (polite)"}},
  12:{mat:"Приве'т! Меня' зову'т Мари'я. Я студе'нтка. Это Ахма'д. Он врач. Он здесь. Мы здесь. Это А'нна и Али'шер. Они' там. До свида'ния!"},
- 18:{mat:"Здра'вствуйте · вас · тебя' · зову'т · Меня' · прия'тно · Она'"},
+ 18:{mat:"Здра'вствуйте · вас · тебя' · зову'т · прия'тно · Она'"},
  21:{mat:"Здра'вствуйте! меня' зову'т Ахма'д. Я студе'нт. Как тебя' зову'т? Это А'нна. Он студе'нтка. До свида'ния!",
   key:"2) Меня зовут Ахмад. Как вас зовут? Она студентка. 3) Привет! Меня зовут Ахмад. Я студент. Как тебя зовут? Это Анна. Она студентка. До свидания! 4) — Привет! Как тебя зовут? — Привет! Меня зовут Мария. Как тебя зовут? — Меня зовут Алишер. Очень приятно. — Очень приятно."},
  23:{items:{uz:["1) men","2) sen","3) siz (hurmat bilan)","4) u (erkak)","5) u (ayol)","6) biz","7) ular","8) assalomu alaykum","9) salom (doʻstga)","10) xayr"],en:["1) I","2) you (to a friend)","3) you (polite)","4) he","5) she","6) we","7) they","8) hello (polite)","9) hi (to a friend)","10) goodbye"]}},

@@ -12,7 +12,7 @@ const PAIRF={студент:"студентка",учитель:"учитель�
 const LOC={школа:"школе",больница:"больнице",университет:"университете",банк:"банке",магазин:"магазине",ресторан:"ресторане"};
 const WORKP=[["врач","больница"],["учитель","школа"],["учительница","школа"],["повар","ресторан"],["инженер","банк"],["водитель","магазин"]];   // «работаю»
 const STUDP=[["студент","университет"],["студентка","университет"]];                                                 // «учусь»
-const COUNTRY={"Узбекистан":"Узбекистана","Россия":"России","Англия":"Англии"};
+const COUNTRY={"Узбекистан":"Узбекистана","Россия":"России","Англия":"Англии","Китай":"Китая","Турция":"Турции"};   // США не меняется: отдельно (B.iz, k=0)
 const COUNTRYK=Object.keys(COUNTRY);
 const ALLPROF=["врач","инженер","повар","водитель","студент","студентка","учитель","учительница"];
 const MASC=["врач","инженер","повар","водитель","студент","учитель"];
@@ -71,7 +71,7 @@ function bank(sh,pk){
   if(k===1){const m=mk(["вы","я","он"],"вы");return {t:"choice",q:"— Где ___ работаете? — Я работаю в школе.",o:m.o,a:m.a,why:Y("«работаете» — с «вы».","«работаете» — «вы» bilan (siz).","«работаете» goes with «вы» (you).")}}
   const m=mk(["Я","Вы","Он"],"Я");return {t:"choice",q:"— ___ работаю в больнице. А вы?",o:m.o,a:m.a,why:Y("«работаю» — с «я».","«работаю» — «я» bilan (men).","«работаю» goes with «я» (I).")}};
  B.iz=()=>{const k=pk([0,1,2]);const c=pk(COUNTRYK);
-  if(k===0){const m=mk(["из","в","и"],"из");return {t:"choice",q:`Я ___ ${COUNTRY[c]}.`,o:m.o,a:m.a,why:Y(`Я из ${COUNTRY[c]}.`,`«из» — «-dan»: Я из ${COUNTRY[c]}.`,`«из» means «from»: Я из ${COUNTRY[c]}.`)}}
+  if(k===0){const c6=pk(COUNTRYK.concat(["США"]));const cf=COUNTRY[c6]||c6;const m=mk(["из","не","и"],"из");return {t:"choice",q:[`— Откуда вы? — Я ___ ${cf}.`,I("«Откуда» — qayerdan?","«Откуда» means «where from?»","«Откуда» — «qayerdan?»")],o:m.o,a:m.a,why:Y(`Я из ${cf}.`,`«из» — «-dan»: Я из ${cf}.`,`«из» means «from»: Я из ${cf}.`)}}
   if(k===1){const m=mk(["из","в","не"],"из");return {t:"choice",q:`Вы ___ ${COUNTRY[c]}? — Да, я из ${COUNTRY[c]}.`,o:m.o,a:m.a,why:Y(`«Вы из ${COUNTRY[c]}?»`,`«Вы из ${COUNTRY[c]}?» — «из» = «-dan».`,`«Вы из ${COUNTRY[c]}?» — «из» = «from».`)}}
   const others=COUNTRYK.filter(x=>x!==c);const m=mk([COUNTRY[c],c,COUNTRY[others[0]]],COUNTRY[c]);
   return {t:"choice",q:`Я из ___. (${c})`,o:m.o,a:m.a,why:Y(`После «из» слово меняется: ${c} → ${COUNTRY[c]}.`,`«из» dan keyin soʻz oʻzgaradi: ${c} → ${COUNTRY[c]}.`,`After «из» the word changes: ${c} → ${COUNTRY[c]}.`)}};

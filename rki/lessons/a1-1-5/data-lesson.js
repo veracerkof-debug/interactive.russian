@@ -45,5 +45,8 @@ LESSON.places=[
 LESSON.countries=[
  ["Узбекиста'н","из Узбекиста'на","Oʻzbekiston","Oʻzbekistondan","Uzbekistan"],
  ["Росси'я","из Росси'и","Rossiya","Rossiyadan","Russia"],
- ["А'нглия","из А'нглии","Angliya","Angliyadan","England"]
+ ["А'нглия","из А'нглии","Angliya","Angliyadan","England"],
+ ["Кита'й","из Кита'я","Xitoy","Xitoydan","China"],
+ ["Ту'рция","из Ту'рции","Turkiya","Turkiyadan","Turkey"],
+ ["США","из США","AQSH","AQSHdan","the USA"]
 ];

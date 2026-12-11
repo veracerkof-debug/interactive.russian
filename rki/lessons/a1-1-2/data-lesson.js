@@ -18,27 +18,27 @@ LESSON.dlg=[
   ["— ","Это Ахма'д. Он студе'нт.","Bu Ahmad. U yigit talaba.","This is Ahmad. He is a student."]]},
  {t:T3("Диалог 3. Это курс? Это кафе?","3-dialog. Bu kursmi? Bu kafemi?","Dialogue 3. Is this a course? Is this a café?"),l:[
   ["— ","Это курс?","Bu kursmi?","Is this a course?"],
-  ["— ","Да, это курс. Он здесь.","Ha, bu kurs. U bu yerda.","Yes, this is a course. It is here."],
+  ["— ","Да, это курс. Он здесь.","Ha, bu kurs. U boʻsha yerda.","Yes, this is a course. It is here."],
   ["— ","А это класс?","Bu esa sinfmi?","And is this a classroom?"],
-  ["— ","Да, это класс. Он там.","Ha, bu sinf. U u yerda.","Yes, this is a classroom. It is there."],
+  ["— ","Да, это класс. Он там.","Ha, bu sinf. U oʻsha yerda.","Yes, this is a classroom. It is there."],
   ["— ","А кафе'?","Kafe-chi?","And the café?"],
   ["— ","Вот оно'.","Mana u.","Here it is."]]}
 ];
 // ситуации: три места урока
 LESSON.sit=[
  {t:T3("На курсе","Kursda","On the course"),l:[
-  ["— Это А'нна. Она' здесь. — А Ахма'д? Он там.","— Bu Anna. U bu yerda. — Ahmad-chi? U u yerda.","— This is Anna. She is here. — And Ahmad? He is there."],
-  ["— Это курс. Он здесь.","— Bu kurs. U bu yerda.","— This is the course. It is here."]]},
+  ["— Это А'нна. Она' здесь. — А Ахма'д? Он там.","— Bu Anna. U boʻsha yerda. — Ahmad-chi? U oʻsha yerda.","— This is Anna. She is here. — And Ahmad? He is there."],
+  ["— Это курс. Он здесь.","— Bu kurs. U boʻsha yerda.","— This is the course. It is here."]]},
  {t:T3("В классе","Sinfda","In the classroom"),l:[
   ["— Где стол? — Вот он. — Где тетра'дь? — Вот она'.","— Stol qayerda? — Mana u. — Daftar qayerda? — Mana u.","— Where is the table? — Here it is. — Where is the notebook? — Here it is."],
   ["— Где сло'во? — Вот оно'. — Где дверь? — Вот она'.","— Soʻz qayerda? — Mana u. — Eshik qayerda? — Mana u.","— Where is the word? — Here it is. — Where is the door? — Here it is."]]},
  {t:T3("В кафе","Kafeda","In the café"),l:[
-  ["— Где кафе'? — Оно' здесь. — Где молоко'? — Вот оно'.","— Kafe qayerda? — U bu yerda. — Sut qayerda? — Mana u.","— Where is the café? — It is here. — Where is the milk? — Here it is."],
-  ["— Это па'па. Он там. — А это ма'ма. Она' здесь.","— Bu ota. U u yerda. — Bu esa ona. U bu yerda.","— This is dad. He is there. — And this is mum. She is here."]]}
+  ["— Где кафе'? — Оно' здесь. — Где молоко'? — Вот оно'.","— Kafe qayerda? — U boʻsha yerda. — Sut qayerda? — Mana u.","— Where is the café? — It is here. — Where is the milk? — Here it is."],
+  ["— Это па'па. Он там. — А это ма'ма. Она' здесь.","— Bu ota. U oʻsha yerda. — Bu esa ona. U boʻsha yerda.","— This is dad. He is there. — And this is mum. She is here."]]}
 ];
 LESSON.text={t:T3("Читаем: «Класс и кафе»","Oʻqiymiz: «Sinf va kafe»","We read: «Класс и кафе»"),
  s:["Это класс. Он здесь. Это окно' и дверь. Оно' здесь, а она' там.","Это А'нна. Она' студе'нтка. Это Ахма'д. Он студе'нт.","Это ма'ма и па'па. Она' здесь, а он там. Это кафе'. Оно' там."],
- u:["Bu sinf. U bu yerda. Bu deraza va eshik. Deraza bu yerda, eshik esa u yerda.","Bu Anna. U qiz talaba. Bu Ahmad. U yigit talaba.","Bu ona va ota. Ona bu yerda, ota esa u yerda. Bu kafe. U u yerda."],
+ u:["Bu sinf. U boʻsha yerda. Bu deraza va eshik. Deraza boʻsha yerda, eshik esa oʻsha yerda.","Bu Anna. U qiz talaba. Bu Ahmad. U yigit talaba.","Bu ona va ota. Ona boʻsha yerda, ota esa oʻsha yerda. Bu kafe. U oʻsha yerda."],
  e:["This is a classroom. It is here. This is a window and a door. It (the window) is here, and it (the door) is there.","This is Anna. She is a student. This is Ahmad. He is a student.","This is mum and dad. She is here, and he is there. This is a café. It is there."]};
 /* ---------- теория: блоки на трёх языках ---------- */
 LESSON.th={
@@ -68,7 +68,7 @@ LESSON.th={
      "Maʼnosiga koʻra emas: stol — erkak emas, kitob — ayol emas. Bu tilda tarixan shunday shakllangan, xuddi urgʻu yoki imlo kabi: har bir rus soʻzining oʻz jinsi (rod) bor — он, она yoki оно. Shuning uchun soʻzni olmosh bilan birga yodlaydilar: стол — он, книга — она, окно — оно.",
      "Not by meaning: a table is not a man, a book is not a woman. It happened in the language, like stress or spelling: every Russian word has its own gender (он, она or оно). So we learn a word together with its pronoun: стол — он, книга — она, окно — оно."),
   T3("Смотрите, как непредсказуемо: окно и дверь стоят рядом, но «оно» и «она». Папа и мама оба заканчиваются на -а, но «он» и «она». Есть помощь: по последней букве слова род часто можно узнать (см. ниже).",
-     "Qarang, bu qanchalik oldindan aytib boʻlmaydi: deraza va eshik yonma-yon, lekin «оно» va «она». Ota va ona ikkalasi ham -а bilan tugaydi, lekin «он» va «она». Yordam bor: oxirgi harf boʻyicha jinsni koʻpincha bilish mumkin (pastga qarang).",
+     "Koʻrib turibsiz, jins har doim ham harfga qarab aniqlanmaydi: deraza va eshik yonma-yon, lekin «оно» va «она». Ota va ona ikkalasi ham -а bilan tugaydi, lekin «он» va «она». Yordam bor: oxirgi harf boʻyicha jinsni koʻpincha bilish mumkin (pastga qarang).",
      "See how unpredictable it is: окно and дверь stand side by side, but they are «оно» and «она». папа and мама both end in -а, but they are «он» and «она». There is help: the last letter of a word often shows the gender (see below).")
  ],
  // таблица «он, она, оно»: [местоимение, слова, ответ]
@@ -144,7 +144,7 @@ LESSON.th={
  gloss:[
   ["брат","aka / uka","brother"],["се'стра","opa / singil","sister"],["друг","doʻst (yigit)","friend (male)"],["подру'га","dugona","friend (female)"],
   ["де'душка","bobo","grandfather"],["ба'бушка","buvi","grandmother"],["день","kun","day"],["мать","ona","mother"],["дочь","qiz (farzand)","daughter"],["соль","tuz","salt"],
-  ["учи'тель","oʻqituvchi","teacher"],["метро'","metro","metro"],["семья'","oila","family"],["где","qayerda","where"],["вот","mana","here is"],["здесь","bu yerda","here"],["там","u yerda","there"],
+  ["учи'тель","oʻqituvchi","teacher"],["метро'","metro","metro"],["семья'","oila","family"],["где","qayerda","where"],["вот","mana","here is"],["здесь","boʻsha yerda","here"],["там","oʻsha yerda","there"],
   ["А'нна, Ахма'д, Мари'я, Али'шер","ismlar","names"]
  ],
  chk:[

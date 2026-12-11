@@ -26,6 +26,14 @@ window.RKI_COURSE={
   {id:"a1-0-10",n:"A1-0.10",module:"A1-0",title:{ru:"Чтение и интонация. Итог модуля",uz:"Oʻqish va ohang. Modul yakuni",en:"Reading and intonation. Module review"},
    sub:{ru:"ИК-1, ИК-2, ИК-3, повторение алфавита",uz:"ИК-1, ИК-2, ИК-3, alifboni takrorlash",en:"ИК-1, ИК-2, ИК-3, alphabet review"}},
   {id:"a1-1-1",n:"A1-1.1",module:"A1-1",title:{ru:"Это… Кто это? Что это?",uz:"Bu… Bu kim? Bu nima?",en:"This is… Who is this? What is this?"},
-   sub:{ru:"Кто это? Что это? Да, нет, не; слова по ситуациям",uz:"Kim bu? Nima bu? Ha, yoʻq, emas; vaziyatlar boʻyicha soʻzlar",en:"Who is this? What is this? Yes, no, not; words by situation"}}
+   sub:{ru:"Кто это? Что это? Да, нет, не; слова по ситуациям",uz:"Kim bu? Nima bu? Ha, yoʻq, emas; vaziyatlar boʻyicha soʻzlar",en:"Who is this? What is this? Yes, no, not; words by situation"}},
+  {id:"a1-1-2",n:"A1-1.2",module:"A1-1",title:{ru:"Он, она, оно. Род существительных",uz:"Он, она, оно: soʻzning jinsi",en:"Он, она, оно: the gender of nouns"},
+   sub:{ru:"Какое слово стоит при существительном",uz:"Otdan oldin qaysi olmosh keladi",en:"Which pronoun goes with a noun"}},
+  {id:"a1-1-3",n:"A1-1.3",module:"A1-1",title:{ru:"Я, ты, вы… Здравствуйте!",uz:"Men, sen, siz… Assalomu alaykum!",en:"I, you, he, she… Hello!"},
+   sub:{ru:"Местоимения, ты и вы, приветствие",uz:"Olmoshlar, sen va siz, salomlashish",en:"Pronouns, ты and вы, greetings"}},
+  {id:"a1-1-4",n:"A1-1.4",module:"A1-1",title:{ru:"Откуда вы? Страны и национальности",uz:"Siz qayerdansiz? Mamlakatlar va millatlar",en:"Where are you from? Countries and nationalities"},
+   sub:{ru:"«Я из …», национальности",uz:"«Я из …», millatlar",en:"«Я из …», nationalities"}},
+  {id:"a1-1-5",n:"A1-1.5",module:"A1-1",title:{ru:"Профессии. Расскажи о себе",uz:"Kasblar. Oʻzingiz haqingizda gapirib bering",en:"Professions. Tell about yourself"},
+   sub:{ru:"«Я работаю», «Я учусь», итог модуля",uz:"«Я работаю», «Я учусь», modul yakuni",en:"«Я работаю», «Я учусь», module review"}}
  ]
 };

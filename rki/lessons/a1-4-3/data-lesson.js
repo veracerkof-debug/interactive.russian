@@ -28,8 +28,8 @@ LESSON.sit=[
 ];
 LESSON.text={t:"Читаем: «Где они?»",
  s:["Меня' зову'т Кейт. Я из А'нглии. Сейча'с я в Росси'и. Я рабо'таю в шко'ле.","Э'то Ахма'д. Он из Узбекиста'на. Сейча'с он в Ита'лии, на экску'рсии.","Э'то Ноди'ра. Она' студе'нтка. Сейча'с она' на ле'кции в университе'те. Э'то А'нна. Она' на ста'нции.","Э'то Али'шер. Он в поликли'нике. Э'то ма'ма и па'па. Они' на заня'тии."],
- u:["Mening ismim Keyt. Men Angliyadanman. Hozir Rossiyadaman. Men maktabda ishlayman.","Bu Ahmad. U Oʻzbekistondan. Hozir u Italiyada, ekskursiyada.","Bu Nodira. U talaba. Hozir u universitetda, maʼruzada. Bu Anna. U stansiyada.","Bu Alisher. U poliklinikada. Bu onam va dadam. Ular ishda."],
- e:["My name is Kate. I am from England. Now I am in Russia. I work at a school.","This is Ahmad. He is from Uzbekistan. Now he is in Italy, on an excursion.","This is Nodira. She is a student. Now she is at a lecture at the university. This is Anna. She is at the bus stop.","This is Alisher. He is in the library. These are mum and dad. They are at work."]};
+ u:["Mening ismim Keyt. Men Angliyadanman. Hozir Rossiyadaman. Men maktabda ishlayman.","Bu Ahmad. U Oʻzbekistondan. Hozir u Italiyada, ekskursiyada.","Bu Nodira. U talaba. Hozir u universitetda, maʼruzada. Bu Anna. U stansiyada.","Bu Alisher. U poliklinikada. Bu onam va dadam. Ular mashgʻulotda."],
+ e:["My name is Kate. I am from England. Now I am in Russia. I work at a school.","This is Ahmad. He is from Uzbekistan. Now he is in Italy, on an excursion.","This is Nodira. She is a student. Now she is at a lecture at the university. This is Anna. She is at the station.","This is Alisher. He is at the clinic. These are mum and dad. They are at class."]};
 // слова на -ия / -ие: [Кто? Что?, Где? (с «в» / «на»), uz, en]
 LESSON.iiList=[
  ["Росси'я","в Росси'и","Rossiyada","in Russia"],

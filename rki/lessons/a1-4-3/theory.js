@@ -1,10 +1,13 @@
 /* Теория урока A1-4.3: функция (E) => HTML; вызывается при каждой отрисовке вкладки «Теория». Ступень Л1: родной язык + русские команды. */
 LESSON.theory=function(E){
-const {S,L,esc,fmt,nat,tl,trF,MT,BT,HD,pl,WORDS,isCore,ALL,TESTN,tabN}=E;
+const {S,L,esc,fmt,nat,tl,trF,pl,WORDS,isCore,ALL,TESTN,tabN}=E;
 const DLG=L.dlg,SIT=L.sit,TEXT=L.text,DLGT=L.dlgT,SITT=L.sitT,MODELS=L.models;
 const ru=S.lang==="ru";
 const NT=(a,b,c)=>ru?fmt(a):fmt(nat(b,c));   // длинный текст — только родной язык (русская строка — лишь в заголовках и командах)
 const P=(a,b,c)=>`<p>${NT(a,b,c)}</p>`;
+// заголовки и подписи: в режиме «Русский» — русские, иначе — только родной язык (на Л1 русский метаязык не показываем; русские команды — отдельно)
+const BT=(a,b,c)=>NT(a,b,c),MT=NT;
+const HD=(tag,cls,a,b,c)=>`<${tag}${cls?` class="${cls}"`:""}>${NT(a,b,c)}</${tag}>`;
 // таблица: head — [ru,uz,en] столбцов; rows — [ячейка, …], ячейка — строка (русский материал) или [uz,en] (метаязык)
 const TBL=(head,rows)=>`<div class="card tw"><table>${head?`<tr>${head.map(h=>`<th>${BT(h[0],h[1],h[2])}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(c=>typeof c==="string"?`<td class="ru">${fmt(c)}</td>`:`<td>${ru?"":esc(nat(c[0],c[1],""))}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const NOTE=(title,body)=>`<div class="note"><b>${title}.</b> ${body}</div>`;
@@ -23,9 +26,9 @@ const goalRu=`Сказать, где человек и где место: в И�
 const goalUz=`Odam va joy qayerdaligini aytish: в Италии, на лекции, в поликлинике. Esda tuting: -ия va -ие bilan tugaydigan soʻzlar «Где?» shaklida -ии bilan tugaydi (Россия → в России). 20 ta joy uchun «в» yoki «на» ni tanlash.`;
 const goalEn=`To say where a person is and where a place is: в Италии, на лекции, в поликлинике. To remember: words ending in -ия and -ие end in -ии in the «Где?» form (Россия → в России). To choose «в» or «на» for 20 places.`;
 const compUz=[`Oʻzbek tilida hamma joyga «-da» qoʻshiladi: maktabda, koʻrgazmada, Italiyada. Ruscha ikkita narsa kerak: предлог («в» yoki «на») va soʻz oxiridagi -е yoki -ии: в школе, на выставке, в Италии.`,`«в» yoki «на» ni ona tilingiz tanlamaydi, rus tili tanlaydi: «на выставке», «на занятии», lekin «в школе». Har bir juftlikni bitta soʻz kabi yodlang.`,`«-da» ning oʻzi yetmaydi: «Откуда?» (qayerdan?) uchun «из» kerak: из Англии. «в Англии» — Angliyada, «из Англии» — Angliyadan.`,`«кафе», «метро», «кино» oʻzgarmaydi: в кафе, в метро, в кино.`];
-const compEn=[`In English you say «in» or «at»: in Italy, at the lecture, at the post office. In Russian you need two things: the word «в» or «на», and the new ending -е or -ии: в школе, на выставке, в Италии.`,`Your own language does not choose «в» or «на» for you: «на выставке» = at the post office, «на занятии» = at work, but «в школе» = at school. Learn each pair as one unit.`,`One more word is needed for «from where?»: «из»: из Англии. «в Англии» = in England, «из Англии» = from England.`,`«кафе», «метро», «кино» do not change: в кафе, в метро, в кино.`];
+const compEn=[`In English you say «in» or «at»: in Italy, at the lecture, at the exhibition. In Russian you need two things: the word «в» or «на», and the new ending -е or -ии: в школе, на выставке, в Италии.`,`Your own language does not choose «в» or «на» for you: «на выставке» = at the exhibition, «на занятии» = at work, but «в школе» = at school. Learn each pair as one unit.`,`One more word is needed for «from where?»: «из»: из Англии. «в Англии» = in England, «из Англии» = from England.`,`«кафе», «метро», «кино» do not change: в кафе, в метро, в кино.`];
 const compare=ru?"":NOTE(BT("Если сравнить с вашим языком","Ona tilingiz bilan solishtirsak","Compared with your language"),`<ul style="margin:6px 0 0 18px;padding:0">${(S.lang==="uz"?compUz:compEn).map(t=>`<li>${fmt(t)}</li>`).join("")}</ul>`);
-const cmds=`<div class="card tw"><table>${[["Выберите","Tanlang","Choose"],["Вставьте","Qoʻying, yozing","Insert, fill in"],["Ответьте","Javob bering","Answer"]].map(c=>`<tr><td class="ru"><b>${fmt(c[0])}</b></td><td>${ru?"":esc(nat(c[1],c[2]))}</td></tr>`).join("")}</table></div>`;
+const cmds=`<div class="card tw"><table>${[["Выберите","Tanlang","Choose"],["Вставьте","Qoʻying, yozing","Insert, fill in"],["Напишите","Yozing","Write"],["Скажите","Ayting","Say"]].map(c=>`<tr><td class="ru"><b>${fmt(c[0])}</b></td><td>${ru?"":esc(nat(c[1],c[2]))}</td></tr>`).join("")}</table></div>`;
 return `<h1>${esc(nat(L.title.uz,L.title.en,L.title.ru))}</h1>
 <div class="goal"><b>${BT("Цель урока","Darsning maqsadi","Aim of the lesson")}.</b> ${NT(goalRu,goalUz,goalEn)} ${NT(`Сначала выучите ${nC} основных слов, потом остальные (вкладка «${tabN("voc")}»).`,`Avval ${nC} ta asosiy soʻzni, keyin qolganlarini oʻrganing («${tabN("voc")}» boʻlimi).`,`First learn the ${nC} core words, then the rest (the «${tabN("voc")}» tab).`)}</div>
 ${HD("h2","part","Часть 1. Читаем","1-qism. Oʻqiymiz","Part 1. Reading")}${HD("h3","","Диалоги","Dialoglar","Dialogues")}${dlg}
@@ -40,7 +43,7 @@ ${HD("h3","","Как читать","Qanday oʻqiladi","How to read")}
 <li>${NT("«в» и «на» читаем вместе со следующим словом, как одно слово: «в Ита́лии», «на ле́кции».","«в» va «на» ni keyingi soʻz bilan birga, bitta soʻz kabi oʻqiymiz: «в Ита́лии», «на ле́кции».","We read «в» and «на» together with the next word, like one word: «в Ита́лии», «на ле́кции».")}</li>
 </ul>
 ${HD("h3","","Команды урока","Dars buyruqlari","Commands of the lesson")}
-${P("В заданиях рядом с вашим языком стоит короткая русская команда. Сегодня — три команды:","Topshiriqlarda ona tilingiz yonida qisqa ruscha buyruq turadi. Bugun — uchta buyruq:","In the tasks, a short Russian command stands next to your language. Today there are three commands:")}${cmds}
+${P("В заданиях рядом с вашим языком стоит короткая русская команда. Сегодня — четыре команды:","Topshiriqlarda ona tilingiz yonida qisqa ruscha buyruq turadi. Bugun — toʻrtta buyruq:","In the tasks, a short Russian command stands next to your language. Today there are four commands:")}${cmds}
 ${HD("h3","","Текст","Matn","Text")}${textB}
 ${HD("h2","part","Часть 2. Запоминаем","2-qism. Yodlaymiz","Part 2. Remembering")}
 ${HD("h3","","Повторим: «Где?» = в / на + -е","Takrorlaymiz: «Где?» = в / на + -е","Let us repeat: «Где?» = в / на + -е")}

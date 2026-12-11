@@ -27,7 +27,7 @@ LESSON.gn={
 };
 // заголовки диалогов, ситуаций и текста
 LESSON.dlgT=[["1-dialog. Assalomu alaykum! (siz)","Dialogue 1. Hello! («вы»)"],["2-dialog. Salom! (sen)","Dialogue 2. Hi! («ты»)"],["3-dialog. Bu kim? (surat)","Dialogue 3. Who is this? (a photo)"]];
-LESSON.sitT=[["Sinfda (siz)","In the classroom («вы»)"],["Parkda (sen)","In the park («ты»)"],["U kim? U kim? (u, u)","Who is he? Who is she?"],["Ular qayerda? Siz qayerdasiz?","Where are they? Where are you?"]];
+LESSON.sitT=[["Sinfda (siz)","In the classroom («вы»)"],["Parkda (sen)","In the park («ты»)"],["U kim? Ular kim?","Who is he? Who is she?"],["Ular qayerda? Siz qayerdasiz?","Where are they? Where are you?"]];
 LESSON.textT=["Oʻqiymiz: «Привет!»","We read: «Привет!»"];
 // переопределения полей упражнений (ключ — n): {uz,en} или строка для обоих языков; поля: mat, items, key
 LESSON.ovr={

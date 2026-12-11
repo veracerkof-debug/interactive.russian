@@ -17,7 +17,7 @@ LESSON.dlg=[
   ["— ","Ноди'ра, кто э'то?","Nodira, bu kim?","Nodira, who is this?"],
   ["— ","Э'то Ахма'д. Э'то его' па'па и его' ма'ма.","Bu Ahmad. Bu uning otasi va uning onasi.","This is Ahmad. This is his dad and his mum."],
   ["— ","А э'то кто?","Bu esa kim?","And who is this?"],
-  ["— ","Э'то моя' тётя Ло'ла и её муж. Э'то мой дя'дя.","Bu mening xolam (ammam) Lola va uning eri. Bu mening togʻam (amakim).","This is my aunt Lola and her husband. This is my uncle."],
+  ["— ","Э'то моя' тётя Мари'я и её муж. Э'то мой дя'дя.","Bu mening xolam (ammam) Mariya va uning eri. Bu mening togʻam (amakim).","This is my aunt Mariya and her husband. This is my uncle."],
   ["— ","А где их дом?","Ularning uyi qayerda?","And where is their house?"],
   ["— ","Вот их дом. Зде'сь их ку'хня.","Mana ularning uyi. Bu yerda ularning oshxonasi.","Here is their house. Here is their kitchen."]]}
 ];
@@ -25,7 +25,7 @@ LESSON.sit=[
  {t:"На семейном фото",l:[["Э'то моя' ма'ма и мой па'па. Они' — мои' роди'тели.","Bu mening onam va otam. Ular — mening ota-onam.","This is my mum and my dad. They are my parents."],["Э'то мой брат и моя' сестра'. Э'то на'ша семья'.","Bu mening akam (ukam) va opam (singlim). Bu bizning oilamiz.","This is my brother and my sister. This is our family."]]},
  {t:"Дома",l:[["Э'то наш дом. Зде'сь на'ша ку'хня и моя' ко'мната.","Bu bizning uyimiz. Bu yerda bizning oshxonamiz va mening xonam.","This is our house. Here are our kitchen and my room."],["Вот моё окно'. Вот твоё кре'сло.","Mana mening derazam. Mana sening kreslong.","Here is my window. Here is your armchair."]]},
  {t:"В классе",l:[["— Э'то твоя' тетра'дь? — Нет, э'то не моя' тетра'дь.","— Bu sening daftaringmi? — Yoʻq, bu mening daftarim emas.","— Is this your notebook? — No, this is not my notebook."],["Вот мой слова'рь. А вот ва'ши ключи'.","Mana mening lugʻatim. Mana esa sizning kalitlaringiz.","Here is my dictionary. And here are your keys."]]},
- {t:"Друг и его семья",l:[["Э'то Ахма'д. Его' ма'ма — врач. Его' сестра' — студе'нтка.","Bu Ahmad. Uning onasi — shifokor. Uning singlisi (opasi) — talaba (qiz).","This is Ahmad. His mum is a doctor. His sister is a student."],["Э'то А'нна. Её брат — инжене'р. Э'то А'нна и Ахма'д. Э'то их дом.","Bu Anna. Uning akasi (ukasi) — muhandis. Bu Anna va Ahmad. Bu ularning uyi.","This is Anna. Her brother is an engineer. This is Anna and Ahmad. This is their house."]]}
+ {t:"Друг и его семья",l:[["Э'то Ахма'д. Его' па'па — врач. Его' сестра' — студе'нтка.","Bu Ahmad. Uning otasi — shifokor. Uning singlisi (opasi) — talaba (qiz).","This is Ahmad. His dad is a doctor. His sister is a student."],["Э'то А'нна. Её брат — инжене'р. Э'то А'нна и Ахма'д. Э'то их дом.","Bu Anna. Uning akasi (ukasi) — muhandis. Bu Anna va Ahmad. Bu ularning uyi.","This is Anna. Her brother is an engineer. This is Anna and Ahmad. This is their house."]]}
 ];
 LESSON.text={t:"Читаем: «Моя семья»",
  s:["Меня' зову'т Ноди'ра. Э'то моя' семья'.","Э'то мой па'па и моя' ма'ма. Они' учителя'. Они' рабо'тают в шко'ле.","Э'то мой брат Али'шер и моя' сестра' А'нна. Они' игра'ют в па'рке.","Э'то наш дом. Зде'сь на'ша ку'хня. Вот моя' ко'мната и моё окно'."],

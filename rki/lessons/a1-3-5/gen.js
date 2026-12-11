@@ -54,7 +54,7 @@ function bank(sh,pk){
   if(k===0){const male=pk([0,1]);const nm=pk(male?MEN:WOM);const m=mk(male?["ему","ей","вам"]:["ей","ему","вам"],male?"ему":"ей");
    return {t:"choice",q:[`Это ${nm}. Сколько ___ лет?`,I("Soʻzni tanlang.","Choose the word.","Выберите слово.")],o:m.o,a:m.a,why:Y(male?"Он → «ему».":"Она → «ей».",male?"U (erkak) → «ему».":"U (ayol) → «ей».",male?"He → «ему».":"She → «ей».")}}
   if(k===1){const fr=pk([0,1]);const cue=fr?["Друг (ты).",I("Doʻstingizga «ты» deysiz.","You say «ты» to a friend.","Другу говорят «ты».")]:["Учитель (вы).",I("Oʻqituvchiga «вы» deysiz.","You say «вы» to a teacher.","Учителю говорят «вы».")];
-   const m=mk(["тебе","вам"],fr?"тебе":"вам");
+   const m=mk(["тебе","вам","мне"],fr?"тебе":"вам");
    return {t:"choice",q:[cue[0]+" Сколько ___ лет?",cue[1]],o:m.o,a:m.a,why:Y(fr?"Другу — «ты» → «тебе».":"Взрослому, вежливо — «вы» → «вам».",fr?"Doʻstga — «ты» → «тебе».":"Katta yoshliga, hurmat bilan — «вы» → «вам».",fr?"A friend — «ты» → «тебе».":"An adult, polite — «вы» → «вам».")}}
   const w=pk(["вам","тебе","ему","ей"]);const n=pk([12,14,16,17,18,19,20,25,30,33,35,40,45,50,60,70]);const ans={"вам":"Мне","тебе":"Мне","ему":"Ему","ей":"Ей"}[w];
   const m=mk(["Мне","Ему","Ей"],ans);

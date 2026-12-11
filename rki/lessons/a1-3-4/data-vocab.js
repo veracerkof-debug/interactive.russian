@@ -13,8 +13,8 @@ LESSON.vocab.words=[
  ["кварти'ра","kvartira","flat, apartment",2,1],
  ["ку'хня","oshxona","kitchen",2,1],
  ["кре'сло","kreslo","armchair",3,1],
- ["по'лка","javon","shelf",2,1],
- ["таре'лка","likopcha","plate",2,1],
+ ["по'лка","tokcha","shelf",2,1],
+ ["таре'лка","likop","plate",2,1],
  ["стака'н","stakan","glass (for drinking)",1,1],
  ["холоди'льник","muzlatgich","fridge, refrigerator",1,1],
  // 2 Семья и вещи

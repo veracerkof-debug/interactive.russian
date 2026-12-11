@@ -25,7 +25,7 @@ LESSON.gn={
  "Перевод предложений":["Gaplarni tarjima qilish","Translating sentences"],
  "Закончи текст":["Matnni tugating","Finish the text"],
  "Составь предложения":["Gaplar tuzing","Make sentences"],
- "Комплексное: семья Ахмада":["Murakkab topshiriq: Ahmadning oilasi","Complex task: Ahmad's family"],
+ "Комплексное: семья Тимура":["Murakkab topshiriq: Timurning oilasi","Complex task: Timur's family"],
  "Устно: читаем возраст":["Ogʻzaki: yoshni oʻqiymiz","Spoken: we read the age"],
  "В паре: сколько лет?":["Juftlikda: necha yosh?","In pairs: how old?"],
  "Устно: расскажи о родственниках":["Ogʻzaki: qarindoshlar haqida","Spoken: about relatives"],

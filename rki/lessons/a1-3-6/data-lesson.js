@@ -4,18 +4,18 @@
 // «Ему», «ей», «мне», «тебе» — готовые слова: падеж не объясняется. Числа в тексте и заданиях — цифрами.
 LESSON.dlg=[
  {t:"Диалог 1. Кто это?",l:[
-  ["— ","Ахмад, кто это?","Ahmad, bu kim?","Ahmad, who is this?"],
+  ["— ","Тимур, кто это?","Timur, bu kim?","Timur, who is this?"],
   ["— ","Это моя семья. Это мой папа. Он врач.","Bu mening oilam. Bu mening dadam. U shifokor.","This is my family. This is my dad. He is a doctor."],
   ["— ","Сколько ему лет?","Uning yoshi nechada?","How old is he?"],
   ["— ","Ему 48 лет.","U 48 yoshda.","He is 48."],
   ["— ","А это кто?","Bu esa kim?","And who is this?"],
-  ["— ","Это моя сестра Нодира. Ей 16 лет.","Bu mening singlim Nodira. U 16 yoshda.","This is my sister Nodira. She is 16."]]},
+  ["— ","Это моя сестра Дильноза. Ей 16 лет.","Bu mening singlim Dilnoza. U 16 yoshda.","This is my sister Dilnoza. She is 16."]]},
  {t:"Диалог 2. Сколько тебе лет?",l:[
-  ["— ","Привет! Меня зовут Кейт. Как тебя зовут?","Salom! Mening ismim Keyt. Seni nima deb chaqirishadi?","Hi! My name is Kate. What is your name?"],
-  ["— ","Меня зовут Анна. Очень приятно.","Mening ismim Anna. Juda yoqimli.","My name is Anna. Nice to meet you."],
+  ["— ","Привет! Меня зовут Кейт. Как тебя зовут?","Salom! Mening ismim Keyt. Isming nima?","Hi! My name is Kate. What is your name?"],
+  ["— ","Меня зовут Анна. Очень приятно.","Mening ismim Anna. Tanishganimdan xursandman.","My name is Anna. Nice to meet you."],
   ["— ","Сколько тебе лет, Анна?","Necha yoshdasan, Anna?","How old are you, Anna?"],
-  ["— ","Мне 17 лет. А тебе?","Men 17 yoshdaman. Sen-chi?","I am 17. And you?"],
-  ["— ","Мне 20 лет. Я студентка.","Men 20 yoshdaman. Men talabaman.","I am 20. I am a student."]]},
+  ["— ","Мне 15 лет. А тебе?","Men 15 yoshdaman. Sen-chi?","I am 15. And you?"],
+  ["— ","Мне 24 года. Я работаю в школе.","Men 24 yoshdaman. Men maktabda ishlayman.","I am 24. I work at school."]]},
  {t:"Диалог 3. Эти люди — твои родители?",l:[
   ["— ","Анна, это твои родители?","Anna, bu sening ota-onangmi?","Anna, are these your parents?"],
   ["— ","Да, это мои родители. Это мой отец. Он инженер.","Ha, bu mening ota-onam. Bu mening otam. U muhandis.","Yes, these are my parents. This is my father. He is an engineer."],
@@ -26,14 +26,14 @@ LESSON.dlg=[
 ];
 LESSON.sit=[
  {t:"На семейном фото",l:[["Это моя семья. Это мой папа. Он врач.","Bu mening oilam. Bu mening dadam. U shifokor.","This is my family. This is my dad. He is a doctor."],["Это моя мама. Она учительница. Ей 45 лет.","Bu mening onam. U oʻqituvchi. U 45 yoshda.","This is my mum. She is a teacher. She is 45."]]},
- {t:"Знакомимся",l:[["Меня зовут Ахмад. Мне 19 лет.","Mening ismim Ahmad. Men 19 yoshdaman.","My name is Ahmad. I am 19."],["— Сколько тебе лет? — Мне 21 год.","— Necha yoshdasan? — Men 21 yoshdaman.","— How old are you? — I am 21."]]},
- {t:"Этот, эта, эти",l:[["Эта девочка — моя сестра Нодира. Ей 16 лет.","Bu qiz — mening singlim Nodira. U 16 yoshda.","This girl is my sister Nodira. She is 16."],["Этот мальчик — мой брат Алишер. Ему 12 лет.","Bu bola — mening ukam Alisher. U 12 yoshda.","This boy is my brother Alisher. He is 12."]]},
+ {t:"Знакомимся",l:[["Меня зовут Тимур. Мне 19 лет.","Mening ismim Timur. Men 19 yoshdaman.","My name is Timur. I am 19."],["— Сколько тебе лет? — Мне 21 год.","— Necha yoshdasan? — Men 21 yoshdaman.","— How old are you? — I am 21."]]},
+ {t:"Этот, эта, эти",l:[["Эта девочка — моя сестра Дильноза. Ей 16 лет.","Bu qiz — mening singlim Dilnoza. U 16 yoshda.","This girl is my sister Dilnoza. She is 16."],["Этот мальчик — мой брат Руслан. Ему 12 лет.","Bu bola — mening ukam Ruslan. U 12 yoshda.","This boy is my brother Ruslan. He is 12."]]},
  {t:"Бабушка и дедушка",l:[["Это моя бабушка. Ей 70 лет. Она дома.","Bu mening buvim. U 70 yoshda. U uyda.","This is my grandmother. She is 70. She is at home."],["Это мой дедушка. Ему 72 года. Он гуляет в парке.","Bu mening bobom. U 72 yoshda. U parkda sayr qilmoqda.","This is my grandfather. He is 72. He is walking in the park."]]}
 ];
 LESSON.text={t:"Читаем: «Это моя семья»",
- s:["Меня зовут Ахмад. Мне 19 лет. Я студент.","Это моя семья. Это мой папа. Ему 48 лет. Он врач. Он работает в больнице.","Это моя мама. Ей 45 лет. Она учительница. Она работает в школе.","Это мой брат Алишер. Ему 12 лет. Он любит играть.","Это моя сестра Нодира. Ей 16 лет. Она любит читать.","Мы часто гуляем вместе в парке."],
- u:["Mening ismim Ahmad. Men 19 yoshdaman. Men talabaman.","Bu mening oilam. Bu mening dadam. U 48 yoshda. U shifokor. U kasalxonada ishlaydi.","Bu mening onam. U 45 yoshda. U oʻqituvchi. U maktabda ishlaydi.","Bu mening ukam Alisher. U 12 yoshda. U oʻynashni yaxshi koʻradi.","Bu mening singlim Nodira. U 16 yoshda. U oʻqishni yaxshi koʻradi.","Biz tez-tez birga parkda sayr qilamiz."],
- e:["My name is Ahmad. I am 19. I am a student.","This is my family. This is my dad. He is 48. He is a doctor. He works in a hospital.","This is my mum. She is 45. She is a teacher. She works at school.","This is my brother Alisher. He is 12. He likes to play.","This is my sister Nodira. She is 16. She likes to read.","We often walk together in the park."]};
+ s:["Меня зовут Тимур. Мне 19 лет. Я студент.","Это моя семья. Это мой папа. Ему 48 лет. Он врач. Он работает в больнице.","Это моя мама. Ей 45 лет. Она учительница. Она работает в школе.","Это мой брат Руслан. Ему 12 лет. Он любит играть.","Это моя сестра Дильноза. Ей 16 лет. Она любит читать.","Мы часто гуляем вместе в парке."],
+ u:["Mening ismim Timur. Men 19 yoshdaman. Men talabaman.","Bu mening oilam. Bu mening dadam. U 48 yoshda. U shifokor. U kasalxonada ishlaydi.","Bu mening onam. U 45 yoshda. U oʻqituvchi. U maktabda ishlaydi.","Bu mening ukam Ruslan. U 12 yoshda. U oʻynashni yaxshi koʻradi.","Bu mening singlim Dilnoza. U 16 yoshda. U oʻqishni yaxshi koʻradi.","Biz tez-tez birga parkda sayr qilamiz."],
+ e:["My name is Timur. I am 19. I am a student.","This is my family. This is my dad. He is 48. He is a doctor. He works in a hospital.","This is my mum. She is 45. She is a teacher. She works at school.","This is my brother Ruslan. He is 12. He likes to play.","This is my sister Dilnoza. She is 16. She likes to read.","We often walk together in the park."]};
 // мой / твой: [мужской, женский, много, пример (одно из слов), uz, en]
 LESSON.poss=[
  ["мой","моя","мои"],
@@ -78,5 +78,5 @@ LESSON.scheme=[
 LESSON.models=[
  {ru:"Это моя семья. Это мой папа. Ему 45 лет. Он врач. Он работает в больнице. Мы часто гуляем вместе.",uz:"Bu mening oilam. Bu mening dadam. U 45 yoshda. U shifokor. U kasalxonada ishlaydi. Biz tez-tez birga sayr qilamiz.",en:"This is my family. This is my dad. He is 45. He is a doctor. He works in a hospital. We often walk together."},
  {ru:"Это моя семья. Это моя мама. Ей 42 года. Она учительница. Она работает в школе. Она любит читать.",uz:"Bu mening oilam. Bu mening onam. U 42 yoshda. U oʻqituvchi. U maktabda ishlaydi. U oʻqishni yaxshi koʻradi.",en:"This is my family. This is my mum. She is 42. She is a teacher. She works at school. She likes to read."},
- {ru:"Это моя семья. Это мой брат Алишер. Ему 12 лет. Это моя сестра Нодира. Ей 16 лет. Они любят играть.",uz:"Bu mening oilam. Bu mening ukam Alisher. U 12 yoshda. Bu mening singlim Nodira. U 16 yoshda. Ular oʻynashni yaxshi koʻradi.",en:"This is my family. This is my brother Alisher. He is 12. This is my sister Nodira. She is 16. They like to play."}
+ {ru:"Это моя семья. Это мой брат Руслан. Ему 12 лет. Это моя сестра Дильноза. Ей 16 лет. Они любят играть.",uz:"Bu mening oilam. Bu mening ukam Ruslan. U 12 yoshda. Bu mening singlim Dilnoza. U 16 yoshda. Ular oʻynashni yaxshi koʻradi.",en:"This is my family. This is my brother Ruslan. He is 12. This is my sister Dilnoza. She is 16. They like to play."}
 ];

@@ -7,8 +7,8 @@ LESSON.gn={"Слова и перевод":["Soʻz va tarjima","Words and transla
 // названия ситуаций словаря: индекс как в SITS
 LESSON.vocab.sitN=[["Этот, эта, это, эти","Kvartira va oshxona","Oila va narsalar"],["Этот, эта, это, эти","Flat and kitchen","Family and things"]];
 // заголовки диалогов, ситуаций и текста
-LESSON.dlgT=[["1-dialog. Bu kim?","Dialogue 1. Who is this?"],["2-dialog. Qayerda?","Dialogue 2. Where?"],["3-dialog. Kvartirada","Dialogue 3. In the flat"]];
-LESSON.sitT=[["Suratda","In a photo"],["Xonada","In the room"],["Oshxonada","In the kitchen"],["Parkda","In the park"]];
+LESSON.dlgT=[["1-dialog. Bu kim?","Dialogue 1. Who is this?"],["2-dialog. Qayerda?","Dialogue 2. Where?"],["3-dialog. Kvartira","Dialogue 3. The flat"]];
+LESSON.sitT=[["Surat","Photo"],["Xona","Room"],["Oshxona","Kitchen"],["Park","Park"]];
 LESSON.textT=["Oʻqiymiz: «Эта квартира»","We read: «Эта квартира»"];
 LESSON.sample=["Namuna javob:","Sample answer:"];
 // слова-варианты ответов: рядом даём перевод

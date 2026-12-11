@@ -106,7 +106,7 @@ function bank(sh,pk){
  B.verb=(n0,pl0)=>{const pool=NOUNS.filter(x=>vbOf(x).length);const n=n0&&vbOf(n0).length?n0:pk(pool);const v=pk(vbOf(n));
   const many=n.g==="p"?true:(n.pl?(pl0===undefined?pk([0,1])===1:pl0):false);
   const S0=many?`Эти ${n.ps}`:`${Cap(DEM[n.g])} ${n.ss}`;const right=many?v[0]:v[1];
-  const m=mk(many?[v[0],v[1],v[2]]:[v[1],v[0],v[2]],right);
+  const m=mk(many?[v[0],v[1]]:[v[1],v[0]],right);
   return {t:"choice",q:[`${S0} ___ ${v[3]}.`,I("Feʼlni tanlang.","Choose the verb.","Выберите глагол.")],o:m.o,a:m.a,
    why:Y(many?`«${S0}» — много, это «они»: ${v[0]}.`:`«${S0}» — один, это «${PRON[n.g]}»: ${v[1]}.`,many?`«${S0}» — koʻp, bu «они»: ${v[0]}.`:`«${S0}» — bitta, bu «${PRON[n.g]}»: ${v[1]}.`,many?`«${S0}» is many, it is «они»: ${v[0]}.`:`«${S0}» is one, it is «${PRON[n.g]}»: ${v[1]}.`)}};
  // --- порядок слов

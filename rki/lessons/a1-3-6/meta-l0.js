@@ -34,7 +34,7 @@ LESSON.gn={
  "Рассказ по таблице":["Jadval boʻyicha hikoya","A story from a table"]
 };
 // названия ситуаций словаря: индекс как в SITS
-LESSON.vocab.sitN=[["Yangi soʻzlar: oila","Takrorlash: yosh","Takrorlash: mening, sening, bu"],["New words: family","Review: age","Review: my, your, this"]];
+LESSON.vocab.sitN=[["Oila: yangisi — оте́ц","Takrorlash: yosh","Takrorlash: mening, sening, bu"],["Family: new — оте́ц","Review: age","Review: my, your, this"]];
 // заголовки диалогов, ситуаций и текста
 LESSON.dlgT=[["1-dialog. Bu kim?","Dialogue 1. Who is this?"],["2-dialog. Necha yoshdasan?","Dialogue 2. How old are you?"],["3-dialog. Bu odamlar — sening ota-onangmi?","Dialogue 3. Are these people your parents?"]];
 LESSON.sitT=[["Oilaviy suratda","In a family photo"],["Tanishamiz","Getting to know each other"],["Bu, bu, bular","This (m), this (f), these"],["Buvi va bobo","Grandmother and grandfather"]];

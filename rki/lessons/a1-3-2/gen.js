@@ -68,12 +68,12 @@ function bank(sh,pk){
    case 0:return ord(["Это",m.ps],`Это ${m.pl}`,".",Y("Порядок: «Это» + слово.","Tartib: «Это» + soʻz.","Order: «Это» + the word."));
    case 1:return ord(["Кто","это"],"Кто это","?",Y("Сначала «Кто», потом «это».","Avval «Кто», keyin «это».","First «Кто», then «это»."),I("Savol tuzing.","Make a question.","Составьте вопрос."));
    case 2:return ord(["Что","это"],"Что это","?",Y("Сначала «Что», потом «это».","Avval «Что», keyin «это».","First «Что», then «это»."),I("Savol tuzing.","Make a question.","Составьте вопрос."));
-   case 3:return ord([S0.replace("дома'","дома'"),v[0],v[3]],[`${S0} ${v[0]} ${v[3]}`,`${S0} ${v[3]} ${v[0]}`,`${Cap(v[3])} ${nv.pl} ${v[0]}`],".",OW);
-   case 4:return ord(["Где",SUBJ(n)],`Где ${n.pl}`,"?",Y("Сначала «Где», потом слово.","Avval «Где», keyin soʻz.","First «Где», then the word."),I("Savol tuzing.","Make a question.","Составьте вопрос."));
+   case 3:return ord([S0,v[0],v[3]],`${S0} ${v[0]} ${v[3]}`,".",OW);
+   case 4:return ord(["Где",n.ps],`Где ${n.pl}`,"?",Y("Сначала «Где», потом слово.","Avval «Где», keyin soʻz.","First «Где», then the word."),I("Savol tuzing.","Make a question.","Составьте вопрос."));
    case 5:{const f=pk(F5);return ord([f[0],f[1],f[2]+" —",f[3]],`${f[0]} ${f[1]} ${f[2]} — ${f[3]}`,".",Y("Порядок: имена — тире — слово.","Tartib: ismlar — tire — soʻz.","Order: names — dash — the word."))}
    case 6:return ord([SUBJ(n),"любят","играть"],`${SUBJ(n)} любят играть`,".",Y("Порядок: кто — «любят» — глагол.","Tartib: kim — «любят» — feʼl.","Order: who — «любят» — the verb."));
-   case 7:return ord(["Они",v[0],v[3]],[`Они ${v[0]} ${v[3]}`,`Они ${v[3]} ${v[0]}`],".",Y("«Они» — глагол на -ют / -ят.","«Они» — -ют / -ят bilan tugaydigan feʼl.","«Они» — a verb in -ют / -ят."));
-   default:return ord(["Это",SUBJ(n),"—"].slice(0,2).concat([]),`Это ${n.pl}`,".",Y("Порядок: «Это» + слово.","Tartib: «Это» + soʻz.","Order: «Это» + the word."));
+   case 7:return ord(["Они",v[0],v[3]],`Они ${v[0]} ${v[3]}`,".",Y("«Они» — глагол на -ют / -ят.","«Они» — -ют / -ят bilan tugaydigan feʼl.","«Они» — a verb in -ют / -ят."));
+   default:return ord(["Это",n.ps],`Это ${n.pl}`,".",Y("Порядок: «Это» + слово.","Tartib: «Это» + soʻz.","Order: «Это» + the word."));
   }};
  // --- буквы и ударение
  B.blank=(pool)=>{const ws=(pool||Object.keys(BL)).filter(x=>BL[x]);const x=pk(ws);const i=pk(BL[x]);const n=NOUNS.find(z=>z.pl===x);

@@ -5,6 +5,7 @@ RKI.gen(function(E){
 const {P,Y,I,ac,shuffle,sample,rnd,WORDS,findW,idxW,tl}=E;
 /* ---------- данные ---------- */
 const NAMES={m:["Ахмад","Алишер"],f:["Анна","Нодира","Мария"]};
+const okTr=(v,w)=>!((["в","на"].includes(v[0]))&&(["в","на"].includes(w[0])));
 const ALLN=NAMES.m.concat(NAMES.f);
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // глаголы: формы я, ты, он/она, мы, вы, они; uz/en — подсказка (перевод инфинитива)
@@ -106,7 +107,7 @@ function bank(sh,pk){
   if(k==="Что"){const s=pk([["ты",1],["вы",4]]);const v=pk(["читать","смотреть"]);const o=pk(CTX[v].obj);const good=`Я ${fm(v,0)} ${o}.`;const m=mk([good,`${cap(pk(["в парке","в школе","дома"]))}.`,`${pk(ALLN)}.`],good);
    return {t:"choice",q:`— Что ${s[0]} ${fm("делать",s[1])}?`,o:m.o,a:m.a,ns:1,why:Y("«Что ты делаешь?» — отвечаем действием: «Я "+fm(v,0)+" …».","«Что ты делаешь?» — harakat bilan javob beramiz: «Я "+fm(v,0)+" …».","«Что ты делаешь?» — we answer with an action: «Я "+fm(v,0)+" …».")}}
   // вопрос без вопросительного слова: «Да, я …»
-  const v=pk(VK.filter(x=>x!=="делать"));const s=pk([["ты",1],["вы",4]]);const tail=tailOf(v,["place","obj","lang"]);const good=`Да, я ${fm(v,0)}${tail?" "+tail:""}.`;const bad1=`${cap(pk(TIMES))}.`;const bad2=CTX[v].place?`${cap(pk(CTX[v].place))}.`:`${pk(ALLN)}.`;const m=mk([good,bad1,bad2],good);
+  const v=pk(VK.filter(x=>x!=="делать"));const s=pk([["ты",1],["вы",4]]);const tail=tailOf(v,["place","obj","lang"]);const good=`Да, я ${fm(v,0)}${tail?" "+tail:""}.`;const nn2=sh(ALLN).slice(0,2);const bad1=`${nn2[0]}.`;const bad2=`${nn2[1]}.`;const m=mk([good,bad1,bad2],good);
   return {t:"choice",q:`— ${cap(s[0])} ${fm(v,s[1])}${tail?" "+tail:""}?`,o:m.o,a:m.a,ns:1,why:Y("Вопрос без вопросительного слова: отвечаем «Да, я …» или «Нет, я не …».","Soʻroq soʻzsiz savol: «Да, я …» yoki «Нет, я не …» deb javob beramiz.","A question without a question word: we answer «Да, я …» or «Нет, я не …».")}};
  // ---------- порядок слов
  const ord=(tiles,answers,end,why,q)=>({t:"order",q:q||I("Savol tuzing. Soʻroq soʻz — birinchi.","Make a question. The question word comes first.","Составьте вопрос. Вопросительное слово — первое."),w:tiles,a:answers,end,why});
@@ -120,9 +121,9 @@ function bank(sh,pk){
    case 3:return ord(["Как",s[0],fm("говорить",s[1]),"по-русски"],[`Как ${s[0]} ${fm("говорить",s[1])} по-русски`],"?",OQ);
    case 4:{const v=pk(VK.filter(x=>CTX[x].place&&x!=="работать"));const pl=pk(CTX[v].place);return ord(["Кто",fm(v,2),pl],[`Кто ${fm(v,2)} ${pl}`],"?",Y("«Кто» — первое слово, потом глагол «он»-формы и место.","«Кто» — birinchi soʻz, keyin «он» shaklidagi feʼl va joy.","«Кто» is first, then the «он»-form verb and the place."))}
    case 5:{const v=pk(VK.filter(x=>x!=="делать"));const q=pk(["Где","Когда"]);const okq=q==="Где"&&!CTX[v].place?"Когда":q;return ord([okq,nm,fm(v,2)],[`${okq} ${nm} ${fm(v,2)}`,`${okq} ${fm(v,2)} ${nm}`],"?",Y("С именем возможны оба порядка: «Где Анна работает?» и «Где работает Анна?».","Ism bilan ikkala tartib ham mumkin: «Где Анна работает?» va «Где работает Анна?».","With a name both orders are possible: «Где Анна работает?» and «Где работает Анна?»."))}
-   case 6:{const v=pk(VK.filter(x=>CTX[x].place));const pl=pk(CTX[v].place);return ord([s[0].replace(/^./,c=>c.toUpperCase()),fm(v,s[1]),pl],[`${s[0]} ${fm(v,s[1])} ${pl}`,`${s[0]} ${pl} ${fm(v,s[1])}`],"?",Y("Вопрос без вопросительного слова: те же слова, что в сообщении; в конце «?».","Soʻroq soʻzsiz savol: xabardagi soʻzlar; oxirida «?».","A question without a question word: the same words as in a statement; «?» at the end."),I("Savol tuzing.","Make a question.","Составьте вопрос."))}
-   case 7:{const v=pk(["гулять","читать","смотреть","отдыхать","рисовать","танцевать"]);const t=pk(["вечером","утром"]);return ord(["Я","всегда",fm(v,0),t],[`Я всегда ${fm(v,0)} ${t}`,`${t} я всегда ${fm(v,0)}`,`Я ${t} всегда ${fm(v,0)}`],".",Y("«всегда» стоит перед глаголом; слово о времени — в начале или перед глаголом.","«всегда» feʼldan oldin turadi; vaqt soʻzi — boshda yoki feʼldan oldin.","«всегда» stands before the verb; the time word — at the beginning or before the verb."),I("Gap tuzing.","Make a sentence.","Составьте предложение."))}
-   default:{const v=pk(["читать","смотреть"]);const t=pk(TIMES);const o=pk(CTX[v].obj);return ord([t,"я",fm(v,0),o],[`${t} я ${fm(v,0)} ${o}`,`Я ${t} ${fm(v,0)} ${o}`,`Я ${fm(v,0)} ${o} ${t}`],".",Y("Слово о времени — в начале, перед глаголом или в конце: все порядки верны.","Vaqt soʻzi — boshda, feʼldan oldin yoki oxirida: barcha tartiblar toʻgʻri.","The time word can be at the beginning, before the verb or at the end: all orders are right."),I("Gap tuzing.","Make a sentence.","Составьте предложение."))}
+   case 6:{const v=pk(VK.filter(x=>CTX[x].place));const pl=pk(CTX[v].place);return ord([s[0].replace(/^./,c=>c.toUpperCase()),fm(v,s[1]),pl],[`${s[0]} ${fm(v,s[1])} ${pl}`,`${s[0]} ${pl} ${fm(v,s[1])}`,`${pl} ${s[0]} ${fm(v,s[1])}`],"?",Y("Вопрос без вопросительного слова: те же слова, что в сообщении; в конце «?».","Soʻroq soʻzsiz savol: xabardagi soʻzlar; oxirida «?».","A question without a question word: the same words as in a statement; «?» at the end."),I("Savol tuzing.","Make a question.","Составьте вопрос."))}
+   case 7:{const v=pk(["гулять","читать","смотреть","отдыхать","рисовать","танцевать"]);const t=pk(["вечером","утром"]);return ord(["Я","всегда",fm(v,0),t],[`Я всегда ${fm(v,0)} ${t}`,`${t} я всегда ${fm(v,0)}`,`Я ${t} всегда ${fm(v,0)}`],".",Y("«всегда» стоит перед глаголом; слово о времени — в начале, после «я» или в конце.","«всегда» feʼldan oldin turadi; vaqt soʻzi — boshda, «я» dan keyin yoki oxirida.","«всегда» stands before the verb; the time word — at the beginning, after «я» or at the end."),I("Gap tuzing.","Make a sentence.","Составьте предложение."))}
+   default:{const v=pk(["читать","смотреть"]);const t=pk(TIMES);const o=pk(CTX[v].obj);return ord([t,"я",fm(v,0),o],[`${t} я ${fm(v,0)} ${o}`,`Я ${t} ${fm(v,0)} ${o}`,`Я ${fm(v,0)} ${o} ${t}`],".",Y("Слово о времени — в начале, после «я» или в конце: все порядки верны.","Vaqt soʻzi — boshda, «я» dan keyin yoki oxirida: barcha tartiblar toʻgʻri.","The time word can be at the beginning, after «я» or at the end: all orders are right."),I("Gap tuzing.","Make a sentence.","Составьте предложение."))}
   }};
  // ---------- «в» и «на», слова о времени
  const IN=[["школе","работаю"],["парке","гуляю"],["городе","гуляю"],["классе","читаю"],["университете","работаю"],["больнице","работаю"],["магазине","работаю"]];
@@ -182,7 +183,7 @@ function buildTR(){
  const out=[];const seen=new Set();
  const addN=(g,n,fn)=>{let k=0,tries=0;while(k<n&&tries<600){tries++;const o=fn(k);const sg=g+sig(o);if(seen.has(sg))continue;seen.add(sg);out.push(Object.assign({g},o));k++}};
  // 1. слова и перевод: каждое слово (13)
- shT(WORDS).forEach(w=>{const others=shT(WORDS.filter(v=>v!==w&&tl(v)!==tl(w))).slice(0,2);out.push({g:"tr",t:"tr",w,opts:shT([w,...others]).map(v=>WORDS.indexOf(v))})});
+ shT(WORDS).forEach(w=>{const others=shT(WORDS.filter(v=>v!==w&&tl(v)!==tl(w)&&okTr(v,w))).slice(0,2);out.push({g:"tr",t:"tr",w,opts:shT([w,...others]).map(v=>WORDS.indexOf(v))})});
  // 2. вопросительное слово (14): по ответу 12, кто/что 2
  ["place","time","manner","person","thing","thingdo"].forEach(k=>addN("qw",2,()=>BT_.qw(k)));
  addN("qw",2,()=>BT_.kk());
@@ -205,7 +206,7 @@ function buildTR(){
 const shS=a=>shuffle(a),pkS=a=>rnd(a);
 function buildTE(){
  const B=bank(shS,pkS);const T=[];
- {const w=rnd(WORDS);const others=sample(WORDS.filter(v=>v!==w&&tl(v)!==tl(w)),2);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
+ {const w=rnd(WORDS);const others=sample(WORDS.filter(v=>v!==w&&tl(v)!==tl(w)&&okTr(v,w)),2);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
  const add=fn=>{let o;for(let i=0;i<40;i++){o=fn();if(!T.some(x=>sig(x)===sig(o)))break}T.push(o)};
  [()=>B.qw("place"),()=>B.qw(rnd(["time","manner"])),()=>B.qw(rnd(["person","thing","thingdo"])),()=>B.form(1),()=>B.form(2),()=>B.form(0),B.end,()=>B.qa(rnd(["Где","Когда","Как"])),()=>B.qa(rnd(["Кто","Что","yn"])),()=>B.ord(rnd([0,1,2,3,4])),()=>B.ord(rnd([5,6,7,8])),()=>B.pl(0),()=>B.pl(rnd([1,2])),()=>B.ik(0),()=>B.ik(rnd([1,2]))].forEach(add);
  T.push(B.blank());
@@ -227,7 +228,7 @@ function buildTRKI(){
  c(["Когда Нодира читает журнал?"],["утром","вечером","сегодня"],0,Y("«Утром я читаю журнал».","«Утром я читаю журнал».","«Утром я читаю журнал»."));
  c(["Что Нодира делает вечером?"],["читает журнал","смотрит телевизор","гуляет"],1,Y("«Вечером я смотрю телевизор».","«Вечером я смотрю телевизор».","«Вечером я смотрю телевизор»."));
  c(["Где Мария всегда читает?"],["в школе","в университете","дома"],2,Y("«Я всегда читаю дома».","«Я всегда читаю дома».","«Я всегда читаю дома»."));
- c(["Когда Ахмад всегда гуляет?"],["утром","вечером","сегодня"],1,Y("«Я всегда гуляю вечером».","«Я всегда гуляю вечером».","«Я всегда гуляю вечером»."));
+ c(["Когда Ахмад гуляет?"],["утром","вечером","сегодня"],1,Y("«Я всегда гуляю вечером».","«Я всегда гуляю вечером».","«Я всегда гуляю вечером»."));
  c(["Кто немного говорит по-узбекски?"],["Нодира","Ахмад","Мария"],2,Y("«Меня зовут Мария. Я немного говорю по-узбекски».","«Меня зовут Мария. Я немного говорю по-узбекски».","«Меня зовут Мария. Я немного говорю по-узбекски»."));
  c(["Где работает Нодира?"],["в школе","в университете","дома"],0,Y("«Я работаю в школе».","«Я работаю в школе».","«Я работаю в школе»."));
  c(["Как Мария говорит по-узбекски?"],["хорошо","немного","плохо"],1,Y("«Я немного говорю по-узбекски».","«Я немного говорю по-узбекски».","«Я немного говорю по-узбекски»."));

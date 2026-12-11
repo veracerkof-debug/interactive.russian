@@ -12,9 +12,9 @@ LESSON.gn={
  "Закончи диалог":["Dialogni tugatish","Finish the dialogue"],"Порядок слов":["Soʻzlar tartibi","Word order"],"Найди ошибку":["Xatoni toping","Find the mistake"],
  "Читаем и находим":["Oʻqiymiz va topamiz","Read and find"],"Закончи текст":["Matnni tugatish","Finish the text"],"Вопрос к ответу":["Javobga savol","A question for the answer"],
  "Слова по переводу":["Tarjima boʻyicha soʻzlar","Words from the translation"],"Перевод предложений":["Gaplarni tarjima qilish","Translating sentences"],
- "Комплексное: семейное фото":["Murakkab topshiriq: oilaviy surat","Complex task: a family photo"],"Мой дом, мой двор":["Mening uyim, mening hovlim","My house, my yard"],
+ "Комплексное: семейное фото":["Murakkab topshiriq: oilaviy fotosurat","Complex task: a family photo"],"Мой дом, мой двор":["Mening uyim, mening hovlim","My house, my yard"],
  "Исправь текст":["Matnni tuzating","Correct the text"],"Устно: читаем":["Ogʻzaki: oʻqiymiz","Spoken: we read"],"В паре: что это? кто это?":["Juftlikda: bu nima? bu kim?","In pairs: what is this? who is this?"],
- "Устно: расскажи":["Ogʻzaki: gapirib bering","Spoken: tell"],"В паре: один — много":["Juftlikda: bitta — koʻp","In pairs: one — many"],"В паре: семейное фото":["Juftlikda: oilaviy surat","In pairs: a family photo"]
+ "Устно: расскажи":["Ogʻzaki: gapirib bering","Spoken: tell"],"В паре: один — много":["Juftlikda: bitta — koʻp","In pairs: one — many"],"В паре: семейное фото":["Juftlikda: oilaviy fotosurat","In pairs: a family photo"]
 };
 // названия ситуаций словаря: индекс как в SITS
 LESSON.vocab.sitN=[["Uyda","Hovlida","Oila va mehmonlar"],["At home","In the yard","Family and guests"]];

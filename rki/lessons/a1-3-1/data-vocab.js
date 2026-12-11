@@ -6,7 +6,7 @@ LESSON.vocab.words=[
  // 0 Дома
  ["шкаф","shkaf","wardrobe",0,0],
  ["крова'ть","karavot","bed",0,0],
- ["карти'на","kartina (rasm)","picture, painting",0,0],
+ ["карти'на","kartina","picture, painting",0,0],
  ["газе'та","gazeta","newspaper",0,0],
  ["каранда'ш","qalam (qora qalam)","pencil",0,0],
  ["альбо'м","albom","album (for photos)",0,0],
@@ -17,7 +17,7 @@ LESSON.vocab.words=[
  // 2 Семья и гости
  ["тётя","xola, amma","aunt",0,2],
  ["дя'дя","togʻa, amaki","uncle",0,2],
- ["фотогра'фия","surat (fotosurat)","photo, photograph",0,2],
+ ["фотогра'фия","fotosurat","photo, photograph",0,2],
  ["гость","mehmon","guest",0,2],
  ["пра'здник","bayram","holiday, celebration",0,2]
 ];

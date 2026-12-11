@@ -18,8 +18,8 @@ LESSON.vocab.words=[
  ["сего'дня","bugun","today",0,1],
  ["всегда'","doim, har doim","always",0,1],
  // 2 Где? В или на?
- ["в","-da (ichida)","in, at (a place)",0,2],
- ["на","-da (baʼzi soʻzlar bilan: на уро'ке — darsda)","on, at (with some words: на уро'ке — at the lesson)",0,2]
+ ["в","-da (в па́рке — parkda)","in, at (в па́рке — in the park)",0,2],
+ ["на","-da (baʼzi soʻzlar bilan: на уро́ке — darsda)","on, at (with some words: на уро́ке — at the lesson)",0,2]
 ];
 // Основные слова (8): учить сначала. Остальные — дополнительные (читать, понимать).
 LESSON.vocab.core=["когда","что вы делаете","что ты делаешь","утром","вечером","сегодня","всегда","на"];

@@ -40,7 +40,7 @@ LESSON.nouns=[
  ["ко'шка","ко'шки","mushuk","mushuklar","cat","cats",1],
  ["соба'ка","соба'ки","it","itlar","dog","dogs",1],
  ["ла'мпа","ла'мпы","chiroq","chiroqlar","lamp","lamps",0],
- ["карти'на","карти'ны","kartina (rasm)","kartinalar","picture, painting","pictures, paintings",0],
+ ["карти'на","карти'ны","kartina","kartinalar","picture, painting","pictures, paintings",0],
  ["газе'та","газе'ты","gazeta","gazetalar","newspaper","newspapers",0],
  ["игру'шка","игру'шки","oʻyinchoq","oʻyinchoqlar","toy","toys",0],
  ["скаме'йка","скаме'йки","skameyka","skameykalar","bench","benches",0],
@@ -59,7 +59,7 @@ LESSON.nouns=[
  ["тётя","тёти","xola, amma","xolalar, ammalar","aunt","aunts",1],
  ["дя'дя","дя'ди","togʻa, amaki","togʻalar, amakilar","uncle","uncles",1],
  ["семья'","се'мьи","oila","oilalar","family","families",2],
- ["фотогра'фия","фотогра'фии","surat (fotosurat)","suratlar","photo","photos",0],
+ ["фотогра'фия","фотогра'фии","fotosurat","fotosuratlar","photo","photos",0],
  ["пра'здник","пра'здники","bayram","bayramlar","holiday","holidays",0]
 ];
 LESSON.dlg=[
@@ -88,17 +88,17 @@ LESSON.sit=[
  {t:"Класс",l:[["— Что это? — Это ручки и карандаши.","— Bu nima? — Bu — ruchkalar va qalamlar.","— What is this? — These are pens and pencils."],["— А это? — Это тетради и книги.","— Bu-chi? — Bu — daftarlar va kitoblar.","— And this? — These are notebooks and books."]]},
  {t:"Двор",l:[["— Что там? — Там скамейки.","— U yerda nima bor? — U yerda — skameykalar.","— What is there? — There are benches."],["— Кто там? — Там мальчики и девочки.","— U yerda kim bor? — U yerda — oʻgʻil bolalar va qiz bolalar.","— Who is there? — There are boys and girls."]]},
  {t:"Фотографии",l:[["— Кто это? — Это тётя и дядя.","— Bu kim? — Bu — xola va amaki.","— Who is this? — This is my aunt and my uncle."],["— А это? — Это бабушка и дедушка.","— Bu-chi? — Bu — buvi va bobo.","— And this? — This is my grandmother and my grandfather."]]},
- {t:"Праздник",l:[["— Кто там? — Там гости!","— U yerda kim bor? — U yerda — mehmonlar!","— Who is there? — There are guests!"],["— Вот альбом. Здесь фотографии.","— Mana albom. Bu yerda — suratlar.","— Here is an album. Here are photographs."]]}
+ {t:"Праздник",l:[["— Кто там? — Там гости!","— U yerda kim bor? — U yerda — mehmonlar!","— Who is there? — There are guests!"],["— Вот альбом. Здесь фотографии.","— Mana albom. Bu yerda — fotosuratlar.","— Here is an album. Here are photographs."]]}
 ];
 LESSON.text={t:"Читаем: «Нодира, Ахмад и Анна»",
  s:["Меня зовут Нодира. Это моя комната. Здесь стол, диван и шкаф. Вот книги, тетради и ручки. Там картины.","Меня зовут Ахмад. Это мой двор. Здесь скамейки. Там мальчики и девочки. Вот игрушки.","Меня зовут Анна. Это мой альбом. Здесь фотографии. Это тётя и дядя. Это мама и папа."],
- u:["Mening ismim Nodira. Bu mening xonam. Bu yerda stol, divan va shkaf. Mana kitoblar, daftarlar va ruchkalar. U yerda kartinalar.","Mening ismim Ahmad. Bu mening hovlim. Bu yerda skameykalar. U yerda oʻgʻil bolalar va qiz bolalar. Mana oʻyinchoqlar.","Mening ismim Anna. Bu mening albomim. Bu yerda suratlar. Bu — xola va amaki. Bu — ona va ota."],
+ u:["Mening ismim Nodira. Bu mening xonam. Bu yerda stol, divan va shkaf. Mana kitoblar, daftarlar va ruchkalar. U yerda kartinalar.","Mening ismim Ahmad. Bu mening hovlim. Bu yerda skameykalar. U yerda oʻgʻil bolalar va qiz bolalar. Mana oʻyinchoqlar.","Mening ismim Anna. Bu mening albomim. Bu yerda fotosuratlar. Bu — xola va amaki. Bu — ona va ota."],
  e:["My name is Nodira. This is my room. Here are a table, a sofa and a wardrobe. Here are books, notebooks and pens. There are pictures.","My name is Ahmad. This is my yard. Here are benches. There are boys and girls. Here are toys.","My name is Anna. This is my album. Here are photographs. This is my aunt and my uncle. This is my mum and my dad."]};
 // «Мой мир»: образцы итоговой задачи (что это — здесь — там — вот)
 LESSON.models=[
  {ru:"Меня зовут Нодира. Это моя комната. Здесь стол, диван и шкаф. Вот книги и тетради. Там картины.",uz:"Mening ismim Nodira. Bu mening xonam. Bu yerda stol, divan va shkaf. Mana kitoblar va daftarlar. U yerda kartinalar.",en:"My name is Nodira. This is my room. Here are a table, a sofa and a wardrobe. Here are books and notebooks. There are pictures."},
  {ru:"Меня зовут Алишер. Это мой двор. Здесь скамейки. Там мальчики и девочки. Вот игрушки.",uz:"Mening ismim Alisher. Bu mening hovlim. Bu yerda skameykalar. U yerda oʻgʻil bolalar va qiz bolalar. Mana oʻyinchoqlar.",en:"My name is Alisher. This is my yard. Here are benches. There are boys and girls. Here are toys."},
- {ru:"Меня зовут Кейт. Это мой альбом. Здесь фотографии. Это тётя и дядя. Это бабушка и дедушка.",uz:"Mening ismim Keyt. Bu mening albomim. Bu yerda suratlar. Bu — xola va amaki. Bu — buvi va bobo.",en:"My name is Kate. This is my album. Here are photographs. This is my aunt and my uncle. This is my grandmother and my grandfather."}
+ {ru:"Меня зовут Кейт. Это мой альбом. Здесь фотографии. Это тётя и дядя. Это бабушка и дедушка.",uz:"Mening ismim Keyt. Bu mening albomim. Bu yerda fotosuratlar. Bu — xola va amaki. Bu — buvi va bobo.",en:"My name is Kate. This is my album. Here are photographs. This is my aunt and my uncle. This is my grandmother and my grandfather."}
 ];
 // правила: [ед. число оканчивается на …, мн. число, пример 1, пример 2, uz, en]
 LESSON.rules=[

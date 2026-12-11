@@ -10,7 +10,7 @@ LESSON.dlg=[
  {t:"Диалог 2. Ты хочешь кофе?",l:[
   ["— ","А'нна, ты хо'чешь ко'фе?","Anna, sen qahva xohlaysanmi?","Anna, do you want coffee?"],
   ["— ","Нет, я не хочу' ко'фе. Я хочу' чай. А ты?","Yoʻq, men qahva xohlamayman. Men choy xohlayman. Sen-chi?","No, I do not want coffee. I want tea. And you?"],
-  ["— ","Я хочу' ко'фе, но не хочу' суп. Я не хочу' есть.","Men qahva xohlayman, lekin shoʻrva xohlamayman. Men yeyishni xohlamayman.","I want coffee, but I do not want soup. I do not want to eat."]]},
+  ["— ","Я хочу' суп, но не хочу' ко'фе. Я хочу' есть.","Men shoʻrva xohlayman, lekin qahva xohlamayman. Men yeyishni xohlayman.","I want soup, but I do not want coffee. I want to eat."]]},
  {t:"Диалог 3. Ты сегодня работаешь?",l:[
   ["— ","Али'шер, ты сего'дня рабо'таешь?","Alisher, sen bugun ishlaysanmi?","Alisher, do you work today?"],
   ["— ","Нет, я сего'дня не рабо'таю. Я до'ма. А ты?","Yoʻq, men bugun ishlamayman. Men uyda. Sen-chi?","No, I do not work today. I am at home. And you?"],
@@ -18,8 +18,8 @@ LESSON.dlg=[
 ];
 LESSON.sit=[
  {t:"В классе",l:[["— Извини'те, я не понима'ю.","— Kechirasiz, men tushunmayman.","— Excuse me, I do not understand."],["Э'то не стол, а стул. Э'то не окно', а дверь.","Bu stol emas, stul. Bu deraza emas, eshik.","This is not a table, but a chair. This is not a window, but a door."]]},
- {t:"В кафе",l:[["— Вы хоти'те суп? — Нет, я не хочу' суп. Я хочу' плов.","— Siz shoʻrva xohlaysizmi? — Yoʻq, men shoʻrva xohlamayman. Men palov xohlayman.","— Do you want soup? — No, I do not want soup. I want plov."],["Я не хочу' ко'фе, но я хочу' чай.","Men qahva xohlamayman, lekin choy xohlayman.","I do not want coffee, but I want tea."]]},
- {t:"В парке",l:[["Я сего'дня не гуля'ю. Я не люблю' гуля'ть.","Men bugun sayr qilmayman. Men sayr qilishni yaxshi koʻrmayman.","I do not walk today. I do not like to walk."],["В па'рке нет кафе'. Зде'сь нет ко'фе.","Parkda kafe yoʻq. Bu yerda qahva yoʻq.","There is no café in the park. There is no coffee here."]]},
+ {t:"В кафе",l:[["— Вы хоти'те ко'фе? — Нет, я не хочу' ко'фе. Я хочу' плов.","— Siz qahva xohlaysizmi? — Yoʻq, men qahva xohlamayman. Men palov xohlayman.","— Do you want coffee? — No, I do not want coffee. I want plov."],["Я не хочу' ко'фе, но я хочу' чай.","Men qahva xohlamayman, lekin choy xohlayman.","I do not want coffee, but I want tea."]]},
+ {t:"В парке",l:[["Я сего'дня не гуля'ю. Я не люблю' гуля'ть.","Men bugun sayr qilmayman. Men sayr qilishni yaxshi koʻrmayman.","I do not walk today. I do not like to walk."],["В па'рке нет кафе'. Здесь нет ко'фе.","Parkda kafe yoʻq. Bu yerda qahva yoʻq.","There is no café in the park. There is no coffee here."]]},
  {t:"Дома",l:[["Я всегда' чита'ю до'ма. Я никогда' не смотрю' телеви'зор.","Men doim uyda oʻqiyman. Men hech qachon televizor koʻrmayman.","I always read at home. I never watch TV."],["А'нна не рабо'тает до'ма. Она' отдыха'ет.","Anna uyda ishlamaydi. U dam oladi.","Anna does not work at home. She is resting."]]},
  {t:"На курсе",l:[["Ахма'д не говори'т по-англи'йски. Но он понима'ет по-ру'сски.","Ahmad inglizcha gapirmaydi. Lekin u ruscha tushunadi.","Ahmad does not speak English. But he understands Russian."],["Али'шер и Ноди'ра не рабо'тают сего'дня.","Alisher va Nodira bugun ishlamaydi.","Alisher and Nodira do not work today."]]}
 ];
@@ -44,7 +44,7 @@ LESSON.forms=[
 ];
 // «нет» = «нет, не имеется»: только слова, которые не меняются
 LESSON.nonet=[
- ["Зде'сь нет ко'фе.","Bu yerda qahva yoʻq.","There is no coffee here."],
+ ["Здесь нет ко'фе.","Bu yerda qahva yoʻq.","There is no coffee here."],
  ["В па'рке нет кафе'.","Parkda kafe yoʻq.","There is no café in the park."],
  ["В го'роде нет кафе'.","Shaharda kafe yoʻq.","There is no café in the city."],
  ["Дома нет ко'фе.","Uyda qahva yoʻq.","There is no coffee at home."]

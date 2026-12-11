@@ -4,7 +4,8 @@ window.RKI_COURSE={
   "A1-0":{ru:"Алфавит и звуки",uz:"Alifbo va tovushlar",en:"Alphabet and sounds"},
   "A1-1":{ru:"Первые слова",uz:"Birinchi soʻzlar",en:"First words"},
   "A1-2":{ru:"Действие",uz:"Harakat",en:"Action"},
-  "A1-3":{ru:"Мой мир",uz:"Mening dunyoyim",en:"My world"}
+  "A1-3":{ru:"Мой мир",uz:"Mening dunyoyim",en:"My world"},
+  "A1-4":{ru:"Где?",uz:"Qayerda?",en:"Where?"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -64,6 +65,12 @@ window.RKI_COURSE={
   {id:"a1-3-5",n:"A1-3.5",module:"A1-3",title:{ru:"Числа 11–100 и возраст: Мне … лет",uz:"11–100 sonlar va yosh: Мне … лет",en:"Numbers 11–100 and age: Мне … лет"},
    sub:{ru:"Сколько вам лет?",uz:"Сколько вам лет?",en:"Сколько вам лет?"}},
   {id:"a1-3-6",n:"A1-3.6",module:"A1-3",title:{ru:"Семья (рассказ). Итог модуля",uz:"Oila (hikoya). Modul yakuni",en:"Family (a story). Module review"},
-   sub:{ru:"Расскажи о своей семье",uz:"Расскажи о своей семье",en:"Расскажи о своей семье"}}
+   sub:{ru:"Расскажи о своей семье",uz:"Расскажи о своей семье",en:"Расскажи о своей семье"}}  ,
+  {id:"a1-4-1",n:"A1-4.1",module:"A1-4",title:{ru:"Где? В / на + предложный падеж (-е)",uz:"Qayerda? В / на + predlojniy kelishik (-е)",en:"Where? В / на + the prepositional case (-е)"},
+   sub:{ru:"в доме, на столе, в школе",uz:"в доме, на столе, в школе",en:"в доме, на столе, в школе"}},
+  {id:"a1-4-2",n:"A1-4.2",module:"A1-4",title:{ru:"Исключения: в лесу, в Москве, в музее",uz:"Istisnolar: в лесу, в Москве, в музее",en:"Exceptions: в лесу, в Москве, в музее"},
+   sub:{ru:"-у / -ю, города, кафе, метро",uz:"-у / -ю, города, кафе, метро",en:"-у / -ю, cities, кафе, метро"}},
+  {id:"a1-4-3",n:"A1-4.3",module:"A1-4",title:{ru:"-ии: в России. В / на + 20 слов",uz:"-ии: в России. В / на + 20 soʻz",en:"-ии: в России. В / на + 20 words"},
+   sub:{ru:"в Италии, на лекции, в общежитии",uz:"в Италии, на лекции, в общежитии",en:"в Италии, на лекции, в общежитии"}}
  ]
 };

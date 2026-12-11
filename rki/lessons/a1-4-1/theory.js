@@ -67,7 +67,7 @@ ${P("Сначала примеры, правила — во второй час�
 ${sit}
 ${HD("h2","part","Часть 2. Правила","2-qism. Qoidalar","Part 2. The rules")}
 ${HD("h3","","1. Вопрос «Где?»","1. «Где?» savoli","1. The question «Где?»")}
-${P("Чтобы спросить о месте, говорим «Где?» и называем человека или вещь. В ответе — «в» или «на» и слово с -е.","Joy haqida soʻrash uchun «Где?» deymiz va odam yoki narsani aytamiz. Javobda — «в» yoki «на» va -е bilan tugagan soʻz.","To ask about a place we say «Где?» and name the person or the thing. The answer has «в» or «на» and a word with -е.")}
+${P("Чтобы спросить о месте, говорим «Где?»: «Где мама?» «Где книга?» В ответе — «в» или «на» и слово с -е.","Joy haqida soʻrash uchun «Где?» deymiz va odam yoki narsani aytamiz. Javobda — «в» yoki «на» va -е bilan tugagan soʻz.","To ask about a place we say «Где?» and name the person or the thing. The answer has «в» or «на» and a word with -е.")}
 ${TBL([["Вопрос","Savol","Question"],["Ответ","Javob","Answer"],["Перевод","Tarjima","Translation"]],AQ.map(r=>[r[0],r[1],[r[2],r[3],""]]))}
 ${HD("h3","","2. Слово + -е","2. Soʻz + -е","2. Word + -е")}
 ${P("После «в» и «на» слово получает окончание -е. Смотрите на конец слова в словаре:","«в» va «на» dan keyin soʻz -е oxirligini oladi. Lugʻatdagi soʻzning oxiriga qarang:","After «в» and «на» the word gets the ending -е. Look at the end of the word in the dictionary:")}
@@ -78,6 +78,7 @@ ${TBL([["Слово в словаре","Lugʻatdagi soʻz","Word in the dictiona
 <li>${M("Конец -о: заменить на -е (кресло → кресле).","Oxiri -о boʻlsa: -е ga almashtiring (кресло → кресле).","The end -о: replace with -е (кресло → кресле).")}</li>
 <li>${M("Остальные буквы не меняются: аптека → аптеке (к — к), почта → почте (ч — ч).","Qolgan harflar oʻzgarmaydi: аптека → аптеке (к — к), почта → почте (ч — ч).","The other letters do not change: аптека → аптеке (к — к), почта → почте (ч — ч).")}</li></ul>
 ${NOTE(BTn("Три слова не меняются","Uchta soʻz oʻzgarmaydi","Three words do not change"),M("Слова «кафе», «метро», «кино» всегда одинаковые: в кафе, в метро, в кино.","«кафе», «метро», «кино» soʻzlari doim bir xil: в кафе, в метро, в кино.","The words «кафе», «метро», «кино» are always the same: в кафе, в метро, в кино."))}
+${NOTE(BTn("Без «в» и «на»","«в» va «на» siz","Without «в» and «на»"),M("Слова «дома», «здесь», «там» стоят без «в» и «на»: Я дома. Я здесь. Он там.","«дома», «здесь», «там» soʻzlari «в» va «на» siz keladi: Я дома. Я здесь. Он там.","The words «дома», «здесь», «там» stand without «в» and «на»: Я дома. Я здесь. Он там."))}
 ${TBL([["Слово","Soʻz","Word"],["Где?","Qayerda?","Where?"],["Перевод","Tarjima","Translation"]],FX.map(r=>[r[0],r[1],[r[2],r[3],""]]))}
 <p class="hint">${M("Ударение: обычно остаётся на том же слоге (школа → в школе, вокзал → на вокзале). У слова «стол» один слог, поэтому ударение переходит на -е: на столе. Знак ударения смотрите в словаре.","Urgʻu: odatda oʻsha boʻgʻinda qoladi (школа → в школе, вокзал → на вокзале). «стол» soʻzida bitta boʻgʻin bor, shuning uchun urgʻu -е ga oʻtadi: на столе. Urgʻu belgisini lugʻatdan qarang.","Stress: it usually stays on the same syllable (школа → в школе, вокзал → на вокзале). The word «стол» has one syllable, so the stress moves to -е: на столе. See the stress mark in the dictionary.")}</p>
 ${HD("h3","","3. В или на?","3. В yoki на?","3. В or на?")}

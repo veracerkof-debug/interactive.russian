@@ -24,7 +24,7 @@ LESSON.sit=[
  {t:"В городе",l:[["Я в музее. Анна в кафе. Мы в трамвае.","Men muzeydaman. Anna kafeda. Biz tramvaydamiz.","I am in the museum. Anna is in a café. We are in the tram."],["Мария в метро. Ахмад в кино.","Mariya metroda. Ahmad kinoda.","Maria is in the metro. Ahmad is at the cinema."]]},
  {t:"Лес и река",l:[["Папа гуляет в лесу.","Dada oʻrmonda sayr qilmoqda.","Dad is walking in the forest."],["Алишер на мосту. Нодира на берегу.","Alisher koʻprikda. Nodira qirgʻoqda.","Alisher is on the bridge. Nodira is on the bank."],["Мой словарь в шкафу.","Mening lugʻatim shkafda.","My dictionary is in the wardrobe."]]},
  {t:"Города",l:[["Я в Ташкенте. А ты где? — Я в Москве.","Men Toshkentdaman. Sen-chi, qayerdasan? — Men Moskvadaman.","I am in Tashkent. And where are you? — I am in Moscow."],["Мой друг в Лондоне. Моя подруга в Самарканде.","Mening doʻstim Londonda. Mening dugonam Samarqandda.","My friend is in London. My friend (f) is in Samarkand."]]},
- {t:"Порт и кино",l:[["Мой брат в порту. Он работает.","Mening akam portda. U ishlaydi.","My brother is in the port. He works."],["Мы в кино. Мы смотрим фильм.","Biz kinodamiz. Biz film koʻrmoqdamiz.","We are at the cinema. We are watching a film."]]}
+ {t:"Пол и кино",l:[["Книга на полу.","Kitob polda.","The book is on the floor."],["Мы в кино. Мы смотрим фильм.","Biz kinodamiz. Biz film koʻrmoqdamiz.","We are at the cinema. We are watching a film."]]}
 ];
 LESSON.text={t:"Читаем: «Мой день в Ташкенте»",
  s:["Меня зовут Ахмад. Сейчас я в Ташкенте.","Утром я в трамвае. Я читаю словарь.","Днём я в музее. Потом я в кафе.","Вечером мы в кино. Мы смотрим фильм.","Мария в Москве, а Кейт в Лондоне.","Мы часто звоним."],
@@ -42,7 +42,7 @@ LESSON.rowsB=[
  ["шкаф","в шкафу","Книга в шкафу.","Kitob shkafda.","The book is in the wardrobe."],
  ["мост","на мосту","Брат на мосту.","Aka koʻprikda.","My brother is on the bridge."],
  ["берег","на берегу","Мама на берегу.","Ona qirgʻoqda.","Mum is on the bank."],
- ["порт","в порту","Он в порту.","U portda.","He is in the port."]
+ ["пол","на полу","Книга на полу.","Kitob polda.","The book is on the floor."]
 ];
 LESSON.rowsC=[
  ["Москва","в Москве","Мария в Москве.","Mariya Moskvada.","Maria is in Moscow."],

@@ -21,14 +21,14 @@ LESSON.dlg=[
   ["— ","Мама на кухне. Папа на балконе.","Onamiz oshxonada. Dadamiz balkonda.","Mum is in the kitchen. Dad is on the balcony."]]}
 ];
 LESSON.sit=[
- {t:"В городе",l:[["Нодира в аптеке. Ахмад на вокзале.","Nodira dorixonada. Ahmad vokzalda.","Nodira is at the pharmacy. Ahmad is at the station."],["Мария на почте. Она не в больнице.","Mariya pochtada. U kasalxonada emas.","Maria is at the post office. She is not in the hospital."]]},
- {t:"Дома",l:[["Мама на кухне. Папа на балконе.","Onam oshxonada. Dadam balkonda.","Mum is in the kitchen. Dad is on the balcony."],["Брат в спальне. Он читает книгу.","Ukam yotoqxonada. U kitob oʻqiyapti.","My brother is in the bedroom. He is reading a book."]]},
+ {t:"В городе",l:[["Нодира в аптеке. Ахмад на вокзале.","Nodira dorixonada. Ahmad vokzalda.","Nodira is at the pharmacy. Ahmad is at the station."],["Мария в больнице. Она не на почте.","Mariya kasalxonada. U pochtada emas.","Maria is in the hospital. She is not at the post office."]]},
+ {t:"Дома",l:[["Мама на кухне. Папа на балконе.","Onam oshxonada. Dadam balkonda.","Mum is in the kitchen. Dad is on the balcony."],["Брат в спальне. Он читает книгу.","Ukam yotoq xonada. U kitob oʻqiyapti.","My brother is in the bedroom. He is reading a book."]]},
  {t:"В школе",l:[["Кейт в классе. Она на уроке.","Keyt sinfda. U darsda.","Kate is in the classroom. She is at the lesson."],["Тетрадь в сумке. Ручка на столе.","Daftar sumkada. Ruchka stol ustida.","The notebook is in the bag. The pen is on the table."]]},
- {t:"Где вещи?",l:[["Картина на стене. Кошка на диване.","Rasm devorda. Mushuk divanda.","The picture is on the wall. The cat is on the sofa."],["Молоко в холодильнике. Чай на столе.","Sut muzlatkichda. Choy stol ustida.","The milk is in the fridge. The tea is on the table."]]}
+ {t:"Где кошка и чай?",l:[["Картина на стене. Кошка на диване.","Rasm devorda. Mushuk divanda.","The picture is on the wall. The cat is on the sofa."],["Молоко в холодильнике. Чай на столе.","Sut muzlatkichda. Choy stol ustida.","The milk is in the fridge. The tea is on the table."]]}
 ];
-LESSON.text={t:"Читаем: «Квартира Анны»",
+LESSON.text={t:"Читаем: «Наша квартира»",
  s:["Меня зовут Анна. Это наша квартира. Это кухня. Мама на кухне. Она работает дома.","Это балкон. Папа на балконе. Он отдыхает.","Это спальня. Брат Алишер в спальне. Он играет.","Это коридор. В коридоре стена. На стене картина.","А я в школе. Я на уроке."],
- u:["Mening ismim Anna. Bu bizning kvartiramiz. Bu oshxona. Onam oshxonada. U uyda ishlaydi.","Bu balkon. Dadam balkonda. U dam olyapti.","Bu yotoqxona. Ukam Alisher yotoqxonada. U oʻynayapti.","Bu koridor. Koridorda devor bor. Devorda rasm.","Men esa maktabdaman. Men darsdaman."],
+ u:["Mening ismim Anna. Bu bizning kvartiramiz. Bu oshxona. Onam oshxonada. U uyda ishlaydi.","Bu balkon. Dadam balkonda. U dam olyapti.","Bu yotoq xona. Ukam Alisher yotoq xonada. U oʻynayapti.","Bu koridor. Koridorda devor bor. Devorda rasm.","Men esa maktabdaman. Men darsdaman."],
  e:["My name is Anna. This is our flat. This is the kitchen. Mum is in the kitchen. She works at home.","This is the balcony. Dad is on the balcony. He is resting.","This is the bedroom. My brother Alisher is in the bedroom. He is playing.","This is the corridor. In the corridor there is a wall. On the wall there is a picture.","And I am at school. I am at a lesson."]};
 // вопрос — ответ: [вопрос, ответ, uz, en]
 LESSON.askRows=[
@@ -67,5 +67,5 @@ LESSON.errRows=[
 // итоговое задание: образцы рассказа «Где мы?»
 LESSON.models=[
  {ru:"Меня зовут Анна. Я в школе. Я не на кухне, а в классе. Мама работает в аптеке. Папа работает на почте.",uz:"Mening ismim Anna. Men maktabdaman. Men oshxonada emas, sinfdaman. Onam dorixonada ishlaydi. Dadam pochtada ishlaydi.",en:"My name is Anna. I am at school. I am not in the kitchen, I am in the classroom. Mum works at a pharmacy. Dad works at the post office."},
- {ru:"Это моя квартира. Это кухня. Мама на кухне. Это балкон. Папа на балконе. Это спальня. Брат в спальне.",uz:"Bu mening kvartiram. Bu oshxona. Onam oshxonada. Bu balkon. Dadam balkonda. Bu yotoqxona. Akam yotoqxonada.",en:"This is my flat. This is the kitchen. Mum is in the kitchen. This is the balcony. Dad is on the balcony. This is the bedroom. My brother is in the bedroom."}
+ {ru:"Это моя квартира. Это кухня. Мама на кухне. Это балкон. Папа на балконе. Это спальня. Брат в спальне.",uz:"Bu mening kvartiram. Bu oshxona. Onam oshxonada. Bu balkon. Dadam balkonda. Bu yotoq xona. Akam yotoq xonada.",en:"This is my flat. This is the kitchen. Mum is in the kitchen. This is the balcony. Dad is on the balcony. This is the bedroom. My brother is in the bedroom."}
 ];

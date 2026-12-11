@@ -13,7 +13,7 @@ LESSON.vocab.words=[
  ["стадио'н","stadion","stadium",0,0],
  ["рабо'та","ish, ish joyi","work (job, place of work)",0,0],
  // 1 Квартира
- ["спа'льня","yotoqxona","bedroom",0,1],
+ ["спа'льня","yotoq xona","bedroom",0,1],
  ["коридо'р","koridor","corridor, hall",0,1],
  ["балко'н","balkon","balcony",0,1],
  ["стена'","devor","wall",0,1],

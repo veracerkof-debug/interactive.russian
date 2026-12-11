@@ -3,7 +3,8 @@ window.RKI_COURSE={
  modules:{
   "A1-0":{ru:"Алфавит и звуки",uz:"Alifbo va tovushlar",en:"Alphabet and sounds"},
   "A1-1":{ru:"Первые слова",uz:"Birinchi soʻzlar",en:"First words"},
-  "A1-2":{ru:"Действие",uz:"Harakat",en:"Action"}
+  "A1-2":{ru:"Действие",uz:"Harakat",en:"Action"},
+  "A1-3":{ru:"Мой мир",uz:"Mening dunyoyim",en:"My world"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -45,6 +46,16 @@ window.RKI_COURSE={
   {id:"a1-2-4",n:"A1-2.4",module:"A1-2",title:{ru:"Любить, хотеть, мочь + инфинитив",uz:"Любить, хотеть, мочь + infinitiv",en:"Любить, хотеть, мочь + the infinitive"},
    sub:{ru:"Я люблю / хочу / могу + инфинитив",uz:"Я люблю / хочу / могу + infinitiv",en:"Я люблю / хочу / могу + infinitive"}},
   {id:"a1-2-5",n:"A1-2.5",module:"A1-2",title:{ru:"Глаголы на -овать / -евать. Хобби",uz:"-овать / -евать feʼllari. Xobbi",en:"Verbs in -овать / -евать. Hobbies"},
-   sub:{ru:"Что ты любишь делать?",uz:"Что ты любишь делать?",en:"Что ты любишь делать?"}}
+   sub:{ru:"Что ты любишь делать?",uz:"Что ты любишь делать?",en:"Что ты любишь делать?"}},
+  {id:"a1-2-6",n:"A1-2.6",module:"A1-2",title:{ru:"Вопросы: кто, что, где, как, когда",uz:"Savollar: kim, nima, qayerda, qanday, qachon",en:"Questions: кто, что, где, как, когда"},
+   sub:{ru:"«Что вы делаете?», порядок слов, интонация",uz:"«Siz nima qilyapsiz?», soʻz tartibi, ohang",en:"«Что вы делаете?», word order, intonation"}},
+  {id:"a1-2-7",n:"A1-2.7",module:"A1-2",title:{ru:"Отрицание: не и нет",uz:"Inkor: не va нет",en:"Negation: не and нет"},
+   sub:{ru:"«Я не читаю», «Нет, я не…»",uz:"«Я не читаю», «Нет, я не…»",en:"«Я не читаю», «Нет, я не…»"}},
+  {id:"a1-2-8",n:"A1-2.8",module:"A1-2",title:{ru:"Что ты делаешь? Итог модуля",uz:"Sen nima qilyapsan? Modul yakuni",en:"What are you doing? Module review"},
+   sub:{ru:"Рассказ о дне и хобби",uz:"Kun va xobbi haqida hikoya",en:"A story about your day and hobbies"}},
+  {id:"a1-3-1",n:"A1-3.1",module:"A1-3",title:{ru:"Множественное число: -ы / -и",uz:"Koʻplik shakli: -ы / -и",en:"The plural: -ы / -и"},
+   sub:{ru:"столы, книги, ручки",uz:"столы, книги, ручки",en:"столы, книги, ручки"}},
+  {id:"a1-3-2",n:"A1-3.2",module:"A1-3",title:{ru:"Неправильное множественное число. Семья и дом",uz:"Notoʻgʻri koʻplik. Oila va uy",en:"Irregular plurals. Family and home"},
+   sub:{ru:"братья, дети, люди, дома",uz:"братья, дети, люди, дома",en:"братья, дети, люди, дома"}}
  ]
 };

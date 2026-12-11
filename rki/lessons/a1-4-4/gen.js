@@ -95,13 +95,13 @@ function bank(sh,pk){
  const ordQ=I("Soʻzlardan gap tuzing.","Make a sentence.","Составьте предложение.");
  B.ord=(k0)=>{const {a,n,pl,k}=pair();const kk=k0===undefined?pk([0,1]):k0%2;
   const why=Y("Порядок: «Это» + прилагательное + существительное; или «Этот / Эта / Это / Эти» + существительное + прилагательное.","Tartib: «Это» + sifat + ot; yoki «Этот / Эта / Это / Эти» + ot + sifat.","Order: «Это» + adjective + noun; or «Этот / Эта / Это / Эти» + noun + adjective.");
-  if(kk===0)return {t:"order",q:ordQ,w:["это",af(a,k),nf(n,pl)],a:[`Это ${af(a,k)} ${nf(n,pl)}`],end:".",why};
-  return {t:"order",q:ordQ,w:[DEM[k],nf(n,pl),af(a,k)],a:[`${cap(DEM[k])} ${nf(n,pl)} ${af(a,k)}`],end:".",why}};
+  if(kk===0)return {t:"order",q:ordQ,w:["это",af(a,k),nf(n,pl)],a:[`Это ${af(a,k)} ${nf(n,pl)}`,`Это ${nf(n,pl)} ${af(a,k)}`],end:".",why};
+  return {t:"order",q:ordQ,w:[DEM[k],nf(n,pl),af(a,k)],a:[`${cap(DEM[k])} ${nf(n,pl)} ${af(a,k)}`,`${cap(DEM[k])} ${af(a,k)} ${nf(n,pl)}`],end:".",why}};
  // --- ударение
  B.st=(x)=>{x=x||pk(STW);const p=STP[x];const raw=x;const at=p.indexOf("'")-1;
   const vows=[...raw].map((c,i)=>[c,i]).filter(([c])=>/[аеиоуыэюя]/.test(c));
   const mark=i=>raw.slice(0,i+1)+"́"+raw.slice(i+1);const right=mark(at);const others=sh(vows.map(v=>v[1]).filter(i=>i!==at)).slice(0,2).map(mark);
-  return {t:"choice",q:[I("Urgʻu qayerda?","Where is the stress?","Где ударение?"),`«${raw}»`],o:sh([right,...others]),a:null,right,ns:1,nr:1,why:Y("Правильно: "+right+". Ударение не двигается: новый — новая — новое — новые.","Toʻgʻri: "+right+". Urgʻu koʻchmaydi: новый — новая — новое — новые.","Correct: "+right+". The stress does not move: новый — новая — новое — новые.")}};
+  return {t:"choice",q:[I("Urgʻu qayerda?","Where is the stress?","Где ударение?"),`«${raw}»`],o:sh([right,...others]),a:null,right,ns:1,nr:1,why:/^(больш|плох|как)/.test(raw)?Y("Правильно: "+right+". Ударение на окончании: большой — большая — большое — большие.","Toʻgʻri: "+right+". Urgʻu oxirida: большой — большая — большое — большие.","Correct: "+right+". The stress is on the ending: большой — большая — большое — большие."):Y("Правильно: "+right+". Ударение не двигается: новый — новая — новое — новые.","Toʻgʻri: "+right+". Urgʻu koʻchmaydi: новый — новая — новое — новые.","Correct: "+right+". The stress does not move: новый — новая — новое — новые.")}};
  return B;
 }
 /* ---------- тренажёр (набор строится один раз с зерном) ---------- */
@@ -150,10 +150,10 @@ function buildTRKI(){
  const P1=TRKI_TXT;const T=[];
  const tf=(s,a,why)=>T.push({t:"choice",p:P1,q:[`«${s}»`,I("Matnda shundaymi?","Is it so in the text?","Так ли в тексте?")],o:["Да, так","Нет, не так"],a,why});
  tf("Квартира большая.",1,Y("В тексте: «Она маленькая, но светлая».","Matnda: «Она маленькая, но светлая».","In the text: «Она маленькая, но светлая»."));
- tf("Кухня большая и красивая.",0,Y("В тексте: «Кухня большая и красивая».","Matnda: «Кухня большая и красивая».","In the text: «Кухня большая и красивая»."));
  tf("Стулья белые.",1,Y("В тексте: «Стол белый, а стулья чёрные».","Matnda: «Стол белый, а стулья чёрные».","In the text: «Стол белый, а стулья чёрные»."));
- tf("Диван новый.",0,Y("В тексте: «В комнате новый диван».","Matnda: «В комнате новый диван».","In the text: «В комнате новый диван»."));
+ tf("Кухня большая и красивая.",0,Y("В тексте: «Кухня большая и красивая».","Matnda: «Кухня большая и красивая».","In the text: «Кухня большая и красивая»."));
  tf("Кресло удобное.",1,Y("В тексте: «Диван удобный, а кресло плохое».","Matnda: «Диван удобный, а кресло плохое».","In the text: «Диван удобный, а кресло плохое»."));
+ tf("Диван новый.",0,Y("В тексте: «В комнате новый диван».","Matnda: «В комнате новый диван».","In the text: «В комнате новый диван»."));
  tf("Алишер: комната тёмная.",0,Y("В тексте: «Его комната маленькая и тёмная».","Matnda: «Его комната маленькая и тёмная».","In the text: «Его комната маленькая и тёмная»."));
  const c=(q,o,a,why)=>T.push({t:"choice",p:P1,q,o,a,why});
  const W=(r,u,e)=>Y(r,u,e);

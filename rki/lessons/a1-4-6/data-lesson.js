@@ -96,7 +96,7 @@ LESSON.dlg=[
    [
     "— ",
     "О ней то'же? Хорошо'!",
-    "U haqida ham-mi? Yaxshi!",
+    "U haqida ham? Yaxshi!",
     "About her too? Good!"
    ]
   ]
@@ -167,23 +167,23 @@ LESSON.sit=[
 LESSON.text={
  "t": "Чита'ем: «Мы мно'го говори'м»",
  "s": [
-  "Меня' зову'т Тиму'р. Э'то моя' семья'.",
+  "Меня' зову'т А'нна. Э'то моя' семья'.",
   "Ма'ма ча'сто ду'мает обо мне. Па'па мно'го говори'т о рабо'те.",
-  "Брат Али'шер чита'ет расска'з о Москве'. Сестра' Ноди'ра мечта'ет об Ита'лии.",
+  "Брат Али'шер чита'ет расска'з о Москве'. Ба'бушка мечта'ет об Ита'лии.",
   "Па'па ду'мает о нас, а мы ду'маем о нём.",
   "А я расска'зываю о них. Мы мно'го говори'м о семье'."
  ],
  "u": [
-  "Mening ismim Timur. Bu mening oilam.",
+  "Mening ismim Anna. Bu mening oilam.",
   "Onam tez-tez men haqimda oʻylaydi. Dadam ish haqida koʻp gapiradi.",
-  "Ukam Alisher Moskva haqida hikoya oʻqiydi. Singlim Nodira Italiya haqida orzu qiladi.",
+  "Ukam Alisher Moskva haqida hikoya oʻqiydi. Buvim Italiya haqida orzu qiladi.",
   "Dadam biz haqimizda oʻylaydi, biz esa u haqida oʻylaymiz.",
   "Men esa ular haqida hikoya qilaman. Biz oila haqida koʻp gapiramiz."
  ],
  "e": [
-  "My name is Timur. This is my family.",
+  "My name is Anna. This is my family.",
   "Mum often thinks about me. Dad talks a lot about work.",
-  "My brother Alisher reads a story about Moscow. My sister Nodira dreams about Italy.",
+  "My brother Alisher reads a story about Moscow. My grandmother dreams about Italy.",
   "Dad thinks about us, and we think about him.",
   "And I tell about them. We talk a lot about the family."
  ]
@@ -193,7 +193,7 @@ LESSON.oList=[["ма'ма","о ма'ме","ona haqida","about mum"],["па'па"
 // слова с «об» (а, и, у, э, о): [Кто? Что?, о ком? о чём?, uz, en]
 LESSON.obList=[["Ита'лия","об Ита'лии","Italiya haqida","about Italy"],["А'нглия","об А'нглии","Angliya haqida","about England"],["А'нна","об А'нне","Anna haqida","about Anna"],["Ахма'д","об Ахма'де","Ahmad haqida","about Ahmad"],["уро'к","об уро'ке","dars haqida","about a lesson"],["университе'т","об университе'те","universitet haqida","about the university"],["Узбекиста'н","об Узбекиста'не","Oʻzbekiston haqida","about Uzbekistan"]];
 // «Где?» -у и «о чём?» -е: [Кто? Что?, Где?, о чём?, uz, en]
-LESSON.lwList=[["лес","в лесу'","о ле'се","oʻrmon","forest"],["сад","в саду'","о са'де","bogʻ","garden"],["мост","на мосту'","о мосте'","koʻprik","bridge"],["шкаф","в шкафу'","о шкафе'","shkaf","cupboard"]];
+LESSON.lwList=[["лес","в лесу'","о ле'се","oʻrmon","forest"],["бе'рег","на берегу'","о бе'реге","qirgʻoq","river bank, shore"],["мост","на мосту'","о мосте'","koʻprik","bridge"]];
 // итоговая сводка модуля: [Кто? Что?, Где?, о ком? о чём?]
 LESSON.sumList=[["шко'ла","в шко'ле","о шко'ле"],["парк","в па'рке","о па'рке"],["лес","в лесу'","о ле'се"],["Москва'","в Москве'","о Москве'"],["Росси'я","в Росси'и","о Росси'и"],["Ита'лия","в Ита'лии","об Ита'лии"],["ста'нция","на ста'нции","о ста'нции"],["мост","на мосту'","о мосте'"]];
 // местоимения: [Кто?, о ком?, uz, en]
@@ -207,9 +207,9 @@ LESSON.models=[
   "en": "My name is Nodira. I am a student. I often think about my family. Mum thinks about me. Dad talks about us."
  },
  {
-  "ru": "Э'то Тиму'р. Он студе'нт. Он ча'сто говори'т о бра'те Али'шере. Он чита'ет о Москве' и мечта'ет об Ита'лии.",
-  "uz": "Bu Timur. U talaba. U tez-tez ukasi Alisher haqida gapiradi. U Moskva haqida oʻqiydi va Italiya haqida orzu qiladi.",
-  "en": "This is Timur. He is a student. He often talks about his brother Alisher. He reads about Moscow and dreams about Italy."
+  "ru": "Э'то Тиму'р. Он студе'нт. Он ча'сто говори'т о дру'ге Али'шере. Он чита'ет о Москве' и мечта'ет об Ита'лии.",
+  "uz": "Bu Timur. U talaba. U tez-tez doʻsti Alisher haqida gapiradi. U Moskva haqida oʻqiydi va Italiya haqida orzu qiladi.",
+  "en": "This is Timur. He is a student. He often talks about his friend Alisher. He reads about Moscow and dreams about Italy."
  },
  {
   "ru": "Э'то моя' подру'га. Она' ча'сто расска'зывает о Ло'ндоне. Я мно'го ду'маю о ней. Мы говори'м о кни'ге и о фи'льме.",

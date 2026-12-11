@@ -8,7 +8,7 @@ LESSON.vocab.words=[["како'й","qanday, qaysi (он: stol)","what kind of? w
  ["большо'й","katta","big, large",0,0],
  ["ма'ленький","kichik","small",0,0],
  ["но'вый","yangi","new",0,0],
- ["ста'рый","eski","old (a thing)",0,0],
+ ["ста'рый","eski (narsa uchun)","old (a thing)",0,0],
  ["краси'вый","chiroyli","beautiful, pretty",0,1],
  ["хоро'ший","yaxshi","good",0,1],
  ["плохо'й","yomon","bad",0,1],

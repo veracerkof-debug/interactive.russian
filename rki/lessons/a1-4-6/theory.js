@@ -11,7 +11,7 @@ const HD=(tag,cls,a,b,c)=>`<${tag}${cls?` class="${cls}"`:""}>${NT(a,b,c)}</${ta
 // таблица: head — [ru,uz,en] столбцов; rows — [ячейка, …], ячейка — строка (русский материал), [uz,en] (метаязык) или [ru,uz,en]
 const cell=c=>typeof c==="string"?`<td class="ru">${fmt(c)}</td>`:c.length===3?`<td>${ru?fmt(c[0]):esc(nat(c[1],c[2],""))}</td>`:`<td>${ru?"":esc(nat(c[0],c[1],""))}</td>`;
 const TBL=(head,rows)=>`<div class="card tw"><table>${head?`<tr>${head.map(h=>`<th>${BT(h[0],h[1],h[2])}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(cell).join("")}</tr>`).join("")}</table></div>`;
-const NOTE=(title,body)=>`<div class="note"><b>${title}.</b> ${body}</div>`;
+const NOTE=(title,body)=>`<div class="note"><b>${/[?!]$/.test(title)?title:title+"."}</b> ${body}</div>`;
 const nW=WORDS.length,nC=WORDS.filter(isCore).length;
 const nR=ALL.filter(e=>e.req).length,mR=ALL.filter(e=>e.req).reduce((a,e)=>a+(e.min||0),0);
 const reqNums=ALL.filter(e=>e.req).map(e=>e.n).join(", ");
@@ -28,8 +28,8 @@ const goalEn=`To say who and what you talk, think and dream about: о маме, 
 const compUz=[`Oʻzbek tilida «haqida» soʻzdan keyin keladi: «Moskva haqida». Ruscha «о» soʻzdan oldin turadi: «о Москве». Soʻzning oxiri ham oʻzgaradi: Москва → о Москве.`,`Olmosh ham oʻzgaradi: men haqimda — обо мне, sen haqingda — о тебе. «u haqida» ruschada ikkita: о нём (erkak), о ней (ayol).`,`«об» oʻzbek tilida yoʻq. Unli bilan boshlanadigan soʻz oldidan «об» deymiz: об Анне, об Италии. Bu gapirishni yengillashtiradi.`,`Ruschada «Где?» va «о чём?» da soʻzning oxiri har xil boʻlishi mumkin: в лесу — о лесе.`];
 const compEn=[`In English «about» stands before the word: «about Moscow». Russian «о» also stands before the word, but the word changes its ending too: Москва → о Москве.`,`In English «him» and «her» are different words, and so are «о нём» and «о ней» in Russian. But Russian changes all the pronouns after «о»: обо мне, о тебе, о нас, о вас, о них.`,`English has no «об»: in Russian, before а, и, у, э, о we say «об»: об Анне, об Италии. It is easier to say.`,`In Russian the ending for «Где?» and for «о чём?» can be different: в лесу — о лесе.`];
 const compare=ru?"":NOTE(BT("Если сравнить с вашим языком","Ona tilingiz bilan solishtirsak","Compared with your language"),`<ul style="margin:6px 0 0 18px;padding:0">${(S.lang==="uz"?compUz:compEn).map(t=>`<li>${fmt(t)}</li>`).join("")}</ul>`);
-const cmds=`<div class="card tw"><table>${[["Ответьте","Javob bering","Answer"],["Соедините","Bogʻlang","Match, connect"],["Повторите","Takrorlang","Repeat"]].map(c=>`<tr><td class="ru"><b>${fmt(c[0])}</b></td><td>${ru?"":esc(nat(c[1],c[2]))}</td></tr>`).join("")}</table></div>`;
-const cmdsOld=`<div class="card tw"><table>${[["Читайте","Oʻqing","Read"],["Выберите","Tanlang","Choose"],["Вставьте","Qoʻying, yozing","Insert, fill in"],["Напишите","Yozing","Write"],["Скажите","Ayting","Say"]].map(c=>`<tr><td class="ru">${fmt(c[0])}</td><td>${ru?"":esc(nat(c[1],c[2]))}</td></tr>`).join("")}</table></div>`;
+const cmds=`<div class="card tw"><table>${[["Повторите","Takrorlang","Repeat"]].map(c=>`<tr><td class="ru"><b>${fmt(c[0])}</b></td><td>${ru?"":esc(nat(c[1],c[2]))}</td></tr>`).join("")}</table></div>`;
+const cmdsOld=`<div class="card tw"><table>${[["Читайте","Oʻqing","Read"],["Ответьте","Javob bering","Answer"],["Соедините","Bogʻlang","Match, connect"],["Выберите","Tanlang","Choose"],["Вставьте","Qoʻying, yozing","Insert, fill in"],["Напишите","Yozing","Write"],["Скажите","Ayting","Say"]].map(c=>`<tr><td class="ru">${fmt(c[0])}</td><td>${ru?"":esc(nat(c[1],c[2]))}</td></tr>`).join("")}</table></div>`;
 const proEx=["Мама думает обо мне.","Я часто думаю о тебе.","Мы говорим о нём.","Папа говорит о ней.","Они думают о нас.","Анна рассказывает о вас.","Мы много говорим о них."];
 const proRows=L.proList.map((r,i)=>[r[0],r[1],proEx[i],[r[2],r[3]]]);
 const persons=["я","ты","он, она","мы","вы","они"];
@@ -38,8 +38,8 @@ const recap=[
  ["A1-4.1",["в / на + -е","в / на + -е: «Где?» ning asosiy shakli","в / на + -е: the basic «Где?» form"],"в школе · на почте"],
  ["A1-4.2",["-у после в / на; города; кафе без изменений","в / на dan keyin -у; shaharlar; кафе oʻzgarmaydi","-у after в / на; cities; кафе does not change"],"в лесу · на мосту · в Москве · в кафе"],
  ["A1-4.3",["-ия → -ии; в или на: 20 мест","-ия → -ии; в yoki на: 20 ta joy","-ия → -ии; в or на: 20 places"],"в России · на станции · на лекции"],
- ["A1-4.4",["Прилагательные: какой?","Sifatlar: «какой?»","Adjectives: «какой?»"],"—"],
- ["A1-4.5",["Прилагательные в форме «Где?»","Sifatlar «Где?» shaklida","Adjectives in the «Где?» form"],"—"],
+ ["A1-4.4",["Прилагательные: какой?","Sifatlar: «какой?»","Adjectives: «какой?»"],"новый стол · новая лампа · новое окно · новые стулья"],
+ ["A1-4.5",["Прилагательные в форме «Где?»","Sifatlar «Где?» shaklida","Adjectives in the «Где?» form"],"в новом доме · в новой квартире"],
  ["A1-4.6",["о ком? о чём? обо мне, о тебе","о ком? о чём? обо мне, о тебе","о ком? о чём? обо мне, о тебе"],"об Анне · о Москве · обо мне"]
 ];
 return `<h1>${esc(nat(L.title.uz,L.title.en,L.title.ru))}</h1>
@@ -56,7 +56,7 @@ ${HD("h3","","Как читать","Qanday oʻqiladi","How to read")}
 <li>${NT("Ударение (знак ́) не двигается: шко́ла → о шко́ле, Москва́ → о Москве́. В слове «тебе́» ударение на последнем слоге.","Urgʻu (belgi ́) koʻchmaydi: шко́ла → о шко́ле, Москва́ → о Москве́. «тебе́» soʻzida urgʻu oxirgi boʻgʻinda.","The stress (the mark ́) does not move: шко́ла → о шко́ле, Москва́ → о Москве́. In «тебе́» the stress is on the last syllable.")}</li>
 </ul>
 ${HD("h3","","Команды урока","Dars buyruqlari","Commands of the lesson")}
-${P("В заданиях рядом с вашим языком стоит короткая русская команда. Сегодня — три новые команды:","Topshiriqlarda ona tilingiz yonida qisqa ruscha buyruq turadi. Bugun — uchta yangi buyruq:","In the tasks, a short Russian command stands next to your language. Today there are three new commands:")}${cmds}
+${P("В заданиях рядом с вашим языком стоит короткая русская команда. Сегодня — одна новая команда:","Topshiriqlarda ona tilingiz yonida qisqa ruscha buyruq turadi. Bugun — bitta yangi buyruq:","In the tasks, a short Russian command stands next to your language. Today there is one new command:")}${cmds}
 ${P("Эти команды вы уже знаете:","Bu buyruqlarni siz allaqachon bilasiz:","You already know these commands:")}${cmdsOld}
 ${HD("h3","","Текст","Matn","Text")}${textB}
 ${HD("h2","part","Часть 2. Запоминаем","2-qism. Yodlaymiz","Part 2. Remembering")}
@@ -68,9 +68,9 @@ ${TBL(H3,rowsOf(L.oList))}
 ${HD("h3","","Слова с «об»","«об» bilan soʻzlar","Words with «об»")}
 ${P("Если слово начинается на а, и, у, э, о, перед ним ставим «об»:","Soʻz а, и, у, э, о bilan boshlansa, uning oldiga «об» qoʻyamiz:","If the word starts with а, и, у, э, о, we put «об» before it:")}
 ${TBL(H3,rowsOf(L.obList))}
-${NOTE(BT("Почему так","Nima uchun shunday","Why")+"?",MT("Два гласных звука рядом говорить трудно: «о Анне» → «об Анне». Перед согласной, а также перед я, е, ё, ю — «о»: о маме, о ёлке. Слова на -ия кончаются на -ии: Россия → о России, Италия → об Италии.","Ikkita unli yonma-yon aytish qiyin: «о Анне» → «об Анне». Undoshdan, shuningdek я, е, ё, ю dan oldin — «о»: о маме, о ёлке. -ия bilan tugaydigan soʻzlar -ии bilan tugaydi: Россия → о России, Италия → об Италии.","Two vowel sounds in a row are hard to say: «о Анне» → «об Анне». Before a consonant, and also before я, е, ё, ю — «о»: о маме, о ёлке. Words ending in -ия end in -ии: Россия → о России, Италия → об Италии."))}
+${NOTE(BT("Почему так","Nima uchun shunday","Why")+"?",MT("Два гласных звука рядом говорить трудно: «о Анне» → «об Анне». Перед согласной, а также перед я, е, ё, ю — «о»: о маме. Слова на -ия кончаются на -ии: Россия → о России, Италия → об Италии.","Ikkita unli yonma-yon aytish qiyin: «о Анне» → «об Анне». Undoshdan, shuningdek я, е, ё, ю dan oldin — «о»: о маме. -ия bilan tugaydigan soʻzlar -ии bilan tugaydi: Россия → о России, Италия → об Италии.","Two vowel sounds in a row are hard to say: «о Анне» → «об Анне». Before a consonant, and also before я, е, ё, ю — «о»: о маме. Words ending in -ия end in -ии: Россия → о России, Италия → об Италии."))}
 ${HD("h3","","Не -у: в лесу — о лесе","-у emas: в лесу — о лесе","Not -у: в лесу — о лесе")}
-${P("Вы уже знаете -у: «в лесу», «в саду», «на мосту», «в шкафу». Но после «о» такого -у нет. После «о» всегда -е:","Siz -у ni bilasiz: «в лесу», «в саду», «на мосту», «в шкафу». Lekin «о» dan keyin bunday -у yoʻq. «о» dan keyin doim -е:","You already know -у: «в лесу», «в саду», «на мосту», «в шкафу». But after «о» there is no such -у. After «о» it is always -е:")}
+${P("Вы уже знаете -у: «в лесу», «на берегу», «на мосту». Но после «о» такого -у нет. После «о» всегда -е:","Siz -у ni bilasiz: «в лесу», «на берегу», «на мосту». Lekin «о» dan keyin bunday -у yoʻq. «о» dan keyin doim -е:","You already know -у: «в лесу», «на берегу», «на мосту». But after «о» there is no such -у. After «о» it is always -е:")}
 ${TBL([["Кто? Что?","Kim? Nima?","Who? What?"],["Где?","Qayerda?","Where?"],["О чём?","Nima haqida?","About what?"],["Перевод","Tarjima","Translation"]],L.lwList.map(r=>[r[0],r[1],r[2],[r[3],r[4]]]))}
 ${NOTE(BT("Почему так","Nima uchun shunday","Why")+"?",MT("-у — особая форма только для «Где?» у нескольких слов. Для «о чём?» особой формы нет: обычное -е. Не говорите «о лесу» — это ошибка.","-у — faqat «Где?» uchun bir necha soʻzdagi alohida shakl. «о чём?» uchun alohida shakl yoʻq: oddiy -е. «о лесу» demang: bu xato.","-у is a special form only for «Где?» in a few words. For «о чём?» there is no special form: the usual -е. Do not say «о лесу»: it is a mistake."))}
 ${HD("h2","part","Часть 3. Обо мне, о тебе","3-qism. Обо мне, о тебе","Part 3. Обо мне, о тебе")}
@@ -96,6 +96,8 @@ ${HD("h2","part","Часть 4. Итог модуля «Где?»","4-qism. «Г
 ${HD("h3","","Где? и о чём?","Где? va о чём?","Где? and о чём?")}
 ${P("Одно слово — две формы. «Где?» — в / на + -е (-у, -ии). «О чём?» — о / об + -е (-ии).","Bitta soʻz — ikkita shakl. «Где?» — в / на + -е (-у, -ии). «О чём?» — о / об + -е (-ии).","One word — two forms. «Где?» — в / на + -е (-у, -ии). «О чём?» — о / об + -е (-ии).")}
 ${TBL([["Кто? Что?","Kim? Nima?","Who? What?"],["Где?","Qayerda?","Where?"],["О чём?","Nima haqida?","About what?"]],L.sumList)}
+${P("Если у слова есть прилагательное, оно тоже меняется (4.4–4.5): мужской и средний род — -ом, женский род — -ой.","Soʻzda sifat boʻlsa, u ham oʻzgaradi (4.4–4.5): erkak va oʻrta jins — -ом, ayol jinsi — -ой.","If the word has an adjective, it changes too (4.4–4.5): masculine and neuter — -ом, feminine — -ой.")}
+${TBL([["Кто? Что?","Kim? Nima?","Who? What?"],["Где?","Qayerda?","Where?"]],[["новый парк","в новом парке"],["большая школа","в большой школе"],["красивая станция","на красивой станции"],["маленькое кафе","в маленьком кафе"]])}
 ${HD("h3","","Что вы умеете: шесть уроков","Nimani bilasiz: oltita dars","What you can do: six lessons")}
 ${TBL([["Урок","Dars","Lesson"],["Тема","Mavzu","Topic"],["Пример","Misol","Example"]],recap.map(r=>[r[0],r[1],r[2]]))}
 ${HD("h2","part","Часть 5. Расскажи о себе","5-qism. Oʻzingiz haqingizda gapiring","Part 5. Tell about yourself")}
@@ -105,14 +107,14 @@ ${HD("h3","","Как готовиться","Qanday tayyorlanish kerak","How to p
 <ol>
 <li>${NT("Скажите, где вы сейчас: «Сейчас я в … / на …».","Hozir qayerdaligingizni ayting: «Сейчас я в … / на …».","Say where you are now: «Сейчас я в … / на …».")}</li>
 <li>${NT("Скажите, о ком вы часто думаете: «Я часто думаю о … / об …».","Kim haqida tez-tez oʻylashingizni ayting: «Я часто думаю о … / об …».","Say who you often think about: «Я часто думаю о … / об …».")}</li>
-<li>${NT("Скажите, о чём вы мечтаете и о чём любите читать: «Я мечтаю о … / об …».","Nima haqida orzu qilishingiz va oʻqishni yaxshi koʻrishingizni ayting: «Я мечтаю о … / об …».","Say what you dream about and what you like to read about: «Я мечтаю о … / об …».")}</li>
+<li>${NT("Скажите, о чём вы мечтаете: «Я мечтаю о … / об …».","Nima haqida orzu qilishingizni ayting: «Я мечтаю о … / об …».","Say what you dream about: «Я мечтаю о … / об …».")}</li>
 <li>${NT("Скажите, кто думает о вас: «Мама думает обо мне».","Kim siz haqingizda oʻylashini ayting: «Мама думает обо мне».","Say who thinks about you: «Мама думает обо мне».")}</li>
 </ol>
 ${HD("h2","part","Часть 6. Проверьте себя","6-qism. Oʻzingizni tekshiring","Part 6. Check yourself")}
 <ul>
 <li>${NT("Я говорю «о маме», «о школе», «о Москве» (-е) и «о России», «об Италии» (-ии).","Men «о маме», «о школе», «о Москве» (-е) va «о России», «об Италии» (-ии) deyman.","I say «о маме», «о школе», «о Москве» (-е) and «о России», «об Италии» (-ии).")}</li>
 <li>${NT("Перед а, и, у, э, о я говорю «об»: «об Анне», «об уроке».","а, и, у, э, о dan oldin men «об» deyman: «об Анне», «об уроке».","Before а, и, у, э, о I say «об»: «об Анне», «об уроке».")}</li>
-<li>${NT("Я не говорю «о лесу»: после «о» всегда -е: «о лесе», «о саде».","Men «о лесу» demayman: «о» dan keyin doim -е: «о лесе», «о саде».","I do not say «о лесу»: after «о» it is always -е: «о лесе», «о саде».")}</li>
+<li>${NT("Я не говорю «о лесу»: после «о» всегда -е: «о лесе», «о береге».","Men «о лесу» demayman: «о» dan keyin doim -е: «о лесе», «о береге».","I do not say «о лесу»: after «о» it is always -е: «о лесе», «о береге».")}</li>
 <li>${NT("Я знаю семь форм: обо мне, о тебе, о нём, о ней, о нас, о вас, о них.","Men yetti shaklni bilaman: обо мне, о тебе, о нём, о ней, о нас, о вас, о них.","I know the seven forms: обо мне, о тебе, о нём, о ней, о нас, о вас, о них.")}</li>
 <li>${NT("Я различаю «Где?» и «о чём?»: «в лесу» — «о лесе», «на мосту» — «о мосте».","Men «Где?» va «о чём?» ni farqlayman: «в лесу» — «о лесе», «на мосту» — «о мосте».","I tell «Где?» from «о чём?»: «в лесу» — «о лесе», «на мосту» — «о мосте».")}</li></ul>
 ${HD("h3","","Что делать дальше","Keyin nima qilish kerak","What to do next")}

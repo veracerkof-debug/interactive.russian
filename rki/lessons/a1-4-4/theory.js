@@ -9,8 +9,8 @@ const P=(a,b,c)=>`<p>${NT(a,b,c)}</p>`;
 const BT=(a,b,c)=>NT(a,b,c),MT=NT;
 const HD=(tag,cls,a,b,c)=>`<${tag}${cls?` class="${cls}"`:""}>${NT(a,b,c)}</${tag}>`;
 // таблица: head — [ru,uz,en] столбцов; rows — [ячейка, …], ячейка — строка (русский материал) или [uz,en] (метаязык)
-const TBL=(head,rows)=>`<div class="card tw"><table>${head?`<tr>${head.map(h=>`<th>${BT(h[0],h[1],h[2])}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(c=>typeof c==="string"?`<td class="ru">${fmt(c)}</td>`:`<td>${ru?"":esc(nat(c[0],c[1],""))}</td>`).join("")}</tr>`).join("")}</table></div>`;
-const NOTE=(title,body)=>`<div class="note"><b>${title}.</b> ${body}</div>`;
+const TBL=(head,rows)=>`<div class="card tw"><table>${head?`<tr>${head.map(h=>`<th>${BT(h[0],h[1],h[2])}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(c=>typeof c==="string"?`<td class="ru">${fmt(c)}</td>`:`<td>${ru?"":fmt(nat(c[0],c[1],""))}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const NOTE=(title,body)=>`<div class="note"><b>${title}${/[?!]$/.test(title)?"":"."}</b> ${body}</div>`;
 const nW=WORDS.length,nC=WORDS.filter(isCore).length;
 const nR=ALL.filter(e=>e.req).length,mR=ALL.filter(e=>e.req).reduce((a,e)=>a+(e.min||0),0);
 const reqNums=ALL.filter(e=>e.req).map(e=>e.n).join(", ");
@@ -26,13 +26,13 @@ const genRows=GEN.map(g=>[g[0],g[1],[g[2],g[3]]]);
 const goalRu=`Описать вещь: какая она? Узнать, как прилагательное меняется: какой стол, какая комната, какое окно, какие столы. Запомнить окончания -ый, -ая, -ое, -ые и три особых случая: -ой, -ий, -ее.`;
 const goalUz=`Narsani tasvirlash: u qanday? Sifat qanday oʻzgarishini bilish: какой стол, какая комната, какое окно, какие столы. -ый, -ая, -ое, -ые oxirlarini va uchta alohida holatni esda saqlash: -ой, -ий, -ее.`;
 const goalEn=`To describe a thing: what is it like? To see how the adjective changes: какой стол, какая комната, какое окно, какие столы. To remember the endings -ый, -ая, -ое, -ые and three special cases: -ой, -ий, -ее.`;
-const compUz=[`Oʻzbek tilida sifat oʻzgarmaydi: katta stol, katta xona, katta deraza, katta stollar. Rus tilida sifat otga mos keladi: большой стол, большая комната, большое окно, большие столы.`,`Shuning uchun har bir otni «он, она, оно, они» deb bilish kerak (1-modul, 3.4-dars). Ot — qaysi tur, sifat ham shunday.`,`Oʻzbek tilida «qanday?» savoli bitta. Ruscha — toʻrtta: какой, какая, какое, какие.`,`Rus tilida sifat odatda otdan oldin keladi: «красивая лампа». Gapning oxirida ham mumkin: «Лампа красивая.»`];
+const compUz=[`Oʻzbek tilida sifat oʻzgarmaydi: katta stol, katta xona, katta deraza, katta stollar. Rus tilida sifat otga mos keladi: большой стол, большая комната, большое окно, большие столы.`,`Shuning uchun har bir otni «он, она, оно, они» deb bilish kerak (A1-3, 4-dars). Ot — qaysi tur, sifat ham shunday.`,`Oʻzbek tilida «qanday?» savoli bitta. Ruscha — toʻrtta: какой, какая, какое, какие.`,`Rus tilida sifat odatda otdan oldin keladi: «красивая лампа». Gapning oxirida ham mumkin: «Лампа красивая.»`];
 const compEn=[`In English the adjective never changes: a big table, a big room, a big window, big tables. In Russian the adjective matches the noun: большой стол, большая комната, большое окно, большие столы.`,`So you must know every noun as «он, она, оно, они» (the words you already know). The adjective takes the same type as the noun.`,`English has one question «what kind of?». Russian has four: какой, какая, какое, какие.`,`In Russian the adjective usually comes before the noun: «красивая лампа». It can also come at the end: «Лампа красивая.»`];
 const compare=ru?"":NOTE(BT("Если сравнить с вашим языком","Ona tilingiz bilan solishtirsak","Compared with your language"),`<ul style="margin:6px 0 0 18px;padding:0">${(S.lang==="uz"?compUz:compEn).map(t=>`<li>${fmt(t)}</li>`).join("")}</ul>`);
-const cmdRows=[["Выберите","Tanlang","Choose",0],["Вставьте","Qoʻying, yozing","Insert, fill in",0],["Напишите","Yozing","Write",0],["Скажите","Ayting","Say",0],["Соедините","Bogʻlang","Match, connect",1],["Ответьте","Javob bering","Answer",1],["Читайте","Oʻqing","Read",1]];
+const cmdRows=[["Выберите","Tanlang","Choose",0],["Вставьте","Qoʻying, yozing","Insert, fill in",0],["Напишите","Yozing","Write",0],["Скажите","Ayting","Say",0],["Найдите","Toping","Find",1],["Соедините","Bogʻlang","Match, connect",1],["Ответьте","Javob bering","Answer",0],["Читайте","Oʻqing","Read",0]];
 const cmds=`<div class="card tw"><table>${cmdRows.map(c=>`<tr><td class="ru"><b>${fmt(c[0])}</b></td><td>${ru?"":esc(nat(c[1],c[2]))}${c[3]?` <span class="tag">${ru?"новая":esc(nat("yangi","new"))}</span>`:""}</td></tr>`).join("")}</table></div>`;
 const H4=[["Он","Он","He / it"],["Она","Она","She / it"],["Оно","Оно","It"],["Они","Они","They"]];
-return `<h1>${esc(nat(L.title.uz,L.title.en,L.title.ru))}</h1>
+return `<h1>${fmt(nat(L.title.uz,L.title.en,L.title.ru))}</h1>
 <div class="goal"><b>${BT("Цель урока","Darsning maqsadi","Aim of the lesson")}.</b> ${NT(goalRu,goalUz,goalEn)} ${NT(`Сначала выучите ${nC} основных слов, потом остальные (вкладка «${tabN("voc")}»).`,`Avval ${nC} ta asosiy soʻzni, keyin qolganlarini oʻrganing («${tabN("voc")}» boʻlimi).`,`First learn the ${nC} core words, then the rest (the «${tabN("voc")}» tab).`)}</div>
 ${HD("h2","part","Часть 1. Читаем","1-qism. Oʻqiymiz","Part 1. Reading")}${HD("h3","","Диалоги","Dialoglar","Dialogues")}${dlg}
 ${HD("h3","","Слова урока","Dars soʻzlari","Words of the lesson")}
@@ -46,7 +46,7 @@ ${HD("h3","","Как читать","Qanday oʻqiladi","How to read")}
 <li>${NT("Окончание -ое без ударения читаем неясно: «но́вое» ≈ [но́вае]. Это нормально, как в уроке про редукцию.","Urgʻusiz -ое oxirini aniq oʻqimaymiz: «но́вое» ≈ [но́вае]. Bu normal, qisqarish haqidagi darsdagidek.","The unstressed ending -ое is read unclearly: «но́вое» ≈ [но́вае]. That is normal, as in the lesson about reduction.")}</li>
 </ul>
 ${HD("h3","","Команды урока","Dars buyruqlari","Commands of the lesson")}
-${P("В заданиях рядом с вашим языком стоит короткая русская команда. Сегодня — семь команд, три из них новые:","Topshiriqlarda ona tilingiz yonida qisqa ruscha buyruq turadi. Bugun — yetti buyruq, ulardan uchtasi yangi:","In the tasks, a short Russian command stands next to your language. Today there are seven commands, three of them new:")}${cmds}
+${P("В заданиях рядом с вашим языком стоит короткая русская команда. Сегодня — восемь команд, две из них новые:","Topshiriqlarda ona tilingiz yonida qisqa ruscha buyruq turadi. Bugun — sakkizta buyruq, ulardan ikkitasi yangi:","In the tasks, a short Russian command stands next to your language. Today there are eight commands, two of them new:")}${cmds}
 ${HD("h3","","Текст","Matn","Text")}${textB}
 ${HD("h2","part","Часть 2. Запоминаем","2-qism. Yodlaymiz","Part 2. Remembering")}
 ${HD("h3","","Повторим: он, она, оно, они","Takrorlaymiz: он, она, оно, они","Let us repeat: он, она, оно, они")}
@@ -68,7 +68,7 @@ ${TBL([["Образец","Namuna","Pattern"],["Пример","Misol","Example"],
 ${P("Вопрос — по тому же образцу: «Какой это стол?» — «Это новый стол.» или «Стол новый.»","Savol ham shu namunada: «Какой это стол?» — «Это новый стол.» yoki «Стол новый.»","The question follows the same pattern: «Какой это стол?» — «Это новый стол.» or «Стол новый.»")}
 ${HD("h3","","Пары слов: наоборот","Juft soʻzlar: teskarisi","Word pairs: opposites")}
 ${TBL([["Слова","Soʻzlar","Words"],["Перевод","Tarjima","Translation"]],pairRows)}
-${P("Слова «красивый», «хороший», «чистый», «удобный» — без пары. «Не …, а …»: «Диван не старый, а новый.»","«красивый», «хороший», «чистый», «удобный» soʻzlarining jufti yoʻq. «Не …, а …»: «Диван не старый, а новый.»","The words «красивый», «хороший», «чистый», «удобный» have no pair here. «Не …, а …»: «Диван не старый, а новый.»")}
+${P("Слова «красивый», «чистый», «удобный» — без пары. «Не …, а …»: «Диван не старый, а новый.»","«красивый», «чистый», «удобный» soʻzlarining jufti yoʻq. «Не …, а …»: «Диван не старый, а новый.»","The words «красивый», «чистый», «удобный» have no pair here. «Не …, а …»: «Диван не старый, а новый.»")}
 ${compare}
 ${HD("h3","","Пишем правильно","Toʻgʻri yozamiz","Writing correctly")}
 <ul>

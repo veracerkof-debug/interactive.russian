@@ -10,7 +10,7 @@ LESSON.dlg=[
   ["— ","Нет, это не стол. Это окно'.","Yoʻq, bu stol emas. Bu deraza.","No, this is not a table. This is a window."]]},
  {t:"Диалог 2. Кто это?",l:[
   ["— ","Кто это?","Bu kim?","Who is this?"],
-  ["— ","Это студе'нтка А'нна.","Bu qiz talaba Anna.","This is Anna, a female student."],
+  ["— ","Это студе'нтка Нодира'.","Bu qiz talaba Nodira.","This is Nodira, a female student."],
   ["— ","А это кто?","Bu esa kim?","And who is this?"],
   ["— ","Это студе'нт Ахма'д.","Bu yigit talaba Ahmad.","This is Ahmad, a male student."]]},
  {t:"Диалог 3. Это мама? Это машина?",l:[
@@ -89,7 +89,7 @@ LESSON.extra={
   rows:[["цвето'к, де'рево","Что это? Это цветок.","gul, daraxt","flower, tree"],["ми'шка","Кто это? Это мишка.","mishka (oʻyinchoq ayiqcha)","teddy bear"]]},
  // «Пишем правильно»
  punct:[
-  {ru:"Предложение начинается с заглавной буквы: Это дом. Имя тоже: А'нна, Ахма'д.",uz:"Gap bosh harf bilan boshlanadi: Это дом. Ism ham: А'нна, Ахма'д.",en:"A sentence starts with a capital letter: Это дом. A name does too: А'нна, Ахма'д."},
+  {ru:"Предложение начинается с заглавной буквы: Это дом. Имя тоже: Нодира', Ахма'д.",uz:"Gap bosh harf bilan boshlanadi: Это дом. Ism ham: Нодира', Ахма'д.",en:"A sentence starts with a capital letter: Это дом. A name does too: Нодира', Ахма'д."},
   {ru:"В конце — точка или «?»: Это дом. Это дом?",uz:"Oxirida — nuqta yoki «?»: Это дом. Это дом?",en:"At the end — a full stop or «?»: Это дом. Это дом?"},
   {ru:"После «Да» и «Нет» — запятая: Да, это дом. Нет, это не дом.",uz:"«Да» va «Нет» dan keyin — vergul: Да, это дом. Нет, это не дом.",en:"After «Да» and «Нет» — a comma: Да, это дом. Нет, это не дом."},
   {ru:"Слово «и» соединяет слова: стол и стул. Между двумя словами запятая не нужна.",uz:"«и» soʻzi soʻzlarni bogʻlaydi: стол и стул. Ikki soʻz orasiga vergul kerak emas.",en:"The word «и» joins words: стол и стул. No comma is needed between the two words."}

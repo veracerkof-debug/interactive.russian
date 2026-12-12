@@ -37,7 +37,7 @@ LESSON.vocab.sitN=[["Nima qilishadi?","Feʼllar bilan keladigan soʻzlar"],["Wha
 // заголовки диалогов, ситуаций и текста
 LESSON.dlgT=[["1-dialog. Sen oʻqiysanmi?","Dialogue 1. Do you read?"],["2-dialog. Siz ishlaysizmi?","Dialogue 2. Do you work?"],["3-dialog. Ular uyda","Dialogue 3. They are at home"]];
 LESSON.sitT=[["Sinfda","In the classroom"],["Uyda","At home"],["Shaharda","In the city"],["Maktabda va kasalxonada","At the school and the hospital"]];
-LESSON.textT=["Oʻqiymiz: «Анна и Ахмад»","We read: «Анна и Ахмад»"];
+LESSON.textT=["Oʻqiymiz: «Нодира и Ахмад»","We read: «Нодира и Ахмад»"];
 LESSON.sample=["Namuna javob:","Sample answer:"];
 // слова-варианты ответов: рядом даём перевод
 LESSON.optTr={"Да":["ha","yes"],"Нет":["yoʻq","no"],"Он":["u (erkak)","he"],"Она":["u (ayol)","she"],"Я":["men","I"],"Ты":["sen","you (friend)"],"Мы":["biz","we"],"Вы":["siz","you (polite)"],"Они":["ular","they"],"я":["men","I"],"ты":["sen","you (friend)"],"он":["u (erkak)","he"],"она":["u (ayol)","she"],"мы":["biz","we"],"вы":["siz","you (polite)"],"они":["ular","they"],"Кто":["kim","who"],"Что":["nima","what"],"Где":["qayerda","where"],"не":["emas","not"],"и":["va","and"],"Да, так":["ha, shunday","yes, so"],"Нет, не так":["yoʻq, unday emas","no, not so"],"дома":["uyda","at home"],"сейчас":["hozir","now"]};

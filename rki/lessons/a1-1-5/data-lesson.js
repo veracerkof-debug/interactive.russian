@@ -12,8 +12,8 @@ LESSON.dlg=[
   ["— ","Я студе'нт. Я учу'сь в университе'те.","Men yigit talabaman. Men universitetda oʻqiyman.","I am a student (male). I study at a university."]]},
  {t:"Диалог 3. Он или она?",l:[
   ["— ","Кто это?","Bu kim?","Who is this?"],
-  ["— ","Это А'нна. Она студе'нтка.","Bu Anna. U qiz talaba.","This is Anna. She is a student."],
-  ["— ","А это Ахма'д? Он то'же студе'нт?","Bu Ahmad-chi? U ham yigit talabami?","And is this Ahmad? Is he a student too?"],
+  ["— ","Это Ноди'ра. Она студе'нтка.","Bu Nodira. U qiz talaba.","This is Nodira. She is a student."],
+  ["— ","А это Руста'м? Он то'же студе'нт?","Bu Rustam-chi? U ham yigit talabami?","And is this Rustam? Is he a student too?"],
   ["— ","Нет, он не студе'нт. Он учи'тель.","Yoʻq, u talaba emas. U oʻqituvchi.","No, he is not a student. He is a teacher."]]}
 ];
 LESSON.sit=[
@@ -23,14 +23,14 @@ LESSON.sit=[
  {t:"В университете",l:[["— Вы студе'нтка? — Да, я студе'нтка.","— Siz qiz talabamisiz? — Ha, men qiz talabaman.","— Are you a student? (female) — Yes, I am a student."],["— Где вы учи'тесь? — Я учу'сь в университе'те.","— Siz qayerda oʻqiysiz? — Men universitetda oʻqiyman.","— Where do you study? — I study at a university."]]},
  {t:"В ресторане",l:[["— Кто вы по профе'ссии? — Я по'вар.","— Kasbingiz nima? — Men oshpazman.","— What is your profession? — I am a cook."],["— Я рабо'таю в рестора'не.","— Men restoranda ishlayman.","— I work at a restaurant."]]}
 ];
-LESSON.text={t:"Читаем: «Анна и Ахмад»",
- s:["Меня' зову'т А'нна. Я из Росси'и. Я учи'тельница. Я рабо'таю в шко'ле.","Меня' зову'т Ахма'д. Я из Узбекиста'на. Я студе'нт. Я учу'сь в университе'те."],
- u:["Mening ismim Anna. Men Rossiyadanman. Men oʻqituvchiman (ayol). Men maktabda ishlayman.","Mening ismim Ahmad. Men Oʻzbekistondanman. Men yigit talabaman. Men universitetda oʻqiyman."],
- e:["My name is Anna. I am from Russia. I am a teacher (woman). I work at a school.","My name is Ahmad. I am from Uzbekistan. I am a student (male). I study at a university."]};
+LESSON.text={t:"Читаем: «Вера и Азиз»",
+ s:["Меня' зову'т А'нна. Я из Узбекиста'на. Я учу'сь в шко'ле.","Меня' зову'т Ахма'д. Я из Узбекиста'на. Я студе'нт. Я учу'сь в университе'те."],
+ u:["Mening ismim Anna. Men Oʻzbekistondanman. Men maktabda oʻqiyman.","Mening ismim Ahmad. Men Oʻzbekistondanman. Men yigit talabaman. Men universitetda oʻqiyman."],
+ e:["My name is Anna. I am from Uzbekistan. I study at a school.","My name is Ahmad. I am from Uzbekistan. I am a student (male). I study at a university."]};
 // «Расскажи о себе»: образцы итоговой задачи (имя — страна — профессия — место)
 LESSON.models=[
- {ru:"Меня' зову'т Ке'йт. Я из А'нглии. Я врач. Я рабо'таю в больни'це.",uz:"Mening ismim Keyt. Men Angliyadanman. Men shifokorman. Men kasalxonada ishlayman.",en:"My name is Kate. I am from England. I am a doctor. I work at a hospital."},
- {ru:"Меня' зову'т Али'шер. Я из Узбекиста'на. Я по'вар. Я рабо'таю в рестора'не.",uz:"Mening ismim Alisher. Men Oʻzbekistondanman. Men oshpazman. Men restoranda ishlayman.",en:"My name is Alisher. I am from Uzbekistan. I am a cook. I work at a restaurant."}
+ {ru:"Меня' зову'т Ке'йт. Я из А'нглии. Я учи'тельница. Я рабо'таю в шко'ле.",uz:"Mening ismim Keyt. Men Angliyadanman. Men oʻqituvchiman. Men maktabda ishlayman.",en:"My name is Kate. I am from England. I am a teacher. I work at a school."},
+ {ru:"Меня' зову'т Мари'я. Я из Узбекиста'на. Я студе'нтка. Я учу'сь в университе'те.",uz:"Mening ismim Mariya. Men Oʻzbekistondanman. Men qiz talabaman. Men universitetda oʻqiyman.",en:"My name is Maria. I am from Uzbekistan. I am a student (female). I study at a university."}
 ];
 // места: [слово, «в …», uz слово, uz «…da», en слово, en «at/in …»]
 LESSON.places=[

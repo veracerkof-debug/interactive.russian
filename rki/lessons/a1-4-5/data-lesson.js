@@ -13,9 +13,9 @@ LESSON.dlg=[
    ],
    [
     "— ",
-    "Приве'т, А'нна! Я живу' в Москве'.",
-    "Salom, Anna! Men Moskvada yashayman.",
-    "Hi, Anna! I live in Moscow."
+    "Приве'т, А'нна! Я живу' в Ташке'нте.",
+    "Salom, Anna! Men Toshkentda yashayman.",
+    "Hi, Anna! I live in Tashkent."
    ],
    [
     "— ",
@@ -130,9 +130,9 @@ LESSON.sit=[
     "Ahmad lives in a big house."
    ],
    [
-    "Ноди'ра живёт в ста'ром общежи'тии.",
-    "Nodira eski yotoqxonada yashaydi.",
-    "Nodira lives in an old dormitory."
+    "Гульна'ра живёт в ста'ром общежи'тии.",
+    "Gulnara eski yotoqxonada yashaydi.",
+    "Gulnara lives in an old dormitory."
    ]
   ]
  },
@@ -185,25 +185,25 @@ LESSON.sit=[
 LESSON.text={
  "t": "Чита'ем: «Мой дом»",
  "s": [
-  "Меня' зову'т Ахма'д. Я живу' в Ташке'нте.",
+  "Меня' зову'т Ахма'д. Я живу' в Самарка'нде.",
   "Я живу' в совреме'нном до'ме. Э'то зелёный райо'н.",
   "Моя' ко'мната све'тлая и ти'хая. В ко'мнате большо'е окно'.",
   "Ве'чером я в но'вом кафе'. Э'то ма'ленькое кафе' на шу'мной у'лице.",
-  "Ноди'ра живёт в Самарка'нде, в ста'ром общежи'тии. Ве'чером она' в изве'стном музе'е."
+  "Гульна'ра живёт в Ташке'нте, в ста'ром общежи'тии. Ве'чером она' в изве'стном музе'е."
  ],
  "u": [
-  "Mening ismim Ahmad. Men Toshkentda yashayman.",
+  "Mening ismim Ahmad. Men Samarqandda yashayman.",
   "Men zamonaviy uyda yashayman. Bu yashil tuman.",
   "Mening xonam yorugʻ va tinch. Xonada katta deraza bor.",
   "Kechqurun men yangi kafedaman. Bu shovqinli koʻchadagi kichik kafe.",
-  "Nodira Samarqandda, eski yotoqxonada yashaydi. Kechqurun u mashhur muzeyda."
+  "Gulnara Toshkentda, eski yotoqxonada yashaydi. Kechqurun u mashhur muzeyda."
  ],
  "e": [
-  "My name is Ahmad. I live in Tashkent.",
+  "My name is Ahmad. I live in Samarkand.",
   "I live in a modern house. This is a green district.",
   "My room is light and quiet. There is a big window in the room.",
   "In the evening I am in a new café. It is a small café on a noisy street.",
-  "Nodira lives in Samarkand, in an old dormitory. In the evening she is in a famous museum."
+  "Gulnara lives in Tashkent, in an old dormitory. In the evening she is in a famous museum."
  ]
 };
 LESSON.prepRows=[["како'й дом?","в како'м до'ме?","он"],["како'е кафе'?","в како'м кафе'?","оно'"],["кака'я кварти'ра?","в како'й кварти'ре?","она'"],["большо'й дом","в большо'м до'ме","он"],["но'вое кафе'","в но'вом кафе'","оно'"],["но'вая кварти'ра","в но'вой кварти'ре","она'"]];
@@ -214,18 +214,18 @@ LESSON.iiRows=[["общежи'тие","в большо'м общежи'тии","
 LESSON.zhit=[["я","живу'","men yashayman","I live"],["ты","живёшь","sen yashaysan","you live"],["он, она'","живёт","u yashaydi","he, she lives"],["мы","живём","biz yashaymiz","we live"],["вы","живёте","siz yashaysiz","you live"],["они'","живу'т","ular yashaydi","they live"]];
 LESSON.models=[
  {
-  "ru": "Меня' зову'т А'нна. Я живу' в Москве', в но'вой кварти'ре. Э'то ти'хий и зелёный райо'н. Моя' ко'мната све'тлая.",
-  "uz": "Mening ismim Anna. Men Moskvada, yangi kvartirada yashayman. Bu tinch va yashil tuman. Mening xonam yorugʻ.",
-  "en": "My name is Anna. I live in Moscow, in a new flat. This is a quiet and green district. My room is light."
+  "ru": "Меня' зову'т А'нна. Я живу' в Ташке'нте, в но'вой кварти'ре. Э'то ти'хий и зелёный райо'н. Моя' ко'мната све'тлая.",
+  "uz": "Mening ismim Anna. Men Toshkentda, yangi kvartirada yashayman. Bu tinch va yashil tuman. Mening xonam yorugʻ.",
+  "en": "My name is Anna. I live in Tashkent, in a new flat. This is a quiet and green district. My room is light."
  },
  {
-  "ru": "Э'то Кейт. Она' живёт в Москве', в ма'ленькой кварти'ре. Она' рабо'тает в совреме'нной шко'ле.",
-  "uz": "Bu Keyt. U Moskvada, kichik kvartirada yashaydi. U zamonaviy maktabda ishlaydi.",
-  "en": "This is Kate. She lives in Moscow, in a small flat. She works in a modern school."
+  "ru": "Э'то Кейт. Она' живёт в Ташке'нте, в ма'ленькой кварти'ре. Она' рабо'тает в совреме'нной шко'ле.",
+  "uz": "Bu Keyt. U Toshkentda, kichik kvartirada yashaydi. U zamonaviy maktabda ishlaydi.",
+  "en": "This is Kate. She lives in Tashkent, in a small flat. She works in a modern school."
  },
  {
-  "ru": "Э'то Ноди'ра. Она' живёт в Самарка'нде, в ста'ром общежи'тии. Ве'чером она' в краси'вой библиоте'ке.",
-  "uz": "Bu Nodira. U Samarqandda, eski yotoqxonada yashaydi. Kechqurun u chiroyli kutubxonada.",
-  "en": "This is Nodira. She lives in Samarkand, in an old dormitory. In the evening she is in a beautiful library."
+  "ru": "Э'то Гульна'ра. Она' живёт в Ташке'нте, в ста'ром общежи'тии. Ве'чером она' в краси'вой библиоте'ке.",
+  "uz": "Bu Gulnara. U Toshkentda, eski yotoqxonada yashaydi. Kechqurun u chiroyli kutubxonada.",
+  "en": "This is Gulnara. She lives in Tashkent, in an old dormitory. In the evening she is in a beautiful library."
  }
 ];

@@ -1,12 +1,12 @@
 // Данные урока A1-5.3: диалоги, ситуации, текст, таблицы «Кто? → Кого?», глаголы, образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения: знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ).
 // Граница знаний: слова A1-0 … A1-4.6 и слова этого урока. Форма «кого?» — готовая модель по группам слов (падежной теории нет).
-// Героев держим согласованными: Ахмад 22 (Ташкент), Нодира 21 (Самарканд), Анна 15, Кейт 24 (Москва), Алишер 12 (брат Анны), Тимур 19 (друг).
+// Герои (канон docs/rki-geroi): Ахмад 22 (Самарканд, студент), Нодира 21 (Самарканд), Алишер 12 (её брат), Анна 15 (Ташкент), Кейт 24 (Ташкент), Ержан 30 (Ташкент, друг).
 LESSON.dlg=[
  {
   "t": "Диалог 1. На рынке",
   "l": [
-   ["— ","Тимур, кого ты видишь?","Timur, kimni koʻryapsan?","Timur, whom do you see?"],
+   ["— ","Ахмад, кого ты видишь?","Ahmad, kimni koʻryapsan?","Ahmad, whom do you see?"],
    ["— ","Я вижу продавца. Это мой сосед.","Men sotuvchini koʻryapman. U mening qoʻshnim.","I see the seller. He is my neighbour."],
    ["— ","Ты знаешь продавца?","Sen sotuvchini taniysanmi?","Do you know the seller?"],
    ["— ","Да, я знаю продавца. Он хороший человек.","Ha, men sotuvchini taniyman. U yaxshi odam.","Yes, I know the seller. He is a good person."],
@@ -19,9 +19,9 @@ LESSON.dlg=[
    ["— ","Здравствуйте! Что вы хотите?","Assalomu alaykum! Nima xohlaysiz?","Hello! What do you want?"],
    ["— ","Здравствуйте! Я хочу чай. Я жду друга.","Assalomu alaykum! Men choy xohlayman. Men doʻstni kutyapman.","Hello! I want tea. I am waiting for a friend."],
    ["— ","Кого вы ждёте?","Siz kimni kutyapsiz?","Whom are you waiting for?"],
-   ["— ","Я жду друга Тимура. Он студент.","Men doʻstim Timurni kutyapman. U talaba.","I am waiting for my friend Timur. He is a student."],
+   ["— ","Я жду друга Ахмада. Он студент.","Men doʻstim Ahmadni kutyapman. U talaba.","I am waiting for my friend Ahmad. He is a student."],
    ["— ","Вот он!","Mana u!","Here he is!"],
-   ["— ","Да, я вижу Тимура!","Ha, men Timurni koʻryapman!","Yes, I see Timur!"]
+   ["— ","Да, я вижу Ахмада!","Ha, men Ahmadni koʻryapman!","Yes, I see Ahmad!"]
   ]
  },
  {
@@ -47,8 +47,8 @@ LESSON.sit=[
  {
   "t": "В кафе",
   "l": [
-   ["Мы ждём официанта. Тимур спрашивает официанта.","Biz ofitsiantni kutyapmiz. Timur ofitsiantdan soʻrayapti.","We are waiting for the waiter. Timur asks the waiter."],
-   ["Хозяин видит Ахмада. Нодира ждёт Тимура.","Egasi Ahmadni koʻradi. Nodira Timurni kutyapti.","The owner sees Ahmad. Nodira is waiting for Timur."]
+   ["Мы ждём официанта. Ержан спрашивает официанта.","Biz ofitsiantni kutyapmiz. Yerzhan ofitsiantdan soʻrayapti.","We are waiting for the waiter. Yerzhan asks the waiter."],
+   ["Хозяин видит Ахмада. Нодира ждёт Алишера.","Egasi Ahmadni koʻradi. Nodira Alisherni kutyapti.","The owner sees Ahmad. Nodira is waiting for Alisher."]
   ]
  },
  {
@@ -67,26 +67,26 @@ LESSON.sit=[
  }
 ];
 LESSON.text={
- "t": "Читаем: «Мой друг Тимур»",
+ "t": "Читаем: «Мой друг Ахмад»",
  "s": [
-  "Меня зовут Анна. Мне 15 лет.",
-  "Тимур — мой друг. Он студент.",
-  "Я часто вижу Тимура в парке.",
-  "Тимур знает Алишера. Алишер — мой брат.",
+  "Меня зовут Нодира. Мне 21 год.",
+  "Ахмад — мой друг. Он студент.",
+  "Я часто вижу Ахмада в парке.",
+  "Ахмад знает Алишера. Алишер — мой брат.",
   "Мы вместе любим парк."
  ],
  "u": [
-  "Mening ismim Anna. Men 15 yoshdaman.",
-  "Timur mening doʻstim. U talaba.",
-  "Men Timurni tez-tez parkda koʻraman.",
-  "Timur Alisherni taniydi. Alisher mening akam (ukam).",
+  "Mening ismim Nodira. Men 21 yoshdaman.",
+  "Ahmad mening doʻstim. U talaba.",
+  "Men Ahmadni tez-tez parkda koʻraman.",
+  "Ahmad Alisherni taniydi. Alisher mening akam (ukam).",
   "Biz birga parkni yaxshi koʻramiz."
  ],
  "e": [
-  "My name is Anna. I am 15 years old.",
-  "Timur is my friend. He is a student.",
-  "I often see Timur in the park.",
-  "Timur knows Alisher. Alisher is my brother.",
+  "My name is Nodira. I am 21 years old.",
+  "Ahmad is my friend. He is a student.",
+  "I often see Ahmad in the park.",
+  "Ahmad knows Alisher. Alisher is my brother.",
   "Together we like the park."
  ]
 };
@@ -111,14 +111,14 @@ LESSON.verbs=[
 ];
 LESSON.models=[
  {
-  "ru": "Меня зовут Ахмад. Я студент. Я часто вижу друга Тимура. Я знаю продавца на рынке. Он хороший человек.",
-  "uz": "Mening ismim Ahmad. Men talabaman. Men doʻstim Timurni tez-tez koʻraman. Men bozordagi sotuvchini taniyman. U yaxshi odam.",
-  "en": "My name is Ahmad. I am a student. I often see my friend Timur. I know the seller at the market. He is a good person."
+  "ru": "Меня зовут Ахмад. Я студент. Я часто вижу друга Ержана. Я знаю продавца на рынке. Он хороший человек.",
+  "uz": "Mening ismim Ahmad. Men talabaman. Men doʻstim Yerzhanni tez-tez koʻraman. Men bozordagi sotuvchini taniyman. U yaxshi odam.",
+  "en": "My name is Ahmad. I am a student. I often see my friend Yerzhan. I know the seller at the market. He is a good person."
  },
  {
-  "ru": "Меня зовут Нодира. Сегодня я в кафе. Я жду друга. Я вижу официанта и хозяина. Они знают Тимура.",
-  "uz": "Mening ismim Nodira. Bugun men kafedaman. Men doʻstni kutyapman. Men ofitsiantni va egasini koʻryapman. Ular Timurni taniydi.",
-  "en": "My name is Nodira. Today I am in a café. I am waiting for a friend. I see the waiter and the owner. They know Timur."
+  "ru": "Меня зовут Нодира. Сегодня я в кафе. Я жду друга. Я вижу официанта и хозяина. Они знают Ахмада.",
+  "uz": "Mening ismim Nodira. Bugun men kafedaman. Men doʻstni kutyapman. Men ofitsiantni va egasini koʻryapman. Ular Ahmadni taniydi.",
+  "en": "My name is Nodira. Today I am in a café. I am waiting for a friend. I see the waiter and the owner. They know Ahmad."
  },
  {
   "ru": "Меня зовут Кейт. Мне 24 года. Я часто на рынке. Я знаю продавца и кассира. Я люблю рынок.",

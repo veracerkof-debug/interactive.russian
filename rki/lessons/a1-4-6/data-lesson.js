@@ -54,9 +54,9 @@ LESSON.dlg=[
    ],
    [
     "— ",
-    "А А'нна и Али'шер? Они' говоря'т обо мне?",
-    "Anna va Alisher-chi? Ular men haqimda gapiradimi?",
-    "And Anna and Alisher? Do they talk about me?"
+    "А ма'ма и Али'шер? Они' говоря'т обо мне?",
+    "Onang va Alisher-chi? Ular men haqimda gapiradimi?",
+    "And your mum and Alisher? Do they talk about me?"
    ],
    [
     "— ",
@@ -127,9 +127,9 @@ LESSON.sit=[
     "Kate reads about Moscow. Anna dreams about Italy."
    ],
    [
-    "Мари'я расска'зывает о Ташке'нте. Тиму'р ду'мает о шко'ле.",
-    "Mariya Toshkent haqida hikoya qiladi. Timur maktab haqida oʻylaydi.",
-    "Maria tells about Tashkent. Timur thinks about school."
+    "Мари'я расска'зывает о Ташке'нте. Али'шер ду'мает о шко'ле.",
+    "Mariya Toshkent haqida hikoya qiladi. Alisher maktab haqida oʻylaydi.",
+    "Maria tells about Tashkent. Alisher thinks about school."
    ]
   ]
  },
@@ -167,21 +167,21 @@ LESSON.sit=[
 LESSON.text={
  "t": "Чита'ем: «Мы мно'го говори'м»",
  "s": [
-  "Меня' зову'т А'нна. Э'то моя' семья'.",
+  "Меня' зову'т Ноди'ра. Э'то моя' семья'.",
   "Ма'ма ча'сто ду'мает обо мне. Па'па мно'го говори'т о рабо'те.",
   "Брат Али'шер чита'ет расска'з о Москве'. Ба'бушка мечта'ет об Ита'лии.",
   "Па'па ду'мает о нас, а мы ду'маем о нём.",
   "А я расска'зываю о них. Мы мно'го говори'м о семье'."
  ],
  "u": [
-  "Mening ismim Anna. Bu mening oilam.",
+  "Mening ismim Nodira. Bu mening oilam.",
   "Onam tez-tez men haqimda oʻylaydi. Dadam ish haqida koʻp gapiradi.",
   "Ukam Alisher Moskva haqida hikoya oʻqiydi. Buvim Italiya haqida orzu qiladi.",
   "Dadam biz haqimizda oʻylaydi, biz esa u haqida oʻylaymiz.",
   "Men esa ular haqida hikoya qilaman. Biz oila haqida koʻp gapiramiz."
  ],
  "e": [
-  "My name is Anna. This is my family.",
+  "My name is Nodira. This is my family.",
   "Mum often thinks about me. Dad talks a lot about work.",
   "My brother Alisher reads a story about Moscow. My grandmother dreams about Italy.",
   "Dad thinks about us, and we think about him.",
@@ -207,9 +207,9 @@ LESSON.models=[
   "en": "My name is Nodira. I am a student. I often think about my family. Mum thinks about me. Dad talks about us."
  },
  {
-  "ru": "Э'то Тиму'р. Он студе'нт. Он ча'сто говори'т о дру'ге Али'шере. Он чита'ет о Москве' и мечта'ет об Ита'лии.",
-  "uz": "Bu Timur. U talaba. U tez-tez doʻsti Alisher haqida gapiradi. U Moskva haqida oʻqiydi va Italiya haqida orzu qiladi.",
-  "en": "This is Timur. He is a student. He often talks about his friend Alisher. He reads about Moscow and dreams about Italy."
+  "ru": "Э'то Ахма'д. Он студе'нт. Он ча'сто говори'т о подру'ге Ноди'ре. Он чита'ет о Москве' и мечта'ет об Ита'лии.",
+  "uz": "Bu Ahmad. U talaba. U tez-tez doʻsti Nodira haqida gapiradi. U Moskva haqida oʻqiydi va Italiya haqida orzu qiladi.",
+  "en": "This is Ahmad. He is a student. He often talks about his friend Nodira. He reads about Moscow and dreams about Italy."
  },
  {
   "ru": "Э'то моя' подру'га. Она' ча'сто расска'зывает о Ло'ндоне. Я мно'го ду'маю о ней. Мы говори'м о кни'ге и о фи'льме.",

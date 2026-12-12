@@ -7,13 +7,13 @@ LESSON.dlg=[
   ["— ","Здра'вствуйте, Ахма'д. Я чита'ю журна'л. А вы?","Assalomu alaykum, Ahmad. Men jurnal oʻqiyapman. Siz-chi?","Hello, Ahmad. I am reading a magazine. And you?"],
   ["— ","Я смотрю' телеви'зор.","Men televizor koʻryapman.","I am watching TV."]]},
  {t:"Диалог 2. Где? Когда?",l:[
-  ["— ","Приве'т, Мари'я! Где ты рабо'таешь?","Salom, Mariya! Sen qayerda ishlaysan?","Hi, Maria! Where do you work?"],
-  ["— ","Я рабо'таю в университе'те. А ты?","Men universitetda ishlayman. Sen-chi?","I work at the university. And you?"],
-  ["— ","Я рабо'таю в шко'ле. Когда' ты гуля'ешь?","Men maktabda ishlayman. Sen qachon sayr qilasan?","I work at school. When do you walk?"],
+  ["— ","Приве'т, Ке'йт! Где ты рабо'таешь?","Salom, Keyt! Sen qayerda ishlaysan?","Hi, Kate! Where do you work?"],
+  ["— ","Я рабо'таю в шко'ле. А ты?","Men maktabda ishlayman. Sen-chi?","I work at school. And you?"],
+  ["— ","Я учу'сь в университе'те. Когда' ты гуля'ешь?","Men universitetda oʻqiyman. Sen qachon sayr qilasan?","I study at the university. When do you walk?"],
   ["— ","Я гуля'ю ве'чером. Я всегда' гуля'ю в па'рке.","Men kechqurun sayr qilaman. Men doim parkda sayr qilaman.","I walk in the evening. I always walk in the park."]]},
  {t:"Диалог 3. Кто? Как? Когда?",l:[
   ["— ","Али'шер, кто э'то?","Alisher, bu kim?","Alisher, who is this?"],
-  ["— ","Э'то Ке'йт. Она' студе'нтка.","Bu Keyt. U talaba (qiz).","This is Kate. She is a student."],
+  ["— ","Э'то Ке'йт. Она' учи'тельница.","Bu Keyt. U oʻqituvchi (ayol).","This is Kate. She is a teacher."],
   ["— ","Ке'йт, как вы говори'те по-ру'сски?","Keyt, siz ruscha qanday gapirasiz?","Kate, how do you speak Russian?"],
   ["— ","Пло'хо. Я учу' ру'сский язы'к.","Yomon. Men rus tilini oʻrganyapman.","Badly. I am learning Russian."],
   ["— ","Когда' вы у'чите слова'?","Siz soʻzlarni qachon oʻrganasiz?","When do you learn words?"],
@@ -27,9 +27,9 @@ LESSON.sit=[
  {t:"В кафе",l:[["— Что ты де'лаешь сего'дня? — Сего'дня я до'ма.","— Sen bugun nima qilasan? — Bugun men uydaman.","— What are you doing today? — Today I am at home."],["— Ты рабо'таешь? — Нет, я не рабо'таю.","— Sen ishlayapsanmi? — Yoʻq, men ishlamayman.","— Are you working? — No, I am not working."]]}
 ];
 LESSON.text={t:"Читаем: «Утро и вечер»",
- s:["Меня' зову'т Ноди'ра. Я рабо'таю в шко'ле. У'тром я чита'ю журна'л. Ве'чером я смотрю' телеви'зор.","Меня' зову'т Ахма'д. Я рабо'таю в университе'те. Сего'дня я до'ма. Я всегда' гуля'ю ве'чером.","Меня' зову'т Мари'я. Я немно'го говорю' по-узбе'кски. Я всегда' чита'ю до'ма."],
- u:["Mening ismim Nodira. Men maktabda ishlayman. Ertalab men jurnal oʻqiyman. Kechqurun men televizor koʻraman.","Mening ismim Ahmad. Men universitetda ishlayman. Bugun men uydaman. Men doim kechqurun sayr qilaman.","Mening ismim Mariya. Men oʻzbekchani biroz gapiraman. Men doim uyda oʻqiyman."],
- e:["My name is Nodira. I work at school. In the morning I read a magazine. In the evening I watch TV.","My name is Ahmad. I work at the university. Today I am at home. I always walk in the evening.","My name is Maria. I speak a little Uzbek. I always read at home."]};
+ s:["Меня' зову'т Ке'йт. Я рабо'таю в шко'ле. У'тром я чита'ю журна'л. Ве'чером я смотрю' телеви'зор.","Меня' зову'т Ахма'д. Я учу'сь в университе'те. Сего'дня я до'ма. Я всегда' гуля'ю ве'чером.","Меня' зову'т Мари'я. Я немно'го говорю' по-англи'йски. Я всегда' чита'ю до'ма."],
+ u:["Mening ismim Keyt. Men maktabda ishlayman. Ertalab men jurnal oʻqiyman. Kechqurun men televizor koʻraman.","Mening ismim Ahmad. Men universitetda oʻqiyman. Bugun men uydaman. Men doim kechqurun sayr qilaman.","Mening ismim Mariya. Men inglizchani biroz gapiraman. Men doim uyda oʻqiyman."],
+ e:["My name is Kate. I work at school. In the morning I read a magazine. In the evening I watch TV.","My name is Ahmad. I study at the university. Today I am at home. I always walk in the evening.","My name is Maria. I speak a little English. I always read at home."]};
 // «Спроси и ответь»: образцы итоговой задачи (вопрос — ответ)
 LESSON.models=[
  {ru:"— Что ты де'лаешь у'тром? — У'тром я чита'ю журна'л.",uz:"— Sen ertalab nima qilasan? — Ertalab men jurnal oʻqiyman.",en:"— What do you do in the morning? — In the morning I read a magazine."},

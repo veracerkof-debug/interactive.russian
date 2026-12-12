@@ -8,17 +8,17 @@ LESSON.dlg=[
   ["— ","Привет, Анна! Где ты?","Salom, Anna! Sen qayerdasan?","Hi, Anna! Where are you?"],
   ["— ","Привет, Ахмад! Я в музее. А ты где?","Salom, Ahmad! Men muzeydaman. Sen-chi, qayerdasan?","Hi, Ahmad! I am in the museum. And where are you?"],
   ["— ","Я в кафе. Здесь хорошо.","Men kafedaman. Bu yerda yaxshi.","I am in a café. It is good here."],
-  ["— ","А мой брат в трамвае.","Mening akam esa tramvayda.","And my brother is in the tram."]]},
+  ["— ","А мой друг в трамвае.","Mening doʻstim esa tramvayda.","And my friend is in the tram."]]},
  {t:"Диалог 2. Москва, Ташкент, Лондон",l:[
   ["— ","Кейт, ты в Москве?","Keyt, sen Moskvadamisan?","Kate, are you in Moscow?"],
-  ["— ","Нет, я не в Москве. Я в Ташкенте. Мария в Москве.","Yoʻq, men Moskvada emasman. Men Toshkentdaman. Mariya Moskvada.","No, I am not in Moscow. I am in Tashkent. Maria is in Moscow."],
+  ["— ","Нет, я не в Москве. Я в Ташкенте. Мои родители в Лондоне.","Yoʻq, men Moskvada emasman. Men Toshkentdaman. Ota-onam Londonda.","No, I am not in Moscow. I am in Tashkent. My parents are in London."],
   ["— ","А Нодира где?","Nodira-chi, qayerda?","And where is Nodira?"],
-  ["— ","Она в Самарканде. Алишер в Лондоне.","U Samarqandda. Alisher Londonda.","She is in Samarkand. Alisher is in London."]]},
+  ["— ","Она в Самарканде. Алишер тоже в Самарканде.","U Samarqandda. Alisher ham Samarqandda.","She is in Samarkand. Alisher is in Samarkand too."]]},
  {t:"Диалог 3. Где мой словарь?",l:[
   ["— ","Алишер, где мой словарь?","Alisher, mening lugʻatim qayerda?","Alisher, where is my dictionary?"],
   ["— ","Он в шкафу.","U shkafda.","It is in the wardrobe."],
   ["— ","А где Ахмад?","Ahmad-chi, qayerda?","And where is Ahmad?"],
-  ["— ","Он в лесу. Нодира на мосту, а Мария на берегу.","U oʻrmonda. Nodira koʻprikda, Mariya esa qirgʻoqda.","He is in the forest. Nodira is on the bridge, and Maria is on the bank."]]}
+  ["— ","Он в лесу. Папа на мосту, а мама на берегу.","U oʻrmonda. Dadam koʻprikda, onam esa qirgʻoqda.","He is in the forest. Dad is on the bridge, and mum is on the bank."]]}
 ];
 LESSON.sit=[
  {t:"В городе",l:[["Я в музее. Анна в кафе. Мы в трамвае.","Men muzeydaman. Anna kafeda. Biz tramvaydamiz.","I am in the museum. Anna is in a café. We are in the tram."],["Мария в метро. Ахмад в кино.","Mariya metroda. Ahmad kinoda.","Maria is in the metro. Ahmad is at the cinema."]]},
@@ -27,9 +27,9 @@ LESSON.sit=[
  {t:"Пол и кино",l:[["Книга на полу.","Kitob polda.","The book is on the floor."],["Мы в кино. Мы смотрим фильм.","Biz kinodamiz. Biz film koʻrmoqdamiz.","We are at the cinema. We are watching a film."]]}
 ];
 LESSON.text={t:"Читаем: «Мой день в Ташкенте»",
- s:["Меня зовут Ахмад. Сейчас я в Ташкенте.","Утром я в трамвае. Я читаю словарь.","Днём я в музее. Потом я в кафе.","Вечером мы в кино. Мы смотрим фильм.","Мария в Москве, а Кейт в Лондоне.","Мы часто звоним."],
- u:["Mening ismim Ahmad. Hozir men Toshkentdaman.","Ertalab men tramvaydaman. Men lugʻat oʻqiyman.","Kunduzi men muzeydaman. Keyin kafedaman.","Kechqurun biz kinodamiz. Biz film koʻramiz.","Mariya Moskvada, Keyt esa Londonda.","Biz tez-tez qoʻngʻiroq qilamiz."],
- e:["My name is Ahmad. Now I am in Tashkent.","In the morning I am in the tram. I read a dictionary.","In the daytime I am in the museum. Then I am in a café.","In the evening we are at the cinema. We watch a film.","Maria is in Moscow, and Kate is in London.","We often call each other."]};
+ s:["Меня зовут Ахмад. Сейчас я в Ташкенте.","Утром я в трамвае. Я читаю словарь.","Днём я в музее. Потом я в кафе.","Вечером мы в кино. Мы смотрим фильм.","Мой друг в Москве, а моя подруга в Лондоне.","Мы часто звоним."],
+ u:["Mening ismim Ahmad. Hozir men Toshkentdaman.","Ertalab men tramvaydaman. Men lugʻat oʻqiyman.","Kunduzi men muzeydaman. Keyin kafedaman.","Kechqurun biz kinodamiz. Biz film koʻramiz.","Doʻstim Moskvada, dugonam esa Londonda.","Biz tez-tez qoʻngʻiroq qilamiz."],
+ e:["My name is Ahmad. Now I am in Tashkent.","In the morning I am in the tram. I read a dictionary.","In the daytime I am in the museum. Then I am in a café.","In the evening we are at the cinema. We watch a film.","My friend is in Moscow, and my friend (f) is in London.","We often call each other."]};
 // таблицы: [слово, «где?», пример, uz, en]
 LESSON.rowsA=[
  ["музей","в музее","Я в музее.","Men muzeydaman.","I am in the museum."],
@@ -45,10 +45,10 @@ LESSON.rowsB=[
  ["пол","на полу","Книга на полу.","Kitob polda.","The book is on the floor."]
 ];
 LESSON.rowsC=[
- ["Москва","в Москве","Мария в Москве.","Mariya Moskvada.","Maria is in Moscow."],
+ ["Москва","в Москве","Мой друг в Москве.","Mening doʻstim Moskvada.","My friend is in Moscow."],
  ["Ташкент","в Ташкенте","Я в Ташкенте.","Men Toshkentdaman.","I am in Tashkent."],
  ["Самарканд","в Самарканде","Нодира в Самарканде.","Nodira Samarqandda.","Nodira is in Samarkand."],
- ["Лондон","в Лондоне","Кейт в Лондоне.","Keyt Londonda.","Kate is in London."],
+ ["Лондон","в Лондоне","Моя подруга в Лондоне.","Mening dugonam Londonda.","My friend (f) is in London."],
  ["Узбекистан","в Узбекистане","Мой дом в Узбекистане.","Mening uyim Oʻzbekistonda.","My home is in Uzbekistan."]
 ];
 LESSON.rowsD=[

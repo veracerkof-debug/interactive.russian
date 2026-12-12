@@ -28,7 +28,7 @@ const tvT=`<div class="card tw"><table><tr><th>${BT("Кому","Kimga","To whom"
 const nm=[
  ["Как вас зову'т?","Меня' зову'т Ахма'д.","—"],
  ["Как тебя' зову'т?","Меня' зову'т Мари'я.","—"],
- ["Меня' зову'т А'нна.","О'чень прия'тно.","О'чень прия'тно."]
+ ["Меня' зову'т Нодира'.","О'чень прия'тно.","О'чень прия'тно."]
 ];
 const nmT=`<div class="card tw"><table>${nm.map(r=>`<tr><td class="ru">${fmt(r[0])}</td><td class="ru">${fmt(r[1])}</td></tr>`).join("")}</table></div>`;
 const ex=[["Я студе'нт.","Men talabaman.","I am a student."],["Ты студе'нт?","Sen talabamisan?","Are you a student?"],["Он врач.","U shifokor.","He is a doctor."],["Она' студе'нтка.","U qiz talaba.","She is a student."],["Мы здесь.","Biz bu yerdamiz.","We are here."],["Они' там.","Ular oʻsha yerda.","They are there."],["Я не врач.","Men shifokor emasman.","I am not a doctor."]];
@@ -55,7 +55,7 @@ ${H3("anim")}${tvT}
 <div class="note">${EXT.anim.map(item).join("")}</div>
 ${HD("h3","","Меня зовут … Как вас зовут?","Меня зовут … Как вас зовут?","Меня зовут … Как вас зовут?")}
 ${nmT}
-${NOTE(`«Меня' зову'т А'нна» — три слова целиком. Слова «меня'», «тебя'», «вас» — другие формы слов «я», «ты», «вы»: о них позже. Имя — с заглавной буквы.`,`«Меня' зову'т А'нна» — uch soʻz butunicha. «Меня'», «тебя'», «вас» — «я», «ты», «вы» ning boshqa shakllari: ular haqida keyinroq. Ism — bosh harf bilan.`,`«Меня' зову'т А'нна» — three words, learn them as a whole. «Меня'», «тебя'», «вас» are other forms of «я», «ты», «вы»: more about them later. A name takes a capital letter.`)}
+${NOTE(`«Меня' зову'т Нодира'» — три слова целиком. Слова «меня'», «тебя'», «вас» — другие формы слов «я», «ты», «вы»: о них позже. Имя — с заглавной буквы.`,`«Меня' зову'т Нодира'» — uch soʻz butunicha. «Меня'», «тебя'», «вас» — «я», «ты», «вы» ning boshqa shakllari: ular haqida keyinroq. Ism — bosh harf bilan.`,`«Меня' зову'т Нодира'» — three words, learn them as a whole. «Меня'», «тебя'», «вас» are other forms of «я», «ты», «вы»: more about them later. A name takes a capital letter.`)}
 ${H3("neg")}${exT}
 <div class="note">${EXT.neg.map(item).join("")}</div>
 ${H3("phon")}<div class="note">${EXT.phon.map(item).join("")}</div>

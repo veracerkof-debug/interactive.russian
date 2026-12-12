@@ -5,7 +5,7 @@
 LESSON.dlg=[
  {t:"Диалог 1. Здравствуйте! (вы)",l:[
   ["— ","Здра'вствуйте! Как вас зову'т?","Assalomu alaykum! Ismingiz nima?","Hello! What is your name?"],
-  ["— ","Здра'вствуйте! Меня' зову'т А'нна.","Assalomu alaykum! Mening ismim Anna.","Hello! My name is Anna."],
+  ["— ","Здра'вствуйте! Меня' зову'т Нодира'.","Assalomu alaykum! Mening ismim Nodira.","Hello! My name is Nodira."],
   ["— ","Меня' зову'т Ахма'д. О'чень прия'тно.","Mening ismim Ahmad. Tanishganimdan xursandman.","My name is Ahmad. Nice to meet you."],
   ["— ","О'чень прия'тно. До свида'ния!","Men ham xursandman. Xayr!","Nice to meet you too. Goodbye!"]]},
  {t:"Диалог 2. Привет! (ты)",l:[
@@ -22,12 +22,12 @@ LESSON.dlg=[
 LESSON.sit=[
  {t:"В классе (вы)",l:[["— Здра'вствуйте! Вы студе'нт?","— Assalomu alaykum! Siz talabamisiz?","— Hello! Are you a student? (polite)"],["— Да, я студе'нт. Меня' зову'т Ахма'д.","— Ha, men talabaman. Mening ismim Ahmad.","— Yes, I am a student. My name is Ahmad."]]},
  {t:"В парке (ты)",l:[["— Приве'т! Ты студе'нтка?","— Salom! Sen qiz talabamisan?","— Hi! Are you a student?"],["— Да, я студе'нтка. Меня' зову'т Мари'я.","— Ha, men qiz talabaman. Mening ismim Mariya.","— Yes, I am a student. My name is Maria."]]},
- {t:"Кто он? Кто она?",l:[["— Кто это? — Это Ахма'д. Он врач.","— Bu kim? — Bu Ahmad. U shifokor.","— Who is this? — This is Ahmad. He is a doctor."],["— А это кто? — Это А'нна. Она' студе'нтка.","— Bu esa kim? — Bu Anna. U qiz talaba.","— And who is this? — This is Anna. She is a student."]]},
- {t:"Где они? Где вы?",l:[["— Где А'нна и Ахма'д? — Они' там.","— Anna va Ahmad qayerda? — Ular oʻsha yerda.","— Where are Anna and Ahmad? — They are there."],["— А где вы? — Мы здесь.","— Siz esa qayerdasiz? — Biz bu yerdamiz.","— And where are you? — We are here."]]}
+ {t:"Кто он? Кто она?",l:[["— Кто это? — Это Ахма'д. Он студе'нт.","— Bu kim? — Bu Ahmad. U yigit talaba.","— Who is this? — This is Ahmad. He is a student."],["— А это кто? — Это Нодира'. Она' студе'нтка.","— Bu esa kim? — Bu Nodira. U qiz talaba.","— And who is this? — This is Nodira. She is a student."]]},
+ {t:"Где они? Где вы?",l:[["— Где Нодира' и Ахма'д? — Они' там.","— Nodira va Ahmad qayerda? — Ular oʻsha yerda.","— Where are Nodira and Ahmad? — They are there."],["— А где вы? — Мы здесь.","— Siz esa qayerdasiz? — Biz bu yerdamiz.","— And where are you? — We are here."]]}
 ];
-LESSON.text={t:"Читаем: «Привет!»",s:["Приве'т! Меня' зову'т Мари'я. Я студе'нтка.","Это Ахма'д. Он врач. Он здесь. Мы здесь.","Это А'нна и Али'шер. Они' там.","До свида'ния!"],
- u:["Salom! Mening ismim Mariya. Men qiz talabaman.","Bu Ahmad. U shifokor. U bu yerda. Biz bu yerdamiz.","Bu Anna va Alisher. Ular oʻsha yerda.","Xayr!"],
- e:["Hi! My name is Maria. I am a student.","This is Ahmad. He is a doctor. He is here. We are here.","This is Anna and Alisher. They are there.","Goodbye!"]};
+LESSON.text={t:"Читаем: «Привет!»",s:["Приве'т! Меня' зову'т Мари'я. Я студе'нтка.","Это Ахма'д. Он студе'нт. Он здесь. Мы здесь.","Это Нодира' и Али'шер. Они' там.","До свида'ния!"],
+ u:["Salom! Mening ismim Mariya. Men qiz talabaman.","Bu Ahmad. U yigit talaba. U bu yerda. Biz bu yerdamiz.","Bu Nodira va Alisher. Ular oʻsha yerda.","Xayr!"],
+ e:["Hi! My name is Maria. I am a student.","This is Ahmad. He is a student. He is here. We are here.","This is Nodira and Alisher. They are there.","Goodbye!"]};
 LESSON.langtip={
  uz:"<b>Oʻzbek tilida soʻzlashuvchilar uchun.</b> «Sen» — «ты», «siz» — «вы»: xuddi oʻzbek tilidagidek. Lekin ota-onaga va aka-opaga oʻzbekchada «siz» deymiz, ruscha esa «ты» (oilada hamma «ты»). Rus tilida «вы» yana koʻplikni ham bildiradi: «Ахма'д и Али'шер — вы». Oʻzbekchada «u» erkak ham, ayol ham; ruscha ikkita: «он» (erkak) va «она'» (ayol). «Men talabaman» dagi «-man» ruscha yoʻq: «Я студе'нт» («есть» kerak emas). «Меня' зову'т Ахма'д» soʻzma-soʻz «meni Ahmad deb atashadi» degani; «меня'», «тебя'», «вас» — «я», «ты», «вы» ning boshqa shakllari (hozircha butun iborani yodlang). «Здра'вствуйте» dagi birinchi «в» eshitilmaydi.",
  en:"<b>For English speakers.</b> English has one «you»; Russian has two: «ты» (a friend, a child, family) and «вы» (polite, or several people). If you are not sure, say «вы». There is no word for «am / is / are»: «Я студе'нт», «Он врач» (do not add «есть»). Russian does not say «My name is Ahmad»: it says «Меня' зову'т Ахма'д», literally «they call me Ahmad»; «меня'», «тебя'», «вас» are other forms of «я», «ты», «вы» (for now learn the whole phrase). «Я» is written with a small letter inside a sentence. In «Здра'вствуйте» the first «в» is not heard."
@@ -76,7 +76,7 @@ LESSON.extra={
    en:"The negation is as in A1-1.1: «не» stands BEFORE the word: Я не врач."}
  ],
  punct:[
-  {ru:"Имя и начало предложения — с заглавной буквы: Меня' зову'т А'нна. Привет! Здра'вствуйте!",uz:"Ism va gap boshi — bosh harf bilan: Меня' зову'т А'нна. Привет! Здра'вствуйте!",en:"A name and the start of a sentence take a capital letter: Меня' зову'т А'нна. Привет! Здра'вствуйте!"},
+  {ru:"Имя и начало предложения — с заглавной буквы: Меня' зову'т Нодира'. Привет! Здра'вствуйте!",uz:"Ism va gap boshi — bosh harf bilan: Меня' зову'т Нодира'. Привет! Здра'вствуйте!",en:"A name and the start of a sentence take a capital letter: Меня' зову'т Нодира'. Привет! Здра'вствуйте!"},
   {ru:"«Я» внутри предложения — с маленькой буквы: Да, я студе'нт. (В английском «I» всегда большая.)",uz:"«Я» gap ichida — kichik harf bilan: Да, я студе'нт. (Inglizchada «I» doim bosh harf.)",en:"«Я» inside a sentence is written with a small letter: Да, я студе'нт. (In English «I» is always capital.)"},
   {ru:"Вопрос кончается знаком «?»: Как вас зову'т? После приветствия обычно «!»: Приве'т! До свида'ния!",uz:"Savol «?» bilan tugaydi: Как вас зову'т? Salomdan keyin odatda «!»: Приве'т! До свида'ния!",en:"A question ends with «?»: Как вас зову'т? After a greeting there is usually «!»: Приве'т! До свида'ния!"},
   {ru:"После «Да» и «Нет» — запятая: Нет, я не студе'нт.",uz:"«Да» va «Нет» dan keyin — vergul: Нет, я не студе'нт.",en:"After «Да» and «Нет» — a comma: Нет, я не студе'нт."}

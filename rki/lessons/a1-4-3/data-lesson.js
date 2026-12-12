@@ -7,23 +7,23 @@ LESSON.dlg=[
   ["— ","Приве'т, Кейт! Я в Ита'лии.","Salom, Keyt! Men Italiyadaman.","Hi, Kate! I am in Italy."],
   ["— ","В Ита'лии? Хорошо'! Что ты де'лаешь?","Italiyadami? Yaxshi! Sen nima qilyapsan?","In Italy? Good! What are you doing?"],
   ["— ","Я на экску'рсии. А где ты?","Men ekskursiyadaman. Sen qayerdasan?","I am on an excursion. And where are you?"],
-  ["— ","Я в Росси'и. Я в шко'ле.","Men Rossiyadaman. Men maktabdaman.","I am in Russia. I am at school."]]},
+  ["— ","Я в Узбекиста'не. Я в шко'ле.","Men Oʻzbekistondaman. Men maktabdaman.","I am in Uzbekistan. I am at school."]]},
  {t:"Диалог 2. На станции",l:[
   ["— ","Ноди'ра, где ты сейча'с?","Nodira, sen hozir qayerdasan?","Nodira, where are you now?"],
-  ["— ","Я на ле'кции в университе'те. А ты, А'нна?","Men universitetda, maʼruzadaman. Sen-chi, Anna?","I am at a lecture at the university. And you, Anna?"],
+  ["— ","Я на ле'кции. А ты, А'нна?","Men maʼruzadaman. Sen-chi, Anna?","I am at a lecture. And you, Anna?"],
   ["— ","Я на ста'нции. Здесь метро'. А где Ахма'д?","Men stansiyadaman. Mana metro. Ahmad qayerda?","I am at the station. The metro is here. And where is Ahmad?"],
   ["— ","Он в Ита'лии, на экску'рсии.","U Italiyada, ekskursiyada.","He is in Italy, on an excursion."]]},
  {t:"Диалог 3. Отку'да вы?",l:[
   ["— ","Здра'вствуйте! Отку'да вы?","Assalomu alaykum! Siz qayerdansiz?","Hello! Where are you from?"],
   ["— ","Я из А'нглии. А вы?","Men Angliyadanman. Siz-chi?","I am from England. And you?"],
   ["— ","Я из Узбекиста'на. Сейча'с я в Герма'нии.","Men Oʻzbekistondanman. Hozir Germaniyadaman.","I am from Uzbekistan. Now I am in Germany."],
-  ["— ","Я рабо'таю в Росси'и. А вы? Где вы рабо'таете?","Men Rossiyada ishlayman. Siz-chi? Qayerda ishlaysiz?","I work in Russia. And you? Where do you work?"],
+  ["— ","Я рабо'таю в Узбекиста'не. А вы? Где вы рабо'таете?","Men Oʻzbekistonda ishlayman. Siz-chi? Qayerda ishlaysiz?","I work in Uzbekistan. And you? Where do you work?"],
   ["— ","Я рабо'таю в гости'нице.","Men mehmonxonada ishlayman.","I work in a hotel."]]}
 ];
 LESSON.sit=[
- {t:"Страны",l:[["Ахма'д сейча'с в Ита'лии. Ноди'ра в Герма'нии.","Ahmad hozir Italiyada. Nodira Germaniyada.","Ahmad is in Italy now. Nodira is in Germany."],["Кейт из А'нглии. Сейча'с она' в Росси'и.","Keyt Angliyadan. Hozir u Rossiyada.","Kate is from England. Now she is in Russia."]]},
+ {t:"Страны",l:[["Ахма'д сейча'с в Ита'лии. Кейт в Герма'нии.","Ahmad hozir Italiyada. Keyt Germaniyada.","Ahmad is in Italy now. Kate is in Germany."],["Кейт из А'нглии. Сейча'с она' в Узбекиста'не.","Keyt Angliyadan. Hozir u Oʻzbekistonda.","Kate is from England. Now she is in Uzbekistan."]]},
  {t:"Город",l:[["А'нна на ста'нции. Али'шер в поликли'нике.","Anna stansiyada. Alisher poliklinikada.","Anna is at the station. Alisher is at the clinic."],["Ахма'д на заво'де. Ноди'ра на вы'ставке.","Ahmad zavodda. Nodira koʻrgazmada.","Ahmad is at the factory. Nodira is at the exhibition."]]},
- {t:"Университет",l:[["Ноди'ра на ле'кции. Э'то университе'т.","Nodira maʼruzada. Bu universitet.","Nodira is at a lecture. This is the university."],["Ахма'д в общежи'тии. Он студе'нт.","Ahmad yotoqxonada. U talaba.","Ahmad is in the dormitory. He is a student."]]},
+ {t:"Университет",l:[["Ноди'ра на ле'кции. Она' студе'нтка.","Nodira maʼruzada. U talaba.","Nodira is at a lecture. She is a student."],["Ахма'д в общежи'тии. Он студе'нт.","Ahmad yotoqxonada. U talaba.","Ahmad is in the dormitory. He is a student."]]},
  {t:"Дела и дом",l:[["Па'па на заво'де. Ма'ма в гости'нице.","Dada zavodda. Onam mehmonxonada.","Dad is at the factory. Mum is at the hotel."],["Ба'бушка до'ма. Али'шер в шко'ле.","Buvi uyda. Alisher maktabda.","Grandmother is at home. Alisher is at school."]]}
 ];
 LESSON.text={t:"Читаем: «Где они?»",

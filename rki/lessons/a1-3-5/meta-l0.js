@@ -122,7 +122,7 @@ LESSON.vocab.sitN=[["Yosh","Sonlar"],["Age","Numbers"]];
 // заголовки диалогов, ситуаций и текста
 LESSON.dlgT=[["1-dialog. Siz necha yoshdasiz?","Dialogue 1. How old are you?"],["2-dialog. Suratda","Dialogue 2. In the photo"],["3-dialog. Sen necha yoshdasan?","Dialogue 3. How old are you? (a friend)"]];
 LESSON.sitT=[["Darsda","In class"],["Doʻstlar","Friends"],["Parkda","In the park"],["Uyda","At home"]];
-LESSON.textT=["Oʻqiymiz: «Это семья»","We read: «Это семья»"];
+LESSON.textT=["Oʻqiymiz: «Это фото»","We read: «Это фото»"];
 LESSON.sample=["Namuna javob:","Sample answer:"];
 // слова-варианты ответов: рядом даём перевод
 LESSON.optTr={"Да, так":["ha, shunday","yes, so"],"Нет, не так":["yoʻq, unday emas","no, not so"],"год":["yil (1 yosh)","year (age 1)"],"года":["yil (2–4 yosh)","years (age 2–4)"],"лет":["yil (5+ yosh)","years (age 5+)"]};

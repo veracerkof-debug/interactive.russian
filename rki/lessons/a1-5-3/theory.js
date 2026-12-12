@@ -72,7 +72,7 @@ ${NOTE(BT("Почему так","Nima uchun shunday","Why")+"?",MT("«Живое
 ${TBL([["Кто?","Kim?","Who?"],["Что?","Nima?","What?"],["Перевод","Tarjima","Translation"]],L.iList.map(r=>[r[0],r[1],[r[2],r[3]]]))}
 ${HD("h3","","Кто и кого в предложении","Gapda Кто va Кого","Кто and Кого in a sentence")}
 ${P("В предложении ищем, кто делает, и кого он видит:","Gapda kim qilayotganini va u kimni koʻrayotganini qidiramiz:","In the sentence we look for who does the action and whom he sees:")}
-${TBL([["Предложение","Gap","Sentence"],["Кто?","Kim?","Who?"],["Кого?","Кого?","Кого?"]],[["Брат видит друга.","брат","друга"],["Продавец знает покупателя.","продавец","покупателя"],["Тимур ждёт официанта.","Тимур","официанта"]])}
+${TBL([["Предложение","Gap","Sentence"],["Кто?","Kim?","Who?"],["Кого?","Кого?","Кого?"]],[["Брат видит друга.","брат","друга"],["Продавец знает покупателя.","продавец","покупателя"],["Ержан ждёт официанта.","Ержан","официанта"]])}
 ${HD("h2","part","Часть 3. Глаголы и вопросы","3-qism. Feʼllar va savollar","Part 3. Verbs and questions")}
 ${HD("h3","","Три новых глагола","Uchta yangi feʼl","Three new verbs")}
 ${P("Эти глаголы часто стоят перед «Кого?»: «Я вижу друга», «Я жду официанта», «Я спрашиваю продавца». Учите формы как готовые.","Bu feʼllar koʻpincha «Кого?» dan oldin turadi: «Я вижу друга», «Я жду официанта», «Я спрашиваю продавца». Shakllarni tayyor holda yodlang.","These verbs often stand before «Кого?»: «Я вижу друга», «Я жду официанта», «Я спрашиваю продавца». Learn the forms as ready ones.")}
@@ -88,7 +88,7 @@ ${HD("h3","","Пишем правильно","Toʻgʻri yozamiz","Writing correc
 <ul>
 <li>${NT("Пишем «кого» с буквой «г»: «кого», не «каво».","«кого» ni «г» harfi bilan yozamiz: «кого», «каво» emas.","We write «кого» with the letter «г»: «кого», not «каво».")}</li>
 <li>${NT("«вижу» — через «ж»: «я вижу». «видит», «видим» — через «д».","«вижу» — «ж» bilan: «я вижу». «видит», «видим» — «д» bilan.","«вижу» is written with «ж»: «я вижу». «видит», «видим» are written with «д».")}</li>
-<li>${NT("Имена — с заглавной буквы: «Я вижу Тимура», «Мы ждём Ахмада».","Ismlar bosh harf bilan yoziladi: «Я вижу Тимура», «Мы ждём Ахмада».","Names have a capital letter: «Я вижу Тимура», «Мы ждём Ахмада».")}</li>
+<li>${NT("Имена — с заглавной буквы: «Я вижу Ержана», «Мы ждём Ахмада».","Ismlar bosh harf bilan yoziladi: «Я вижу Ержана», «Мы ждём Ахмада».","Names have a capital letter: «Я вижу Ержана», «Мы ждём Ахмада».")}</li>
 <li>${NT("Предложение начинаем с заглавной буквы и заканчиваем точкой: «Я знаю врача.»","Gapni bosh harf bilan boshlaymiz va nuqta bilan tugatamiz: «Я знаю врача.»","We begin a sentence with a capital letter and end it with a full stop: «Я знаю врача.»")}</li>
 </ul>
 ${HD("h3","","Ситуации","Vaziyatlar","Situations")}${sit}

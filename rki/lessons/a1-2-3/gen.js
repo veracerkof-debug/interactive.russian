@@ -13,6 +13,9 @@ const END1=["ю","ешь","ет","ем","ете","ют"];
 /* ---------- данные ---------- */
 const SUBJ=[["Я",0],["Ты",1],["Он",2],["Она",2],["Анна",2],["Ахмад",2],["Мама",2],["Алишер",2],["Мы",3],["Вы",4],["Они",5],["Мама и папа",5],["Анна и Ахмад",5]];
 const PRED=[[0,["по-русски","по-узбекски","по-английски"]],[1,["слова","русский язык"]],[2,["телевизор","фильм"]],[3,[""]],[4,["","телефон"]],[5,["здесь","там"]],[6,[""]]];
+/* канон героев: языки героев из docs/rki-geroi (Анна — русский, Алишер и Ахмад — узбекский; Мария — любой из трёх) */
+const LGN={"Анна":"по-русски","Алишер":"по-узбекски","Ахмад":"по-узбекски","Анна и Ахмад":"по-русски"};
+const fixLg=(n,c)=>(c==="по-английски"&&LGN[n])?LGN[n]:c;
 const NAMES=["Анна","Ахмад","Мария","Алишер","Нодира","Кейт"];
 const BL={"говорить":[0,1,2,3,4,5],"смотреть":[0,1,2,3,4,5,6,7],"звонить":[0,1,2,3,4],"слышать":[0,1,4,6],"стоять":[0,1,4,5],"молчать":[0,1,2,3,4,5,6],"учить":[0,2],"телевизор":[0,1,2,3,4,5,6,7,8],"фильм":[0,1,2,4]};   // проверено словарём pymorphy3: другая буква не даёт слова
 const STRESSW=["говорить","учить","смотреть","звонить","слышать","стоять","молчать","телевизор","по-русски","по-узбекски","по-английски"];
@@ -26,7 +29,7 @@ function bank(sh,pk){
  const markOf=s=>(s[1]===1||s[1]===4)?"?":".";
  const whyForm=(s,vi,p)=>Y(`«${s[0]}» — «${PRONL[p]}»: «${frm(VB[vi],p)}» (-${endOf(vi,p)}).`,`«${s[0]}» — «${PU[p]}»: «${frm(VB[vi],p)}» (-${endOf(vi,p)}).`,`«${s[0]}» — «${PE[p]}»: «${frm(VB[vi],p)}» (-${endOf(vi,p)}).`);
  // --- предложение: выберите форму глагола
- B.sent=()=>{const [vi,comp]=pickPred();const s=subjFor(vi,comp);const p=s[1];
+ B.sent=()=>{const [vi,comp0]=pickPred();const s=subjFor(vi,comp0);const comp=fixLg(s[0],comp0);const p=s[1];
   const others=sh([0,1,2,3,4,5].filter(x=>x!==p)).slice(0,2);
   const m=mk([frm(VB[vi],p),...others.map(x=>frm(VB[vi],x))],frm(VB[vi],p));
   return {t:"choice",q:`${s[0]} ___${comp?" "+comp:""}${markOf(s)}`,o:m.o,a:m.a,why:whyForm(s,vi,p)}};
@@ -36,7 +39,7 @@ function bank(sh,pk){
   const m=mk([p,...others].map(x=>PRONC[x]),PRONC[p]);
   return {t:"choice",q:`___ ${frm(VB[vi],p)}${comp?" "+comp:""}${markOf([0,p])}`,o:m.o,a:m.a,why:Y(`«${frm(VB[vi],p)}» (-${endOf(vi,p)}) — «${PRONL[p]}».`,`«${frm(VB[vi],p)}» (-${endOf(vi,p)}) — «${PU[p]}».`,`«${frm(VB[vi],p)}» (-${endOf(vi,p)}) — «${PE[p]}».`)}};
  // --- вставьте окончание (ввод)
- B.ending=()=>{const vi=pk([0,2,3,5,1,4,6]);const comp=pk(PRED.find(x=>x[0]===vi)[1]);const s=pk(SUBJ.filter(x=>x[0]!=="Он"&&x[0]!=="Она"&&x[0]!=="Телефон"));const p=s[1];
+ B.ending=()=>{const vi=pk([0,2,3,5,1,4,6]);const comp0=pk(PRED.find(x=>x[0]===vi)[1]);const s=pk(SUBJ.filter(x=>x[0]!=="Он"&&x[0]!=="Она"&&x[0]!=="Телефон"));const p=s[1];const comp=fixLg(s[0],comp0);
   const stem=STEM[vi][0];const e=endOf(vi,p);
   return {t:"type",q:[I("Qoʻshimchani yozing:","Type the ending:","Впишите окончание:"),`${s[0]} ${stem}__${comp?" "+comp:""}${markOf(s)}`],a:[e],ns:1,why:Y(`«${s[0]}» — «${PRONL[p]}»: ${frm(VB[vi],p)} (-${e}).`,`«${s[0]}» — «${PU[p]}»: ${frm(VB[vi],p)} (-${e}).`,`«${s[0]}» — «${PE[p]}»: ${frm(VB[vi],p)} (-${e}).`)}};
  // --- I или II? по окончанию
@@ -54,7 +57,7 @@ function bank(sh,pk){
   if(k===0){const [vi,comp]=pickPred();const c2=(vi===3||vi===6)?"":comp;const q=`Ты ${frm(VB[vi],1)}${c2?" "+c2:""}?`;
    const good=`Да, я ${frm(VB[vi],0)}${c2?" "+c2:""}.`;const m=mk([good,`Да, ты ${frm(VB[vi],1)}${c2?" "+c2:""}.`,`Да, я ${frm(VB[vi],1)}${c2?" "+c2:""}.`],good);
    return {t:"choice",q,o:m.o,a:m.a,why:Y(`Вопрос с «ты» — отвечаем «я»: «${good}».`,`«ты» bilan savolga «я» bilan javob beramiz: «${good}».`,`A question with «ты» — we answer with «я»: «${good}».`)}}
-  if(k===1){const [vi,comp]=pickPred();const n=pk(["Анна","Ахмад","Мария","Алишер"]);const c2=(vi===3||vi===6)?"":comp;
+  if(k===1){const [vi,comp]=pickPred();const n=pk(["Анна","Ахмад","Мария","Алишер"]);const c2=(vi===3||vi===6)?"":fixLg(n,comp);
    const good=`${n} ${frm(VB[vi],2)}${c2?" "+c2:""}.`;const m=mk([good,`${n} ${frm(VB[vi],5)}${c2?" "+c2:""}.`,`${n} ${frm(VB[vi],1)}${c2?" "+c2:""}.`],good);
    return {t:"choice",q:`Кто ${frm(VB[vi],2)}${c2?" "+c2:""}?`,o:m.o,a:m.a,why:Y(`После «Кто» глагол такой же, как после «он»: «${good}»`,`«Кто» dan keyin feʼl «он» dagidek: «${good}»`,`After «Кто» the verb is as after «он»: «${good}»`)}}
   const k2=pk([[1,"телевизор"],[1,"фильм"],[0,"слова"],[0,"русский язык"]]);const vi=k2[0]===1?2:1;
@@ -134,7 +137,7 @@ function buildTE(){
  return T.slice(0,17);
 }
 /* ---------- «Формат ТРКИ»: текст и 14 вопросов ---------- */
-const TRKI_TXT="Меня зовут Ахмад. Я студент. Я учу русский язык. Я говорю по-узбекски и по-русски. Меня зовут Кейт. Я студентка. Я говорю по-английски. Я смотрю телевизор. Я не говорю по-узбекски. Меня зовут Нодира. Я врач. Я говорю по-узбекски и по-русски. Я не смотрю телевизор.";
+const TRKI_TXT="Меня зовут Ахмад. Я студент. Я учу слова. Я говорю по-узбекски и по-русски. Меня зовут Кейт. Я учительница. Я говорю по-английски. Я смотрю телевизор. Я не говорю по-узбекски. Меня зовут Нодира. Я студентка. Я говорю по-узбекски и по-русски. Я не смотрю телевизор.";
 function buildTRKI(){
  const P1=TRKI_TXT;const T=[];
  const tf=(s,a,why)=>T.push({t:"choice",p:P1,q:[`«${s}»`,I("Matnda shundaymi?","Is it so in the text?","Так ли в тексте?")],o:["Да, так","Нет, не так"],a,why});
@@ -147,13 +150,13 @@ function buildTRKI(){
  const c=(q,o,a,why)=>T.push({t:"choice",p:P1,q,o,a,why});
  const WHO=I("Bu kim?","Who is this?","Кто это?");
  c(["«Я говорю по-английски.»",WHO],["Кейт","Ахмад","Нодира"],0,Y("По-английски говорит Кейт.","Inglizcha Keyt gapiradi.","Kate speaks English."));
- c(["«Я учу русский язык.»",WHO],["Кейт","Ахмад","Нодира"],1,Y("Русский язык учит Ахмад.","Rus tilini Ahmad oʻrganadi.","Ahmad learns Russian."));
+ c(["«Я учу слова.»",WHO],["Кейт","Ахмад","Нодира"],1,Y("Слова учит Ахмад.","Soʻzlarni Ahmad oʻrganadi.","Ahmad learns words."));
  c(["«Я смотрю телевизор.»",WHO],["Нодира","Ахмад","Кейт"],2,Y("Телевизор смотрит Кейт.","Televizorni Keyt koʻradi.","Kate watches TV."));
  c(["«Я не говорю по-узбекски.»",WHO],["Нодира","Ахмад","Кейт"],2,Y("По-узбекски не говорит Кейт.","Oʻzbekcha Keyt gapirmaydi.","Kate does not speak Uzbek."));
- c(["Кто учит русский язык?"],["Нодира","Кейт","Ахмад"],2,Y("Русский язык учит Ахмад.","Rus tilini Ahmad oʻrganadi.","Ahmad learns Russian."));
+ c(["Кто учит слова?"],["Нодира","Кейт","Ахмад"],2,Y("Слова учит Ахмад.","Soʻzlarni Ahmad oʻrganadi.","Ahmad learns words."));
  c(["Кто смотрит телевизор?"],["Кейт","Нодира","Ахмад"],0,Y("Телевизор смотрит Кейт.","Televizorni Keyt koʻradi.","Kate watches TV."));
  c(["Кто говорит по-английски?"],["Ахмад","Кейт","Нодира"],1,Y("По-английски говорит Кейт.","Inglizcha Keyt gapiradi.","Kate speaks English."));
- c(["Нодира — ___."],["студент","студентка","врач"],2,Y("Нодира — врач.","Nodira — shifokor.","Nodira is a doctor."));
+ c(["Нодира — ___."],["студент","студентка","врач"],1,Y("Нодира — студентка.","Nodira — talaba (qiz).","Nodira is a student."));
  return T;
 }
 /* задания «слово → перевод» строятся при показе: язык подсказок может меняться */

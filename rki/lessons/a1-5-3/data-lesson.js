@@ -79,7 +79,7 @@ LESSON.text={
   "Mening ismim Nodira. Men 21 yoshdaman.",
   "Ahmad mening doʻstim. U talaba.",
   "Men Ahmadni tez-tez parkda koʻraman.",
-  "Ahmad Alisherni taniydi. Alisher mening akam (ukam).",
+  "Ahmad Alisherni taniydi. Alisher mening ukam.",
   "Biz birga parkni yaxshi koʻramiz."
  ],
  "e": [

@@ -6,7 +6,7 @@ LESSON.dlg=[
   ["— ","Здра'вствуйте! Меня' зову'т Ре'за. Я сосе'д.","Assalomu alaykum! Mening ismim Reza. Men qoʻshniman.","Hello! My name is Reza. I am a neighbour."],
   ["— ","О'чень прия'тно. Меня' зову'т Мари'я. Я сосе'дка. Вы говори'те по-ру'сски?","Tanishganimdan xursandman. Mening ismim Mariya. Men qoʻshniman (ayol). Siz ruscha gapirasizmi?","Nice to meet you. My name is Maria. I am a neighbour (woman). Do you speak Russian?"],
   ["— ","Да, я немно'го говорю' по-ру'сски. А вы говори'те по-англи'йски?","Ha, men ruscha biroz gapiraman. Siz inglizcha gapirasizmi?","Yes, I speak a little Russian. And do you speak English?"],
-  ["— ","Да, я говорю' по-англи'йски. И по-узбе'кски.","Ha, men inglizcha gapiraman. Va oʻzbekcha ham.","Yes, I speak English. And Uzbek."]]},
+  ["— ","Да, я говорю' по-англи'йски.","Ha, men inglizcha gapiraman.","Yes, I speak English."]]},
  {t:"Диалог 2. В парке",l:[
   ["— ","Приве'т, Ре'за! Это Ке'йт. Она' из А'нглии. Она' говори'т по-англи'йски.","Salom, Reza! Bu Keyt. U Angliyadan. U inglizcha gapiradi.","Hi, Reza! This is Kate. She is from England. She speaks English."],
   ["— ","Приве'т, Ке'йт! Ты говори'шь по-ру'сски?","Salom, Keyt! Sen ruscha gapirasanmi?","Hi, Kate! Do you speak Russian?"],

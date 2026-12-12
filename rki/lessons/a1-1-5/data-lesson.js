@@ -23,7 +23,7 @@ LESSON.sit=[
  {t:"В университете",l:[["— Вы студе'нтка? — Да, я студе'нтка.","— Siz qiz talabamisiz? — Ha, men qiz talabaman.","— Are you a student? (female) — Yes, I am a student."],["— Где вы учи'тесь? — Я учу'сь в университе'те.","— Siz qayerda oʻqiysiz? — Men universitetda oʻqiyman.","— Where do you study? — I study at a university."]]},
  {t:"В ресторане",l:[["— Кто вы по профе'ссии? — Я по'вар.","— Kasbingiz nima? — Men oshpazman.","— What is your profession? — I am a cook."],["— Я рабо'таю в рестора'не.","— Men restoranda ishlayman.","— I work at a restaurant."]]}
 ];
-LESSON.text={t:"Читаем: «Вера и Азиз»",
+LESSON.text={t:"Читаем: «Анна и Ахмад»",
  s:["Меня' зову'т А'нна. Я из Узбекиста'на. Я учу'сь в шко'ле.","Меня' зову'т Ахма'д. Я из Узбекиста'на. Я студе'нт. Я учу'сь в университе'те."],
  u:["Mening ismim Anna. Men Oʻzbekistondanman. Men maktabda oʻqiyman.","Mening ismim Ahmad. Men Oʻzbekistondanman. Men yigit talabaman. Men universitetda oʻqiyman."],
  e:["My name is Anna. I am from Uzbekistan. I study at a school.","My name is Ahmad. I am from Uzbekistan. I am a student (male). I study at a university."]};

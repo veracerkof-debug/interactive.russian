@@ -7,7 +7,7 @@ LESSON.dlg=[
   ["— ","Ноди'ра, э'то твоя' семья'?","Nodira, bu sening oilangmi?","Nodira, is this your family?"],
   ["— ","Да, э'то моя' семья'. Э'то мой па'па и моя' ма'ма. Они' — мои' роди'тели.","Ha, bu mening oilam. Bu mening otam va mening onam. Ular — mening ota-onam.","Yes, this is my family. This is my dad and my mum. They are my parents."],
   ["— ","А э'то кто?","Bu esa kim?","And who is this?"],
-  ["— ","Э'то мой брат Али'шер и моя' ба'бушка Хади'ча.","Bu mening akam (ukam) Alisher va mening buvim Xadicha.","This is my brother Alisher and my grandmother Khadicha."]]},
+  ["— ","Э'то мой брат Али'шер и моя' ба'бушка Хади'ча.","Bu mening ukam Alisher va mening buvim Xadicha.","This is my brother Alisher and my grandmother Khadicha."]]},
  {t:"Диалог 2. Это ваш дом?",l:[
   ["— ","Ноди'ра, Али'шер, э'то ваш дом?","Nodira, Alisher, bu sizning uyingizmi?","Nodira, Alisher, is this your house?"],
   ["— ","Да, э'то наш дом. Э'то на'ша ку'хня.","Ha, bu bizning uyimiz. Bu bizning oshxonamiz.","Yes, this is our house. This is our kitchen."],
@@ -29,7 +29,7 @@ LESSON.sit=[
 ];
 LESSON.text={t:"Читаем: «Моя семья»",
  s:["Меня' зову'т Ноди'ра. Э'то моя' семья'.","Э'то мой па'па и моя' ма'ма. Они' учителя'. Они' рабо'тают в шко'ле.","Э'то мой брат Али'шер и моя' ба'бушка Хади'ча. Они' до'ма.","Э'то наш дом. Зде'сь на'ша ку'хня. Вот моя' ко'мната и моё окно'."],
- u:["Mening ismim Nodira. Bu mening oilam.","Bu mening otam va onam. Ular oʻqituvchilar. Ular maktabda ishlaydi.","Bu mening akam (ukam) Alisher va buvim Xadicha. Ular uyda.","Bu bizning uyimiz. Bu yerda bizning oshxonamiz. Mana mening xonam va derazam."],
+ u:["Mening ismim Nodira. Bu mening oilam.","Bu mening otam va onam. Ular oʻqituvchilar. Ular maktabda ishlaydi.","Bu mening ukam Alisher va buvim Xadicha. Ular uyda.","Bu bizning uyimiz. Bu yerda bizning oshxonamiz. Mana mening xonam va derazam."],
  e:["My name is Nodira. This is my family.","This is my dad and my mum. They are teachers. They work at school.","This is my brother Alisher and my grandmother Khadicha. They are at home.","This is our house. Here is our kitchen. Here are my room and my window."]};
 // «мой, твой, наш, ваш»: [местоимение, он, она, оно, они, uz, en]
 LESSON.poss=[
@@ -49,7 +49,7 @@ LESSON.exForms=[
 ];
 // модели итогового рассказа
 LESSON.models=[
- {ru:"Э'то моя' семья'. Э'то мой па'па и моя' ма'ма. Э'то мой брат Али'шер и моя' ба'бушка Хади'ча. Э'то наш дом.",uz:"Bu mening oilam. Bu mening otam va onam. Bu mening akam (ukam) Alisher va buvim Xadicha. Bu bizning uyimiz.",en:"This is my family. This is my dad and my mum. This is my brother Alisher and my grandmother Khadicha. This is our house."},
- {ru:"Э'то Дани'л. Э'то его' ма'ма Ла'риса и его' ба'бушка. Э'то их дом.",uz:"Bu Danil. Bu uning onasi Larisa va uning buvisi. Bu ularning uyi.",en:"This is Danil. This is his mum Larisa and his grandmother. This is their house."},
+ {ru:"Э'то моя' семья'. Э'то мой па'па и моя' ма'ма. Э'то мой брат Али'шер и моя' ба'бушка Хади'ча. Э'то наш дом.",uz:"Bu mening oilam. Bu mening otam va onam. Bu mening ukam Alisher va buvim Xadicha. Bu bizning uyimiz.",en:"This is my family. This is my dad and my mum. This is my brother Alisher and my grandmother Khadicha. This is our house."},
+ {ru:"Э'то Дани'л. Э'то его' ма'ма Лари'са и его' ба'бушка. Э'то их дом.",uz:"Bu Danil. Bu uning onasi Larisa va uning buvisi. Bu ularning uyi.",en:"This is Danil. This is his mum Larisa and his grandmother. This is their house."},
  {ru:"— Кейт, э'то твоя' семья'? — Да, э'то моя' семья'. Э'то мои' роди'тели. Э'то мой дя'дя и моя' тётя.",uz:"— Keyt, bu sening oilangmi? — Ha, bu mening oilam. Bu mening ota-onam. Bu mening togʻam (amakim) va xolam (ammam).",en:"— Kate, is this your family? — Yes, this is my family. These are my parents. This is my uncle and my aunt."}
 ];

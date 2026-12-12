@@ -4,13 +4,15 @@
 RKI.gen(function(E){
 const {P,Y,I,ac,shuffle,sample,rnd,WORDS,findW,idxW,tl}=E;
 /* ---------- данные ---------- */
-const NAMES={m:["Ахмад","Алишер"],f:["Анна","Нодира","Мария"]};
+const NAMES={m:["Ахмад","Алишер"],f:["Анна","Нодира","Мария","Кейт"]};
 const VN=["в","на"];const okTr=(v,w)=>!((VN.includes(v[0])&&(VN.includes(w[0])||w[0]==="где"))||(VN.includes(w[0])&&v[0]==="где"));
 const ALLN=NAMES.m.concat(NAMES.f);
-/* канон героев: Алишер (12) и Анна (15) — школьники, не работают; в заданиях с «работать» вместо них — взрослые герои */
-const fixN=(v,n)=>(v==="работать"&&(n==="Алишер"||n==="Анна"))?(n==="Алишер"?"Ахмад":"Нодира"):n;
-const fixS=(v,s)=>(v==="работать"&&(s[0]==="Алишер"||s[0]==="Анна"))?[fixN(v,s[0]),2]:s;
+/* канон героев: работает только Кейт (учительница в школе); Алишер, Анна — школьники, Нодира, Ахмад, Мария — студенты; в заданиях с «работать» любое имя героя заменяется на Кейт, место — «в школе» */
+const fixN=(v,n)=>(v==="работать"&&/^[А-ЯЁ]/.test(n))?"Кейт":n;
+const fixS=(v,s)=>(v==="работать"&&/^[А-ЯЁ]/.test(s[0]))?["Кейт",2]:s;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+/* канон: на каких языках герой говорит хорошо (остальные — «немного»: Нодира учит английский, Алишер и Анна учат русский/узбекский в школе, Кейт учит русский) */
+const FLU={"Нодира":["по-узбекски","по-русски"],"Алишер":["по-узбекски"],"Анна":["по-русски"],"Ахмад":["по-узбекски","по-русски"],"Мария":["по-русски","по-узбекски"],"Кейт":["по-английски"]};
 // глаголы: формы я, ты, он/она, мы, вы, они; uz/en — подсказка (перевод инфинитива)
 const V={
  "делать":{f:["делаю","делаешь","делает","делаем","делаете","делают"],uz:"qilmoq",en:"to do",e:["ю","ешь","ет","ем","ете","ют"],st:"дела"},
@@ -29,7 +31,7 @@ const fm=(v,p)=>V[v].f[p];
 // что можно добавить к глаголу: место, предмет, язык, манера
 const CTX={
  "делать":{},
- "работать":{place:["в школе","в университете","в больнице","в магазине","здесь"],manner:["хорошо","плохо"]},
+ "работать":{place:["в школе","здесь"],manner:["хорошо","плохо"]},
  "гулять":{place:["в парке","в городе","на улице"]},
  "отдыхать":{place:["дома","в парке"]},
  "читать":{place:["дома","в классе"],obj:["журнал","текст"],manner:["хорошо","плохо"]},
@@ -39,7 +41,7 @@ const CTX={
  "танцевать":{place:["дома","в классе","в парке"],manner:["хорошо","плохо"]}
 };
 const TIMES=["утром","вечером","сегодня"];
-const SUBJ=[["ты",1],["вы",4],["он",2],["она",2],["они",5],["мы",3],["Анна",2],["Ахмад",2],["Нодира",2],["Мария",2],["Алишер",2]];
+const SUBJ=[["ты",1],["вы",4],["он",2],["она",2],["они",5],["мы",3],["Анна",2],["Ахмад",2],["Нодира",2],["Мария",2],["Алишер",2],["Кейт",2]];
 const QW=["Кто","Что","Где","Как","Когда"];
 const QWI={"Кто":["Kim","Who","Кто"],"Что":["Nima","What","Что"],"Где":["Qayerda","Where","Где"],"Как":["Qanday","How","Как"],"Когда":["Qachon","When","Когда"]};
 const PERSONS=["мама","папа","брат","сестра","друг","подруга","врач","студент","студентка","учитель","мальчик","девочка"];
@@ -64,7 +66,7 @@ function bank(sh,pk){
    why=Y("Ответ — место: «"+pl+"». Значит, «Где?».","Javob — joy: «"+pl+"». Demak, «Где?».","The answer is a place: «"+pl+"». So «Где?».")}
   else if(k==="time"){const v=pk(VK.filter(x=>x!=="делать"));const s=fixS(v,pk(SUBJ));const t=pk(TIMES);const tail=tailOf(v,["obj","lang"]);stem=`— ___ ${s[0]} ${fm(v,s[1])}${tail?" "+tail:""}?`;ans=`${cap(t)}.`;right="Когда";
    why=Y("Ответ — время: «"+t+"». Значит, «Когда?».","Javob — vaqt: «"+t+"». Demak, «Когда?».","The answer is a time: «"+t+"». So «Когда?».")}
-  else if(k==="manner"){const v=pk(VK.filter(x=>CTX[x].manner));const s=fixS(v,pk(SUBJ));const m=pk(CTX[v].manner);const tail=tailOf(v,["lang"]);stem=`— ___ ${s[0]} ${fm(v,s[1])}${tail?" "+tail:""}?`;ans=`${cap(m)}.`;right="Как";
+  else if(k==="manner"){const v=pk(VK.filter(x=>CTX[x].manner));const s=fixS(v,pk(SUBJ));let m=pk(CTX[v].manner);const tail=tailOf(v,["lang"]);if(v==="говорить"&&FLU[s[0]]){m=FLU[s[0]].includes(tail)?"хорошо":"немного"}stem=`— ___ ${s[0]} ${fm(v,s[1])}${tail?" "+tail:""}?`;ans=`${cap(m)}.`;right="Как";
    why=Y("Ответ — «"+m+"»: так отвечают на «Как?».","Javob — «"+m+"»: «Как?» ga shunday javob beriladi.","The answer is «"+m+"»: this is how we answer «Как?».")}
   else if(k==="person"){const v=pk(VK.filter(x=>x!=="делать"));const n=fixN(v,pk(names));const tail=tailOf(v,["place","obj","lang"]);stem=`— ___ ${fm(v,2)}${tail?" "+tail:""}?`;ans=`${n}.`;right="Кто";
    why=Y("Ответ — имя человека. Значит, «Кто?».","Javob — odamning ismi. Demak, «Кто?».","The answer is a person's name. So «Кто?».")}
@@ -91,7 +93,7 @@ function bank(sh,pk){
   const v=pk(VK.filter(x=>x!=="делать"));const s=fixS(v,pk(SUBJ));const qs=["Когда"].concat(CTX[v].place?["Где"]:[],CTX[v].manner?["Как"]:[]);const qq=pk(qs);const right=fm(v,s[1]);const w=wrong(s[1]);const m=mk([right,fm(v,w[0]),fm(v,w[1])],right);
   return {t:"choice",q:[`${qq} ${s[0]} ___ ?`,hintOf(v)],o:m.o,a:m.a,ns:1,why:Y("Форма зависит от того, кто делает: «"+s[0]+"» — «"+right+"».","Shakl kim qilishiga bogʻliq: «"+s[0]+"» — «"+right+"».","The form depends on who does it: «"+s[0]+"» — «"+right+"».")}};
  // ---------- окончание
- B.end=()=>{const v=pk(IK);const s=pk(SUBJ.filter(x=>x[1]!==0));const p=s[1];const re=V[v].e[p];const others=sh(V[v].e.filter((e,i)=>i!==p)).slice(0,2);const m=mk([re,...others].map(e=>"-"+e),"-"+re);
+ B.end=()=>{const v=pk(IK);const s=fixS(v,pk(SUBJ.filter(x=>x[1]!==0)));const p=s[1];const re=V[v].e[p];const others=sh(V[v].e.filter((e,i)=>i!==p)).slice(0,2);const m=mk([re,...others].map(e=>"-"+e),"-"+re);
   const q=pk(v==="делать"?["Что"]:(v==="читать"?["Что","Когда","Где"]:["Где","Когда"]));
   return {t:"choice",q:[`${q} ${s[0]} ${V[v].st}___ ?`,I("Qoʻshimchani tanlang.","Choose the ending.","Выберите окончание.")],o:m.o,a:m.a,ns:1,why:Y(`«${s[0]}» — ${re}: ${fm(v,p)}.`,`«${s[0]}» — ${re}: ${fm(v,p)}.`,`«${s[0]}» — ${re}: ${fm(v,p)}.`)}};
  // ---------- вопрос и ответ: выбрать подходящий ответ

@@ -16,6 +16,7 @@ for h in sorted(H, key=lambda x: (x['tier'] != 'ядро', x['age'])):
     out += [f"### {h['full']} ({h['tier']})", '',
             f"- **Возраст:** {h['age']}; **народ:** {h['narod']}; **город:** {h['city']}",
             f"- **Язык дома:** {h['lang_home']}; **ещё:** {h['lang_other']}",
+            *( [f"- **Отчество:** {h['otch']}"] if h.get('otch') else [] ),
             f"- **Занятие:** {h['job']}",
             f"- **Семья:** {h['family']}",
             f"- **Характер:** {h['traits']}; **увлечения:** {h['hobbies']}",

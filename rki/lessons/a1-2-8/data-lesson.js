@@ -30,9 +30,9 @@ LESSON.dlg=[
   "l": [
    [
     "— ",
-    "А'нна, что вы обы'чно де'лаете у'тром?",
-    "Anna, siz odatda ertalab nima qilasiz?",
-    "Anna, what do you usually do in the morning?"
+    "Ке'йт, что вы обы'чно де'лаете у'тром?",
+    "Keyt, siz odatda ertalab nima qilasiz?",
+    "Kate, what do you usually do in the morning?"
    ],
    [
     "— ",
@@ -48,9 +48,9 @@ LESSON.dlg=[
    ],
    [
     "— ",
-    "Днём я рабо'таю в университе'те. Ве'чером я гуля'ю в па'рке.",
-    "Kunduzi men universitetda ishlayman. Kechqurun men parkda sayr qilaman.",
-    "In the afternoon I work at the university. In the evening I walk in the park."
+    "Днём я рабо'таю в шко'ле. Ве'чером я гуля'ю в па'рке.",
+    "Kunduzi men maktabda ishlayman. Kechqurun men parkda sayr qilaman.",
+    "In the afternoon I work at school. In the evening I walk in the park."
    ]
   ]
  },
@@ -98,9 +98,9 @@ LESSON.sit=[
   "t": "Днём",
   "l": [
    [
-    "Днём я рабо'таю. Я обе'даю в университе'те.",
-    "Kunduzi men ishlayman. Men universitetda tushlik qilaman.",
-    "In the afternoon I work. I have lunch at the university."
+    "Днём я учу'сь. Я обе'даю в университе'те.",
+    "Kunduzi men oʻqiyman. Men universitetda tushlik qilaman.",
+    "In the afternoon I study. I have lunch at the university."
    ],
    [
     "— Где вы обе'даете? — Мы обе'даем до'ма.",
@@ -160,33 +160,33 @@ LESSON.text={
  "s": [
   "Меня' зову'т Ноди'ра. Я студе'нтка.",
   "У'тром я за'втракаю до'ма и чита'ю текст. Днём я учу'сь в университе'те и обе'даю там.",
-  "Ве'чером я гуля'ю в па'рке и фотографи'рую. Пото'м я у'жинаю до'ма и смотрю' кино'.",
-  "Я о'чень люблю' фотографи'ровать. Я ка'ждый день говорю' по-ру'сски."
+  "Ве'чером я гуля'ю в па'рке. Пото'м я у'жинаю до'ма и смотрю' кино'.",
+  "Я о'чень люблю' рисова'ть. Я ка'ждый день говорю' по-ру'сски."
  ],
  "u": [
   "Mening ismim Nodira. Men talabaman (qiz).",
   "Ertalab men uyda nonushta qilaman va matn oʻqiyman. Kunduzi men universitetda oʻqiyman va u yerda tushlik qilaman.",
-  "Kechqurun men parkda sayr qilaman va suratga olaman. Keyin men uyda kechki ovqat yeyman va kino koʻraman.",
-  "Men suratga olishni juda yaxshi koʻraman. Men har kuni ruscha gapiraman."
+  "Kechqurun men parkda sayr qilaman. Keyin men uyda kechki ovqat yeyman va kino koʻraman.",
+  "Men rasm chizishni juda yaxshi koʻraman. Men har kuni ruscha gapiraman."
  ],
  "e": [
   "My name is Nodira. I am a student (female).",
   "In the morning I have breakfast at home and read a text. In the afternoon I study at the university and have lunch there.",
-  "In the evening I walk in the park and take photos. Then I have dinner at home and watch a film.",
-  "I like to take photos very much. Every day I speak Russian."
+  "In the evening I walk in the park. Then I have dinner at home and watch a film.",
+  "I like to draw very much. Every day I speak Russian."
  ]
 };
 // итоговая задача «Расскажи о своём дне и хобби»: образцы (имя — день — хобби)
 LESSON.models=[
  {
-  "ru": "Меня' зову'т Ноди'ра. У'тром я за'втракаю до'ма и чита'ю. Днём я рабо'таю. Ве'чером я гуля'ю в па'рке. Я люблю' фотографи'ровать.",
-  "uz": "Mening ismim Nodira. Ertalab men uyda nonushta qilaman va oʻqiyman. Kunduzi men ishlayman. Kechqurun men parkda sayr qilaman. Men suratga olishni yaxshi koʻraman.",
-  "en": "My name is Nodira. In the morning I have breakfast at home and read. In the afternoon I work. In the evening I walk in the park. I like to take photos."
+  "ru": "Меня' зову'т Ноди'ра. У'тром я за'втракаю до'ма и чита'ю. Днём я учу'сь в университе'те. Ве'чером я гуля'ю в па'рке. Я люблю' рисова'ть.",
+  "uz": "Mening ismim Nodira. Ertalab men uyda nonushta qilaman va oʻqiyman. Kunduzi men universitetda oʻqiyman. Kechqurun men parkda sayr qilaman. Men rasm chizishni yaxshi koʻraman.",
+  "en": "My name is Nodira. In the morning I have breakfast at home and read. In the afternoon I study at the university. In the evening I walk in the park. I like to draw."
  },
  {
-  "ru": "Меня' зову'т Али'шер. У'тром я за'втракаю. Днём я учу'сь и обе'даю в университе'те. Ве'чером я смотрю' кино'. Я люблю' рисова'ть и танцева'ть.",
-  "uz": "Mening ismim Alisher. Ertalab men nonushta qilaman. Kunduzi men universitetda oʻqiyman va tushlik qilaman. Kechqurun men kino koʻraman. Men rasm chizishni va raqsga tushishni yaxshi koʻraman.",
-  "en": "My name is Alisher. In the morning I have breakfast. In the afternoon I study and have lunch at the university. In the evening I watch a film. I like to draw and to dance."
+  "ru": "Меня' зову'т Али'шер. У'тром я за'втракаю. Днём я учу'сь в шко'ле и обе'даю до'ма. Ве'чером я смотрю' кино'. Я люблю' фотографи'ровать и игра'ть.",
+  "uz": "Mening ismim Alisher. Ertalab men nonushta qilaman. Kunduzi men maktabda oʻqiyman va uyda tushlik qilaman. Kechqurun men kino koʻraman. Men suratga olishni va oʻynashni yaxshi koʻraman.",
+  "en": "My name is Alisher. In the morning I have breakfast. In the afternoon I study at school and have lunch at home. In the evening I watch a film. I like to take photos and to play."
  },
  {
   "ru": "Меня' зову'т Кейт. У'тром я ка'ждый день чита'ю текст. Днём я рабо'таю. Ве'чером я у'жинаю до'ма и смотрю' кино'. Я о'чень люблю' путеше'ствовать.",

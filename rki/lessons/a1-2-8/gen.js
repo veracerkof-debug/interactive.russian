@@ -4,7 +4,7 @@
 RKI.gen(function(E){
 const {P,Y,I,ac,shuffle,sample,rnd,WORDS,findW,idxW,tl}=E;
 /* ---------- данные ---------- */
-const NAMES=["Анна","Мария","Нодира","Ахмад","Алишер"];
+const NAMES=["Анна","Мария","Нодира","Ахмад","Алишер","Кейт"];
 const END1=["ю","ешь","ет","ем","ете","ют"];                      // I группа: я, ты, он/она, мы, вы, они
 const END2=["ю","ишь","ит","им","ите","ят"];                      // II группа
 const PRON=["я","ты","он/она","мы","вы","они"];
@@ -32,8 +32,10 @@ const wrongO=(v,p)=>v.slice(0,-2)+END1[p];
 // любить, хотеть, мочь: готовые формы из A1-2.4
 const MOD={"любить":["люблю","любишь","любит","любим","любите","любят"],"хотеть":["хочу","хочешь","хочет","хотим","хотите","хотят"],"мочь":["могу","можешь","может","можем","можете","могут"]};
 const MODT={"любить":["yaxshi koʻrmoq","to like"],"хотеть":["xohlamoq","to want"],"мочь":["-a olmoq","can"]};
-const SUBJ=[["Я",0],["Ты",1],["Анна",2],["Ахмад",2],["Нодира",2],["Алишер",2],["Мы",3],["Вы",4],["Они",5],["Анна и Ахмад",5]];
+const SUBJ=[["Я",0],["Ты",1],["Анна",2],["Ахмад",2],["Нодира",2],["Алишер",2],["Кейт",2],["Мы",3],["Вы",4],["Они",5],["Анна и Ахмад",5]];
 const PL5=["Я","Ты","Мы","Вы","Они"];
+// канон героев: работает только Кейт (учительница); по-русски и по-узбекски говорят все, кроме Анны и Кейт; в университете обедают студенты (Нодира, Ахмад, Мария)
+const okN=(v,t,n)=>PL5.includes(n)?true:v==="работать"?n==="Кейт":v==="говорить"?["Нодира","Ахмад","Мария","Алишер"].includes(n):(v==="обедать"&&t==="в университете")?["Нодира","Ахмад","Мария"].includes(n):true;
 const MEALS=[["завтракать","завтрак","Утром","утром","nonushta","breakfast","ertalab","in the morning","утро"],["обедать","обед","Днём","днём","tushlik","lunch","kunduzi","in the afternoon","день"],["ужинать","ужин","Вечером","вечером","kechki ovqat","dinner","kechqurun","in the evening","вечер"]];
 const BL={"завтракать":[1,2,3,4,5,6,7,8],"обедать":[2,4,5,6],"ужинать":[2,4,5,6],"вечером":[1,2,3],"обычно":[1,2,3,4],"всегда":[1,2,3,4,5]};   // проверено словарём pymorphy3: другая буква не даёт слова
 const STRESSW=["завтракать","обедать","ужинать","утром","вечером","потом","обычно","всегда","кино"];
@@ -44,16 +46,16 @@ function bank(sh,pk){
  const tailOf=v=>pk(VERBS[v].tails);
  const B={};
  // --- форма глагола в предложении: 3 варианта, один верный
- B.form=(mode)=>{const v=pk(VK);const s=pk(SUBJ.filter(x=>mode!==1||x[1]!==0));const p=s[1];const t=tailOf(v);const right=form(v,p);
+ B.form=(mode)=>{const v=pk(VK);const t=tailOf(v);const s=pk(SUBJ.filter(x=>(mode!==1||x[1]!==0)&&okN(v,t,x[0])));const p=s[1];const right=form(v,p);
   const wr=VERBS[v].g===3&&mode===1?wrongO(v,p):wrongG(v,p);const ps=sh([0,1,2,3,4,5].filter(x=>x!==p&&form(v,x)!==right));
   const opts=Array.from(new Set(mode===1?[right,wr,form(v,ps[0])]:[right,form(v,ps[0]),form(v,ps[1])]));
   const m=mk(opts,right);
   return {t:"choice",q:[`${s[0]} ___ ${t}.`,hint(v)],o:m.o,a:m.a,ns:1,why:Y(`«${s[0]}» — ${ENDS(v)[p]}: ${right}.`,`«${s[0]}» — ${ENDS(v)[p]}: ${right}.`,`«${s[0]}» — ${ENDS(v)[p]}: ${right}.`)}};
  // --- окончание (I или II группа)
- B.end=()=>{const v=pk(VK.filter(x=>VERBS[x].g!==3));const s=pk(SUBJ.filter(x=>x[1]>0));const p=s[1];const right="-"+ENDS(v)[p];
+ B.end=()=>{const v=pk(VK.filter(x=>VERBS[x].g!==3));const t0=tailOf(v);const s=pk(SUBJ.filter(x=>x[1]>0&&okN(v,t0,x[0])));const p=s[1];const right="-"+ENDS(v)[p];
   const pool=Array.from(new Set(END1.concat(END2).map(e=>"-"+e))).filter(e=>e!==right&&e!=="-ю");
   const m=mk([right,...sh(pool).slice(0,2)],right);
-  return {t:"choice",q:[`${s[0]} ${VERBS[v].st}___ ${pk(VERBS[v].tails)}.`,hint(v)],o:m.o,a:m.a,ns:1,why:Y(`«${s[0]}» — ${ENDS(v)[p]}: ${form(v,p)}. ${VERBS[v].g===2?"II группа: ты — -ишь.":"I группа: ты — -ешь."}`,`«${s[0]}» — ${ENDS(v)[p]}: ${form(v,p)}. ${VERBS[v].g===2?"II guruh: ты — -ишь.":"I guruh: ты — -ешь."}`,`«${s[0]}» — ${ENDS(v)[p]}: ${form(v,p)}. ${VERBS[v].g===2?"Group II: ты — -ишь.":"Group I: ты — -ешь."}`)}};
+  return {t:"choice",q:[`${s[0]} ${VERBS[v].st}___ ${t0}.`,hint(v)],o:m.o,a:m.a,ns:1,why:Y(`«${s[0]}» — ${ENDS(v)[p]}: ${form(v,p)}. ${VERBS[v].g===2?"II группа: ты — -ишь.":"I группа: ты — -ешь."}`,`«${s[0]}» — ${ENDS(v)[p]}: ${form(v,p)}. ${VERBS[v].g===2?"II guruh: ты — -ишь.":"I guruh: ты — -ешь."}`,`«${s[0]}» — ${ENDS(v)[p]}: ${form(v,p)}. ${VERBS[v].g===2?"Group II: ты — -ишь.":"Group I: ты — -ешь."}`)}};
  // --- кто это делает (по окончанию)
  B.who=()=>{const v=pk(VK);const p=pk([0,1,3,4,5]);const right=PL5[[0,1,3,4,5].indexOf(p)];const m=mk([right,...sh(PL5.filter(x=>x!==right)).slice(0,2)],right);
   return {t:"choice",q:[`___ ${form(v,p)} ${pk(VERBS[v].tails)}.`,I("Kim qiladi?","Who does it?","Кто это делает?")],o:m.o,a:m.a,ns:1,why:Y(`«${form(v,p)}» — это «${right.toLowerCase()}».`,`«${form(v,p)}» — bu «${right.toLowerCase()}».`,`«${form(v,p)}» goes with «${right.toLowerCase()}».`)}};
@@ -92,7 +94,7 @@ function bank(sh,pk){
  const ord=(tiles,answers,end,why,q)=>({t:"order",q:q||I("Gap tuzing.","Make a sentence.","Составьте предложение."),w:tiles,a:answers,end,why});
  const QI=I("Savol tuzing.","Make a question.","Составьте вопрос.");
  const OW=Y("Время дня можно поставить в начало или после «я».","Kun vaqti gap boshida yoki «я» dan keyin turishi mumkin.","The time of day can come first or after «я».");
- B.ord=(i)=>{const k=(i===undefined?pk([0,1,2,3,4,5,6,7,8,9,10,11,12]):i)%13;const v=pk(VK),n=pk(NAMES);const t=tailOf(v);const M=pk(MEALS);const mv=M[0];const mt=pk(VERBS[mv].tails);
+ B.ord=(i)=>{const k=(i===undefined?pk([0,1,2,3,4,5,6,7,8,9,10,11,12]):i)%13;const v=pk(VK);const t=tailOf(v);const n=pk(NAMES.filter(x=>okN(v,t,x)));const M=pk(MEALS);const mv=M[0];const mt=pk(VERBS[mv].tails);
   const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
   switch(k){
    case 0:return ord(["Я","люблю",v],`Я люблю ${v}`,".",Y("Порядок: «Я» + «люблю» + инфинитив.","Tartib: «Я» + «люблю» + infinitiv.","Order: «Я» + «люблю» + the infinitive."));

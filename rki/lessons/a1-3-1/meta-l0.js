@@ -21,7 +21,7 @@ LESSON.vocab.sitN=[["Uyda","Hovlida","Oila va mehmonlar"],["At home","In the yar
 // заголовки диалогов, ситуаций и текста
 LESSON.dlgT=[["1-dialog. Bu nima?","Dialogue 1. What is this?"],["2-dialog. Bu kim?","Dialogue 2. Who is this?"],["3-dialog. U yerda nima bor?","Dialogue 3. What is there?"]];
 LESSON.sitT=[["Xonada","In the room"],["Sinfda","In the classroom"],["Hovlida","In the yard"],["Suratlar","Photographs"],["Bayramda","At the party"]];
-LESSON.textT=["Oʻqiymiz: «Нодира, Ахмад и Анна»","We read: «Нодира, Ахмад и Анна»"];
+LESSON.textT=["Oʻqiymiz: «Нодира, Данил и Анна»","We read: «Нодира, Данил и Анна»"];
 LESSON.sample=["Namuna javob:","Sample answer:"];
 // слова-варианты ответов: рядом даём перевод
 LESSON.optTr={"Кто":["kim","who"],"Что":["nima","what"],"Где":["qayerda","where"],"здесь":["bu yerda","here"],"там":["u yerda","there"],"Это":["bu","this is, these are"],"Да, так":["ha, shunday","yes, so"],"Нет, не так":["yoʻq, unday emas","no, not so"]};

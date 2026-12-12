@@ -78,7 +78,7 @@ LESSON.dlg=[
   ["— ","А это?","Bu-chi?","And this?"],
   ["— ","Это гости!","Bu — mehmonlar!","These are guests!"]]},
  {t:"Диалог 3. Что там?",l:[
-  ["— ","Ахмад, что здесь?","Ahmad, bu yerda nima bor?","Ahmad, what is here?"],
+  ["— ","Данил, что здесь?","Danil, bu yerda nima bor?","Danil, what is here?"],
   ["— ","Здесь скамейки.","Bu yerda — skameykalar.","Here are benches."],
   ["— ","А там?","U yerda-chi?","And there?"],
   ["— ","Там игрушки. А там мальчики и девочки.","U yerda — oʻyinchoqlar. Anavi yerda — oʻgʻil bolalar va qiz bolalar.","There are toys. And there are boys and girls."]]}
@@ -90,14 +90,14 @@ LESSON.sit=[
  {t:"Фотографии",l:[["— Кто это? — Это тётя и дядя.","— Bu kim? — Bu — xola va amaki.","— Who is this? — This is my aunt and my uncle."],["— А это? — Это бабушка и дедушка.","— Bu-chi? — Bu — buvi va bobo.","— And this? — This is my grandmother and my grandfather."]]},
  {t:"Праздник",l:[["— Кто там? — Там гости!","— U yerda kim bor? — U yerda — mehmonlar!","— Who is there? — There are guests!"],["— Вот альбом. Здесь фотографии.","— Mana albom. Bu yerda — fotosuratlar.","— Here is an album. Here are photographs."]]}
 ];
-LESSON.text={t:"Читаем: «Нодира, Ахмад и Анна»",
- s:["Меня зовут Нодира. Это моя комната. Здесь стол, диван и шкаф. Вот книги, тетради и ручки. Там картины.","Меня зовут Ахмад. Это мой двор. Здесь скамейки. Там мальчики и девочки. Вот игрушки.","Меня зовут Анна. Это мой альбом. Здесь фотографии. Это тётя и дядя. Это мама и папа."],
- u:["Mening ismim Nodira. Bu mening xonam. Bu yerda stol, divan va shkaf. Mana kitoblar, daftarlar va ruchkalar. U yerda kartinalar.","Mening ismim Ahmad. Bu mening hovlim. Bu yerda skameykalar. U yerda oʻgʻil bolalar va qiz bolalar. Mana oʻyinchoqlar.","Mening ismim Anna. Bu mening albomim. Bu yerda fotosuratlar. Bu — xola va amaki. Bu — ona va ota."],
- e:["My name is Nodira. This is my room. Here are a table, a sofa and a wardrobe. Here are books, notebooks and pens. There are pictures.","My name is Ahmad. This is my yard. Here are benches. There are boys and girls. Here are toys.","My name is Anna. This is my album. Here are photographs. This is my aunt and my uncle. This is my mum and my dad."]};
+LESSON.text={t:"Читаем: «Нодира, Данил и Анна»",
+ s:["Меня зовут Нодира. Это моя комната. Здесь стол, диван и шкаф. Вот книги, тетради и ручки. Там картины.","Меня зовут Данил. Это мой двор. Здесь скамейки. Там мальчики и девочки. Вот игрушки.","Меня зовут Анна. Это мой альбом. Здесь фотографии. Это тётя и дядя. Это мама и папа."],
+ u:["Mening ismim Nodira. Bu mening xonam. Bu yerda stol, divan va shkaf. Mana kitoblar, daftarlar va ruchkalar. U yerda kartinalar.","Mening ismim Danil. Bu mening hovlim. Bu yerda skameykalar. U yerda oʻgʻil bolalar va qiz bolalar. Mana oʻyinchoqlar.","Mening ismim Anna. Bu mening albomim. Bu yerda fotosuratlar. Bu — xola va amaki. Bu — ona va ota."],
+ e:["My name is Nodira. This is my room. Here are a table, a sofa and a wardrobe. Here are books, notebooks and pens. There are pictures.","My name is Danil. This is my yard. Here are benches. There are boys and girls. Here are toys.","My name is Anna. This is my album. Here are photographs. This is my aunt and my uncle. This is my mum and my dad."]};
 // «Мой мир»: образцы итоговой задачи (что это — здесь — там — вот)
 LESSON.models=[
  {ru:"Меня зовут Нодира. Это моя комната. Здесь стол, диван и шкаф. Вот книги и тетради. Там картины.",uz:"Mening ismim Nodira. Bu mening xonam. Bu yerda stol, divan va shkaf. Mana kitoblar va daftarlar. U yerda kartinalar.",en:"My name is Nodira. This is my room. Here are a table, a sofa and a wardrobe. Here are books and notebooks. There are pictures."},
- {ru:"Меня зовут Алишер. Это мой двор. Здесь скамейки. Там мальчики и девочки. Вот игрушки.",uz:"Mening ismim Alisher. Bu mening hovlim. Bu yerda skameykalar. U yerda oʻgʻil bolalar va qiz bolalar. Mana oʻyinchoqlar.",en:"My name is Alisher. This is my yard. Here are benches. There are boys and girls. Here are toys."},
+ {ru:"Меня зовут Алишер. Это мой двор. Здесь скамейки. Там мальчики и девочки. Вот фотографии.",uz:"Mening ismim Alisher. Bu mening hovlim. Bu yerda skameykalar. U yerda oʻgʻil bolalar va qiz bolalar. Mana fotosuratlar.",en:"My name is Alisher. This is my yard. Here are benches. There are boys and girls. Here are photographs."},
  {ru:"Меня зовут Кейт. Это мой альбом. Здесь фотографии. Это тётя и дядя. Это бабушка и дедушка.",uz:"Mening ismim Keyt. Bu mening albomim. Bu yerda fotosuratlar. Bu — xola va amaki. Bu — buvi va bobo.",en:"My name is Kate. This is my album. Here are photographs. This is my aunt and my uncle. This is my grandmother and my grandfather."}
 ];
 // правила: [ед. число оканчивается на …, мн. число, пример 1, пример 2, uz, en]
@@ -115,6 +115,6 @@ LESSON.stress=LESSON.stress||{extra:[]};
  const ex=LESSON.stress.extra;const have=new Set(ex.map(x=>x[0]));
  const add=(s)=>{const p=s.replace(/'/g,"");if(!have.has(p)&&/[аеиоуыэюя].*[аеиоуыэюя]/i.test(p)&&p.indexOf("ё")<0){have.add(p);ex.push([p,s])}};
  LESSON.nouns.forEach(n=>{add(n[0]);add(n[1])});
- ["э'то","зде'сь","они'","меня'","зову'т","моя'","мо'й","и'мя","хорошо'","говори'т","анна","ахма'д","мари'я","али'шер","ноди'ра","ке'йт"].forEach(s=>{if(s==="анна")return;add(s)});
- [["анна","а'нна"],["ахмад","ахма'д"],["мария","мари'я"],["алишер","али'шер"],["нодира","ноди'ра"],["кейт","ке'йт"]].forEach(p=>{if(!have.has(p[0])){have.add(p[0]);ex.push(p)}});
+ ["э'то","зде'сь","они'","меня'","зову'т","моя'","мо'й","и'мя","хорошо'","говори'т","анна","ахма'д","мари'я","али'шер","ноди'ра","ке'йт","дани'л"].forEach(s=>{if(s==="анна")return;add(s)});
+ [["анна","а'нна"],["ахмад","ахма'д"],["мария","мари'я"],["алишер","али'шер"],["нодира","ноди'ра"],["кейт","ке'йт"],["данил","дани'л"]].forEach(p=>{if(!have.has(p[0])){have.add(p[0]);ex.push(p)}});
 })();

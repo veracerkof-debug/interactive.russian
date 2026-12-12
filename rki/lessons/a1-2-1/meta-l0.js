@@ -19,9 +19,9 @@ LESSON.gn={
 // названия ситуаций словаря: индекс как в SITS
 LESSON.vocab.sitN=[["Nima qilish kerak?","Tilda va qanday","Yonimizdagi odamlar"],["What to do?","Language and how","People nearby"]];
 // заголовки диалогов, ситуаций и текста
-LESSON.dlgT=[["1-dialog. Qoʻshnilar","Dialogue 1. Neighbours"],["2-dialog. Bogʻda (parkda)","Dialogue 2. In the park"],["3-dialog. Universitetda","Dialogue 3. At the university"]];
+LESSON.dlgT=[["1-dialog. Qoʻshnilar","Dialogue 1. Neighbours"],["2-dialog. Bogʻda (parkda)","Dialogue 2. In the park"],["3-dialog. Darsda","Dialogue 3. In the lesson"]];
 LESSON.sitT=[["Uyda","At home"],["Parkda","In the park"],["Universitetda","At the university"],["Qoʻshni","A neighbour"],["Doʻst","A friend"]];
-LESSON.textT=["Oʻqiymiz: «Алишер, Ахмад, Анна и Кейт»","We read: «Алишер, Ахмад, Анна и Кейт»"];
+LESSON.textT=["Oʻqiymiz: «Нодира, Ахмад, Мария и Кейт»","We read: «Нодира, Ахмад, Мария и Кейт»"];
 LESSON.sample=["Namuna javob:","Sample answer:"];
 // слова-варианты ответов: рядом даём перевод
 LESSON.optTr={"Да":["ha","yes"],"Нет":["yoʻq","no"],"Он":["u (erkak)","he"],"Она":["u (ayol)","she"],"Я":["men","I"],"Вы":["siz","you (polite)"],"Ты":["sen","you (friend)"],"я":["men","I"],"вы":["siz","you (polite)"],"ты":["sen","you (friend)"],"Кто":["kim","who"],"Что":["nima","what"],"Где":["qayerda","where"],"не":["emas","not"],"нет":["yoʻq","no"],"и":["va","and"],"немного":["biroz","a little"],"плохо":["yomon","badly"],"хорошо":["yaxshi","well"],"говорю":["gapiraman","I speak"],"говоришь":["gapirasan","you speak (friend)"],"говорит":["gapiradi","he, she speaks"],"говорите":["gapirasiz","you speak (polite)"],"по-русски":["ruscha","in Russian"],"по-узбекски":["oʻzbekcha","in Uzbek"],"по-английски":["inglizcha","in English"],"Да, так":["ha, shunday","yes, so"],"Нет, не так":["yoʻq, unday emas","no, not so"]};
@@ -41,7 +41,7 @@ const INSR={choice:"Выберите правильный ответ.",order:"Р
 LESSON.vocab.sitOf=w=>w[4];
 LESSON.vocab.coreFirst=true;
 LESSON.vocab.newPer=7;
-const EXW={"делать":"Что делать?","читать":"Читать и писать.","писать":"Читать и писать.","говорить":"Я говорю по-русски.","слушать":"Слушать и читать.","учить":"Учить слово.","знать":"Знать слово.","по-русски":"Вы говорите по-русски?","по-узбекски":"Ахмад говорит по-узбекски.","по-английски":"Кейт говорит по-английски.","немного":"Я немного говорю по-русски.","плохо":"Кейт плохо говорит по-русски.","сосед":"Ахмад — мой сосед.","соседка":"Анна — моя соседка."};
+const EXW={"делать":"Что делать?","читать":"Читать и писать.","писать":"Читать и писать.","говорить":"Я говорю по-русски.","слушать":"Слушать и читать.","учить":"Учить слово.","знать":"Знать слово.","по-русски":"Вы говорите по-русски?","по-узбекски":"Ахмад говорит по-узбекски.","по-английски":"Кейт говорит по-английски.","немного":"Я немного говорю по-русски.","плохо":"Кейт плохо говорит по-русски.","сосед":"Реза — мой сосед.","соседка":"Мария — моя соседка."};
 LESSON.vocab.tags=(w,E)=>w[3]===0?`<span class="tag">${E.nat("nima qilish kerak? (-ть)","what to do? (-ть)","что делать? (-ть)")}</span>`:"";
 LESSON.vocab.example=(w,E)=>E.fmt(EXW[E.P(w)]||"");
 LESSON.vocab.card=(w,E)=>`<p class="tag-line"><span class="tag">${E.esc(E.sitN(w[4]))}</span></p><p class="ru">${LESSON.vocab.example(w,E)}</p>`;

@@ -1,7 +1,7 @@
 // Данные урока A1-3.5: диалоги, ситуации, текст, таблицы чисел, возраст, модели. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Правила: ' после гласной — знак ударения (показывается через ac()). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
 // Граница знаний: слова A1-0, A1-1.1–1.5, A1-2.1–2.8, A1-3.1–3.2 и слова этого урока. Числа 1–10 и 11–100 вводятся таблицами в теории; «мне, тебе, вам, ему, ей» — готовые слова модели.
-// Возрасты в диалогах и тексте охватывают все случаи: 1 → год (21, 71), 2–4 → года (22, 24, 43), остальные и 11–14 → лет (12, 15, 30, 48, 60, 80, 90).
+// Возрасты в диалогах и тексте охватывают все случаи: 1 → год (21, 71), 2–4 → года (22, 24), остальные и 11–14 → лет (12, 15, 30, 48, 60, 80, 90).
 LESSON.dlg=[
  {t:"Диалог 1. Сколько вам лет?",l:[
   ["— ","Здра'вствуйте! Как вас зову'т?","Assalomu alaykum! Ismingiz nima?","Hello! What is your name?"],
@@ -25,10 +25,10 @@ LESSON.sit=[
  {t:"В парке",l:[["Э'то ребёнок. Ему' три го'да. Он игра'ет в па'рке.","Bu bola. U 3 yoshda. U parkda oʻynaydi.","This is a child. He is 3. He plays in the park."],["Э'то де'вочка. Ей пять лет. Она' игра'ет здесь.","Bu qiz bola. U 5 yoshda. U shu yerda oʻynaydi.","This is a girl. She is 5. She plays here."]]},
  {t:"Дома",l:[["Э'то ба'бушка. Ей шестьдеся'т лет. Она' до'ма.","Bu buvi. U 60 yoshda. U uyda.","This is a grandmother. She is 60. She is at home."],["Э'то де'душка. Ему' девяно'сто лет. Он до'ма.","Bu bobo. U 90 yoshda. U uyda.","This is a grandfather. He is 90. He is at home."]]}
 ];
-LESSON.text={t:"Читаем: «Это семья»",
- s:["Меня' зову'т Ноди'ра. Мне два'дцать оди'н год.","Э'то Али'шер. Он ма'льчик. Ему' двена'дцать лет. Э'то А'нна. Она' де'вочка. Ей пятна'дцать лет.","Э'то па'па. Он учи'тель. Ему' со'рок во'семь лет. Э'то ма'ма. Она' учи'тельница. Ей со'рок три го'да.","Э'то ба'бушка. Ей се'мьдесят оди'н год. Э'то де'душка. Ему' во'семьдесят лет."],
- u:["Mening ismim Nodira. Men 21 yoshdaman.","Bu Alisher. U oʻgʻil bola. U 12 yoshda. Bu Anna. U qiz bola. U 15 yoshda.","Bu ota. U oʻqituvchi. U 48 yoshda. Bu ona. U oʻqituvchi (ayol). U 43 yoshda.","Bu buvi. U 71 yoshda. Bu bobo. U 80 yoshda."],
- e:["My name is Nodira. I am 21.","This is Alisher. He is a boy. He is 12. This is Anna. She is a girl. She is 15.","This is dad. He is a teacher. He is 48. This is mum. She is a teacher. She is 43.","This is grandmother. She is 71. This is grandfather. He is 80."]};
+LESSON.text={t:"Читаем: «Это фото»",
+ s:["Меня' зову'т Ноди'ра. Мне два'дцать оди'н год.","Э'то Али'шер. Он ма'льчик. Ему' двена'дцать лет. Э'то А'нна. Она' де'вочка. Ей пятна'дцать лет.","Э'то па'па. Он учи'тель. Ему' со'рок во'семь лет. Э'то ма'ма. Она' учи'тельница. Ей со'рок пять лет.","Э'то ба'бушка. Ей се'мьдесят оди'н год. Э'то де'душка. Ему' во'семьдесят лет."],
+ u:["Mening ismim Nodira. Men 21 yoshdaman.","Bu Alisher. U oʻgʻil bola. U 12 yoshda. Bu Anna. U qiz bola. U 15 yoshda.","Bu ota. U oʻqituvchi. U 48 yoshda. Bu ona. U oʻqituvchi (ayol). U 45 yoshda.","Bu buvi. U 71 yoshda. Bu bobo. U 80 yoshda."],
+ e:["My name is Nodira. I am 21.","This is Alisher. He is a boy. He is 12. This is Anna. She is a girl. She is 15.","This is dad. He is a teacher. He is 48. This is mum. She is a teacher. She is 45.","This is grandmother. She is 71. This is grandfather. He is 80."]};
 // числа: [значение, слово со знаком ударения]
 LESSON.nums1=[[1,"оди'н"],[2,"два"],[3,"три"],[4,"четы'ре"],[5,"пять"],[6,"шесть"],[7,"семь"],[8,"во'семь"],[9,"де'вять"],[10,"де'сять"]];
 LESSON.nums2=[[11,"оди'ннадцать"],[12,"двена'дцать"],[13,"трина'дцать"],[14,"четы'рнадцать"],[15,"пятна'дцать"],[16,"шестна'дцать"],[17,"семна'дцать"],[18,"восемна'дцать"],[19,"девятна'дцать"]];

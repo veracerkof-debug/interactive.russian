@@ -7,7 +7,7 @@ LESSON.dlg=[
   ["— ","Ноди'ра, кто э'то?","Nodira, bu kim?","Nodira, who is this?"],
   ["— ","Э'то ма'ма и па'па. Они' учителя'.","Bu — ona va ota. Ular oʻqituvchilar.","This is mum and dad. They are teachers."],
   ["— ","А э'то кто?","Bu esa kim?","And who is this?"],
-  ["— ","Э'то де'ти: Али'шер и А'нна.","Bu bolalar: Alisher va Anna.","These are the children: Alisher and Anna."]]},
+  ["— ","Э'то де'ти: Али'шер и я.","Bu bolalar: Alisher va men.","These are the children: Alisher and me."]]},
  {t:"Диалог 2. Где дети?",l:[
   ["— ","Где де'ти?","Bolalar qayerda?","Where are the children?"],
   ["— ","Де'ти до'ма. Они' смо'трят фильм.","Bolalar uyda. Ular film koʻrmoqda.","The children are at home. They are watching a film."],
@@ -20,15 +20,15 @@ LESSON.dlg=[
   ["— ","Лю'ди в па'рке. Друзья' то'же в па'рке. Они' гуля'ют.","Odamlar parkda. Doʻstlar ham parkda. Ular sayr qilmoqda.","The people are in the park. The friends are in the park too. They are walking."]]}
 ];
 LESSON.sit=[
- {t:"На семейном фото",l:[["— Кто э'то? — Э'то бра'тья: Али'шер и Ахма'д.","— Bu kim? — Bu aka-ukalar: Alisher va Ahmad.","— Who is this? — These are brothers: Alisher and Ahmad."],["— А э'то сёстры: А'нна и Мари'я.","— Bu esa opa-singillar: Anna va Mariya.","— And these are sisters: Anna and Maria."]]},
+ {t:"На семейном фото",l:[["— Кто э'то? — Э'то де'ти: Али'шер и Ноди'ра.","— Bu kim? — Bu bolalar: Alisher va Nodira.","— Who is this? — These are children: Alisher and Nodira."],["— А э'то друзья': Ноди'ра и Ахма'д.","— Bu esa doʻstlar: Nodira va Ahmad.","— And these are friends: Nodira and Ahmad."]]},
  {t:"В школе",l:[["Учителя' рабо'тают в шко'ле.","Oʻqituvchilar maktabda ishlaydi.","The teachers work at school."],["Де'ти то'же в шко'ле. Они' чита'ют.","Bolalar ham maktabda. Ular oʻqimoqda.","The children are at school too. They are reading."]]},
  {t:"В парке",l:[["Де'ти игра'ют в па'рке.","Bolalar parkda oʻynaydi.","The children play in the park."],["Друзья' гуля'ют в па'рке. Там дере'вья.","Doʻstlar parkda sayr qiladi. U yerda daraxtlar bor.","The friends walk in the park. There are trees there."]]},
  {t:"В городе",l:[["Э'то го'род. Там дома' и дере'вья.","Bu shahar. U yerda uylar va daraxtlar bor.","This is a city. There are houses and trees there."],["Лю'ди рабо'тают в го'роде.","Odamlar shaharda ishlaydi.","People work in the city."]]}
 ];
 LESSON.text={t:"Читаем: «Это фото»",
- s:["Э'то фо'то. Здесь А'нна, Али'шер и Ахма'д. Они' де'ти.","Али'шер и Ахма'д — бра'тья. А'нна — сестра'. Они' игра'ют в па'рке.","Здесь ма'ма и па'па. Они' учителя'. Они' рабо'тают в шко'ле."],
- u:["Bu surat. Bu yerda Anna, Alisher va Ahmad. Ular bolalar.","Alisher va Ahmad — aka-ukalar. Anna — opa (singil). Ular parkda oʻynaydi.","Bu yerda ona va ota. Ular oʻqituvchilar. Ular maktabda ishlaydi."],
- e:["This is a photo. Here are Anna, Alisher and Ahmad. They are children.","Alisher and Ahmad are brothers. Anna is a sister. They play in the park.","Here are mum and dad. They are teachers. They work at school."]};
+ s:["Э'то фо'то. Здесь Ноди'ра, Али'шер и Ахма'д. Ноди'ра и Али'шер — де'ти.","Ноди'ра и Ахма'д — друзья'. Они' гуля'ют в па'рке.","Здесь ма'ма и па'па. Они' учителя'. Они' рабо'тают в шко'ле."],
+ u:["Bu surat. Bu yerda Nodira, Alisher va Ahmad. Nodira va Alisher — bolalar.","Nodira va Ahmad — doʻstlar. Ular parkda sayr qiladi.","Bu yerda ona va ota. Ular oʻqituvchilar. Ular maktabda ishlaydi."],
+ e:["This is a photo. Here are Nodira, Alisher and Ahmad. Nodira and Alisher are children.","Nodira and Ahmad are friends. They walk in the park.","Here are mum and dad. They are teachers. They work at school."]};
 // пары «один — много»: [единственное, множественное, uz ед., uz мн., en ед., en мн., группа]
 LESSON.pairs=[
  ["брат","бра'тья","aka, uka","aka-ukalar","brother","brothers",0],
@@ -54,7 +54,7 @@ LESSON.agree=[
 ];
 // модели итогового рассказа
 LESSON.models=[
- {ru:"Э'то Али'шер и Ахма'д. Они' бра'тья. Они' игра'ют в па'рке.",uz:"Bu Alisher va Ahmad. Ular aka-ukalar. Ular parkda oʻynaydi.",en:"These are Alisher and Ahmad. They are brothers. They play in the park."},
- {ru:"Ма'ма и па'па — учителя'. Они' рабо'тают в шко'ле. А'нна и Мари'я — сёстры. Они' чита'ют журна'л.",uz:"Ona va ota — oʻqituvchilar. Ular maktabda ishlaydi. Anna va Mariya — opa-singillar. Ular jurnal oʻqiydi.",en:"Mum and dad are teachers. They work at school. Anna and Maria are sisters. They read a magazine."},
- {ru:"Ахма'д и Ке'йт — друзья'. Они' ча'сто гуля'ют в па'рке. Они' лю'бят говори'ть по-ру'сски.",uz:"Ahmad va Keyt — doʻstlar. Ular tez-tez parkda sayr qiladi. Ular ruscha gapirishni yaxshi koʻradi.",en:"Ahmad and Kate are friends. They often walk in the park. They like to speak Russian."}
+ {ru:"Э'то Али'шер и Ноди'ра. Они' де'ти. Они' игра'ют в па'рке.",uz:"Bu Alisher va Nodira. Ular bolalar. Ular parkda oʻynaydi.",en:"These are Alisher and Nodira. They are children. They play in the park."},
+ {ru:"Ма'ма и па'па — учителя'. Они' рабо'тают в шко'ле. Али'шер и Ноди'ра — де'ти. Они' чита'ют журна'л.",uz:"Ona va ota — oʻqituvchilar. Ular maktabda ishlaydi. Alisher va Nodira — bolalar. Ular jurnal oʻqiydi.",en:"Mum and dad are teachers. They work at school. Alisher and Nodira are children. They read a magazine."},
+ {ru:"Ноди'ра и Ахма'д — друзья'. Они' ча'сто гуля'ют в па'рке. Они' лю'бят говори'ть по-ру'сски.",uz:"Nodira va Ahmad — doʻstlar. Ular tez-tez parkda sayr qiladi. Ular ruscha gapirishni yaxshi koʻradi.",en:"Nodira and Ahmad are friends. They often walk in the park. They like to speak Russian."}
 ];

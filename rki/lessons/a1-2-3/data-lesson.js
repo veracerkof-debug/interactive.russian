@@ -25,6 +25,6 @@ LESSON.sit=[
  {t:"В кафе",l:[["Они стоят здесь. Они смотрят фильм.","Ular shu yerda turishibdi. Ular film koʻrishyapti.","They are standing here. They are watching a film."],["Мария звонит. Она говорит по-английски.","Mariya qoʻngʻiroq qilyapti. U ingliz tilida gapiryapti.","Maria is calling. She is speaking English."]]}
 ];
 LESSON.text={t:"Читаем: «Ахмад и Анна»",
- s:["Ахмад студент. Он учит русский язык. Он говорит по-узбекски и по-русски.","Ахмад смотрит телевизор. Телефон звонит. Он слышит. Это Анна. Она говорит по-русски."],
- u:["Ahmad — yigit talaba. U rus tilini oʻrganadi. U oʻzbekcha va ruscha gapiradi.","Ahmad televizor koʻradi. Telefon jiringlayapti. U eshitadi. Bu Anna. U rus tilida gapiradi."],
- e:["Ahmad is a student. He learns Russian. He speaks Uzbek and Russian.","Ahmad is watching TV. The phone is ringing. He hears it. It is Anna. She speaks Russian."]};
+ s:["Ахмад студент. Он учит слова. Он говорит по-узбекски и по-русски.","Ахмад смотрит телевизор. Телефон звонит. Он слышит. Это Анна. Она говорит по-русски."],
+ u:["Ahmad — yigit talaba. U soʻzlarni oʻrganadi. U oʻzbekcha va ruscha gapiradi.","Ahmad televizor koʻradi. Telefon jiringlayapti. U eshitadi. Bu Anna. U rus tilida gapiradi."],
+ e:["Ahmad is a student. He learns words. He speaks Uzbek and Russian.","Ahmad is watching TV. The phone is ringing. He hears it. It is Anna. She speaks Russian."]};

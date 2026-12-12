@@ -77,8 +77,8 @@ function buildTE(){
  // 6. Слово на -ь; 7. папа или кафе
  {const w=fresh(WORDS.filter(v=>SOFT.has(P(v)))),r=optsP(w);one([I("Eslab qolish kerak boʻlgan soʻz.","A word to remember.","Слово, которое нужно запомнить."),`«${P(w)}» — ___`],r.o,r.a,whyG(w))}
  {const w=fresh(WORDS.filter(v=>P(v)==="папа"||P(v)==="кафе")),r=optsP(w);one([I("Istisno.","An exception.","Исключение."),`«${P(w)}» — ___`],r.o,r.a,whyG(w))}
- // 8. Человек: Анна / Ахмад
- {const f=Math.random()<.5;const nm=f?"Анна":"Ахмад",st=f?"студентка":"студент";one(`Это ${nm}. ___ ${st}.`,PRON.slice(),f?1:0,f?Y("Анна — девушка: она. Слово «студентка» тоже женское.","Anna — qiz: она. «студентка» soʻzi ham ayol jinsida.","Anna is a woman: она. The word «студентка» is feminine too."):Y("Ахмад — мужчина: он. Слово «студент» тоже мужское.","Ahmad — erkak: он. «студент» soʻzi ham erkak jinsida.","Ahmad is a man: он. The word «студент» is masculine too."))}
+ // 8. Человек: Нодира / Ахмад
+ {const f=Math.random()<.5;const nm=f?"Нодира":"Ахмад",st=f?"студентка":"студент";one(`Это ${nm}. ___ ${st}.`,PRON.slice(),f?1:0,f?Y("Нодира — девушка: она. Слово «студентка» тоже женское.","Nodira — qiz: она. «студентка» soʻzi ham ayol jinsida.","Nodira is a woman: она. The word «студентка» is feminine too."):Y("Ахмад — мужчина: он. Слово «студент» тоже мужское.","Ahmad — erkak: он. «студент» soʻzi ham erkak jinsida.","Ahmad is a man: он. The word «студент» is masculine too."))}
  // 9–10. Ввод: он, она, оно
  {const w=fresh(),x=P(w);T.push({k:"type",q:[`Это ${x}. ___ здесь.`,I("Yozing: он / она / оно","Type: он / она / оно","Впишите: он / она / оно")],a:[pr(w[3])],why:whyG(w)})}
  {const w=fresh(),x=P(w);T.push({k:"type",q:[`— Где ${x}? — Вот ___.`,I("Yozing: он / она / оно","Type: он / она / оно","Впишите: он / она / оно")],a:[pr(w[3])],why:whyG(w)})}
@@ -105,7 +105,7 @@ function buildTE(){
  return T.slice(0,18);
 }
 /* ---------- «Формат ТРКИ»: текст и 14 вопросов ---------- */
-const TRKI_TXT="Это класс. Он здесь. Это окно и дверь. Оно здесь, а она там. Это Анна. Она студентка. Это Ахмад. Он студент. Это мама и папа. Она здесь, а он там. Это кафе. Оно там.";
+const TRKI_TXT="Это класс. Он здесь. Это окно и дверь. Оно здесь, а она там. Это Нодира. Она студентка. Это Ахмад. Он студент. Это мама и папа. Она здесь, а он там. Это кафе. Оно там.";
 function buildTRKI(){
  const T=[];const P1=TRKI_TXT;
  const tf=(s,a,why)=>T.push({k:"one",p:P1,q:[`«${s}»`,I("Matnda shundaymi?","Is it so in the text?","Так ли в тексте?")],o:["Да, так","Нет, не так"],a,why});
@@ -115,7 +115,7 @@ function buildTRKI(){
  tf("Это мама. Она там.",1,Y("В тексте: «Она здесь, а он там». Мама — здесь, папа — там.","Matnda: «Она здесь, а он там». Ona — boʻsha yerda, ota — oʻsha yerda.","In the text: «Она здесь, а он там». Mum is here, dad is there."));
  tf("Это кафе. Оно там.",0,Y("В тексте: «Это кафе. Оно там».","Matnda: «Это кафе. Оно там».","In the text: «Это кафе. Оно там»."));
  const c=(q,o,a,why)=>{const s=shuffle(o.map((x,i)=>[x,i]));T.push({k:"one",p:P1,q,o:s.map(v=>v[0]),a:s.findIndex(v=>v[1]===a),why})};
- c("Это Анна. ___ студентка.",["Он","Она","Оно"],1,Y("Анна — девушка: она.","Anna — qiz: она.","Anna is a woman: она."));
+ c("Это Нодира. ___ студентка.",["Он","Она","Оно"],1,Y("Нодира — девушка: она.","Nodira — qiz: она.","Nodira is a woman: она."));
  c("Это Ахмад. ___ студент.",["Он","Она","Оно"],0,Y("Ахмад — мужчина: он.","Ahmad — erkak: он.","Ahmad is a man: он."));
  c("— Где окно? — Вот ___.",["он","она","оно"],2,Y("Окно — оно.","Deraza — оно.","Окно is оно (it)."));
  c("— Где кафе? — ___ там.",["Он","Она","Оно"],2,Y("Кафе — оно.","Kafe — оно.","Кафе is оно (it)."));

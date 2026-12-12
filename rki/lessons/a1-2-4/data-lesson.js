@@ -21,7 +21,7 @@ LESSON.sit=[
  {t:"В кафе",l:[["— Что вы хоти'те? — Я хочу' чай.","— Siz nima xohlaysiz? — Men choy xohlayman.","— What do you want? — I want tea."],["— Вы хоти'те есть? — Да, я хочу' хлеб.","— Siz yeyishni xohlaysizmi? — Ha, men non xohlayman.","— Do you want to eat? — Yes, I want bread."]]},
  {t:"В парке",l:[["Мы лю'бим гуля'ть.","Biz sayr qilishni yaxshi koʻramiz.","We like to walk."],["Зде'сь мо'жно гуля'ть. Зде'сь нельзя' пить.","Bu yerda sayr qilish mumkin. Bu yerda ichish mumkin emas.","Here one may walk. Here one must not drink."]]},
  {t:"Дома",l:[["Я хочу' спать. Я не хочу' рабо'тать.","Men uxlashni xohlayman. Men ishlashni xohlamayman.","I want to sleep. I do not want to work."],["А'нна лю'бит чита'ть. Она' не хо'чет спать.","Anna oʻqishni yaxshi koʻradi. U uxlashni xohlamaydi.","Anna likes to read. She does not want to sleep."]]},
- {t:"На курсе",l:[["Мы лю'бим писа'ть. Мы лю'бим говори'ть.","Biz yozishni yaxshi koʻramiz. Biz gapirishni yaxshi koʻramiz.","We like to write. We like to talk."],["Али'шер мо'жет рабо'тать зде'сь.","Alisher shu yerda ishlay oladi.","Alisher can work here."]]}
+ {t:"На курсе",l:[["Мы лю'бим писа'ть. Мы лю'бим говори'ть.","Biz yozishni yaxshi koʻramiz. Biz gapirishni yaxshi koʻramiz.","We like to write. We like to talk."],["Ахма'д мо'жет чита'ть зде'сь.","Ahmad shu yerda oʻqiy oladi.","Ahmad can read here."]]}
 ];
 LESSON.text={t:"Читаем: «Анна и Ахмад»",
  s:["А'нна — моя' подру'га. Она' лю'бит чита'ть. Она' не лю'бит гуля'ть.","Ахма'д — мой друг. Он лю'бит гуля'ть. Он не лю'бит чита'ть.","Я хочу' пить. А'нна хо'чет чай. Ахма'д хо'чет сок. Мы мо'жем говори'ть по-ру'сски."],
@@ -30,7 +30,7 @@ LESSON.text={t:"Читаем: «Анна и Ахмад»",
 // «Расскажи о себе»: образцы (я люблю — я не люблю — я хочу — я могу)
 LESSON.models=[
  {ru:"Меня' зову'т Али'шер. Я люблю' чита'ть и гуля'ть. Я не люблю' спать. Я хочу' пить. Я могу' говори'ть по-ру'сски.",uz:"Mening ismim Alisher. Men oʻqishni va sayr qilishni yaxshi koʻraman. Men uxlashni yaxshi koʻrmayman. Men ichishni xohlayman. Men ruscha gapira olaman.",en:"My name is Alisher. I like to read and to walk. I do not like to sleep. I want to drink. I can speak Russian."},
- {ru:"Меня' зову'т Ке'йт. Я люблю' гуля'ть. Я не люблю' рабо'тать. Я хочу' есть. Я могу' писа'ть по-ру'сски.",uz:"Mening ismim Keyt. Men sayr qilishni yaxshi koʻraman. Men ishlashni yaxshi koʻrmayman. Men yeyishni xohlayman. Men ruscha yoza olaman.",en:"My name is Kate. I like to walk. I do not like to work. I want to eat. I can write in Russian."}
+ {ru:"Меня' зову'т Ке'йт. Я люблю' гуля'ть. Я не люблю' спать. Я хочу' есть. Я могу' писа'ть по-ру'сски.",uz:"Mening ismim Keyt. Men sayr qilishni yaxshi koʻraman. Men uxlashni yaxshi koʻrmayman. Men yeyishni xohlayman. Men ruscha yoza olaman.",en:"My name is Kate. I like to walk. I do not like to sleep. I want to eat. I can write in Russian."}
 ];
 // спряжение: [местоимение ru, uz, en, любить, хотеть, мочь]
 LESSON.conj=[

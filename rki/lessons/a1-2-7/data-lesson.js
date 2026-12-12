@@ -12,7 +12,7 @@ LESSON.dlg=[
   ["— ","Нет, я не хочу' ко'фе. Я хочу' чай. А ты?","Yoʻq, men qahva xohlamayman. Men choy xohlayman. Sen-chi?","No, I do not want coffee. I want tea. And you?"],
   ["— ","Я хочу' суп, но не хочу' ко'фе. Я хочу' есть.","Men shoʻrva xohlayman, lekin qahva xohlamayman. Men yeyishni xohlayman.","I want soup, but I do not want coffee. I want to eat."]]},
  {t:"Диалог 3. Ты сегодня работаешь?",l:[
-  ["— ","Али'шер, ты сего'дня рабо'таешь?","Alisher, sen bugun ishlaysanmi?","Alisher, do you work today?"],
+  ["— ","Ке'йт, ты сего'дня рабо'таешь?","Keyt, sen bugun ishlaysanmi?","Kate, do you work today?"],
   ["— ","Нет, я сего'дня не рабо'таю. Я до'ма. А ты?","Yoʻq, men bugun ishlamayman. Men uyda. Sen-chi?","No, I do not work today. I am at home. And you?"],
   ["— ","Я рабо'таю. Я всегда' рабо'таю в шко'ле. Я никогда' не рабо'таю до'ма.","Men ishlayman. Men doim maktabda ishlayman. Men hech qachon uyda ishlamayman.","I work. I always work at school. I never work at home."]]}
 ];
@@ -29,8 +29,8 @@ LESSON.text={t:"Читаем: «Анна, Ахмад и Кейт»",
  e:["My name is Anna. I do not work today. I do not like to walk, but I like to read. I do not want coffee. I want tea.","My name is Ahmad. I always walk in the park. I never read at home. I do not like to read.","My name is Kate. I do not speak Uzbek. But I understand a little Russian. I want to speak Russian."]};
 // «Расскажи о себе»: образцы итоговой задачи (имя — что люблю, но не люблю — что никогда не делаю)
 LESSON.models=[
- {ru:"Меня' зову'т Ноди'ра. Я люблю' чита'ть, но не люблю' гуля'ть. Я всегда' рабо'таю в шко'ле. Я никогда' не смотрю' телеви'зор.",uz:"Mening ismim Nodira. Men oʻqishni yaxshi koʻraman, lekin sayr qilishni yaxshi koʻrmayman. Men doim maktabda ishlayman. Men hech qachon televizor koʻrmayman.",en:"My name is Nodira. I like to read, but I do not like to walk. I always work at school. I never watch TV."},
- {ru:"Меня' зову'т Али'шер. Я люблю' гуля'ть, но не люблю' чита'ть. Я всегда' рису'ю до'ма. Я никогда' не танцу'ю.",uz:"Mening ismim Alisher. Men sayr qilishni yaxshi koʻraman, lekin oʻqishni yaxshi koʻrmayman. Men doim uyda rasm chizaman. Men hech qachon raqsga tushmayman.",en:"My name is Alisher. I like to walk, but I do not like to read. I always draw at home. I never dance."},
+ {ru:"Меня' зову'т Ноди'ра. Я люблю' чита'ть, но не люблю' гуля'ть. Я всегда' рису'ю до'ма. Я никогда' не смотрю' телеви'зор.",uz:"Mening ismim Nodira. Men oʻqishni yaxshi koʻraman, lekin sayr qilishni yaxshi koʻrmayman. Men doim uyda rasm chizaman. Men hech qachon televizor koʻrmayman.",en:"My name is Nodira. I like to read, but I do not like to walk. I always draw at home. I never watch TV."},
+ {ru:"Меня' зову'т Али'шер. Я люблю' гуля'ть, но не люблю' чита'ть. Я всегда' игра'ю в па'рке. Я никогда' не танцу'ю.",uz:"Mening ismim Alisher. Men sayr qilishni yaxshi koʻraman, lekin oʻqishni yaxshi koʻrmayman. Men doim parkda oʻynayman. Men hech qachon raqsga tushmayman.",en:"My name is Alisher. I like to walk, but I do not like to read. I always play in the park. I never dance."},
  {ru:"Меня' зову'т Ке'йт. Я не говорю' по-узбе'кски, но я немно'го понима'ю по-ру'сски. Я не хочу' ко'фе. Я хочу' чай.",uz:"Mening ismim Keyt. Men oʻzbekcha gapirmayman, lekin ruscha biroz tushunaman. Men qahva xohlamayman. Men choy xohlayman.",en:"My name is Kate. I do not speak Uzbek, but I understand a little Russian. I do not want coffee. I want tea."}
 ];
 // формы глагола «работать» с «не»: [местоимение, форма с «не», uz, en]

@@ -19,7 +19,7 @@ LESSON.vocab.words=[
  ["приве'т","salom (doʻstga)","hi (to a friend)",1,"Приве'т!","Salom!","Hi!"],
  ["до свида'ния","xayr, koʻrishguncha","goodbye",1,"До свида'ния!","Xayr!","Goodbye!"],
  // 2 Знакомство
- ["меня' зову'т","mening ismim … (meni … deb atashadi)","my name is … (literally: they call me …)",2,"Меня' зову'т Анна.","Mening ismim Anna.","My name is Anna."],
+ ["меня' зову'т","mening ismim … (meni … deb atashadi)","my name is … (literally: they call me …)",2,"Меня' зову'т Нодира.","Mening ismim Nodira.","My name is Nodira."],
  ["как вас зову'т","ismingiz nima? (hurmat bilan)","what is your name? (polite)",2,"Как вас зову'т?","Ismingiz nima?","What is your name?"],
  ["как тебя' зову'т","isming nima? (doʻstga)","what is your name? (to a friend)",2,"Как тебя' зову'т?","Isming nima?","What is your name?"],
  ["о'чень прия'тно","tanishganimdan xursandman","nice to meet you",2,"О'чень прия'тно.","Tanishganimdan xursandman.","Nice to meet you."]

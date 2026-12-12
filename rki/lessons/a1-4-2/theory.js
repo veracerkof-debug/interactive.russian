@@ -43,7 +43,7 @@ ${P("«В» читается вместе со словом: «в музее» �
 ${HX("h3","","Текст","Matn","Text")}
 <div class="card"><h3 style="margin-top:0">${fmt(nat(L.textT[0],L.textT[1],TEXT.t))}</h3>${TEXT.s.map((x,i)=>`<p><span class="ru">${fmt(x)}</span>${trF(TEXT.u[i],TEXT.e[i])}</p>`).join("")}</div>
 ${HX("h3","","Одна тема — четыре ситуации","Bir mavzu — toʻrt vaziyat","One topic — four situations")}
-${P("Сначала примеры, правила — во второй части. Слова разные, схема одна: «Я в музее. Папа в лесу. Мария в Москве. Мы в кафе».","Avval misollar, qoidalar — ikkinchi qismda. Soʻzlar boshqa-boshqa, sxema bitta: «Я в музее. Папа в лесу. Мария в Москве. Мы в кафе».","Examples first, the rules are in part 2. The words differ, the scheme is the same: «Я в музее. Папа в лесу. Мария в Москве. Мы в кафе».")}
+${P("Сначала примеры, правила — во второй части. Слова разные, схема одна: «Я в музее. Папа в лесу. Мой друг в Москве. Мы в кафе».","Avval misollar, qoidalar — ikkinchi qismda. Soʻzlar boshqa-boshqa, sxema bitta: «Я в музее. Папа в лесу. Мой друг в Москве. Мы в кафе».","Examples first, the rules are in part 2. The words differ, the scheme is the same: «Я в музее. Папа в лесу. Мой друг в Москве. Мы в кафе».")}
 ${sit}
 ${HX("h2","part","Часть 2. Запоминаем","2-qism. Yodlaymiz","Part 2. Remembering")}
 ${HX("h3","","Что вы уже знаете: -е","Siz bilgan narsa: -е","What you already know: -е")}

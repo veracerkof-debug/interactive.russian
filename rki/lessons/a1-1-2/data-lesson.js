@@ -13,7 +13,7 @@ LESSON.dlg=[
   ["— ","Вот оно'.","Mana u.","Here it is."]]},
  {t:T3("Диалог 2. Кто это? Он и она","2-dialog. Bu kim? Он va она","Dialogue 2. Who is this? He and she"),l:[
   ["— ","Кто это?","Bu kim?","Who is this?"],
-  ["— ","Это А'нна. Она' студе'нтка.","Bu Anna. U qiz talaba.","This is Anna. She is a student."],
+  ["— ","Это Нодира'. Она' студе'нтка.","Bu Nodira. U qiz talaba.","This is Nodira. She is a student."],
   ["— ","А это кто?","Bu esa kim?","And who is this?"],
   ["— ","Это Ахма'д. Он студе'нт.","Bu Ahmad. U yigit talaba.","This is Ahmad. He is a student."]]},
  {t:T3("Диалог 3. Это курс? Это кафе?","3-dialog. Bu kursmi? Bu kafemi?","Dialogue 3. Is this a course? Is this a café?"),l:[
@@ -27,7 +27,7 @@ LESSON.dlg=[
 // ситуации: три места урока
 LESSON.sit=[
  {t:T3("На курсе","Kursda","On the course"),l:[
-  ["— Это А'нна. Она' здесь. — А Ахма'д? Он там.","— Bu Anna. U boʻsha yerda. — Ahmad-chi? U oʻsha yerda.","— This is Anna. She is here. — And Ahmad? He is there."],
+  ["— Это Нодира'. Она' здесь. — А Ахма'д? Он там.","— Bu Nodira. U boʻsha yerda. — Ahmad-chi? U oʻsha yerda.","— This is Nodira. She is here. — And Ahmad? He is there."],
   ["— Это курс. Он здесь.","— Bu kurs. U boʻsha yerda.","— This is the course. It is here."]]},
  {t:T3("В классе","Sinfda","In the classroom"),l:[
   ["— Где стол? — Вот он. — Где тетра'дь? — Вот она'.","— Stol qayerda? — Mana u. — Daftar qayerda? — Mana u.","— Where is the table? — Here it is. — Where is the notebook? — Here it is."],
@@ -37,9 +37,9 @@ LESSON.sit=[
   ["— Это па'па. Он там. — А это ма'ма. Она' здесь.","— Bu ota. U oʻsha yerda. — Bu esa ona. U boʻsha yerda.","— This is dad. He is there. — And this is mum. She is here."]]}
 ];
 LESSON.text={t:T3("Читаем: «Класс и кафе»","Oʻqiymiz: «Sinf va kafe»","We read: «Класс и кафе»"),
- s:["Это класс. Он здесь. Это окно' и дверь. Оно' здесь, а она' там.","Это А'нна. Она' студе'нтка. Это Ахма'д. Он студе'нт.","Это ма'ма и па'па. Она' здесь, а он там. Это кафе'. Оно' там."],
- u:["Bu sinf. U boʻsha yerda. Bu deraza va eshik. Deraza boʻsha yerda, eshik esa oʻsha yerda.","Bu Anna. U qiz talaba. Bu Ahmad. U yigit talaba.","Bu ona va ota. Ona boʻsha yerda, ota esa oʻsha yerda. Bu kafe. U oʻsha yerda."],
- e:["This is a classroom. It is here. This is a window and a door. It (the window) is here, and it (the door) is there.","This is Anna. She is a student. This is Ahmad. He is a student.","This is mum and dad. She is here, and he is there. This is a café. It is there."]};
+ s:["Это класс. Он здесь. Это окно' и дверь. Оно' здесь, а она' там.","Это Нодира'. Она' студе'нтка. Это Ахма'д. Он студе'нт.","Это ма'ма и па'па. Она' здесь, а он там. Это кафе'. Оно' там."],
+ u:["Bu sinf. U boʻsha yerda. Bu deraza va eshik. Deraza boʻsha yerda, eshik esa oʻsha yerda.","Bu Nodira. U qiz talaba. Bu Ahmad. U yigit talaba.","Bu ona va ota. Ona boʻsha yerda, ota esa oʻsha yerda. Bu kafe. U oʻsha yerda."],
+ e:["This is a classroom. It is here. This is a window and a door. It (the window) is here, and it (the door) is there.","This is Nodira. She is a student. This is Ahmad. He is a student.","This is mum and dad. She is here, and he is there. This is a café. It is there."]};
 /* ---------- теория: блоки на трёх языках ---------- */
 LESSON.th={
  titles:{
@@ -94,9 +94,9 @@ LESSON.th={
      "With words ending in -ь you cannot tell the gender from the letter. The soft sign is not a vowel and does not show gender. Learn such a word at once with its pronoun: словарь — он; тетрадь — она; дверь — она. These are words with «Ь» (lesson A1-0.7): день — он, мать — она, дочь — она, соль — она.")
  ],
  people:[
-  T3("У людей род — по смыслу. «Папа» и «дедушка» — мужчины, поэтому «он» (хотя слово заканчивается на -а). «Мама» и «бабушка» — «она». Есть пары: студент — студентка, друг — подруга, брат — сестра. Имена: Ахмад — он, Анна — она.",
-     "Odamlar uchun jins maʼnoga qarab belgilanadi. «Папа» va «дедушка» — erkaklar, shuning uchun «он» (soʻz -а bilan tugasa ham). «Мама» va «бабушка» — «она». Juftliklar bor: студент — студентка, друг — подруга, брат — сестра. Ismlar: Ахмад — он, Анна — она.",
-     "For people the gender follows the meaning. «Папа» and «дедушка» are men, so they are «он» (even though the word ends in -а). «Мама» and «бабушка» are «она». There are pairs: студент — студентка, друг — подруга, брат — сестра. Names: Ахмад — он, Анна — она."),
+  T3("У людей род — по смыслу. «Папа» и «дедушка» — мужчины, поэтому «он» (хотя слово заканчивается на -а). «Мама» и «бабушка» — «она». Есть пары: студент — студентка, друг — подруга, брат — сестра. Имена: Ахмад — он, Нодира — она.",
+     "Odamlar uchun jins maʼnoga qarab belgilanadi. «Папа» va «дедушка» — erkaklar, shuning uchun «он» (soʻz -а bilan tugasa ham). «Мама» va «бабушка» — «она». Juftliklar bor: студент — студентка, друг — подруга, брат — сестра. Ismlar: Ахмад — он, Нодира — она.",
+     "For people the gender follows the meaning. «Папа» and «дедушка» are men, so they are «он» (even though the word ends in -а). «Мама» and «бабушка» are «она». There are pairs: студент — студентка, друг — подруга, брат — сестра. Names: Ахмад — он, Нодира — она."),
   T3("Говорим о человеке: «Он студент. Она студентка.» Слова «есть» нет (как в уроке A1-1.1): не «Он есть студент».",
      "Odam haqida gapiramiz: «Он студент. Она студентка.» «есть» soʻzi yoʻq (A1-1.1 darsidagidek): «Он есть студент» emas.",
      "We speak about a person: «Он студент. Она студентка.» There is no word «есть» (as in lesson A1-1.1): not «Он есть студент».")
@@ -126,9 +126,9 @@ LESSON.th={
   T3("В начале предложения — заглавная буква: Он здесь. Она там. Оно здесь. Внутри предложения — строчная: Вот он. Вот она. Вот оно.",
      "Gap boshida — bosh harf: Он здесь. Она там. Оно здесь. Gap ichida — kichik harf: Вот он. Вот она. Вот оно.",
      "At the start of a sentence — a capital letter: Он здесь. Она там. Оно здесь. Inside a sentence — a small letter: Вот он. Вот она. Вот оно."),
-  T3("Имена — с заглавной буквы: Анна, Ахмад. Слово «а» ставится после запятой: «Оно здесь, а она там.» (так в тексте; в заданиях запятые не проверяются).",
-     "Ismlar — bosh harf bilan: Анна, Ахмад. «а» soʻzi verguldan keyin turadi: «Оно здесь, а она там.» (matnda shunday; mashqlarda vergul tekshirilmaydi).",
-     "Names start with a capital: Анна, Ахмад. The word «а» comes after a comma: «Оно здесь, а она там.» (so in the text; commas are not checked in the exercises).")
+  T3("Имена — с заглавной буквы: Нодира, Ахмад. Слово «а» ставится после запятой: «Оно здесь, а она там.» (так в тексте; в заданиях запятые не проверяются).",
+     "Ismlar — bosh harf bilan: Нодира, Ахмад. «а» soʻzi verguldan keyin turadi: «Оно здесь, а она там.» (matnda shunday; mashqlarda vergul tekshirilmaydi).",
+     "Names start with a capital: Нодира, Ахмад. The word «а» comes after a comma: «Оно здесь, а она там.» (so in the text; commas are not checked in the exercises).")
  ],
  mother:{
   uz:["Oʻzbek tilida grammatik jins yoʻq: «u» — erkak, ayol va narsa uchun bir xil (u kitob, u stol, u deraza, u ona). Rus tilida esa har bir ot oʻz jinsiga ega, shuning uchun «u» ning uchta tarjimasi bor: «он», «она», «оно».",
@@ -145,7 +145,7 @@ LESSON.th={
   ["брат","aka / uka","brother"],["сестра'","opa / singil","sister"],["друг","doʻst (yigit)","friend (male)"],["подру'га","dugona","friend (female)"],
   ["де'душка","bobo","grandfather"],["ба'бушка","buvi","grandmother"],["день","kun","day"],["мать","ona","mother"],["дочь","qiz (farzand)","daughter"],["соль","tuz","salt"],
   ["учи'тель","oʻqituvchi","teacher"],["метро'","metro","metro"],["семья'","oila","family"],["где","qayerda","where"],["вот","mana","here is"],["здесь","boʻsha yerda","here"],["там","oʻsha yerda","there"],
-  ["А'нна, Ахма'д, Мари'я, Али'шер","ismlar","names"]
+  ["Нодира', Ахма'д, Мари'я, Али'шер","ismlar","names"]
  ],
  chk:[
   T3("Я знаю: у каждого русского слова есть он, она или оно. Я учу слово вместе с местоимением.","Men bilaman: har bir rus soʻzida он, она yoki оно bor. Men soʻzni olmosh bilan birga oʻrganaman.","I know: every Russian word is он, она or оно. I learn a word together with its pronoun."),

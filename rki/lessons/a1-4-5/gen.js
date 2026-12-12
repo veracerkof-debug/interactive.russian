@@ -51,7 +51,7 @@ const PL=[
  ["школа","школе","f","в","s","big small new old beaut quiet mod fam","V"],
  ["библиотека","библиотеке","f","в","*","big small new old beaut light quiet mod fam","V"],
  ["больница","больнице","f","в","*","big small new old mod","V"],
- ["гостиница","гостинице","f","в","a","big small new old beaut quiet comf noisy fam mod","LV"],
+ ["гостиница","гостинице","f","в","a","big small new old beaut quiet comf noisy fam mod","V"],
  ["поликлиника","поликлинике","f","в","*","big small new mod","V"],
  ["аптека","аптеке","f","в","*","big small new old mod","V"],
  ["спальня","спальне","f","в","*","big small light dark beaut quiet comf","V"],
@@ -62,16 +62,16 @@ const PL=[
  ["кухня","кухне","f","на","*","big small light dark new beaut comf mod","V"],
  ["кафе","кафе","n","в","*","big small new old beaut light quiet noisy mod fam","V"],
  ["общежитие","общежитии","n","в","u","big small new old light quiet noisy mod","LV"],
- ["Россия","России","f","в","*","big beaut","V"],
- ["Италия","Италии","f","в","*","beaut","V"],
- ["Армения","Армении","f","в","*","small beaut","V"],
- ["Индия","Индии","f","в","*","big beaut","V"]
+ ["Россия","России","f","в","a","big beaut","V"],
+ ["Италия","Италии","f","в","a","beaut","V"],
+ ["Армения","Армении","f","в","a","small beaut","V"],
+ ["Индия","Индии","f","в","a","big beaut","V"]
 ].map(p=>({nom:p[0],prep:p[1],g:p[2],pp:p[3],who:p[4],adjs:p[5].split(" "),live:/L/.test(p[6]),vn:/V/.test(p[6])}));
 const LIVE=PL.filter(p=>p.live);
 const COUN=["Россия","Италия","Армения","Индия"];
 const VNP=PL.filter(p=>p.vn);
 const PEOPLE=["Ахмад","Кейт","Нодира","Анна","Алишер","Гульнара","Мама","Папа"];
-const WHO={s:["Алишер","Анна","Кейт"],u:["Гульнара"],a:["Ахмад","Кейт","Нодира","Мама","Папа"],"*":PEOPLE};
+const WHO={s:["Алишер","Анна","Кейт"],u:["Гульнара"],a:["Ахмад","Кейт","Нодира","Мама","Папа"],"*":PEOPLE.filter(x=>x!=="Гульнара")};
 const low=n=>/^(Мама|Папа)$/.test(n)?n.toLowerCase():n;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const other=pp=>pp==="в"?"на":"в";
@@ -112,7 +112,7 @@ function bank(sh,pk){
   return {t:"choice",q:[I(CH+". Toʻgʻri javobni tanlang.",CH+". Choose the correct answer.",CH+". Выберите правильный ответ."),`${cap(n)} сейчас ___. (${fN(a,p.g)} ${p.nom})`],o:m.o,a:m.a,ns:1,
    why:Y(`«${p.pp}» + «${f}»: ${p.pp} ${f} ${p.prep}. «в» и «на» надо знать парами с местом.`,`«${p.pp}» + «${f}»: ${p.pp} ${f} ${p.prep}. «в» va «на» ni joy bilan juftlab yodlang.`,`«${p.pp}» + «${f}»: ${p.pp} ${f} ${p.prep}. Learn «в» and «на» in pairs with the place.`)}};
  // --- вопрос к ответу: «В каком …? / В какой …?»
- B.qa=(p0)=>{const p=p0||pk(LIVE.filter(x=>!COUN.includes(x.nom)));const n=pk(WHO["*"]);const a=adjOf(p);const f=fR(a,p.g);
+ B.qa=(p0)=>{const p=p0||pk(LIVE.filter(x=>!COUN.includes(x.nom)));const n=person(p);const a=adjOf(p);const f=fR(a,p.g);
   const qw=x=>`В ${x.g==="f"?"какой":"каком"} ${x.prep}?`;
   const others=sh(LIVE.filter(x=>x.nom!==p.nom&&!COUN.includes(x.nom))).slice(0,2);
   const m=mk([qw(p),qw(others[0]),qw(others[1])],qw(p));

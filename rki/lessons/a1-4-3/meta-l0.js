@@ -25,7 +25,7 @@ LESSON.gn={
  "Исправь текст":["Matnni tuzating","Correct the text"],
  "Закончи текст":["Matnni tugating","Finish the text"],
  "Письмо другу":["Doʻstga xat","A message to a friend"],
- "Комплексное: Анна":["Murakkab topshiriq: Anna","Complex task: Anna"],
+ "Комплексное: Кейт":["Murakkab topshiriq: Keyt","Complex task: Kate"],
  "Мой день":["Mening kunim","My day"],
  "Устно: читаем вслух":["Ogʻzaki: ovoz chiqarib oʻqiymiz","Spoken: we read aloud"],
  "В паре: Откуда вы? Где вы?":["Juftlikda: Откуда вы? Где вы?","In pairs: Откуда вы? Где вы?"],

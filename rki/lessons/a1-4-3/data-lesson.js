@@ -27,9 +27,9 @@ LESSON.sit=[
  {t:"Дела и дом",l:[["Па'па на заво'де. Ма'ма в гости'нице.","Dada zavodda. Onam mehmonxonada.","Dad is at the factory. Mum is at the hotel."],["Ба'бушка до'ма. Али'шер в шко'ле.","Buvi uyda. Alisher maktabda.","Grandmother is at home. Alisher is at school."]]}
 ];
 LESSON.text={t:"Читаем: «Где они?»",
- s:["Меня' зову'т Кейт. Я из А'нглии. Сейча'с я в Росси'и. Я рабо'таю в шко'ле.","Э'то Ахма'д. Он из Узбекиста'на. Сейча'с он в Ита'лии, на экску'рсии.","Э'то Ноди'ра. Она' студе'нтка. Сейча'с она' на ле'кции в университе'те. Э'то А'нна. Она' на ста'нции.","Э'то Али'шер. Он в поликли'нике. Э'то ма'ма и па'па. Они' на заня'тии."],
- u:["Mening ismim Keyt. Men Angliyadanman. Hozir Rossiyadaman. Men maktabda ishlayman.","Bu Ahmad. U Oʻzbekistondan. Hozir u Italiyada, ekskursiyada.","Bu Nodira. U talaba. Hozir u universitetda, maʼruzada. Bu Anna. U stansiyada.","Bu Alisher. U poliklinikada. Bu onam va dadam. Ular mashgʻulotda."],
- e:["My name is Kate. I am from England. Now I am in Russia. I work at a school.","This is Ahmad. He is from Uzbekistan. Now he is in Italy, on an excursion.","This is Nodira. She is a student. Now she is at a lecture at the university. This is Anna. She is at the station.","This is Alisher. He is at the clinic. These are mum and dad. They are at class."]};
+ s:["Меня' зову'т Кейт. Я из А'нглии. Сейча'с я в Узбекиста'не. Я рабо'таю в шко'ле.","Э'то Ахма'д. Он из Узбекиста'на. Сейча'с он в Ита'лии, на экску'рсии.","Э'то Ноди'ра. Она' студе'нтка. Сейча'с она' на ле'кции. Э'то А'нна. Она' на ста'нции.","Э'то Али'шер. Он в поликли'нике. Э'то ма'ма и па'па. Они' на заня'тии."],
+ u:["Mening ismim Keyt. Men Angliyadanman. Hozir Oʻzbekistondaman. Men maktabda ishlayman.","Bu Ahmad. U Oʻzbekistondan. Hozir u Italiyada, ekskursiyada.","Bu Nodira. U talaba. Hozir u maʼruzada. Bu Anna. U stansiyada.","Bu Alisher. U poliklinikada. Bu onam va dadam. Ular mashgʻulotda."],
+ e:["My name is Kate. I am from England. Now I am in Uzbekistan. I work at a school.","This is Ahmad. He is from Uzbekistan. Now he is in Italy, on an excursion.","This is Nodira. She is a student. Now she is at a lecture. This is Anna. She is at the station.","This is Alisher. He is at the clinic. These are mum and dad. They are at class."]};
 // слова на -ия / -ие: [Кто? Что?, Где? (с «в» / «на»), uz, en]
 LESSON.iiList=[
  ["Росси'я","в Росси'и","Rossiyada","in Russia"],
@@ -72,7 +72,7 @@ LESSON.naList=[
 ];
 // модели итогового рассказа
 LESSON.models=[
- {ru:"Меня' зову'т Ахма'д. Я из Узбекиста'на. Сейча'с я в Герма'нии. Я рабо'таю на заво'де.",uz:"Mening ismim Ahmad. Men Oʻzbekistondanman. Hozir Germaniyadaman. Men zavodda ishlayman.",en:"My name is Ahmad. I am from Uzbekistan. Now I am in Germany. I work at the factory."},
- {ru:"Э'то Ноди'ра. Она' студе'нтка. Сейча'с она' в университе'те, на ле'кции.",uz:"Bu Nodira. U talaba. Hozir u universitetda, maʼruzada.",en:"This is Nodira. She is a student. Now she is at the university, at a lecture."},
+ {ru:"Меня' зову'т Ахма'д. Я из Узбекиста'на. Сейча'с я в Герма'нии, на экску'рсии. Я студе'нт.",uz:"Mening ismim Ahmad. Men Oʻzbekistondanman. Hozir Germaniyada, ekskursiyadaman. Men talabaman.",en:"My name is Ahmad. I am from Uzbekistan. Now I am in Germany, on an excursion. I am a student."},
+ {ru:"Э'то Ноди'ра. Она' студе'нтка. Сейча'с она' на ле'кции.",uz:"Bu Nodira. U talaba. Hozir u maʼruzada.",en:"This is Nodira. She is a student. Now she is at a lecture."},
  {ru:"Э'то Кейт. Она' из А'нглии. Сейча'с она' в И'ндии, на экску'рсии. Ве'чером она' в кафе'.",uz:"Bu Keyt. U Angliyadan. Hozir u Hindistonda, ekskursiyada. Kechqurun u kafeda.",en:"This is Kate. She is from England. Now she is in India, on an excursion. In the evening she is in a café."}
 ];

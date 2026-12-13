@@ -47,7 +47,17 @@ const OBJ=[
  ["Нодира","Нодиру","Нодира","fa",V_PERS,["Анна","Кейт","Мария","Алишер"]],["Мария","Марию","Мария","fa",V_PERS,["Нодира","Анна","Кейт","Алишер"]],["Анна","Анну","Анна","fa",V_PERS,["Нодира","Кейт","Мария","Алишер"]],["мама","маму","мама","fa",V_PERS],["сестра","сестру","сестра","fa",V_PERS,["Алишер"]],["подруга","подругу","подруга","fa",V_PERS,FEM],["официантка","официантку","официантка","fa",V_PERS]
 ].map(x=>({nom:x[0],acc:x[1],bad:x[2],ty:x[3],vb:x[4],subj:x[5]||SUBJ}));
 const subjFor=o=>o.subj.filter(x=>x!==o.nom);
-const ruleAcc=o=>o.ty==="mi"||o.ty==="ni"?Y(`«Что?» — не живое, слово не меняется: ${o.nom}.`,`«Что?» — jonsiz narsa, soʻz oʻzgarmaydi: ${o.nom}.`,`«Что?» — a thing, the word does not change: ${o.nom}.`)
+// итог модуля A1-5: кроме существительных (5.1–5.3) — местоимения (5.4: он → его, она → её, они → их) и прилагательные (5.5: новый кассир → нового кассира, новая касса → новую кассу)
+const PRON=[["он","его"],["она","её"],["они","их"]].map(x=>({nom:x[0],acc:x[1],bad:x[0],ty:"pr",vb:["видит","знает","слушает"],subj:SUBJ}));
+const ADJ=[["новый кассир","нового кассира","am",V_PERS],["добрый врач","доброго врача","am",V_PERS],["новый продавец","нового продавца","am",V_PERS],["новая касса","новую кассу","af",["видит","знает"]],["красная сумка","красную сумку","af",V_BUY],["новая книга","новую книгу","af",V_BUY],["красный шарф","красный шарф","ai",V_BUY,"красного шарфа"],["красный пирог","красный пирог","ai",V_BUY,"красного пирога"]]
+ .map(x=>({nom:x[0],acc:x[1],bad:x[4]||x[0],ty:x[2],vb:x[3],subj:SUBJ}));
+const OBJ2=PRON.concat(ADJ);
+const OBJA=OBJ.concat(OBJ2);
+const ruleAcc=o=>o.ty==="pr"?Y(`Местоимение: ${o.nom} → ${o.acc} (он → его, она → её, они → их).`,`Olmosh: ${o.nom} → ${o.acc} (он → его, она → её, они → их).`,`Pronoun: ${o.nom} → ${o.acc} (он → его, она → её, они → их).`)
+ :o.ty==="am"?Y(`Человек, м. р.: -ый → -ого, +а: ${o.nom} → ${o.acc}.`,`Odam, erkak jinsi: -ый → -ого, +а: ${o.nom} → ${o.acc}.`,`A person, masculine: -ый → -ого, +а: ${o.nom} → ${o.acc}.`)
+ :o.ty==="af"?Y(`Ж. р.: -ая → -ую, -а → -у: ${o.nom} → ${o.acc}.`,`Ayol jinsi: -ая → -ую, -а → -у: ${o.nom} → ${o.acc}.`,`Feminine: -ая → -ую, -а → -у: ${o.nom} → ${o.acc}.`)
+ :o.ty==="ai"?Y(`«Что?», м. р., не живое: не меняется: ${o.nom}.`,`«Что?», erkak jinsi, jonsiz: oʻzgarmaydi: ${o.nom}.`,`«Что?», masculine, a thing: does not change: ${o.nom}.`)
+ :o.ty==="mi"||o.ty==="ni"?Y(`«Что?» — не живое, слово не меняется: ${o.nom}.`,`«Что?» — jonsiz narsa, soʻz oʻzgarmaydi: ${o.nom}.`,`«Что?» — a thing, the word does not change: ${o.nom}.`)
  :o.ty==="fi"?Y(`«Что?», ж. р.: -а → -у: ${o.nom} → ${o.acc}.`,`«Что?», ayol jinsi: -а → -у: ${o.nom} → ${o.acc}.`,`«Что?», feminine: -а → -у: ${o.nom} → ${o.acc}.`)
  :o.ty==="fa"?Y(`«Кого?», ж. р.: -а → -у, -я → -ю: ${o.nom} → ${o.acc}.`,`«Кого?», ayol jinsi: -а → -у, -я → -ю: ${o.nom} → ${o.acc}.`,`«Кого?», feminine: -а → -у, -я → -ю: ${o.nom} → ${o.acc}.`)
  :Y(`«Кого?», м. р.: ${o.nom} → ${o.acc}.`,`«Кого?», erkak jinsi: ${o.nom} → ${o.acc}.`,`«Кого?», masculine: ${o.nom} → ${o.acc}.`);
@@ -84,12 +94,13 @@ function bank(sh,pk){
   return {t:"choice",q:[insF,`${p[0]} … ${n} ${rubF(n)}. (платить)`],o:m.o,a:m.a,ns:1,why:Y(`${p[0]} → ${right}.`,`${p[0]} → ${right}.`,`${p[0]} → ${right}.`)}};
  // --- Что? или Кого? (повторение модуля): выбор
  const okV=o=>pk(o.vb);
- B.ac=(o0)=>{const o=o0||pk(OBJ);const s=pk(subjFor(o));const v=okV(o);
-  const opts=(o.ty==="mi"||o.ty==="ni")?[o.nom,o.bad]:[o.acc,o.nom];
-  const m=mk(opts,(o.ty==="mi"||o.ty==="ni")?o.nom:o.acc);
+ B.ac=(o0)=>{const o=o0||pk(OBJA);const s=pk(subjFor(o));const v=okV(o);
+  const same=o.ty==="mi"||o.ty==="ni"||o.ty==="ai";
+  const opts=same?[o.nom,o.bad]:[o.acc,o.nom];
+  const m=mk(opts,same?o.nom:o.acc);
   return {t:"choice",q:[insF,`${s} ${v} ___. (${o.nom})`],o:m.o,a:m.a,ns:1,why:ruleAcc(o)}};
  // --- Что? или Кого? (ввод)
- B.tw=(o0)=>{const pool=OBJ.filter(x=>x.ty!=="mi"&&x.ty!=="ni");const o=o0||pk(pool);const s=pk(subjFor(o));const v=okV(o);
+ B.tw=(o0)=>{const pool=OBJ.filter(x=>x.ty!=="mi"&&x.ty!=="ni").concat(PRON);const o=o0||pk(pool);const s=pk(subjFor(o));const v=okV(o);
   return {t:"type",q:[I(VS+". Soʻzni kerakli shaklda yozing.",VS+". Write the word in the right form.",VS+". Впишите слово в нужной форме."),`${s} ${v} … (${o.nom})`],a:[o.acc],ns:1,why:ruleAcc(o)}};
  // --- порядок слов
  const ordQ=I("Soʻzlardan gap tuzing. Bosh harfli soʻzdan boshlang.","Make a sentence. Start with the word with a capital letter.","Составьте предложение. Начните со слова с большой буквы.");
@@ -122,8 +133,8 @@ function buildTR(){
  { const its=shT(ITEMS);its.slice(0,12).forEach((it,i)=>out.push(Object.assign({g:"sk"},BT_.sk(it,i%2===0)))) }
  { shT(DD).forEach((d,i)=>out.push(Object.assign({g:"dd"},BT_.dd(d,i%2)))) }
  addN("pl",12,i=>BT_.pl(PR[i%PR.length]));
- { const pool=shT(OBJ).slice(0,14);pool.forEach(o=>out.push(Object.assign({g:"ac"},BT_.ac(o)))) }
- { const pool=shT(OBJ.filter(x=>x.ty!=="mi"&&x.ty!=="ni")).slice(0,12);pool.forEach(o=>out.push(Object.assign({g:"tw"},BT_.tw(o)))) }
+ { const pool=shT(OBJ).slice(0,9).concat(shT(OBJ2).slice(0,5));pool.forEach(o=>out.push(Object.assign({g:"ac"},BT_.ac(o)))) }
+ { const pool=shT(OBJ.filter(x=>x.ty!=="mi"&&x.ty!=="ni")).slice(0,9).concat(shT(PRON));pool.forEach(o=>out.push(Object.assign({g:"tw"},BT_.tw(o)))) }
  { const its=shT(ITEMS);for(let i=0;i<12;i++)out.push(Object.assign({g:"ord"},BT_.ord(its[i%its.length],i%2))) }
  shT(STRS).slice(0,14).forEach(x=>out.push(Object.assign({g:"st"},BT_.st(x))));
  return out;
@@ -138,7 +149,7 @@ function buildTE(){
  const nn=shuffle([g1,g2,g3,g4]);
  const pr=shuffle(PR.slice());
  [()=>B.rb(nn[0]),()=>B.rb(nn[1]),()=>B.rb(nn[2]),()=>B.rb(nn[3]),()=>B.rt(rnd([1,2,3,4,21,22,31,33,41])),()=>B.rt(rnd([5,7,11,12,13,14,20,25,50,100])),
-  ()=>B.sk(rnd(SG),true),()=>B.sk(rnd(PL),false),()=>B.dd(),()=>B.pl(pr[0]),()=>B.pl(pr[1]),()=>B.ac(),()=>B.ac(),()=>B.tw(),()=>B.ord(),()=>B.st()].forEach(add);
+  ()=>B.sk(rnd(SG),true),()=>B.sk(rnd(PL),false),()=>B.dd(),()=>B.pl(pr[0]),()=>B.pl(pr[1]),()=>B.ac(pkS(OBJ)),()=>B.ac(pkS(OBJ2)),()=>B.tw(),()=>B.ord(),()=>B.st()].forEach(add);
  return T.slice(0,17);
 }
 /* ---------- «Формат ТРКИ»: текст и 14 вопросов ---------- */
@@ -179,6 +190,6 @@ return {
    note:Y("ТРКИ — Тест по русскому языку как иностранному. Сначала прочитайте текст, потом отвечайте на вопросы.","TRKI — «Chet til sifatida rus tili testi». Avval matnni oʻqing, keyin savollarga javob bering.","TRKI is the Test of Russian as a Foreign Language. Read the text first, then answer the questions."),
    meta:Y("формат ТРКИ · без подсказок до ответа","TRKI formati · javobgacha maslahatsiz","TRKI format · no hints before the answer")}
  ]},
- debug:{bank,buildTRKI,resolve,OBJ,PR,STRS,NUMS,ITEMS,rubF,grp}
+ debug:{bank,buildTRKI,resolve,OBJ,OBJ2,PR,STRS,NUMS,ITEMS,rubF,grp}
 };
 });

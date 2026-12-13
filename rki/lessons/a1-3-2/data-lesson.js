@@ -54,7 +54,7 @@ LESSON.agree=[
 ];
 // модели итогового рассказа
 LESSON.models=[
- {ru:"Э'то Али'шер и Ноди'ра. Они' де'ти. Они' игра'ют в па'рке.",uz:"Bu Alisher va Nodira. Ular bolalar. Ular parkda oʻynaydi.",en:"These are Alisher and Nodira. They are children. They play in the park."},
+ {ru:"Э'то Али'шер и Ноди'ра. Они' де'ти. Они' гуля'ют в па'рке.",uz:"Bu Alisher va Nodira. Ular bolalar. Ular parkda sayr qiladi.",en:"These are Alisher and Nodira. They are children. They walk in the park."},
  {ru:"Ма'ма и па'па — учителя'. Они' рабо'тают в шко'ле. Али'шер и Ноди'ра — де'ти. Они' чита'ют журна'л.",uz:"Ona va ota — oʻqituvchilar. Ular maktabda ishlaydi. Alisher va Nodira — bolalar. Ular jurnal oʻqiydi.",en:"Mum and dad are teachers. They work at school. Alisher and Nodira are children. They read a magazine."},
  {ru:"Ноди'ра и Ахма'д — друзья'. Они' ча'сто гуля'ют в па'рке. Они' лю'бят говори'ть по-ру'сски.",uz:"Nodira va Ahmad — doʻstlar. Ular tez-tez parkda sayr qiladi. Ular ruscha gapirishni yaxshi koʻradi.",en:"Nodira and Ahmad are friends. They often walk in the park. They like to speak Russian."}
 ];

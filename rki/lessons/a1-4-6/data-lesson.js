@@ -38,25 +38,25 @@ LESSON.dlg=[
   ]
  },
  {
-  "t": "Диало'г 2. Ты ду'маешь обо мне?",
+  "t": "Диало'г 2. Ты говори'шь обо мне'?",
   "l": [
    [
     "— ",
-    "Ноди'ра, ты ду'маешь обо мне?",
-    "Nodira, sen men haqimda oʻylaysanmi?",
-    "Nodira, do you think about me?"
+    "Мари'я, ты говори'шь обо мне'?",
+    "Mariya, sen men haqimda gapirasanmi?",
+    "Maria, do you talk about me?"
    ],
    [
     "— ",
-    "Да, Ахма'д. Я ча'сто ду'маю о тебе'.",
-    "Ha, Ahmad. Men tez-tez sen haqingda oʻylayman.",
-    "Yes, Ahmad. I often think about you."
+    "Да, Ке'йт. Я ча'сто говорю' о тебе'.",
+    "Ha, Keyt. Men tez-tez sen haqingda gapiraman.",
+    "Yes, Kate. I often talk about you."
    ],
    [
     "— ",
-    "А ма'ма и Али'шер? Они' говоря'т обо мне?",
-    "Onang va Alisher-chi? Ular men haqimda gapiradimi?",
-    "And your mum and Alisher? Do they talk about me?"
+    "А ма'ма и па'па? Они' говоря'т обо мне'?",
+    "Onang va dadang-chi? Ular men haqimda gapiradimi?",
+    "And your mum and dad? Do they talk about me?"
    ],
    [
     "— ",

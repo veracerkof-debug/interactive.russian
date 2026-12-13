@@ -125,9 +125,9 @@ LESSON.sit=[
   "t": "Мой дом",
   "l": [
    [
-    "Ахма'д живёт в большо'м до'ме.",
-    "Ahmad katta uyda yashaydi.",
-    "Ahmad lives in a big house."
+    "Мари'я живёт в большо'м до'ме.",
+    "Mariya katta uyda yashaydi.",
+    "Maria lives in a big house."
    ],
    [
     "Гульна'ра живёт в ста'ром общежи'тии.",

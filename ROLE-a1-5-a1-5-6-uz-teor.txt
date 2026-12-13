@@ -1,0 +1,310 @@
+ё
+Интерактивный Русский
+UZ
+EN
+RU
+A1-5 «Что? Кого?» moduli · 6-dars, 6 tadan (yakuniy)
+Doʻkon. Qancha turadi? 1 рубль, 2 рубля, 5 рублей
+Darsning maqsadi. Narxni soʻrash va «Ско́лько сто́ит?» savoliga javob berish: «Чай сто́ит 21 ру́бль», «Хлеб сто́ит 32 рубля́», «Сыр сто́ит 100 рубле́й». Esda tuting: ру́бль — рубля́ — рубле́й (1 / 2–4 / 5+). Butun modulni takrorlash: «Что?» va «Кого́?». Avval 8 ta asosiy soʻzni, keyin qolganlarini oʻrganing («Lugʻat» boʻlimi).
+1-qism. Oʻqiymiz
+Dialoglar
+1-dialog. Samarqanddagi bozorda
+
+—
+Здра́вствуйте! Что вы хоти́те?
+Assalomu alaykum! Nima xohlaysiz?
+
+—
+Здра́вствуйте! Я хочу́ хлеб, пожа́луйста.
+Assalomu alaykum! Men non xohlayman, iltimos.
+
+—
+Пожа́луйста! Вот хлеб.
+Marhamat! Mana non.
+
+—
+Ахма́д, э́то до́рого?
+Ahmad, bu qimmatmi?
+
+—
+Нет, э́то не до́рого. Э́то дёшево!
+Yoʻq, bu qimmat emas. Bu arzon!
+
+—
+Где ка́сса? Я плачу́.
+Kassa qayerda? Men toʻlayman.
+
+—
+Вот ка́сса. Спаси́бо!
+Mana kassa. Rahmat!
+
+2-dialog. Rossiyadagi doʻkonda
+
+—
+Здра́вствуйте! Ско́лько сто́ит чай?
+Assalomu alaykum! Choy qancha turadi?
+
+—
+Чай сто́ит два́дцать оди́н ру́бль.
+Choy 21 rubl turadi.
+
+—
+А ско́лько сто́ят цветы́?
+Gullar qancha turadi?
+
+—
+Цветы́ сто́ят сто рубле́й.
+Gullar 100 rubl turadi.
+
+—
+Э́то до́рого! Я покупа́ю чай и хлеб. Ско́лько сто́ит хлеб?
+Bu qimmat! Men choy va non sotib olaman. Non qancha turadi?
+
+—
+Хлеб сто́ит три́дцать два рубля́.
+Non 32 rubl turadi.
+
+3-dialog. Kassada
+
+—
+Здра́вствуйте! Чай и хлеб — пятьдеся́т три рубля́.
+Assalomu alaykum! Choy va non — 53 rubl.
+
+—
+Вот сто рубле́й.
+Mana 100 rubl.
+
+—
+Вот сда́ча и чек. Со́рок семь рубле́й.
+Mana qaytim va chek. 47 rubl.
+
+—
+Спаси́бо! До свида́ния!
+Rahmat! Xayr!
+
+—
+Пожа́луйста! До свида́ния!
+Marhamat! Xayr!
+
+Dars soʻzlari
+
+Bu doʻkon, narx va pul haqidagi soʻzlar. Ular narxni soʻrash, javob berish va toʻlash uchun kerak. Avval asosiy soʻzlarni oʻrganing.
+
+Asosiy soʻzlar:
+
+сто́ить
+turmoq (narxi)
+цена́
+narx
+ру́бль
+rubl (rus puli)
+де́ньги
+pul
+до́рого
+qimmat
+дёшево
+arzon
+плати́ть
+toʻlamoq
+ка́сса
+kassa (pul toʻlanadigan joy)
+
+Qolgan soʻzlar — oʻqiymiz va tushunamiz:
+
+чек
+chek
+ски́дка
+chegirma
+сда́ча
+qaytim (pul)
+кошелёк
+hamyon
+ещё
+yana
+Qanday oʻqiladi
+«дёшево» soʻzida «ё» harfi doim urgʻuli: «dyo-she-vo». «ещё» soʻzi — «i-shyo».
+«ру́бль» soʻzida urgʻu oʻzgaradi: ру́бль, lekin рубля́, рубле́й — oxirgi boʻgʻinda. Uch shaklni birga yodlang.
+Dars buyruqlari
+
+Topshiriqlarda ona tilingiz yonida qisqa ruscha buyruq turadi. Bugun ikkita yangi buyruq:
+
+Посчита́йте	Hisoblang
+Зако́нчите	Tugating
+
+Bu buyruqlarni siz allaqachon bilasiz:
+
+Чита́йте	Oʻqing
+Отве́тьте	Javob bering
+Соедини́те	Bogʻlang
+Повтори́те	Takrorlang
+Вы́берите	Tanlang
+Вста́вьте	Qoʻying, yozing
+Напиши́те	Yozing
+Скажи́те	Ayting
+Найди́те	Toping
+Соста́вьте	Tuzing
+Matn
+Oʻqiymiz: «Ахма́д на база́ре»
+
+Меня́ зову́т Ахма́д. Сего́дня я на база́ре в Самарка́нде.
+Mening ismim Ahmad. Bugun men Samarqanddagi bozordaman.
+
+Зде́сь Ноди́ра. Я ви́жу продавца́ и Ноди́ру.
+Bu yerda Nodira bor. Men sotuvchini va Nodirani koʻryapman.
+
+Продаве́ц зна́ет Ноди́ру. Он спра́шивает: «Что вы хоти́те?»
+Sotuvchi Nodirani taniydi. U soʻraydi: «Nima xohlaysiz?»
+
+Я покупа́ю хлеб. Э́то не до́рого. Э́то дёшево.
+Men non sotib olaman. Bu qimmat emas. Bu arzon.
+
+Ноди́ра пла́тит. Я говорю́: «Спаси́бо!»
+Nodira toʻlaydi. Men aytaman: «Rahmat!»
+
+2-qism. Yodlaymiz
+Ско́лько сто́ит? Ско́лько сто́ят?
+
+Посмотри́те.
+
+Narxni soʻrash uchun «Ско́лько сто́ит …?» deymiz. Narsa bitta boʻlsa — «сто́ит». Narsa koʻp boʻlsa (цветы́, биле́ты, ру́чки) — «сто́ят».
+
+SAVOL	JAVOB	TARJIMA
+Ско́лько сто́ит хлеб?	Хлеб сто́ит 25 рубле́й.	Non qancha turadi? — 25 rubl.
+Ско́лько сто́ит чай?	Чай сто́ит 21 ру́бль.	Choy qancha turadi? — 21 rubl.
+Ско́лько сто́ят цветы́?	Цветы́ сто́ят 100 рубле́й.	Gullar qancha turadi? — 100 rubl.
+Ско́лько сто́ят биле́ты?	Биле́ты сто́ят 62 рубля́.	Chiptalar qancha turadi? — 62 rubl.
+Nima uchun shunday? «сто́ить» feʼli narsa bilan moslashadi: bitta narsa — «сто́ит», koʻp narsa — «сто́ят». Bu «я чита́ю — мы чита́ем» kabi: feʼl shakli ega bilan oʻzgaradi. «стоя́ть» feʼli bilan adashtirmang: u стои́т (turibdi), bu esa сто́ит (turadi, narxi) — urgʻu boshqa.
+Ру́бль, рубля́, рубле́й
+Qoida. …1 → ру́бль · …2, …3, …4 → рубля́ · qolgan sonlar va 11–14 → рубле́й
+
+Bu tartibni 3.5-darsdan bilasiz: 1 год, 2 го́да, 5 лет. «ру́бль» soʻzida ham xuddi shunday: uchta shakl.
+
+SON	SHAKL	MISOL	QAYSI SONLAR
+1	ру́бль	1 ру́бль · 21 ру́бль · 31 ру́бль	…1 (11 dan tashqari)
+2–4	рубля́	2 рубля́ · 3 рубля́ · 24 рубля́	…2, …3, …4 (12–14 dan tashqari)
+5+	рубле́й	5 рубле́й · 10 рубле́й · 25 рубле́й · 100 рубле́й	qolgani va 11–14
+Songa qanday qarash kerak? Oxirgi raqamga qaraymiz: 21 → 1 → ру́бль, 32 → 2 → рубля́, 45 → 5 → рубле́й. Lekin 11, 12, 13, 14 — alohida: doim «рубле́й» («11 ру́бль» ham, «12 рубля́» ham xato). 5 va undan koʻp sonlardan keyin «рубле́й» deymiz, «рубли́» demaymiz.
+Nima uchun shunday? Tarixan shunday boʻlgan: «bir» dan keyin bitta shakl, «ikki, uch, toʻrt» dan keyin boshqa, qolgan sonlardan keyin uchinchi shakl turadi. Bu rus tilining umumiy modeli: «1 час, 2 часа, 5 часов», «1 год, 2 го́да, 5 лет». Alohida soʻzlarni emas, modelni yodlang. Oʻzbekiston puli — «сум» (soʻm). Bu formulani rubl misolida oʻrganamiz: Rossiyada shunday aytiladi.
+До́рого yoki дёшево?
+AYTAMIZ	MAʼNOSI	TARJIMA
+Э́то до́рого.	= не дёшево	Bu qimmat.
+Э́то дёшево.	= не до́рого	Bu arzon.
+Э́то не до́рого.	= Э́то дёшево.	Bu qimmat emas.
+Э́то не дёшево.	= Э́то до́рого.	Bu arzon emas.
+
+«до́рого» va «дёшево» soʻzlari oʻzgarmaydi. Shunday deymiz: «Э́то до́рого», «Хлеб — э́то дёшево», «Цветы́ — э́то до́рого».
+
+Ona tilingiz bilan solishtirsak.
+Oʻzbek tilida son bilan soʻz oʻzgarmaydi: «bir rubl», «ikki rubl», «besh rubl». Ruschada soʻz son bilan oʻzgaradi: 1 ру́бль, 2 рубля́, 5 рубле́й — uchta shakl.
+Oʻzbek tilida feʼl gap oxirida: «Choy 21 rubl turadi». Ruschada feʼl oʻrtada: «Чай сто́ит 21 ру́бль».
+Xato: «Чай сто́ит 5 ру́бль» (son bilan «ру́бль» oʻzgarmagan). Toʻgʻrisi: «Чай сто́ит 5 рубле́й». Yana xato: «12 рубля́» — toʻgʻrisi «12 рубле́й».
+3-qism. Toʻlaymiz va modulni takrorlaymiz
+«плати́ть» feʼli
+
+«плати́ть» feʼli — kassada kerak. Shakllarni tayyor holda yodlang.
+
+	ПЛАТИ́ТЬ
+я	плачу́
+ты	пла́тишь
+он, она́	пла́тит
+мы	пла́тим
+вы	пла́тите
+они́	пла́тят
+Nima uchun shunday? «я» shaklida «т» harfi «ч» ga oʻzgaradi: «я плачу́», lekin «ты пла́тишь, он пла́тит». Bu qoida emas, model: uni yodlang. Rus tilida boshqa feʼllar ham shunday oʻzgaradi (lekin ularni hozircha oʻrganmaymiz).
+Modul yakuni: Что? va Кого́?
+
+Bu modulda feʼldan keyingi soʻzni oʻrgandingiz: «Я покупа́ю хлеб», «Я ви́жу ка́ссу», «Я ви́жу продавца́». Hammasini birga takrorlaymiz:
+
+KIM? NIMA?	FEʼLDAN KEYIN	QACHON	TARJIMA
+хлеб	хлеб	Jonsiz, erkak jinsi: oʻzgarmaydi	non
+молоко́	молоко́	Jonsiz, oʻrta jins: oʻzgarmaydi	sut
+ка́сса	ка́ссу	Ayol jinsi: -а → -у	kassa
+продаве́ц	продавца́	Odam, erkak jinsi: +а, -ец → -ца	sotuvchi
+касси́р	касси́ра	Odam, erkak jinsi: +а	kassir
+Ноди́ра	Ноди́ру	Odam, ayol jinsi: -а → -у	Nodira
+Nima uchun shunday? «Jonli» va «jonsiz» — biologiya emas, grammatika. Narsalarda «Что?» shakli erkak va oʻrta jinsda «Кто? Что?» bilan bir xil (хлеб, молоко́); -а bilan tugaydigan soʻzlarda — «-у» (ка́сса → ка́ссу). Erkak odamlarda — «+а» (продаве́ц → продавца́), ayollarda — «-у» (Ноди́ра → Ноди́ру). Batafsil — 5.1, 5.2 va 5.3-darslarda. Olmoshlar va sifatlar — shu modulning 5.4 va 5.5-darslarida.
+Toʻgʻri yozamiz
+Sonni raqam bilan, «ру́бль» soʻzini harf bilan yozamiz: «25 рубле́й».
+«Ско́лько сто́ит …» dan keyin soʻroq belgisi qoʻyamiz: «Ско́лько сто́ит чай?»
+«сто́ит» va «сто́ят» — «о» va «т» bilan: сто́ит, сто́ят. «пла́тит» — «а» bilan: пла́тит.
+Ismlar bosh harf bilan yoziladi: «Я ви́жу Ноди́ру», «Ноди́ра пла́тит».
+Vaziyatlar
+Qancha turadi?
+
+Хлеб сто́ит со́рок пять рубле́й. Чай сто́ит два́дцать два рубля́.
+Non 45 rubl turadi. Choy 22 rubl turadi.
+
+Паке́т сто́ит три рубля́. Сыр сто́ит сто рубле́й.
+Paket 3 rubl turadi. Pishloq 100 rubl turadi.
+
+Qimmat yoki arzon?
+
+Сыр — сто рубле́й. Э́то до́рого. Паке́т — три рубля́. Э́то дёшево.
+Pishloq — 100 rubl. Bu qimmat. Paket — 3 rubl. Bu arzon.
+
+Э́то не до́рого. Э́то дёшево! Э́то не дёшево. Э́то до́рого!
+Bu qimmat emas. Bu arzon! Bu arzon emas. Bu qimmat!
+
+Men toʻlayman
+
+Я плачу́ пятьдеся́т рубле́й. Ты пла́тишь два́дцать рубле́й.
+Men 50 rubl toʻlayman. Sen 20 rubl toʻlaysan.
+
+Покупа́тель пла́тит сто рубле́й. Мы пла́тим в ка́ссе.
+Xaridor 100 rubl toʻlaydi. Biz kassada toʻlaymiz.
+
+Kassa, chek, qaytim
+
+Я ви́жу ка́ссу и касси́ра. Касси́р зна́ет цену́.
+Men kassani va kassirni koʻryapman. Kassir narxni biladi.
+
+Вот чек. Вот сда́ча. Вот кошелёк. Ещё чай, пожа́луйста! Зде́сь ски́дка.
+Mana chek. Mana qaytim. Mana hamyon. Yana choy, iltimos! Bu yerda chegirma.
+
+Xushmuomalalik soʻzlari? «Спаси́бо!» — oʻzbekcha «Rahmat!». «Пожа́луйста!» — oʻzbekcha «Marhamat!». Samarqand va Toshkentda doʻkonda ikkala tilni ham koʻp eshitasiz. Nonga hurmat bilan qaraladi: uni tashlamaydilar va teskari qoʻymaydilar.
+4-qism. Oʻzingiz haqingizda gapiring
+Namunalar
+
+Меня́ зову́т Ахма́д. Я студе́нт. Я на база́ре. Я покупа́ю хлеб. Э́то не до́рого. Я плачу́.
+
+Mening ismim Ahmad. Men talabaman. Men bozordaman. Men non sotib olaman. Bu qimmat emas. Men toʻlayman.
+
+Меня́ зову́т Ноди́ра. Я в магази́не. Я ви́жу ка́ссу и касси́ра. Я покупа́ю чай. Я плачу́. Вот чек и сда́ча.
+
+Mening ismim Nodira. Men doʻkondaman. Men kassani va kassirni koʻryapman. Men choy sotib olaman. Men toʻlayman. Mana chek va qaytim.
+
+Я в магази́не в Росси́и. Чай сто́ит два́дцать оди́н ру́бль. Хлеб сто́ит три́дцать два рубля́. Я плачу́ сто рубле́й. Вот сда́ча и чек.
+
+Men Rossiyadagi doʻkondaman. Choy 21 rubl turadi. Non 32 rubl turadi. Men 100 rubl toʻlayman. Mana qaytim va chek.
+Qanday tayyorlanish kerak
+Qayerdaligingizni ayting: «Я в магази́не в Росси́и».
+Kimni koʻrishingizni ayting: «Я ви́жу продавца́» yoki «Я ви́жу касси́ра».
+Narxni ayting: «Чай сто́ит 21 ру́бль. Хлеб сто́ит 32 рубля́. Сыр сто́ит 100 рубле́й».
+Ayting: «Э́то до́рого» yoki «Э́то дёшево». Ayting: «Я плачу́ …».
+5-qism. Oʻzingizni tekshiring
+Men narxni soʻrayman: «Ско́лько сто́ит хлеб?» va «Ско́лько сто́ят цветы́?».
+Men narxni aytaman: «21 ру́бль», «32 рубля́», «100 рубле́й».
+Esimda: 11–14 — doim «рубле́й».
+Men «Э́то до́рого» yoki «Э́то дёшево» deyman; «не до́рого» = «дёшево».
+Men «плати́ть» shakllarini bilaman: я плачу́, ты пла́тишь, он пла́тит.
+Men «Что?» va «Кого́?» ni adashtirmayman: «Я ви́жу ка́ссу» — «Я ви́жу касси́ра».
+Keyin nima qilish kerak
+Soʻzlarni oʻrganing: «Lugʻat» → «Oʻrganish» (kuniga 10 daqiqa). Avval 8 ta asosiy soʻz.
+«Trenajyor» → «Aralash»: 20 ta topshiriq; keyin mavzu rejimlari.
+«Mashqlar»: majburiy — 9 ta (≈ 36 daqiqa): 1, 2, 6, 8, 11, 12, 17, 26, 27. Kalitlar — har birining ostida.
+«Test»: dars testi va «TRKI formati» — maslahatsiz.
+Bu «Что? Кого́?» modulining oxirgi darsi. Agar biror narsa tushunarsiz boʻlsa, 5.1–5.5-darslarga qayting. Keyin — kursning keyingi moduli.
+Rus klaviaturasi. Trenajyor va testda kerakli harflar ekranda bor. Daftarga mashqlar uchun klaviatura kerak emas. Yozmoqchi boʻlsangiz, rus klaviaturasini qoʻshing: Sozlamalar → Til va kiritish → Klaviatura qoʻshish → «Ру́сский». Ogʻzaki ham javob berishingiz mumkin.
+
+Darsda: 13 ta soʻz (asosiy — 8), 30 ta mashq (majburiy — 9), testda 17 ta savol.
+
+Lugʻatga
+
+Sinov nusxasi, A1-5.6 darsi. Ovoz hozircha yoʻq. Muallif — Aleksandr Kim.
+Oldingi dars: A1-5.5 · Barcha darslar
+Nazariya
+Аа
+Lugʻat
+Trenajyor
+Mashqlar
+Test

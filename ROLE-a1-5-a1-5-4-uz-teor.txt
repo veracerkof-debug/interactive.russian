@@ -1,0 +1,346 @@
+ё
+Интерактивный Русский
+UZ
+EN
+RU
+A1-5 «Что? Кого?» moduli · 4-dars, 6 tadan
+Kimni? Meni, seni, uni, bizni, sizni, ularni
+Darsning maqsadi. Kimni koʻrayotganingiz, eshitayotganingiz, bilishingiz, kutishingiz, yaxshi koʻrishingiz, kutib olishingizni ayta olish: «Я ви́жу тебя́», «Ты меня́ слы́шишь», «Ма́ма лю́бит нас». Yetti soʻzni yodlang: меня́, тебя́, его́, её, нас, вас, их. Avval 8 ta asosiy soʻzni, keyin qolganlarini oʻrganing («Lugʻat» boʻlimi).
+1-qism. Oʻqiymiz
+Dialoglar
+1-dialog. Telefonda
+
+—
+Алло́, А́нна! Э́то Ноди́ра. Ты меня́ слы́шишь?
+Allo, Anna! Bu Nodira. Meni eshityapsanmi?
+
+—
+Да, Ноди́ра! Я тебя́ слы́шу. Ра́да тебя́ слы́шать!
+Ha, Nodira! Men seni eshityapman. Seni eshitganimdan xursandman!
+
+—
+Я то́же ра́да. Здесь мой брат Али́шер. Ты его́ зна́ешь?
+Men ham xursandman. Bu yerda mening ukam Alisher. Sen uni taniysanmi?
+
+—
+Нет, я его́ не зна́ю. Приве́т, Али́шер!
+Yoʻq, men uni tanimayman. Salom, Alisher!
+
+2-dialog. Vokzalda
+
+—
+Приве́т, Ахма́д! Рад тебя́ ви́деть! Я тебя́ встреча́ю.
+Salom, Ahmad! Seni koʻrganimdan xursandman! Men seni kutib olyapman.
+
+—
+Приве́т, Ержа́н! Я то́же рад тебя́ ви́деть. Ты меня́ ви́дишь?
+Salom, Yerjan! Men ham seni koʻrganimdan xursandman. Meni koʻryapsanmi?
+
+—
+Да, вот ты! Я тебя́ ви́жу!
+Ha, mana sen! Men seni koʻryapman!
+
+3-dialog. Nodiraning uyida
+
+—
+Приве́т, Али́шер! Где Ноди́ра? Ты её ви́дишь?
+Salom, Alisher! Nodira qayerda? Sen uni koʻryapsanmi?
+
+—
+Здра́вствуйте, Ахма́д aka! Да, вот она́. Она́ вас ждёт.
+Assalomu alaykum, Ahmad aka! Ha, mana u. U sizni kutyapti.
+
+—
+А ма́ма и па́па? Ты их ви́дишь?
+Onang va otang-chi? Sen ularni koʻryapsanmi?
+
+—
+Да, вот они́! Они́ нас то́же ждут. Marhamat! Чай!
+Ha, mana ular! Ular bizni ham kutyapti. Marhamat! Choy!
+
+3-dialogdagi oʻzbekcha soʻzlar. «Marhamat!» — «Iltimos, marhamat». Mehmonga choy qoʻyganda shunday deyiladi. «aka» — katta yoshdagi odamga hurmat bilan murojaat, masalan, «Ахма́д aka». Bular oʻzbekcha soʻzlar, ruscha emas.
+Dars soʻzlari
+
+Bu «Кого́?» ning yetti shakli (меня́, тебя́, его́, её, нас, вас, их), toʻrtta feʼl va ikkita xushmuomala soʻz. Ular kimni koʻrishingiz, eshitishingiz, bilishingiz, kutishingizni aytish uchun kerak. «его́», «её», «их» ni siz «uning, ularning» (его́ брат) sifatida bilasiz; bu yerda ular «Кого́?» («kimni?») savoliga javob beradi. Avval asosiy soʻzlarni oʻrganing.
+
+Asosiy soʻzlar:
+
+меня́
+meni
+тебя́
+seni (sen)
+его́
+uni (erkak)
+её
+uni (ayol)
+нас
+bizni
+вас
+sizni, sizlarni
+их
+ularni
+встреча́ть
+kutib olmoq
+
+Qolgan soʻzlar — oʻqiymiz va tushunamiz:
+
+приглаша́ть
+taklif qilmoq
+по́мнить
+eslamoq, esda tutmoq
+поздравля́ть
+tabriklamoq
+рад / ра́да
+xursandman (erkak / ayol)
+алло́
+allo
+Qanday oʻqiladi
+«его́» — «е-во́» deb oʻqiladi: «г» harfi «в» kabi oʻqiladi («кого́» dagi kabi). «её» — «йе-йо́» deb oʻqiladi.
+«меня́», «тебя́» soʻzlarida urgʻu oxirgi boʻgʻinda, birinchi «е» esa «и» ga yaqin oʻqiladi: «ми-ня́», «ти-бя́».
+«рад» — «рат» deb oʻqiladi: soʻz oxiridagi jarangli «д» jarangsiz «т» ga aylanadi.
+«алло́» soʻzida ikkita «л» bor — «л» tovushi choʻziq: «ал-ло́».
+Dars buyruqlari
+
+Topshiriqlarda ona tilingiz yonida qisqa ruscha buyruq turadi. Bugun ikkita yangi buyruq:
+
+Исправьте	Toʻgʻrilang (xatolarni)
+Закончите	Tugating
+
+Bu buyruqlarni siz allaqachon bilasiz:
+
+Чита́йте	Oʻqing
+Отве́тьте	Javob bering
+Соедини́те	Bogʻlang
+Повтори́те	Takrorlang
+Вы́берите	Tanlang
+Вста́вьте	Qoʻying, yozing
+Напиши́те	Yozing
+Скажи́те	Ayting
+Посмотри́те	Qarang
+Найди́те	Toping
+Соста́вьте	Tuzing
+Matn
+Oʻqiymiz: «Мой брат Али́шер»
+
+Меня́ зову́т Ноди́ра. Али́шер — мой брат.
+Mening ismim Nodira. Alisher mening ukam.
+
+Я его́ люблю́. Он меня́ то́же лю́бит.
+Men uni yaxshi koʻraman. U ham meni yaxshi koʻradi.
+
+Ма́ма и па́па лю́бят нас. Мы лю́бим их.
+Onam va dadam bizni yaxshi koʻradi. Biz ularni yaxshi koʻramiz.
+
+Сего́дня мы дома́. Мы ждём дру́га Ахма́да.
+Bugun biz uydamiz. Biz doʻstimiz Ahmadni kutyapmiz.
+
+Вот он! Мы его́ ви́дим.
+Mana u! Biz uni koʻryapmiz.
+
+2-qism. Yodlaymiz
+Кто? → Кого́?
+
+Посмотри́те.
+
+«ви́деть», «слы́шать», «знать», «люби́ть», «ждать» feʼllaridan keyin olmosh oʻzgaradi. Savol — «Кого́?». Bunday soʻz yettita:
+
+KIM?	КОГО́?	MISOL	TARJIMA
+я	меня́	Ты меня́ слы́шишь.	Sen meni eshityapsan.
+ты	тебя́	Я тебя́ ви́жу.	Men seni koʻryapman.
+он	его́	Мы его́ зна́ем.	Biz uni taniymiz.
+она́	её	Я её жду.	Men uni kutyapman.
+мы	нас	Ма́ма нас лю́бит.	Onam bizni yaxshi koʻradi.
+вы	вас	Я вас слу́шаю.	Men sizni tinglayapman.
+они́	их	Али́шер их ви́дит.	Alisher ularni koʻryapti.
+Nima uchun shunday? «брат» soʻzi feʼldan keyin oʻzgaradi (брат → бра́та), «я», «ты», «он» olmoshlari ham oʻzgaradi. Lekin olmoshlarda shakl butunlay boshqacha: «я» va «меня́» — goʻyo boshqa-boshqa soʻzlar. Bu tarixan shunday boʻlgan: bu yetti shaklni tayyor holda yodlash kerak.
+RUSCHA	OʻZBEKCHA
+я → меня́	men → meni
+ты → тебя́	sen → seni
+он → его́	u → uni
+она́ → её	u → uni
+мы → нас	biz → bizni
+вы → вас	siz → sizni
+они́ → их	ular → ularni
+Меня́ зову́т …
+
+«Меня́ зову́т Ноди́ра» iborasini birinchi darslardan bilasiz. Endi tushunarli: nega bu yerda «я» emas, «меня́»: bu «Кого́?» shakli. Soʻzma-soʻz: «(Odamlar) meni Nodira deb chaqiradi».
+
+KIMNI?	MISOL	TARJIMA
+меня́	Меня́ зову́т Ноди́ра.	Mening ismim Nodira.
+тебя́	Как тебя́ зову́т?	Isming nima?
+вас	Как вас зову́т?	Ismingiz nima?
+его́	Его́ зову́т Ахма́д.	Uning ismi Ahmad.
+её	Её зову́т А́нна.	Uning ismi Anna.
+их	Их зову́т Ержа́н и Ахма́д.	Ularning ismi Yerjan va Ahmad.
+Меня́ yoki мне?
+
+Siz biladigan ikkita iborani adashtirmang: «Меня́ зову́т Ноди́ра» — bu yerda «Кого́?», «Мне 21 год» — bu yerda «мне». «Меня́ 21 год» deb boʻlmaydi.
+
+IBORA	MISOL
+Ism	Меня́ зову́т Ноди́ра. · Как тебя́ зову́т?
+Yosh	Мне 21 год. · Тебе́ 15 лет.
+Kimni?	Ты меня́ слы́шишь. · Я тебя́ ви́жу.
+его́, её, их: ikki vazifa
+
+«его́», «её», «их» soʻzlarini «мой, твой, его́» darsidan bilasiz. U yerda ular soʻz oldida turardi: «Э́то его́ брат». Endi ular feʼldan keyin turadi: «Я ви́жу его́». Shakl bir xil, oʻzgarmaydi. Gapdagi oʻrniga qarang.
+
+SOʻZ	SOʻZ OLDIDA (UNING)	FEʼLDAN KEYIN (КОГО́?)
+его́	Э́то его́ брат.	Я ви́жу его́.
+её	Э́то её ма́ма.	Я зна́ю её.
+их	Э́то их дом.	Я зна́ю их.
+Nima uchun shunday? Bitta gapda ikkala vazifa ham boʻlishi mumkin: «Я зна́ю его́ бра́та». Birinchi «его́» — «uning» (soʻz oldida), «бра́та» esa — «Кого́?» (feʼldan keyin, «бра́та, дру́га» haqidagi darsdagidek). «его́» oʻzgarmaydi, faqat «брат» → «бра́та» oʻzgaradi.
+Тебя́ yoki вас?
+
+«Ты» → «тебя́» (doʻst, aka-uka, bola, bitta yaqin odam). «Вы» → «вас» (bitta katta yoki notanish odam, shuningdek bir necha kishi).
+
+KIMGA AYTAMIZ	SOʻZ	MISOL
+doʻst, aka-uka, bola	тебя́	Ноди́ра — Алишеру: «Я тебя́ ви́жу!»
+oʻqituvchi, kattaroq odam	вас	Али́шер — учителю: «Я вас слы́шу.»
+bir necha kishi	вас	Али́шер — ма́ме и па́пе: «Мы вас лю́бим.»
+Soʻzlar tartibi
+
+Odatda olmoshni feʼldan keyin qoʻyamiz: «Я ви́жу тебя́». Lekin feʼldan oldin ham mumkin: «Я тебя́ ви́жу». Ikkala variant ham toʻgʻri. Ogʻzaki nutqda qisqa soʻz koʻpincha feʼldan oldin turadi.
+
+FEʼLDAN KEYIN	FEʼLDAN OLDIN
+Я ви́жу тебя́.	Я тебя́ ви́жу.
+Ма́ма лю́бит нас.	Ма́ма нас лю́бит.
+Мы ждём его́.	Мы его́ ждём.
+Gapda Кто va Кого́
+
+Gapda kim qilayotganini va u kimni koʻrayotganini, eshitayotganini, bilayotganini qidiramiz:
+
+GAP	KIM?	КОГО́?
+Ахма́д ждёт её.	Ахма́д	её
+Ма́ма лю́бит нас.	ма́ма	нас
+Али́шер ви́дит их.	Али́шер	их
+Ты меня́ слы́шишь?	ты	меня́
+Urgʻu
+
+Olmoshlarda urgʻu oddiy:
+
+SOʻZ	URGʻU
+меня́	oxirgi boʻgʻinda
+тебя́	oxirgi boʻgʻinda
+его́	oxirgi boʻgʻinda
+её	«ё» doim urgʻuli
+нас, вас, их	bitta boʻgʻin
+3-qism. Feʼllar va savollar
+Toʻrtta yangi feʼl
+
+Bu feʼllardan keyin ham «Кого́?» savoli keladi: «Ержа́н встреча́ет Ахма́да», «А́нна приглаша́ет нас в кафе́», «Я тебя́ по́мню», «Мы вас поздравля́ем!». Shakllarni tayyor holda yodlang.
+
+	ВСТРЕЧА́ТЬ	ПРИГЛАША́ТЬ	ПО́МНИТЬ	ПОЗДРАВЛЯ́ТЬ
+я	встреча́ю	приглаша́ю	по́мню	поздравля́ю
+ты	встреча́ешь	приглаша́ешь	по́мнишь	поздравля́ешь
+он, она́	встреча́ет	приглаша́ет	по́мнит	поздравля́ет
+мы	встреча́ем	приглаша́ем	по́мним	поздравля́ем
+вы	встреча́ете	приглаша́ете	по́мните	поздравля́ете
+они́	встреча́ют	приглаша́ют	по́мнят	поздравля́ют
+Рад / ра́да. Erkak «Я рад», ayol «Я ра́да» deydi. Bu soʻzdan keyin «Кого́?» qoʻyamiz: «Рад вас ви́деть!», «Ра́да тебя́ слы́шать!». Bular tayyor iboralar: butunligicha yodlang.
+
+«Кого́?» bilan keladigan bu feʼllarni siz allaqachon bilasiz:
+
+	ВИ́ДЕТЬ	СЛЫ́ШАТЬ	ЗНАТЬ	ЛЮБИ́ТЬ	ЖДАТЬ
+я	ви́жу	слы́шу	зна́ю	люблю́	жду
+ты	ви́дишь	слы́шишь	зна́ешь	лю́бишь	ждёшь
+он, она́	ви́дит	слы́шит	зна́ет	лю́бит	ждёт
+мы	ви́дим	слы́шим	зна́ем	лю́бим	ждём
+вы	ви́дите	слы́шите	зна́ете	лю́бите	ждёте
+они́	ви́дят	слы́шат	зна́ют	лю́бят	ждут
+«Кого́?» savoli
+SAVOL	JAVOB
+Кого́ ты ви́дишь?	Я ви́жу её.
+Кого́ вы ждёте?	Мы ждём их.
+Кого́ она́ зна́ет?	Она́ зна́ет нас.
+Кто э́то?	Э́то он.
+
+«Кого́ ты ви́дишь?» — «Я ви́жу его́». Lekin «Кто э́то?» — «Э́то он»: bu yerda «Кого́?» talab qiladigan feʼl yoʻq, shuning uchun «он» shakli, «его́» emas.
+
+Ona tilingiz bilan solishtirsak.
+Oʻzbek tilida «-ni» qoʻshimchasi bor: men → meni, sen → seni, u → uni, biz → bizni, siz → sizni, ular → ularni. Ruscha ham shunday: я → меня́, ты → тебя́, мы → нас, они́ → их.
+«uni» — ruschada ikki xil: erkak — его́, ayol — её. Oʻzbek tilida «u» jinsni koʻrsatmaydi, rus tilida koʻrsatadi: «Я ви́жу его́» (u — erkak), «Я ви́жу её» (u — ayol).
+«sizni» ham ikki xil: hurmat bilan bitta odamga ham, bir necha kishiga ham — hammasida «вас». «seni» — «тебя́».
+Xato: «Я ви́жу ты», «Я зна́ю он». Toʻgʻrisi: «Я ви́жу тебя́», «Я зна́ю его́». Feʼldan keyin olmosh doim oʻzgaradi.
+Toʻgʻri yozamiz
+«Меня́ зову́т …» — gap boshida «Меня́» bosh harf bilan yoziladi. Gap oʻrtasida: «Как тебя́ зову́т?» — «тебя́» kichik harf bilan.
+«её» ni «ё» harfi bilan yozamiz: «Я ви́жу её». «его́» ni «г» harfi bilan yozamiz: «его́», «ево» emas.
+Ismlar bosh harf bilan yoziladi: «Я зна́ю Ноди́ру», «Мы ждём Ахма́да».
+Gapni bosh harf bilan boshlaymiz va nuqta bilan tugatamiz: «Я вас слы́шу.»
+Vaziyatlar
+Men seni eshityapman
+
+Я тебя́ слы́шу. Ты меня́ слы́шишь.
+Men seni eshityapman. Sen meni eshityapsan.
+
+А́нна зна́ет меня́. Я зна́ю её.
+Anna meni taniydi. Men uni taniyman.
+
+Biz va siz
+
+Ма́ма лю́бит нас. Мы лю́бим её.
+Onam bizni yaxshi koʻradi. Biz uni yaxshi koʻramiz.
+
+Учи́тель слу́шает вас. Я слы́шу вас.
+Oʻqituvchi sizlarni tinglayapti. Men sizlarni eshityapman.
+
+U, u, ular
+
+Ахма́д ждёт её. Ноди́ра зна́ет его́.
+Ahmad uni kutyapti. Nodira uni taniydi.
+
+Али́шер ви́дит их. Ма́ма приглаша́ет их.
+Alisher ularni koʻryapti. Onam ularni taklif qilyapti.
+
+Sizni koʻrganimdan xursandman!
+
+Рад вас ви́деть! Ра́да вас слы́шать!
+Sizni koʻrganimdan xursandman! Sizni eshitganimdan xursandman!
+
+Я вас по́мню. Я вас поздравля́ю!
+Men sizni eslayman. Men sizni tabriklayman!
+
+4-qism. Oʻzingiz haqingizda gapiring
+Namunalar
+
+Меня́ зову́т Ахма́д. Я студе́нт. Ержа́н — мой друг. Я его́ зна́ю. Я ча́сто его́ ви́жу. Он меня́ то́же зна́ет. Я рад его́ ви́деть.
+
+Mening ismim Ahmad. Men talabaman. Yerjan mening doʻstim. Men uni taniyman. Men uni tez-tez koʻraman. U ham meni taniydi. Men uni koʻrganimdan xursandman.
+
+Меня́ зову́т Ноди́ра. Али́шер — мой брат. Ма́ма и па́па нас лю́бят. Мы их то́же лю́бим. А́нна — мой друг. Я её зна́ю. Я её слы́шу.
+
+Mening ismim Nodira. Alisher mening ukam. Onam va dadam bizni yaxshi koʻradi. Biz ham ularni yaxshi koʻramiz. Anna mening doʻstim. Men uni taniyman. Men uni eshityapman.
+
+Меня́ зову́т Мари́я. Мне 23 го́да. Па́па меня́ лю́бит. Я его́ то́же люблю́. Сего́дня я на вокза́ле. Я встреча́ю его́. Вот он! Я ра́да его́ ви́деть.
+
+Mening ismim Mariya. Men 23 yoshdaman. Dadam meni yaxshi koʻradi. Men ham uni yaxshi koʻraman. Bugun men vokzaldaman. Men uni kutib olyapman. Mana u! Men uni koʻrganimdan xursandman.
+Qanday tayyorlanish kerak
+Kimni bilishingizni ayting: «Я зна́ю его́ / её / их».
+Kimni yaxshi koʻrishingiz va kimni tez-tez koʻrishingizni ayting: «Я люблю́ … Я ча́сто ви́жу …».
+Kimni kutayotganingiz yoki kutib olayotganingizni ayting: «Я жду … Я встреча́ю …».
+Sizni kim bilishini ayting: «Он меня́ зна́ет. Они́ нас лю́бят».
+5-qism. Oʻzingizni tekshiring
+Men aytaman: меня́, тебя́, его́, её, нас, вас, их — va «Я ви́жу ты» demayman.
+Men «Меня́ зову́т» ni «Мне 21 год» dan farqlayman.
+Men bilaman: «его́», «её», «их» — ham «uning» (Э́то его́ брат), ham «Кого́?» (Я ви́жу его́).
+Men doʻst uchun «тебя́», kattaroq odam yoki bir necha kishi uchun «вас» ni tanlayman.
+Men feʼllarni bilaman: встреча́ю, приглаша́ю, по́мню, ви́жу, слы́шу, зна́ю, люблю́, жду.
+Keyin nima qilish kerak
+Soʻzlarni oʻrganing: «Lugʻat» → «Oʻrganish» (kuniga 10 daqiqa). Avval 8 ta asosiy soʻz.
+«Trenajyor» → «Aralash»: 20 ta topshiriq; keyin mavzu rejimlari.
+«Mashqlar»: majburiy — 9 ta (≈ 37 daqiqa): 1, 2, 6, 9, 12, 15, 17, 26, 27. Kalitlar — har birining ostida.
+«Test»: dars testi va «TRKI formati» — maslahatsiz.
+Keyin — «Что? Кого́?» modulining davomi.
+Rus klaviaturasi. Trenajyor va testda kerakli harflar ekranda bor. Daftarga mashqlar uchun klaviatura kerak emas. Yozmoqchi boʻlsangiz, rus klaviaturasini qoʻshing: Sozlamalar → Til va kiritish → Klaviatura qoʻshish → «Ру́сский». Ogʻzaki ham javob berishingiz mumkin.
+
+Darsda: 13 ta soʻz (asosiy — 8), 30 ta mashq (majburiy — 9), testda 17 ta savol.
+
+Lugʻatga
+
+Sinov nusxasi, A1-5.4 darsi. Ovoz hozircha yoʻq. Muallif — Aleksandr Kim.
+Oldingi dars: A1-5.3 · Barcha darslar
+Nazariya
+Аа
+Lugʻat
+Trenajyor
+Mashqlar
+Test

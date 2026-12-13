@@ -23,7 +23,7 @@ LESSON.dlg=[
 LESSON.sit=[
  {t:"Страны",l:[["Ахма'д сейча'с в Ита'лии. Кейт в Герма'нии.","Ahmad hozir Italiyada. Keyt Germaniyada.","Ahmad is in Italy now. Kate is in Germany."],["Кейт из А'нглии. Сейча'с она' в Узбекиста'не.","Keyt Angliyadan. Hozir u Oʻzbekistonda.","Kate is from England. Now she is in Uzbekistan."]]},
  {t:"Город",l:[["А'нна на ста'нции. Али'шер в поликли'нике.","Anna stansiyada. Alisher poliklinikada.","Anna is at the station. Alisher is at the clinic."],["Ахма'д на заво'де. Ноди'ра на вы'ставке.","Ahmad zavodda. Nodira koʻrgazmada.","Ahmad is at the factory. Nodira is at the exhibition."]]},
- {t:"Университет",l:[["Ноди'ра на ле'кции. Она' студе'нтка.","Nodira maʼruzada. U talaba.","Nodira is at a lecture. She is a student."],["Ахма'д в общежи'тии. Он студе'нт.","Ahmad yotoqxonada. U talaba.","Ahmad is in the dormitory. He is a student."]]},
+ {t:"Университет",l:[["Ноди'ра на ле'кции. Она' студе'нтка.","Nodira maʼruzada. U talaba.","Nodira is at a lecture. She is a student."],["Брат в общежи'тии. Он студе'нт.","Aka yotoqxonada. U talaba.","The brother is in the dormitory. He is a student."]]},
  {t:"Дела и дом",l:[["Па'па на заво'де. Ма'ма в гости'нице.","Dada zavodda. Onam mehmonxonada.","Dad is at the factory. Mum is at the hotel."],["Ба'бушка до'ма. Али'шер в шко'ле.","Buvi uyda. Alisher maktabda.","Grandmother is at home. Alisher is at school."]]}
 ];
 LESSON.text={t:"Читаем: «Где они?»",

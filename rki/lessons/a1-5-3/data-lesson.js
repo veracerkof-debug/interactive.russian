@@ -47,7 +47,7 @@ LESSON.sit=[
  {
   "t": "В кафе",
   "l": [
-   ["Мы ждём официанта. Ержан спрашивает официанта.","Biz ofitsiantni kutyapmiz. Yerzhan ofitsiantdan soʻrayapti.","We are waiting for the waiter. Yerzhan asks the waiter."],
+   ["Мы ждём официанта. Ержан спрашивает официанта.","Biz ofitsiantni kutyapmiz. Yerjan ofitsiantdan soʻrayapti.","We are waiting for the waiter. Yerjan asks the waiter."],
    ["Хозяин видит Ахмада. Нодира ждёт Алишера.","Egasi Ahmadni koʻradi. Nodira Alisherni kutyapti.","The owner sees Ahmad. Nodira is waiting for Alisher."]
   ]
  },
@@ -112,8 +112,8 @@ LESSON.verbs=[
 LESSON.models=[
  {
   "ru": "Меня зовут Ахмад. Я студент. Я часто вижу друга Ержана. Я знаю продавца на рынке. Он хороший человек.",
-  "uz": "Mening ismim Ahmad. Men talabaman. Men doʻstim Yerzhanni tez-tez koʻraman. Men bozordagi sotuvchini taniyman. U yaxshi odam.",
-  "en": "My name is Ahmad. I am a student. I often see my friend Yerzhan. I know the seller at the market. He is a good person."
+  "uz": "Mening ismim Ahmad. Men talabaman. Men doʻstim Yerjanni tez-tez koʻraman. Men bozordagi sotuvchini taniyman. U yaxshi odam.",
+  "en": "My name is Ahmad. I am a student. I often see my friend Yerjan. I know the seller at the market. He is a good person."
  },
  {
   "ru": "Меня зовут Нодира. Сегодня я в кафе. Я жду друга. Я вижу официанта и хозяина. Они знают Ахмада.",

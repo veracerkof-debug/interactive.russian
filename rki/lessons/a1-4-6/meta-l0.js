@@ -117,7 +117,7 @@ LESSON.gn={
 // названия ситуаций словаря: индекс как в SITS
 LESSON.vocab.sitN=[["Kim haqida?","Nima haqida?","Nima qilmoq?"],["About whom?","About what?","Things to do"]];
 // заголовки диалогов, ситуаций и текста
-LESSON.dlgT=[["1-dialog. Bu film nima haqida?","Dialogue 1. What is this film about?"],["2-dialog. Sen men haqimda oʻylaysanmi?","Dialogue 2. Do you think about me?"],["3-dialog. Siz kim haqida gapiryapsiz?","Dialogue 3. Who are you talking about?"]];
+LESSON.dlgT=[["1-dialog. Bu film nima haqida?","Dialogue 1. What is this film about?"],["2-dialog. Sen men haqimda gapirasanmi?","Dialogue 2. Do you talk about me?"],["3-dialog. Siz kim haqida gapiryapsiz?","Dialogue 3. Who are you talking about?"]];
 LESSON.sitT=[["Odamlar haqida","About people"],["Joylar haqida","About places"],["Kitoblar va qoʻshiqlar","Books and songs"],["Men haqimda, sen haqingda","About me, about you"]];
 LESSON.textT=["Oʻqiymiz: «Мы много говорим»","We read: «Мы много говорим»"];
 LESSON.sample=["Namuna javob:","Sample answer:"];

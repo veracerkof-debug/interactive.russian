@@ -34,12 +34,13 @@ function bank(sh,pk){
  const mk=(o,r)=>{const s=sh(o);return {o:s,a:s.indexOf(r)}};
  const B={};
  const okV=(v,s)=>!v[1]||v[1].includes(s[0]);
- const pickSV=(ob)=>{for(let t=0;t<400;t++){const s=pk(SUBJ),v=pk(VB);if(!okV(v,s))continue;if(ob&&ob[2].includes(s[0]))continue;return {s,v}}return {s:SUBJ[0],v:VB[0]}};
+ const FAM=["папу","брата","маму","сестру","маму и папу","брата и сестру"];
+ const pickSV=(ob,pr)=>{for(let t=0;t<600;t++){const s=pk(SUBJ),v=pk(VB);if(!okV(v,s))continue;if(ob&&ob[2].includes(s[0]))continue;if(v[0]==="любить"&&ob&&!FAM.includes(ob[0]))continue;if(v[0]==="любить"&&pr&&!["я","ты","мы","вы","они"].includes(pr))continue;if(pr&&(pr==="он"||pr==="она")&&s[1]===pr)continue;return {s,v}}return {s:SUBJ[0],v:VB[1]}};
  const otherAcc=(r)=>pk(PN.filter(x=>x[1]!==r)).slice(1,2)[0];
  const ruleWhy=(nom,acc)=>Y(`${nom} → ${acc}.`,`${nom} → ${acc}.`,`${nom} → ${acc}.`);
  const instrAcc=I(CH+". Toʻgʻri shaklni tanlang.",CH+". Choose the correct form.",CH+". Выберите правильную форму.");
  // --- форма «кого?»: по скобке с местоимением «Кто?»
- B.fm=(p0)=>{const p=p0||pk(PN);const {s,v}=pickSV(null);
+ B.fm=(p0)=>{const p=p0||pk(PN);const {s,v}=pickSV(null,p[0]);
   const m=mk([p[1],p[0],otherAcc(p[1])],p[1]);
   return {t:"choice",q:[instrAcc,`${s[0]} ${VERB_TBL[v[0]][2]} ___. (${p[0]})`],o:m.o,a:m.a,ns:1,why:ruleWhy(p[0],p[1])}};
  // --- по скобке с именем: его, её или их
@@ -48,7 +49,7 @@ function bank(sh,pk){
   return {t:"choice",q:[instrAcc,`${s[0]} ${VERB_TBL[v[0]][2]} ___. (${NOM[ob[0]]})`],o:m.o,a:m.a,ns:1,
    why:ob[1]==="их"?Y("Два человека — «их».","Ikki kishi — «их».","Two people — «их».") : ob[1]==="его"?Y("Мужчина — «его».","Erkak — «его».","A man — «его».") : Y("Женщина — «её».","Ayol — «её».","A woman — «её».")}};
  // --- меня или мне?
- B.mn=(k0)=>{const k=k0===undefined?Math.floor(Math.random()*4):k0;let sent,right,nom,why,pn;
+ B.mn=(k0)=>{const k=k0===undefined?pk([0,1,2,3]):k0;let sent,right,nom,why,pn;
   if(k===0){pn=pk(PN.filter(x=>x[2]));const ph=pn[0]==="вы"?"Как ___ зовут?":"Как ___ зовут?";sent=`${ph} (${pn[0]})`;right=pn[1];nom=pn[0];why=Y(`Как ${pn[1]} зовут? — «Кого?»: зовут + ${pn[1]}.`,`Как ${pn[1]} зовут? — «Кого?»: зовут + ${pn[1]}.`,`Как ${pn[1]} зовут? — «Кого?»: зовут + ${pn[1]}.`)}
   else if(k===1){pn=pk(PN.filter(x=>x[2]));sent=`___ зовут Нодира. (${pn[0]})`;right=cap(pn[1]);nom=pn[0];why=Y(`${cap(pn[1])} зовут … — «Кого?».`,`${cap(pn[1])} зовут … — «Кого?».`,`${cap(pn[1])} зовут … — «Кого?».`)}
   else{const a=pk(AGE);const p=PN.find(x=>x[0]===a[1]);sent=`___ ${a[2]} ${a[3]}. (${a[0]})`;right=cap(p[2]);nom=a[0];pn=p;why=Y(`Возраст: ${cap(p[2])} ${a[2]} ${a[3]}. («Кого?» здесь не нужно.)`,`Yosh: ${cap(p[2])} ${a[2]} ${a[3]}. («Кого?» kerak emas.)`,`Age: ${cap(p[2])} ${a[2]} ${a[3]}. (We do not need «Кого?» here.)`)}
@@ -57,7 +58,7 @@ function bank(sh,pk){
   const m=mk(opts,k===0?pn[1]:(k===1?cap(pn[1]):right));
   return {t:"choice",q:[I(CH+". Toʻgʻri soʻzni tanlang.",CH+". Choose the correct word.",CH+". Выберите правильное слово."),sent],o:m.o,a:m.a,ns:1,why}};
  // --- Кто? или Кого?
- B.sb=(k0)=>{const k=k0===undefined?(Math.random()<0.5?0:1):k0;
+ B.sb=(k0)=>{const k=k0===undefined?pk([0,1]):k0;
   if(k===0){const p=pk(PN);const ob=pk(OBJ.filter(x=>!x[2].length||true));let vb;for(let t=0;t<200;t++){vb=pk(VB.filter(v=>!v[1]));if(vb)break}
    const m=mk([cap(p[0]),cap(p[1]),cap(otherAcc(p[1]))],cap(p[0]));const f=VERB_TBL[vb[0]][VI[p[0]]];
    return {t:"choice",q:[I(CH+". Soʻzni tanlang.",CH+". Choose the word.",CH+". Выберите слово."),`___ ${f} ${ob[0]}. (${p[0]})`],o:m.o,a:m.a,ns:1,
@@ -72,8 +73,8 @@ function bank(sh,pk){
   return {t:"choice",q:[I(CH+". Toʻgʻri shaklni tanlang.",CH+". Choose the correct form.",CH+". Выберите правильную форму."),`${cap(sp)} ___ ${obj}. (${vname})`],o:m.o,a:m.a,ns:1,
    why:Y(`${cap(sp)} → ${right}.`,`${cap(sp)} → ${right}.`,`${cap(sp)} → ${right}.`)}};
  // --- вписать местоимение «Кого?»
- B.tw=(ob0)=>{const useP=!ob0&&Math.random()<0.4;
-  if(useP){const p=pk(PN);const {s,v}=pickSV(null);return {t:"type",q:[I(VS+". Olmoshni «Кого?» shaklida yozing.",VS+". Write the pronoun in the «Кого?» form.",VS+". Впишите местоимение в форме «Кого?»."),`${s[0]} ${VERB_TBL[v[0]][2]} … (${p[0]})`],a:[p[1]],ns:1,why:ruleWhy(p[0],p[1])}}
+ B.tw=(ob0)=>{const useP=!ob0&&pk([0,0,1,1,1])===0;
+  if(useP){const p=pk(PN);const {s,v}=pickSV(null,p[0]);return {t:"type",q:[I(VS+". Olmoshni «Кого?» shaklida yozing.",VS+". Write the pronoun in the «Кого?» form.",VS+". Впишите местоимение в форме «Кого?»."),`${s[0]} ${VERB_TBL[v[0]][2]} … (${p[0]})`],a:[p[1]],ns:1,why:ruleWhy(p[0],p[1])}}
   const ob=ob0||pk(OBJ);const {s,v}=pickSV(ob);
   return {t:"type",q:[I(VS+". Olmoshni «Кого?» shaklida yozing.",VS+". Write the pronoun in the «Кого?» form.",VS+". Впишите местоимение в форме «Кого?»."),`${s[0]} ${VERB_TBL[v[0]][2]} … (${NOM[ob[0]]})`],a:[ob[1]],ns:1,why:ruleWhy(NOM[ob[0]],ob[1])}};
  // --- замени словом (имя → местоимение)

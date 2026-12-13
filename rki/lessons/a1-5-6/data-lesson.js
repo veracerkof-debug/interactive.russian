@@ -1,7 +1,7 @@
 // Данные урока A1-5.6 (итог модуля A1-5): диалоги, ситуации, текст, формула «рубль / рубля / рублей», глаголы, образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения: знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
 // Граница знаний: слова A1-0 … A1-5.3 и слова этого урока. Числа 1–100 — A1-3.5; формула «1 / 2–4 / 5+» там же («год / года / лет»).
-// Герои (канон docs/rki-geroi): Ахмад 22 (Самарканд, студент), Нодира 21 (Самарканд, студентка). Цены в рублях — только в сцене «в России» без героев (безымянные покупатели): в Узбекистане деньги — сум.
+// Герои (канон docs/rki-geroi): Ахмад 22 (Самарканд, студент), Нодира 21 (Самарканд, студентка). Цены в рублях — только в сцене «в России» без героев (безымянные покупатели): в Узбекистане деньги — сум; на базаре в Самарканде (диалог 1, текст) цен нет, платят продавцу, кассы нет.
 // Колорит: «Marhamat!» / «Rahmat!» (бытовые слова узбекского, база uzbek.md [Б]); хлеб (non) не бросают и не кладут вверх дном (uzbek.md [А]).
 LESSON.dlg=[
  {
@@ -10,10 +10,10 @@ LESSON.dlg=[
    ["— ","Здравствуйте! Что вы хотите?","Assalomu alaykum! Nima xohlaysiz?","Hello! What do you want?"],
    ["— ","Здравствуйте! Я хочу хлеб, пожалуйста.","Assalomu alaykum! Men non xohlayman, iltimos.","Hello! I want bread, please."],
    ["— ","Пожалуйста! Вот хлеб.","Marhamat! Mana non.","Here you are! Here is the bread."],
-   ["— ","Ахмад, это дорого?","Ahmad, bu qimmatmi?","Ahmad, is it expensive?"],
+   ["— ","Это дорого?","Bu qimmatmi?","Is it expensive?"],
    ["— ","Нет, это не дорого. Это дёшево!","Yoʻq, bu qimmat emas. Bu arzon!","No, it is not expensive. It is cheap!"],
-   ["— ","Где касса? Я плачу.","Kassa qayerda? Men toʻlayman.","Where is the cash desk? I am paying."],
-   ["— ","Вот касса. Спасибо!","Mana kassa. Rahmat!","Here is the cash desk. Thank you!"]
+   ["— ","Я плачу. Вот деньги.","Men toʻlayman. Mana pul.","I pay. Here is the money."],
+   ["— ","Спасибо! До свидания!","Rahmat! Xayr!","Thank you! Goodbye!"]
   ]
  },
  {
@@ -50,7 +50,7 @@ LESSON.sit=[
   "t": "Дорого или дёшево?",
   "l": [
    ["Сыр — сто рублей. Это дорого. Пакет — три рубля. Это дёшево.","Pishloq — 100 rubl. Bu qimmat. Paket — 3 rubl. Bu arzon.","Cheese — 100 roubles. It is expensive. A bag — 3 roubles. It is cheap."],
-   ["Это не дорого. Это дёшево! Это не дёшево. Это дорого!","Bu qimmat emas. Bu arzon! Bu arzon emas. Bu qimmat!","It is not expensive. It is cheap! It is not cheap. It is expensive!"]
+   ["Цветы — сто рублей. Это не дёшево! Это дорого. Хлеб — двадцать рублей. Это не дорого. Это дёшево.","Gullar — 100 rubl. Bu arzon emas! Bu qimmat. Non — 20 rubl. Bu qimmat emas. Bu arzon.","The flowers — 100 roubles. It is not cheap! It is expensive. The bread — 20 roubles. It is not expensive. It is cheap."]
   ]
  },
  {
@@ -72,24 +72,21 @@ LESSON.text={
  "t": "Читаем: «Ахмад на базаре»",
  "s": [
   "Меня зовут Ахмад. Сегодня я на базаре в Самарканде.",
-  "Здесь Нодира. Я вижу продавца и Нодиру.",
-  "Продавец знает Нодиру. Он спрашивает: «Что вы хотите?»",
-  "Я покупаю хлеб. Это не дорого. Это дёшево.",
-  "Нодира платит. Я говорю: «Спасибо!»"
+  "Я вижу продавца. Он спрашивает: «Что вы хотите?»",
+  "Я покупаю хлеб. Это дёшево.",
+  "Я плачу. Продавец говорит: «Спасибо!»"
  ],
  "u": [
   "Mening ismim Ahmad. Bugun men Samarqanddagi bozordaman.",
-  "Bu yerda Nodira bor. Men sotuvchini va Nodirani koʻryapman.",
-  "Sotuvchi Nodirani taniydi. U soʻraydi: «Nima xohlaysiz?»",
-  "Men non sotib olaman. Bu qimmat emas. Bu arzon.",
-  "Nodira toʻlaydi. Men aytaman: «Rahmat!»"
+  "Men sotuvchini koʻryapman. U soʻraydi: «Nima xohlaysiz?»",
+  "Men non sotib olaman. Bu arzon.",
+  "Men toʻlayman. Sotuvchi aytadi: «Rahmat!»"
  ],
  "e": [
   "My name is Ahmad. Today I am at the market in Samarkand.",
-  "Nodira is here. I see the seller and Nodira.",
-  "The seller knows Nodira. He asks: «What do you want?»",
-  "I buy bread. It is not expensive. It is cheap.",
-  "Nodira pays. I say: «Thank you!»"
+  "I see the seller. He asks: «What do you want?»",
+  "I buy bread. It is cheap.",
+  "I pay. The seller says: «Thank you!»"
  ]
 };
 // глаголы: [инфинитив, [я, ты, он, мы, вы, они]]
@@ -103,9 +100,9 @@ LESSON.verbs=[
 ];
 LESSON.models=[
  {
-  "ru": "Меня зовут Ахмад. Я студент. Я на базаре. Я покупаю хлеб. Это не дорого. Я плачу.",
-  "uz": "Mening ismim Ahmad. Men talabaman. Men bozordaman. Men non sotib olaman. Bu qimmat emas. Men toʻlayman.",
-  "en": "My name is Ahmad. I am a student. I am at the market. I buy bread. It is not expensive. I pay."
+  "ru": "Меня зовут Ахмад. Я студент. Я на базаре. Я покупаю хлеб. Это дёшево. Я плачу.",
+  "uz": "Mening ismim Ahmad. Men talabaman. Men bozordaman. Men non sotib olaman. Bu arzon. Men toʻlayman.",
+  "en": "My name is Ahmad. I am a student. I am at the market. I buy bread. It is cheap. I pay."
  },
  {
   "ru": "Меня зовут Нодира. Я в магазине. Я вижу кассу и кассира. Я покупаю чай. Я плачу. Вот чек и сдача.",

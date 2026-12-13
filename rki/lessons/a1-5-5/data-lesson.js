@@ -21,15 +21,15 @@ LESSON.dlg=[
    ["— ","Здравствуйте! Что вы хотите?","Assalomu alaykum! Nima xohlaysiz?","Hello! What do you want?"],
    ["— ","Здравствуйте! Я хочу хлеб.","Assalomu alaykum! Men non xohlayman.","Hello! I want bread."],
    ["— ","Какой хлеб вы хотите? Вот белый хлеб, вот чёрный хлеб.","Qanday non xohlaysiz? Mana oq non, mana qora non.","Which bread do you want? Here is white bread, here is black bread."],
-   ["— ","Я хочу белый хлеб и вкусный пирог, пожалуйста.","Men oq non va mazali pirog xohlayman, iltimos.","I want white bread and a tasty pie, please."],
-   ["— ","Пожалуйста! Вы любите вкусный пирог?","Marhamat! Siz mazali pirogni yaxshi koʻrasizmi?","Here you are! Do you like tasty pie?"],
-   ["— ","Да, я люблю вкусный пирог. Спасибо!","Ha, men mazali pirogni yaxshi koʻraman. Rahmat!","Yes, I like tasty pie. Thank you!"]
+   ["— ","Я хочу белый хлеб, пожалуйста.","Men oq non xohlayman, iltimos.","I want white bread, please."],
+   ["— ","Пожалуйста! Вот белый хлеб. А вот вкусный пирог. Вы хотите?","Marhamat! Mana oq non. Mana esa mazali pirog. Xohlaysizmi?","Here you are! Here is white bread. And here is a tasty pie. Do you want it?"],
+   ["— ","Да, я хочу вкусный пирог. Спасибо!","Ha, men mazali pirog xohlayman. Rahmat!","Yes, I want a tasty pie. Thank you!"]
   ]
  },
  {
   "t": "Диалог 3. В парке",
   "l": [
-   ["— ","Мама, я вижу собаку!","Oyi, men itni koʻryapman!","Mum, I see a dog!"],
+   ["— ","Мама, я вижу собаку!","Onam, men itni koʻryapman!","Mum, I see a dog!"],
    ["— ","Какую собаку ты видишь?","Qanday itni koʻryapsan?","Which dog do you see?"],
    ["— ","Большую белую собаку. Она красивая!","Katta oq itni. U chiroyli!","A big white dog. It is beautiful!"],
    ["— ","Да, красивая собака. А я вижу маленького мальчика.","Ha, chiroyli it. Men esa kichkina bolani koʻryapman.","Yes, a beautiful dog. And I see a little boy."],
@@ -42,7 +42,7 @@ LESSON.sit=[
  {
   "t": "Какую? Какой? Какое?",
   "l": [
-   ["Я вижу красивую девушку. Я вижу новый дом.","Men chiroyli qizni koʻraman. Men yangi uyni koʻraman.","I see a beautiful girl. I see a new house."],
+   ["Я вижу высокую девушку. Я вижу новый дом.","Men boʻyi baland qizni koʻraman. Men yangi uyni koʻraman.","I see a tall girl. I see a new house."],
    ["Я хочу красное платье. Я хочу синюю куртку.","Men qizil koʻylak xohlayman. Men koʻk kurtka xohlayman.","I want a red dress. I want a blue jacket."]
   ]
  },
@@ -100,13 +100,13 @@ LESSON.text={
  ]
 };
 // ж.р. (она): [Какая? + слово, Какую? + слово, uz, en]  (-ая → -ую, -а → -у)
-LESSON.fList=[["красивая девушка","красивую девушку","chiroyli qiz","a beautiful girl"],["новая куртка","новую куртку","yangi kurtka","a new jacket"],["красная сумка","красную сумку","qizil sumka","a red bag"],["синяя шапка","синюю шапку","koʻk qalpoq","a blue hat"],["большая собака","большую собаку","katta it","a big dog"],["вкусная пицца","вкусную пиццу","mazali pitssa","a tasty pizza"],["умная женщина","умную женщину","aqlli ayol","a clever woman"],["любимая песня","любимую песню","sevimli qoʻshiq","a favourite song"]];
+LESSON.fList=[["высокая девушка","высокую девушку","boʻyi baland qiz","a tall girl"],["новая куртка","новую куртку","yangi kurtka","a new jacket"],["красная сумка","красную сумку","qizil sumka","a red bag"],["синяя шапка","синюю шапку","koʻk qalpoq","a blue hat"],["большая собака","большую собаку","katta it","a big dog"],["вкусная пицца","вкусную пиццу","mazali pitssa","a tasty pizza"],["добрая женщина","добрую женщину","mehribon ayol","a kind woman"],["любимая песня","любимую песню","sevimli qoʻshiq","a favourite song"]];
 // м.р. и ср.р., неживое: [фраза (без изменений), uz, en]
 LESSON.mList=[["новый дом","yangi uy","a new house"],["большой город","katta shahar","a big city"],["красный шарф","qizil sharf","a red scarf"],["вкусный пирог","mazali pirog","a tasty pie"],["красное платье","qizil koʻylak","a red dress"],["большое окно","katta deraza","a big window"],["любимое кафе","sevimli kafe","a favourite café"]];
 // м.р., живое: [Какой? + слово, Какого? + слово, uz, en]  (-ый → -ого, + окончание слова)
 LESSON.aList=[["новый брат","нового брата","yangi aka (uka)","a new brother"],["старый друг","старого друга","eski doʻst","an old friend"],["умный студент","умного студента","aqlli talaba","a clever student"],["добрый врач","доброго врача","mehribon shifokor","a kind doctor"],["молодой продавец","молодого продавца","yosh sotuvchi","a young seller"],["хороший учитель","хорошего учителя","yaxshi oʻqituvchi","a good teacher"],["высокий сосед","высокого соседа","baland boʻyli qoʻshni","a tall neighbour"]];
 // окончания: [Какой? / Какая?, Какую? / Какого?, пример]
-LESSON.endRows=[["-ая","-ую","красивая → красивую"],["-яя","-юю","синяя → синюю"],["-ый","-ого","новый → нового"],["-ой","-ого","большой → большого"],["-кий","-кого","маленький → маленького"],["-ший","-шего","хороший → хорошего"]];
+LESSON.endRows=[["-ая","-ую","красивая → красивую"],["-яя","-юю","синяя → синюю"],["-ый","-ого","новый → нового"],["-ой","-ого","большой → большого"],["-кий, -хий","-кого, -хого","маленький → маленького, тихий → тихого"],["-ший","-шего","хороший → хорошего"]];
 // глаголы: [инфинитив, [я, ты, он, мы, вы, они]]
 LESSON.verbs=[
  ["хотеть",["хочу","хочешь","хочет","хотим","хотите","хотят"]],

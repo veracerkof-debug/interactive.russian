@@ -9,11 +9,11 @@ LESSON.vocab.words=[
  // 0 Кого? Местоимения
  ["меня'","meni","me",0,0],
  ["тебя'","seni (sen)","you (ты)",0,0],
- ["его'","uni (erkak)","him (= his)",0,0],
- ["её","uni (ayol)","her (= her)",0,0],
+ ["его'","uni (erkak)","him, his",0,0],
+ ["её","uni (ayol)","her",0,0],
  ["нас","bizni","us",0,0],
  ["вас","sizni, sizlarni","you (вы), you all",0,0],
- ["их","ularni","them (= their)",0,0],
+ ["их","ularni","them, their",0,0],
  // 1 Что делать?
  ["встреча'ть","kutib olmoq","to meet, to welcome",0,1],
  ["приглаша'ть","taklif qilmoq","to invite",0,1],

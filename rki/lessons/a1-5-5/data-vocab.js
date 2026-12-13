@@ -13,7 +13,7 @@ LESSON.vocab.words=[
  ["си'ний","koʻk","blue",0,1],
  ["жёлтый","sariq","yellow",0,1],
  ["вку'сный","mazali","tasty, delicious",0,1],
- ["молодо'й","yosh","young",0,1],
+ ["молодо'й","yosh (yosh yigit, yosh qiz)","young",0,1],
  ["у'мный","aqlli","clever, smart",0,1],
  ["до'брый","mehribon","kind",0,1],
  ["весёлый","quvnoq","cheerful, merry",0,1],

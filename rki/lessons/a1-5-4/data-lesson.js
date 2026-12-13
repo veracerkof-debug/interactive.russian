@@ -25,9 +25,9 @@ LESSON.dlg=[
   "t": "Диалог 3. Дома у Нодиры",
   "l": [
    ["— ","Привет, Алишер! Где Нодира? Ты её видишь?","Salom, Alisher! Nodira qayerda? Sen uni koʻryapsanmi?","Hi, Alisher! Where is Nodira? Can you see her?"],
-   ["— ","Здравствуйте, Ахмад aka! Да, вот она. Она вас ждёт.","Assalomu alaykum, Ahmad aka! Ha, mana u. U sizni kutyapti.","Hello, Ahmad aka! Yes, here she is. She is waiting for you."],
-   ["— ","А мама и папа? Ты их видишь?","Onang va otang-chi? Sen ularni koʻryapsanmi?","And mum and dad? Can you see them?"],
-   ["— ","Да, вот они! Они нас тоже ждут. Marhamat! Чай!","Ha, mana ular! Ular bizni ham kutyapti. Marhamat! Choy!","Yes, here they are! They are waiting for us too. Marhamat! Tea!"]
+   ["— ","Здравствуйте, Ахмад! Да, вот она. Она вас ждёт.","Assalomu alaykum, Ahmad aka! Ha, mana u. U sizni kutyapti.","Hello, Ahmad aka! Yes, here she is. She is waiting for you."],
+   ["— ","А мама и папа? Я их не вижу.","Onang va otang-chi? Men ularni koʻrmayapman.","And mum and dad? I do not see them."],
+   ["— ","Вот они! Они нас тоже ждут. Пожалуйста! Чай!","Mana ular! Ular bizni ham kutyapti. Marhamat! Choy!","Here they are! They are waiting for us too. Marhamat! Tea!"]
   ]
  }
 ];
@@ -67,21 +67,21 @@ LESSON.text={
   "Меня зовут Нодира. Алишер — мой брат.",
   "Я его люблю. Он меня тоже любит.",
   "Мама и папа любят нас. Мы любим их.",
-  "Сегодня мы дома. Мы ждём друга Ахмада.",
+  "Сегодня мы дома. Мы ждём Ахмада. Он мой друг.",
   "Вот он! Мы его видим."
  ],
  "u": [
   "Mening ismim Nodira. Alisher mening ukam.",
   "Men uni yaxshi koʻraman. U ham meni yaxshi koʻradi.",
   "Onam va dadam bizni yaxshi koʻradi. Biz ularni yaxshi koʻramiz.",
-  "Bugun biz uydamiz. Biz doʻstimiz Ahmadni kutyapmiz.",
+  "Bugun biz uydamiz. Biz Ahmadni kutyapmiz. U mening doʻstim.",
   "Mana u! Biz uni koʻryapmiz."
  ],
  "e": [
   "My name is Nodira. Alisher is my brother.",
   "I love him. He loves me too.",
   "Mum and dad love us. We love them.",
-  "Today we are at home. We are waiting for our friend Ahmad.",
+  "Today we are at home. We are waiting for Ahmad. He is my friend.",
   "Here he is! We see him."
  ]
 };

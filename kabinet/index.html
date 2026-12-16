@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natija — демо</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#2a2622;--mut:#6f675e;--sep:#e6dfd3;--acc:#b5532a;--acc2:#2f6f62;--tint:#f3ece0;--g5:#2f8f5b;--g4:#7aa83a;--g3:#d9a32b;--g2:#c8453a;--r:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1a18;--card:#26231f;--ink:#efe9df;--mut:#a79e91;--sep:#3a352f;--tint:#2f2a24;--acc:#e08a5a;--acc2:#6bb3a2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;margin:0 0 8px;font-weight:700}
+h2{font-size:22px}h3{font-size:17px}
+.demo{background:#fff3cd;color:#5c4a00;font-size:13px;padding:6px 12px;text-align:center}
+@media(prefers-color-scheme:dark){.demo{background:#4a3d10;color:#ffe9a0}}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--sep);background:var(--card);position:sticky;top:0;z-index:5}
+.logo{font-family:"Old Standard TT",Georgia,serif;font-weight:700;font-size:20px;margin-right:auto}
+.logo small{display:block;font:11px system-ui;color:var(--mut);font-weight:400;letter-spacing:.03em}
+.seg{display:flex;border:1px solid var(--sep);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+select{font:inherit;font-size:13px;padding:7px;border-radius:10px;border:1px solid var(--sep);background:var(--card);color:var(--ink)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;padding:0 10px;border-bottom:1px solid var(--sep);background:var(--card)}
+nav.tabs button{border:0;border-bottom:3px solid transparent;background:transparent;color:var(--mut);padding:11px 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 90px}
+.card{background:var(--card);border:1px solid var(--sep);border-radius:var(--r);padding:14px;margin-bottom:14px}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.kpi{background:var(--tint);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:26px;font-family:"Old Standard TT",Georgia,serif}
+.kpi span{color:var(--mut);font-size:13px}
+.up{color:var(--g5)}.dn{color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--sep);text-align:left}
+th{font-weight:600;color:var(--mut);font-size:12px;position:sticky;top:0;background:var(--card)}
+.scroll{overflow:auto;max-height:70vh}
+.gr{display:inline-block;min-width:26px;text-align:center;border-radius:7px;padding:2px 6px;color:#fff;font-weight:700;cursor:pointer;user-select:none}
+.gr.g5{background:var(--g5)}.gr.g4{background:var(--g4)}.gr.g3{background:var(--g3)}.gr.g2{background:var(--g2)}.gr.gn{background:var(--mut)}.gr.g0{background:transparent;color:var(--mut);border:1px dashed var(--sep)}
+.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.btn.sec{background:transparent;color:var(--acc)}
+.btn:hover{opacity:.9}
+.chip{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;background:var(--tint);color:var(--mut)}
+.chip.w{background:#f8d9d3;color:#8a2b20}.chip.ok{background:#d6ecdf;color:#1f6b40}
+.bar{height:8px;border-radius:5px;background:var(--sep);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc2)}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--sep);border-radius:12px;margin-bottom:8px;cursor:pointer}
+label.opt:has(input:checked){border-color:var(--acc);background:var(--tint)}
+.mut{color:var(--mut)}.small{font-size:13px}
+.tg{background:#e8f3fc;color:#14354f;border-radius:14px;padding:10px 12px;max-width:340px;box-shadow:0 1px 3px #0002;font-size:14px}
+@media(prefers-color-scheme:dark){.tg{background:#223b4f;color:#e8f3fc}}
+.sp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.right{margin-left:auto}
+a{color:var(--acc)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90vw}
+input[type=text],input[type=date],input[type=number]{font:inherit;padding:7px 9px;border:1px solid var(--sep);border-radius:9px;background:var(--card);color:var(--ink);max-width:100%}
+.guide{position:fixed;right:12px;bottom:12px;z-index:10;background:var(--card);border:1px solid var(--sep);border-radius:14px;padding:10px 12px;max-width:290px;font-size:13px;box-shadow:0 4px 14px #0003}
+.guide b{color:var(--acc)}
+.hide{display:none!important}
+@media(max-width:900px){.guide{position:static;max-width:none;margin:0 14px 70px}}
+</style>
+</head>
+<body>
+<div class="demo">Демонстрационные данные: все имена, оценки и школа вымышлены. «Сегодня» — пятница 18.12.2026 (конец II четверти).</div>
+<header>
+  <div class="logo">Natija<small>Istiqbol Natija · учебный слой к Kundalik</small></div>
+  <div class="seg" id="roles" role="group" aria-label="Роль"></div>
+  <select id="scale" aria-label="Масштаб"></select>
+  <button class="btn sec" id="reset">Начать заново</button>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="view"></main>
+<div class="guide" id="guide"></div>
+<script src="uchebnik.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

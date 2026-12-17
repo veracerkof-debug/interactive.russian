@@ -67,7 +67,12 @@ const clBody=b=>clItems(clEmph(clBody0(b)));
 // пункты «1) … 2) …» с новой строки — нумерованный список с номером в отдельной колонке (навигация внутри упражнения, 17.12.2026);
 // подпись блока перед первым пунктом («Задания:», «Слова:») остаётся над списком; «Задания:»/«Вопросы:» — список заданий, а не материала
 function clItems(h){
- h=String(h||'');const L=h.split('<br>'),RX=/^\s*(<b class="cllab">([^<]*)<\/b>\s*)?(\d{1,2})\)\s+([\s\S]*)$/;
+ h=String(h||'');const RX=/^\s*(<b class="cllab">([^<]*)<\/b>\s*)?(\d{1,2})\)\s+([\s\S]*)$/;
+ // «Опора: 1) … 2) … 3) …» в одной строке — разнести пункты по строкам, если номера идут подряд
+ const L=[];h.split('<br>').forEach(x=>{const m=x.match(RX);if(!m){L.push(x);return}
+  let k=+m[3],cur=x;for(;;){const i=cur.search(new RegExp('[;,.]?\\s'+(k+1)+'\\)\\s'));if(i<0)break;
+   const cut=cur.slice(i).replace(/^[;,.]?\s/,'');L.push(cur.slice(0,i)+(cur[i]==='.'?'.':''));cur=cut;k++}
+  L.push(cur)});
  if(!L.some(x=>RX.test(x)))return h;
  let out='',open=false,prev=0,txt=[];
  const flush=()=>{if(txt.length){out+=`<p>${txt.join('<br>')}</p>`;txt=[]}},close=()=>{if(open){out+='</ol>';open=false}};

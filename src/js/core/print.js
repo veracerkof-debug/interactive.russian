@@ -52,7 +52,7 @@ function prClassic(ch){
  ch.classic.forEach(e=>{
   if(e.l!==cur){cur=e.l;h+=`<h4 class="prh4">${clLabel(ch,cur)}${cur<ch.lnames.length-1?'. '+ch.lnames[cur]:''}</h4>`}
   h+=`<div class="prex"><div class="prexh"><b>Упражнение ${e.n}</b><span class="prst" title="Сложность">${prStars(e.st)}</span>${e.os?`<span class="pros">особое · ${e.os}</span>`:''}</div>
-  <p class="prtask">${prPlain(e.task)}</p>${e.obr?`<p class="probr"><b>Образец.</b> ${prPlain(e.obr)}</p>`:''}<p class="cbody prbody">${clBody(e.body)}</p></div>`;
+  <p class="prtask">${prPlain(e.task)}</p>${e.obr?`<p class="probr"><b>Образец.</b> ${prPlain(e.obr)}</p>`:''}<div class="cbody prbody">${clBody(e.body)}</div></div>`;
   if(PRC.teacher&&e.key)keys+=`<div class="prkey"><b>${e.n}.</b> ${e.key}</div>`;
  });
  return {html:`<section class="prsec">${h}</section>`,keys};

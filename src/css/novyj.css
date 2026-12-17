@@ -265,3 +265,30 @@ h2{font-size:30px}
 .bklex>.top b{font-family:var(--serif)}
 .nvchs .cur{background:var(--fill2,var(--fill));box-shadow:inset 0 0 0 1.5px var(--tint)}
 .nvchs .cn{color:var(--tint-text)}
+/* навигация упражнений (17.12.2026): уровень над списком тем, «где я» в подтеме, номера подтемы, соседние подтемы;
+   внутри упражнения — задание, образец, материал, пункты с номером в своей колонке; крупные цели для пальца и для показа через Deixis */
+.cllvs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 16px}
+.cllv{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:52px;padding:8px 10px;border:1px solid var(--sep);border-radius:12px;background:var(--cell);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.cllv b{font-size:15px}.cllv small{font-size:12px;color:var(--l2)}
+.cllv[aria-current]{border-color:var(--tint);background:color-mix(in srgb,var(--tint) 12%,var(--cell));cursor:default}
+.cllv[aria-current] b{color:var(--tint-text)}
+.clgpos{font-size:13px;color:var(--l2);font-weight:600}
+.clgnums{margin:4px 0 2px}
+.clpns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 4px}
+.clpn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:56px;padding:8px 12px;border-radius:14px;white-space:normal;align-self:stretch}
+.clpn.nx{align-items:flex-end;text-align:right;grid-column:2}
+.clpn small{font-size:12px;color:var(--l2)}.clpn span{font-weight:700}
+.clex .clh{flex-wrap:wrap;row-gap:4px}
+.clex .cln{font-size:18px;font-weight:800}
+.clpos{font-size:13px;color:var(--l2);font-weight:600}
+.clwhere{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tint-text)}
+.clex .task{font-size:18px;line-height:1.45;margin:0}
+.clex .clobr summary{font-weight:600}
+.clex .cbody p{margin:0 0 6px}.clex .cbody p:last-child{margin-bottom:0}
+.clitems{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:6px}
+.clitems li{display:grid;grid-template-columns:2.2em 1fr;align-items:baseline;gap:4px}
+.clitems .cin{font-weight:800;color:var(--tint-text);font-variant-numeric:tabular-nums}
+.clitems.cltasks{border-top:1px dashed var(--sep);padding-top:6px}
+.cbody .cllab{margin-top:10px}
+.tkey .clitems .cin{color:var(--T)}
+@media(max-width:520px){.cllv{padding:8px}.cllv small{font-size:11px}.clex .task{font-size:17px}}

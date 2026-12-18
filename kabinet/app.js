@@ -1,6 +1,7 @@
 // «Natija» — кликабельное демо (без сервера). Все данные вымышлены и порождаются из seed: одни и те же при каждом открытии.
 // Содержание ДЗ и плана берётся из настоящих глав учебника (uchebnik.js, tools/kabinet_uchebnik.py).
 (()=>{
+const NT=window.Natija,CALC=NT.calc,SET=NT.defaultSettings(); // ядро: kabinet/core/natija-core.js (расчёты, настройки, CSV, хранилище)
 const TODAY='2026-12-18';
 const hs=s=>{s=String(s);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const rng=seed=>{let a=hs(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
@@ -13,7 +14,7 @@ const MON=['янв','фев','мар','апр','мая','июн','июл','ав�
 const fd=s=>{const d=D(s);return d.getUTCDate()+' '+MON[d.getUTCMonth()]};
 const fds=s=>s.slice(8,10)+'.'+s.slice(5,7);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const f1=v=>v==null||isNaN(v)?'—':(Math.round(v*10)/10).toFixed(1).replace('.',',');
+const f1=CALC.f1;
 const BREAKS=[['2026-10-26','2026-11-01'],['2026-12-28','2027-01-10'],['2027-03-15','2027-03-21']];
 const HOLI=new Set(['2026-10-01','2026-12-08','2026-12-31','2027-03-08','2027-03-21','2027-03-22']);
 const isHol=s=>HOLI.has(s)||BREAKS.some(([a,b])=>s>=a&&s<=b);
@@ -98,17 +99,19 @@ function students(g){const k='st'+g.id+g.size;return wCache[k]||(wCache[k]=Array
 function gradesRow(st,g,subj){const k='gr'+st.id+subj+g.size;return gcache[k]||(gcache[k]=worksOf(g,subj).map(w=>gradeFor(st,w,subj)))}
 const S0={role:'dir',scale:'bs',tab:{dir:'svod',tea:'jour',stu:'today',par:'child'},vis:{mode:'own',pseudo:false,journal:false},ed:{},addW:{},hw:{},done:{},grp:'g0',subj:'rus',stu:'g0s1',kid:'g0s0',qtr:2,hours:3,att:'g0',dirSubj:'rus',guide:true,kg:'g0',kq:2};
 let S=JSON.parse(JSON.stringify(S0));
-try{const x=JSON.parse(localStorage.getItem('natija-demo-v1')||'null');if(x&&x.v===1)S=Object.assign(S,x.s)}catch(e){}
-const save=()=>{try{localStorage.setItem('natija-demo-v1',JSON.stringify({v:1,s:S}))}catch(e){}};
+const STORE=NT.adapters.localStorage('natija-demo-v1'); // тот же ключ и формат {v:1,s}, что и раньше
+{const x=STORE.load();if(x)S=Object.assign(S,x)}
+const save=()=>STORE.save(S);
 let GR=groupsFor(S.scale);
 const gById=id=>GR.find(g=>g.id===id)||GR[0];
 function stG(id){const m=/^g(\d+)s(\d+)$/.exec(id);const g=gById('g'+m[1]);return {g,st:student(+m[1],+m[2])}}
 // итоговые оценки с учётом правок учителя
 function cell(st,g,subj,wi){const w=worksOf(g,subj)[wi];const k=subj+'|'+g.id+'|'+st.id+'|'+w.id;return k in S.ed?S.ed[k]:gradesRow(st,g,subj)[wi]}
+function items(st,g,subj,filter){const w=worksOf(g,subj),o=[];w.forEach((x,i)=>{if(filter&&!filter(x))return;const v=cell(st,g,subj,i);if(typeof v==='number')o.push({value:v,type:x.type})});return o}
 function nums(st,g,subj,filter){const w=worksOf(g,subj),o=[];w.forEach((x,i)=>{if(filter&&!filter(x))return;const v=cell(st,g,subj,i);if(typeof v==='number')o.push(v)});return o}
-const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
-const avg=(st,g,subj,q)=>mean(nums(st,g,subj,q?x=>x.q===q:null));
-const fin=v=>v==null?null:Math.max(2,Math.round(v+0.0001));
+const mean=CALC.mean;
+const avg=(st,g,subj,q)=>CALC.weightedMean(items(st,g,subj,q?x=>x.q===q:null),SET.weights);
+const fin=v=>CALC.finalGrade(v,SET.scale);
 function hwPct(st,g){const hw=hwList(g).filter(h=>h.due<=TODAY);if(!hw.length)return st.eff;return hw.filter(h=>hwDone(h,st)).length/hw.length}
 function hwDone(h,st){const k=h.id+'|'+st.id;if(k in S.done)return S.done[k];if(h.fresh)return false;
  const p=h.due>TODAY?.12:h.due===TODAY?st.eff*.7:st.eff;return rng(k)()<p}
@@ -128,23 +131,21 @@ function hwList(g){const k='hw'+g.id;let base=wCache[k];
 const lastN=(st,g,n)=>{const ds=slotsOf(g).filter(d=>d<=TODAY).slice(-n);return ds.filter(d=>absent(st,d)).length};
 function weakTopic(st,g){const m={};worksOf(g,'rus').forEach((w,i)=>{if(w.q!==2||!w.ch)return;const v=cell(st,g,'rus',i);if(typeof v==='number')(m[w.ch]=m[w.ch]||[]).push(v)});
  let best=null,bv=9;for(const c in m){const a=mean(m[c]);if(m[c].length>=2&&a<bv){bv=a;best=c}}return best&&bv<3.6?best:null}
-function attention(g,subj){return students(g).map(st=>{const a1=avg(st,g,subj,1),a2=avg(st,g,subj,2),d=a1!=null&&a2!=null?a2-a1:0,miss=lastN(st,g,8),hw=hwPct(st,g);
-  const score=Math.max(0,-d)*2+miss*.4+(hw<.5?1.2:0)+(a2!=null&&a2<3?1:0);
-  const why=[];if(d<=-.5)why.push('балл '+f1(d)+' за четверть');if(miss>=3)why.push('пропущено '+miss+' из последних 8 занятий');if(hw<.5)why.push('ДЗ сдано '+Math.round(hw*100)+'%');
-  const wt=weakTopic(st,g);if(wt&&subj==='rus')why.push('просадка по теме «'+chT(wt)+'»');
-  return {st,g,score,d,why,a2}}).filter(x=>x.why.length&&x.score>=2.3).sort((x,y)=>y.score-x.score)}
+function attention(g,subj){const sts=students(g);
+  const ent=sts.map(st=>{const a1=avg(st,g,subj,1),a2=avg(st,g,subj,2),wt=weakTopic(st,g);return {st,g,a1,a2,miss:lastN(st,g,8),hw:hwPct(st,g),topic:wt&&subj==='rus'?chT(wt):null}});
+  return CALC.attention(ent,SET).map(x=>({st:x.st,g:x.g,score:x.score,d:x.d,why:x.why,a2:x.a2}))}
 // ── рейтинги
-function scoreList(subj){const o=[];GR.forEach(g=>students(g).forEach(st=>{const a=avg(st,g,subj,2);if(a!=null)o.push({st,g,a,e:hwPct(st,g)*.7+attPct(st,g)*.3})}));return o}
-function rankAt(list,sid,key,desc=true){const s=[...list].sort((x,y)=>desc?y[key]-x[key]:x[key]-y[key]);const i=s.findIndex(x=>x.st.id===sid);return {i:i+1,n:s.length,s}}
+function scoreList(subj){const o=[];GR.forEach(g=>students(g).forEach(st=>{const a=avg(st,g,subj,2);if(a!=null)o.push({st,g,a,e:CALC.effort(hwPct(st,g),attPct(st,g),SET)})}));return o}
+function rankAt(list,sid,key,desc=true){return CALC.rank(list.map(x=>Object.assign({id:x.st.id},x)),sid,key,desc)}
 function avgBefore(st,g,date){const a=[];worksOf(g,'rus').forEach((w,i)=>{if(w.date<=date){const v=cell(st,g,'rus',i);if(typeof v==='number')a.push(v)}});return mean(a)}
-function growth(st,g){const list=students(g).map(s=>({st:s,a:avg(s,g,'rus',2)||0}));const now=rankAt(list,st.id,'a').i;
- const old=students(g).map(s=>({st:s,a:avgBefore(s,g,'2026-11-18')||0}));const was=rankAt(old,st.id,'a').i;return was-now}
+function growth(st,g){const list=students(g).map(s=>({id:s.id,a:avg(s,g,'rus',2)||0}));
+ const old=students(g).map(s=>({id:s.id,a:avgBefore(s,g,'2026-11-18')||0}));return CALC.growth(list,old,st.id)}
 const nm=(x,me,pseudo)=>x.st.id===me?'<b>Вы</b>':esc(pseudo?x.st.pseudo:x.st.name);
 function ratingHTML(st,g,vis){const sc=S.scale,mode=vis.mode,ps=vis.pseudo;let h='';
  const a1=avg(st,g,'rus',1),a2=avg(st,g,'rus',2),gr=growth(st,g);
  h+=`<div class="card"><h3>Мой прогресс</h3><div class="grid g4"><div class="kpi"><b>${f1(a1)} → ${f1(a2)}</b><span>средний балл, I → II четверть</span></div><div class="kpi"><b class="${gr>=0?'up':'dn'}">${gr>0?'+':''}${gr}</b><span>мест в группе за месяц</span></div><div class="kpi"><b>${Math.round(hwPct(st,g)*100)}%</b><span>домашки сдано</span></div><div class="kpi"><b>${Math.round(attPct(st,g)*100)}%</b><span>посещаемость</span></div></div></div>`;
  if(mode==='own')return h+`<div class="card mut small">Школа выбрала режим «только свой прогресс»: рейтингов других учеников здесь нет.</div>`;
- const gl=students(g).map(s=>({st:s,g,a:avg(s,g,'rus',2)||0,e:hwPct(s,g)*.7+attPct(s,g)*.3}));
+ const gl=students(g).map(s=>({st:s,g,a:avg(s,g,'rus',2)||0,e:CALC.effort(hwPct(s,g),attPct(s,g),SET)}));
  const top=(l,key,n,title,flip)=>{const r=rankAt(l,st.id,key,!flip);const rows=r.s.slice(0,n).map((x,i)=>`<tr><td>${i+1}</td><td>${nm(x,st.id,ps)}</td><td>${key==='a'?f1(x[key]):Math.round(x[key]*100)+'%'}</td></tr>`).join('');
   const mine=r.i>n?`<tr><td>${r.i}</td><td><b>Вы</b></td><td>${key==='a'?f1(l.find(x=>x.st.id===st.id)[key]):Math.round(l.find(x=>x.st.id===st.id)[key]*100)+'%'}</td></tr>`:'';
   return `<div class="card"><h3>${title}</h3><table><tbody>${rows}${mine}</tbody></table><div class="small mut">Ваше место: ${r.i} из ${r.n}</div></div>`};
@@ -315,7 +316,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-role],[da
  else if(a==='tgl'){S.done[el.dataset.k]=el.checked;save()}
  else if(a==='addmat'){const sel=$('[data-sel=mat]').value;S.mats=(S.mats||['prichastie','deeprich']).concat(sel);render()}
  else if(a==='csv'||a==='tsv'){const g=gById(S.att),q=S.kq;const rows=[['№','ФИО',...SUBJ.map(s=>s[1])],...students(g).map((st,i)=>[i+1,st.name,...SUBJ.map(([k])=>{const f=fin(avg(st,g,k,q));return f==null?'':f})])];
-  if(a==='csv'){const csv='﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');const b=new Blob([csv],{type:'text/csv'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='natija-'+g.label.replace(/[^\wА-я]+/g,'_')+'-'+q+'.csv';l.click();toast('Файл скачан: откройте в Excel.')}
+  if(a==='csv'){const csv=NT.csv.toCSV(rows);const b=new Blob([csv],{type:'text/csv'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='natija-'+g.label.replace(/[^\wА-я]+/g,'_')+'-'+q+'.csv';l.click();toast('Файл скачан: откройте в Excel.')}
   else{const t=rows.map(r=>r.join('\t')).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('Таблица скопирована — вставьте в Kundalik или Excel.'),()=>toast('Не удалось скопировать.'))}}
 });
 document.addEventListener('change',e=>{const t=e.target;
@@ -325,7 +326,7 @@ document.addEventListener('change',e=>{const t=e.target;
  const s=t.dataset.sel;if(!s)return;const v=t.value;
  const map={grp:()=>{S.grp=v},subj:()=>{S.subj=v},qtr:()=>{S.qtr=+v},stu:()=>{S.stu=v},stug:()=>{S.stu=v+'s0'},kid:()=>{S.kid=v},kidg:()=>{S.kid=v+'s0'},att:()=>{S.att=v},kq:()=>{S.kq=+v},hch:()=>{S.hch=v;S.hl=1;S.hn=null},hl:()=>{S.hl=+v;S.hn=null},hours:()=>{S.hours=+v},dsub:()=>{S.dirSubj=v},mat:()=>{}};
  if(map[s]){map[s]();if(s!=='mat')render()}});
-function init(){$('#reset').onclick=()=>{try{localStorage.removeItem('natija-demo-v1')}catch(e){}S=JSON.parse(JSON.stringify(S0));render();toast('Демо начато заново.')};render()}
+function init(){$('#reset').onclick=()=>{STORE.clear();S=JSON.parse(JSON.stringify(S0));render();toast('Демо начато заново.')};render()}
 if(typeof document!=='undefined'&&document.getElementById('view'))init();
 window.NAT={student,groupsFor,students,worksOf,avg:(a,b,c,d)=>avg(a,b,c,d),gradesRow,attention,PLAN,pickNums,SCALES,S:()=>S,setScale:s=>{S.scale=s;GR=groupsFor(s)},scoreList,hwList,fin};
 })();

@@ -72,14 +72,17 @@ function normDate(s){s=String(s||'').trim();let m=/^(\d{4})-(\d{2})-(\d{2})$/.ex
  *  отметки посещаемости — attendance.js · права по ролям — access.js · notifications — очередь уведомлений (notify.js) */
 function emptyState(){return{v:1,seq:0,settings:{},audit:[],orgs:[],people:[],groups:[],subjects:[],works:[],grades:[],attendance:[],contacts:[],deals:[],payments:[],tasks:[],events:[],slots:[],lessons:[],notifications:[]}}
 const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
+/** Миграция состояния к текущему формату: недостающие коллекции, счётчик, версия. Идемпотентна; ничего не удаляет. */
+function migrate(state){state=state||emptyState();KINDS.forEach(k=>{if(!Array.isArray(state[k]))state[k]=[]});
+  if(!Array.isArray(state.audit))state.audit=[];if(!state.settings||typeof state.settings!=='object')state.settings={};
+  state.seq=state.seq||0;state.v=1;return state}
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const hasRole=(p,role,groupId)=>(p.roles||[]).some(r=>r.role===role&&(groupId==null||r.groupId==null||r.groupId===groupId));
 
 function createStore(opts){
   opts=opts||{};const adapter=opts.adapter||memoryAdapter();const now=opts.now||(()=>new Date().toISOString());
   let state=null;const subs=new Set();
-  const loaded=adapter.load();state=loaded&&loaded.seq!=null?loaded:Object.assign(emptyState(),loaded||{});
-  KINDS.forEach(k=>{state[k]=state[k]||[]});state.audit=state.audit||[];state.settings=state.settings||{};state.seq=state.seq||0;
+  const loaded=adapter.load();state=migrate(loaded&&loaded.seq!=null?loaded:Object.assign(emptyState(),loaded||{}));
   let saving=false;const emit=()=>{saving=true;try{adapter.save(state)}finally{saving=false}subs.forEach(f=>{try{f(state)}catch(e){}})};
   if(adapter.subscribe)adapter.subscribe(s=>{if(s&&!saving){state=s;subs.forEach(f=>f(state))}}); // чужое изменение (другая вкладка) подхватываем, своё — нет
   const nextId=p=>p+(++state.seq).toString(36);
@@ -130,7 +133,9 @@ function createStore(opts){
     /** История правок: по сущности или всей организации (новые — сверху). */
     history(filter){filter=filter||{};return state.audit.filter(e=>(!filter.kind||e.kind===filter.kind)&&(!filter.entityId||e.entityId===filter.entityId)&&(!filter.org||e.org===filter.org)&&(!filter.actor||e.actor===filter.actor)).slice().reverse()},
     save(){emit()},
-    replace(s){state=s;emit()}
+    replace(s){state=migrate(s);emit()},
+    /** Сброс: пустое состояние (адаптер получает его же). Используйте для «начать заново»; демо после этого заполняет свои данные. */
+    reset(){state=emptyState();emit();return state}
   };
   return api}
 
@@ -299,7 +304,22 @@ function localStorageAdapter(key,opts){opts=opts||{};key=key||'natija-demo-v1';
  * Авторизация — заголовок Authorization; в ядре сетевых запросов нет. */
 function httpAdapter(){throw new Error('http-адаптер пока описан только контрактом (см. README)')}
 
-const api={ROLES,ROLE_NAMES,KINDS,ABSENT,defaultSettings,getSettings,merge,registerDefaults,modules,
+/* ═════ 8. Резервная копия: всё состояние одним файлом JSON ═════
+ * {app:'natija', format:1, at, state, extra}. extra — любые данные оболочки (язык, вид экранов); ядро их не читает. */
+const backup={
+  toJSON(store,extra){return JSON.stringify({app:'natija',format:1,at:store.now(),state:store.state,extra:extra==null?null:extra})},
+  /** Проверить файл, ничего не меняя: {ok:true,state,extra,at,counts}|{ok:false,error}. */
+  parse(text){let o;try{o=JSON.parse(String(text))}catch(e){return{ok:false,error:'Это не файл копии «Natija»: не удалось прочитать JSON.'}}
+    if(!o||o.app!=='natija'||!o.state||typeof o.state!=='object')return{ok:false,error:'Это не файл копии «Natija» (нет метки app).'};
+    if(o.format!==1)return{ok:false,error:'Неизвестная версия формата копии: '+o.format+'.'};
+    const st=o.state;for(const k of KINDS.concat(['audit'])){if(st[k]!==undefined&&!Array.isArray(st[k]))return{ok:false,error:'Повреждён раздел «'+k+'» (ожидался список).'};
+      for(const e of st[k]||[])if(!e||typeof e!=='object'||e.id==null)return{ok:false,error:'Повреждена запись в разделе «'+k+'» (нет id).'}}
+    const state=migrate(clone(st));const counts={};KINDS.forEach(k=>{counts[k]=state[k].filter(x=>!x.deletedAt).length});
+    return{ok:true,state,extra:o.extra==null?null:o.extra,at:o.at||null,counts}},
+  /** Загрузить копию в хранилище (всё прежнее заменяется) и записать в аудит. */
+  apply(store,text,actor){const r=backup.parse(text);if(!r.ok)throw new Error(r.error);store.replace(r.state);store.setSetting('main','lastImport',r.at||store.now(),actor||'user');return r}};
+
+const api={ROLES,ROLE_NAMES,KINDS,ABSENT,defaultSettings,getSettings,merge,registerDefaults,modules,migrate,backup,
   date:{addDays,dow,isHoliday,quarterOf,lessonDates,normDate},
   createStore,emptyState,hasRole,checkGrade,calc,
   csv:{parseCSV,toCSV,importClassList,applyClassImport,importGrades,applyGradesImport,kundalikRows,reportCard},

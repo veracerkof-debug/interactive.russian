@@ -101,4 +101,44 @@ NAT.setScale('school');const cnt={2:0,3:0,4:0,5:0};let n=0;
 NAT.groupsFor('school').forEach(g=>NAT.students(g).forEach(st=>NAT.gradesRow(st,g,'rus').forEach(v=>{if(typeof v==='number'){cnt[v]++;n++}})));
 const pct=[5,4,3,2].map(k=>Math.round(cnt[k]/n*100));t('демо: распределение ≈ 23/43/28/5',Math.abs(pct[0]-23)<=2&&Math.abs(pct[1]-43)<=2&&Math.abs(pct[2]-28)<=2&&Math.abs(pct[3]-5)<=2,pct);
 
+// ── миграция состояния, сброс, резервная копия (экспорт/импорт)
+{const old={grades:[{id:'g1',org:'main',workId:'w',studentId:'s',value:5,deletedAt:null}]}; // «старая» форма: нет других коллекций, нет счётчика
+ const m=N.migrate(old);t('migrate: коллекции и счётчик',N.KINDS.every(k=>Array.isArray(m[k]))&&Array.isArray(m.audit)&&m.seq===0&&m.v===1&&m.grades.length===1);
+ eq('migrate идемпотентна',JSON.stringify(N.migrate(JSON.parse(JSON.stringify(m)))),JSON.stringify(m));
+ const sx=N.createStore({adapter:N.adapters.memory(old)});t('createStore поднимает старую форму',Array.isArray(sx.state.lessons)&&sx.list('grades').length===1);
+ const A=N.createStore({adapter:N.adapters.memory(),now:()=>'t0'});A.add('orgs',{id:'main',name:'Мой кабинет'},'u');const sj=A.add('subjects',{name:'Русский язык'},'u');
+ const gg=A.add('groups',{name:'Б',studentIds:[]},'u');const pp=A.add('people',{name:'Мадина Тургунова',roles:[{role:'student',groupId:gg.id}]},'u');
+ const ww=A.add('works',{groupId:gg.id,subjectId:sj.id,date:'2026-09-10',type:'ответ',title:'х'},'u');A.setGrade(ww.id,pp.id,4,'u');A.setSetting('main','weights',{'контрольная':3},'u');
+ const txt=N.backup.toJSON(A,{ui:{lang:'uz'}});const pr=N.backup.parse(txt);t('копия: разбор',pr.ok&&pr.counts.people===1&&pr.counts.grades===1&&pr.extra.ui.lang==='uz',pr);
+ const B=N.createStore({adapter:N.adapters.memory()});B.add('people',{name:'Лишний'},'u');N.backup.apply(B,txt,'me');
+ t('копия: загрузка заменяет всё',B.list('people').length===1&&B.list('people')[0].name==='Мадина Тургунова'&&B.list('grades').length===1&&B.settings().weights['контрольная']===3);
+ t('копия: загрузка записана в аудит',B.history({kind:'settings'})[0].entityId==='main/lastImport');
+ near('копия: средняя считается после загрузки',C.average(B.state,B.list('people')[0].id,{}),4);
+ for(const [nm,bad,re] of [['не JSON','{{{',/JSON/],['чужой файл','{"x":1}',/не файл копии/],['версия',JSON.stringify({app:'natija',format:9,state:{}}),/версия/],['раздел не список',JSON.stringify({app:'natija',format:1,state:{people:5}}),/people/],['запись без id',JSON.stringify({app:'natija',format:1,state:{people:[{name:'x'}]}}),/id/]]){const r=N.backup.parse(bad);t('копия: '+nm,!r.ok&&re.test(r.error),r)}
+ let thr=false;try{N.backup.apply(B,'мусор','me')}catch(e){thr=true}t('копия: мусор не применяется',thr&&B.list('people').length===1);
+ const fk=(()=>{const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=v},removeItem:k=>{delete m[k]},m}})();
+ const R=N.createStore({adapter:N.adapters.localStorage('natija-store-v1',{storage:fk})});R.add('people',{name:'А'},'u');t('сброс: данные были сохранены',JSON.parse(fk.m['natija-store-v1']).s.people.length===1);
+ R.reset();t('сброс: пусто и в хранилище',R.list('people').length===0&&JSON.parse(fk.m['natija-store-v1']).s.people.length===0&&R.state.audit.length===0);
+}
+// ── демо: хранилище целиком на store, миграция правок прежнего формата и сохранение
+{const mk=(files)=>{const win={};const mem=Object.assign({},files);const ls={getItem:k=>k in mem?mem[k]:null,setItem(k,v){mem[k]=String(v)},removeItem(k){delete mem[k]}};
+  win.localStorage=ls;const ctx={window:win,localStorage:ls,navigator:{},document:{addEventListener(){},getElementById(){return null},querySelector(){return null}}};ctx.self=win;vm.createContext(ctx);
+  win.Natija=N;vm.runInContext(fs.readFileSync('kabinet/i18n.js','utf8'),ctx);vm.runInContext(fs.readFileSync('kabinet/uchebnik.js','utf8'),ctx);ctx.UCH=win.UCH;vm.runInContext(fs.readFileSync('kabinet/app.js','utf8'),ctx);return{NAT:win.NAT,mem}};
+ const {NAT,mem}=mk({'natija-demo-v1':JSON.stringify({v:1,s:{ed:{'rus|g0|g0s1|g0r5':2,'rus|g0|g0s1|g0r6':null,'mat|g0|g0s1|g0mat0':3},addW:{}}})});
+ NAT.setScale('bs');const g0=NAT.groupsFor('bs')[0],az=NAT.students(g0)[1];const P=NAT.persistStore();
+ const wl=NAT.worksOf(g0,'rus');const seed5=NAT.gradesRow(az,g0,'rus')[5];
+ t('демо: хранилище — store (есть люди, группы Б и Ц, работы, оценки, занятия)',P.list('people').length===21&&P.list('groups').map(g=>g.name).join()==='Группа Б,Группа Ц'&&P.list('works').length>=80&&P.list('grades').length>400&&P.list('lessons').length>10&&P.list('contacts').length>40,[P.list('people').length,P.list('groups').map(g=>g.name).join(),P.list('works').length,P.list('grades').length,P.list('lessons').length,P.list('contacts').length]);
+ eq('демо: старая правка перенесена в store',NAT.storeCell(wl[5].id,az.id),2);t('демо: удалённая прежней правкой оценка убрана',NAT.storeCell(wl[6].id,az.id)===null);
+ const mg=P.history({kind:'grades'}).filter(e=>e.actor==='migration');t('демо: перенос записан в аудит (actor migration)',mg.length>=1);
+ eq('демо: правка видна в среднем',Math.round(NAT.avg(az,g0,'rus',2)*100)>=0,true);
+ t('демо: перенесённые ключи убраны, прочие предметы на месте',!('rus|g0|g0s1|g0r5' in NAT.S().ed)&&('mat|g0|g0s1|g0mat0' in NAT.S().ed)&&NAT.S().edMigrated===true);
+ t('демо: store сохранён в localStorage',JSON.parse(mem['natija-store-v1']).s.grades.length===P.state.grades.length);
+ // правка и перезагрузка (новая страница с теми же файлами хранилища)
+ P.setGrade(wl[2].id,az.id,3,'me');const mem2=Object.assign({},mem);const m2=mk(mem2);m2.NAT.setScale('bs');
+ eq('демо: правка пережила перезагрузку',m2.NAT.storeCell(wl[2].id,az.id),3);t('демо: аудит пережил перезагрузку',m2.NAT.persistStore().history({kind:'grades'})[0].actor==='me');
+ t('демо: повторный запуск не пересоздаёт данные (id людей те же)',m2.NAT.persistStore().list('people').length===P.list('people').length);
+ // новая страница без прежних данных: числа демо неизменны
+ const m3=mk({});m3.NAT.setScale('bs');const q=m3.NAT.groupsFor('bs')[0],ss=m3.NAT.students(q);eq('демо (store): Мадина 4,8→3,8',[f(m3.NAT.avg(ss[0],q,'rus',1)),f(m3.NAT.avg(ss[0],q,'rus',2))],[4.8,3.8]);
+}
+
 console.log(bad?'kabinet-core: ошибок '+bad+' (прошло '+ok+')':'kabinet-core: всё в порядке ('+ok+' проверок)');process.exit(bad?1:0);

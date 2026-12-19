@@ -105,3 +105,12 @@ console.log(N.crm.feed(store.state,c.id).map(e=>e.text),N.crm.whoToCall(store.st
 
 ## Задания по ссылке (`kabinet/zadanie/`, решение 66)
 Это не коллекции `store` ядра, а отдельное хранилище `zstore.js` (`window.ZS`): ключ `natija-zad-v1` (задания учителя и принятые коды результатов), `natija-zad-run-<код>-<имя>` (попытка ученика на его устройстве). В базе Supabase те же сущности — таблицы `groups`, `students` (имя, группа), `assignments` (код, название, глава, уроки, шаги, правила, срок, группа, `created_by`), `attempts` (задание, ученик, начало/конец, баллы, `answers`, `violations`, `steps`, `time_ms`, статус), `events` (журнал); схема и права — `kabinet/supabase/`. Описание правил и античита — `kabinet/zadanie/README.md`.
+
+## Статистика заданий и состав групп (`kabinet/stats/`, окно 2)
+Не часть ядра учёбы, но написано так же: чистые модули без привязки к экранам.
+- `stats/stats.js` → `Natija.stats` (работает и в Node): `prep(ds)`, `overview(D,группа)`, `studentCard`, `studentList`, `assignmentCard` (разбор по вопросам: доля верных по «шаблону» вопроса — урок + номер в банке теста, частые неверные ответы), `weakMap` (ученик × глава/урок), `violationLog`, `csv` (BOM, `;`), `summaryText` (без имён детей). Вход `ds`: `{today, groups:[{name,students}], assignments, attempts}`; попытки — как отправляет страница ученика. Старые попытки без полей `l`, `sl`, `q` в `answers` не ломают расчёты (у них нет разбора по вопросам).
+- `stats/roster.js` → `NatijaRoster`: состав групп Б и Ц в **отдельном** хранилище ядра (`natija-roster-v1`): аудит, мягкое удаление (`remove`/`restore`), `addMany` (список из буфера), `rename`, `move`, `merge`. Хранится только имя и группа.
+- `stats/demo.js` → `NatijaDemo.build({students,today})`: вымышленные результаты 20 учеников и 6 заданий, детерминированно.
+- `stats/ui.js`: экраны «Статистика» и «Состав»; подключается после `app.js` через `window.NATAPP`.
+- База: `ZS.teacher.listAssignments/listResults/questionStats/listGroups/upsertStudent/renameStudent/moveStudent/deleteStudent/pushRoster` — RPC из `supabase/rls.sql` (проверены на настоящем PostgreSQL 16 со стабами `auth.jwt()`).
+- Тесты: `tools/test/kabinet-stats.js` (чистые функции), `tools/test/kabinet-e2e.js` (сквозной).

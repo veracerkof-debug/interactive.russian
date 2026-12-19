@@ -13,7 +13,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(path.resolve('kabinet'),de
   // по умолчанию — личный режим, модули выключены
   if(await p.$eval('#roles [aria-pressed=true]',e=>e.dataset.role)!=='me')fail('роль по умолчанию — не «Мой кабинет»',w);
   if(await p.isVisible('#scale'))fail('переключатель масштаба виден при выключенной мультишкольности',w);
-  const mt=await p.$$eval('#tabs button',x=>x.map(e=>e.dataset.tab));if(mt.join()!=='today,groups,jour,people,set')fail('вкладки личного режима',mt);
+  const mt=await p.$$eval('#tabs button',x=>x.map(e=>e.dataset.tab));if(mt.join()!=='today,groups,asg,jour,people,set')fail('вкладки личного режима',mt);
   // «Сегодня»
   if(!(await p.$$('#view .card')).length||!/Занятия/.test(await p.textContent('#view')))fail('«Сегодня» пуст',w);
   const nLes=(await p.$$('[data-act=mark]')).length;if(nLes!==2)fail('занятий сегодня должно быть 2 (Б и Ц)',nLes);

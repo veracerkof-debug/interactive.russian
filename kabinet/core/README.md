@@ -102,3 +102,6 @@ console.log(N.crm.feed(store.state,c.id).map(e=>e.text),N.crm.whoToCall(store.st
 Готовые: `Natija.adapters.memory(initial)`, `Natija.adapters.localStorage(key, {storage})` (формат `{v:1, s:состояние}`; недоступное хранилище не ломает работу). `http` — заготовка (см. комментарий в коде): `GET/PUT {base}/state`, ревизии, `409` при конфликте, SSE `{base}/events`; сетевых запросов в самом ядре нет.
 
 Тесты: `node tools/test/kabinet-core.js` (основа и числа демо), `node tools/test/kabinet-crm.js` (CRM, расписание, посещаемость, права, уведомления, флаги модулей), `node tools/test/kabinet.js` (демо в браузере по http: сохранение и аудит, язык, service worker и офлайн, копия файлом, 360/768/1280 px; нужен playwright).
+
+## Задания по ссылке (`kabinet/zadanie/`, решение 66)
+Это не коллекции `store` ядра, а отдельное хранилище `zstore.js` (`window.ZS`): ключ `natija-zad-v1` (задания учителя и принятые коды результатов), `natija-zad-run-<код>-<имя>` (попытка ученика на его устройстве). В базе Supabase те же сущности — таблицы `groups`, `students` (имя, группа), `assignments` (код, название, глава, уроки, шаги, правила, срок, группа, `created_by`), `attempts` (задание, ученик, начало/конец, баллы, `answers`, `violations`, `steps`, `time_ms`, статус), `events` (журнал); схема и права — `kabinet/supabase/`. Описание правил и античита — `kabinet/zadanie/README.md`.

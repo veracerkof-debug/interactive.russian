@@ -1,7 +1,7 @@
 // Проверка ядра «Natija» (kabinet/core/natija-core.js) в Node, без браузера: расчёты, CSV, аудит и откат, мягкое удаление, смена шкалы,
 // и что демо (kabinet/app.js) на ядре даёт прежние числа.
 const fs=require('fs'),vm=require('vm'),path=require('path');
-const N=require(path.resolve('kabinet/core/natija-core.js'));const C=N.calc;
+const N=require(path.resolve('kabinet/core/natija-core.js'));const C=N.calc;['crm','schedule','attendance','access','notify'].forEach(m=>require(path.resolve('kabinet/core/'+m+'.js')));
 let ok=0,bad=0;const t=(name,cond,info)=>{if(cond)ok++;else{bad++;console.log('ОШИБКА:',name,info===undefined?'':info)}};
 const eq=(name,a,b)=>t(name,JSON.stringify(a)===JSON.stringify(b),JSON.stringify(a)+' ≠ '+JSON.stringify(b));
 const near=(name,a,b)=>t(name,Math.abs(a-b)<1e-9,a+' ≠ '+b);

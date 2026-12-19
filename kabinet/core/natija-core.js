@@ -10,13 +10,27 @@
 'use strict';
 
 /* ═════ 1. Роли и настройки ═════ */
-const ROLES=['student','parent','teacher','homeroom','deputy','director','admin'];
-const ROLE_NAMES={student:'ученик',parent:'родитель',teacher:'учитель',homeroom:'классный руководитель',deputy:'завуч',director:'директор',admin:'администратор'};
-const KINDS=['orgs','people','groups','subjects','works','grades','attendance']; // коллекции состояния
+const ROLES=['student','parent','teacher','homeroom','deputy','director','admin','owner'];
+const ROLE_NAMES={student:'ученик',parent:'родитель',teacher:'учитель',homeroom:'классный руководитель',deputy:'завуч',director:'директор',admin:'администратор',owner:'владелец'};
+const KINDS=['orgs','people','groups','subjects','works','grades','attendance', // учёба
+  'contacts','deals','payments','tasks','events',                                  // CRM (crm.js)
+  'slots','lessons',                                                               // расписание (schedule.js)
+  'notifications'];                                                                // очередь уведомлений (notify.js)
 const ABSENT='н'; // отметка «не был» в ячейке оценки
 
+// Модули (crm.js, access.js, notify.js…) добавляют свои настройки по умолчанию через registerDefaults(fn): fn() → объект.
+const defaultExt=[];
+function registerDefaults(fn){if(!defaultExt.includes(fn))defaultExt.push(fn)}
 // Настройки — это данные, а не код. Хранятся по организациям: state.settings[orgId] (отсутствующее берётся отсюда).
-function defaultSettings(){return{
+function defaultSettings(){const s=baseSettings();defaultExt.forEach(f=>Object.assign(s,f()));return s}
+// Отключаемые модули (по умолчанию ВСЕ выключены — кабинет работает как личный инструмент одного учителя). Включаются в настройках:
+// store.setSetting('main','modules',{funnel:true,…}) или Natija.modules.set(store,'billing',true,actor).
+const MODULES={funnel:'Воронка лидов и стадии',billing:'Абонементы, платежи, долги',access:'Права по ролям',notify:'Очередь уведомлений',multiorg:'Несколько школ и групп (масштабы)'};
+const modules={NAMES:MODULES,
+  enabled(state,org,name){return!!getSettings(state,org||'main').modules[name]},
+  set(store,name,on,actor,org){org=org||'main';if(!MODULES[name])throw new Error('Нет модуля «'+name+'»');return store.setSetting(org,'modules',Object.assign({},store.settings(org).modules,{[name]:!!on}),actor).modules}};
+function baseSettings(){return{
+  modules:{funnel:false,billing:false,access:false,notify:false,multiorg:false},
   scale:{min:2,max:5,pass:3,absent:ABSENT},                       // шкала оценок; 1–10, 1–100 — сменой чисел
   weights:{'ответ':1,'самостоятельная':1,'контрольная':1,'диктант':1,'тест':1,'сочинение':1,'диагностика':1}, // вес типа работы; по умолчанию 1 = простое среднее
   quarters:[{n:1,from:'2026-09-01',to:'2026-10-25'},{n:2,from:'2026-10-26',to:'2026-12-27'},{n:3,from:'2026-12-28',to:'2027-03-14'},{n:4,from:'2027-03-15',to:'2027-05-31'}],
@@ -52,8 +66,11 @@ function normDate(s){s=String(s||'').trim();let m=/^(\d{4})-(\d{2})-(\d{2})$/.ex
  *  subjects {id,org,name}
  *  works    {id,org,groupId,subjectId,date,type,title,title2?}  — работа/урок (тип → вес в настройках)
  *  grades   {id,org,workId,studentId,value}  — value: число, 'н' или пусто (пустое не хранится)
- *  attendance {id,org,groupId,studentId,date,status}  — status: present | absent | late | excused */
-function emptyState(){return{v:1,seq:0,settings:{},audit:[],orgs:[],people:[],groups:[],subjects:[],works:[],grades:[],attendance:[]}}
+ *  attendance {id,org,groupId,studentId,date,status,lessonId?}  — status: present | absent | late | excused
+ * Модули поверх ядра (отдельные файлы, подключаются после natija-core.js; описание — README.md):
+ *  contacts/deals/payments/tasks/events — CRM (crm.js) · slots/lessons — расписание (schedule.js)
+ *  отметки посещаемости — attendance.js · права по ролям — access.js · notifications — очередь уведомлений (notify.js) */
+function emptyState(){return{v:1,seq:0,settings:{},audit:[],orgs:[],people:[],groups:[],subjects:[],works:[],grades:[],attendance:[],contacts:[],deals:[],payments:[],tasks:[],events:[],slots:[],lessons:[],notifications:[]}}
 const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const hasRole=(p,role,groupId)=>(p.roles||[]).some(r=>r.role===role&&(groupId==null||r.groupId==null||r.groupId===groupId));
@@ -71,7 +88,7 @@ function createStore(opts){
   const api={
     get state(){return state},
     subscribe(f){subs.add(f);return()=>subs.delete(f)},
-    nextId,find,
+    nextId,find,now,
     /** Список живых сущностей организации (includeDeleted — вместе с удалёнными). */
     list(kind,org,includeDeleted){return state[kind].filter(x=>(org==null||x.org===org)&&(includeDeleted||!x.deletedAt))},
     settings(org){return getSettings(state,org)},
@@ -282,9 +299,10 @@ function localStorageAdapter(key,opts){opts=opts||{};key=key||'natija-demo-v1';
  * Авторизация — заголовок Authorization; в ядре сетевых запросов нет. */
 function httpAdapter(){throw new Error('http-адаптер пока описан только контрактом (см. README)')}
 
-return{ROLES,ROLE_NAMES,KINDS,ABSENT,defaultSettings,getSettings,merge,
+const api={ROLES,ROLE_NAMES,KINDS,ABSENT,defaultSettings,getSettings,merge,registerDefaults,modules,
   date:{addDays,dow,isHoliday,quarterOf,lessonDates,normDate},
   createStore,emptyState,hasRole,checkGrade,calc,
   csv:{parseCSV,toCSV,importClassList,applyClassImport,importGrades,applyGradesImport,kundalikRows,reportCard},
-  adapters:{memory:memoryAdapter,localStorage:localStorageAdapter,http:httpAdapter}}
+  adapters:{memory:memoryAdapter,localStorage:localStorageAdapter,http:httpAdapter}};
+return api;
 });

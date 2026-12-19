@@ -166,7 +166,7 @@ const toast=t=>{let e=document.createElement('div');e.className='toast';e.textCo
 const gcl=v=>v==null?'g0':v==='н'?'gn':'g'+v;
 const gcell=(v,attrs='')=>`<span class="gr ${gcl(v)}" ${attrs}>${v==null?'·':v}</span>`;
 const spark=(a,w=120,h=34)=>{if(a.length<2)return '';const p=a.map((v,i)=>(i/(a.length-1)*(w-6)+3).toFixed(1)+','+(h-3-(v-2)/3*(h-6)).toFixed(1)).join(' ');return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="var(--acc)" stroke-width="2" points="${p}"/></svg>`};
-const TABS={me:[['today'],['groups'],['jour'],['people'],['set']],dir:[['svod','Сводка'],['vis','Как показывать успехи?'],['rate','Рейтинги'],['safe','Данные и безопасность'],['kund','Выгрузка в Kundalik']],tea:[['jour','Журнал'],['hw','Домашка'],['ktp','План (КТП)'],['mat','Материалы'],['rep','Отчёт по группе']],stu:[['today','Сегодня'],['grades','Мои оценки'],['rank','Рейтинг']],par:[['child','Мой ребёнок'],['tg','Telegram']]};
+const TABS={me:[['today'],['groups'],['asg'],['jour'],['people'],['set']],dir:[['svod','Сводка'],['vis','Как показывать успехи?'],['rate','Рейтинги'],['safe','Данные и безопасность'],['kund','Выгрузка в Kundalik']],tea:[['jour','Журнал'],['hw','Домашка'],['ktp','План (КТП)'],['mat','Материалы'],['rep','Отчёт по группе']],stu:[['today','Сегодня'],['grades','Мои оценки'],['rank','Рейтинг']],par:[['child','Мой ребёнок'],['tg','Telegram']]};
 const ROLES=()=>({me:T('role.me'),dir:T('role.dir'),tea:T('role.tea'),stu:T('role.stu'),par:T('role.par')});
 const tabsFor=r=>r==='dir'&&(S.mod.funnel||S.mod.billing)?TABS.dir.concat([['crm','CRM']]):TABS[r];
 const GUIDE={
@@ -538,6 +538,71 @@ function saveSettings(k){const P=persistStore(),A='me',v=id=>document.getElement
 
 
 // ── события
+
+// ── «Задания»: выдать задание по ссылке (zadanie/), посмотреть результаты ──
+const ZS=window.ZS,AZ={idx:null,loading:false,remote:{},msg:''};
+function azLoad(){if(AZ.idx||AZ.loading)return;AZ.loading=true;fetch('zadanie/data/index.json').then(r=>r.json()).then(j=>{AZ.idx=j.chapters;AZ.loading=false;if(S.role==='me'&&S.tab.me==='asg')render()}).catch(()=>{AZ.loading=false;AZ.idx=[];AZ.err=true;if(S.role==='me'&&S.tab.me==='asg')render()})}
+const azS=()=>S.az=S.az||{ch:'zvuki',ls:[1],steps:{theory:true,train:true,test:true},qSec:45,totalMin:0,nTest:8,nTrain:10,cheat:'warn',maxWarn:2,fs:false,acc:false,due:'',grp:'g0',title:'',open:null,link:'',linkCode:''};
+function azRead(){const z=azS(),v=id=>document.getElementById(id);if(!v('az-title'))return;
+ z.title=v('az-title').value;['qSec','totalMin','nTest','nTrain','maxWarn'].forEach(k=>{const e=v('az-'+k);if(e)z[k]=+e.value});
+ z.cheat=v('az-cheat').value;z.fs=v('az-fs').checked;z.acc=v('az-acc').checked;z.due=v('az-due').value;z.grp=v('az-grp').value;
+ ['theory','train','test'].forEach(k=>{z.steps[k]=v('az-s-'+k).checked})}
+const azCh=()=>(AZ.idx||[]).find(c=>c.id===azS().ch);
+function azStatus(a){if(a.status==='done')return ['ok',T('asg.st.done')];if(a.status==='ended_by_rule')return ['w',T('asg.st.ended')];if(a.status==='aborted')return ['w',T('asg.st.aborted')];if(a.status==='test')return ['',T('asg.st.test')];return ['',T('asg.st.started')]}
+function azRows(asg){const m={};ZS.localResults(asg.code).forEach(o=>m[o.a.id]=o);(AZ.remote[asg.code]||[]).forEach(o=>m[o.a.id]=o);return Object.values(m)}
+function azResults(asg){const rows=azRows(asg),names=new Set(rows.map(o=>ZS.nname(o.a.name)));
+ const g=GR.find(x=>x.label===asg.group_name),missing=(g?students(g).map(x=>x.name):asg.students||[]).filter(n=>!names.has(ZS.nname(n)));
+ const tr=rows.sort((a,b)=>String(a.a.name).localeCompare(b.a.name,'ru')).map(o=>{const a=o.a,[c,t]=azStatus(a),vi=(a.violations||[]).length,st=a.steps||{};
+  const lv=(a.violations||[]).map(v=>v.type).reduce((m,x)=>(m[x]=(m[x]||0)+1,m),{});
+  return `<tr><td><b>${esc(a.name)}</b></td><td><span class="chip ${c}">${esc(t)}</span></td><td>${st.theory&&st.theory.done?'✓':'—'}</td><td>${st.train&&st.train.tot?st.train.ok+'/'+st.train.tot:'—'}</td><td>${a.score==null?'—':a.score+'/'+a.max}</td><td>${a.grade||'—'}</td><td>${a.time_ms?Math.round(a.time_ms/1000)+' c':'—'}</td><td>${vi?`<span class="chip w" title="${esc(Object.entries(lv).map(([k,n])=>k+'×'+n).join(', '))}">${vi}</span>`:'0'}</td></tr>`}).join('');
+ return `<div class="scroll" style="max-height:none"><table><thead><tr><th>${T('asg.col.name')}</th><th>${T('asg.st')}</th><th>${T('asg.sTheory')}</th><th>${T('asg.sTrain')}</th><th>${T('asg.col.res')}</th><th>${T('asg.col.gr')}</th><th>${T('asg.col.time')}</th><th>${T('asg.col.viol')}</th></tr></thead><tbody>${tr||`<tr><td colspan="8" class="mut">—</td></tr>`}</tbody></table></div>
+ ${missing.length?`<p class="small mut" style="margin-top:8px">${T('asg.notopen')}: ${missing.map(esc).join(', ')}</p>`:''}`}
+VIEWS['me.asg']=function(){azLoad();const z=azS(),ch=azCh(),remote=ZS.remoteOn(),ses=ZS.teacher.session();
+ const gl=myGroups();
+ const form=!AZ.idx?`<p class="mut">…</p>`:AZ.err?`<p class="chip w">zadanie/data/index.json</p>`:`
+ <div class="grid g2"><div><label class="small">${T('asg.title')}<br><input type="text" id="az-title" value="${esc(z.title)}" placeholder="${esc(ch?ch.t:'')}" style="width:100%"></label></div>
+ <div><label class="small">${T('asg.chapter')}<br><select data-sel="azch" style="width:100%">${AZ.idx.map(c=>`<option value="${c.id}" ${c.id===z.ch?'selected':''}>${esc(c.t)}</option>`).join('')}</select></label></div></div>
+ <div class="small" style="margin:10px 0 4px">${T('asg.lessons')}</div><div class="sp" style="gap:6px">${ch?ch.les.map(([n,t],i)=>`<label class="chip" style="cursor:pointer;padding:6px 10px"><input type="checkbox" data-az="les" data-n="${n}" ${z.ls.includes(n)?'checked':''}> ${n}. ${esc(t)} <span class="mut">(${ch.tpl[i]})</span></label>`).join(''):''}</div>
+ <div class="sp" style="margin:12px 0;gap:14px">${['theory','train','test'].map(k=>`<label><input type="checkbox" id="az-s-${k}" ${z.steps[k]?'checked':''}> ${T('asg.s'+k[0].toUpperCase()+k.slice(1))}</label>`).join('')}</div>
+ <div class="grid g4"><label class="small">${T('asg.qsec')}<br><input type="number" id="az-qSec" value="${z.qSec}" min="10" max="600" style="width:100%"></label>
+ <label class="small">${T('asg.total')}<br><input type="number" id="az-totalMin" value="${z.totalMin}" min="0" max="180" style="width:100%"></label>
+ <label class="small">${T('asg.nTest')}<br><input type="number" id="az-nTest" value="${z.nTest}" min="1" max="60" style="width:100%"></label>
+ <label class="small">${T('asg.nTrain')}<br><input type="number" id="az-nTrain" value="${z.nTrain}" min="1" max="60" style="width:100%"></label></div>
+ <div class="grid g4" style="margin-top:10px"><label class="small">${T('asg.cheat')}<br><select id="az-cheat" style="width:100%">${['warn','end','log'].map(k=>`<option value="${k}" ${z.cheat===k?'selected':''}>${T('asg.c.'+k)}</option>`).join('')}</select></label>
+ <label class="small">${T('asg.maxWarn')}<br><input type="number" id="az-maxWarn" value="${z.maxWarn}" min="0" max="10" style="width:100%"></label>
+ <label class="small">${T('asg.due')}<br><input type="date" id="az-due" value="${esc(z.due)}" style="width:100%"></label>
+ <label class="small">${T('asg.group')}<br><select id="az-grp" style="width:100%">${gl.map(g=>`<option value="${g.id}" ${z.grp===g.id?'selected':''}>${esc(g.label)}</option>`).join('')}<option value="" ${z.grp===''?'selected':''}>${T('asg.nogroup')}</option></select></label></div>
+ <div class="sp" style="margin:10px 0;gap:14px"><label><input type="checkbox" id="az-fs" ${z.fs?'checked':''}> ${T('asg.fs')}</label><label><input type="checkbox" id="az-acc" ${z.acc?'checked':''}> ${T('asg.acc')}</label></div>
+ <button class="btn" data-az="create">${T('asg.create')}</button>`;
+ const link=z.link?`<div class="card" style="background:var(--tint)"><b>${T('asg.link')}</b><div class="small" style="word-break:break-all;margin:6px 0;max-height:5.5em;overflow:auto" id="az-linktx">${esc(z.link)}</div><button class="btn" data-az="copylink">${T('asg.copy')}</button> <button class="btn sec" data-az="testlink">${T('asg.try')}</button>${remote&&!(ses&&AZ.pub===z.linkCode)?`<p class="small mut" style="margin-top:8px">${T('asg.needpub')}</p>`:''}</div>`:'';
+ const list=ZS.listAsg();
+ const rows=list.map(a=>{const c=(AZ.idx||[]).find(x=>x.id===a.chapter),open=z.open===a.code;return `<div class="card" style="margin-bottom:10px"><div class="sp"><b>${esc(a.title)}</b><span class="chip">${esc(c?c.t:a.chapter)}</span>${a.group_name?`<span class="chip">${esc(a.group_name)}</span>`:''}${a.due?`<span class="chip">${esc(T('asg.due'))}: ${esc(a.due)}</span>`:''}<span class="right sp"><button class="btn sec" data-az="res" data-c="${a.code}">${open?T('btn.collapse'):T('asg.open')}</button><button class="btn sec" data-az="link" data-c="${a.code}">${T('asg.copy')}</button>${remote&&ses?`<button class="btn sec" data-az="pub" data-c="${a.code}">${T('asg.pub')}</button>`:''}<button class="btn sec" data-az="del" data-c="${a.code}">${T('asg.del')}</button></span></div>
+  ${open?`<div style="margin-top:10px">${azResults(a)}<div class="sp" style="margin-top:10px">${remote&&ses?`<button class="btn sec" data-az="refresh" data-c="${a.code}">${T('asg.refresh')}</button>`:''}</div></div>`:''}</div>`}).join('');
+ const acc=remote?`<div class="card"><h3>${T('asg.login')}</h3>${ses?`<p>${T('asg.as',{e:esc(ses.email)})} <button class="btn sec" data-az="logout">${T('asg.logout')}</button></p>`:`<div class="sp"><input type="text" id="az-em" placeholder="e-mail" autocomplete="username"><input type="password" id="az-pw" placeholder="${T('asg.pass')}" autocomplete="current-password" style="font:inherit;padding:7px 9px;border:1px solid var(--sep);border-radius:9px;background:var(--card);color:var(--ink)"><button class="btn" data-az="login">${T('asg.login.btn')}</button></div>`}</div>`:`<div class="card"><p class="small mut">${T('asg.login.off')}</p></div>`;
+ return `<h2>${T('asg.h')}</h2><p class="small mut">${T(remote?'asg.mode.remote':'asg.mode.stub')}</p>${AZ.msg?`<p class="chip ok">${esc(AZ.msg)}</p>`:''}
+ <div class="card"><h3>${T('asg.new')}</h3>${form}</div>${link}
+ <h3>${T('asg.list')}</h3>${rows||`<p class="mut">${T('asg.none')}</p>`}
+ <div class="card"><h3>${T('asg.paste')}</h3><textarea id="az-paste" style="width:100%;min-height:70px;font:12px ui-monospace,monospace;border:1px solid var(--sep);border-radius:10px;background:var(--card);color:var(--ink)" placeholder="NR1.…"></textarea><div class="sp" style="margin-top:6px"><button class="btn sec" data-az="paste">${T('asg.paste.btn')}</button></div></div>${acc}`};
+const azBase=()=>location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'')+'zadanie/';
+function azCopy(t,msg){const done=()=>{AZ.msg=msg;render();setTimeout(()=>{AZ.msg='';if(S.role==='me'&&S.tab.me==='asg')render()},2500)};(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done,()=>{done()})}
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-az]');if(!el)return;const a=el.dataset.az,z=azS(),code=el.dataset.c;
+ if(a==='les'){azRead();const n=+el.dataset.n;z.ls=el.checked?[...new Set([...z.ls,n])].sort((x,y)=>x-y):z.ls.filter(x=>x!==n);render();return}
+ if(a==='create'){azRead();const ch=azCh();if(!z.ls.length){toast(T('asg.nolessons'));return}if(!['theory','train','test'].some(k=>z.steps[k])){toast(T('asg.nosteps'));return}
+  const g=GR.find(x=>x.id===z.grp);const asg=ZS.saveAsg({title:z.title.trim()||(ch?ch.t:''),chapter:z.ch,lessons:z.ls.slice(),steps:Object.assign({},z.steps),due:z.due,group_name:g?g.label:'',students:g?students(g).map(x=>x.name):[],
+   rules:{qSec:z.qSec||45,totalMin:z.totalMin||0,nTest:z.nTest||8,nTrain:z.nTrain||10,cheat:z.cheat,maxWarn:z.maxWarn,fs:z.fs,accessible:z.acc}});
+  z.link=ZS.linkFor(asg,azBase());z.linkCode=asg.code;z.title='';render();return}
+ if(a==='copylink'){azCopy(z.link,T('asg.copied'));return}
+ if(a==='testlink'){window.open(z.link,'_blank');return}
+ if(a==='link'){const x=ZS.listAsg().find(q=>q.code===code);if(x){z.link=ZS.linkFor(x,azBase());z.linkCode=code;azCopy(z.link,T('asg.copied'))}return}
+ if(a==='res'){z.open=z.open===code?null:code;render();return}
+ if(a==='del'){if(confirm(T('asg.delconfirm'))){ZS.delAsg(code);if(z.open===code)z.open=null;render()}return}
+ if(a==='paste'){const ta=document.getElementById('az-paste');try{const r=ZS.importResult(ta.value);AZ.msg=T('asg.pasteok',{n:r.name});render();setTimeout(()=>{AZ.msg='';render()},2500)}catch(err){toast(err.message)}return}
+ if(a==='login'){try{await ZS.teacher.login(document.getElementById('az-em').value.trim(),document.getElementById('az-pw').value);AZ.msg='OK';render()}catch(err){toast(err.message)}return}
+ if(a==='logout'){ZS.teacher.logout();render();return}
+ if(a==='pub'){const x=ZS.listAsg().find(q=>q.code===code);try{await ZS.teacher.publish(x);AZ.pub=code;AZ.msg=T('asg.pubok');render()}catch(err){toast(err.message)}return}
+ if(a==='refresh'){try{AZ.remote[code]=await ZS.teacher.results(code);render()}catch(err){toast(err.message)}return}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.sel==='azch'){azRead();const z=azS();z.ch=t.value;z.ls=[1];render()}});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-role],[data-tab],[data-act]');if(!el)return;
  if(el.dataset.role){S.role=el.dataset.role;S.card=null;S.pcard=null;render();return}
  if(el.dataset.tab){S.tab[S.role]=el.dataset.tab;S.card=null;S.pcard=null;render();return}

@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Natija — демо</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b5532a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 :root{--bg:#faf7f2;--card:#fff;--ink:#2a2622;--mut:#6f675e;--sep:#e6dfd3;--acc:#b5532a;--acc2:#2f6f62;--tint:#f3ece0;--g5:#2f8f5b;--g4:#7aa83a;--g3:#d9a32b;--g2:#c8453a;--r:14px}
 @media(prefers-color-scheme:dark){:root{--bg:#1c1a18;--card:#26231f;--ink:#efe9df;--mut:#a79e91;--sep:#3a352f;--tint:#2f2a24;--acc:#e08a5a;--acc2:#6bb3a2}}
@@ -64,13 +69,15 @@ input[type=text],input[type=date],input[type=number]{font:inherit;padding:7px 9p
 <div class="demo">Демонстрационные данные: все имена, оценки и школа вымышлены. «Сегодня» — пятница 18.12.2026 (конец II четверти).</div>
 <header>
   <div class="logo">Natija<small>Istiqbol Natija · учебный слой к Kundalik</small></div>
+  <span class="chip w hide" id="net" role="status"></span>
   <div class="seg" id="roles" role="group" aria-label="Роль"></div>
   <select id="scale" aria-label="Масштаб"></select>
-  <button class="btn sec" id="reset">Начать заново</button>
+  <button class="btn sec" id="reset">Сбросить демо</button>
 </header>
 <nav class="tabs" id="tabs"></nav>
 <main id="view"></main>
 <div class="guide" id="guide"></div>
+<script src="i18n.js"></script>
 <script src="core/natija-core.js"></script>
 <script src="core/crm.js"></script>
 <script src="core/schedule.js"></script>

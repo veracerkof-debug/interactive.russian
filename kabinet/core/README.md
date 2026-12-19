@@ -86,6 +86,13 @@ N.crm.addTask(store,{contactId:c.id,title:'Позвонить маме',due:'202
 console.log(N.crm.feed(store.state,c.id).map(e=>e.text),N.crm.whoToCall(store.state,'main','2026-12-20').length);
 ```
 
+## Резервная копия, сброс, миграция
+`Natija.backup`: `toJSON(store, extra)` — всё состояние одним JSON `{app:'natija', format:1, at, state, extra}` (`extra` — любые данные оболочки, ядро их не читает); `parse(text)` — проверка файла без изменений → `{ok, state, extra, at, counts}` или `{ok:false, error}` (не JSON, чужой файл, неизвестная версия, повреждён раздел, запись без `id`); `apply(store, text, actor)` — заменить состояние копией (старое пропадает) и записать в аудит (`settings main/lastImport`); мусор не применяется. `Natija.migrate(state)` — приводит старую форму состояния к текущей (недостающие коллекции, счётчик `seq`, версия), идемпотентна, вызывается при создании хранилища и в `store.replace`. `store.reset()` — пустое состояние (адаптеру уходит оно же).
+
+## Демо «Natija» на `store` (волна 3)
+Демо `kabinet/app.js` больше не держит данные в своём формате: ученики, группы, работы и оценки по русскому языку, занятия, посещаемость, задачи, заметки, платежи, настройки школы — в `store`, он сохраняется в localStorage под ключом **`natija-store-v1`** (формат адаптера `{v:1,s}`). Ключ **`natija-demo-v1`** остался за видом экранов (`S`: роль, вкладка, язык, флаги модулей, напоминание о копии); при первом запуске новой версии правки оценок прежнего формата (`S.ed`, `S.addW`) переносятся в `store` с записью в аудит (`actor:'migration'`). Начальные данные строит `buildSeed` из seed-генератора (числа демо неизменны: Мадина Тургунова 4,8→3,8, Азиз Расулов 3,3→3,9, оценки ≈ 23/43/28/5 %), один раз, без записи в аудит. Правка оценки в «Журнале» — `store.setGrade(…,'me')` (аудит, откат кнопкой «Откатить»); оценка 2 вызывает `notify.scan` (если модуль включён). Масштабы «Центр» и «Школа» (модуль `multiorg`) и прочие предметы кроме русского — демонстрационные: живут в памяти/`S.ed`, не в `store`.
+Оболочка: `kabinet/manifest.webmanifest`, `kabinet/sw.js` (кэш `natija-shell-v1`, «сначала кэш, фоном обновляем»; при изменении файлов оболочки менять `VERSION`), `kabinet/icons/`; строки интерфейса — `kabinet/i18n.js` (ru и uz, кириллица).
+
 ## Контракт адаптера хранилища
 ```
 { load() → state | null,           // синхронно; null — данных ещё нет
@@ -94,4 +101,4 @@ console.log(N.crm.feed(store.state,c.id).map(e=>e.text),N.crm.whoToCall(store.st
 ```
 Готовые: `Natija.adapters.memory(initial)`, `Natija.adapters.localStorage(key, {storage})` (формат `{v:1, s:состояние}`; недоступное хранилище не ломает работу). `http` — заготовка (см. комментарий в коде): `GET/PUT {base}/state`, ревизии, `409` при конфликте, SSE `{base}/events`; сетевых запросов в самом ядре нет.
 
-Тесты: `node tools/test/kabinet-core.js` (основа и числа демо), `node tools/test/kabinet-crm.js` (CRM, расписание, посещаемость, права, уведомления, флаги модулей), `node tools/test/kabinet.js` (демо в браузере, нужен playwright).
+Тесты: `node tools/test/kabinet-core.js` (основа и числа демо), `node tools/test/kabinet-crm.js` (CRM, расписание, посещаемость, права, уведомления, флаги модулей), `node tools/test/kabinet.js` (демо в браузере по http: сохранение и аудит, язык, service worker и офлайн, копия файлом, 360/768/1280 px; нужен playwright).

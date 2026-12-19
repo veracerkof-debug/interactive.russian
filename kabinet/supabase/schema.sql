@@ -59,3 +59,9 @@ create table if not exists public.events (               -- журнал
   data       jsonb not null default '{}'
 );
 create index if not exists events_attempt_idx on public.events (attempt_id, at);
+
+-- индексы для панели статистики
+create index if not exists attempts_started_idx   on public.attempts (started_at desc);
+create index if not exists attempts_status_idx    on public.attempts (assignment_code, status);
+create index if not exists assignments_group_idx  on public.assignments (group_name, created_at desc);
+create index if not exists students_group_idx     on public.students (group_id);

@@ -81,6 +81,18 @@ const teacher={
    const g=await api('/rest/v1/groups?select=id&name=eq.'+encodeURIComponent(a.group_name),{token:s.token});
    if(g&&g[0]&&a.students.length)await api('/rest/v1/students?on_conflict=name,group_id',{method:'POST',body:a.students.map(n=>({name:n,group_id:g[0].id})),token:s.token,headers:H})}
   await api('/rest/v1/assignments?on_conflict=code',{method:'POST',token:s.token,headers:H,body:[{code:a.code,title:a.title,chapter:a.chapter,lessons:a.lessons,steps:a.steps,rules:a.rules,due:a.due||null,group_name:a.group_name||null}]})},
+ // ── для панели статистики (все функции — RPC, доступны только учителю: см. supabase/rls.sql) ──
+ _t(){const s=teacher.session();if(!s)throw new Error('Сначала войдите');return s.token},
+ async listAssignments(g){return (await rpc('teacher_assignments',{g:g||null},teacher._t()))||[]},
+ async listResults(o){o=o||{};const r=await rpc('teacher_results',{c:o.code||null,g:o.group||null,since:o.since||null},teacher._t());
+  return (r||[]).map(x=>({a:{id:x.id,code:x.code,name:x.name,status:x.status,score:x.score,max:x.max,grade:x.grade,time_ms:x.time_ms,answers:x.answers||[],violations:x.violations||[],steps:x.steps||{},started_at:x.started_at,finished_at:x.finished_at},ev:x.ev||[]}))},
+ async questionStats(code){return (await rpc('teacher_question_stats',{acode:code},teacher._t()))||[]},
+ async listGroups(){return (await rpc('teacher_groups',{},teacher._t()))||[]},
+ async upsertStudent(group,name){return rpc('teacher_upsert_student',{g:group,n:name},teacher._t())},
+ async renameStudent(id,name){return rpc('teacher_rename_student',{sid:id,n:name},teacher._t())},
+ async moveStudent(id,group){return rpc('teacher_move_student',{sid:id,g:group},teacher._t())},
+ async deleteStudent(id){return rpc('teacher_delete_student',{sid:id},teacher._t())},
+ async pushRoster(groups){let n=0;for(const g of groups)for(const st of g.students){await teacher.upsertStudent(g.name,st.name);n++}return n},
  async results(code){const s=teacher.session();if(!s)throw new Error('Сначала войдите');
   const at=await api('/rest/v1/attempts?select=*&assignment_code=eq.'+encodeURIComponent(code)+'&order=started_at.asc',{token:s.token});
   return (at||[]).map(x=>({a:{id:x.id,code:x.assignment_code,name:x.student_name,status:x.status,score:x.score,max:x.max_score,grade:x.grade,time_ms:x.time_ms,answers:x.answers||[],violations:x.violations||[],steps:x.steps||{},started_at:x.started_at,finished_at:x.finished_at},ev:[]}))}

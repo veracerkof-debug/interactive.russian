@@ -166,7 +166,7 @@ const toast=t=>{let e=document.createElement('div');e.className='toast';e.textCo
 const gcl=v=>v==null?'g0':v==='н'?'gn':'g'+v;
 const gcell=(v,attrs='')=>`<span class="gr ${gcl(v)}" ${attrs}>${v==null?'·':v}</span>`;
 const spark=(a,w=120,h=34)=>{if(a.length<2)return '';const p=a.map((v,i)=>(i/(a.length-1)*(w-6)+3).toFixed(1)+','+(h-3-(v-2)/3*(h-6)).toFixed(1)).join(' ');return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="var(--acc)" stroke-width="2" points="${p}"/></svg>`};
-const TABS={me:[['today'],['groups'],['asg'],['jour'],['people'],['set']],dir:[['svod','Сводка'],['vis','Как показывать успехи?'],['rate','Рейтинги'],['safe','Данные и безопасность'],['kund','Выгрузка в Kundalik']],tea:[['jour','Журнал'],['hw','Домашка'],['ktp','План (КТП)'],['mat','Материалы'],['rep','Отчёт по группе']],stu:[['today','Сегодня'],['grades','Мои оценки'],['rank','Рейтинг']],par:[['child','Мой ребёнок'],['tg','Telegram']]};
+const TABS={me:[['today'],['groups'],['asg'],['stats'],['roster'],['jour'],['people'],['set']],dir:[['svod','Сводка'],['vis','Как показывать успехи?'],['rate','Рейтинги'],['safe','Данные и безопасность'],['kund','Выгрузка в Kundalik']],tea:[['jour','Журнал'],['hw','Домашка'],['ktp','План (КТП)'],['mat','Материалы'],['rep','Отчёт по группе']],stu:[['today','Сегодня'],['grades','Мои оценки'],['rank','Рейтинг']],par:[['child','Мой ребёнок'],['tg','Telegram']]};
 const ROLES=()=>({me:T('role.me'),dir:T('role.dir'),tea:T('role.tea'),stu:T('role.stu'),par:T('role.par')});
 const tabsFor=r=>r==='dir'&&(S.mod.funnel||S.mod.billing)?TABS.dir.concat([['crm','CRM']]):TABS[r];
 const GUIDE={
@@ -542,7 +542,7 @@ function saveSettings(k){const P=persistStore(),A='me',v=id=>document.getElement
 // ── «Задания»: выдать задание по ссылке (zadanie/), посмотреть результаты ──
 const ZS=window.ZS,AZ={idx:null,loading:false,remote:{},msg:''};
 function azLoad(){if(AZ.idx||AZ.loading)return;AZ.loading=true;fetch('zadanie/data/index.json').then(r=>r.json()).then(j=>{AZ.idx=j.chapters;AZ.loading=false;if(S.role==='me'&&S.tab.me==='asg')render()}).catch(()=>{AZ.loading=false;AZ.idx=[];AZ.err=true;if(S.role==='me'&&S.tab.me==='asg')render()})}
-const azS=()=>S.az=S.az||{ch:'zvuki',ls:[1],steps:{theory:true,train:true,test:true},qSec:45,totalMin:0,nTest:8,nTrain:10,cheat:'warn',maxWarn:2,fs:false,acc:false,due:'',grp:'g0',title:'',open:null,link:'',linkCode:''};
+const azS=()=>S.az=S.az||{ch:'zvuki',ls:[1],steps:{theory:true,train:true,test:true},qSec:45,totalMin:0,nTest:8,nTrain:10,cheat:'warn',maxWarn:2,fs:false,acc:false,due:'',grp:'Б',title:'',open:null,link:'',linkCode:''};
 function azRead(){const z=azS(),v=id=>document.getElementById(id);if(!v('az-title'))return;
  z.title=v('az-title').value;['qSec','totalMin','nTest','nTrain','maxWarn'].forEach(k=>{const e=v('az-'+k);if(e)z[k]=+e.value});
  z.cheat=v('az-cheat').value;z.fs=v('az-fs').checked;z.acc=v('az-acc').checked;z.due=v('az-due').value;z.grp=v('az-grp').value;
@@ -551,14 +551,14 @@ const azCh=()=>(AZ.idx||[]).find(c=>c.id===azS().ch);
 function azStatus(a){if(a.status==='done')return ['ok',T('asg.st.done')];if(a.status==='ended_by_rule')return ['w',T('asg.st.ended')];if(a.status==='aborted')return ['w',T('asg.st.aborted')];if(a.status==='test')return ['',T('asg.st.test')];return ['',T('asg.st.started')]}
 function azRows(asg){const m={};ZS.localResults(asg.code).forEach(o=>m[o.a.id]=o);(AZ.remote[asg.code]||[]).forEach(o=>m[o.a.id]=o);return Object.values(m)}
 function azResults(asg){const rows=azRows(asg),names=new Set(rows.map(o=>ZS.nname(o.a.name)));
- const g=GR.find(x=>x.label===asg.group_name),missing=(g?students(g).map(x=>x.name):asg.students||[]).filter(n=>!names.has(ZS.nname(n)));
+ const cur=asg.group_name?window.NatijaRoster.students(asg.group_name).map(x=>x.name):[],missing=(cur.length?cur:asg.students||[]).filter(n=>!names.has(ZS.nname(n)));
  const tr=rows.sort((a,b)=>String(a.a.name).localeCompare(b.a.name,'ru')).map(o=>{const a=o.a,[c,t]=azStatus(a),vi=(a.violations||[]).length,st=a.steps||{};
   const lv=(a.violations||[]).map(v=>v.type).reduce((m,x)=>(m[x]=(m[x]||0)+1,m),{});
   return `<tr><td><b>${esc(a.name)}</b></td><td><span class="chip ${c}">${esc(t)}</span></td><td>${st.theory&&st.theory.done?'✓':'—'}</td><td>${st.train&&st.train.tot?st.train.ok+'/'+st.train.tot:'—'}</td><td>${a.score==null?'—':a.score+'/'+a.max}</td><td>${a.grade||'—'}</td><td>${a.time_ms?Math.round(a.time_ms/1000)+' c':'—'}</td><td>${vi?`<span class="chip w" title="${esc(Object.entries(lv).map(([k,n])=>k+'×'+n).join(', '))}">${vi}</span>`:'0'}</td></tr>`}).join('');
  return `<div class="scroll" style="max-height:none"><table><thead><tr><th>${T('asg.col.name')}</th><th>${T('asg.st')}</th><th>${T('asg.sTheory')}</th><th>${T('asg.sTrain')}</th><th>${T('asg.col.res')}</th><th>${T('asg.col.gr')}</th><th>${T('asg.col.time')}</th><th>${T('asg.col.viol')}</th></tr></thead><tbody>${tr||`<tr><td colspan="8" class="mut">—</td></tr>`}</tbody></table></div>
  ${missing.length?`<p class="small mut" style="margin-top:8px">${T('asg.notopen')}: ${missing.map(esc).join(', ')}</p>`:''}`}
 VIEWS['me.asg']=function(){azLoad();const z=azS(),ch=azCh(),remote=ZS.remoteOn(),ses=ZS.teacher.session();
- const gl=myGroups();
+ const RO=window.NatijaRoster,gl=RO.GROUPS.map(n=>({id:n,label:n,n:RO.students(n).length}));if(!gl.some(g=>g.id===z.grp)&&z.grp!=='')z.grp='Б';
  const form=!AZ.idx?`<p class="mut">…</p>`:AZ.err?`<p class="chip w">zadanie/data/index.json</p>`:`
  <div class="grid g2"><div><label class="small">${T('asg.title')}<br><input type="text" id="az-title" value="${esc(z.title)}" placeholder="${esc(ch?ch.t:'')}" style="width:100%"></label></div>
  <div><label class="small">${T('asg.chapter')}<br><select data-sel="azch" style="width:100%">${AZ.idx.map(c=>`<option value="${c.id}" ${c.id===z.ch?'selected':''}>${esc(c.t)}</option>`).join('')}</select></label></div></div>
@@ -571,7 +571,8 @@ VIEWS['me.asg']=function(){azLoad();const z=azS(),ch=azCh(),remote=ZS.remoteOn()
  <div class="grid g4" style="margin-top:10px"><label class="small">${T('asg.cheat')}<br><select id="az-cheat" style="width:100%">${['warn','end','log'].map(k=>`<option value="${k}" ${z.cheat===k?'selected':''}>${T('asg.c.'+k)}</option>`).join('')}</select></label>
  <label class="small">${T('asg.maxWarn')}<br><input type="number" id="az-maxWarn" value="${z.maxWarn}" min="0" max="10" style="width:100%"></label>
  <label class="small">${T('asg.due')}<br><input type="date" id="az-due" value="${esc(z.due)}" style="width:100%"></label>
- <label class="small">${T('asg.group')}<br><select id="az-grp" style="width:100%">${gl.map(g=>`<option value="${g.id}" ${z.grp===g.id?'selected':''}>${esc(g.label)}</option>`).join('')}<option value="" ${z.grp===''?'selected':''}>${T('asg.nogroup')}</option></select></label></div>
+ <label class="small">${T('asg.group')}<br><select id="az-grp" style="width:100%">${gl.map(g=>`<option value="${g.id}" ${z.grp===g.id?'selected':''}>${esc(g.label)} (${g.n})</option>`).join('')}<option value="" ${z.grp===''?'selected':''}>${T('asg.nogroup')}</option></select></label></div>
+ ${z.grp&&!gl.find(g=>g.id===z.grp).n?`<p class="small mut" style="margin:8px 0 0">${T('asg.empty.group')} <button class="btn sec" data-tab="roster" style="padding:2px 10px">${T('tab.roster')}</button></p>`:''}
  <div class="sp" style="margin:10px 0;gap:14px"><label><input type="checkbox" id="az-fs" ${z.fs?'checked':''}> ${T('asg.fs')}</label><label><input type="checkbox" id="az-acc" ${z.acc?'checked':''}> ${T('asg.acc')}</label></div>
  <button class="btn" data-az="create">${T('asg.create')}</button>`;
  const link=z.link?`<div class="card" style="background:var(--tint)"><b>${T('asg.link')}</b><div class="small" style="word-break:break-all;margin:6px 0;max-height:5.5em;overflow:auto" id="az-linktx">${esc(z.link)}</div><button class="btn" data-az="copylink">${T('asg.copy')}</button> <button class="btn sec" data-az="testlink">${T('asg.try')}</button>${remote&&!(ses&&AZ.pub===z.linkCode)?`<p class="small mut" style="margin-top:8px">${T('asg.needpub')}</p>`:''}</div>`:'';
@@ -588,7 +589,7 @@ function azCopy(t,msg){const done=()=>{AZ.msg=msg;render();setTimeout(()=>{AZ.ms
 document.addEventListener('click',async e=>{const el=e.target.closest('[data-az]');if(!el)return;const a=el.dataset.az,z=azS(),code=el.dataset.c;
  if(a==='les'){azRead();const n=+el.dataset.n;z.ls=el.checked?[...new Set([...z.ls,n])].sort((x,y)=>x-y):z.ls.filter(x=>x!==n);render();return}
  if(a==='create'){azRead();const ch=azCh();if(!z.ls.length){toast(T('asg.nolessons'));return}if(!['theory','train','test'].some(k=>z.steps[k])){toast(T('asg.nosteps'));return}
-  const g=GR.find(x=>x.id===z.grp);const asg=ZS.saveAsg({title:z.title.trim()||(ch?ch.t:''),chapter:z.ch,lessons:z.ls.slice(),steps:Object.assign({},z.steps),due:z.due,group_name:g?g.label:'',students:g?students(g).map(x=>x.name):[],
+  const asg=ZS.saveAsg({title:z.title.trim()||(ch?ch.t:''),chapter:z.ch,lessons:z.ls.slice(),steps:Object.assign({},z.steps),due:z.due,group_name:z.grp||'',students:z.grp?window.NatijaRoster.students(z.grp).map(x=>x.name):[],
    rules:{qSec:z.qSec||45,totalMin:z.totalMin||0,nTest:z.nTest||8,nTrain:z.nTrain||10,cheat:z.cheat,maxWarn:z.maxWarn,fs:z.fs,accessible:z.acc}});
   z.link=ZS.linkFor(asg,azBase());z.linkCode=asg.code;z.title='';render();return}
  if(a==='copylink'){azCopy(z.link,T('asg.copied'));return}
@@ -676,5 +677,10 @@ function init(){$('#reset').onclick=resetAll;
  render()}
 if(S.lang)I18.setLang(S.lang);
 if(typeof document!=='undefined'&&document.getElementById('view'))init();
+window.NATAPP={VIEWS,render,S:()=>S,T,esc,toast,I18,TODAY,UCH:window.UCH,azBase,azLoad,AZ,azRows,
+ hasPerson:pid=>!!NT.crm.contactForPerson(persistStore().state,pid),
+ demoStudents(){const o=[];groupsFor('bs').slice(0,2).forEach((g,i)=>students(g).forEach(st=>o.push({id:st.id,name:st.name,group:LET[i],ab:st.ab,eff:st.eff,slope:st.slope})));return o},
+ openPerson(pid){const c=NT.crm.contactForPerson(persistStore().state,pid);if(!c)return false;S.tab.me='people';S.pcard=c.id;render();setTimeout(()=>{const x=$('#sc');x&&x.scrollIntoView({behavior:'smooth',block:'start'})},50);return true},
+ go(tab,patch){S.tab.me=tab;if(patch)Object.assign(azS(),patch);S.card=null;S.pcard=null;render();window.scrollTo(0,0)}};
 window.NAT={pstore:()=>PS(),persistStore,exportText,buildSeed,clearCaches,storeCell,I18,student,groupsFor,students,worksOf,avg:(a,b,c,d)=>avg(a,b,c,d),gradesRow,attention,PLAN,pickNums,SCALES,S:()=>S,setScale:s=>{S.scale=s;GR=groupsFor(s)},scoreList,hwList,fin};
 })();

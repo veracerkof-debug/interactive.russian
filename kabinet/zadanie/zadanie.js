@@ -56,6 +56,7 @@ function drawStart(){const st=A.students||[],last=ZS.lastName(A.code);
  const nameBox=st.length?`<label class="f" for="nm">${esc(T('z.name'))}</label><select id="nm"><option value="">${esc(T('z.pick'))}</option>${st.map(n=>`<option ${n===last?'selected':''}>${esc(n)}</option>`).join('')}<option value="__o">${esc(T('z.other'))}</option></select><input type="text" id="nm2" class="hidden" style="display:none;margin-top:8px" placeholder="${esc(T('z.nameph'))}" maxlength="80" autocomplete="off">`
   :`<label class="f" for="nm2">${esc(T('z.name'))}</label><input type="text" id="nm2" placeholder="${esc(T('z.nameph'))}" maxlength="80" autocomplete="name" value="${esc(last)}">`;
  app.innerHTML=`<div class="card"><p class="mut small">${esc(T('z.hello'))}</p><h1>${esc(A.title)}</h1>${A.due?`<p class="small mut">${esc(T('z.due',{d:A.due}))}</p>`:''}
+ <details class="how" open><summary>${esc(T('z.how'))}</summary><ol><li>${esc(T('z.how1'))}</li><li>${esc(T('z.how2'))}</li><li>${esc(T('z.how3'))}</li></ol></details>
  <h3>${esc(T('z.rules'))}</h3>${rulesList()}${nameBox}<p id="err" class="small" style="color:var(--bad);min-height:1.4em"></p><button class="btn wide" id="go">${esc(T('z.start'))}</button></div>`;
  const sel=$('nm');if(sel)sel.addEventListener('change',()=>{$('nm2').style.display=sel.value==='__o'?'block':'none'});
  $('go').onclick=async()=>{let n=sel&&sel.value&&sel.value!=='__o'?sel.value:($('nm2').value||'');n=n.trim().replace(/\s+/g,' ');if(!n){$('err').textContent=T('z.needname');return}
@@ -102,10 +103,10 @@ function drawTrain(){
 
 // ── тест: сборка вопросов ──
 function build(s){
- if(s.k==='sort'){const items=shuffle(s.items).slice(0,s.n||6);return {k:'sort',l:s.l,text:pick(s.q),cats:s.cats,items,a:null,why:''}}
+ if(s.k==='sort'){const items=shuffle(s.items).slice(0,s.n||6);return {k:'sort',l:s.l,sl:D.tests.indexOf(s),text:pick(s.q),cats:s.cats,items,a:null,why:''}}
  let it=s.items?pick(s.items):{a:s.a,why:s.why,o:s.o};if(Array.isArray(it))it={w:it[0],a:it[1],why:it[2]};
  const q=pick(s.q),inl=q.indexOf('{w}')>=0;
- const B={k:s.k,l:s.l,text:q.replace('{w}',it.w||'').replace('{x}',it.x||''),w:inl?null:(it.w||null),a:it.a,why:it.why||s.why||''};
+ const B={k:s.k,l:s.l,sl:D.tests.indexOf(s),text:q.replace('{w}',it.w||'').replace('{x}',it.x||''),w:inl?null:(it.w||null),a:it.a,why:it.why||s.why||''};
  if(s.k==='one'){const all=it.o||s.o||[],n=s.n||all.length;B.opts=shuffle([B.a,...shuffle(all.filter(x=>x!==B.a)).slice(0,n-1)])}
  if(s.k==='many')B.opts=shuffle(it.o||s.o||[]);
  return B}
@@ -120,6 +121,7 @@ function score(B,a){if(a==null)return 0;
  if(B.k==='sort')return B.items.filter((it,i)=>a[i]===it[1]).length/B.items.length;return 0}
 function fmtA(B,a){if(a==null||(Array.isArray(a)&&!a.some(x=>x!=null&&x!=='')))return T('z.noans');
  if(B.k==='sort')return B.items.map((it,i)=>`${it[0]} — ${a[i]!=null?a[i]:'?'}`).join('; ');if(B.k==='many')return a.join('; ');return String(a)}
+const qShort=B=>(B.text+(B.w?' '+B.w:'')).replace(/\s+/g,' ').slice(0,140); // текст вопроса для разбора у учителя (вопросы выпадают случайно, поэтому храним сам текст)
 function fmtR(B){if(B.k==='sort')return B.items.map(it=>`${it[0]} — ${it[1]}`).join('; ');if(B.k==='many')return B.a.join('; ');return Array.isArray(B.a)?B.a.join(' / '):String(B.a)}
 
 // ── тест: вход ──
@@ -225,7 +227,7 @@ function commit(timeout){const t=run.test;if(!t||t.state!=='running')return;cons
  let a=null;
  if(!timeout){if(B.k==='type'){const v=($('ti')&&$('ti').value||'').trim();a=v||null}else if(B.k==='many')a=cur.sel.length?cur.sel:null;else if(B.k==='sort')a=cur.sel.some(x=>x!=null)?cur.sel:null;else a=cur.sel}
  else addEv('timeout',t.i);
- const ok=score(B,a);t.answers.push({i:t.i,a,ok,ms:Date.now()-qStart,to:!!timeout});t.i++;save();ZS.sync(run);
+ const ok=score(B,a);t.answers.push({i:t.i,a,ok,ms:Date.now()-qStart,to:!!timeout,l:B.l,sl:B.sl,k:B.k,q:qShort(B),c:fmtR(B).slice(0,100)});t.i++;save();ZS.sync(run);
  if(timeout){cur.banner=cur.banner||'';}
  nextQ(false)}
 function finishDone(){finishRun('done');view='result';draw()}
@@ -244,7 +246,8 @@ function drawResult(){const t=run.test;
  const why=t.state==='ended'?T('z.te.ended'):t.state==='aborted'?T('z.te.aborted'):t.note||'';
  if(t.blocked){app.innerHTML=`<div class="card"><p>${esc(T('z.te.used'))}</p></div><button class="btn" id="bk">${esc(T('z.back'))}</button>`;$('bk').onclick=()=>{view='hub';draw()};return}
  const errs=t.qs.map((B,i)=>({B,x:t.answers[i]||{ok:0,a:null}})).filter(o=>o.x.ok<1);
- app.innerHTML=`<div class="card"><h2>${esc(T('z.res.h'))}</h2>${why?`<p class="banner bad">${esc(why)}</p>`:''}<div class="big">${esc(T('z.res.pts',{s:fmtN(t.score),m:t.max}))}</div>${t.grade?`<p><b>${esc(T('z.res.grade',{g:t.grade}))}</b></p>`:''}
+ app.innerHTML=`<div class="card thanks" id="thx"><div class="tick" aria-hidden="true">✓</div><div><h2 id="thxh">${esc(T('z.thx'))}</h2><p class="small mut" id="thxp">${esc(T(ZS.remoteOn()?'z.thx.wait':'z.thx.local'))}</p></div></div>
+ <div class="card"><h2>${esc(T('z.res.h'))}</h2>${why?`<p class="banner bad">${esc(why)}</p>`:''}<div class="big">${esc(T('z.res.pts',{s:fmtN(t.score),m:t.max}))}</div>${t.grade?`<p><b>${esc(T('z.res.grade',{g:t.grade}))}</b></p>`:''}
  ${t.violations.length?`<p class="small mut">${esc(T('z.viol',{n:t.violations.length}))}</p>`:''}<div id="snd" class="small"></div></div>
  <div class="card"><h3>${esc(T('z.res.err'))}</h3>${errs.length?errs.map(o=>`<div class="errq"><b>${gapH(o.B.text)}${o.B.w?' '+gapH(o.B.w):''}</b><div class="small mut">${esc(T('z.res.your'))}: ${esc(fmtA(o.B,o.x.a))}</div><div class="small" style="color:var(--ok)">${esc(T('z.res.right'))}: ${esc(fmtR(o.B))}</div>${o.B.why?`<div class="small mut">${esc(o.B.why)}</div>`:''}</div>`).join(''):`<p>${esc(T('z.res.none'))}</p>`}</div>
  <div class="row"><button class="btn sec" id="cp">${esc(T('z.res.copy'))}</button><button class="btn" id="bk">${esc(T('z.back'))}</button></div><textarea class="code" id="cd" readonly style="display:none;margin-top:10px" aria-label="${esc(T('z.res.code'))}"></textarea>`;
@@ -252,10 +255,11 @@ function drawResult(){const t=run.test;
  $('cp').onclick=async()=>{const s=ZS.pack(run);const ta=$('cd');ta.style.display='block';ta.value=s;ta.select();try{await navigator.clipboard.writeText(s);$('cp').textContent=T('z.res.copied')}catch(e){}};
  showSend()}
 async function showSend(){const el=$('snd');if(!el)return;
- if(!ZS.remoteOn()){el.innerHTML=esc(T('z.res.local'));return}
+ const thx=(ok,msg)=>{const c=$('thx');if(!c)return;c.classList.toggle('bad',ok===false);c.querySelector('.tick').textContent=ok===false?'!':'✓';$('thxh').textContent=T(ok===false?'z.thx.err':'z.thx');$('thxp').textContent=msg};
+ if(!ZS.remoteOn()){el.innerHTML=esc(T('z.res.local'));thx(true,T('z.thx.local'));return}
  el.textContent='…';const r=await (lastSync||ZS.sync(run));if(!$('snd'))return;
- if(r&&r.ok)$('snd').innerHTML=`<span class="chip ok">${esc(T('z.res.sent'))}</span>`;
- else{$('snd').innerHTML=`${esc(T('z.res.nosend'))} <button class="btn sec" id="rt" style="padding:6px 12px;min-height:36px">${esc(T('z.res.retry'))}</button>`;$('rt').onclick=()=>{lastSync=ZS.sync(run);showSend()}}}
+ if(r&&r.ok){$('snd').innerHTML=`<span class="chip ok">${esc(T('z.res.sent'))}</span>`;thx(true,T('z.thx.sent'))}
+ else{thx(false,T('z.thx.errp'));$('snd').innerHTML=`${esc(T('z.res.nosend'))} <button class="btn sec" id="rt" style="padding:6px 12px;min-height:44px">${esc(T('z.res.retry'))}</button>`;$('rt').onclick=()=>{lastSync=ZS.sync(run);showSend()}}}
 
 window.addEventListener('hashchange',()=>location.reload());
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('../sw.js').catch(()=>{});

@@ -2,6 +2,12 @@
 
 Чистый JS без DOM, зависимостей и сети: журнал оценок, настройки школы, расчёты, импорт/экспорт CSV, аудит, хранилище. Не привязано к экранам — подключается в любом сервисе. Данные в примерах вымышленные.
 
+## Файлы ядра
+`natija-core.js` — основа (учёба, настройки, аудит, CSV, адаптеры). Модули подключаются **после** него и добавляют `Natija.<имя>` и свои настройки по умолчанию (`Natija.registerDefaults`): `crm.js` → `Natija.crm`, `schedule.js` → `Natija.schedule`, `attendance.js` → `Natija.attendance`, `access.js` → `Natija.access`, `notify.js` → `Natija.notify`. В Node: `const N=require('./natija-core.js'); require('./crm.js'); …` (модули дополняют тот же объект `N`).
+
+## Отключаемые модули (по умолчанию ВСЕ выключены)
+Кабинет — личный инструмент одного учителя; остальное включается флагами в настройках: `funnel` (воронка лидов и стадии), `billing` (абонементы, платежи, долги), `access` (права по ролям), `notify` (очередь уведомлений), `multiorg` (несколько школ/групп, масштабы). `Natija.modules.set(store,'billing',true,actor)` / `store.setSetting('main','modules',{…})`, проверка — `Natija.modules.enabled(state,org,'billing')`. Сейчас флаги влияют так: `access` выключен → `access.can(…, state)` разрешает всё; `notify` выключен → `notify.scan` ничего не ставит в очередь; остальные — на уровне интерфейса (сами функции CRM работают всегда). Данные и функции модулей остаются в ядре и покрыты тестами.
+
 ## Подключение
 
 ```html
@@ -26,14 +32,25 @@ store.rollback(store.history()[0].id, 'director');                             /
 | Коллекция | Поля |
 |---|---|
 | `orgs` | `name` |
-| `people` | `name`, `roles:[{role, groupId?, childIds?}]` — несколько ролей у одного человека; роли: `student parent teacher homeroom deputy director admin` (`Natija.ROLES`) |
+| `people` | `name`, `roles:[{role, groupId?, childIds?}]` — несколько ролей у одного человека; роли: `student parent teacher homeroom deputy director admin owner` (`Natija.ROLES`) |
 | `groups` | `name`, `grade`, `teacherId`, `days` (1–6), `studentIds` — класс или группа |
 | `subjects` | `name` |
 | `works` | `groupId`, `subjectId`, `date`, `type` (вес типа — в настройках), `title` |
 | `grades` | `workId`, `studentId`, `value` (число по шкале или `'н'`); пустая оценка не хранится |
 | `attendance` | `groupId`, `studentId`, `date`, `status`: `present absent late excused` |
 
-Плюс `state.settings[org]`, `state.audit[]`.
+Плюс `state.settings[org]`, `state.audit[]`. Коллекции модулей (те же правила: `org`, `deletedAt`, аудит):
+
+| Коллекция | Поля |
+|---|---|
+| `contacts` (CRM) | `type` person/org, `name`, `phone`, `email`, `telegram`, `source`, `stage`, `tags[]`, `cls`, `fields{}` (пользовательские поля из настроек), `links[{type:'parent_of'\|'works_at', to}]`, `personId` (ученик — частный случай контакта), `owner` |
+| `deals` | `contactId`, `title`, `amount`, `currency`, `from`, `to`, `status` open/active/closed/cancelled |
+| `payments` | `dealId`, `contactId`, `date`, `amount`, `method` |
+| `tasks` | `contactId?`, `title`, `due`, `assignee`, `status` open/done/cancelled |
+| `events` (лента контакта) | `contactId`, `type` call/message/meeting/note/lesson/payment/stage/task/created, `at`, `text`, `actor` |
+| `slots` / `lessons` | слот недели (`groupId`, `dow` 0–6, `start`, `end`, `teacherId`, `room`) / занятие на дату (+ `slotId`, `status` planned/held/cancelled, `movedFrom`) |
+| `notifications` | `ruleId`, `recipientId`, `channel`, `lang`, `text`, `status` queued/sent/failed/cancelled, `simulated` |
+| `attendance` | (как выше) + `lessonId`, `eventId` |
 
 ## Настройки как данные
 `store.settings(org)` — значения по умолчанию + изменения организации. Меняются `store.setSetting(org, ключ, значение, actor)` (с записью в аудит и откатом):
@@ -46,6 +63,29 @@ store.rollback(store.history()[0].id, 'director');                             /
 - Календарь `Natija.date`: `quarterOf`, `isHoliday`, `lessonDates`, `addDays`, `normDate`.
 - CSV `Natija.csv`: `parseCSV`, `toCSV` (BOM, `;`, CRLF — открывается в Excel), `importClassList(text)` (колонки «ФИО», «Класс») и `applyClassImport(store, result, actor)`, `importGrades(text, state)` (колонки «Ученик, Предмет, Дата, Балл, Тип»; дата `ГГГГ-ММ-ДД` или `ДД.ММ.ГГГГ`) и `applyGradesImport(store, result, actor)`, `kundalikRows(state, groupId, quarter)`, `reportCard(state, studentId, quarter)` (табель — структура данных, печать позже). Разбор ничего не пишет: возвращает `{…, errors:[{line, text}]}` — применяйте после показа ошибок.
 
+## CRM (`crm.js`)
+`addContact`, `updateContact`, `setStage` (пишет событие «смена стадии»), `addTag/removeTag`, `addLink/removeLink` (родитель—ребёнок, «работает в»), `parentsOf/childrenOf/employerOf/membersOf`, `ensureStudentContact(store, personId)` / `contactForPerson` (ученик → контакт); `logEvent`, `feed(state, contactId)` (лента, новые сверху), `lastContact`; сделки/платежи: `addDeal`, `setDealStatus`, `addPayment` (пишет событие), `dealBalance`, `debt(state, contactId, asOf)` (сделки active/closed, начавшиеся не позже даты, минус платежи), `debtors`; задачи: `addTask`, `setTaskStatus`, `doneTask`, `tasks(state, org, {assignee,status,date,contactId})`, `overdue`; поиск: `search(state, org, {q,type,stage,notStage,tags,tagsAny,source,cls,debt,noContactDays,hasOverdue,fields}, today)`, `segment`, `runSegment` (сохранённые сегменты — в настройках), `whoToCall` (нет контакта N дней / просроченные задачи / долг), `funnel`; настройки: `setPipeline` (стадии меняются; нельзя убрать стадию, где есть контакты), `setCustomFields`, `setCrmSetting`; `exportRows` (для CSV).
+
+## Расписание и посещаемость (`schedule.js`, `attendance.js`)
+`schedule.addSlot` (конфликты: учитель/кабинет/группа заняты → ошибка с `err.conflicts`; `{force:true}` — вопреки), `generateLessons(store, slotId, from, to)` (без праздников и дублей), `addLesson`, `cancelLesson`, `moveLesson` (конфликты, праздники, `movedFrom`; пишет событие в ленту учеников), `timetable`. `attendance.mark(store, {lessonId|groupId+date, studentId, status}, actor, {feed})` (повторная отметка заменяет; пишет/обновляет событие «занятие» в ленте контакта), `markLesson`, `stats` (`pct`: опоздавшие посетили, «по уважительной» вне знаменателя — настройка `attendanceRules`), `groupReport`, `missStreak`, `unmarked`.
+
+## Права (`access.js`) и уведомления (`notify.js`)
+`settings.access` — таблица «роль × сущность × чтение/правка/удаление» (`'all'`, `'own'` или `false`), роли `owner admin director deputy teacher homeroom parent student`; `access.can(user, action, entity, record, state)`, `filter`, `sections`, `matrix`, `setAccess`. Свои записи: родитель — своих детей, ученик — себя, учитель — свои группы; финансы (`deals`, `payments`) — только владелец/администратор. `notify`: шаблоны ru/uz и правила в `settings.notify` (оценка ≤ порога, пропуск, долг, напоминание о занятии, срок задачи), `render`, `preview`, `scan(store, today)` (в очередь, без дублей), `dispatch` (каналы-заглушки telegram/sms/email/push: ничего не отправляют, `simulated:true`), `cancel`, `retry`, `queue`.
+
+## Пример (учебный контакт, оплата, пропуск)
+```js
+const N=require('./natija-core.js');['crm','schedule','attendance'].forEach(m=>require('./'+m+'.js'));
+const store=N.createStore({adapter:N.adapters.memory()});
+const g=store.add('groups',{name:'Группа Б',teacherId:'me',studentIds:[]},'me');
+const p=store.add('people',{name:'Мадина',roles:[{role:'student',groupId:g.id}]},'me');store.update('groups',g.id,{studentIds:[p.id]},'me');
+const c=N.crm.ensureStudentContact(store,p.id,'me');                         // ученик → контакт (стадия «ученик»)
+const slot=N.schedule.addSlot(store,{groupId:g.id,dow:1,start:'09:00',end:'10:00',room:'1'},'me');
+const {created}=N.schedule.generateLessons(store,slot.id,'2026-12-07','2026-12-21','me');
+N.attendance.mark(store,{lessonId:created[0].id,studentId:p.id,status:'absent'},'me');   // → событие в ленте контакта
+N.crm.addTask(store,{contactId:c.id,title:'Позвонить маме',due:'2026-12-09',assignee:'me'},'me');
+console.log(N.crm.feed(store.state,c.id).map(e=>e.text),N.crm.whoToCall(store.state,'main','2026-12-20').length);
+```
+
 ## Контракт адаптера хранилища
 ```
 { load() → state | null,           // синхронно; null — данных ещё нет
@@ -54,4 +94,4 @@ store.rollback(store.history()[0].id, 'director');                             /
 ```
 Готовые: `Natija.adapters.memory(initial)`, `Natija.adapters.localStorage(key, {storage})` (формат `{v:1, s:состояние}`; недоступное хранилище не ломает работу). `http` — заготовка (см. комментарий в коде): `GET/PUT {base}/state`, ревизии, `409` при конфликте, SSE `{base}/events`; сетевых запросов в самом ядре нет.
 
-Тесты: `node tools/test/kabinet-core.js`.
+Тесты: `node tools/test/kabinet-core.js` (основа и числа демо), `node tools/test/kabinet-crm.js` (CRM, расписание, посещаемость, права, уведомления, флаги модулей), `node tools/test/kabinet.js` (демо в браузере, нужен playwright).

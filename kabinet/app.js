@@ -97,7 +97,7 @@ function gradeFor(st,w,subj){if(absent(st,w.date))return 'н';
 const gcache={};
 function students(g){const k='st'+g.id+g.size;return wCache[k]||(wCache[k]=Array.from({length:g.size},(_,i)=>student(g.gi,i)))}
 function gradesRow(st,g,subj){const k='gr'+st.id+subj+g.size;return gcache[k]||(gcache[k]=worksOf(g,subj).map(w=>gradeFor(st,w,subj)))}
-const S0={role:'dir',scale:'bs',tab:{dir:'svod',tea:'jour',stu:'today',par:'child'},vis:{mode:'own',pseudo:false,journal:false},ed:{},addW:{},hw:{},done:{},grp:'g0',subj:'rus',stu:'g0s1',kid:'g0s0',qtr:2,hours:3,att:'g0',dirSubj:'rus',guide:true,kg:'g0',kq:2};
+const S0={role:'me',mod:{funnel:false,billing:false,access:false,notify:false,multiorg:false},pcard:null,pgrp:null,pq:'',pf:'all',crmTab:'x',mark:null,scale:'bs',tab:{me:'today',dir:'svod',tea:'jour',stu:'today',par:'child'},vis:{mode:'own',pseudo:false,journal:false},ed:{},addW:{},hw:{},done:{},grp:'g0',subj:'rus',stu:'g0s1',kid:'g0s0',qtr:2,hours:3,att:'g0',dirSubj:'rus',guide:true,kg:'g0',kq:2};
 let S=JSON.parse(JSON.stringify(S0));
 const STORE=NT.adapters.localStorage('natija-demo-v1'); // тот же ключ и формат {v:1,s}, что и раньше
 {const x=STORE.load();if(x)S=Object.assign(S,x)}
@@ -161,9 +161,15 @@ const toast=t=>{let e=document.createElement('div');e.className='toast';e.textCo
 const gcl=v=>v==null?'g0':v==='н'?'gn':'g'+v;
 const gcell=(v,attrs='')=>`<span class="gr ${gcl(v)}" ${attrs}>${v==null?'·':v}</span>`;
 const spark=(a,w=120,h=34)=>{if(a.length<2)return '';const p=a.map((v,i)=>(i/(a.length-1)*(w-6)+3).toFixed(1)+','+(h-3-(v-2)/3*(h-6)).toFixed(1)).join(' ');return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="var(--acc)" stroke-width="2" points="${p}"/></svg>`};
-const TABS={dir:[['svod','Сводка'],['vis','Как показывать успехи?'],['rate','Рейтинги'],['safe','Данные и безопасность'],['kund','Выгрузка в Kundalik']],tea:[['jour','Журнал'],['hw','Домашка'],['ktp','План (КТП)'],['mat','Материалы'],['rep','Отчёт по группе']],stu:[['today','Сегодня'],['grades','Мои оценки'],['rank','Рейтинг']],par:[['child','Мой ребёнок'],['tg','Telegram']]};
-const ROLES={dir:'Директор',tea:'Учитель',stu:'Ученик',par:'Родитель'};
+const TABS={me:[['today','Сегодня'],['groups','Мои группы'],['people','Люди'],['set','Настройки']],dir:[['svod','Сводка'],['vis','Как показывать успехи?'],['rate','Рейтинги'],['safe','Данные и безопасность'],['kund','Выгрузка в Kundalik']],tea:[['jour','Журнал'],['hw','Домашка'],['ktp','План (КТП)'],['mat','Материалы'],['rep','Отчёт по группе']],stu:[['today','Сегодня'],['grades','Мои оценки'],['rank','Рейтинг']],par:[['child','Мой ребёнок'],['tg','Telegram']]};
+const ROLES={me:'Мой кабинет',dir:'Директор',tea:'Учитель',stu:'Ученик',par:'Родитель'};
+const tabsFor=r=>r==='dir'&&(S.mod.funnel||S.mod.billing)?TABS.dir.concat([['crm','CRM']]):TABS[r];
 const GUIDE={
+ 'me.today':'Личный режим: <b>что у меня сегодня?</b> Занятия дня с темой и номерами из учебника, отметка посещаемости в одно касание, мои задачи и те, кому пора позвонить.',
+ 'me.groups':'Мои группы Б и С: ученики, баллы, посещаемость, план и ДЗ из учебника.',
+ 'me.people':'Ученики и родители с историей общения: заметки, звонки, задачи. Откройте карточку.',
+ 'me.set':'Воронка, деньги, права, уведомления и несколько школ — выключены по умолчанию. Включите, чтобы показать директору.',
+ 'dir.crm':'Для директора/владельца: воронка, контакты, задачи, долги. Появляется, когда включены модули.',
  'dir.svod':'Вопрос 1: <b>что я вижу о школе утром за 30 секунд?</b> Покажите сводку и «Список внимания»: нажмите на Мадину Т. — видно причину (провал по теме, пропуски), можно написать родителю.',
  'dir.vis':'Вопрос директору: <b>как показывать успехи?</b> Переключайте варианты — справа сразу видно, что увидит ученик (возьмите Мадину: так виден смысл «топа худших»). Решение за школой.',
  'dir.rate':'Рейтинги школы целиком — только директору. Ученики видят лишь то, что школа включила.',
@@ -180,13 +186,14 @@ const GUIDE={
  'par.child':'Родитель видит оценки, ДЗ, замечания. Данные о ребёнке прозрачны: можно выгрузить или удалить.',
  'par.tg':'Личные оценки приходят только в личный чат бота; в общем канале группы — ДЗ и объявления, без оценок.'};
 
-function render(){GR=groupsFor(S.scale);
+function render(){S.mod=Object.assign({funnel:false,billing:false,access:false,notify:false,multiorg:false},S.mod);S.tab=Object.assign({me:'today'},S.tab);if(!S.mod.multiorg)S.scale='bs';GR=groupsFor(S.scale);
  if(!GR.find(g=>g.id===S.grp))S.grp='g0';if(!GR.find(g=>g.id===S.att))S.att='g0';if(!GR.find(g=>g.id===S.kg))S.kg='g0';
  for(const k of ['stu','kid']){const m=/^g(\d+)s(\d+)$/.exec(S[k]);if(!GR.find(g=>g.id==='g'+m[1])||+m[2]>=gById('g'+m[1]).size)S[k]=k==='stu'?'g0s1':'g0s0'}
  $('#roles').innerHTML=Object.entries(ROLES).map(([k,v])=>`<button data-role="${k}" aria-pressed="${S.role===k}">${v}</button>`).join('');
  $('#scale').innerHTML=Object.entries(SCALES).map(([k,v])=>`<option value="${k}" ${S.scale===k?'selected':''}>${v}</option>`).join('');
- const t=S.tab[S.role];
- $('#tabs').innerHTML=TABS[S.role].map(([k,v])=>`<button data-tab="${k}" aria-selected="${t===k}">${v}</button>`).join('');
+ const tl=tabsFor(S.role);if(!tl.some(x=>x[0]===S.tab[S.role]))S.tab[S.role]=tl[0][0];const t=S.tab[S.role];
+ $('#scale').classList.toggle('hide',!S.mod.multiorg);
+ $('#tabs').innerHTML=tl.map(([k,v])=>`<button data-tab="${k}" aria-selected="${t===k}">${v}</button>`).join('');
  $('#view').innerHTML=VIEWS[S.role+'.'+t]();
  const gd=GUIDE[S.role+'.'+t];$('#guide').innerHTML=S.guide?`<div class="sp"><b>Подсказка показа</b><button class="btn sec right" data-act="guide0" style="padding:2px 8px">×</button></div><div>${gd||''}</div>`:`<button class="btn sec" data-act="guide1" style="padding:2px 8px">Подсказка</button>`;
  save()}
@@ -294,10 +301,137 @@ const VIEWS={
  <div class="grid g2"><div class="card"><h3>Личный чат с ботом (родитель)</h3><div class="grid">${mes.map(([w,v])=>`<div class="tg">${v>=4?'🟢':v===3?'🟡':'🔴'} <b>${esc(st.name)}</b>: ${esc(w.type)} — <b>${v}</b><br><span class="small">Русский язык · ${fds(w.date)} · ${esc(w.title)}</span></div>`).join('')}<div class="tg">📚 ДЗ: ${esc(H[H.length-1].topic)}${H[H.length-1].nums.length?', упр. '+numsLabel(H[H.length-1].nums):''}, до ${fds(H[H.length-1].due)}</div></div></div>
  <div class="card"><h3>Общий канал группы (все видят)</h3><div class="grid"><div class="tg">📣 <b>Объявление:</b> в пятницу контрольная по теме «${esc(chT(planAt(g,slotsOf(g).filter(d=>d<=TODAY).length+2).ch||'prichastie'))}»</div>${H.map(h=>`<div class="tg">📚 ДЗ на ${fds(h.due)}: ${esc(h.topic)}${h.nums.length?', упр. '+numsLabel(h.nums):''}</div>`).join('')}</div><p class="small mut">Оценок и имён нет.</p></div></div>`}};
 
+// ═══ Личный режим (по умолчанию): «Сегодня», «Мои группы», «Люди», карточка. Данные — личное хранилище на ядре (crm/schedule/attendance), тот же seed.
+// Модули funnel/billing/access/notify/multiorg выключены по умолчанию (S.mod) и включаются в «Настройках».
+const MODS=NT.modules.NAMES;
+const MODDESC={funnel:'Лиды и стадии: лид → пробное → ученик → пауза → выбыл; вкладка «Воронка».',billing:'Абонементы, оплаты, долги; в карточке — платежи, в «Людях» — долги.',access:'Права по ролям (ученик — себя, родитель — своих детей, учитель — свои группы, финансы — владельцу).',notify:'Очередь сообщений родителям (ru/uz) с предпросмотром; реальной отправки нет.',multiorg:'Переключатель масштаба («Репетиторский центр», «Школа») и все группы.'};
+const myGroups=()=>GR.slice(0,2);
+const PSC={};
+const PHONE=k=>'+998 9'+(hs(k)%10)+' '+String(100+hs(k+'a')%900)+'-'+String(10+hs(k+'b')%90)+'-'+String(10+hs(k+'c')%90);
+function pstore(){const key=S.scale;if(PSC[key])return PSC[key];
+ let n=0;const store=NT.createStore({adapter:NT.adapters.memory(),now:()=>new Date(Date.UTC(2026,10,30,8,0,0)+(n++)*1000).toISOString()});const A='seed';
+ const gs=myGroups();store.add('orgs',{id:'main',name:'Мои группы'},A);store.add('subjects',{id:'rus',name:'Русский язык'},A);
+ store.add('people',{id:'me',name:'Вы (учитель)',roles:[{role:'teacher'},{role:'owner'}]},A);
+ gs.forEach(g=>{const ss=students(g);ss.forEach(st=>store.add('people',{id:st.id,name:st.name,roles:[{role:'student',groupId:g.id}]},A));
+  store.add('groups',{id:g.id,name:g.label,grade:9,teacherId:'me',days:[1,3,5],studentIds:ss.map(s=>s.id)},A);
+  [1,3,5].forEach(d=>{const start=g.gi===0?'09:00':'10:30',end=g.gi===0?'10:00':'11:30';const sl=NT.schedule.addSlot(store,{groupId:g.id,dow:d,start,end,teacherId:'me',room:'1'},A);NT.schedule.generateLessons(store,sl.id,'2026-12-01','2026-12-31',A)})});
+ const CR=NT.crm;
+ gs.forEach(g=>students(g).forEach(st=>{const sc=CR.ensureStudentContact(store,st.id,A);const sn=st.name.split(' ')[1];const mom=(st.sex==='f'||!/(ов|ев|ин)$/.test(sn)?sn:fem(sn));
+  const pn=['Гулнора','Дилором','Шахло','Нигина','Ольга','Елена','Мунира','Зухра','Лола','Мехри'][hs(st.id+'m')%10]+' '+mom;
+  const pc=CR.addContact(store,{name:pn,phone:PHONE(st.id),telegram:'',tags:['родитель'],stage:null},A);CR.addLink(store,pc.id,'parent_of',sc.id,A);
+  CR.updateContact(store,sc.id,{phone:PHONE(st.id+'s')},A);
+  // история общения: у ≈ 35 % — давно ничего (пора позвонить), у остальных звонок/сообщение в декабре
+  const r=rng('ev'+st.id);if(r()>.35){const d=2+Math.floor(r()*14);const txts=['Позвонила маме: договорились о ДЗ','Написал в Telegram: напомнил о контрольной','Мама сообщила, что ребёнок болел','Обсудили оценки: просит больше упражнений'];{const ty=r()<.5?'call':'message',tx=txts[Math.floor(r()*4)],at='2026-12-'+String(d).padStart(2,'0')+'T10:00:00Z';CR.logEvent(store,pc.id,ty,tx,A,{at});CR.logEvent(store,sc.id,ty,tx+' ('+pn.split(' ')[0]+')',A,{at})}}
+  if(r()>.6)CR.logEvent(store,sc.id,'note',['Хорошо читает вслух, пишет с ошибками в безударных','Нужна помощь с запятыми при причастных оборотах','Быстро решает, но торопится — внимательнее с условием','Стесняется отвечать у доски'][Math.floor(r()*4)],A,{at:'2026-12-0'+(2+Math.floor(r()*7))+'T11:00:00Z'});
+  const dl=CR.addDeal(store,{contactId:sc.id,title:'Абонемент, декабрь',amount:g.gi===0?600000:800000,from:'2026-12-01',to:'2026-12-31'},A);const q=r();
+  if(q<.65)CR.addPayment(store,{dealId:dl.id,date:'2026-12-0'+(1+Math.floor(r()*5)),amount:dl.amount,method:['cash','card','payme'][Math.floor(r()*3)]},A);else if(q<.85)CR.addPayment(store,{dealId:dl.id,date:'2026-12-10',amount:dl.amount/2,method:'transfer'},A)}));
+ // посещаемость до сегодняшнего дня (сегодняшние занятия — не отмечены; по модели демо пропуски совпадают с журналом)
+ store.list('lessons').forEach(l=>{if(l.date>=TODAY)return;const g=gById(l.groupId);students(g).forEach(st=>{const a=absent(st,l.date);NT.attendance.mark(store,{lessonId:l.id,studentId:st.id,status:a?'absent':'present'},A,{feed:a})})});
+ // задачи: по ученикам из «списка внимания», по группам
+ gs.forEach(g=>{attention(g,'rus').slice(0,3).forEach((x,i)=>{const sc=CR.contactForPerson(store.state,x.st.id);const par=CR.parentsOf(store.state,sc.id)[0];
+   CR.addTask(store,{contactId:sc.id,title:'Написать родителю ('+(par?par.name:'—')+'): '+x.why[0],due:i===0?'2026-12-17':TODAY,assignee:'me'},A);
+   CR.logEvent(store,sc.id,'note','Обратить внимание: '+x.why.join('; '),A,{at:'2026-12-14T12:00:00Z'})});
+  CR.addTask(store,{title:'Проверить ДЗ группы «'+g.label+'»',due:TODAY,assignee:'me',org:'main'},A)});
+ CR.addTask(store,{title:'Подобрать упражнения на понедельник',due:'2026-12-21',assignee:'me'},A);
+ // лиды — видны, если включена воронка
+ const nL=S.scale==='bs'?5:S.scale==='center'?30:60;const POOL=POOLS[0];
+ for(let i=0;i<nL;i++){const r=rng('lead'+i);const sex=r()<.5?'m':'f';const fn=(sex==='m'?POOL.m:POOL.f)[Math.floor(r()*(sex==='m'?POOL.m:POOL.f).length)],sn=POOL.s[Math.floor(r()*POOL.s.length)];
+  const c=CR.addContact(store,{name:fn+' '+(sex==='f'?fem(sn):sn),phone:PHONE('l'+i),source:['Рекомендация','Instagram','Telegram','Сайт'][Math.floor(r()*4)],stage:r()<.6?'lead':'trial',tags:['9 класс'],cls:''},A);
+  if(r()<.7)CR.logEvent(store,c.id,'call','Первый звонок: интересуется подготовкой к сертификату',A,{at:'2026-12-1'+(Math.floor(r()*8))+'T09:30:00Z'})}
+ return PSC[key]=store}
+const PS=()=>{const st=pstore();if(JSON.stringify(st.settings().modules)!==JSON.stringify(S.mod)){NT.modules.NAMES&&Object.keys(S.mod).forEach(k=>{if(st.settings().modules[k]!==S.mod[k])NT.modules.set(st,k,S.mod[k],'me')})}return st};
+const ST=()=>PS().state;
+const CRM=()=>NT.crm;
+const EVN=NT.crm.EVENT_NAMES;
+const fdt=a=>fd(a.slice(0,10));
+const moneyF=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0сум';
+const stOfContact=c=>c&&c.personId?student(...c.personId.slice(1).split('s').map(Number)):null;
+const gOfContact=c=>{const p=ST().people.find(x=>x.id===c.personId);const gid=p&&p.roles[0].groupId;return gid?gById(gid):null};
+function feedHTML(cid,n){const ev=CRM().feed(ST(),cid,{limit:n||12,types:S.mod.billing?null:CRM().EVENT_TYPES.filter(t=>t!=='payment')});return ev.length?ev.map(e=>`<div class="sp" style="padding:5px 0;border-top:1px solid var(--sep);align-items:flex-start"><span class="chip">${EVN[e.type]}</span><span style="flex:1;min-width:150px">${esc(e.text)}</span><span class="small mut">${fdt(e.at)}</span></div>`).join(''):'<span class="mut small">Пока ничего нет.</span>'}
+function taskRows(list){return list.map(t=>{const c=t.contactId?ST().contacts.find(x=>x.id===t.contactId):null;const over=t.due<TODAY;
+ return `<div class="sp" style="padding:7px 0;border-top:1px solid var(--sep)"><button class="btn sec" style="padding:2px 9px" data-act="taskdone" data-id="${t.id}">Готово</button><span style="flex:1;min-width:150px">${esc(t.title)}${c?` · <a href="#" data-act="pcard" data-id="${c.id}">${esc(c.name)}</a>`:''}</span><span class="chip ${over?'w':''}">${over?'просрочено · ':''}${fd(t.due)}</span></div>`}).join('')||'<span class="mut small">Задач нет.</span>'}
+const SNAME={present:'был',absent:'нет',late:'опоздал',excused:'уваж.'};
+function lessonBlock(l){const g=gById(l.groupId),ss=students(g);const idx=slotsOf(g).filter(d=>d<l.date).length,p=planAt(g,idx);const nm=p.ch?pickNums(p.ch,p.l,g.id+l.date,3):[];
+ const marked=ss.filter(s=>ST().attendance.some(a=>!a.deletedAt&&a.lessonId===l.id&&a.studentId===s.id)).length;const open=S.mark===l.id;
+ return `<div class="card" style="margin:0"><div class="sp"><b>${l.start}–${l.end}</b><span class="chip">${esc(g.label)}</span><span class="chip ${marked===ss.length?'ok':''}">отмечено ${marked} из ${ss.length}</span><button class="btn sec right" data-act="mark" data-id="${l.id}" style="padding:3px 10px">${open?'Свернуть':'Отметить'}</button></div>
+ <div style="margin:6px 0"><b>${esc(p.title)}</b>${p.ch?` <span class="small mut">(${esc(chT(p.ch))})</span>`:''}</div>
+ <div class="small">${nm.length?`ДЗ-кандидаты: <a href="../#ex-${p.ch}-${runs(nm).join(',')}" target="_blank">упр. ${numsLabel(nm)}</a>`:p.type?esc(p.type):''}</div>
+ ${open?`<div class="sp" style="margin-top:10px;gap:6px">${ss.map(s=>{const a=ST().attendance.find(x=>!x.deletedAt&&x.lessonId===l.id&&x.studentId===s.id);const v=a?a.status:null;return `<button class="chip" style="cursor:pointer;border:1px solid var(--sep);${v==='absent'?'background:#f8d9d3;color:#8a2b20':v==='present'?'background:#d6ecdf;color:#1f6b40':v?'background:#fbe9b7;color:#6b4a00':''}" data-act="cyc2" data-l="${l.id}" data-s="${s.id}">${esc(s.name.split(' ')[0])}: ${v?SNAME[v]:'—'}</button>`}).join('')}</div><div class="small mut" style="margin-top:6px">Нажмите на имя: был → нет → опоздал → уважительная → был. Пропуск попадёт в историю ученика.</div>`:''}</div>`}
+
+VIEWS['me.today']=function(){const ls=NT.schedule.timetable(ST(),'main',{from:TODAY,to:TODAY});const me=NT.crm.tasks(ST(),'main',{status:'open',assignee:'me'}).filter(t=>t.due<=addDays(TODAY,7));
+ const call=NT.crm.whoToCall(ST(),'main',TODAY).filter(x=>x.contact.personId&&(x.why.some(w=>w.kind==='stale'||w.kind==='overdue')||(S.mod.billing&&x.why.some(w=>w.kind==='debt')))).slice(0,6);
+ return `<div class="sp"><h2 style="margin:0">Сегодня · пт, 18 декабря</h2></div>
+ <h3 style="margin-top:12px">Занятия</h3><div class="grid g2">${ls.map(lessonBlock).join('')||'<div class="card mut">Сегодня занятий нет.</div>'}</div>
+ <div class="card" style="margin-top:14px"><h3>Мои задачи <span class="chip">${me.length}</span></h3>${taskRows(me)}
+ <div class="sp" style="margin-top:10px"><input type="text" id="tnew" placeholder="Новая задача" style="flex:1;min-width:150px"><input type="date" id="tdue" value="${addDays(TODAY,1)}"><button class="btn" data-act="taskadd">Добавить</button></div></div>
+ <div class="card"><h3>Кому пора напомнить или перезвонить <span class="chip">${call.length}</span></h3><p class="small mut">Давно не было разговора с родителем, просроченная задача${S.mod.billing?', долг':''}.</p>
+ ${call.map(x=>{const c=x.contact,par=NT.crm.parentsOf(ST(),c.id)[0];return `<div class="sp" style="padding:7px 0;border-top:1px solid var(--sep)"><a href="#" data-act="pcard" data-id="${c.id}"><b>${esc(c.name)}</b></a><span class="chip">${esc(c.cls)}</span><span class="small mut" style="flex:1;min-width:140px">${par?esc(par.name)+' · '+esc(par.phone):''}</span>${x.why.filter(w=>w.kind!=='debt'||S.mod.billing).map(w=>`<span class="chip w">${w.kind==='stale'?(w.never?'не общались':w.days+' дн. без связи'):w.kind==='overdue'?'просрочено: '+w.count:'долг '+moneyF(w.amount)}</span>`).join('')}${par?`<button class="btn sec" style="padding:2px 9px" data-act="callnow" data-id="${par.id}">Записать звонок</button>`:''}</div>`}).join('')||'<span class="mut small">Всем недавно писали.</span>'}</div>`};
+
+function grpStats(g){const ss=students(g);const a=mean(ss.map(s=>avg(s,g,'rus',2)).filter(v=>v!=null));const att=mean(ss.map(s=>NT.attendance.stats(ST(),s.id,{groupId:g.id}).pct).filter(v=>v!=null));return{n:ss.length,a,att}}
+VIEWS['me.groups']=function(){if(S.pgrp&&myGroups().some(g=>g.id===S.pgrp))return groupDetail(gById(S.pgrp));
+ return `<h2>Мои группы</h2><div class="grid g2">${myGroups().map(g=>{const s=grpStats(g);const nx=NT.schedule.timetable(ST(),'main',{groupId:g.id,from:TODAY}).slice(0,1)[0];
+ return `<div class="card" style="margin:0"><div class="sp"><h3 style="margin:0">${esc(g.label)}</h3><span class="chip">${g.gi===0?'слабее':'сильнее'}</span></div>
+ <div class="grid g4" style="margin:10px 0"><div class="kpi"><b>${s.n}</b><span>учеников</span></div><div class="kpi"><b>${f1(s.a)}</b><span>средний, II четверть</span></div><div class="kpi"><b>${s.att==null?'—':Math.round(s.att*100)+'%'}</b><span>посещаемость</span></div></div>
+ <div class="small mut">Пн · Ср · Пт, ${g.gi===0?'09:00–10:00':'10:30–11:30'}${nx?' · ближайшее: '+fd(nx.date):''}</div><div class="sp" style="margin-top:10px"><button class="btn" data-act="pgrp" data-id="${g.id}">Открыть группу</button></div></div>`}).join('')}</div>`};
+function groupDetail(g){const ss=students(g);const idx=slotsOf(g).filter(d=>d<=TODAY).length;const plan=[0,1,2,3,4].map(j=>planAt(g,idx+j));const H=hwList(g).slice().reverse().slice(0,3);const al=attention(g,'rus').map(x=>x.st.id);
+ return `<div class="sp"><button class="btn sec" data-act="pgrp0">‹ Все группы</button><h2 style="margin:0">${esc(g.label)}</h2><span class="chip">Пн · Ср · Пт, ${g.gi===0?'09:00':'10:30'}</span></div>
+ <div class="card" style="margin-top:12px"><h3>Ученики</h3><div class="scroll" style="max-height:360px"><table><thead><tr><th>Ученик</th><th>Балл</th><th>Посещ.</th><th>ДЗ</th><th></th></tr></thead><tbody>${ss.map(s=>{const c=NT.crm.contactForPerson(ST(),s.id),a=avg(s,g,'rus',2),at=NT.attendance.stats(ST(),s.id,{groupId:g.id}).pct;
+ return `<tr><td><a href="#" data-act="pcard" data-id="${c.id}">${esc(s.name)}</a></td><td>${f1(a)}</td><td>${at==null?'—':Math.round(at*100)+'%'}</td><td>${Math.round(hwPct(s,g)*100)}%</td><td>${al.includes(s.id)?'<span class="chip w">внимание</span>':''}</td></tr>`}).join('')}</tbody></table></div></div>
+ <div class="grid g2"><div class="card"><h3>План и темы</h3>${plan.map((p,j)=>{const nm=p.ch?pickNums(p.ch,p.l,g.id+'plan'+j,3):[];return `<div style="padding:6px 0;border-top:1px solid var(--sep)"><b>${esc(p.title)}</b><br><span class="small mut">${p.ch?esc(chT(p.ch))+' · ':''}${nm.length?`<a href="../#ex-${p.ch}-${runs(nm).join(',')}" target="_blank">упр. ${numsLabel(nm)}</a>`:p.type||''}</span></div>`}).join('')}</div>
+ <div class="card"><h3>Домашка из учебника</h3>${H.map(h=>`<div style="padding:6px 0;border-top:1px solid var(--sep)"><b>${hwT(h)}</b><br><span class="small mut">${h.nums.length?`<a href="${hwLink(h)}" target="_blank">упр. ${numsLabel(h.nums)}</a>`:'прочитать тему'} · до ${fd(h.due)}</span></div>`).join('')}
+ <div class="sp" style="margin-top:10px"><button class="btn sec" data-act="goto" data-tab="hw" data-g="${g.id}">Задать ДЗ</button><button class="btn sec" data-act="goto" data-tab="jour" data-g="${g.id}">Журнал оценок</button><button class="btn sec" data-act="goto" data-tab="ktp" data-g="${g.id}">План (КТП)</button></div></div></div>`}
+
+function peopleList(opts){opts=opts||{};const st=ST(),f=S.pf||'all',q=S.pq||'';const flt={q};
+ let list=NT.crm.search(st,'main',flt,TODAY).filter(c=>c.type==='person');
+ if(!S.mod.funnel&&!opts.all)list=list.filter(c=>c.stage!=='lead'&&c.stage!=='trial');
+ if(f==='students')list=list.filter(c=>c.personId);else if(f==='parents')list=list.filter(c=>c.tags.includes('родитель'));else if(f!=='all'&&f[0]==='g')list=list.filter(c=>c.personId&&c.cls===gById(f).label);else if(f.indexOf('st:')===0)list=list.filter(c=>c.stage===f.slice(3));
+ const stages=NT.crm.cfg(st).pipeline;
+ return `<div class="sp"><input type="text" data-sel="pq" value="${esc(q)}" placeholder="Поиск: имя, телефон" style="flex:1;min-width:160px"><select data-sel="pf"><option value="all">Все</option><option value="students" ${f==='students'?'selected':''}>Ученики</option><option value="parents" ${f==='parents'?'selected':''}>Родители</option>${myGroups().map(g=>`<option value="${g.id}" ${f===g.id?'selected':''}>${esc(g.label)}</option>`).join('')}${S.mod.funnel?stages.map(s=>`<option value="st:${s.id}" ${f==='st:'+s.id?'selected':''}>Стадия: ${esc(s.name)}</option>`).join(''):''}</select></div>
+ <div class="small mut" style="margin:6px 0">Найдено: ${list.length}</div>
+ <div class="card" style="padding:4px 14px">${list.slice(0,60).map(c=>{const s=NT.crm.summary(st,c,TODAY);const kids=NT.crm.childrenOf(st,c.id);
+ return `<div class="sp" style="padding:8px 0;border-top:1px solid var(--sep)"><a href="#" data-act="pcard" data-id="${c.id}"><b>${esc(c.name)}</b></a>${c.cls?`<span class="chip">${esc(c.cls)}</span>`:''}${kids.length?`<span class="chip">родитель: ${esc(kids[0].name.split(' ')[0])}</span>`:''}${S.mod.funnel&&c.stage?`<span class="chip">${esc((stages.find(x=>x.id===c.stage)||{}).name||'')}</span>`:''}${S.mod.billing&&s.debt>0?`<span class="chip w">долг ${moneyF(s.debt)}</span>`:''}${s.overdue?'<span class="chip w">задача просрочена</span>':''}<span class="small mut right">${esc(c.phone||'')}</span></div>`}).join('')||'<span class="mut small">Никого не нашлось.</span>'}${list.length>60?'<div class="small mut" style="padding:8px 0">Показаны первые 60 — уточните поиск.</div>':''}</div>`}
+VIEWS['me.people']=function(){return `<h2>Люди</h2><p class="small mut">Ученики и родители: история общения, заметки, задачи. ${S.mod.funnel?'':'Лиды и воронка выключены (Настройки).'}</p>`+peopleList()+`<div id="sc">${S.pcard?contactCard(S.pcard):''}</div>`};
+
+function contactCard(id){const st=ST(),c=st.contacts.find(x=>x.id===id&&!x.deletedAt);if(!c)return '';const sObj=stOfContact(c);const g=c.personId?gOfContact(c):null;const stages=NT.crm.cfg(st).pipeline;
+ const parents=NT.crm.parentsOf(st,c.id),kids=NT.crm.childrenOf(st,c.id);const tasks=NT.crm.tasks(st,'main',{status:'open',contactId:c.id});
+ let h=`<div class="card"><div class="sp"><h3 style="margin:0">${esc(c.name)}</h3>${c.cls?`<span class="chip">${esc(c.cls)}</span>`:''}${c.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}<button class="btn sec right" data-act="pclose">Закрыть</button></div>
+ <div class="small mut" style="margin-top:4px">${esc(c.phone||'нет телефона')}</div>`;
+ if(S.mod.funnel&&c.stage!=null)h+=`<div class="sp" style="margin-top:8px"><span class="small">Стадия:</span><select data-sel="cstage" data-id="${c.id}">${stages.map(s=>`<option value="${s.id}" ${s.id===c.stage?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>`;
+ if(sObj&&g){const a=avg(sObj,g,'rus',2),a1=avg(sObj,g,'rus',1),at=NT.attendance.stats(st,sObj.id,{groupId:g.id}),al=attention(g,'rus').find(x=>x.st.id===sObj.id),wk=weakTopic(sObj,g);const last=[];worksOf(g,'rus').forEach((w,i)=>{const v=cell(sObj,g,'rus',i);if(typeof v==='number')last.push([w,v])});
+  h+=`<div class="grid g4" style="margin:10px 0"><div class="kpi"><b>${f1(a1)} → ${f1(a)}</b><span>русский, I → II четверть</span></div><div class="kpi"><b>${at.pct==null?'—':Math.round(at.pct*100)+'%'}</b><span>посещаемость (${at.absent} пропусков)</span></div><div class="kpi"><b>${Math.round(hwPct(sObj,g)*100)}%</b><span>ДЗ сдано</span></div><div class="kpi">${spark(nums(sObj,g,'rus').slice(-14))}<span>динамика оценок</span></div></div>
+  <p><b>На что обратить внимание:</b> ${al?esc(al.why.join('; ')):'тревожных признаков нет'}${wk?` · повторить <a href="../#ch-${wk}" target="_blank">«${esc(chT(wk))}»</a>`:''}</p>
+  <p><b>Что сдал:</b> ${last.slice(-8).reverse().map(([w,v])=>`<span title="${esc(w.type+' · '+w.title)}">${gcell(v)}</span>`).join(' ')||'—'}</p>`}
+ if(parents.length)h+=`<div style="margin:6px 0"><b>Родители:</b> ${parents.map(p=>`<a href="#" data-act="pcard" data-id="${p.id}">${esc(p.name)}</a> <span class="small mut">${esc(p.phone)}</span> <button class="btn sec" style="padding:1px 8px" data-act="callnow" data-id="${p.id}">Записать звонок</button>`).join('<br>')}</div>`;
+ if(kids.length)h+=`<div style="margin:6px 0"><b>Дети:</b> ${kids.map(k=>`<a href="#" data-act="pcard" data-id="${k.id}">${esc(k.name)}</a>`).join(', ')}</div>`;
+ if(S.mod.billing){const d=NT.crm.debt(st,c.id,TODAY);const deals=st.deals.filter(x=>!x.deletedAt&&x.contactId===c.id);
+  if(deals.length)h+=`<div class="card" style="background:var(--tint)"><b>Оплата:</b> ${deals.map(x=>{const b=NT.crm.dealBalance(st,x.id);return `${esc(x.title)} — ${moneyF(x.amount)}, оплачено ${moneyF(b.paid)}`}).join('; ')}<div class="sp" style="margin-top:6px">${d.debt>0?`<span class="chip w">долг ${moneyF(d.debt)}</span><button class="btn sec" data-act="payfull" data-id="${c.id}">Принять оплату целиком</button>`:'<span class="chip ok">долга нет</span>'}</div></div>`}
+ h+=`<div class="sp" style="margin-top:8px"><input type="text" id="nt" placeholder="Заметка или итог разговора" style="flex:1;min-width:160px"><button class="btn" data-act="addnote" data-id="${c.id}">Заметка</button><button class="btn sec" data-act="addcall" data-id="${c.id}">Звонок</button><button class="btn sec" data-act="addmsg" data-id="${c.id}">Сообщение</button></div>
+ <h3 style="margin-top:14px">Задачи</h3>${taskRows(tasks)}<div class="sp" style="margin-top:8px"><input type="text" id="tt" placeholder="Напомнить: что сделать" style="flex:1;min-width:160px"><input type="date" id="td" value="${addDays(TODAY,1)}"><button class="btn sec" data-act="addtask" data-id="${c.id}">Добавить задачу</button></div>
+ <h3 style="margin-top:14px">История</h3>${feedHTML(c.id,15)}</div>`;return h}
+
+VIEWS['me.set']=function(){const q=NT.notify.queue(ST(),'main');
+ return `<h2>Настройки</h2><p class="mut small">Кабинет работает как личный инструмент одного учителя. Дополнительные возможности ядра выключены — включайте по мере надобности.</p>
+ <div class="card"><h3>Модули</h3>${Object.keys(MODS).map(k=>`<label class="opt"><input type="checkbox" data-act="mod" data-m="${k}" ${S.mod[k]?'checked':''}><span><b>${MODS[k]}</b><br><span class="small mut">${MODDESC[k]}</span></span></label>`).join('')}</div>
+ <div class="card"><h3>Где хранятся данные</h3><p class="small">Только у вас: в браузере этого устройства (позже — на вашем сервере). Без сторонней аналитики и без сети. В демо данные вымышлены.</p></div>
+ ${S.mod.notify?`<div class="card"><h3>Очередь уведомлений</h3><p class="small mut">Сообщения родителям по правилам (пропуск, напоминание о занятии${S.mod.billing?', долг':''}). Реально ничего не отправляется — только очередь и предпросмотр.</p><div class="sp"><button class="btn" data-act="scan">Подготовить за 16–18 декабря</button><button class="btn sec" data-act="dispatch">«Отправить» (заглушки)</button></div>
+ <div class="scroll" style="max-height:300px;margin-top:8px"><table><tbody>${q.slice(-30).reverse().map(n=>`<tr><td><span class="chip ${n.status==='failed'?'w':n.status==='sent'?'ok':''}">${n.status==='sent'?'отправлено (заглушка)':n.status==='queued'?'в очереди':n.status==='failed'?'ошибка':'отменено'}</span></td><td class="small">${esc(n.recipientName)} · ${n.channel} · ${n.lang}</td><td class="small">${esc(n.text)}${n.error?` <span class="dn">(${esc(n.error)})</span>`:''}</td></tr>`).join('')||'<tr><td class="mut small">Очередь пуста</td></tr>'}</tbody></table></div></div>`:''}
+ ${S.mod.access?`<div class="card"><h3>Права по ролям</h3><p class="small mut">Таблица хранится в настройках; здесь — что каждая роль может читать.</p><div class="scroll" style="max-height:260px"><table><thead><tr><th>Роль</th><th>Читает</th></tr></thead><tbody>${['owner','director','deputy','teacher','homeroom','parent','student'].map(r=>`<tr><td>${NT.ROLE_NAMES[r]}</td><td class="small">${NT.access.ENTITIES.filter(e=>{const v=NT.access.defaultAccess()[r][e].read;return v}).map(e=>NT.access.ENTITY_NAMES[e]+(NT.access.defaultAccess()[r][e].read==='own'?' (свои)':'')).join(', ')}</td></tr>`).join('')}</tbody></table></div></div>`:''}`};
+
+VIEWS['dir.crm']=function(){const st=ST(),tab=S.crmTab&&S.crmTab!=='x'?S.crmTab:(S.mod.funnel?'funnel':'list');const tabs=[...(S.mod.funnel?[['funnel','Воронка']]:[]),['list','Контакты'],['tasks','Задачи'],...(S.mod.billing?[['debts','Долги']]:[])];
+ const cur=tabs.some(x=>x[0]===tab)?tab:tabs[0][0];let body='';
+ if(cur==='funnel'){const f=NT.crm.funnel(st,'main');body=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))">${f.map(x=>`<div class="card" style="margin:0"><div class="sp"><b>${esc(x.stage.name)}</b><span class="chip right">${x.count}</span></div>${x.ids.slice(0,6).map(id=>{const c=st.contacts.find(k=>k.id===id);return `<div class="small" style="padding:3px 0;border-top:1px solid var(--sep)"><a href="#" data-act="pcard" data-id="${id}">${esc(c.name)}</a></div>`}).join('')}${x.count>6?`<div class="small mut">ещё ${x.count-6}</div>`:''}</div>`).join('')}</div>`}
+ else if(cur==='list')body=peopleList({all:true});
+ else if(cur==='tasks'){const t=NT.crm.tasks(st,'main',{status:'open'}).filter(x=>x.due<=TODAY);body=`<div class="card"><h3>Задачи на сегодня и просроченные <span class="chip">${t.length}</span></h3>${taskRows(t)}</div>`}
+ else{const d=NT.crm.debtors(st,'main',TODAY);body=`<div class="card"><h3>Долги <span class="chip">${d.length}</span></h3>${d.slice(0,40).map(x=>`<div class="sp" style="padding:6px 0;border-top:1px solid var(--sep)"><a href="#" data-act="pcard" data-id="${x.contact.id}"><b>${esc(x.contact.name)}</b></a><span class="chip">${esc(x.contact.cls)}</span><span class="right dn"><b>${moneyF(x.debt)}</b></span></div>`).join('')||'<span class="mut small">Долгов нет.</span>'}</div>`}
+ return `<div class="sp"><h2 style="margin:0">CRM</h2><div class="seg right">${tabs.map(([k,v])=>`<button data-act="crmtab" data-k="${k}" aria-pressed="${cur===k}">${v}</button>`).join('')}</div></div><div style="margin-top:12px">${body}</div><div id="sc">${S.pcard?contactCard(S.pcard):''}</div>`};
+
+let evSeq=0;const evAt=()=>TODAY+'T18:'+String(Math.min(59,++evSeq)).padStart(2,'0')+':00Z';
+function logTalk(cid,type,text){const st=PS(),kids=NT.crm.childrenOf(st.state,cid);NT.crm.logEvent(st,cid,type,text,'me',{at:evAt()});kids.forEach(k=>NT.crm.logEvent(st,k.id,type,text+' ('+(st.state.contacts.find(c=>c.id===cid).name.split(' ')[0])+')','me',{at:evAt()}))}
+
 // ── события
 document.addEventListener('click',e=>{const el=e.target.closest('[data-role],[data-tab],[data-act]');if(!el)return;
- if(el.dataset.role){S.role=el.dataset.role;S.card=null;render();return}
- if(el.dataset.tab){S.tab[S.role]=el.dataset.tab;S.card=null;render();return}
+ if(el.dataset.role){S.role=el.dataset.role;S.card=null;S.pcard=null;render();return}
+ if(el.dataset.tab){S.tab[S.role]=el.dataset.tab;S.card=null;S.pcard=null;render();return}
  const a=el.dataset.act;if(a!=='tgl')e.preventDefault();
  if(a==='guide0'){S.guide=false;render()}else if(a==='guide1'){S.guide=true;render()}
  else if(a==='stud'){S.card=el.dataset.id;render();setTimeout(()=>{const s=$('#sc');s&&s.scrollIntoView({behavior:'smooth',block:'center'})},50)}
@@ -315,6 +449,22 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-role],[da
   $('#tgp').innerHTML=`<div class="card"><b>✓ Отправлено группе ${esc(g.label)}.</b> Ученики и родители получили сообщение:<div class="tg" style="margin-top:8px">📚 Новое ДЗ: ${esc(rec.topic)}${ns.length?', упр. '+numsLabel(ns):''}${rec.test?' + тест':''}, до ${fds(rec.due)}</div></div>`}
  else if(a==='tgl'){S.done[el.dataset.k]=el.checked;save()}
  else if(a==='addmat'){const sel=$('[data-sel=mat]').value;S.mats=(S.mats||['prichastie','deeprich']).concat(sel);render()}
+ else if(a==='pcard'){S.pcard=el.dataset.id;render();setTimeout(()=>{const x=$('#sc');x&&x.scrollIntoView({behavior:'smooth',block:'start'})},50)}
+ else if(a==='pclose'){S.pcard=null;render()}
+ else if(a==='pgrp'){S.pgrp=el.dataset.id;render()}else if(a==='pgrp0'){S.pgrp=null;render()}
+ else if(a==='goto'){S.grp=el.dataset.g;S.role='tea';S.tab.tea=el.dataset.tab;S.pcard=null;render()}
+ else if(a==='mark'){S.mark=S.mark===el.dataset.id?null:el.dataset.id;render()}
+ else if(a==='cyc2'){const O=['present','absent','late','excused'],st=PS(),cur=st.state.attendance.find(x=>!x.deletedAt&&x.lessonId===el.dataset.l&&x.studentId===el.dataset.s);const nx=cur?O[(O.indexOf(cur.status)+1)%4]:'present';NT.attendance.mark(st,{lessonId:el.dataset.l,studentId:el.dataset.s,status:nx},'me',{feed:nx!=='present'});render()}
+ else if(a==='taskdone'){NT.crm.doneTask(PS(),el.dataset.id,'me');render()}
+ else if(a==='taskadd'){const v=$('#tnew').value.trim();if(!v){toast('Напишите, что нужно сделать.');return}NT.crm.addTask(PS(),{title:v,due:$('#tdue').value||addDays(TODAY,1),assignee:'me',org:'main'},'me');render()}
+ else if(a==='addtask'){const v=$('#tt').value.trim();if(!v){toast('Напишите, что нужно сделать.');return}NT.crm.addTask(PS(),{contactId:el.dataset.id,title:v,due:$('#td').value||addDays(TODAY,1),assignee:'me'},'me');render()}
+ else if(a==='addnote'||a==='addcall'||a==='addmsg'){const v=$('#nt').value.trim(),ty=a==='addnote'?'note':a==='addcall'?'call':'message';if(!v&&ty==='note'){toast('Напишите заметку.');return}logTalk(el.dataset.id,ty,v||(ty==='call'?'Звонок':'Сообщение'));render()}
+ else if(a==='callnow'){logTalk(el.dataset.id,'call','Позвонил: договорились (записано из «Сегодня»)');render();toast('Звонок записан в историю.')}
+ else if(a==='payfull'){const st=PS(),d=st.state.deals.find(x=>!x.deletedAt&&x.contactId===el.dataset.id&&NT.crm.dealBalance(st.state,x.id).debt>0);if(d)NT.crm.addPayment(st,{dealId:d.id,date:TODAY,amount:NT.crm.dealBalance(st.state,d.id).debt,method:'cash'},'me');render()}
+ else if(a==='mod'){const m=el.dataset.m;S.mod[m]=!S.mod[m];if(m==='multiorg'&&!S.mod[m])S.scale='bs';render()}
+ else if(a==='scan'){let n=0;['2026-12-16','2026-12-17','2026-12-18'].forEach(d=>{n+=NT.notify.scan(PS(),d,'me').length});render();toast('В очередь добавлено: '+n)}
+ else if(a==='dispatch'){const r=NT.notify.dispatch(PS(),'me');render();toast('Заглушки: «отправлено» '+r.sent+', ошибок '+r.failed+'. Реально ничего не отправлено.')}
+ else if(a==='crmtab'){S.crmTab=el.dataset.k;S.pcard=null;render()}
  else if(a==='csv'||a==='tsv'){const g=gById(S.att),q=S.kq;const rows=[['№','ФИО',...SUBJ.map(s=>s[1])],...students(g).map((st,i)=>[i+1,st.name,...SUBJ.map(([k])=>{const f=fin(avg(st,g,k,q));return f==null?'':f})])];
   if(a==='csv'){const csv=NT.csv.toCSV(rows);const b=new Blob([csv],{type:'text/csv'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='natija-'+g.label.replace(/[^\wА-я]+/g,'_')+'-'+q+'.csv';l.click();toast('Файл скачан: откройте в Excel.')}
   else{const t=rows.map(r=>r.join('\t')).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('Таблица скопирована — вставьте в Kundalik или Excel.'),()=>toast('Не удалось скопировать.'))}}
@@ -324,9 +474,10 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.name==='vm'){S.vis.mode=t.value;render();return}
  if(t.dataset.opt){S.vis[t.dataset.opt]=t.checked;render();return}
  const s=t.dataset.sel;if(!s)return;const v=t.value;
- const map={grp:()=>{S.grp=v},subj:()=>{S.subj=v},qtr:()=>{S.qtr=+v},stu:()=>{S.stu=v},stug:()=>{S.stu=v+'s0'},kid:()=>{S.kid=v},kidg:()=>{S.kid=v+'s0'},att:()=>{S.att=v},kq:()=>{S.kq=+v},hch:()=>{S.hch=v;S.hl=1;S.hn=null},hl:()=>{S.hl=+v;S.hn=null},hours:()=>{S.hours=+v},dsub:()=>{S.dirSubj=v},mat:()=>{}};
+ if(s==='cstage'){NT.crm.setStage(PS(),t.dataset.id,v,'me');render();return}
+ const map={grp:()=>{S.grp=v},subj:()=>{S.subj=v},qtr:()=>{S.qtr=+v},stu:()=>{S.stu=v},stug:()=>{S.stu=v+'s0'},kid:()=>{S.kid=v},kidg:()=>{S.kid=v+'s0'},att:()=>{S.att=v},kq:()=>{S.kq=+v},hch:()=>{S.hch=v;S.hl=1;S.hn=null},hl:()=>{S.hl=+v;S.hn=null},hours:()=>{S.hours=+v},dsub:()=>{S.dirSubj=v},mat:()=>{},pq:()=>{S.pq=v},pf:()=>{S.pf=v}};
  if(map[s]){map[s]();if(s!=='mat')render()}});
 function init(){$('#reset').onclick=()=>{STORE.clear();S=JSON.parse(JSON.stringify(S0));render();toast('Демо начато заново.')};render()}
 if(typeof document!=='undefined'&&document.getElementById('view'))init();
-window.NAT={student,groupsFor,students,worksOf,avg:(a,b,c,d)=>avg(a,b,c,d),gradesRow,attention,PLAN,pickNums,SCALES,S:()=>S,setScale:s=>{S.scale=s;GR=groupsFor(s)},scoreList,hwList,fin};
+window.NAT={pstore:()=>PS(),student,groupsFor,students,worksOf,avg:(a,b,c,d)=>avg(a,b,c,d),gradesRow,attention,PLAN,pickNums,SCALES,S:()=>S,setScale:s=>{S.scale=s;GR=groupsFor(s)},scoreList,hwList,fin};
 })();

@@ -1,7 +1,7 @@
 // Проверка кабинета учителя (kabinet/uchitel/): вход, первая выгрузка в базу, загрузка из базы. Сеть подменена заглушкой.
 // Запуск: node tools/test/kabinet-uchitel.js
 const fs=require('fs'),path=require('path');const html=fs.readFileSync(path.join(__dirname,'../../kabinet/uchitel/index.html'),'utf8');
-let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={vZad,zJourSheet,zNewSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
+let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={vZad,zJourSheet,zNewSheet,consSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
 const els={};const mk=id=>({id,innerHTML:'',textContent:'',style:{},dataset:{},hidden:false,value:'',children:[],classList:{add(){},remove(){},toggle(){},contains(){return false}},setAttribute(){},getAttribute(){return null},addEventListener(){},removeEventListener(){},querySelector:()=>mk('q'),querySelectorAll:()=>[],contains:()=>false,focus(){},scrollIntoView(){},closest:()=>null,reportValidity:()=>true,getBoundingClientRect:()=>({top:0,left:0,width:100,height:100})});
 const store={};
 global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
@@ -17,6 +17,8 @@ global.fetch=async(url,o)=>{const b=JSON.parse(o.body||'{}');calls.push(url.spli
   if(url.endsWith('kab_load'))return ok({teacher:server.teacher,order:Object.keys(server.groups),groups:server.groups});
   if(url.endsWith('kab_save_group')){server.groups[b.gkey]=b.doc;return ok('2026')}
   if(url.endsWith('log_error'))return ok(null);
+  if(url.endsWith('kab_consents'))return ok({s1:{status:'yes',parent:'Родитель Один',at:'2026-12-20T10:00:00Z'},s2:{status:'sent'}});
+  if(url.endsWith('kab_consent_token')){server.ctok=b;return ok('Abcdefghijkmnopqrstuvwxy')}
   if(url.endsWith('kab_create_assignment')){server.created=b;return ok('NEWCODE')}
   if(url.endsWith('kab_assignments'))return ok([{code:'ABCD234',title:'Звуки и буквы',chapter:'zvuki',lessons:[1,2],due:'2026-12-25',attempts:[{id:'at1abcdefgh',name:server.groups.B.students[1].name,status:'done',grade:5,score:8,max:8,violations:2},{id:'at2abcdefgh',name:'Кто-то Чужой',status:'started'}]}]);
   throw new Error('unexpected '+url)};
@@ -46,5 +48,8 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   const g=id=>document.getElementById(id);g('zch').value='zvuki';g('zch').onchange();Object.assign(g('zth'),{checked:true});Object.assign(g('ztr'),{checked:true});Object.assign(g('zte'),{checked:true});
   g('znt').value='8';g('zqs').value='45';g('zcheat').value='warn';g('zdue').value='2026-12-25';g('ztitle').value='';
   await g('zgo').onclick();check(server.created&&server.created.gkey==='B'&&server.created.a.chapter==='zvuki'&&server.created.a.lessons.length===6&&els.sin.innerHTML.includes('#NEWCODE'),'задание создаётся, ссылка показана');
+  await T.consSheet();check(els.sin.innerHTML.includes('1/8')&&els.sin.innerHTML.includes('Родитель Один')&&els.sin.innerHTML.includes('ещё не запрашивали'),'согласия: счёт и состояние по ученикам');
+  global.navigator.clipboard={writeText:async t=>{server.copied=t}};
+  check(!/soglasie/.test(els.app.innerHTML),'ссылок на согласие нет в журнале до запроса');
   process.exit(fail?1:0);
 })();

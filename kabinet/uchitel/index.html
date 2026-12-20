@@ -909,7 +909,7 @@ function seedGroup(id){
     students.forEach((s,i)=>{if((i+k)%3===0)marks[s.id]=[5,4,3,4][(i+k)%4];done[s.id]=(i+k)%4!==1});
     lessons[d]={topicId:topics[nowIdx-2+k].id,steps:TEMPLATE.map(t=>({t,done:true})),absent:[students[(k*3+2)%students.length].id],marks,dots:[],hw:k===1?'Памятка, упр. 2 (7 предложений)':'Повторить правило, упр. 1',done,note:'',fin:true,sample:true};
   });
-  return {id,name:B?'Группа Б':'Группа Ц',color:B?'#1e3a8a':'#c42a22',days,time:B?'08:30':'10:00',topics,students,lessons,sample:true};
+  return {id,name:B?'Группа B':'Группа C',color:B?'#1e3a8a':'#c42a22',days,time:B?'08:30':'10:00',topics,students,lessons,sample:true};
 }
 let S={groups:{B:seedGroup('B'),C:seedGroup('C')}};
 const ORDER=['B','C'];

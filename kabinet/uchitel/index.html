@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FBF5EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15130F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 <title>Кабинет учителя</title>
 <meta name="claude:search" content="Личный кабинет учителя для телефона: расписание на сегодня, урок по шагам плана, программа тем по группам, журнал с отметками и посещаемостью, карточки учеников с заметками. Учитель отмечает отсутствующих, ставит отметки 2–5, задаёт и проверяет домашние задания и видит, сколько тем пройдено. Похоже на электронный журнал и планировщик уроков вроде iDoceo или Planboard. Спокойный стиль в духе Notion: тёплые серые тона, тонкие линии, бронзовый фирменный акцент как в Melete и Deixis.">
 <script>try{const v=localStorage.getItem("kab_theme");if(v==="light"||v==="dark")document.documentElement.dataset.theme=v}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+
 <style>
 /* три вида на выбор: data-style = ed (редакция), pult (пульт), blank (бланк); общая основа ниже */
 :root{color-scheme:light dark;
@@ -661,7 +661,7 @@ nav button.on .ni{background:var(--pri2)}
 /* ============ v18: мягкий контурный стиль по образцам («гугл лайт UI») ============ */
 :root,:root[data-style=pult]{
  --font:"Manrope","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;--mono:var(--font);--hf:var(--font);--nf:var(--font);
- --bg:light-dark(#FBF5EA,#15130F);--cell:light-dark(#FFFDF8,#1F1C17);--card:var(--cell);--soft:light-dark(#F4ECDD,#2A261F);
+ --bg:light-dark(#FFFFFF,#111111);--cell:light-dark(#FFFDF8,#1F1C17);--card:var(--cell);--soft:light-dark(#F4ECDD,#2A261F);
  --ink:light-dark(#1F1B16,#F3EDE2);--mut:light-dark(#655E52,#A9A194);--ol:light-dark(#1F1B16,#CFC6B6);--grid:light-dark(#E7DFD0,#3A352D);
  --line:var(--grid);--line2:var(--ol);
  --sage:light-dark(#BFDDC3,#9CC4A2);--coral:light-dark(#F4AE9F,#E59A8A);--lav:light-dark(#D2C1EA,#B9A6DC);--butter:light-dark(#F3C55C,#E3B14B);--sky:light-dark(#C3DBEE,#A3C2DC);
@@ -857,6 +857,62 @@ body[data-tab=today] main{padding-top:0!important}
 .later{margin-top:8px}button.nx,[data-style=pult] button.nx{min-height:46px;padding:6px 12px!important}
 body[data-tab=today] .note{font-size:11px;margin:6px 0 0}
 .zcard .dotrow{flex-wrap:wrap}.zres{margin-top:10px;border-top:1px solid var(--line)}.zr{padding:8px 0;border-bottom:1px solid var(--line);gap:10px}.zr span{flex:1;min-width:0}.zl{word-break:break-all;font-size:13px}.zles{max-height:34vh;overflow:auto;margin-top:4px}.zchk{display:flex;gap:8px;align-items:center;min-height:40px}.zchk input{width:20px;height:20px;flex:none}#sin select,#sin input[type=date]{display:block;margin-top:4px}
+/* ============ v20: минималистичный стиль по образцу Graded (слово владельца 20.12.2026: «Поменяй весь наш стиль под этот») ============
+   Белый фон, крупные жирные заголовки, ровные списки без рамок и карточек, тонкие линии-разделители, одна мягкая кнопка.
+   Акцент — бронза (фирменный цвет владельца); группы B и C различаются маленькой цветной точкой. Только вид: код Graded не используется. */
+:root,:root[data-style=pult]{
+ --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;--mono:var(--font);--hf:var(--font);--nf:var(--font);
+ --bg:light-dark(#FFFFFF,#111111);--cell:var(--bg);--card:var(--bg);--soft:light-dark(#F4F2EF,#1E1D1B);
+ --ink:light-dark(#18181A,#F2F1EE);--mut:light-dark(#6B6862,#A3A09A);--ol:light-dark(#E6E3DE,#2C2B29);--grid:light-dark(#ECE9E4,#262523);--line:var(--grid);--line2:var(--grid);
+ --tint:light-dark(#8F683C,#C9A06E);--pri-text:var(--tint);--pri2:light-dark(#F3ECE2,#2A241C);--pri:var(--pri2);--on-pri:var(--tint);--navbg:var(--bg);
+ --sage:light-dark(#5E9A6A,#7FBF8B);--lav:light-dark(#8569B8,#A792D6);--sage2:var(--soft);--lav2:var(--soft);--coral:light-dark(#B04A3E,#F09A8A);--sky:var(--soft);--butter:var(--pri2);
+ --bw:0px;--r:16px;--r1:8px;--r2:10px}
+.g-B{--gc:var(--sage);--gc2:transparent}.g-C{--gc:var(--lav);--gc2:transparent}
+body,[data-style=pult] body{font:15px/1.5 var(--font);background:var(--bg);color:var(--ink)}
+header,[data-style=pult] header{padding:16px 20px 4px;border:0!important;background:var(--bg)!important}
+header h1{font:800 28px/1.1 var(--font)!important;letter-spacing:-.02em}
+header small{color:var(--mut)!important}
+h2{font:800 24px/1.15 var(--font)!important;letter-spacing:-.02em}
+h3,[data-style=pult] h3{font:700 13px var(--font)!important;color:var(--mut)!important}
+main{padding-left:20px!important;padding-right:20px!important}
+/* кнопки: без рамок, мягкая заливка */
+button,[data-style=pult] button{box-shadow:none!important}
+[data-style=pult] button:where(:not(.pri,.ghost,.on,.nx,.lnk,.sel,.tog,.jc,.jd,.wt)){background:var(--soft)!important;border:0!important;color:var(--ink);border-radius:12px!important;font-weight:600}
+button.pri,[data-style=pult] button.pri{background:var(--pri2)!important;color:var(--tint)!important;border:0!important;border-radius:16px!important;font:700 16px var(--font)!important;min-height:52px}
+button.ghost,[data-style=pult] button.ghost{background:none!important;border:0!important;color:var(--tint)!important}
+.hbtn,[data-style=pult] .hbtn{border:0!important;background:var(--pri2)!important;color:var(--tint)!important;border-radius:12px!important}
+input,textarea,select,[data-style=pult] input,[data-style=pult] textarea,[data-style=pult] select{border:1px solid var(--ol)!important;border-radius:var(--r2)!important;background:var(--bg)!important}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--tint)!important;outline-offset:-1px;border-color:transparent!important}
+/* карточки → ровные блоки с линией снизу */
+.card,.prop,.tcard,.today .tcard,[data-style=pult] .card,[data-style=pult] .prop{background:none!important;border:0!important;border-bottom:1px solid var(--grid)!important;border-radius:0!important;padding:14px 0!important;margin:0!important;box-shadow:none!important}
+.rowcard,.rowlist>*{background:none!important;border:0!important;border-bottom:1px solid var(--grid)!important;border-radius:0!important;box-shadow:none!important}
+.tile,.tile.t-sage,.tile.t-coral,.tile.t-sky{background:none!important;border:0!important;border-radius:0!important;padding:6px 0!important}
+/* сегменты: группы и четверти */
+.chips,[data-style=pult] .chips,.qsw{background:none!important;border:0!important;padding:0!important;gap:6px!important}
+.chips button,[data-style=pult] .chips button,.qsw button{background:none!important;border:0!important;color:var(--mut)!important;border-radius:12px!important}
+.chips button.on,[data-style=pult] .chips button.on,.qsw button.on,.gch button.on{background:var(--soft)!important;color:var(--ink)!important;font-weight:700!important}
+.gch button::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gc);margin-right:6px;vertical-align:1px}
+/* полоса недели без заливки */
+.band{background:none!important;border:0!important;border-bottom:1px solid var(--grid)!important;border-radius:0!important;margin:0 0 8px!important;padding:6px 0 10px!important}
+.band .wd,.band .wd small,.band .wd b{color:var(--ink)}
+.wd.now b{background:var(--ink)!important;color:var(--bg)!important}
+.wd{border:0!important}
+/* нижняя панель: обычная полоса, активная — бронза */
+nav,[data-style=pult] nav{background:var(--bg)!important;border:0!important;border-top:1px solid var(--grid)!important;border-radius:0!important;box-shadow:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:4px 8px calc(4px + env(safe-area-inset-bottom))!important}
+nav button,[data-style=pult] nav button{color:var(--mut)!important;background:none!important;border:0!important;font:600 11px var(--font)!important}
+nav button.on,[data-style=pult] nav button.on{color:var(--tint)!important;background:none!important;border:0!important}
+nav button.on .ni{background:var(--pri2)!important;border-radius:999px}
+/* журнал: только тонкие линии */
+.jgrid,[class*=jgrid]{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.jgrid th,.jgrid td{border-color:var(--grid)!important}
+.jgrid thead tr:first-child th,.jgrid thead tr:first-child th.now{background:var(--bg)!important}
+.jgrid th.now,.jgrid td.now{background:var(--soft)!important}
+.jgrid thead th{background:var(--bg)!important}
+.jgrid tbody .jn{background:var(--bg)!important}
+/* окно снизу */
+#sheet .in,[data-style=pult] #sheet .in{background:var(--bg)!important;border:0!important;border-radius:24px 24px 0 0!important;box-shadow:0 -8px 30px rgba(0,0,0,.12)}
+#toast{border:0!important;border-radius:14px!important}
+.ring .rf{stroke:var(--tint)}
 </style>
 </head>
 <body>
@@ -1267,7 +1323,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').style.di
 // ===== тема: как в телефоне, светлая, тёмная =====
 const THEMES=[['auto','Как в телефоне','Днём светлая, ночью тёмная, по настройке телефона'],['light','Светлая','Всегда светлая'],['dark','Тёмная','Всегда тёмная']];
 function curTheme(){return document.documentElement.dataset.theme||'auto'}
-function paintMeta(){const t=curTheme(),dk=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.setAttribute('content',dk?'#15130F':'#FBF5EA'))}
+function paintMeta(){const t=curTheme(),dk=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.setAttribute('content',dk?'#111111':'#FFFFFF'))}
 function viewSheet(){
   $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Тема</h2><button data-close>Готово</button></div><p class="mut">Выбор запоминается на этом телефоне.</p><div class="vw">${THEMES.map(([k,n,d])=>`<button data-theme="${k}" aria-pressed="${curTheme()===k}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
   $('sheet').style.display='flex';

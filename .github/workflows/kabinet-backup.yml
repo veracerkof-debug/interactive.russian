@@ -1,0 +1,31 @@
+# Кабинет учителя: резервные копии базы в закрытый репозиторий GitHub (tandem.personal.data, ветка kabinet-backup).
+# Еженедельная копия (новая заменяет старую) + ежемесячная (хранятся 12 последних).
+# Копия зашифрована паролем владельца (gpg, AES-256), в репозиторий и в журнал запуска ничего не попадает.
+# Пока секреты не заданы, запуск просто пишет «не настроено» и завершается. Настройка — kabinet/uchitel/BACKUP.md.
+name: Кабинет — резервные копии
+on:
+  schedule:
+    - cron: '41 21 * * 6'  # каждое воскресенье в 02:41 по Самарканду — еженедельная
+    - cron: '11 22 1 * *'  # 2-го числа в 03:11 по Самарканду — ежемесячная
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'weekly или monthly'
+        default: weekly
+permissions:
+  contents: read
+concurrency: kabinet-backup
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Резервная копия
+        env:
+          DB_URL: ${{ secrets.BACKUP_DB_URL }}
+          PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
+          BACKUP_REPO: ${{ vars.BACKUP_REPO || 'veracerkof-debug/tandem.personal.data' }}
+          KIND: ${{ github.event.schedule == '11 22 1 * *' && 'monthly' || github.event.inputs.kind || 'weekly' }}
+        run: bash tools/kabinet/backup.sh

@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Резервная копия базы кабинета → шифрование → закрытый репозиторий GitHub (по умолчанию veracerkof-debug/tandem.personal.data),
+# в отдельную ветку kabinet-backup; другие ветки и файлы этого репозитория не трогаются.
+# Запускается из .github/workflows/kabinet-backup.yml. Секреты приходят через переменные окружения и нигде не печатаются.
+# Ветка kabinet-backup состоит из ОДНОГО коммита: при каждом запуске он собирается заново и перезаписывает прежний,
+# поэтому история не растёт (старые копии GitHub со временем удаляет сам).
+#   weekly.sql.gz.gpg          — еженедельная, новая заменяет старую
+#   monthly/YYYY-MM.sql.gz.gpg — ежемесячные, хранятся 12 последних
+set -euo pipefail
+for v in DB_URL PASSPHRASE REPO_TOKEN; do
+  if [ -z "${!v:-}" ]; then echo "Резервные копии ещё не настроены (нет секрета BACKUP_$v). См. kabinet/uchitel/BACKUP.md"; exit 0; fi
+done
+REPO=${BACKUP_REPO:-veracerkof-debug/tandem.personal.data}
+BR=kabinet-backup
+KIND=${KIND:-weekly}
+[ "$KIND" = weekly ] || [ "$KIND" = monthly ] || { echo "KIND должен быть weekly или monthly"; exit 1; }
+
+# pg_dump той же версии, что база (PostgreSQL 17)
+sudo install -d /usr/share/postgresql-common/pgdg
+sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y postgresql-client-17 >/dev/null
+
+W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
+/usr/lib/postgresql/17/bin/pg_dump "$DB_URL" --schema=public --no-owner --no-privileges --format=plain 2>"$W/err" | gzip -9 > "$W/dump.sql.gz" || { echo "pg_dump не сработал:"; sed 's/postgres\(ql\)\?:\/\/[^ ]*/[адрес скрыт]/g' "$W/err" | head -5; exit 1; }
+[ "$(gzip -dc "$W/dump.sql.gz" | head -c 100000 | grep -c 'CREATE TABLE')" -gt 5 ] || { echo "Копия подозрительно маленькая"; exit 1; }
+printf '%s' "$PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 -o "$W/dump.sql.gz.gpg" "$W/dump.sql.gz"
+echo "Копия готова: $(du -h "$W/dump.sql.gz.gpg" | cut -f1)"
+
+# забрать текущие копии из ветки kabinet-backup (если ветки ещё нет — начать с пустой)
+echo "::add-mask::$REPO_TOKEN"
+URL="https://x-access-token:${REPO_TOKEN}@github.com/${REPO}.git"
+# копии кладутся ТОЛЬКО в закрытый репозиторий
+PRIV=$(curl -fsS -H "Authorization: Bearer $REPO_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO" | jq -r .private) || { echo "Нет доступа к репозиторию $REPO: проверьте секрет BACKUP_REPO_TOKEN"; exit 1; }
+[ "$PRIV" = true ] || { echo "Репозиторий $REPO открытый — копию туда не кладу. Сделайте его закрытым (Settings → Danger Zone → Change visibility)."; exit 1; }
+R="$W/repo"; mkdir -p "$R"
+git -C "$R" init -q -b "$BR"
+if git -C "$R" fetch -q --depth 1 "$URL" "$BR" 2>/dev/null; then git -C "$R" checkout -q FETCH_HEAD -- . 2>/dev/null || true
+else git ls-remote "$URL" >/dev/null 2>&1 || { echo "Нет доступа к репозиторию $REPO: проверьте секрет BACKUP_REPO_TOKEN"; exit 1; }; fi
+
+if [ "$KIND" = weekly ]; then
+  NAME=weekly.sql.gz.gpg; cp "$W/dump.sql.gz.gpg" "$R/$NAME"
+else
+  mkdir -p "$R/monthly"; NAME="monthly/$(date -u +%Y-%m).sql.gz.gpg"; cp "$W/dump.sql.gz.gpg" "$R/$NAME"
+  ls "$R/monthly" | sort -r | tail -n +13 | while read -r f; do rm -f "$R/monthly/$f"; echo "Удалена старая ежемесячная копия $f"; done
+fi
+cat > "$R/README.md" <<'MD'
+# Резервные копии кабинета учителя
+
+Зашифрованные копии базы (gpg, AES-256). Без пароль-фразы владельца их не прочитать.
+Как восстановить — kabinet/uchitel/BACKUP.md в репозитории interactive.russian.
+Репозиторий должен оставаться ЗАКРЫТЫМ.
+MD
+
+# один коммит без истории → перезаписать только ветку kabinet-backup
+git -C "$R" checkout -q --orphan fresh
+git -C "$R" add -A
+git -C "$R" -c user.name="kabinet-backup" -c user.email="kabinet-backup@users.noreply.github.com" commit -q -m "Копии на $(date -u +%Y-%m-%d)"
+git -C "$R" push -q --force "$URL" "fresh:refs/heads/$BR" 2>&1 | sed 's/x-access-token:[^@]*@/[токен скрыт]@/g' || { echo "Не удалось отправить копию в $REPO"; exit 1; }
+echo "Готово: $NAME → $REPO, ветка $BR"

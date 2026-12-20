@@ -958,10 +958,22 @@ nav button.on,[data-style=pult] nav button.on{color:var(--tint)!important;font-w
 .jgrid table{border-collapse:collapse!important}
 .jgrid th,.jgrid td,.jgrid thead th,.jgrid tbody .jn{border:1px solid var(--jl)!important}
 .jgrid tbody tr:nth-child(even) td,.jgrid tbody tr:nth-child(even) th{background:var(--bg)!important}
+/* v23: на экране только важное, редкое — в «⋯» и в свёрнутых «Ещё» */
+.hrt #vwbtn,.hrt #aibtn,#sync{display:none!important}
+.hbtn.more{font-size:22px!important;line-height:1;min-width:44px;min-height:44px}
+.mlist{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.mlist button{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:none!important;padding:10px 0!important;min-height:52px;border-radius:0!important;color:var(--ink)!important}
+.mlist small{color:var(--mut);font-weight:400}
+details.more{margin:12px 0}details.more>summary{cursor:pointer;color:var(--mut);font-weight:600;min-height:40px;display:flex;align-items:center;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}details.more>summary::after{content:"›";margin-left:6px;transition:transform .15s}details.more[open]>summary::after{transform:rotate(90deg)}
+.zhead{display:flex!important;justify-content:space-between;align-items:flex-start;width:100%;text-align:left;background:none!important;padding:0!important;color:var(--ink)!important;min-height:44px}
+.hwn{margin-left:6px}
+.irbook .cs,.irbook .cpr,.irbook .pc,.irbook .ls{display:none!important}
+.today .tpc{margin-top:6px}
 </style>
 </head>
 <body>
-<header><div class="row"><div><h1 id="htitle">Кабинет учителя</h1><small id="hsub"></small><span class="sync" id="sync" role="status">загружаю…</span></div><div class="hrt"><button class="hbtn" id="vwbtn" aria-haspopup="dialog" aria-label="Светлая или тёмная тема">Тема</button><button class="hbtn" id="aibtn" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Помощник</button></div></div></header>
+<header><div class="row"><div><h1 id="htitle">Кабинет учителя</h1><small id="hsub"></small><span class="sync" id="sync" role="status">загружаю…</span></div><div class="hrt"><button class="hbtn more" id="morebtn" aria-haspopup="dialog" aria-label="Ещё: тема, вход, ученики, согласия">⋯</button><button class="hbtn" hidden id="vwbtn" aria-haspopup="dialog" aria-label="Светлая или тёмная тема">Тема</button><button class="hbtn" id="aibtn" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Помощник</button></div></div></header>
 <main id="app"><p>Загружаю кабинет…</p></main>
 <nav id="nav" aria-label="Разделы"></nav>
 <div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tundo">Отменить</button></div>
@@ -1084,8 +1096,8 @@ function vToday(){
   up.sort((a,b)=>a[1].localeCompare(b[1])||tm(S.groups[a[0]].time)-tm(S.groups[b[0]].time));
   const live=([k,d])=>{const L=S.groups[k].lessons[d];if(L&&L.fin)return false;return d>TODAY||tm(S.groups[k].time)+90>mins};
   const q=up.filter(live);
-  let h=weekStrip();
-  if(!q.length)return h+`<p class="mut">Ближайших уроков нет. Дни уроков задаются в «Журнале» → «Ученики и расписание».</p>`+sampleLine();
+  let h='';
+  if(!q.length)return h+`<p class="mut">Ближайших уроков нет. Дни уроков — в «⋯» → «Ученики и расписание».</p>`;
   const [k,d]=q[0],g=S.groups[k],L=lesson(g,d),t=topicById(g,L.topicId),st=stats(g);
   const pc=st.total?Math.round(st.done/st.total*100):0;
   const pv=prevLessonDate(g,d),P=pv?g.lessons[pv]:null;
@@ -1098,23 +1110,12 @@ function vToday(){
   let hwv=null,yes=0;
   if(P&&P.hw){hwv=g.students.map(s=>P.absent.includes(s.id)?'a':(P.done||{})[s.id]===true?'y':(P.done||{})[s.id]===false?'n':'');yes=hwv.filter(x=>x==='y').length}
   const hwTot=hwv?hwv.filter(x=>x!=='a').length:0;
-  h=`<div class="band g-${k}">${h}</div>`;
   h+=`<section class="today g-${k}" aria-label="Ближайший урок">
   <div class="tcard lead"><div class="tl"><div><span class="big">${esc(g.time)}</span><b class="gname"><i class="gdot"></i>${esc(g.name)}</b></div><div class="cdn" ${d===TODAY&&cdT?`data-cd="${esc(g.time)}"`:''}><span class="num">${esc(cd)}</span>${cdT?`<small>${cdT}</small>`:''}</div></div>
-  <div class="tpc"><span class="pcv">${pc}<small>%</small></span><span class="tpl"><b>${esc(t?t.title:'Тема не выбрана')}</b><small>пройдено ${st.done} из ${st.total} тем</small></span></div>
-  <div class="pbar" role="img" aria-label="Программа пройдена на ${pc}%"><i style="width:${Math.max(pc,4)}%"></i></div></div>
-  <div class="tiles3">
-   <div class="tile t-sage"><span class="tv">${hwv?yes:'–'}<small>${hwv?'/'+hwTot:''}</small></span><span class="tk">ДЗ сдали</span></div>
-   <div class="tile t-coral" title="${esc(dk.map(s=>nm(s)).join(', '))}"><span class="tv">${dk.length}</span><span class="tk">должны ДЗ</span></div>
-   <div class="tile t-sky"><span class="tv">${P?P.absent.length:0}</span><span class="tk">не были</span></div>
-  </div>
-  ${hwv?`<div class="tcard hwc"><div class="hwh"><b>ДЗ</b><span class="ln1">${esc((P.hwItems||[]).length?P.hwItems.map(hwText).join('; '):P.hw)}</span></div>${dots(hwv,'Сдали '+yes+' из '+hwTot,g.students.map(s=>s.name))}${legend(['y','n','a',''].filter(x=>hwv.includes(x)))}</div>`:''}
-  <div class="tcard zad"><b>Задать</b><span>${hwNow?esc(hwNow):'<button class="lnk" data-tab="book">выбрать в учебнике</button>'}</span></div>
+  <div class="tpc"><span class="tpl"><b>${esc(t?t.title:'Тема не выбрана')}</b></span></div></div>
+  ${hwv?`<div class="tcard hwc"><div class="hwh"><b>ДЗ</b><span class="ln1">${esc((P.hwItems||[]).length?P.hwItems.map(hwText).join('; '):P.hw)}</span></div>${dots(hwv,'Сдали '+yes+' из '+hwTot,g.students.map(s=>s.name))} <b class="hwn">${yes}/${hwTot}</b></div>`:''}
   <button class="pri wide" data-open="${k}|${d}">${d===TODAY&&!L.fin?'Начать урок':'Открыть урок'}</button></section>`;
-  const nx=q.slice(1,2);
-  if(nx.length)h+=`<div class="later">${nx.map(([k2,d2])=>{const g2=S.groups[k2],L2=g2.lessons[d2],t2=L2?topicById(g2,L2.topicId):g2.topics.find(x=>x.status!=='done');
-    return `<button class="nx g-${k2}" data-open="${k2}|${d2}"><span class="num sm">${esc(g2.time)}</span><span class="nxt"><b>${esc(g2.name)}${d2!==TODAY?' · '+esc(DAYS[pd(d2).getDay()].toLowerCase()+' '+short(d2)):''}</b><span class="mut">${esc(t2?t2.title:'тема не выбрана')}</span></span><span aria-hidden="true">›</span></button>`}).join('')}</div>`;
-  return h+sampleLine();
+  return h;
 }
 
 function vLesson(){
@@ -1125,13 +1126,13 @@ function vLesson(){
   h+=`<div class="row2" style="margin-top:10px"><button data-dshift="-1" aria-label="Предыдущий урок">‹</button><input type="date" id="ldate" value="${d}" style="flex:1"><button data-dshift="1" aria-label="Следующий урок">›</button></div>`;
   h+=`<h2>${esc(t?t.title:'Тема не выбрана')}</h2>${t&&t.book?`<p style="margin:-4px 0 8px"><a class="lnk" href="${urlTheory(t.book.ch,t.book.lid)}" target="_blank" rel="noopener">Открыть тему в учебнике ↗</a></p>`:''}<label class="mut" for="ltopic">Тема урока</label><select id="ltopic">${g.topics.map(x=>`<option value="${x.id}" ${x.id===L.topicId?'selected':''}>${esc(x.title)}</option>`).join('')}</select>`;
   h+=`<h3>План урока</h3><div class="card">${L.steps.map((s,i)=>`<div class="step ${s.done?'done':''}"><label><input type="checkbox" data-step="${i}" ${s.done?'checked':''}><span>${esc(s.t)}</span></label><button class="ghost" data-delstep="${i}" aria-label="Удалить шаг">✕</button></div>`).join('')}
-  <div class="row2" style="margin-top:8px"><input id="newstep" placeholder="Новый шаг плана" style="flex:1"><button data-addstep>Добавить</button></div></div>`;
-  if(P&&P.hw)h+=`<h3>ДЗ с прошлого урока</h3><p class="mut" style="margin:0">${esc(short(pv))}: ${esc(P.hw)}. Нажимай на ученика: сдал, не сдал, не проверено.</p>${(P.hwItems||[]).map(it=>`<div class="hwi">${esc(hwText(it))}<br>${hwLinks(it)}</div>`).join('')}`;
-  h+=`<h3>Класс</h3><p class="mut" style="margin:0 0 4px">Все отмечены присутствующими. «Н» — отсутствует, точка — спросить в следующий раз.</p><div class="card">${g.students.map(s=>{const ab=L.absent.includes(s.id),m=L.marks[s.id],dot=L.dots.includes(s.id);const hv=P&&P.hw?(P.done||{})[s.id]:undefined;
+</div><details class="more"><summary>Добавить шаг</summary><div class="row2" style="margin-top:8px"><input id="newstep" placeholder="Новый шаг плана" style="flex:1"><button data-addstep>Добавить</button></div></details>`;
+  if(P&&P.hw)h+=`<h3>ДЗ с прошлого урока</h3><p class="mut" style="margin:0">${esc(short(pv))}: ${esc(P.hw)}</p>${(P.hwItems||[]).map(it=>`<div class="hwi">${esc(hwText(it))}<br>${hwLinks(it)}</div>`).join('')}`;
+  h+=`<h3>Класс</h3><div class="card">${g.students.map(s=>{const ab=L.absent.includes(s.id),m=L.marks[s.id],dot=L.dots.includes(s.id);const hv=P&&P.hw?(P.done||{})[s.id]:undefined;
     return `<div class="st ${ab?'abs':''}"><div><div class="nm">${esc(s.name)}</div>${P&&P.hw?`<button class="tog ${hv===true?'yes':hv===false?'no':''}" data-hwd="${s.id}" aria-label="Домашнее задание: ${hv===true?'сдал':hv===false?'не сдал':'не проверено'}"><i aria-hidden="true"></i>${hv===true?'ДЗ сдал':hv===false?'ДЗ не сдал':'ДЗ ?'}</button>`:''}</div>
     <div class="mk"><button class="n ${ab?'sel':''}" data-abs="${s.id}" aria-label="Отсутствует">Н</button>${ab?'':[2,3,4,5].map(n=>`<button class="${m===n?'sel':''}" data-mark="${s.id}|${n}">${n}</button>`).join('')+`<button class="${dot?'sel':''}" data-dot="${s.id}" aria-label="Спросить в следующий раз">•</button>`}</div></div>`}).join('')}</div>`;
   h+=`<h3>Домашнее задание</h3>${(L.hwItems||[]).map((it,i)=>`<div class="hwi row2" style="justify-content:space-between"><span>${esc(hwText(it))}<br>${hwLinks(it)}</span><button class="ghost" data-delhw="${i}" aria-label="Убрать из домашки">✕</button></div>`).join('')}<textarea id="lhw" placeholder="Что задать к следующему уроку">${esc(L.hw)}</textarea><p style="margin:6px 0 0"><button data-tab="book">Выбрать из учебника</button></p>`;
-  h+=`<h3>Заметка к уроку</h3><textarea id="lnote" placeholder="Что не успели, что плохо поняли">${esc(L.note)}</textarea>`;
+  h+=`<details class="more"${L.note?' open':''}><summary>Заметка к уроку</summary><textarea id="lnote" placeholder="Что не успели, что плохо поняли">${esc(L.note)}</textarea></details>`;
   h+=L.fin?`<p class="mut">Урок завершён.</p><button data-reopen>Открыть урок снова</button>`:`<p><button class="pri" data-finish style="width:100%">Завершить урок</button></p>`;
   return h;
 }
@@ -1139,13 +1140,12 @@ function vLesson(){
 function vProg(){
   const g=G(),st=stats(g);$('hsub').textContent=g.name+' · план';
   let h=groupChips();
-  h+=`<div class="pstat">${ring(st.total?Math.round(st.done/st.total*100):0,96)}<div><div class="num sm">${st.done}<span class="mut">/${st.total}</span></div><div class="mut">тем</div><div class="num sm" style="margin-top:8px">${st.held}</div><div class="mut">уроков</div></div></div>`;
-  h+=`<div class="row2" style="justify-content:space-between;margin-top:14px"><p class="mut" style="margin:0;flex:1">${ui.edit?'Тяни тему за ⠿ пальцем вверх или вниз.':'Нажми на метку, чтобы сменить статус.'}</p><button class="${ui.edit?'pri':''}" data-editmode>${ui.edit?'Готово':'Изменить порядок'}</button></div>`;
   h+=`<div id="tlist" class="tlist ${ui.edit?'editing':''}">${g.topics.map((t,i)=>{
     const bk=t.book?`<a class="lnk" href="${urlTheory(t.book.ch,t.book.lid)}" target="_blank" rel="noopener" aria-label="Открыть в учебнике">учебник ↗</a>`:'';
     return ui.edit?`<div class="tp ${t.status}" data-i="${i}"><button class="handle" data-handle="${i}" aria-label="Перетащить тему «${esc(t.title)}»">⠿</button><span class="t">${esc(t.title)}</span><button class="ghost" data-tmv="${i}|-1" aria-label="Выше">↑</button><button class="ghost" data-tmv="${i}|1" aria-label="Ниже">↓</button></div>`
     :`<div class="tp pr ${t.status}" data-i="${i}"><span class="tn">${i+1}</span><span class="t"><b>${esc(t.title)}</b><small>уроков: ${t.n||1}${bk?' · '+bk:''}</small></span><button class="ghost st" data-tst="${t.id}" aria-label="Статус: ${t.status==='done'?'пройдено':t.status==='now'?'сейчас':'впереди'}, нажми, чтобы сменить"><span class="pill ${t.status}">${t.status==='done'?'пройдено':t.status==='now'?'сейчас':'впереди'}</span></button><button class="ghost ed" data-tedit="${t.id}" aria-label="Изменить тему">✎</button></div>`}).join('')}</div>`;
-  if(!ui.edit)h+=`<div class="row2" style="margin-top:10px"><input id="newtopic" placeholder="Новая тема" style="flex:1"><button data-addtopic>Добавить</button></div><p><button data-tab="book">Добавить тему из учебника</button></p>`;
+  h+=`<details class="more"${ui.edit?' open':''}><summary>Изменить план</summary><div class="pstat">${ring(st.total?Math.round(st.done/st.total*100):0,72)}<div><div class="num sm">${st.done}<span class="mut">/${st.total}</span></div><div class="mut">тем пройдено</div></div></div>
+  <p><button class="${ui.edit?'pri':''}" data-editmode>${ui.edit?'Готово':'Изменить порядок'}</button></p>${ui.edit?'':`<div class="row2"><input id="newtopic" placeholder="Новая тема" style="flex:1"><button data-addtopic>Добавить</button></div><p><button data-tab="book">Добавить тему из учебника</button></p>`}</details>`;
   return h;
 }
 function lessonDates(g){const r=[];if(!g.days.length)return [TODAY];if(g.days.includes(new Date().getDay()))r.push(TODAY);let d=TODAY;while(r.length<5){d=nextDate(g,d);if(!d)break;r.push(d)}return r}
@@ -1207,10 +1207,7 @@ function vJournal(){
     <tr><th class="jn">Ученик</th>${ds.map(d=>`<th class="jh${d===TODAY?' now':''}"><button class="jd" data-open="${ui.gid}|${d}" aria-label="Открыть урок ${short(d)}">${pd(d).getDate()}<small>${MON[pd(d).getMonth()].slice(0,3)}</small></button></th>`).join('')}</tr></thead><tbody>
     ${g.students.map(st=>{const q=qStat(g,st.id,ds);return `<tr><th class="jn"><button data-jstu="${st.id}">${esc(st.name)}</button></th>${ds.map(d=>{const L=g.lessons[d];const v=L?(L.absent.includes(st.id)?'н':L.marks[st.id]||(L.dots.includes(st.id)?'•':'')):'';return `<td class="${d===TODAY?'now':''}"><button class="jc ${v==='н'?'ab':v>=4?'hi':v&&v<=2?'lo':''}" data-jc="${st.id}|${d}" aria-label="${esc(st.name)}, ${short(d)}: ${v||'пусто'}">${v}</button></td>`}).join('')}<td class="js"><b class="${q.avg&&q.avg<3?'lo':''}">${q.avg?q.avg.toFixed(1):'–'}</b></td><td class="js">${q.ab||''}</td></tr>`}).join('')}
     </tbody></table></div>`;
-    h+=`<div class="lgd jl">${WT.filter(w=>w[2]).map(w=>`<span><b class="wt wt-${w[0]}">${w[2]}</b>${w[1].toLowerCase()}</span>`).join('')}<span><b class="wt">·</b>урок</span><span>н — не был</span><span>• — спросить</span></div>
-`;
   }
-  h+=`<p class="jfoot"><button data-jset aria-haspopup="dialog">Ученики и расписание</button> <button data-cons aria-haspopup="dialog">Согласия</button></p>`;
   return h;
 }
 function vStudent(g){
@@ -1685,7 +1682,7 @@ function vZad(){
     return h+`<div class="card"><b>Задания по ссылке</b><p class="mut">Ученик открывает ссылку на телефоне, выбирает себя в списке группы, читает теорию, тренируется и пишет тест. Результаты приходят сюда сами.</p><p class="mut">Чтобы выдавать задания, войдите: они хранятся в базе.</p><button class="pri" data-zlogin>Войти</button></div>`;
   }
   ui.zad=ui.zad||{};const z=ui.zad[ui.gid];if(!z||(!z.list&&!z.loading))zLoad(ui.gid);
-  h+=`<div class="row2" style="justify-content:space-between;margin:8px 0"><button class="pri" data-znew>Новое задание</button><button class="ghost" data-zref aria-label="Обновить результаты">Обновить</button></div>`;
+  h+=`<div class="row2" style="justify-content:space-between;margin:8px 0"><button class="pri" data-znew>Новое задание</button><button class="ghost" data-zref aria-label="Обновить результаты">↻</button></div>`;
   if(z&&z.err)h+=`<p class="red">${esc(z.err)}</p>`;
   if(!z||!z.list)return h+'<p class="mut">Загружаю…</p>';
   if(!z.list.length)return h+'<p class="mut">Заданий для этой группы пока нет.</p>';
@@ -1694,11 +1691,11 @@ function vZad(){
     const d=mine.map(r=>r.t?(ZST[r.t.status]||['','p'])[1]:'');
     const late=a.due&&a.due<TODAY&&done<mine.length;
     const open=ui.zopen===a.code;
-    let c=`<div class="card zcard"><div class="row2" style="justify-content:space-between;align-items:flex-start"><div><b>${esc(a.title)}</b><br><span class="mut">${esc(chTitle(a.chapter))}${a.lessons&&a.lessons.length?' · уроки '+a.lessons.join(', '):''}${a.due?' · срок '+short(a.due):''}</span></div><span class="num sm${late?' red':''}">${done}/${mine.length}</span></div>
+    let c=`<div class="card zcard"><button class="zhead" data-zopen="${a.code}" aria-expanded="${open}"><div><b>${esc(a.title)}</b><br><span class="mut">${esc(chTitle(a.chapter))}${a.lessons&&a.lessons.length?' · уроки '+a.lessons.join(', '):''}${a.due?' · срок '+short(a.due):''}</span></div><span class="num sm${late?' red':''}">${done}/${mine.length}</span></button>
     <div style="margin:8px 0">${dots(d,'Сдали '+done+' из '+mine.length,mine.map(r=>r.s.name))}</div>
-    <div class="row2" style="flex-wrap:wrap;gap:8px"><button data-zcopy="${a.code}">Скопировать ссылку</button><button class="ghost" data-zopen="${a.code}" aria-expanded="${open}">${open?'Скрыть':'Результаты'}</button>${done?`<button class="ghost" data-zjour="${a.code}">В журнал</button>`:''}</div>`;
+`;
     if(open){
-      c+=`<div class="zres">${rows.map(r=>{const t=r.t,st=t?(ZST[t.status]||[t.status])[0]:'не открывал';
+      c+=`<div class="row2" style="flex-wrap:wrap;gap:8px"><button data-zcopy="${a.code}">Скопировать ссылку</button>${done?`<button class="ghost" data-zjour="${a.code}">В журнал</button>`:''}</div><div class="zres">${rows.map(r=>{const t=r.t,st=t?(ZST[t.status]||[t.status])[0]:'не открывал';
         return `<div class="row2 zr" style="justify-content:space-between"><span>${esc(r.s?r.s.name:t.name)}${r.s?'':' <span class="mut">(нет в группе)</span>'}<br><small class="mut">${esc(st)}${t&&t.violations?` · нарушений: ${t.violations}`:''}${t&&t.score!=null&&t.max?` · ${+t.score}/${+t.max}`:''}</small></span>${t&&t.grade?`<b class="num sm">${t.grade}</b>`:''}${t?`<button class="ghost" data-zatt="${esc(t.id)}" aria-label="Подробно">›</button>`:''}</div>`}).join('')}</div>
       <p class="mut" style="margin-top:8px">Ссылка: <span class="zl">${esc(ZLINK(a.code))}</span></p><button class="ghost red" data-zdel="${a.code}">Удалить задание</button>`;
     }
@@ -1798,6 +1795,28 @@ async function consSheet(){
   ${g.students.map(s=>{const c=m[s.id];return `<div class="row2 zr" style="justify-content:space-between"><span>${esc(s.name)}</span><small class="mut">${ok(s)?'согласие '+short(String(c.at).slice(0,10)):c?'старая версия':'ещё нет'}</small></div>`}).join('')}`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&'cons' in b.dataset)consSheet()});
+// ───────── «⋯»: всё, что нужно редко (слово владельца 20.12.2026: «что нужно редко — убрать, но чтобы достать было легко») ─────────
+function moreSheet(){
+  const ai=!$('aibtn').hidden,D=window.KabAgree?KabAgree.docs:'../dokumenty/';
+  $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Ещё</h2><button data-close>Закрыть</button></div>
+  <div class="mlist">
+   <button data-macc><b>${auth&&teacher?esc(teacher.name):'Войти'}</b><small>${esc(syncLabel())}</small></button>
+   <button data-mpeople><b>Ученики и расписание</b><small>${esc(G().name)}</small></button>
+   <button data-cons><b>Согласия</b><small>кто из учеников согласился</small></button>
+   ${ai?'<button data-mai><b>Помощник</b><small>голос, фото, текст</small></button>':''}
+   <button data-mtheme><b>Тема</b><small>светлая, тёмная, как в телефоне</small></button>
+  </div>
+  <p class="mut" style="margin-top:14px">Виды работы в журнале: ${WT.filter(w=>w[2]).map(w=>w[2]+' — '+w[1].toLowerCase()).join(', ')}; «н» — не был, «•» — спросить.</p>
+  <p class="mut"><a class="lnk" href="${D}polozhenie.html" target="_blank" rel="noopener">Положение об обработке данных</a> · <a class="lnk" href="${D}soglashenie.html" target="_blank" rel="noopener">Пользовательское соглашение</a></p>`;
+  $('sheet').style.display='flex';
+}
+$('morebtn').onclick=moreSheet;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if('macc' in D){accountSheet();return}
+  if('mpeople' in D){peopleSheet();return}
+  if('mai' in D){closeSheet();aiOpen();return}
+  if('mtheme' in D){viewSheet();return}
+});
 loadServer();paintSync();
 }
 </script>

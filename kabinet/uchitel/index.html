@@ -913,6 +913,46 @@ nav button.on .ni{background:var(--pri2)!important;border-radius:999px}
 #sheet .in,[data-style=pult] #sheet .in{background:var(--bg)!important;border:0!important;border-radius:24px 24px 0 0!important;box-shadow:0 -8px 30px rgba(0,0,0,.12)}
 #toast{border:0!important;border-radius:14px!important}
 .ring .rf{stroke:var(--tint)}
+/* ============ v21: без линий и строже по цвету (слово владельца 20.12.2026: «убрать вообще все линии», «цветовые акценты построже», «таблицы оставить таблицами») ============
+   Ни рамок, ни разделителей, ни сетки: порядок держат отступы и выравнивание. Почти монохром: чёрный и серый текст на белом;
+   бронза — только активная вкладка. Красный (приглушённый) — только «2», «н» и «не сдал». Таблицы — настоящие таблицы, строки через одну чуть тонированы. */
+:root,:root[data-style=pult]{--soft:light-dark(#F4F4F4,#1C1C1C);--pri2:var(--soft);--grid:transparent;--line:transparent;--line2:transparent;--ol:transparent;
+ --red:light-dark(#A3473C,#E0907F);--zebra:light-dark(#FAFAFA,#161616);--sage:var(--ink);--lav:var(--ink);--coral:var(--red);--pen:var(--red)}
+*,*::before,*::after{border-color:transparent!important}
+hr{display:none}
+.card,.prop,.tcard,.today .tcard,.rowcard,.rowlist>*,.band,nav,[data-style=pult] nav,header,.zres,.zr{border:0!important;box-shadow:none!important}
+#sheet .in{box-shadow:0 -6px 24px rgba(0,0,0,.10)!important}
+/* кнопки: главная — чёрная, остальные — текст */
+button.pri,[data-style=pult] button.pri{background:var(--ink)!important;color:var(--bg)!important}
+[data-style=pult] button:where(:not(.pri,.ghost,.on,.nx,.lnk,.sel,.tog,.jc,.jd,.wt)){background:var(--soft)!important;color:var(--ink)!important}
+button.ghost,[data-style=pult] button.ghost,.lnk{color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mut)}
+.hbtn,[data-style=pult] .hbtn{background:none!important;color:var(--ink)!important;padding:0 6px!important}
+input,textarea,select,[data-style=pult] input,[data-style=pult] textarea,[data-style=pult] select{background:var(--soft)!important;border:0!important}
+/* переключатели групп и четвертей — просто текст, активный жирный */
+.chips button,.qsw button,[data-style=pult] .chips button{background:none!important;color:var(--mut)!important;font-weight:500!important}
+.chips button.on,.qsw button.on,.gch button.on,[data-style=pult] .chips button.on{background:none!important;color:var(--ink)!important;font-weight:800!important}
+.gch button::before{display:none!important}
+/* сегодня: без цветных плашек */
+.bar{background:var(--soft)!important}.bar i{background:var(--ink)!important}
+.d.y,.d.p{background:var(--ink)!important}.d.n{background:none!important;box-shadow:inset 0 0 0 2px var(--red)!important}
+.pill,.nx,.nxt,.nxt *{background:none!important;color:var(--ink)!important}
+/* нижняя панель */
+nav,[data-style=pult] nav{background:var(--bg)!important}
+nav button.on .ni{background:none!important}
+nav button.on,[data-style=pult] nav button.on{color:var(--tint)!important;font-weight:800!important}
+/* журнал: таблица без сетки, имена целиком */
+.jgrid th,.jgrid td,.jgrid thead th,.jgrid thead tr:first-child th,.jgrid tbody .jn{background:var(--bg)!important;border:0!important}
+.jgrid tbody tr:nth-child(even) td,.jgrid tbody tr:nth-child(even) th{background:var(--zebra)!important}
+.jgrid th.now,.jgrid td.now{background:var(--soft)!important}
+.jgrid .jn{min-width:150px;max-width:170px}
+.jgrid .jn button{background:none!important;white-space:normal!important;text-overflow:clip!important;overflow:visible!important;text-align:left;line-height:1.2;padding:4px 6px!important;font-weight:600!important;color:var(--ink)!important}
+.jd,.jgrid .jd{background:none!important;color:var(--ink)!important}
+.wt,.wt.wt-kr,.wt.wt-t,.wt.wt-z,.lgd .wt{background:none!important;color:var(--ink)!important;font-weight:700!important}
+.jc,.jc.hi{background:none!important;color:var(--ink)!important}
+.jc.lo,.jc.ab{color:var(--red)!important}
+.jfoot{display:flex;gap:18px;flex-wrap:wrap}
+.jfoot button{width:auto!important;min-height:40px!important;background:none!important;padding:0!important;color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mut);font-weight:600!important}
+.ring .rt{stroke:var(--soft)}.ring .rf{stroke:var(--ink)}
 </style>
 </head>
 <body>
@@ -1204,6 +1244,7 @@ function render(){
   renderNav();if(document.body)document.body.dataset.tab=ui.tab;
   const a=document.activeElement;if(a&&a.id&&/^(lhw|lnote|newstep|newtopic|newstu|gname|bookq|hwnote)$/.test(a.id)&&render.skip){return}
   $('app').innerHTML=({today:vToday,lesson:vLesson,book:vBook,prog:vProg,journal:vJournal,people:vPeople,zad:vZad})[ui.tab]();
+  if(ui.tab==='journal'){const jg=document.querySelector&&document.querySelector('.jgrid');if(jg&&!ui.jstu)jg.scrollLeft=jg.scrollWidth}   // журнал открывается на последних уроках
   const sin=$('sin');if($('sheet').style.display==='flex'&&String(sin.innerHTML).includes('id="gtime"')&&!(a&&sin.contains&&sin.contains(a)&&a.tagName==='INPUT'))peopleSheet();
 }
 function peopleSheet(){$('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Ученики и расписание</h2><button data-close>Готово</button></div>${vPeople(true)}`;$('sheet').style.display='flex'}

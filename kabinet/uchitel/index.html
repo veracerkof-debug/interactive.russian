@@ -953,6 +953,11 @@ nav button.on,[data-style=pult] nav button.on{color:var(--tint)!important;font-w
 .jfoot{display:flex;gap:18px;flex-wrap:wrap}
 .jfoot button{width:auto!important;min-height:40px!important;background:none!important;padding:0!important;color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mut);font-weight:600!important}
 .ring .rt{stroke:var(--soft)}.ring .rf{stroke:var(--ink)}
+/* v22: журнал снова с сеткой (слово владельца 20.12.2026: «журнал всё-таки должен быть таблицей, там должны быть линии»); в остальных местах линий нет */
+:root{--jl:light-dark(#DADADA,#333333)}
+.jgrid table{border-collapse:collapse!important}
+.jgrid th,.jgrid td,.jgrid thead th,.jgrid tbody .jn{border:1px solid var(--jl)!important}
+.jgrid tbody tr:nth-child(even) td,.jgrid tbody tr:nth-child(even) th{background:var(--bg)!important}
 </style>
 </head>
 <body>

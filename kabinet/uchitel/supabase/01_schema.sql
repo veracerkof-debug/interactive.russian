@@ -25,7 +25,7 @@ create table public.groups (
   teacher_id uuid not null references public.teachers(id) on delete restrict,
   subject_id bigint references public.subjects(id) on delete set null,
   key        text not null,                -- короткий ключ в кабинете: B, C …
-  short      text not null,                -- «Б», «Ц» (по нему находит группу страница заданий)
+  short      text not null,                -- «B», «C» (по нему находит группу страница заданий)
   name       text not null,                -- «Группа Б»
   color      text,
   days       smallint[] not null default '{}',   -- дни недели уроков (0 — вс … 6 — сб)

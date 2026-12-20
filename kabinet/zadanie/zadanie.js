@@ -21,6 +21,7 @@ langBar();
 
 // ── запуск ──
 async function init(){
+ if(window.KabAgree&&KabAgree.need())await KabAgree.ask('student');   // согласие с документами (один раз на устройстве)
  const p=ZS.parseHash(location.hash);
  if(!p||p.bad){app.innerHTML=`<div class="card"><p>${esc(T('z.nf'))}</p></div>`;return}
  try{A=await ZS.getAssignment(p)}catch(e){app.innerHTML=`<div class="card"><p>${esc(T('z.nonet'))}</p></div>`;return}
@@ -61,7 +62,8 @@ function drawStart(){const st=A.students||[],last=ZS.lastName(A.code);
  const sel=$('nm');if(sel)sel.addEventListener('change',()=>{$('nm2').style.display=sel.value==='__o'?'block':'none'});
  $('go').onclick=async()=>{let n=sel&&sel.value&&sel.value!=='__o'?sel.value:($('nm2').value||'');n=n.trim().replace(/\s+/g,' ');if(!n){$('err').textContent=T('z.needname');return}
   const old=ZS.getRun(A.code,n);if(old){run=old;recoverRun()}else{run=await newRun(n)}
-  ZS.setLastName(A.code,n);view='hub';ZS.sync(run);draw()}}
+  ZS.setLastName(A.code,n);view='hub';ZS.sync(run);draw();
+  if(window.KabAgree&&ZS.remoteOn())ZS.rpc('consent_accept',{c:A.code,n,ver:KabAgree.VER}).catch(()=>{})}}
 async function newRun(n){const r={id:ZS.newId(),code:A.code,name:n,started_at:new Date().toISOString(),status:'started',steps:{theory:{done:false},train:{ok:0,tot:0,done:false}},test:{state:'none'},events:[],evSynced:0};
  if(ZS.remoteOn()){try{const u=await ZS.rpc('attempt_used',{c:A.code,n});if(u>0){r.test={state:'aborted',blocked:true};r.status='aborted'}}catch(e){}}
  ZS.saveRun(r);return r}

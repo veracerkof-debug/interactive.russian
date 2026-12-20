@@ -871,6 +871,7 @@ body[data-tab=today] .note{font-size:11px;margin:6px 0 0}
 <div class="tools"><button type="button" id="aimic" hidden aria-label="Надиктовать"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M6 11a6 6 0 0 0 12 0 M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Голосом</span></button><button type="button" id="aiatt" aria-label="Прикрепить фото или файл"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11l-8 8a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Файл</span></button><input type="file" id="aifile" hidden multiple accept="image/*,.txt,.csv,.tsv,.md,.json,text/plain,text/csv"><span class="sp"></span><button type="button" class="pri" id="aisend">Разобрать</button></div></form>
 </div>
 <div id="sheet"><div class="in" id="sin" role="dialog" aria-modal="true" aria-label="Карточка"></div></div>
+<script src="agree.js"></script>
 <script>
 {
 const DAYS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
@@ -1108,7 +1109,7 @@ function vJournal(){
     h+=`<div class="lgd jl">${WT.filter(w=>w[2]).map(w=>`<span><b class="wt wt-${w[0]}">${w[2]}</b>${w[1].toLowerCase()}</span>`).join('')}<span><b class="wt">·</b>урок</span><span>н — не был</span><span>• — спросить</span></div>
 `;
   }
-  h+=`<p class="jfoot"><button data-jset aria-haspopup="dialog">Ученики и расписание</button></p>`;
+  h+=`<p class="jfoot"><button data-jset aria-haspopup="dialog">Ученики и расписание</button> <button data-cons aria-haspopup="dialog">Согласия</button></p>`;
   return h;
 }
 function vStudent(g){
@@ -1516,6 +1517,7 @@ async function loadServer(){
   try{
     teacher=await rpc('kab_claim');
     if(!teacher){paintSync();setSync('этот e-mail не добавлен в учителя');return}
+    if(window.KabAgree&&(await rpc('kab_agreed'))!==KabAgree.VER){await KabAgree.ask('teacher');await rpc('kab_accept',{ver:KabAgree.VER})}
     const d=await rpc('kab_load');online=true;
     const keys=Object.keys(d.groups||{});
     if(!keys.length){ORDER.forEach(k=>dirty.add(k))}            // база пустая: отправить то, что на телефоне
@@ -1681,6 +1683,19 @@ document.addEventListener('click',e=>{
   if(D.zdel){if(!confirm('Удалить задание и все результаты по нему? Ссылка перестанет работать.'))return;
     rpc('kab_delete_assignment',{c:D.zdel}).then(()=>{ui.zopen=null;zLoad(ui.gid,true);toast('Задание удалено')}).catch(er=>toast('Не удалось: '+er.message));return}
 });
+// ───────── согласия с документами: кто из учеников принял (окно при первом открытии задания) ─────────
+async function consSheet(){
+  const g=G();
+  if(!auth||!teacher){$('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Согласия</h2><button data-close>Закрыть</button></div><p class="mut">Чтобы увидеть согласия, войдите.</p><button class="pri" data-zlogin>Войти</button>`;$('sheet').style.display='flex';return}
+  $('sin').innerHTML='<p class="mut">Загружаю…</p>';$('sheet').style.display='flex';
+  let m;try{m=await rpc('kab_consents',{gkey:ui.gid})}catch(e){$('sin').innerHTML=`<p class="red">Не удалось загрузить: ${esc(e.message)}</p><button data-close>Закрыть</button>`;return}
+  const V=window.KabAgree?KabAgree.VER:'',ok=s=>m[s.id]&&m[s.id].version===V,yes=g.students.filter(ok).length;
+  $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Согласия · ${esc(g.name)}</h2><button data-close>Готово</button></div>
+  <p>${dots(g.students.map(s=>ok(s)?'y':''),'Согласие есть у '+yes+' из '+g.students.length)} <b>${yes}/${g.students.length}</b></p>
+  <p class="mut">Окно согласия появляется у ученика, когда он впервые открывает задание по ссылке. Здесь видно, кто уже согласился. Документы: <a class="lnk" href="${window.KabAgree?KabAgree.docs:'../dokumenty/'}polozhenie.html" target="_blank" rel="noopener">положение</a>, <a class="lnk" href="${window.KabAgree?KabAgree.docs:'../dokumenty/'}soglashenie.html" target="_blank" rel="noopener">соглашение</a>.</p>
+  ${g.students.map(s=>{const c=m[s.id];return `<div class="row2 zr" style="justify-content:space-between"><span>${esc(s.name)}</span><small class="mut">${ok(s)?'согласие '+short(String(c.at).slice(0,10)):c?'старая версия':'ещё нет'}</small></div>`}).join('')}`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&'cons' in b.dataset)consSheet()});
 loadServer();paintSync();
 }
 </script>

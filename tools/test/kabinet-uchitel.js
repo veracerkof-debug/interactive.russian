@@ -52,5 +52,8 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   await T.consSheet();check(els.sin.innerHTML.includes('1/8')&&els.sin.innerHTML.includes('старая версия')&&els.sin.innerHTML.includes('ещё нет'),'согласия: счёт и состояние по ученикам');
   check(asked===1&&server.agreed==='v1-test','учитель видит окно согласия один раз, согласие записано в базу');
   global.navigator.clipboard={writeText:async t=>{server.copied=t}};
+  for(const tab of ['today','lesson','book','prog','journal','zad']){T.ui.tab=tab;let ok=true;try{T.render()}catch(e){ok=false;console.log(e.stack)}check(ok&&els.app.innerHTML.length>50,'вкладка '+tab+' рисуется');}
+  T.ui.tab='today';T.render();check(!/Задать|band|tiles3/.test(els.app.innerHTML),'на «Сегодня» только главное');
+  T.ui.tab='journal';T.render();check(!/jfoot|lgd jl/.test(els.app.innerHTML),'в журнале нет подписей и нижних кнопок');
   process.exit(fail?1:0);
 })();

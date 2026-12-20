@@ -469,7 +469,7 @@ b.wt{cursor:default;margin:0}
 .srow .sv.lo{color:var(--pen)}.srow .sv.ab{color:var(--mut);font-family:var(--font)}
 
 /* v15: аккуратные вкладки и таблицы */
-nav,[data-style=pult] nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));gap:2px;background:color-mix(in srgb,var(--cell) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:0;box-shadow:0 -1px 0 var(--line)}
+nav,[data-style=pult] nav{grid-template-columns:repeat(6,minmax(0,1fr));padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));gap:2px;background:color-mix(in srgb,var(--cell) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:0;box-shadow:0 -1px 0 var(--line)}
 nav button,[data-style=pult] nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:4px 0;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--mut);font:500 11px/1.15 var(--font)!important;letter-spacing:0!important;text-transform:none!important}
 nav .ni{display:grid;place-items:center;width:52px;height:30px;border-radius:15px;transition:background .15s}
 nav .ni svg{width:22px;height:22px}
@@ -856,6 +856,7 @@ body[data-tab=today] main{padding-top:0!important}
 .today button.pri{min-height:46px;font-size:15px}
 .later{margin-top:8px}button.nx,[data-style=pult] button.nx{min-height:46px;padding:6px 12px!important}
 body[data-tab=today] .note{font-size:11px;margin:6px 0 0}
+.zcard .dotrow{flex-wrap:wrap}.zres{margin-top:10px;border-top:1px solid var(--line)}.zr{padding:8px 0;border-bottom:1px solid var(--line);gap:10px}.zr span{flex:1;min-width:0}.zl{word-break:break-all;font-size:13px}.zles{max-height:34vh;overflow:auto;margin-top:4px}.zchk{display:flex;gap:8px;align-items:center;min-height:40px}.zchk input{width:20px;height:20px;flex:none}#sin select,#sin input[type=date]{display:block;margin-top:4px}
 </style>
 </head>
 <body>
@@ -945,8 +946,8 @@ function avg(g,sid){const m=Object.values(g.lessons).map(L=>L.marks[sid]).filter
 function absCount(g,sid){return Object.values(g.lessons).filter(L=>L.absent.includes(sid)).length}
 function stats(g){const done=g.topics.filter(t=>t.status==='done').length;const held=Object.values(g.lessons).filter(L=>L.fin).length;const planned=g.topics.filter(t=>t.status==='done').reduce((a,t)=>a+(t.n||1),0);return{done,total:g.topics.length,held,planned}}
 
-const ICONS={book:'<path d="M4 5c3-1 6-1 8 1v14c-2-2-5-2-8-1z M20 5c-3-1-6-1-8 1v14c2-2 5-2 8-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',today:'<path d="M4 6h16v14H4z M4 10h16 M9 3v5 M15 3v5" fill="none" stroke="currentColor" stroke-width="2"/>',lesson:'<path d="M5 4h11l3 3v13H5z M9 10h7 M9 14h7 M9 18h4" fill="none" stroke="currentColor" stroke-width="2"/>',prog:'<path d="M5 6h3 M11 6h8 M5 12h3 M11 12h8 M5 18h3 M11 18h8" fill="none" stroke="currentColor" stroke-width="2"/>',journal:'<path d="M4 4h16v16H4z M4 10h16 M4 15h16 M10 4v16 M15 4v16" fill="none" stroke="currentColor" stroke-width="2"/>',people:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6 M16 5a3 3 0 010 6 M17 14c2.5.5 4 2.5 4 6" fill="none" stroke="currentColor" stroke-width="2"/>'};
-const TABS=[['today','Сегодня'],['lesson','Урок'],['book','Учебник'],['prog','План'],['journal','Журнал']];
+const ICONS={zad:'<path d="M9 4h6v3H9z M7 5H5v15h14V5h-2 M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',book:'<path d="M4 5c3-1 6-1 8 1v14c-2-2-5-2-8-1z M20 5c-3-1-6-1-8 1v14c2-2 5-2 8-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',today:'<path d="M4 6h16v14H4z M4 10h16 M9 3v5 M15 3v5" fill="none" stroke="currentColor" stroke-width="2"/>',lesson:'<path d="M5 4h11l3 3v13H5z M9 10h7 M9 14h7 M9 18h4" fill="none" stroke="currentColor" stroke-width="2"/>',prog:'<path d="M5 6h3 M11 6h8 M5 12h3 M11 12h8 M5 18h3 M11 18h8" fill="none" stroke="currentColor" stroke-width="2"/>',journal:'<path d="M4 4h16v16H4z M4 10h16 M4 15h16 M10 4v16 M15 4v16" fill="none" stroke="currentColor" stroke-width="2"/>',people:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6 M16 5a3 3 0 010 6 M17 14c2.5.5 4 2.5 4 6" fill="none" stroke="currentColor" stroke-width="2"/>'};
+const TABS=[['today','Сегодня'],['lesson','Урок'],['book','Учебник'],['prog','План'],['journal','Журнал'],['zad','Задания']];
 function renderNav(){$('nav').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${ui.tab===k?'on':''}" ${ui.tab===k?'aria-current="page"':''}><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||''}</svg></span><span class="nl">${l}</span></button>`).join('')}
 function groupChips(){return `<div class="chips gch">${ORDER.map(k=>`<button data-g="${k}" class="g-${k} ${ui.gid===k?'on':''}">${esc(S.groups[k].name)}</button>`).join('')}</div>`}
 function sampleLine(){return ORDER.some(k=>S.groups[k].sample)?`<p class="mut note">Ученики и отметки пока для примера, заменить их можно в «Журнале» → «Ученики и расписание».</p>`:''}
@@ -1145,7 +1146,7 @@ setInterval(()=>{if(ui.tab!=='today'||document.hidden)return;const e=document.qu
 function render(){
   renderNav();if(document.body)document.body.dataset.tab=ui.tab;
   const a=document.activeElement;if(a&&a.id&&/^(lhw|lnote|newstep|newtopic|newstu|gname|bookq|hwnote)$/.test(a.id)&&render.skip){return}
-  $('app').innerHTML=({today:vToday,lesson:vLesson,book:vBook,prog:vProg,journal:vJournal,people:vPeople})[ui.tab]();
+  $('app').innerHTML=({today:vToday,lesson:vLesson,book:vBook,prog:vProg,journal:vJournal,people:vPeople,zad:vZad})[ui.tab]();
   const sin=$('sin');if($('sheet').style.display==='flex'&&String(sin.innerHTML).includes('id="gtime"')&&!(a&&sin.contains&&sin.contains(a)&&a.tagName==='INPUT'))peopleSheet();
 }
 function peopleSheet(){$('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Ученики и расписание</h2><button data-close>Готово</button></div>${vPeople(true)}`;$('sheet').style.display='flex'}
@@ -1551,6 +1552,135 @@ $('sync').setAttribute('role','button');$('sync').tabIndex=0;$('sync').style.cur
 $('sync').onclick=()=>accountSheet();$('sync').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();accountSheet()}};
 window.addEventListener('online',()=>{online=true;flush()});window.addEventListener('offline',()=>{online=false;paintSync()});
 setInterval(()=>{if(auth&&teacher&&dirty.size)flush()},60000);
+// ───────── «Задания»: задание по ссылке (страница ученика — ../zadanie/), результаты, оценки в журнал ─────────
+const ZLINK=c=>new URL('../zadanie/#'+c,location.href).href;
+const ZST={done:['сдал','y'],ended_by_rule:['завершён за нарушения','n'],aborted:['прерван','n'],test:['пишет тест','p'],started:['начал','p']};
+const zN=s=>String(s||'').trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');
+ui.zad=ui.zad||{};
+async function zLoad(gid,force){
+  if(!auth||!teacher)return;
+  const z=ui.zad[gid]||(ui.zad[gid]={list:null,err:''});
+  if(z.loading||(z.list&&!force))return;
+  z.loading=true;
+  try{z.list=await rpc('kab_assignments',{gkey:gid});z.err=''}catch(e){z.err='Не удалось загрузить: '+e.message}
+  z.loading=false;if(ui.tab==='zad')render();
+}
+function zRows(g,a){ // по каждому ученику группы: лучшая попытка
+  const by={};(a.attempts||[]).forEach(t=>{const k=zN(t.name),o=by[k];const rk=x=>x.status==='done'?3:x.status==='ended_by_rule'||x.status==='aborted'?2:1;if(!o||rk(t)>rk(o))by[k]=t});
+  const rows=g.students.map(s=>({s,t:by[zN(s.name)]||null}));
+  const known=new Set(g.students.map(s=>zN(s.name)));
+  const extra=Object.entries(by).filter(([k])=>!known.has(k)).map(([,t])=>({s:null,t}));
+  return rows.concat(extra);
+}
+function chTitle(ch){return BCH[ch]?BCH[ch][1]:ch}
+function lesTitle(ch,n){const c=BCH[ch];return c&&c[3][n-1]?c[3][n-1][1]:'урок '+n}
+function vZad(){
+  const g=G();$('hsub').textContent=g.name+' · задания';
+  let h=groupChips();
+  if(!auth||!teacher){
+    return h+`<div class="card"><b>Задания по ссылке</b><p class="mut">Ученик открывает ссылку на телефоне, выбирает себя в списке группы, читает теорию, тренируется и пишет тест. Результаты приходят сюда сами.</p><p class="mut">Чтобы выдавать задания, войдите: они хранятся в базе.</p><button class="pri" data-zlogin>Войти</button></div>`;
+  }
+  ui.zad=ui.zad||{};const z=ui.zad[ui.gid];if(!z||(!z.list&&!z.loading))zLoad(ui.gid);
+  h+=`<div class="row2" style="justify-content:space-between;margin:8px 0"><button class="pri" data-znew>Новое задание</button><button class="ghost" data-zref aria-label="Обновить результаты">Обновить</button></div>`;
+  if(z&&z.err)h+=`<p class="red">${esc(z.err)}</p>`;
+  if(!z||!z.list)return h+'<p class="mut">Загружаю…</p>';
+  if(!z.list.length)return h+'<p class="mut">Заданий для этой группы пока нет.</p>';
+  h+=z.list.map(a=>{
+    const rows=zRows(g,a),mine=rows.filter(r=>r.s),done=mine.filter(r=>r.t&&r.t.status==='done').length;
+    const d=mine.map(r=>r.t?(ZST[r.t.status]||['','p'])[1]:'');
+    const late=a.due&&a.due<TODAY&&done<mine.length;
+    const open=ui.zopen===a.code;
+    let c=`<div class="card zcard"><div class="row2" style="justify-content:space-between;align-items:flex-start"><div><b>${esc(a.title)}</b><br><span class="mut">${esc(chTitle(a.chapter))}${a.lessons&&a.lessons.length?' · уроки '+a.lessons.join(', '):''}${a.due?' · срок '+short(a.due):''}</span></div><span class="num sm${late?' red':''}">${done}/${mine.length}</span></div>
+    <div style="margin:8px 0">${dots(d,'Сдали '+done+' из '+mine.length,mine.map(r=>r.s.name))}</div>
+    <div class="row2" style="flex-wrap:wrap;gap:8px"><button data-zcopy="${a.code}">Скопировать ссылку</button><button class="ghost" data-zopen="${a.code}" aria-expanded="${open}">${open?'Скрыть':'Результаты'}</button>${done?`<button class="ghost" data-zjour="${a.code}">В журнал</button>`:''}</div>`;
+    if(open){
+      c+=`<div class="zres">${rows.map(r=>{const t=r.t,st=t?(ZST[t.status]||[t.status])[0]:'не открывал';
+        return `<div class="row2 zr" style="justify-content:space-between"><span>${esc(r.s?r.s.name:t.name)}${r.s?'':' <span class="mut">(нет в группе)</span>'}<br><small class="mut">${esc(st)}${t&&t.violations?` · нарушений: ${t.violations}`:''}${t&&t.score!=null&&t.max?` · ${+t.score}/${+t.max}`:''}</small></span>${t&&t.grade?`<b class="num sm">${t.grade}</b>`:''}${t?`<button class="ghost" data-zatt="${esc(t.id)}" aria-label="Подробно">›</button>`:''}</div>`}).join('')}</div>
+      <p class="mut" style="margin-top:8px">Ссылка: <span class="zl">${esc(ZLINK(a.code))}</span></p><button class="ghost red" data-zdel="${a.code}">Удалить задание</button>`;
+    }
+    return c+'</div>';
+  }).join('');
+  return h;
+}
+function zNewSheet(){
+  const g=G(),cur=curTopic(g),nd=nextDate(g,TODAY)||TODAY;
+  const f=ui.znew||(ui.znew={ch:(cur&&cur.book&&cur.book.ch)||'',les:[],theory:true,train:true,test:true,qSec:45,nTest:8,cheat:'warn',due:nd,title:''});
+  const opts=BOOK.map(([pt,chs])=>`<optgroup label="${esc(pt)}">${chs.map(c=>`<option value="${c[0]}"${c[0]===f.ch?' selected':''}>${esc(c[1])}</option>`).join('')}</optgroup>`).join('');
+  const les=f.ch&&BCH[f.ch]?BCH[f.ch][3].map((l,i)=>`<label class="zchk"><input type="checkbox" data-zles="${i+1}"${f.les.includes(i+1)?' checked':''}> ${i+1}. ${esc(l[1])}</label>`).join(''):'<p class="mut">Сначала выберите главу.</p>';
+  $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Новое задание · ${esc(g.name)}</h2><button data-close>Закрыть</button></div>
+  <label class="mut" for="zch" style="display:block;margin-top:10px">Глава учебника</label><select id="zch"><option value="">—</option>${opts}</select>
+  <div class="mut" style="margin-top:10px">Уроки</div><div class="zles">${les}</div>
+  <div class="mut" style="margin-top:10px">Что делает ученик</div>
+  <label class="zchk"><input type="checkbox" id="zth"${f.theory?' checked':''}> Читает теорию</label><label class="zchk"><input type="checkbox" id="ztr"${f.train?' checked':''}> Тренируется</label><label class="zchk"><input type="checkbox" id="zte"${f.test?' checked':''}> Пишет тест</label>
+  <div class="row2" style="gap:10px;flex-wrap:wrap;margin-top:10px">
+   <label class="mut">Вопросов в тесте<select id="znt">${[5,8,10,15].map(n=>`<option${n===f.nTest?' selected':''}>${n}</option>`).join('')}</select></label>
+   <label class="mut">Секунд на вопрос<select id="zqs">${[[0,'без лимита'],[30,'30'],[45,'45'],[60,'60'],[90,'90']].map(([v,l])=>`<option value="${v}"${v===f.qSec?' selected':''}>${l}</option>`).join('')}</select></label>
+   <label class="mut">Ушёл со страницы<select id="zcheat">${[['warn','2 предупреждения, потом конец'],['end','сразу конец теста'],['log','только записать']].map(([v,l])=>`<option value="${v}"${v===f.cheat?' selected':''}>${l}</option>`).join('')}</select></label>
+   <label class="mut">Срок<input type="date" id="zdue" value="${esc(f.due)}"></label></div>
+  <label class="mut" for="ztitle" style="display:block;margin-top:10px">Название (можно не писать)</label><input id="ztitle" value="${esc(f.title)}" placeholder="${esc(f.ch?chTitle(f.ch):'Задание')}">
+  <p id="zmsg" class="mut" role="status"></p>
+  <button class="pri" id="zgo">Создать и получить ссылку</button>`;
+  const keep=()=>{f.theory=$('zth').checked;f.train=$('ztr').checked;f.test=$('zte').checked;f.nTest=+$('znt').value;f.qSec=+$('zqs').value;f.cheat=$('zcheat').value;f.due=$('zdue').value;f.title=$('ztitle').value};
+  $('zch').onchange=()=>{keep();f.ch=$('zch').value;f.les=[];zNewSheet()};
+  $('zgo').onclick=async()=>{keep();
+    if(!f.ch){$('zmsg').textContent='Выберите главу.';return}
+    if(!f.theory&&!f.train&&!f.test){$('zmsg').textContent='Отметьте хотя бы один шаг.';return}
+    if(!f.les.length&&BCH[f.ch])f.les=BCH[f.ch][3].map((_,i)=>i+1);
+    const title=f.title.trim()||(chTitle(f.ch)+(f.les.length===1?': '+lesTitle(f.ch,f.les[0]):''));
+    $('zgo').disabled=true;$('zmsg').textContent='Создаю…';
+    try{const code=await rpc('kab_create_assignment',{gkey:ui.gid,a:{title,chapter:f.ch,lessons:f.les,due:f.due||null,steps:{theory:f.theory,train:f.train,test:f.test},rules:{qSec:f.qSec,nTest:f.nTest,cheat:f.cheat,maxWarn:2,nTrain:10}}});
+      ui.znew=null;ui.zad[ui.gid]=null;zLoad(ui.gid,true);zLinkSheet(code,title)}
+    catch(e){$('zgo').disabled=false;$('zmsg').textContent='Не получилось: '+e.message;logErr('zad create: '+e.message)}};
+  $('sheet').style.display='flex';
+}
+async function zCopy(text){try{await navigator.clipboard.writeText(text);toast('Ссылка скопирована')}catch(e){prompt('Скопируйте ссылку',text)}}
+function zLinkSheet(code,title){const u=ZLINK(code);
+  $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Задание готово</h2><button data-close>Готово</button></div>
+  <p>${esc(title)}</p><p class="zl">${esc(u)}</p><p class="mut">Отправьте ссылку в чат группы. Ученик выбирает себя в списке и проходит всё сам, результат придёт во вкладку «Задания».</p>
+  <button class="pri" id="zcp">Скопировать ссылку</button>${navigator.share?' <button class="ghost" id="zsh">Поделиться</button>':''}`;
+  $('zcp').onclick=()=>zCopy(u);if($('zsh'))$('zsh').onclick=()=>navigator.share({title,url:u}).catch(()=>{});
+  $('sheet').style.display='flex';
+}
+function zJourSheet(code){
+  const g=G(),a=(ui.zad[ui.gid].list||[]).find(x=>x.code===code);if(!a)return;
+  const rows=zRows(g,a).filter(r=>r.s&&r.t&&r.t.status==='done'&&r.t.grade);
+  const def=a.due&&a.due<=TODAY?a.due:TODAY;
+  $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Оценки в журнал</h2><button data-close>Закрыть</button></div>
+  <p class="mut">${esc(a.title)}: ${rows.map(r=>esc(r.s.name.split(' ')[0])+' '+r.t.grade).join(', ')}</p>
+  <label class="mut" for="zjd">На какой день</label><input type="date" id="zjd" value="${def}">
+  <p class="mut">Вид работы у этого дня станет «Тест». Если в клетке уже стоит отметка, она не меняется.</p><p id="zjm" class="mut" role="status"></p>
+  <button class="pri" id="zjgo">Поставить ${rows.length}</button>`;
+  $('zjgo').onclick=()=>{const d=$('zjd').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){$('zjm').textContent='Выберите день.';return}
+    let put=0,skip=0;change(ui.gid,gg=>{const L=lesson(gg,d,true);if(!L.wt||L.wt==='u')L.wt='t';rows.forEach(r=>{if(L.marks[r.s.id]){skip++;return}L.marks[r.s.id]=r.t.grade;L.absent=L.absent.filter(x=>x!==r.s.id);put++})},null);
+    closeSheet();toast('Поставлено: '+put+(skip?', уже было: '+skip:''))};
+  $('sheet').style.display='flex';
+}
+async function zAttSheet(id){
+  $('sin').innerHTML='<p class="mut">Загружаю…</p>';$('sheet').style.display='flex';
+  try{const t=await rpc('kab_attempt',{aid:id});if(!t){$('sin').innerHTML='<p>Не найдено.</p><button data-close>Закрыть</button>';return}
+    const EV={blur:'ушёл со страницы',hidden:'свернул страницу',pagehide:'закрыл страницу',freeze:'страница заморожена',fs_exit:'вышел из полного экрана',copy:'копирование',cut:'вырезание',paste:'вставка',contextmenu:'меню',dragstart:'перетаскивание',timeout:'время вышло',test_start:'начал тест',test_end:'закончил тест',reload:'перезагрузил',return:'вернулся',theory_done:'прочитал теорию',train_done:'закончил тренировку'};
+    const tm=s=>{const x=new Date(s);return pad(x.getHours())+':'+pad(x.getMinutes())+':'+pad(x.getSeconds())};
+    const ans=(t.answers||[]);
+    $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">${esc(t.student_name)}</h2><button data-close>Закрыть</button></div>
+    <p>${t.grade?'Оценка <b>'+t.grade+'</b> · ':''}${t.max?(+t.score)+' из '+(+t.max):''}${t.time_ms?' · '+Math.round(t.time_ms/60000)+' мин':''}</p>
+    ${ans.length?`<div class="mut">Ответы</div>${ans.map((x,i)=>`<div class="zr"><small>${i+1}. ${esc(x.q||'')}</small><br>${x.ok>=1?'✓':'✗'} ${esc(typeof x.a==='string'?x.a:JSON.stringify(x.a??'нет ответа'))}${x.ok<1&&x.c?` <span class="mut">(верно: ${esc(x.c)})</span>`:''}</div>`).join('')}`:''}
+    <div class="mut" style="margin-top:10px">Журнал</div>${(t.ev||[]).map(e=>`<div class="zr"><small class="mut">${tm(e.at)}</small> ${esc(EV[e.type]||e.type)}${e.q!=null?' · вопрос '+(e.q+1):''}</div>`).join('')||'<p class="mut">Пусто.</p>'}
+    <p class="mut">Нарушение — повод поговорить, а не доказательство: страница не видит скриншоты и второй телефон.</p>`;
+  }catch(e){$('sin').innerHTML=`<p class="red">Не удалось загрузить: ${esc(e.message)}</p><button data-close>Закрыть</button>`}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,input[data-zles]');if(!b)return;const D=b.dataset;
+  if('zlogin' in D){accountSheet();return}
+  if('znew' in D){zNewSheet();return}
+  if('zref' in D){zLoad(ui.gid,true);toast('Обновляю…');return}
+  if(D.zles){const f=ui.znew,n=+D.zles,i=f.les.indexOf(n);b.checked?(i<0&&f.les.push(n)):(i>=0&&f.les.splice(i,1));f.les.sort((x,y)=>x-y);return}
+  if(D.zcopy){zCopy(ZLINK(D.zcopy));return}
+  if(D.zopen){ui.zopen=ui.zopen===D.zopen?null:D.zopen;render();return}
+  if(D.zjour){zJourSheet(D.zjour);return}
+  if(D.zatt){zAttSheet(D.zatt);return}
+  if(D.zdel){if(!confirm('Удалить задание и все результаты по нему? Ссылка перестанет работать.'))return;
+    rpc('kab_delete_assignment',{c:D.zdel}).then(()=>{ui.zopen=null;zLoad(ui.gid,true);toast('Задание удалено')}).catch(er=>toast('Не удалось: '+er.message));return}
+});
 loadServer();paintSync();
 }
 </script>

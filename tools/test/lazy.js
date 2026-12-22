@@ -44,7 +44,7 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  // 5. поиск упражнения по номеру ждёт куски и затем находит
  {const {ctx,q}=await mk();
   await q.goto(U+'#toc');await q.reload();await q.fill('#q','5.6.12');
-  await q.waitForSelector('[data-exgo="prichastie:12"]',{timeout:20000});
+  await q.waitForSelector('[data-exgo="prichastie:13"]',{timeout:20000});
   check(true,'поиск упражнения по номеру находит после загрузки');
   await ctx.close();}
  // 6. «Углублённо»: включение запрашивает данные главы, до прихода — «загружается»

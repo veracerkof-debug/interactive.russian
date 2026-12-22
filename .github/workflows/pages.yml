@@ -61,6 +61,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # вторая книга для Deixis — «Русский как иностранный — A1» (уроки rki/): без ответов — на сайт в deixis/, с ответами — только файлом запуска;
+      # манифест deixis/manifest.json дополняется списком books[] (поля школьной книги остаются как были); сбой не мешает выкладке сайта
+      - name: Книга для Deixis — РКИ
+        continue-on-error: true
+        run: |
+          REV="$(git rev-parse --short HEAD)"
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          mkdir -p _site/deixis dist/deixis
+          node tools/book/rki-export.js . dist/deixis/rki.deixis-book.json --rev "$REV" --gz _site/deixis/rki.deixis-book.json.gz --meta _site/deixis/rki.meta.json --manifest _site/deixis/manifest.json --report _site/deixis/REPORT-RKI.md
+          node tools/book/check.js dist/deixis/rki.deixis-book.json
+          node tools/book/rki-export.js . dist/deixis/rki-teacher.deixis-book.json --teacher --rev "$REV" --gz dist/deixis/rki-teacher.deixis-book.json.gz > /dev/null
+          node tools/book/check.js dist/deixis/rki-teacher.deixis-book.json --teacher
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kniga-rki-dlya-deixis-s-otvetami
+          if-no-files-found: ignore
+          path: dist/deixis/rki-teacher.deixis-book.json.gz
+          retention-days: 14
       # версия для учителя (с ответами) — не на сайте, а файлом в этом запуске Actions (Artifacts → uchebnik-dlya-uchitelya)
       - uses: actions/upload-artifact@v4
         with:

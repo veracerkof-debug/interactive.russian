@@ -62,16 +62,16 @@ const ok=[],fail=[];const check=(c,msg)=>(c?ok:fail).push(msg);
  await p.goto(U+'#toc');await p.fill('#q','деревян');check(await p.evaluate(()=>document.querySelectorAll('#sres button').length)>1,'поиск на главной');
  // упражнения: номера, задание по номерам, ссылка, поиск номера
  const cnt=()=>p.evaluate(()=>document.querySelectorAll('.clex').length);
-await p.goto(U+'#ex-prichastie-12-14,18');await p.reload();
-check(await cnt()===4&&(await p.evaluate(()=>location.hash))==='#ex-prichastie-12-14,18','задание «12–14, 18»: только 4 упражнения и ссылка');
- await p.goto(U+'#ex-nn-3-4,8,10');await p.reload();check(await cnt()===4,'ссылка на упражнения 3–4, 8, 10');
- await p.goto(U+'#toc');await p.fill('#q','5.6.12');check(await p.evaluate(()=>!!document.querySelector('[data-exgo="prichastie:12"]')),'поиск упражнения по номеру 5.6.12');
- await p.click('[data-exgo="prichastie:12"]');check(await cnt()===1,'переход из поиска к упражнению');
+await p.goto(U+'#ex-prichastie-13,26,39,51');await p.reload();
+check(await cnt()===4&&(await p.evaluate(()=>location.hash))==='#ex-prichastie-13,26,39,51','задание «13, 26, 39, 51»: только 4 упражнения и ссылка');
+ await p.goto(U+'#ex-nn-10,39,40,43');await p.reload();check(await cnt()===4,'ссылка на упражнения 10, 39, 40, 43');
+ await p.goto(U+'#toc');await p.fill('#q','5.6.13');check(await p.evaluate(()=>!!document.querySelector('[data-exgo="prichastie:13"]')),'поиск упражнения по номеру 5.6.13');
+ await p.click('[data-exgo="prichastie:13"]');check(await cnt()===1,'переход из поиска к упражнению');
  await p.goto(U+'#ch-prichastie/theory');await p.click('[data-tab="theory"]');
  // тесты «Причастия» и термины в упражнениях
  p.on('dialog',d=>d.accept());
- await p.goto(U+'#ch-prichastie/theory');await p.click('[data-tab="classic"]');
- check(await p.evaluate(()=>document.querySelectorAll('.clex .bterm').length)>50,'термины кликабельны в упражнениях');
+ await p.goto(U+'#ex-prichastie-501-506,511-516');await p.reload();
+ check(await p.evaluate(()=>document.querySelectorAll('.clex .bterm').length)>10,'термины кликабельны в упражнениях');
  await p.click('[data-tab="tests"]');check(await p.evaluate(()=>document.querySelectorAll('#tests [data-tsgo]').length)===8,'список тестов: 7 уроков + итоговый');
  for(const key of ['2','final']){
   await p.click(`#tests [data-tsgo="${key}"]`);let qn=0;

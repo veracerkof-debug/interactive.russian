@@ -7,7 +7,7 @@
 | № | Главы | Ветка | Итог (проще/обычный/углублённо) |
 |---|---|---|---|
 | 1 | slog, udar, proizn | claude/peredelka-01-fonetika | slog 51→93/60/57; udar 53→90/63/51; proizn 58→87/61/52 |
-| 2 | leks, omon, fraz | | |
+| 2 | leks, omon, fraz | claude/peredelka-02-leksika | сделана 17.12; проверена автоматикой 22.12 (check-chapter «Ошибок нет») |
 | 3 | sostav, slovoobr, koren, soglas, pristavki | | |
 | 4 | sush, pril, chisl, mest | | |
 | 5 | glag, prichastie, narech | | |

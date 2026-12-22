@@ -469,7 +469,7 @@ document.addEventListener('click',e=>{
  if('treereset' in d){tst.nodes=['start'];tst.word=null;relab('tree');return}
  if('norm' in d){if(S.easy||S.adv){S.easy=false;S.adv=false;advApply();save()}const y=window.scrollY;render();window.scrollTo(0,y);return}
  if('adv' in d){advToggle();const y=window.scrollY;render();window.scrollTo(0,y);return}
- if('easy' in d){S.easy=!S.easy;if(S.easy&&S.adv){S.adv=false;advApply()}save();const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if('easy' in d){S.easy=!S.easy;if(S.easy&&S.adv)S.adv=false;advApply();save();const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(d.parse!==undefined){pSel=+d.parse;relab('parse');return}
  if(d.matrix){xSel=d.matrix;relab('matrix');return}
  if(d.build){bSel=d.build;relab('build');return}

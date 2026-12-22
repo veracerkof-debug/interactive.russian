@@ -290,8 +290,10 @@ for (const part of course.PARTS) {
       if (!x.items && !x.text) return null;
       return x;
     };
-    const exercises = (ch.classic || []).map((e, i) => exOf(e, i, false)).filter(Boolean);
-    const advEx = ((adv && adv.classic) || []).map((e, i) => exOf(e, i, true)).filter(Boolean);
+    // три уровня (решение 66, поле lv): в книгу — обычный уровень как основные, сложный — к «Углублённо»; «Проще» не выгружается
+    const CLS = ch.classic || [], hasLv = CLS.some(e => e.lv), lvOn = k => e => !e.lv || e.lv.includes(k);
+    const exercises = (hasLv ? CLS.filter(lvOn(2)) : CLS).map((e, i) => exOf(e, i, false)).filter(Boolean);
+    const advEx = [...(hasLv ? CLS.filter(e => e.lv && e.lv.includes(3) && !e.lv.includes(2)) : []), ...((adv && adv.classic) || [])].map((e, i) => exOf(e, i, true)).filter(Boolean);
     report.exercises += exercises.length; report.advExercises += advEx.length;
     const nNormal = exercises.length;
     exercises.push(...advEx);

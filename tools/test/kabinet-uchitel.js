@@ -1,7 +1,7 @@
 // Проверка кабинета учителя (kabinet/uchitel/): вход, первая выгрузка в базу, загрузка из базы. Сеть подменена заглушкой.
 // Запуск: node tools/test/kabinet-uchitel.js
 const fs=require('fs'),path=require('path');const html=fs.readFileSync(path.join(__dirname,'../../kabinet/uchitel/index.html'),'utf8');
-let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={vZad,zJourSheet,zNewSheet,consSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
+let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={vZad,vPeople,pasteNames,studentLinks,stuUrl,zJourSheet,zNewSheet,consSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
 const els={};const mk=id=>({id,innerHTML:'',textContent:'',style:{},dataset:{},hidden:false,value:'',children:[],classList:{add(){},remove(){},toggle(){},contains(){return false}},setAttribute(){},getAttribute(){return null},addEventListener(){},removeEventListener(){},querySelector:()=>mk('q'),querySelectorAll:()=>[],contains:()=>false,focus(){},scrollIntoView(){},closest:()=>null,reportValidity:()=>true,getBoundingClientRect:()=>({top:0,left:0,width:100,height:100})});
 const store={};
 global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
@@ -18,6 +18,7 @@ global.fetch=async(url,o)=>{const b=JSON.parse(o.body||'{}');calls.push(url.spli
   if(url.endsWith('kab_save_group')){server.groups[b.gkey]=b.doc;return ok('2026')}
   if(url.endsWith('log_error'))return ok(null);
   if(url.endsWith('kab_consents'))return ok({s1:{version:'v1-test',at:'2026-12-20T10:00:00Z'},s2:{version:'v0',at:'2026-12-01T10:00:00Z'}});
+  if(url.endsWith('kab_student_links')){server.linksFor=b.gkey;return ok(Object.fromEntries(server.groups[b.gkey].students.map((s,i)=>[s.id,'abcdefghjk'+(20+i)])))}
   if(url.endsWith('kab_agreed'))return ok(server.agreed||null);
   if(url.endsWith('kab_accept')){server.agreed=b.ver;return ok(null)}
   if(url.endsWith('kab_create_assignment')){server.created=b;return ok('NEWCODE')}
@@ -55,5 +56,11 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   for(const tab of ['today','lesson','book','prog','journal','zad']){T.ui.tab=tab;let ok=true;try{T.render()}catch(e){ok=false;console.log(e.stack)}check(ok&&els.app.innerHTML.length>50,'вкладка '+tab+' рисуется');}
   T.ui.tab='today';T.render();check(!/Задать|band|tiles3/.test(els.app.innerHTML),'на «Сегодня» только главное');
   T.ui.tab='journal';T.render();check(!/jfoot|lgd jl/.test(els.app.innerHTML),'в журнале нет подписей и нижних кнопок');
+  // ученики: личные ссылки и вставка списка
+  T.ui.gid='B';T.ui.tab='today';const nB=T.S.groups.B.students.length;
+  T.ui.paste='1. Новиков Пётр\n\n'+T.S.groups.B.students[0].name+'\nНовиков Пётр\n  Орлова   Мария ';
+  check(JSON.stringify(T.pasteNames())===JSON.stringify(['Новиков Пётр','Орлова Мария']),'вставка списка: номера, пустые строки, повторы и уже записанные убраны');
+  check(T.vPeople(true).includes('data-pastego')&&T.vPeople(true).includes('data-slink'),'в «Учениках» есть «Ссылка» и вставка списка');
+  const L=await T.studentLinks();check(server.linksFor==='B'&&L&&T.stuUrl(L[T.S.groups.B.students[0].id]).endsWith('/kabinet/uchenik/#abcdefghjk20'),'ссылки учеников приходят из базы, адрес …/kabinet/uchenik/#код');
   process.exit(fail?1:0);
 })();

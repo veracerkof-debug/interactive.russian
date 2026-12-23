@@ -970,6 +970,9 @@ details.more>summary::-webkit-details-marker{display:none}details.more>summary::
 .hwn{margin-left:6px}
 .irbook .cs,.irbook .cpr,.irbook .pc,.irbook .ls{display:none!important}
 .today .tpc{margin-top:6px}
+.stline{display:flex;gap:8px;align-items:stretch}.stline .card{flex:1;margin:0}.stline+.stline{margin-top:8px}
+.slink{flex:none;border:0;background:transparent;font-weight:600;padding:0 6px;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#pastestu{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--jl,#ccc)!important;background:transparent;color:inherit;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1234,8 +1237,10 @@ function cellSheet(sid,d){
 function vPeople(inner){
   const g=G(),db_=debts(g);if(!inner)$('hsub').textContent=g.name+' · ученики';
   let h=inner?'':groupChips();
-  h+=g.students.map(s=>{const a=avg(g,s.id);return `<button class="card" data-stu="${s.id}" style="display:block;width:100%;text-align:left"><div class="row2" style="justify-content:space-between"><strong>${esc(s.name)}</strong><span>${a?'<span style="color:var(--red);font-weight:700">'+a.toFixed(1)+'</span>':'<span class="mut">нет отметок</span>'}</span></div><div class="mut">Пропусков: ${absCount(g,s.id)} · Долгов по ДЗ: ${(db_[s.id]||[]).length} · Заметок: ${s.notes.length}</div></button>`}).join('');
+  h+=g.students.map(s=>{const a=avg(g,s.id);return `<div class="stline"><button class="card" data-stu="${s.id}" style="display:block;width:100%;text-align:left"><div class="row2" style="justify-content:space-between"><strong>${esc(s.name)}</strong><span>${a?'<span style="color:var(--red);font-weight:700">'+a.toFixed(1)+'</span>':'<span class="mut">нет отметок</span>'}</span></div><div class="mut">Пропусков: ${absCount(g,s.id)} · Долгов по ДЗ: ${(db_[s.id]||[]).length} · Заметок: ${s.notes.length}</div></button><button class="slink" data-slink="${s.id}" aria-label="Ссылка для ${esc(s.name)}">Ссылка</button></div>`}).join('');
   h+=`<div class="row2" style="margin-top:10px"><input id="newstu" placeholder="Имя нового ученика" style="flex:1"><button data-addstu>Добавить</button></div>`;
+  if(g.students.length)h+=`<p><button data-slinks>Скопировать ссылки всей группы</button></p>`;
+  h+=`<details class="more"${ui.paste?' open':''}><summary>Вставить список учеников</summary><p class="mut note">По одному имени в строке, например «Иванов Иван».</p><textarea id="pastestu" rows="6" style="width:100%" placeholder="Иванов Иван&#10;Петрова Анна">${esc(ui.paste||'')}</textarea><div id="pasteprev">${pastePrev()}</div></details>`;
   h+=`<h3>Расписание группы</h3><div class="card"><div class="chips">${[1,2,3,4,5,6].map(n=>`<button class="${g.days.includes(n)?'on':''}" data-day="${n}">${DAYS[n]}</button>`).join('')}</div><label class="mut" for="gtime" style="display:block;margin-top:10px">Время урока</label><input type="time" id="gtime" value="${esc(g.time)}"><label class="mut" for="gname" style="display:block;margin-top:10px">Название группы</label><input id="gname" value="${esc(g.name)}"></div>`;
   if(Object.values(g.lessons).some(L=>L.sample))h+=`<p><button data-clearsample>Убрать примеры уроков и отметок</button></p>`;
   return h+sampleLine();
@@ -1244,11 +1249,23 @@ function vPeople(inner){
 setInterval(()=>{if(ui.tab!=='today'||document.hidden)return;const e=document.querySelector('[data-cd]');if(!e)return;const n=new Date(),[a,b]=e.dataset.cd.split(':').map(Number),dt=a*60+b-(n.getHours()*60+n.getMinutes());if(dt<=0){render();return}e.querySelector('.num').textContent=pad(Math.floor(dt/60))+':'+pad(dt%60)},20000);
 function render(){
   renderNav();if(document.body)document.body.dataset.tab=ui.tab;
-  const a=document.activeElement;if(a&&a.id&&/^(lhw|lnote|newstep|newtopic|newstu|gname|bookq|hwnote)$/.test(a.id)&&render.skip){return}
+  const a=document.activeElement;if(a&&a.id&&/^(lhw|lnote|newstep|newtopic|newstu|gname|bookq|hwnote|pastestu)$/.test(a.id)&&render.skip){return}
   $('app').innerHTML=({today:vToday,lesson:vLesson,book:vBook,prog:vProg,journal:vJournal,people:vPeople,zad:vZad})[ui.tab]();
   if(ui.tab==='journal'){const jg=document.querySelector&&document.querySelector('.jgrid');if(jg&&!ui.jstu)jg.scrollLeft=jg.scrollWidth}   // журнал открывается на последних уроках
   const sin=$('sin');if($('sheet').style.display==='flex'&&String(sin.innerHTML).includes('id="gtime"')&&!(a&&sin.contains&&sin.contains(a)&&a.tagName==='INPUT'))peopleSheet();
 }
+function pastePrev(){const n=pasteNames();return n.length?`<p class="mut">Добавится ${n.length}: ${esc(n.join(', '))}</p><p><button data-pastego>Добавить ${n.length}</button></p>`:''}
+function pasteNames(){const have=new Set(G().students.map(s=>s.name.trim().toLowerCase()));const seen=new Set();
+  return String(ui.paste||'').split(/\r?\n/).map(x=>x.replace(/^\s*\d+[.)]\s*/,'').replace(/\s+/g,' ').trim()).filter(x=>x&&x.length<=120&&!have.has(x.toLowerCase())&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase()))}
+function note(m){toast(m);$('tundo').style.display='none';clearTimeout(note.t);note.t=setTimeout(()=>{$('tundo').style.display=''},4100)}
+async function studentLinks(){
+  if(!auth||!teacher){note('Чтобы выдать ссылки, войдите: «⋯» → Аккаунт');return null}
+  if(dirty.size)await flush();
+  if(dirty.size){note('Нет связи с базой, попробуйте ещё раз');return null}
+  try{return await rpc('kab_student_links',{gkey:ui.gid})}catch(e){note('Не получилось: '+e.message);return null}
+}
+const stuUrl=c=>new URL('../uchenik/#'+c,location.href).href;
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);note(msg)}catch(e){prompt('Скопируйте:',t)}}
 function peopleSheet(){$('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Ученики и расписание</h2><button data-close>Готово</button></div>${vPeople(true)}`;$('sheet').style.display='flex'}
 function go(tab){ui.tab=tab;render();scrollTo(0,0)}
 
@@ -1326,6 +1343,10 @@ document.addEventListener('click',e=>{
   if(D.jc){const[sid,d]=D.jc.split('|');cellSheet(sid,d);return}
   if(D.cm){const[sid,d]=$('sheet').dataset.cell.split('|'),v=D.cm;change(gid,g=>{const L=lesson(g,d,true);L.absent=L.absent.filter(x=>x!==sid);delete L.marks[sid];if(v==='н')L.absent.push(sid);else if(v!=='x')L.marks[sid]=+v});
     const st=G().students,i=st.findIndex(x=>x.id===sid);if(v!=='x'&&i<st.length-1)cellSheet(st[i+1].id,d);else closeSheet();return}
+  if('slink' in D){const st=G().students.find(x=>x.id===D.slink);studentLinks().then(L=>{if(!L||!L[st.id])return;const u=stuUrl(L[st.id]);
+    if(navigator.share)navigator.share({title:'Отметки: '+st.name,text:st.name+' — личная страница с отметками',url:u}).catch(()=>{});else copyText(u,'Ссылка для «'+st.name+'» скопирована')});return}
+  if('slinks' in D){const g=G();studentLinks().then(L=>{if(!L)return;copyText(g.students.filter(s=>L[s.id]).map(s=>s.name+' — '+stuUrl(L[s.id])).join('\n'),'Ссылки группы скопированы: '+Object.keys(L).length)});return}
+  if('pastego' in D){const n=pasteNames();if(!n.length)return;ui.paste='';change(ui.gid,g=>{n.forEach(name=>g.students.push({id:uid(),name,notes:[]}))},'Добавлено учеников: '+n.length);return}
   if('addstu' in D){const v=$('newstu').value.trim();if(v)change(gid,g=>{g.students.push({id:uid(),name:v,notes:[]})});return}
   if('addnote' in D){const sid=$('sheet').dataset.sid,v=$('snote').value.trim();if(v){change(gid,g=>{g.students.find(x=>x.id===sid).notes.push({d:TODAY,t:v})});openStudent(sid)}return}
   if(D.delnote!==undefined){const sid=$('sheet').dataset.sid;change(gid,g=>{g.students.find(x=>x.id===sid).notes.splice(+D.delnote,1)},'Заметка удалена');openStudent(sid);return}
@@ -1345,7 +1366,7 @@ document.addEventListener('change',e=>{
   if(el.id==='gname'&&el.value.trim()){change(gid,g=>{g.name=el.value.trim()});return}
   if(el.id==='sname'&&el.value.trim()){const sid=$('sheet').dataset.sid;change(gid,g=>{g.students.find(x=>x.id===sid).name=el.value.trim()})}
 });
-document.addEventListener('input',e=>{if(e.target.id==='bookq'){ui.bq=e.target.value;$('blist').innerHTML=bookList(ui.bq.trim().toLowerCase())}});
+document.addEventListener('input',e=>{if(e.target.id==='pastestu'){ui.paste=e.target.value;const p=$('pasteprev');if(p)p.innerHTML=pastePrev();return}if(e.target.id==='bookq'){ui.bq=e.target.value;$('blist').innerHTML=bookList(ui.bq.trim().toLowerCase())}});
 // перетаскивание тем пальцем (Pointer Events: касание, мышь, перо)
 let DR=null;
 document.addEventListener('pointerdown',e=>{const hb=e.target.closest('[data-handle]');if(!hb||!ui.edit)return;e.preventDefault();

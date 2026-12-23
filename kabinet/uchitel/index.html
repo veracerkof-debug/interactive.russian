@@ -1632,6 +1632,8 @@ async function flush(){
   }
   saveDirty();paintSync();
 }
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 async function loadServer(){
   if(!auth){paintSync();return}
   try{
@@ -1641,9 +1643,10 @@ async function loadServer(){
     const d=await rpc('kab_load');online=true;
     const keys=Object.keys(d.groups||{});
     if(!keys.length){ORDER.forEach(k=>dirty.add(k))}            // база пустая: отправить то, что на телефоне
-    else keys.forEach(k=>{if(!dirty.has(k)&&ORDER.includes(k))S.groups[k]=d.groups[k]});
+    else{const first=!lsGet('kab_synced');   // первый вход на этом устройстве: версия из базы главнее того, что лежит на телефоне
+      keys.forEach(k=>{if(ORDER.includes(k)&&(first||!dirty.has(k))){S.groups[k]=d.groups[k];dirty.delete(k)}})}
     persistLocal();render.skip=true;render();render.skip=false;
-    await flush();
+    await flush();if(!dirty.size)lsSet('kab_synced','1');
   }catch(e){online=false;paintSync()}
 }
 function accountSheet(msg){

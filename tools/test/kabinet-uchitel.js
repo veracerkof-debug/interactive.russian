@@ -34,6 +34,7 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   check(els.acmsg.textContent.includes('Неверный'),'неверный пароль');
   els.acpw.value='goodpass1';await els.acf.onsubmit({preventDefault(){}});await new Promise(r=>setTimeout(r,50));
   check(els.sync.textContent==='сохранено'&&server.groups.B&&server.groups.C,'после входа обе группы выгружены в пустую базу');
+  check(store.kab_synced==='1','после первой успешной выгрузки устройство помечено как сверенное с базой');
   // second start: server has data, local differs -> server wins
   server.groups.B.students[0].name='Серверный Ученик';
   calls.length=0;
@@ -62,5 +63,10 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   check(JSON.stringify(T.pasteNames())===JSON.stringify(['Новиков Пётр','Орлова Мария']),'вставка списка: номера, пустые строки, повторы и уже записанные убраны');
   check(T.vPeople(true).includes('data-pastego')&&T.vPeople(true).includes('data-slink'),'в «Учениках» есть «Ссылка» и вставка списка');
   const L=await T.studentLinks();check(server.linksFor==='B'&&L&&T.stuUrl(L[T.S.groups.B.students[0].id]).endsWith('/kabinet/uchenik/#abcdefghjk20'),'ссылки учеников приходят из базы, адрес …/kabinet/uchenik/#код');
+  // первый вход на новом устройстве с несохранёнными правками: берётся версия из базы, а не телефона
+  delete store.kab_synced;const loc=JSON.parse(store.kab_v1);loc.groups.B.students=[{id:'fake1',name:'Вымышленный',notes:[]}];store.kab_v1=JSON.stringify(loc);store.kab_dirty='["B"]';
+  server.groups.B.students=[{id:'real1',name:'Настоящий Ученик',notes:[]}];calls.length=0;
+  eval(code);await new Promise(r=>setTimeout(r,60));
+  check(JSON.parse(store.kab_v1).groups.B.students[0].name==='Настоящий Ученик'&&server.groups.B.students[0].name==='Настоящий Ученик','первый вход: список из базы не затирается старой копией с телефона');
   process.exit(fail?1:0);
 })();

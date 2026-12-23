@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Резервная копия базы кабинета → шифрование → закрытый репозиторий GitHub (по умолчанию veracerkof-debug/tandem.personal.data),
+# Резервная копия базы кабинета → шифрование → закрытый репозиторий GitHub (по умолчанию veracerkof-debug/electronniy.jurnal),
 # в отдельную ветку kabinet-backup; другие ветки и файлы этого репозитория не трогаются.
 # Запускается из .github/workflows/kabinet-backup.yml. Секреты приходят через переменные окружения и нигде не печатаются.
 # Ветка kabinet-backup состоит из ОДНОГО коммита: при каждом запуске он собирается заново и перезаписывает прежний,
@@ -10,7 +10,7 @@ set -euo pipefail
 for v in DB_URL PASSPHRASE REPO_TOKEN; do
   if [ -z "${!v:-}" ]; then echo "Резервные копии ещё не настроены (нет секрета BACKUP_$v). См. kabinet/uchitel/BACKUP.md"; exit 0; fi
 done
-REPO=${BACKUP_REPO:-veracerkof-debug/tandem.personal.data}
+REPO=${BACKUP_REPO:-veracerkof-debug/electronniy.jurnal}
 BR=kabinet-backup
 KIND=${KIND:-weekly}
 [ "$KIND" = weekly ] || [ "$KIND" = monthly ] || { echo "KIND должен быть weekly или monthly"; exit 1; }

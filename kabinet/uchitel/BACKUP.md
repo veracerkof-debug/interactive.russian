@@ -1,6 +1,6 @@
 # Резервные копии кабинета — в закрытый репозиторий GitHub
 
-Решение владельца 23.12.2026: копии хранятся в его закрытом репозитории `veracerkof-debug/tandem.personal.data`, в отдельной ветке `kabinet-backup` (раньше планировался Google Диск — отменено). Другие ветки и файлы этого репозитория сценарий не трогает.
+Решение владельца 23.12.2026: копии хранятся в его закрытом репозитории (переименован из tandem.personal.data) `veracerkof-debug/electronniy.jurnal`, в отдельной ветке `kabinet-backup` (раньше планировался Google Диск — отменено). Другие ветки и файлы этого репозитория сценарий не трогает.
 
 - **Еженедельно** (воскресенье, 02:41 по Самарканду): `weekly.sql.gz.gpg`, новая копия заменяет старую.
 - **Ежемесячно** (2-го числа, 03:11): `monthly/ГГГГ-ММ.sql.gz.gpg`, хранятся 12 последних.
@@ -13,20 +13,20 @@
 ## Что сделать владельцу (один раз, ~5 минут, с компьютера)
 Секреты никому не пересылать, в том числе Claude.
 
-1. **Репозиторий закрытый.** github.com/veracerkof-debug/tandem.personal.data → Settings → внизу Danger Zone: должно быть «This repository is currently private». Если открытый — Change visibility → Private.
+1. **Репозиторий закрытый.** github.com/veracerkof-debug/electronniy.jurnal → Settings → внизу Danger Zone: должно быть «This repository is currently private». Если открытый — Change visibility → Private.
 2. **Адрес базы.** supabase.com → проект `kabinet` → Project Settings → Database → Reset database password (новый пароль сохраните у себя). Затем кнопка **Connect** вверху → «Session pooler» → скопируйте строку `postgresql://…` и вместо `[YOUR-PASSWORD]` вставьте этот пароль.
-3. **Токен.** github.com → аватар → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token: имя `kabinet-backup`, срок — 1 год, Repository access → Only select repositories → `tandem.personal.data`, Permissions → Contents → **Read and write**. Скопируйте токен.
+3. **Токен.** github.com → аватар → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token: имя `kabinet-backup`, срок — 1 год, Repository access → Only select repositories → `electronniy.jurnal`, Permissions → Contents → **Read and write**. Скопируйте токен.
 4. **Три секрета.** github.com/veracerkof-debug/interactive.russian → Settings → Secrets and variables → Actions → New repository secret:
    - `BACKUP_DB_URL` — строка из шага 2;
    - `BACKUP_PASSPHRASE` — длинная фраза, придумайте и сохраните у себя (без неё копию не открыть никогда);
    - `BACKUP_REPO_TOKEN` — токен из шага 3.
-5. **Проверка.** interactive.russian → Actions → «Кабинет — резервные копии» → Run workflow → Run. Через 2–3 минуты в `tandem.personal.data` появится ветка `kabinet-backup` с файлом `weekly.sql.gz.gpg`. Ежемесячную можно проверить так же, выбрав `monthly`.
+5. **Проверка.** interactive.russian → Actions → «Кабинет — резервные копии» → Run workflow → Run. Через 2–3 минуты в `electronniy.jurnal` появится ветка `kabinet-backup` с файлом `weekly.sql.gz.gpg`. Ежемесячную можно проверить так же, выбрав `monthly`.
 
 Через год токен истечёт: GitHub пришлёт письмо, нужно сделать новый и заменить секрет `BACKUP_REPO_TOKEN`.
 
 ## Как восстановить
 ```
-git clone -b kabinet-backup https://github.com/veracerkof-debug/tandem.personal.data kopii
+git clone -b kabinet-backup https://github.com/veracerkof-debug/electronniy.jurnal kopii
 gpg -d kopii/weekly.sql.gz.gpg | gunzip > kabinet.sql      # спросит пароль-фразу
 psql "<адрес базы>" -f kabinet.sql                          # в пустую базу; сначала — разговор с Claude
 ```

@@ -7,9 +7,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
-<title>Мои отметки</title>
-<!-- Личная страница ученика (решение владельца 23.12.2026). Открывается по ссылке …/kabinet/uchenik/#КОД,
-     которую выдаёт учитель в кабинете. По коду база отдаёт только этого ученика: его отметки, пропуски, домашку и задания группы. -->
+<title>Вход для учеников</title>
+<!-- Страница ученика (решения владельца 23.12.2026). Одна общая ссылка …/kabinet/uchenik/ для всех.
+     Первый вход: группа → своё имя → код группы (учитель говорит на уроке) → пароль дважды → окно согласия.
+     Дальше: группа → имя → пароль. После входа база отдаёт только этого ученика: отметки, пропуски, домашку, задания группы.
+     Без почты, телефона и Google; на устройстве хранится только код входа (localStorage kab_student). -->
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#111111);--ink:light-dark(#18181A,#F2F1EE);--mut:light-dark(#6B6B70,#9A9A9F);--red:light-dark(#B3261E,#F2B8B5);--soft:light-dark(#F4F4F2,#1C1C1E)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -22,6 +24,11 @@ ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-betw
 li .d{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}li .m{font-weight:800;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
 .low{color:var(--red)}a{color:inherit;font-weight:600;text-underline-offset:3px}
 .card{background:var(--soft);border-radius:18px;padding:16px;margin:16px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.btns button,.pri,.ghost{font:inherit;font-weight:600;min-height:48px;border-radius:16px;border:0;cursor:pointer;padding:0 18px}
+.btns button,.ghost{background:var(--soft);color:var(--ink)}.pri{background:var(--ink);color:var(--bg);width:100%;margin-top:14px}
+.names{display:block}.names button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;padding:12px 0;min-height:48px;cursor:pointer}
+label{display:block;margin:14px 0 4px;color:var(--mut)}input{font:inherit;width:100%;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid light-dark(#CFCFD2,#3A3A3D);background:transparent;color:inherit}
+.err{color:var(--red);min-height:1.5em;margin:10px 0 0}.back{background:none;border:0;font:inherit;color:var(--mut);padding:8px 0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -40,32 +47,70 @@ function quarters(){const t=new Date(),y0=t.getMonth()>=7?t.getFullYear():t.getF
   return [[y0+'-09-02',y0+'-10-31'],[y0+'-11-10',y0+'-12-27'],[y1+'-01-12',y1+'-03-20'],[y1+'-03-30',y1+'-05-25']]}
 function curQ(){const q=quarters();let i=q.findIndex(([a,b])=>TODAY>=a&&TODAY<=b);if(i<0){i=q.findIndex(([a])=>TODAY<a);if(i<0)i=3;else if(i>0)i--}return i}
 let D=null,qi=curQ();
-const code=(location.hash||'').replace(/^#/,'').trim().toLowerCase();
+const GROUPS=['B','C'],SK='kab_student';
+const getS=()=>{try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}},setS=v=>{try{v?localStorage.setItem(SK,JSON.stringify(v)):localStorage.removeItem(SK)}catch(e){}};
+let code=(location.hash||'').replace(/^#/,'').trim().toLowerCase(),L={};   // L — шаги входа: группа, список, выбранный ученик
 function msg(t){app.innerHTML=`<h1>Мои отметки</h1><p class="mut">${t}</p>`}
 async function rpc(fn,args){
   const r=await fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CFG.anonKey,Authorization:'Bearer '+CFG.anonKey,'Content-Type':'application/json'},body:JSON.stringify(args)});
   if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();return t?JSON.parse(t):null}
+const ERR={code:'Неверный код группы. Спросите его у учителя.',pw:'Неверный пароль.',taken:'Это имя уже занято. Если это вы, попросите учителя сбросить пароль.',noreg:'Вы ещё не входили. Нужен первый вход с кодом группы.',
+  locked:'Слишком много неверных попыток. Подождите 15 минут.',nocode:'Учитель ещё не открыл вход для этой группы.',name:'Такого ученика нет в группе.',group:'Такой группы нет.'};
+function drawLogin(){
+  let h=`<h1>Вход</h1>`;
+  if(!L.g){h+=`<p class="mut">Выберите свою группу.</p><div class="btns">${GROUPS.map(g=>`<button data-lg="${g}">Группа ${g}</button>`).join('')}</div>`}
+  else if(!L.s){h+=`<button class="back" data-lback="g">‹ Группа ${esc(L.g)}</button><p class="mut">Найдите своё имя.</p><div class="names">${(L.list||[]).map(x=>`<button data-ls="${esc(x.k)}"><span>${esc(x.n)}</span><span class="mut">${x.reg?'':'первый вход'}</span></button>`).join('')||'<p class="mut">Список пуст.</p>'}</div>`}
+  else{const st=L.list.find(x=>x.k===L.s);
+    h+=`<button class="back" data-lback="s">‹ Другое имя</button><h2 style="margin-top:8px">${esc(st.n)}</h2><form id="lf">`+(st.reg
+      ?`<label for="lpw">Пароль</label><input id="lpw" type="password" autocomplete="current-password" required>`
+      :`<p class="mut">Первый вход. Код группы скажет учитель на уроке.</p><label for="lcode">Код группы</label><input id="lcode" inputmode="numeric" autocomplete="off" maxlength="6" required>
+        <label for="lpw">Придумайте пароль (не короче 6 знаков)</label><input id="lpw" type="password" autocomplete="new-password" minlength="6" required>
+        <label for="lpw2">Пароль ещё раз</label><input id="lpw2" type="password" autocomplete="new-password" minlength="6" required>`)
+      +`<p class="err" id="lerr" role="alert"></p><button class="pri" type="submit">${st.reg?'Войти':'Создать пароль и войти'}</button></form>`+(st.reg?`<p class="mut" style="font-size:14px">Забыли пароль? Попросите учителя сбросить его.</p>`:'')}
+  app.innerHTML=h;
+  const f=$('lf');if(f){const p=$('lcode')||$('lpw');p&&p.focus&&p.focus();f.onsubmit=e=>{e.preventDefault();submit()}}
+}
+async function submit(){
+  const st=L.list.find(x=>x.k===L.s),e=$('lerr'),pw=$('lpw').value;
+  if(!st.reg&&pw!==$('lpw2').value){e.textContent='Пароли не совпадают.';return}
+  e.textContent='…';let r;
+  try{r=st.reg?await rpc('student_login',{gshort:L.g,skey:st.k,pw}):await rpc('student_register',{gshort:L.g,skey:st.k,gcode:$('lcode').value,pw})}catch(x){e.textContent='Нет связи. Проверьте интернет.';return}
+  if(!r||!r.code){e.textContent=(ERR[r&&r.err]||'Не получилось.')+(r&&r.err==='pw'&&st.reg&&r.left!=null?' Осталось попыток: '+r.left+'.':'');return}
+  setS({code:r.code,g:L.g,k:st.k});code=r.code;L={};show();
+}
 function draw(){
-  const [a,b]=quarters()[qi],L=D.lessons.filter(l=>l.d>=a&&l.d<=b);
-  const ms=L.filter(l=>l.m),avg=ms.length?ms.reduce((x,l)=>x+l.m,0)/ms.length:0,ab=L.filter(l=>l.ab).length;
-  const hw=L.filter(l=>l.hw&&l.d<=TODAY).reverse(),hwDone=hw.filter(l=>l.done===true).length,hwNo=hw.filter(l=>l.done===false).length;
+  const [a,b]=quarters()[qi],LL=D.lessons.filter(l=>l.d>=a&&l.d<=b);
+  const ms=LL.filter(l=>l.m),avg=ms.length?ms.reduce((x,l)=>x+l.m,0)/ms.length:0,ab=LL.filter(l=>l.ab).length;
+  const hw=LL.filter(l=>l.hw&&l.d<=TODAY).reverse(),hwDone=hw.filter(l=>l.done===true).length,hwNo=hw.filter(l=>l.done===false).length;
   let h=`<p class="mut">${esc(D.group)} · русский язык</p><h1>${esc(D.name)}</h1>
   <div class="qs" role="tablist">${['I','II','III','IV'].map((r,i)=>`<button role="tab" aria-selected="${i===qi}" class="${i===qi?'on':''}" data-q="${i}">${r} четверть</button>`).join('')}</div>
   <div class="big"><div><b class="${avg&&avg<3.5?'low':''}">${avg?avg.toFixed(1):'—'}</b><span>средний балл</span></div><div><b>${ms.length}</b><span>отметок</span></div><div><b>${ab}</b><span>пропусков</span></div></div>`;
   h+=`<h2>Отметки</h2>`+(ms.length?`<ul>${ms.slice().reverse().map(l=>`<li><span><span class="d">${nice(l.d)}</span> · ${WT[l.wt]||'урок'}</span><span class="m ${l.m<=2?'low':''}">${l.m}</span></li>`).join('')}</ul>`:`<p class="mut">В этой четверти отметок пока нет.</p>`);
   h+=`<h2>Домашние задания</h2>`+(hw.length?`<p class="mut">Сдано ${hwDone}${hwNo?', не сдано '+hwNo:''}</p><ul>${hw.map(l=>`<li><span><span class="d">${nice(l.d)}</span> · ${esc(l.hw)}</span><span class="${l.done===false?'low':''}" style="white-space:nowrap">${l.done===true?'сдал':l.done===false?'не сдал':''}</span></li>`).join('')}</ul>`:`<p class="mut">В этой четверти домашних заданий пока нет.</p>`);
   if(D.tasks.length)h+=`<h2>Задания на сайте</h2><ul>${D.tasks.map(t=>`<li><span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a>${t.due?` <span class="d">до ${nice(t.due)}</span>`:''}</span><span class="${t.done?'':'mut'}" style="white-space:nowrap">${t.done?(t.grade?'оценка '+t.grade:'сделано'):'не сделано'}</span></li>`).join('')}</ul>`;
-  h+=`<p class="mut" style="margin-top:32px;font-size:14px">Это личная ссылка, не пересылайте её другим. <a href="../dokumenty/polozhenie.html">Положение об обработке данных</a></p>`;
+  h+=`<p style="margin-top:32px"><button class="ghost" data-out>Выйти</button></p><p class="mut" style="font-size:14px">Не входите в чужой аккаунт и не сообщайте свой пароль. <a href="../dokumenty/polozhenie.html">Положение об обработке данных</a></p>`;
   app.innerHTML=h;
 }
-app.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){qi=+q.dataset.q;draw()}});
-async function start(){
-  if(!/^[a-z2-9]{12}$/.test(code))return msg('Откройте страницу по личной ссылке, которую дал учитель.');
-  if(!CFG.url)return msg('Страница не настроена.');
+app.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-q],[data-lg],[data-ls],[data-lback],[data-out]');if(!t)return;const d=t.dataset;
+  if(d.q!=null){qi=+d.q;draw();return}
+  if(d.out!=null){setS(null);code='';D=null;L={};try{history.replaceState(null,'',location.pathname)}catch(x){}drawLogin();return}
+  if(d.lback==='g'){L={};drawLogin();return}
+  if(d.lback==='s'){L.s=null;drawLogin();return}
+  if(d.lg){L={g:d.lg};app.innerHTML='<p class="mut">Загрузка…</p>';try{L.list=await rpc('student_roster',{gshort:d.lg})||[]}catch(x){L={};msg('Нет связи. Проверьте интернет и обновите страницу.');return}drawLogin();return}
+  if(d.ls){L.s=d.ls;drawLogin();return}
+});
+async function show(){
   try{D=await rpc('student_view',{c:code})}catch(e){return msg('Нет связи. Проверьте интернет и обновите страницу.')}
-  if(!D)return msg('Ссылка не работает. Возможно, учитель выдал новую — попросите её у учителя.');
+  if(!D){setS(null);code='';return drawLogin()}   // пароль сброшен учителем или код устарел — войти заново
   if(!D.agreed&&window.KabAgree){await KabAgree.ask('student');rpc('student_accept',{c:code,ver:KabAgree.VER}).catch(()=>{})}
   draw();
+}
+async function start(){
+  if(!CFG.url)return msg('Страница не настроена.');
+  if(!/^[a-z2-9]{12}$/.test(code)){const s=getS();code=s&&s.code||''}
+  if(!/^[a-z2-9]{12}$/.test(code))return drawLogin();
+  show();
 }
 window.addEventListener('hashchange',()=>location.reload());
 start();

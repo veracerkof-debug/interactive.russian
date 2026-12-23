@@ -12,6 +12,8 @@ global.requestAnimationFrame=f=>0;global.confirm=()=>true;
 const calls=[];let server={teacher:{name:'Т',is_admin:true},groups:{}};
 global.fetch=async(url,o)=>{const b=JSON.parse(o.body||'{}');calls.push(url.split('/').slice(-1)[0]);
   const ok=(j)=>({ok:true,status:200,json:async()=>j,text:async()=>JSON.stringify(j)});
+  if(url.includes('/auth/v1/user'))return ok({email:'t@example.invalid'});
+  if(url.includes('/auth/v1/signup')){server.signupUrl=url;return ok({id:'u1'})}
   if(url.includes('/auth/v1/token?grant_type=password'))return b.password==='goodpass1'?ok({access_token:'AT',refresh_token:'RT',expires_in:3600,user:{email:b.email}}):{ok:false,status:400,json:async()=>({error_description:'Invalid login credentials'}),text:async()=>''};
   if(url.endsWith('kab_claim'))return ok(server.teacher);
   if(url.endsWith('kab_load'))return ok({teacher:server.teacher,order:Object.keys(server.groups),groups:server.groups});
@@ -68,5 +70,9 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   server.groups.B.students=[{id:'real1',name:'Настоящий Ученик',notes:[]}];calls.length=0;
   eval(code);await new Promise(r=>setTimeout(r,60));
   check(JSON.parse(store.kab_v1).groups.B.students[0].name==='Настоящий Ученик'&&server.groups.B.students[0].name==='Настоящий Ученик','первый вход: список из базы не затирается старой копией с телефона');
+  // вход по ссылке из письма: токены в адресе
+  delete store.kab_auth;global.location.hash='#access_token=AT2&refresh_token=RT2&expires_in=3600&type=signup';global.history={replaceState(){global.location.hash=''}};
+  eval(code);await new Promise(r=>setTimeout(r,60));
+  check(JSON.parse(store.kab_auth||'{}').at==='AT2'&&global.location.hash===''&&els.sin.innerHTML.includes('подтверждён'),'ссылка из письма: вход по токенам из адреса, адрес очищен');
   process.exit(fail?1:0);
 })();

@@ -1593,6 +1593,17 @@ try{auth=JSON.parse(localStorage.getItem(AUTH_K)||'null')}catch(e){}
 try{JSON.parse(localStorage.getItem(DIRTY_K)||'[]').forEach(k=>dirty.add(k))}catch(e){}
 const saveDirty=()=>{try{localStorage.setItem(DIRTY_K,JSON.stringify([...dirty]))}catch(e){}};
 function setAuth(a){auth=a;try{a?localStorage.setItem(AUTH_K,JSON.stringify(a)):localStorage.removeItem(AUTH_K)}catch(e){}}
+const REDIR=location.origin+location.pathname;   // сюда Supabase возвращает после письма (адрес должен быть в Auth → URL Configuration)
+// вернулись по ссылке из письма: #access_token=…&refresh_token=… или #error=…
+async function authFromHash(){
+  const h=new URLSearchParams(String(location.hash||'').replace(/^#/,''));
+  if(!h.get('access_token')&&!h.get('error_description'))return;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(h.get('error_description'))return accountSheet('Ссылка из письма не сработала: '+h.get('error_description')+'. Отправьте письмо ещё раз.');
+  let email=null;try{const r=await fetch(SB.url+'/auth/v1/user',{headers:{apikey:SB.key,Authorization:'Bearer '+h.get('access_token')}});email=(await r.json()).email}catch(e){}
+  keepAuth({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600,user:{email}});
+  paintSync();await loadServer();accountSheet('E-mail подтверждён, вы вошли.');
+}
 async function sbAuth(path,body){
   const r=await fetch(SB.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error_description||j.msg||j.message||('ошибка '+r.status)),{code:j.error_code||j.code,status:r.status});return j;
@@ -1652,7 +1663,7 @@ async function loadServer(){
 function accountSheet(msg){
   const s=$('sin');
   if(auth&&teacher){
-    s.innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Вход</h2><button data-close>Готово</button></div>
+    s.innerHTML=`<div class="row2" style="justify-content:space-between"><h2 style="margin:0">Вход</h2><button data-close>Готово</button></div>${msg?`<p><b>${esc(msg)}</b></p>`:''}
     <p>${esc(teacher.name)}${teacher.is_admin?' · администратор':''}<br><span class="mut">${esc(auth.email||'')}</span></p>
     <p class="mut">${esc(syncLabel())}. Журнал хранится в базе и копией на этом телефоне; без сети всё сохраняется здесь и уходит в базу, когда связь вернётся.</p>
     <button id="acsync">Сохранить сейчас</button> <button id="acout" class="ghost">Выйти</button>`;
@@ -1664,12 +1675,13 @@ function accountSheet(msg){
     <form id="acf" autocomplete="on"><label class="mut" for="acem">E-mail</label><input id="acem" type="email" autocomplete="username" required value="${esc(auth&&auth.email||'')}">
     <label class="mut" for="acpw" style="display:block;margin-top:10px">Пароль</label><input id="acpw" type="password" autocomplete="current-password" minlength="8" required>
     <p id="acmsg" class="mut" role="status">${esc(msg||'')}</p>
-    <button class="pri" type="submit">Войти</button> <button type="button" id="acnew" class="ghost">Первый вход: создать пароль</button></form>`;
+    <button class="pri" type="submit">Войти</button> <button type="button" id="acnew" class="ghost">Первый вход: создать пароль</button><p><button type="button" id="acres" class="ghost">Письмо не пришло: отправить ещё раз</button></p></form>`;
     const go=async(path,body)=>{$('acmsg').textContent='…';try{const j=await sbAuth(path,body);
       if(!j.access_token){accountSheet('Письмо для подтверждения отправлено на '+body.email+'. Откройте его, потом войдите здесь.');return}
       keepAuth(j);paintSync();await loadServer();accountSheet()}catch(e){$('acmsg').textContent=/invalid/i.test(e.message)?'Неверный e-mail или пароль.':/confirm/i.test(e.message)?'Сначала подтвердите e-mail по письму.':e.message}};
     $('acf').onsubmit=e=>{e.preventDefault();go('token?grant_type=password',{email:$('acem').value.trim(),password:$('acpw').value})};
-    $('acnew').onclick=()=>{const f=$('acf');if(!f.reportValidity())return;go('signup',{email:$('acem').value.trim(),password:$('acpw').value})};
+    $('acnew').onclick=()=>{const f=$('acf');if(!f.reportValidity())return;go('signup?redirect_to='+encodeURIComponent(REDIR),{email:$('acem').value.trim(),password:$('acpw').value})};
+    $('acres').onclick=async()=>{const em=$('acem').value.trim();if(!em){$('acem').reportValidity();return}$('acmsg').textContent='…';try{await sbAuth('resend?redirect_to='+encodeURIComponent(REDIR),{type:'signup',email:em});$('acmsg').textContent='Письмо отправлено ещё раз на '+em+'.'}catch(e){$('acmsg').textContent=e.message}};
   }
   $('sheet').style.display='flex';
 }
@@ -1841,7 +1853,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if('mai' in D){closeSheet();aiOpen();return}
   if('mtheme' in D){viewSheet();return}
 });
-loadServer();paintSync();
+if(/access_token=|error_description=/.test(location.hash||""))authFromHash();else loadServer();paintSync();
 }
 </script>
 </body>

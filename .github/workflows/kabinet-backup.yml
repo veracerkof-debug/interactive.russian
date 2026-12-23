@@ -1,4 +1,4 @@
-# Кабинет учителя: резервные копии базы в закрытый репозиторий GitHub (tandem.personal.data, ветка kabinet-backup).
+# Кабинет учителя: резервные копии базы в закрытый репозиторий GitHub (electronniy.jurnal, ветка kabinet-backup).
 # Еженедельная копия (новая заменяет старую) + ежемесячная (хранятся 12 последних).
 # Копия зашифрована паролем владельца (gpg, AES-256), в репозиторий и в журнал запуска ничего не попадает.
 # Пока секреты не заданы, запуск просто пишет «не настроено» и завершается. Настройка — kabinet/uchitel/BACKUP.md.
@@ -26,6 +26,6 @@ jobs:
           DB_URL: ${{ secrets.BACKUP_DB_URL }}
           PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
           REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
-          BACKUP_REPO: ${{ vars.BACKUP_REPO || 'veracerkof-debug/tandem.personal.data' }}
+          BACKUP_REPO: ${{ vars.BACKUP_REPO || 'veracerkof-debug/electronniy.jurnal' }}
           KIND: ${{ github.event.schedule == '11 22 1 * *' && 'monthly' || github.event.inputs.kind || 'weekly' }}
         run: bash tools/kabinet/backup.sh

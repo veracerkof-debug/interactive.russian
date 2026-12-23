@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<title>Мои отметки</title>
+<!-- Личная страница ученика (решение владельца 23.12.2026). Открывается по ссылке …/kabinet/uchenik/#КОД,
+     которую выдаёт учитель в кабинете. По коду база отдаёт только этого ученика: его отметки, пропуски, домашку и задания группы. -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#111111);--ink:light-dark(#18181A,#F2F1EE);--mut:light-dark(#6B6B70,#9A9A9F);--red:light-dark(#B3261E,#F2B8B5);--soft:light-dark(#F4F4F2,#1C1C1E)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))}
+h1{font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:8px 0 2px}h2{font-size:20px;font-weight:800;margin:28px 0 8px}
+.mut{color:var(--mut)}.qs{display:flex;gap:18px;margin:18px 0 6px}.qs button{font:inherit;background:none;border:0;padding:6px 0;color:var(--mut);cursor:pointer;min-height:40px}
+.qs button.on{color:var(--ink);font-weight:800}
+.big{display:flex;gap:28px;align-items:flex-end;margin:10px 0}.big b{display:block;font-size:44px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.big span{color:var(--mut);font-size:14px}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:10px 0}
+li .d{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}li .m{font-weight:800;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+.low{color:var(--red)}a{color:inherit;font-weight:600;text-underline-offset:3px}
+.card{background:var(--soft);border-radius:18px;padding:16px;margin:16px 0}
+</style>
+</head>
+<body>
+<main id="app"><p class="mut">Загрузка…</p></main>
+<script src="../uchitel/sb.js"></script>
+<script src="../uchitel/agree.js"></script>
+<script>
+(function(){
+const CFG=window.NATIJA_CFG||{},$=id=>document.getElementById(id),app=$('app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const WT={u:'урок',sr:'самостоятельная',kr:'контрольная',t:'тест',d:'диктант',s:'сочинение',z:'зачёт'};
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),TODAY=ymd(new Date());
+const MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const nice=d=>{const[y,m,dd]=d.split('-');return +dd+' '+MON[+m-1]};
+function quarters(){const t=new Date(),y0=t.getMonth()>=7?t.getFullYear():t.getFullYear()-1,y1=y0+1;   // те же даты, что в кабинете учителя
+  return [[y0+'-09-02',y0+'-10-31'],[y0+'-11-10',y0+'-12-27'],[y1+'-01-12',y1+'-03-20'],[y1+'-03-30',y1+'-05-25']]}
+function curQ(){const q=quarters();let i=q.findIndex(([a,b])=>TODAY>=a&&TODAY<=b);if(i<0){i=q.findIndex(([a])=>TODAY<a);if(i<0)i=3;else if(i>0)i--}return i}
+let D=null,qi=curQ();
+const code=(location.hash||'').replace(/^#/,'').trim().toLowerCase();
+function msg(t){app.innerHTML=`<h1>Мои отметки</h1><p class="mut">${t}</p>`}
+async function rpc(fn,args){
+  const r=await fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CFG.anonKey,Authorization:'Bearer '+CFG.anonKey,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();return t?JSON.parse(t):null}
+function draw(){
+  const [a,b]=quarters()[qi],L=D.lessons.filter(l=>l.d>=a&&l.d<=b);
+  const ms=L.filter(l=>l.m),avg=ms.length?ms.reduce((x,l)=>x+l.m,0)/ms.length:0,ab=L.filter(l=>l.ab).length;
+  const hw=L.filter(l=>l.hw&&l.d<=TODAY).reverse(),hwDone=hw.filter(l=>l.done===true).length,hwNo=hw.filter(l=>l.done===false).length;
+  let h=`<p class="mut">${esc(D.group)} · русский язык</p><h1>${esc(D.name)}</h1>
+  <div class="qs" role="tablist">${['I','II','III','IV'].map((r,i)=>`<button role="tab" aria-selected="${i===qi}" class="${i===qi?'on':''}" data-q="${i}">${r} четверть</button>`).join('')}</div>
+  <div class="big"><div><b class="${avg&&avg<3.5?'low':''}">${avg?avg.toFixed(1):'—'}</b><span>средний балл</span></div><div><b>${ms.length}</b><span>отметок</span></div><div><b>${ab}</b><span>пропусков</span></div></div>`;
+  h+=`<h2>Отметки</h2>`+(ms.length?`<ul>${ms.slice().reverse().map(l=>`<li><span><span class="d">${nice(l.d)}</span> · ${WT[l.wt]||'урок'}</span><span class="m ${l.m<=2?'low':''}">${l.m}</span></li>`).join('')}</ul>`:`<p class="mut">В этой четверти отметок пока нет.</p>`);
+  h+=`<h2>Домашние задания</h2>`+(hw.length?`<p class="mut">Сдано ${hwDone}${hwNo?', не сдано '+hwNo:''}</p><ul>${hw.map(l=>`<li><span><span class="d">${nice(l.d)}</span> · ${esc(l.hw)}</span><span class="${l.done===false?'low':''}" style="white-space:nowrap">${l.done===true?'сдал':l.done===false?'не сдал':''}</span></li>`).join('')}</ul>`:`<p class="mut">В этой четверти домашних заданий пока нет.</p>`);
+  if(D.tasks.length)h+=`<h2>Задания на сайте</h2><ul>${D.tasks.map(t=>`<li><span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a>${t.due?` <span class="d">до ${nice(t.due)}</span>`:''}</span><span class="${t.done?'':'mut'}" style="white-space:nowrap">${t.done?(t.grade?'оценка '+t.grade:'сделано'):'не сделано'}</span></li>`).join('')}</ul>`;
+  h+=`<p class="mut" style="margin-top:32px;font-size:14px">Это личная ссылка, не пересылайте её другим. <a href="../dokumenty/polozhenie.html">Положение об обработке данных</a></p>`;
+  app.innerHTML=h;
+}
+app.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){qi=+q.dataset.q;draw()}});
+async function start(){
+  if(!/^[a-z2-9]{12}$/.test(code))return msg('Откройте страницу по личной ссылке, которую дал учитель.');
+  if(!CFG.url)return msg('Страница не настроена.');
+  try{D=await rpc('student_view',{c:code})}catch(e){return msg('Нет связи. Проверьте интернет и обновите страницу.')}
+  if(!D)return msg('Ссылка не работает. Возможно, учитель выдал новую — попросите её у учителя.');
+  if(!D.agreed&&window.KabAgree){await KabAgree.ask('student');rpc('student_accept',{c:code,ver:KabAgree.VER}).catch(()=>{})}
+  draw();
+}
+window.addEventListener('hashchange',()=>location.reload());
+start();
+})();
+</script>
+</body>
+</html>

@@ -30,7 +30,6 @@ echo "Копия готова: $(du -h "$W/dump.sql.gz.gpg" | cut -f1)"
 # забрать текущие копии из ветки kabinet-backup (если ветки ещё нет — начать с пустой)
 REPO_TOKEN=$(printf '%s' "$REPO_TOKEN" | tr -d '[:space:]')
 echo "::add-mask::$REPO_TOKEN"
-URL="https://x-access-token:${REPO_TOKEN}@github.com/${REPO}.git"
 # копии кладутся ТОЛЬКО в закрытый репозиторий
 HC=$(curl -sS -o "$W/repo.json" -w '%{http_code}' -H "Authorization: Bearer $(printf '%s' "$REPO_TOKEN" | tr -d '[:space:]')" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO" || true)
 if [ "$HC" != 200 ]; then
@@ -42,8 +41,12 @@ PRIV=$(jq -r .private "$W/repo.json")
 [ "$PRIV" = true ] || { echo "Репозиторий $REPO открытый — копию туда не кладу. Сделайте его закрытым (Settings → Danger Zone → Change visibility)."; exit 1; }
 R="$W/repo"; mkdir -p "$R"
 git -C "$R" init -q -b "$BR"
-if git -C "$R" fetch -q --depth 1 "$URL" "$BR" 2>/dev/null; then git -C "$R" checkout -q FETCH_HEAD -- . 2>/dev/null || true
-else git ls-remote "$URL" >/dev/null 2>&1 || { echo "Нет доступа к репозиторию $REPO: проверьте секрет BACKUP_REPO_TOKEN"; exit 1; }; fi
+# токен — через заголовок, а не в адресе; чужие настройки git (checkout) не подмешиваются
+B64=$(printf 'x-access-token:%s' "$REPO_TOKEN" | base64 -w0); echo "::add-mask::$B64"
+G() { GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 git -C "$R" -c credential.helper= -c http.extraHeader="Authorization: Basic $B64" "$@"; }
+RU="https://github.com/${REPO}.git"
+if ! G ls-remote "$RU" >"$W/ls" 2>"$W/gerr"; then echo "git не получил доступ к $REPO:"; sed "s/$B64/[скрыто]/g" "$W/gerr" | head -5; exit 1; fi
+if grep -q "refs/heads/$BR$" "$W/ls"; then G fetch -q --depth 1 "$RU" "$BR" && G checkout -q FETCH_HEAD -- . ; fi
 
 if [ "$KIND" = weekly ]; then
   NAME=weekly.sql.gz.gpg; cp "$W/dump.sql.gz.gpg" "$R/$NAME"
@@ -60,8 +63,8 @@ cat > "$R/README.md" <<'MD'
 MD
 
 # один коммит без истории → перезаписать только ветку kabinet-backup
-git -C "$R" checkout -q --orphan fresh
-git -C "$R" add -A
-git -C "$R" -c user.name="kabinet-backup" -c user.email="kabinet-backup@users.noreply.github.com" commit -q -m "Копии на $(date -u +%Y-%m-%d)"
-git -C "$R" push -q --force "$URL" "fresh:refs/heads/$BR" 2>&1 | sed 's/x-access-token:[^@]*@/[токен скрыт]@/g' || { echo "Не удалось отправить копию в $REPO"; exit 1; }
+G checkout -q --orphan fresh
+G add -A
+G -c user.name="kabinet-backup" -c user.email="kabinet-backup@users.noreply.github.com" commit -q -m "Копии на $(date -u +%Y-%m-%d)"
+G push -q --force "$RU" "fresh:refs/heads/$BR" 2>"$W/gerr" || { echo "Не удалось отправить копию в $REPO:"; sed "s/$B64/[скрыто]/g" "$W/gerr" | head -5; exit 1; }
 echo "Готово: $NAME → $REPO, ветка $BR"

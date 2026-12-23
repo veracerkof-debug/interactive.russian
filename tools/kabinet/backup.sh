@@ -28,10 +28,17 @@ printf '%s' "$PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphr
 echo "Копия готова: $(du -h "$W/dump.sql.gz.gpg" | cut -f1)"
 
 # забрать текущие копии из ветки kabinet-backup (если ветки ещё нет — начать с пустой)
+REPO_TOKEN=$(printf '%s' "$REPO_TOKEN" | tr -d '[:space:]')
 echo "::add-mask::$REPO_TOKEN"
 URL="https://x-access-token:${REPO_TOKEN}@github.com/${REPO}.git"
 # копии кладутся ТОЛЬКО в закрытый репозиторий
-PRIV=$(curl -fsS -H "Authorization: Bearer $REPO_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO" | jq -r .private) || { echo "Нет доступа к репозиторию $REPO: проверьте секрет BACKUP_REPO_TOKEN"; exit 1; }
+HC=$(curl -sS -o "$W/repo.json" -w '%{http_code}' -H "Authorization: Bearer $(printf '%s' "$REPO_TOKEN" | tr -d '[:space:]')" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO" || true)
+if [ "$HC" != 200 ]; then
+  echo "Нет доступа к репозиторию $REPO (ответ GitHub $HC: $(jq -r '.message // empty' "$W/repo.json" 2>/dev/null))."
+  case "$HC" in 401) echo "Токен не принят: он неверный, просрочен или скопирован не целиком.";; 404) echo "Токену не виден этот репозиторий: в токене не выбран $REPO или имя репозитория другое.";; 403) echo "Токену не хватает прав: нужен доступ Contents — Read and write.";; esac
+  exit 1
+fi
+PRIV=$(jq -r .private "$W/repo.json")
 [ "$PRIV" = true ] || { echo "Репозиторий $REPO открытый — копию туда не кладу. Сделайте его закрытым (Settings → Danger Zone → Change visibility)."; exit 1; }
 R="$W/repo"; mkdir -p "$R"
 git -C "$R" init -q -b "$BR"

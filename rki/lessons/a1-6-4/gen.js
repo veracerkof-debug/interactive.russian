@@ -25,9 +25,9 @@ const MOVE={"←":["Поверните налево","поверните нал�
 const PATHS=[["↑","←"],["↑","→"],["←","↑"],["←","→"],["→","↑"],["→","←"]];
 const pathSent=p=>`${MOVE[p[0]][0]}. Потом ${MOVE[p[1]][1]}.`;
 const pathArr=p=>`${p[0]} потом ${p[1]}`;
-const NOCH=["метро","кафе","кино"];            // слова, которые не меняются: «около» только с ними
+const NOCH=["метро","кафе","кино"];            // слова, которые не меняются: «около» пока только с ними
 const CLP=["остановка","школа","банк","парк","магазин","музей","аптека","почта"];
-const STRS=["нале'во","напра'во","пло'щадь","ка'рта","далеко'","бли'зко","иди'те","поверни'те","да'льше","прохо'жий","ря'дом","о'коло","пройти'","пря'мо"];
+const STRS=["нале'во","напра'во","пло'щадь","ка'рта","далеко'","недалеко'","бли'зко","иди'те","поверни'те","да'льше","прохо'жий","ря'дом","о'коло","пройти'","пря'мо"];
 const whyPl=p=>Y(`${p.nom}: ${p.pr} — как в «${p.pr} ${p.prep||"площади"}»${p.acc!==p.nom?`; ${p.nom} → ${p.acc}`:""}.`,
  `${p.nom}: ${p.pr}${p.prep?` — «${p.pr} ${p.prep}» kabi`:""}${p.acc!==p.nom?`; ${p.nom} → ${p.acc}`:" (soʻz oʻzgarmaydi)"}.`,
  `${p.nom}: ${p.pr}${p.prep?` — like «${p.pr} ${p.prep}»`:""}${p.acc!==p.nom?`; ${p.nom} → ${p.acc}`:" (the word does not change)"}.`);
@@ -45,8 +45,8 @@ function bank(sh,pk){
  B.fm=(p0)=>{const p=p0||pk(PLF);const wrong=[...new Set([p.nom,p.prep])].filter(x=>x!==p.acc);const m=mk([p.acc,...wrong],p.acc);
   return {t:"choice",q:[insF,`Как пройти ${p.pr} … ? (${p.nom})`],o:m.o,a:m.a,ns:1,why:whyPl(p)}};
  // --- форма слова (ввод)
- B.ft=(p0)=>{const p=p0||pk(PL);
-  return {t:"type",q:[I(VS+". Soʻzni kerakli shaklda yozing.",VS+". Write the word in the right form.",VS+". Впишите слово в нужной форме."),`Как пройти ${p.pr} … ? (${p.nom})`],a:[p.acc],ns:1,why:whyPl(p)}};
+ B.ft=(p0,f0)=>{const p=p0||pk(PL);const f=f0!==undefined?f0:(coin()?1:0);
+  return {t:"type",q:[I(VS+". Soʻzni kerakli shaklda yozing.",VS+". Write the word in the right form.",VS+". Впишите слово в нужной форме."),f?`Скажите, пожалуйста, как пройти ${p.pr} … ? (${p.nom})`:`Как пройти ${p.pr} … ? (${p.nom})`],a:[p.acc],ns:1,why:whyPl(p)}};
  // --- стрелки: четыре вида
  B.ar=(k0,d0)=>{const k=k0!==undefined?k0:pk([0,1,2,3]);const d=d0||pk(DIRS);
   const insA=I(CH+". Strelkaga mos soʻzni tanlang.",CH+". Choose the word for the arrow.",CH+". Выберите слово к стрелке.");
@@ -67,19 +67,17 @@ function bank(sh,pk){
   const cmds=DIRS.map(x=>"Идите "+x[1]+".");const m=mk(cmds,"Идите "+d[1]+".");
   return {t:"choice",q:[I(CH+". Xaritani oʻqing va javobni tanlang.",CH+". Read the map and choose the answer.",CH+". Прочитайте карту и выберите ответ."),text,`Как пройти ${p.pr} ${p.acc}?`],o:m.o,a:m.a,ns:1,
    why:Y(`${p.nom} — ${d[1]} (на карте). Ответ: «Идите ${d[1]}.»`,`${p.nom} — ${d[1]} (xaritada). Javob: «Идите ${d[1]}.»`,`${p.nom} is ${d[1]} (on the map). Answer: «Идите ${d[1]}.»`)}};
- // --- близко / далеко / рядом / около
- B.cl=(k0,pl0)=>{const k=k0!==undefined?k0:pk([0,1,2,3,4,5,6]);const pl=pl0||pk(CLP);const P_=cap(pl);
+ // --- близко / далеко / рядом / недалеко / около
+ B.cl=(k0,pl0)=>{const k=k0!==undefined?k0:pk([0,1,2,3,4]);const pl=pl0||pk(CLP);const P_=cap(pl);
   const insX=I(CH+". Soʻzni tanlang.",CH+". Choose the word.",CH+". Выберите слово.");
-  const why1=Y("«рядом» ≈ близко. «не близко» ≈ далеко. «не далеко» ≈ близко. «не рядом» ≈ далеко.","«рядом» ≈ близко. «не близко» ≈ далеко. «не далеко» ≈ близко.","«рядом» ≈ близко. «не близко» ≈ далеко. «не далеко» ≈ близко.");
-  const near=k===0||k===2||k===4,m=mk(["близко","далеко"],near?"близко":"далеко");
+  const why1=Y("«рядом» ≈ близко. «недалеко» ≈ близко. «далеко» ≠ близко.","«рядом» ≈ близко. «недалеко» ≈ близко. «далеко» ≠ близко.","«рядом» ≈ близко. «недалеко» ≈ близко. «далеко» ≠ близко.");
+  const near=k===0||k===2,m=mk(["близко","далеко"],near?"близко":"далеко");
   if(k===0)return {t:"choice",q:[insX,`${P_} рядом. Это …`],o:m.o,a:m.a,ns:1,why:why1};
-  if(k===1)return {t:"choice",q:[insX,`${P_} не близко. Это …`],o:m.o,a:m.a,ns:1,why:why1};
-  if(k===2)return {t:"choice",q:[insX,`${P_} далеко. Это не …`],o:m.o,a:m.a,ns:1,why:why1};
-  if(k===3)return {t:"choice",q:[insX,`${P_} рядом. Это не …`],o:m.o,a:m.a,ns:1,why:why1};
-  if(k===4)return {t:"choice",q:[insX,`${P_} не далеко. Это …`],o:m.o,a:m.a,ns:1,why:why1};
-  const m2=mk(["рядом","около"],k===5?"около":"рядом");
-  return {t:"choice",q:[insX,k===5?`${P_} … ${pk(NOCH)}.`:`${P_} … .`],o:m2.o,a:m2.a,ns:1,
-   why:Y("«около» — только перед словами метро, кафе, кино. Одно — «рядом».","«около» — faqat metro, кафе, кино soʻzlaridan oldin. Yolgʻiz — «рядом».","«около» — only before the words метро, кафе, кино. Alone — «рядом».")}};
+  if(k===1)return {t:"choice",q:[insX,`${P_} далеко. Это …`],o:m.o,a:m.a,ns:1,why:why1};
+  if(k===2)return {t:"choice",q:[insX,`${P_} недалеко. Это …`],o:m.o,a:m.a,ns:1,why:why1};
+  const m2=mk(["рядом","около"],k===3?"около":"рядом");
+  return {t:"choice",q:[insX,k===3?`${P_} … ${pk(NOCH)}.`:`${P_} … .`],o:m2.o,a:m2.a,ns:1,
+   why:Y("«около» — пока с метро, кафе, кино. Одно — «рядом».","«около» — hozircha metro, кафе, кино bilan. Yolgʻiz — «рядом».","«около» — for now with метро, кафе, кино. Alone — «рядом».")}};
  // --- реплика и ответ
  const insR=I(CH+". Javobni tanlang.",CH+". Choose the answer.",CH+". Выберите ответ.");
  B.rp=(k0,p0)=>{const k=k0!==undefined?k0:pk([0,0,0,1,2,3]);const p=p0||pk(PL);
@@ -88,7 +86,7 @@ function bank(sh,pk){
   if(k===1){const m=mk(["Пожалуйста!","Нет, это близко.","Идите прямо."],"Пожалуйста!");
    return {t:"choice",q:[insR,"— Спасибо!"],o:m.o,a:m.a,ns:1,why:Y("«Спасибо!» — «Пожалуйста!»","«Спасибо!» — «Пожалуйста!»","«Спасибо!» — «Пожалуйста!»")}}
   if(k===2){const near=coin();const m=mk(["Нет, это близко.","Да, это далеко.","Пожалуйста!"],near?"Нет, это близко.":"Да, это далеко.");
-   return {t:"choice",q:[insR,`${cap(p.nom)} ${near?"рядом":"не близко"}. — Это далеко?`],o:m.o,a:m.a,ns:1,why:Y(near?"Рядом — близко: «Нет, это близко».":"Не близко — далеко: «Да, это далеко».",near?"Рядом — близко: «Нет, это близко».":"Не близко — далеко: «Да, это далеко».",near?"Рядом — близко: «Нет, это близко».":"Не близко — далеко: «Да, это далеко».")}}
+   return {t:"choice",q:[insR,`${cap(p.nom)} ${near?"рядом":"далеко"}. — Это далеко?`],o:m.o,a:m.a,ns:1,why:Y(near?"Рядом — близко: «Нет, это близко».":"Далеко: «Да, это далеко».",near?"Рядом — близко: «Нет, это близко».":"Далеко: «Да, это далеко».",near?"Рядом — близко: «Нет, это близко».":"Далеко: «Да, это далеко».")}}
   const m=mk(["Извините, я не знаю.","Идите прямо.","Пожалуйста!"],"Извините, я не знаю.");
   return {t:"choice",q:[insR,`— Извините, как пройти ${p.pr} ${p.acc}? (Вы не знаете.)`],o:m.o,a:m.a,ns:1,why:Y("Вы не знаете: «Извините, я не знаю.»","Bilmaysiz: «Извините, я не знаю.»","You do not know: «Извините, я не знаю.»")}};
  // --- порядок слов
@@ -126,8 +124,8 @@ function buildTR(){
  addN("mp",12,()=>BT_.mp());
  PL.forEach(p=>out.push(Object.assign({g:"vn"},BT_.vn(p))));
  shT(PLF).forEach(p=>out.push(Object.assign({g:"fm"},BT_.fm(p))));
- shT(PL).forEach(p=>out.push(Object.assign({g:"ft"},BT_.ft(p))));
- { const kk=[0,1,2,3,4,5,6,0,1,2,5,6];kk.forEach((k,i)=>{let o;for(let t=0;t<50;t++){o=BT_.cl(k);if(!seen.has("cl"+sig(o)))break}seen.add("cl"+sig(o));out.push(Object.assign({g:"cl"},o))}) }
+ shT(PL).forEach(p=>{out.push(Object.assign({g:"ft"},BT_.ft(p,0)));out.push(Object.assign({g:"ft"},BT_.ft(p,1)))});
+ { const kk=[0,1,2,3,4,0,1,2,3,4,0,1];kk.forEach((k,i)=>{let o;for(let t=0;t<50;t++){o=BT_.cl(k);if(!seen.has("cl"+sig(o)))break}seen.add("cl"+sig(o));out.push(Object.assign({g:"cl"},o))}) }
  { const kk=[[0,PL[0]],[0,PL[8]],[0,PL[5]],[0,PL[11]],[0,PL[12]],[1],[2,PL[3]],[2,PL[9]],[2,PL[1]],[3,PL[2]],[3,PL[10]],[0,PL[6]]];kk.forEach(x=>out.push(Object.assign({g:"rp"},BT_.rp(x[0],x[1]||PL[0]))))}
  addN("ord",12,i=>BT_.ord());
  shT(STRS).forEach(x=>out.push(Object.assign({g:"st"},BT_.st(x))));
@@ -152,7 +150,7 @@ function buildTRKI(){
  tf("Турист на остановке.",0,Y("В тексте: «Турист на остановке».","Matnda: «Турист на остановке».","In the text: «Турист на остановке»."));
  tf("Турист спрашивает, как пройти в банк.",1,Y("В тексте: «как пройти в музей».","Matnda: «как пройти в музей».","In the text: «как пройти в музей»."));
  tf("Прохожий говорит: «Идите прямо».",0,Y("В тексте: «Идите прямо».","Matnda: «Идите прямо».","In the text: «Идите прямо»."));
- tf("Потом надо повернуть налево.",1,Y("В тексте: «Потом поверните направо».","Matnda: «Потом поверните направо».","In the text: «Потом поверните направо»."));
+ tf("Потом прохожий говорит: Поверните налево.",1,Y("В тексте: «Потом поверните направо».","Matnda: «Потом поверните направо».","In the text: «Потом поверните направо»."));
  tf("Музей далеко.",1,Y("В тексте: «Музей рядом», «Нет, это близко».","Matnda: «Музей рядом», «Нет, это близко».","In the text: «Музей рядом», «Нет, это близко»."));
  tf("Это Самарканд.",0,Y("В тексте: «Это Самарканд».","Matnda: «Это Самарканд».","In the text: «Это Самарканд»."));
  const c=(q,o,a,why)=>T.push({t:"choice",p:P1,q,o,a,why});
@@ -163,7 +161,7 @@ function buildTRKI(){
  c(["Что говорит прохожий потом?"],["Идите прямо.","Поверните направо.","Поверните налево."],1,W("В тексте: «Потом поверните направо».","Matnda: «Потом поверните направо».","In the text: «Потом поверните направо»."));
  c(["Музей близко или далеко?"],["Близко.","Далеко."],0,W("В тексте: «Нет, это близко».","Matnda: «Нет, это близко».","In the text: «Нет, это близко»."));
  c(["Что говорит турист в конце?"],["Пожалуйста!","До свидания!","Спасибо!"],2,W("В тексте: «Турист говорит: Спасибо!»","Matnda: «Турист говорит: Спасибо!»","In the text: «Турист говорит: Спасибо!»"));
- c(["Кто в тексте?"],["Врач и учитель.","Турист и прохожий.","Кассир и продавец."],1,W("В тексте: турист и прохожий.","Matnda: turist va yoʻlovchi.","In the text: a tourist and a passer-by."));
+ c(["Кто в тексте?"],["Врач и учитель.","Турист и прохожий.","Кассир и продавец."],1,W("В тексте: турист и прохожий.","Matnda: turist va oʻtkinchi.","In the text: a tourist and a passer-by."));
  c(["Какой это город?"],["Ташкент.","Москва.","Самарканд."],2,W("В тексте: «Это Самарканд».","Matnda: «Это Самарканд».","In the text: «Это Самарканд»."));
  return T;
 }

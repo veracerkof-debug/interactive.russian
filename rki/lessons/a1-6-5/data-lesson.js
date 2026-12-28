@@ -5,24 +5,24 @@
 // Колорит: только подтверждённое (docs/rki-geroi/uzbekistan-obshchee.md, §7): Самарканд — старый большой город, Ташкент — столица с метро. Названий улиц, станций, маршрутов, достопримечательностей и трамвая в Самарканде нет.
 LESSON.dlg=[
  {
-  "t": "Диалог 1. Нодира и Ахмад в Самарканде",
+  "t": "Диалог 1. Нодира и Алишер в Самарканде",
   "l": [
-   ["Нодира: ","Привет, Ахмад! Куда ты идёшь?","Salom, Ahmad! Qayerga borayapsan?","Hi, Ahmad! Where are you going?"],
-   ["Ахмад: ","Привет, Нодира! Я иду в университет. А ты?","Salom, Nodira! Men universitetga ketyapman. Sen-chi?","Hi, Nodira! I am going to the university. And you?"],
-   ["Нодира: ","Я тоже иду в университет. Мы идём вместе?","Men ham universitetga ketyapman. Birga ketamizmi?","I am going to the university too. Shall we go together?"],
-   ["Ахмад: ","Да, идём! Это близко. Я хожу в университет пешком каждый день.","Ha, ketdik! Bu yaqin. Men har kuni universitetga piyoda qatnayman.","Yes, let's go! It is near. I walk to the university every day."],
+   ["Нодира: ","Привет, Алишер! Куда ты идёшь?","Salom, Alisher! Qayerga borayapsan?","Hi, Alisher! Where are you going?"],
+   ["Алишер: ","Привет, Нодира! Я иду в школу. А ты?","Salom, Nodira! Men maktabga ketyapman. Sen-chi?","Hi, Nodira! I am going to school. And you?"],
+   ["Нодира: ","Я иду в университет. Мы идём вместе?","Men universitetga ketyapman. Birga ketamizmi?","I am going to the university. Shall we go together?"],
+   ["Алишер: ","Да, идём! Это близко. Я хожу в школу пешком каждый день.","Ha, birga ketamiz! Bu yaqin. Men har kuni maktabga piyoda qatnayman.","Yes, let's go! It is near. I walk to school every day."],
    ["Нодира: ","А я езжу на автобусе. Но сегодня я иду пешком.","Men esa avtobusda qatnayman. Lekin bugun piyoda ketyapman.","And I go by bus. But today I am walking."]
   ]
  },
  {
   "t": "Диалог 2. На улице: как пройти?",
   "l": [
-   ["— ","Здравствуйте! Скажите, пожалуйста, как пройти на площадь?","Assalomu alaykum! Ayting-chi, iltimos, maydonga qanday borsam boʻladi?","Hello! Tell me, please, how do I get to the square?"],
-   ["— ","Здравствуйте! Идите прямо. Потом поверните налево.","Assalomu alaykum! Toʻgʻri boring. Keyin chapga buriling.","Hello! Go straight on. Then turn left."],
+   ["— ","Здравствуйте! Скажите, пожалуйста, как пройти на площадь?","Assalomu alaykum! Ayting, iltimos, maydonga qanday borsam boʻladi?","Hello! Tell me, please, how do I get to the square?"],
+   ["— ","Здравствуйте! Идите прямо. Потом поверните налево.","Assalomu alaykum! Toʻgʻri yuring. Keyin chapga buriling.","Hello! Go straight on. Then turn left."],
    ["— ","Это далеко?","Bu uzoqmi?","Is it far?"],
    ["— ","Нет, это близко. Площадь там.","Yoʻq, bu yaqin. Maydon oʻsha yerda.","No, it is near. The square is there."],
    ["— ","Спасибо!","Rahmat!","Thank you!"],
-   ["— ","Пожалуйста!","Marhamat!","You are welcome!"]
+   ["— ","Пожалуйста!","Arzimaydi!","You are welcome!"]
   ]
  },
  {
@@ -61,7 +61,7 @@ LESSON.sit=[
  {
   "t": "Как пройти?",
   "l": [
-   ["Скажите, пожалуйста, как пройти на вокзал? Идите прямо. Потом поверните направо.","Ayting-chi, iltimos, vokzalga qanday borsam boʻladi? Toʻgʻri boring. Keyin oʻngga buriling.","Tell me, please, how do I get to the station? Go straight on. Then turn right."],
+   ["Скажите, пожалуйста, как пройти на вокзал? Идите прямо. Потом поверните направо.","Ayting, iltimos, vokzalga qanday borsam boʻladi? Toʻgʻri yuring. Keyin oʻngga buriling.","Tell me, please, how do I get to the station? Go straight on. Then turn right."],
    ["Это далеко? Нет, это близко. Остановка там.","Bu uzoqmi? Yoʻq, bu yaqin. Bekat oʻsha yerda.","Is it far? No, it is near. The stop is there."]
   ]
  }
@@ -102,14 +102,14 @@ LESSON.verbs=[
 ];
 LESSON.models=[
  {
-  "ru": "Меня зовут Нодира. Я студентка. Я живу в Самарканде. Университет близко. Я хожу в университет пешком. Сегодня я иду в библиотеку.",
-  "uz": "Mening ismim Nodira. Men talabaman. Men Samarqandda yashayman. Universitet yaqin. Men universitetga piyoda qatnayman. Bugun men kutubxonaga ketyapman.",
-  "en": "My name is Nodira. I am a student. I live in Samarkand. The university is near. I walk to the university. Today I am going to the library."
+  "ru": "Меня зовут Нодира. Я студентка. Я живу в Самарканде. Университет далеко. Я езжу в университет на автобусе. Сегодня я иду в библиотеку.",
+  "uz": "Mening ismim Nodira. Men talabaman. Men Samarqandda yashayman. Universitet uzoq. Men universitetga avtobusda qatnayman. Bugun men kutubxonaga ketyapman.",
+  "en": "My name is Nodira. I am a student. I live in Samarkand. The university is far. I go to the university by bus. Today I am going to the library."
  },
  {
-  "ru": "Меня зовут Кейт. Я учительница. Я живу в Ташкенте. Школа далеко. Я езжу на работу на метро. Сегодня я еду на работу на метро.",
-  "uz": "Mening ismim Keyt. Men oʻqituvchiman. Men Toshkentda yashayman. Maktab uzoq. Men ishga metroda qatnayman. Bugun men ishga metroda ketyapman.",
-  "en": "My name is Kate. I am a teacher. I live in Tashkent. The school is far. I go to work by metro. Today I am going to work by metro."
+  "ru": "Меня зовут Кейт. Я учительница. Я живу в Ташкенте. Работа далеко. Я езжу на работу на метро. Сегодня я еду на работу на метро.",
+  "uz": "Mening ismim Keyt. Men oʻqituvchiman. Men Toshkentda yashayman. Ish uzoq. Men ishga metroda qatnayman. Bugun men ishga metroda ketyapman.",
+  "en": "My name is Kate. I am a teacher. I live in Tashkent. Work is far. I go to work by metro. Today I am going to work by metro."
  },
  {
   "ru": "Меня зовут Анна. Мне 15 лет. Я живу в Ташкенте. Школа близко. Я хожу в школу пешком. Сегодня я иду в школу.",

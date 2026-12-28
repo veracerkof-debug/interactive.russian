@@ -8,7 +8,7 @@ LESSON.gn={"Где? или Куда?":["Где? yoki Куда?","Где? or Ку
 // названия ситуаций словаря: индекс как в SITS
 LESSON.vocab.sitN=[["Qayerga?","Joylar va ishlar","Nima qilmoq?"],["Where to?","Places and things to do","Things to do"]];
 // заголовки диалогов, ситуаций и текста
-LESSON.dlgT=[["1-dialog. Nodira va Alisher","Dialogue 1. Nodira and Alisher"],["2-dialog. Keyt va Mariya","Dialogue 2. Kate and Maria"],["3-dialog. Nodira va Ahmad","Dialogue 3. Nodira and Ahmad"]];
+LESSON.dlgT=[["1-dialog. Nodira va Alisher","Dialogue 1. Nodira and Alisher"],["2-dialog. Keyt va Mariya","Dialogue 2. Kate and Maria"],["3-dialog. Ahmad va doʻst","Dialogue 3. Ahmad and Ahmad"]];
 LESSON.sitT=[["Qayerga?","Where to?"],["Qayerda? Qayerga?","Where? Where to?"],["Ertaga","Tomorrow"],["Ishlar","Things to do"]];
 LESSON.textT=["Oʻqiymiz: «Ахмад идёт домой»","We read: «Ахмад идёт домой»"];
 LESSON.sample=["Namuna javob:","Sample answer:"];

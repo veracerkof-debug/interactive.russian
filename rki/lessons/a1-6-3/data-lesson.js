@@ -32,7 +32,7 @@ LESSON.dlg=[
    ["— ","Да. Я каждый день езжу в университет на автобусе. А ты?","Ha. Men har kuni universitetga avtobusda qatnayman. Sen-chi?","Yes. I go to the university by bus every day. And you?"],
    ["— ","А я пешком. Школа здесь.","Men esa piyoda. Maktab shu yerda.","And I go on foot. The school is here."],
    ["— ","Ты никогда не ездишь на автобусе?","Sen hech qachon avtobusda qatnamaysanmi?","Do you never go by bus?"],
-   ["— ","Иногда езжу. Это не быстро. Я люблю ездить на велосипеде!","Baʼzan qatnayman. Bu tez emas. Men velosipedda yurishni yaxshi koʻraman!","Sometimes I do. It is not fast. I love going by bicycle!"],
+   ["— ","Иногда езжу. Это медленно. Я люблю ездить на велосипеде!","Baʼzan qatnayman. Bu sekin. Men velosipedda yurishni yaxshi koʻraman!","Sometimes I do. It is slow. I love going by bicycle!"],
    ["— ","Вот автобус! До свидания!","Mana avtobus! Xayr!","Here is the bus! Goodbye!"]
   ]
  }
@@ -63,29 +63,26 @@ LESSON.sit=[
   "t": "Быстро или медленно?",
   "l": [
    ["Самолёт — это быстро. Поезд — это быстро. Метро — это быстро.","Samolyot — bu tez. Poyezd — bu tez. Metro — bu tez.","A plane is fast. A train is fast. The metro is fast."],
-   ["Автобус — это не быстро. Пешком — это медленно. Такси — это быстро, но дорого.","Avtobus — bu tez emas. Piyoda — bu sekin. Taksi — bu tez, lekin qimmat.","A bus is not fast. On foot is slow. A taxi is fast, but expensive."]
+   ["Пешком — это медленно. Такси — это быстро, но дорого.","Piyoda — bu sekin. Taksi — bu tez, lekin qimmat.","On foot is slow. A taxi is fast, but expensive."]
   ]
  }
 ];
 LESSON.text={
- "t": "Читаем: «Ахмад едет в Ташкент»",
+ "t": "Читаем: «Нодира едет в Ташкент»",
  "s": [
-  "Меня зовут Ахмад. Я студент. Я живу в Самарканде. Это старый город.",
+  "Меня зовут Нодира. Я студентка. Я живу в Самарканде. Это старый город.",
   "Каждый день я езжу в университет на автобусе.",
-  "Сегодня я не в университете. Я на вокзале. Я еду в Ташкент на поезде. Это быстро!",
-  "Я люблю путешествовать."
+  "Сегодня я не в университете. Я на вокзале. Я еду в Ташкент на поезде. Это быстро!"
  ],
  "u": [
-  "Mening ismim Ahmad. Men talabaman. Men Samarqandda yashayman. Bu qadimiy shahar.",
+  "Mening ismim Nodira. Men talabaman. Men Samarqandda yashayman. Bu qadimiy shahar.",
   "Men har kuni universitetga avtobusda qatnayman.",
-  "Bugun men universitetda emasman. Men vokzaldaman. Men Toshkentga poyezdda ketyapman. Bu tez!",
-  "Men sayohat qilishni yaxshi koʻraman."
+  "Bugun men universitetda emasman. Men vokzaldaman. Men Toshkentga poyezdda ketyapman. Bu tez!"
  ],
  "e": [
-  "My name is Ahmad. I am a student. I live in Samarkand. It is an old city.",
+  "My name is Nodira. I am a student. I live in Samarkand. It is an old city.",
   "Every day I go to the university by bus.",
-  "Today I am not at the university. I am at the station. I am going to Tashkent by train. It is fast!",
-  "I love to travel."
+  "Today I am not at the university. I am at the station. I am going to Tashkent by train. It is fast!"
  ]
 };
 // глаголы: [инфинитив, [я, ты, он, мы, вы, они]]
@@ -95,9 +92,9 @@ LESSON.verbs=[
 ];
 LESSON.models=[
  {
-  "ru": "Меня зовут Ахмад. Я студент. Каждый день я езжу в университет на автобусе. Сегодня я еду на вокзал. Я еду в Ташкент на поезде.",
-  "uz": "Mening ismim Ahmad. Men talabaman. Men har kuni universitetga avtobusda qatnayman. Bugun men vokzalga ketyapman. Men Toshkentga poyezdda ketyapman.",
-  "en": "My name is Ahmad. I am a student. Every day I go to the university by bus. Today I am going to the station. I am going to Tashkent by train."
+  "ru": "Меня зовут Ахмад. Я студент. Я живу в Самарканде. Сегодня я еду на вокзал. Я еду в Ташкент на поезде. Я люблю путешествовать.",
+  "uz": "Mening ismim Ahmad. Men talabaman. Men Samarqandda yashayman. Bugun men vokzalga ketyapman. Men Toshkentga poyezdda ketyapman. Men sayohat qilishni yaxshi koʻraman.",
+  "en": "My name is Ahmad. I am a student. I live in Samarkand. Today I am going to the station. I am going to Tashkent by train. I love to travel."
  },
  {
   "ru": "Меня зовут Нодира. Я студентка. Я езжу в университет на автобусе. Я люблю ездить на велосипеде. На такси я езжу редко.",

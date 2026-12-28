@@ -6,7 +6,7 @@ LESSON.vocab=LESSON.vocab||{};
 // Места (школа, парк, вокзал, остановка, рынок, лекция, работа …), транспорт (автобус, метро, машина), «в/на + где?» (A1-4) и «Что?» (A1-5: -а → -у, -я → -ю) — уже известны.
 LESSON.vocab.sits=["Куда?","Идти, ходить, ехать, ездить","Как пройти?"];
 LESSON.vocab.words=[
- ["ку'да","qayerga?","where to?",0,0],
+ ["куда'","qayerga?","where to?",0,0],
  ["идти'","(piyoda) bormoq — hozir, bir tomonga","to go (on foot) — now, one way",0,1],
  ["ходи'ть","(piyoda) qatnamoq — odatda, borib kelmoq","to go (on foot) — regularly, there and back",0,1],
  ["е'хать","(transportda) bormoq — hozir, bir tomonga","to go (by vehicle) — now, one way",0,1],

@@ -8,7 +8,7 @@ LESSON.dlg=[
   "l": [
    ["— ","Нодира, куда ты идёшь?","Nodira, qayerga ketyapsan?","Nodira, where are you going?"],
    ["— ","Я иду в университет. А ты, Алишер? Куда ты идёшь?","Men universitetga ketyapman. Sen-chi, Alisher? Qayerga ketyapsan?","I am going to the university. And you, Alisher? Where are you going?"],
-   ["— ","Я иду в школу. Потом я иду на футбол.","Men maktabga ketyapman. Keyin futbolga boraman.","I am going to school. Then I am going to football."],
+   ["— ","Я иду в школу. Потом я иду на футбол.","Men maktabga ketyapman. Keyin futbolga (mashgʻulotga) boraman.","I am going to school. Then I am going to football practice."],
    ["— ","Хорошо! До свидания!","Yaxshi! Xayr!","Good! Goodbye!"],
    ["— ","До свидания!","Xayr!","Goodbye!"]
   ]
@@ -24,7 +24,7 @@ LESSON.dlg=[
   ]
  },
  {
-  "t": "Диалог 3. Нодира и Ахмад",
+  "t": "Диалог 3. Ахмад и друг",
   "l": [
    ["— ","Ахмад, куда ты идёшь? Сюда?","Ahmad, qayerga ketyapsan? Bu yoqqami?","Ahmad, where are you going? Here?"],
    ["— ","Нет, туда. Там библиотека. Завтра экзамен!","Yoʻq, oʻsha yoqqa. U yerda kutubxona. Ertaga imtihon!","No, there. The library is there. Tomorrow is an exam!"],
@@ -45,7 +45,7 @@ LESSON.sit=[
   "t": "Где? Куда?",
   "l": [
    ["Я в школе. Я иду в школу. Он дома. Он идёт домой.","Men maktabdaman. Men maktabga ketyapman. U uyda. U uyga ketyapti.","I am at school. I am going to school. He is at home. He is going home."],
-   ["Нодира здесь. Ахмад идёт сюда. Библиотека там. Я иду туда.","Nodira bu yerda. Ahmad bu yoqqa ketyapti. Kutubxona u yerda. Men oʻsha yoqqa ketyapman.","Nodira is here. Ahmad is coming here. The library is there. I am going there."]
+   ["Нодира здесь. Алишер идёт сюда. Библиотека там. Я иду туда.","Nodira bu yerda. Alisher bu yoqqa ketyapti. Kutubxona u yerda. Men oʻsha yoqqa ketyapman.","Nodira is here. Alisher is coming here. The library is there. I am going there."]
   ]
  },
  {

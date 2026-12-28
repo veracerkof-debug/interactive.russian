@@ -30,7 +30,7 @@ LESSON.dlg=[
   "t": "Диалог 3. Ахмад и карта",
   "l": [
    ["— ","Извините, как пройти в банк?","Kechirasiz, bankka qanday borsam boʻladi?","Excuse me, how do I get to the bank?"],
-   ["— ","Извините, я не знаю. Но вот карта. Мы здесь. Банк там, направо.","Kechirasiz, men bilmayman. Lekin mana xarita. Biz shu yerdamiz. Bank oʻsha yerda, oʻng tomonda.","Sorry, I do not know. But here is a map. We are here. The bank is there, on the right."],
+   ["— ","Извините, я не знаю. Но вот карта. Мы здесь. Банк там.","Kechirasiz, men bilmayman. Lekin mana xarita. Biz shu yerdamiz. Bank oʻsha yerda.","Sorry, I do not know. But here is a map. We are here. The bank is there."],
    ["— ","Это далеко?","Bu uzoqmi?","Is it far?"],
    ["— ","Нет, это близко. Идите прямо. Потом поверните направо.","Yoʻq, bu yaqin. Toʻgʻri yuring. Keyin oʻngga buriling.","No, it is near. Go straight on. Then turn right."],
    ["— ","Спасибо!","Rahmat!","Thank you!"],
@@ -43,7 +43,7 @@ LESSON.sit=[
   "t": "Где это?",
   "l": [
    ["Остановка рядом. Площадь близко. Вокзал далеко.","Bekat yaqin. Maydon yaqin. Vokzal uzoq.","The stop is nearby. The square is near. The railway station is far."],
-   ["Кафе около метро. Банк рядом. Школа не далеко.","Kafe metro yonida. Bank yonida. Maktab uzoq emas.","The café is near the metro. The bank is next door. The school is not far."]
+   ["Кафе около метро. Банк рядом. Школа недалеко.","Kafe metro yonida. Bank yonida. Maktab uzoq emas.","The café is near the metro. The bank is next door. The school is not far."]
   ]
  },
  {
@@ -64,7 +64,7 @@ LESSON.sit=[
   "t": "Карта",
   "l": [
    ["Вот карта. Мы здесь. Площадь — прямо. Банк — налево. Почта — направо.","Mana xarita. Biz shu yerdamiz. Maydon — toʻgʻri. Bank — chapda. Pochta — oʻngda.","Here is a map. We are here. The square is straight on. The bank is on the left. The post office is on the right."],
-   ["Станция — дальше. Это не близко. Это далеко.","Stansiya — oldinda. Bu yaqin emas. Bu uzoq.","The station is further on. It is not near. It is far."]
+   ["Станция — дальше. Это далеко.","Stansiya — oldinda. Bu uzoq.","The station is further on. It is far."]
   ]
  }
 ];
@@ -79,7 +79,7 @@ LESSON.text={
  "u": [
   "Mening ismim Keyt. Men oʻqituvchiman. Men Toshkentdaman.",
   "Men koʻchadaman. Men soʻrayman: «Ayting-chi, iltimos, metro stansiyasiga qanday borsam boʻladi?»",
-  "Yoʻlovchi aytadi: «Toʻgʻri yuring. Keyin chapga buriling.»",
+  "Oʻtkinchi aytadi: «Toʻgʻri yuring. Keyin chapga buriling.»",
   "Bu yaqin. Men aytaman: «Rahmat!»"
  ],
  "e": [

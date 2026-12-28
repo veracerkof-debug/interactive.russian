@@ -6,7 +6,8 @@ window.RKI_COURSE={
   "A1-2":{ru:"Действие",uz:"Harakat",en:"Action"},
   "A1-3":{ru:"Мой мир",uz:"Mening dunyoyim",en:"My world"},
   "A1-4":{ru:"Где?",uz:"Qayerda?",en:"Where?"},
-  "A1-5":{ru:"Что? Кого?",uz:"Nima? Kimni?",en:"What? Whom?"}
+  "A1-5":{ru:"Что? Кого?",uz:"Nima? Kimni?",en:"What? Whom?"},
+  "A1-6":{ru:"Куда?",uz:"Qayerga?",en:"Where to?"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -90,6 +91,16 @@ window.RKI_COURSE={
   {id:"a1-5-5",n:"A1-5.5",module:"A1-5",title:{ru:"Какую? Какого? Красивую девушку, нового брата",uz:"Qanday? Chiroyli qizni, yangi akani",en:"Which? A beautiful girl, a new brother"},
    sub:{ru:"красивую девушку, нового брата",uz:"красивую девушку, нового брата",en:"красивую девушку, нового брата"}},
   {id:"a1-5-6",n:"A1-5.6",module:"A1-5",title:{ru:"Магазин. Сколько стоит? 1 рубль, 2 рубля, 5 рублей",uz:"Doʻkon. Qancha turadi? 1 rubl, 2 rubl, 5 rubl",en:"Shop. How much? 1 ruble, 2 rubles, 5 rubles"},
-   sub:{ru:"рубль, рубля, рублей",uz:"рубль, рубля, рублей",en:"рубль, рубля, рублей"}}
+   sub:{ru:"рубль, рубля, рублей",uz:"рубль, рубля, рублей",en:"рубль, рубля, рублей"}},
+  {id:"a1-6-1",n:"A1-6.1",module:"A1-6",title:{ru:"Куда? В / на + винительный: в школу, на работу",uz:"Qayerga? В / на + tushum kelishigi: в школу, на работу",en:"Where to? В / на + accusative: в школу, на работу"},
+   sub:{ru:"иду в школу, еду на работу, домой",uz:"иду в школу, еду на работу, домой",en:"иду в школу, еду на работу, домой"}},
+  {id:"a1-6-2",n:"A1-6.2",module:"A1-6",title:{ru:"Идти — ходить",uz:"Идти — ходить (borish: hozir / doim)",en:"Идти — ходить (going: now / regularly)"},
+   sub:{ru:"сейчас иду, каждый день хожу",uz:"сейчас иду, каждый день хожу",en:"сейчас иду, каждый день хожу"}},
+  {id:"a1-6-3",n:"A1-6.3",module:"A1-6",title:{ru:"Ехать — ездить. Транспорт",uz:"Ехать — ездить. Transport",en:"Ехать — ездить. Transport"},
+   sub:{ru:"на автобусе, на метро, пешком",uz:"на автобусе, на метро, пешком",en:"на автобусе, на метро, пешком"}},
+  {id:"a1-6-4",n:"A1-6.4",module:"A1-6",title:{ru:"Как пройти?",uz:"Qanday borish mumkin? (Как пройти?)",en:"How do I get to…? (Как пройти?)"},
+   sub:{ru:"прямо, налево, направо, недалеко",uz:"прямо, налево, направо, недалеко",en:"прямо, налево, направо, недалеко"}},
+  {id:"a1-6-5",n:"A1-6.5",module:"A1-6",title:{ru:"Мой город. Итог модуля",uz:"Mening shahrim. Modul yakuni",en:"My city. Module review"},
+   sub:{ru:"рассказ о городе, итоговая таблица",uz:"рассказ о городе, итоговая таблица",en:"рассказ о городе, итоговая таблица"}}
  ]
 };

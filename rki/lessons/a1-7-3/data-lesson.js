@@ -1,10 +1,10 @@
-// Данные урока A1-7.3 «Месяцы и времена года»: диалоги, ситуации, текст «Ахмад о своём годе», месяцы и времена года, образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
+// Данные урока A1-7.3 «Месяцы и времена года»: диалоги, ситуации, текст «Ахмад: мой год», месяцы и времена года, образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения: знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
 // Граница знаний: слова A1-0 … A1-6.5 и слова этого урока. Родительный, дательный и творительный падежи как теория НЕ вводятся: «летом, зимой, осенью, весной» — готовые слова (когда?).
 // «любить» + винительный (Я люблю зиму, весну) — по A1-5 (-а → -у, -я → -ю; лето, осень не меняются).
 // Герои (канон docs/rki-geroi): Нодира 21 (Самарканд, студентка, рисует, читает), Алишер 12 (Самарканд, школьник), Ахмад 22 (Самарканд, студент, любит путешествовать и фотографировать),
 //  Кейт 24 (Ташкент, учительница английского), Мария 23 (Ташкент, студентка-экономист), Анна 15 (Ташкент, школьница, рисует, танцует), мама Анны (Елена, врач; вязание, книги).
-// Колорит: только подтверждённое (docs/rki-geroi/uzbekistan-obshchee.md, §5): Навруз — праздник весны, в марте [А]; Новый год — зимой [Б]; ёлка. Дат, обрядов и блюд нет (даты — урок A1-7.4).
+// Колорит: только подтверждённое (docs/rki-geroi/uzbekistan-obshchee.md, §5): Навруз — праздник весны, в марте [А]; Дат, обрядов и блюд нет (даты — урок A1-7.4).
 LESSON.dlg=[
  {
   "t": "Диалог 1. Нодира и Алишер в Самарканде",
@@ -32,7 +32,7 @@ LESSON.dlg=[
  {
   "t": "Диалог 3. Анна и мама в Ташкенте",
   "l": [
-   ["Анна: ","Мама, какой сегодня месяц?","Ona, bugun qaysi oy?","Mum, what month is it today?"],
+   ["Анна: ","Мама, какой сегодня месяц?","Oyi, bugun qaysi oy?","Mum, what month is it today?"],
    ["Мама: ","Сегодня октябрь. Это осень.","Bugun oktabr. Bu — kuz.","Today it is October. It is autumn."],
    ["Анна: ","Осень! Осенью я рисую и танцую.","Kuz! Kuzda men rasm chizaman va raqsga tushaman.","Autumn! In autumn I draw and dance."],
    ["Мама: ","А я люблю зиму. Зимой я читаю дома.","Men esa qishni yaxshi koʻraman. Qishda men uyda kitob oʻqiyman.","And I like winter. In winter I read at home."]
@@ -64,13 +64,13 @@ LESSON.sit=[
  {
   "t": "Когда? Зимой, весной, летом, осенью",
   "l": [
-   ["Новый год — зимой. Навруз — весной. Зимой — ёлка.","Yangi yil — qishda. Navroʻz — bahorda. Qishda — archa.","New Year is in winter. Navruz is in spring. In winter there is a fir tree."],
+   ["Навруз — весной. Навруз — в марте. Зимой я читаю.","Navroʻz — bahorda. Navroʻz — martda. Qishda men kitob oʻqiyman.","Navruz is in spring. Navruz is in March. In winter I read."],
    ["Зимой я читаю. Весной я гуляю в парке. Летом я отдыхаю. Осенью я рисую.","Qishda men kitob oʻqiyman. Bahorda men parkda sayr qilaman. Yozda men dam olaman. Kuzda men rasm chizaman.","In winter I read. In spring I walk in the park. In summer I rest. In autumn I draw."]
   ]
  }
 ];
 LESSON.text={
- "t": "Читаем: «Ахмад о своём годе»",
+ "t": "Читаем: «Ахмад: мой год»",
  "s": [
   "Меня зовут Ахмад. Я студент. Я живу в Самарканде.",
   "Я люблю путешествовать и фотографировать.",
@@ -85,7 +85,7 @@ LESSON.text={
   "Men sayohat qilishni va suratga olishni yaxshi koʻraman.",
   "Bahorda men sayr qilishni va shaharni suratga olishni yaxshi koʻraman.",
   "Martda — Navroʻz. Bu katta bayram.",
-  "Yozda jazirama. Yozda men uydaman.",
+  "Yozda jazirama issiq. Yozda men uydaman.",
   "Kuzda men sayohat qilishni yaxshi koʻraman.",
   "Mening sevimli oyim — oktabr."
  ],

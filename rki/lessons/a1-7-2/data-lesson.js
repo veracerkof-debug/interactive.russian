@@ -17,7 +17,7 @@ LESSON.dlg=[
  {
   "t": "Диалог 1. Нодира и Алишер в Самарканде",
   "l": [
-   ["Алишер: ","Нодира, какой сегодня день?","Nodira, bugun qaysi kun?","Nodira, what day is it today?"],
+   ["Алишер: ","Нодира, какой сегодня день?","Nodira, bugun haftaning qaysi kuni?","Nodira, what day is it today?"],
    ["Нодира: ","Сегодня среда.","Bugun chorshanba.","Today is Wednesday."],
    ["Алишер: ","А завтра?","Ertaga-chi?","And tomorrow?"],
    ["Нодира: ","Завтра четверг. В четверг я иду на выставку.","Ertaga payshanba. Payshanba kuni men koʻrgazmaga boraman.","Tomorrow is Thursday. On Thursday I am going to an exhibition."],
@@ -41,7 +41,7 @@ LESSON.dlg=[
  {
   "t": "Диалог 3. Мария и Кейт в Ташкенте",
   "l": [
-   ["Мария: ","Привет, Кейт! Какой завтра день?","Salom, Keyt! Ertaga qaysi kun?","Hi, Kate! What day is it tomorrow?"],
+   ["Мария: ","Привет, Кейт! Какой завтра день?","Salom, Keyt! Ertaga haftaning qaysi kuni?","Hi, Kate! What day is it tomorrow?"],
    ["Кейт: ","Завтра пятница. Это рабочий день.","Ertaga juma. Bu ish kuni.","Tomorrow is Friday. It is a working day."],
    ["Мария: ","А суббота?","Shanba-chi?","And Saturday?"],
    ["Кейт: ","Суббота — выходной. В субботу я иду в парк. А ты?","Shanba — dam olish kuni. Shanba kuni men parkka boraman. Sen-chi?","Saturday is a day off. On Saturday I am going to the park. And you?"],
@@ -55,22 +55,22 @@ LESSON.sit=[
  {
   "t": "Какой сегодня день?",
   "l": [
-   ["Сегодня понедельник. Завтра вторник. Вчера воскресенье.","Bugun dushanba. Ertaga seshanba. Kecha yakshanba.","Today is Monday. Tomorrow is Tuesday. Yesterday was Sunday."],
-   ["Какой сегодня день? — Сегодня пятница. А завтра? — Завтра суббота.","Bugun qaysi kun? — Bugun juma. Ertaga-chi? — Ertaga shanba.","What day is it today? — Today is Friday. And tomorrow? — Tomorrow is Saturday."]
+   ["Вчера — воскресенье, сегодня — понедельник, завтра — вторник.","Kecha — yakshanba, bugun — dushanba, ertaga — seshanba.","Yesterday — Sunday, today — Monday, tomorrow — Tuesday."],
+   ["Какой сегодня день? — Сегодня пятница. А завтра? — Завтра суббота.","Bugun haftaning qaysi kuni? — Bugun juma. Ertaga-chi? — Ertaga shanba.","What day is it today? — Today is Friday. And tomorrow? — Tomorrow is Saturday."]
   ]
  },
  {
   "t": "Когда? В понедельник, во вторник …",
   "l": [
-   ["В понедельник я иду на лекцию. Во вторник я иду в бассейн. В среду я иду в библиотеку.","Dushanba kuni men maʼruzaga boraman. Seshanba kuni basseynga boraman. Chorshanba kuni kutubxonaga boraman.","On Monday I am going to a lecture. On Tuesday I am going to the pool. On Wednesday I am going to the library."],
-   ["В четверг я иду на тренировку. В пятницу я иду в театр. В субботу я иду в парк. В воскресенье я дома.","Payshanba kuni mashgʻulotga boraman. Juma kuni teatrga boraman. Shanba kuni parkka boraman. Yakshanba kuni uydaman.","On Thursday I am going to training. On Friday I am going to the theatre. On Saturday I am going to the park. On Sunday I am at home."]
+   ["В понедельник я хожу на лекцию. Во вторник я хожу в библиотеку. В среду я хожу в бассейн.","Dushanba kuni men maʼruzaga qatnayman. Seshanba kuni kutubxonaga qatnayman. Chorshanba kuni basseynga qatnayman.","On Monday I go to a lecture. On Tuesday I go to the library. On Wednesday I go to the pool."],
+   ["В четверг я хожу на тренировку. В пятницу я хожу в театр. В субботу я хожу в парк. В воскресенье я дома.","Payshanba kuni mashgʻulotga qatnayman. Juma kuni teatrga boraman. Shanba kuni parkka boraman. Yakshanba kuni uydaman.","On Thursday I go to training. On Friday I go to the theatre. On Saturday I go to the park. On Sunday I am at home."]
   ]
  },
  {
   "t": "Каждый понедельник, каждую среду …",
   "l": [
    ["Каждый понедельник я хожу на лекцию. Каждую среду я хожу в библиотеку. Каждое воскресенье я дома.","Har dushanba men maʼruzaga qatnayman. Har chorshanba kutubxonaga qatnayman. Har yakshanba uydaman.","Every Monday I go to a lecture. Every Wednesday I go to the library. Every Sunday I am at home."],
-   ["Каждый день я хожу в школу. Каждую неделю я хожу в бассейн.","Har kuni maktabga qatnayman. Har hafta basseynga qatnayman.","Every day I go to school. Every week I go to the pool."]
+   ["Каждый рабочий день я хожу в школу. Каждую неделю я хожу в бассейн.","Har ish kuni maktabga qatnayman. Har hafta basseynga qatnayman.","Every working day I go to school. Every week I go to the pool."]
   ]
  },
  {
@@ -86,15 +86,15 @@ LESSON.text={
  "s": [
   "Меня зовут Нодира. Я студентка. Я живу в Самарканде.",
   "Каждый понедельник я хожу на лекцию. Каждую среду я хожу в бассейн.",
-  "Во вторник я иду в библиотеку. В четверг я иду на выставку.",
-  "В пятницу я иду в театр. В субботу я иду в парк.",
+  "Во вторник я хожу в библиотеку. В четверг я хожу на выставку.",
+  "В пятницу я хожу в театр. В субботу я хожу в парк.",
   "Воскресенье — выходной. Я дома.",
   "Это моя неделя!"
  ],
  "u": [
   "Mening ismim Nodira. Men talabaman. Men Samarqandda yashayman.",
   "Har dushanba men maʼruzaga qatnayman. Har chorshanba basseynga qatnayman.",
-  "Seshanba kuni kutubxonaga boraman. Payshanba kuni koʻrgazmaga boraman.",
+  "Seshanba kuni kutubxonaga qatnayman. Payshanba kuni koʻrgazmaga boraman.",
   "Juma kuni teatrga boraman. Shanba kuni parkka boraman.",
   "Yakshanba — dam olish kuni. Men uydaman.",
   "Bu — mening haftam!"
@@ -102,22 +102,22 @@ LESSON.text={
  "e": [
   "My name is Nodira. I am a student. I live in Samarkand.",
   "Every Monday I go to a lecture. Every Wednesday I go to the pool.",
-  "On Tuesday I am going to the library. On Thursday I am going to an exhibition.",
-  "On Friday I am going to the theatre. On Saturday I am going to the park.",
+  "On Tuesday I go to the library. On Thursday I go to an exhibition.",
+  "On Friday I go to the theatre. On Saturday I go to the park.",
   "Sunday is a day off. I am at home.",
   "This is my week!"
  ]
 };
 LESSON.models=[
  {
-  "ru": "Меня зовут Алишер. Мне 12 лет. Я живу в Самарканде. Каждый день я хожу в школу. В субботу я играю в футбол. В воскресенье я дома.",
-  "uz": "Mening ismim Alisher. Men 12 yoshdaman. Men Samarqandda yashayman. Har kuni maktabga qatnayman. Shanba kuni futbol oʻynayman. Yakshanba kuni uydaman.",
-  "en": "My name is Alisher. I am 12. I live in Samarkand. Every day I go to school. On Saturday I play football. On Sunday I am at home."
+  "ru": "Меня зовут Алишер. Мне 12 лет. Я живу в Самарканде. Каждый рабочий день я хожу в школу. В субботу я играю в футбол. В воскресенье я дома.",
+  "uz": "Mening ismim Alisher. Men 12 yoshdaman. Men Samarqandda yashayman. Har ish kuni maktabga qatnayman. Shanba kuni futbol oʻynayman. Yakshanba kuni uydaman.",
+  "en": "My name is Alisher. I am 12. I live in Samarkand. Every working day I go to school. On Saturday I play football. On Sunday I am at home."
  },
  {
-  "ru": "Меня зовут Анна. Мне 15 лет. Я живу в Ташкенте. Каждый день я хожу в школу. Каждую пятницу я танцую. В воскресенье я рисую.",
-  "uz": "Mening ismim Anna. Men 15 yoshdaman. Men Toshkentda yashayman. Har kuni maktabga qatnayman. Har juma raqsga tushaman. Yakshanba kuni rasm chizaman.",
-  "en": "My name is Anna. I am 15. I live in Tashkent. Every day I go to school. Every Friday I dance. On Sunday I draw."
+  "ru": "Меня зовут Анна. Мне 15 лет. Я живу в Ташкенте. Каждый рабочий день я хожу в школу. Каждую пятницу я танцую. В воскресенье я рисую.",
+  "uz": "Mening ismim Anna. Men 15 yoshdaman. Men Toshkentda yashayman. Har ish kuni maktabga qatnayman. Har juma raqsga tushaman. Yakshanba kuni rasm chizaman.",
+  "en": "My name is Anna. I am 15. I live in Tashkent. Every working day I go to school. Every Friday I dance. On Sunday I draw."
  },
  {
   "ru": "Меня зовут Кейт. Я учительница. Я живу в Ташкенте. Каждый рабочий день я хожу на работу. Суббота — выходной. В субботу я иду в парк.",

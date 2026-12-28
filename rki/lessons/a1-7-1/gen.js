@@ -1,6 +1,6 @@
 /* Генераторы урока A1-7.1 «Сколько времени?»: тренажёр (11 режимов + «Микс — 20»), тест урока (17 вопросов) и «Формат ТРКИ» (14 вопросов).
    Фабрика получает помощники движка E (engine/README.md) и возвращает {trainer, test}. Слова — только из словаря урока и предыдущих.
-   Правило: в каждом задании ровно один верный ответ. Время: часы 1–12, минуты — только 5, 10, 15 … 55 (всегда «минут»); подлежащие и события подобраны по смыслу.
+   Правило: в каждом задании ровно один верный ответ. Время: часы 1–12, минуты в примерах — 5, 10, 15 … 55 (всегда «минут»; формы минута/минуты — в теории и упр. 28); подлежащие и события подобраны по смыслу.
    Русский текст — без знаков ударения: знак подставляется при показе (LESSON.stress); в заданиях на форму и ввод (ns:1) знаки не подставляются.
    Ступень Л1: в инструкциях рядом с родным текстом — русские команды «Выберите», «Вставьте» (знак ударения — U+0301). */
 RKI.gen(function(E){
@@ -18,10 +18,17 @@ const dig=(h,m)=>`${h}:${m<10?"0"+m:m}`;
 const EVS=["Урок","Лекция","Футбол","Экзамен","Концерт"];     // события: «начинается / заканчивается»
 const EVQ={"Урок":"урок","Лекция":"лекция","Футбол":"футбол","Экзамен":"экзамен","Концерт":"концерт"};
 const NOWQ=["Который час?","Сколько времени?"];
-const WHENQ=["Когда начинается урок?","Когда начинается лекция?","Когда начинается футбол?","Когда начинается экзамен?","Когда начинается концерт?"];
+// время событий по смыслу (12-часовые часы): урок и лекция — утром и днём, футбол и концерт — после обеда, экзамен — до обеда и днём
+const EVR={"Урок":[8,9,10,11,12,1,2,3],"Лекция":[8,9,10,11,12,1,2,3],"Футбол":[4,5,6,7],"Экзамен":[9,10,11,12,1,2],"Концерт":[5,6,7,8]};
+const SUP=[6,7,8,9,10];                                          // ужин — вечером
+const hw=n=>n===1?["час"]:[NUMW[n],frm(n)];                      // слова для порядка слов: «час» / «два часа»
+const NOWK=["который час","сколько времени"];                    // два вопроса «время сейчас» — оба значат «soat necha?»
 const PERS=[["Ахмад","завтракает","обедает","ужинает"],["Нодира","завтракает","обедает","ужинает"],["Мария","завтракает","обедает","ужинает"],["Кейт","завтракает","обедает","ужинает"],["Анна","завтракает","обедает","ужинает"],["Алишер","завтракает","обедает","ужинает"],["Я","завтракаю","обедаю","ужинаю"],["Мы","завтракаем","обедаем","ужинаем"]];
 const MEAL=["утро","день","вечер"];
 const STRS=["кото'рый","ско'лько","вре'мени","часы'","мину'та","ро'вно","ра'но","по'здно","ве'чер","но'чью","начина'ется","зака'нчивается","пора'","сейча'с","часо'в","часа'","мину'т"];
+const clash=(a,b)=>NOWK.includes(P(a))&&NOWK.includes(P(b));
+// неверные варианты перевода: не больше одного из двух синонимов «который час / сколько времени»
+const others=(w,pool,n)=>{const out=[];for(const v of pool){if(v===w||tl(v)===tl(w)||clash(v,w)||out.some(x=>tl(x)===tl(v)||clash(x,v)))continue;out.push(v);if(out.length===n)break}return out};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const whyHr=n=>n===1?Y("1 → «час».","1 → «час» (bitta soat).","1 → «час» (one hour)."):n<=4?Y(`${n} → «часа» (2, 3, 4).`,`${n} → «часа» (2, 3, 4).`,`${n} → «часа» (2, 3, 4).`):Y(`${n} → «часов» (5–12).`,`${n} → «часов» (5–12).`,`${n} → «часов» (5–12).`);
 /* ---------- фабрика заданий: одни и те же типы для тренажёра (зерно) и теста (случайно) ---------- */
@@ -30,29 +37,27 @@ function bank(sh,pk){
  const B={};
  const num=()=>pk([1,2,3,4,5,6,7,8,9,10,11,12]);
  // --- час, часа или часов (выбор)
- B.hr=(n0)=>{const n=n0||num();const ctx=pk([0,0,1,1,1]);
+ B.hr=(n0)=>{const n=n0||num();const evs=EVS.filter(e=>EVR[e].includes(n));const ctx=evs.length?pk([0,0,1,1,1]):0;
   const m=mk(FORMS.slice(),frm(n));
-  const text=ctx===0?`Сейчас ${n} … .`:`${pk(EVS)} начинается в ${n} … .`;
+  const text=ctx===0?`Сейчас ${n} … .`:`${pk(evs)} начинается в ${n} … .`;
   return {t:"choice",q:[I(CH+". Soʻzni tanlang: час, часа yoki часов.",CH+". Choose the word: час, часа or часов.",CH+". Выберите слово: час, часа или часов."),text],o:m.o,a:m.a,ns:1,why:whyHr(n)}};
  // --- цифры → слова: часы
- B.rd=(n0)=>{const n=n0||num();let k;do{k=num()}while(k===n);
-  const wf=pk(FORMS.filter(f=>f!==frm(n)));
-  const bad1=n===1?"два часов":`${NUMW[n]} ${wf}`;
+ B.rd=(n0)=>{const n=n0||num();let k,k2;do{k=num()}while(k===n);do{k2=num()}while(k2===n||k2===k);
   const right=hourT(n);
-  const m=mk([right,bad1,hourT(k)],right);
+  const m=mk([right,hourT(k),hourT(k2)],right);
   return {t:"choice",q:[I(CH+". Raqamlarni soʻz bilan tanlang.",CH+". Choose the words for the numbers.",CH+". Выберите слова."),`${n}:00`],o:m.o,a:m.a,ns:1,why:whyHr(n)}};
  // --- цифры → слова: часы и минуты
  B.mn=(n0,m0)=>{const n=n0||num();const mi=m0||pk(MINS);const mw=MINW[mi];
   const right=`${hourT(n)} ${mw} минут`;
-  const wf=pk(FORMS.filter(f=>f!==frm(n)));
-  const bad1=n===1?`${wf} ${mw} минут`:`${NUMW[n]} ${wf} ${mw} минут`;
-  const bad2=`${hourT(n)} ${mw} ${pk(["минута","минуты"])}`;
+  let k;do{k=num()}while(k===n);let mi2;do{mi2=pk(MINS)}while(mi2===mi);
+  const bad1=`${hourT(k)} ${mw} минут`;
+  const bad2=`${hourT(n)} ${MINW[mi2]} минут`;
   const m=mk([right,bad1,bad2],right);
   return {t:"choice",q:[I(CH+". Raqamlarni soʻz bilan tanlang.",CH+". Choose the words for the numbers.",CH+". Выберите слова."),dig(n,mi)],o:m.o,a:m.a,ns:1,
    why:Y(`Сначала час: «${hourT(n)}»; потом минуты: «${mw} минут» (5, 10, 15 … 55 — всегда «минут»).`,`Avval soat: «${hourT(n)}»; keyin daqiqa: «${mw} минут» (5, 10, 15 … 55 — doim «минут»).`,`First the hour: «${hourT(n)}»; then the minutes: «${mw} минут» (5, 10, 15 … 55 — always «минут»).`)}};
  // --- «Сейчас» или «В»
- B.sv=(kind0)=>{const kind=kind0!==undefined?kind0:pk([0,1]);const n=num();
-  const q=kind===0?pk(NOWQ):pk(WHENQ);const right=kind===0?"Сейчас":"В";
+ B.sv=(kind0)=>{const kind=kind0!==undefined?kind0:pk([0,1]);const ev=pk(EVS);const n=kind===0?num():pk(EVR[ev]);
+  const q=kind===0?pk(NOWQ):`Когда начинается ${EVQ[ev]}?`;const right=kind===0?"Сейчас":"В";
   const m=mk(["Сейчас","В"],right);
   return {t:"choice",q:[I(CH+". Soʻzni tanlang: «Сейчас» yoki «В».",CH+". Choose the word: «Сейчас» or «В».",CH+". Выберите слово: «Сейчас» или «В»."),`${q} — … ${n} ${frm(n)}.`],o:m.o,a:m.a,ns:0,
    why:kind===0?Y("«Который час?» — время сейчас: «Сейчас …».","«Который час?» — hozirgi vaqt: «Сейчас …».","«Который час?» — the time now: «Сейчас …».")
@@ -63,14 +68,14 @@ function bank(sh,pk){
   return {t:"choice",q:[I(CH+". Soʻzni tanlang. Завтрак — утро, обед — день, ужин — вечер.",CH+". Choose the word. Завтрак — утро, обед — день, ужин — вечер.",CH+". Выберите слово. Завтрак — утро, обед — день, ужин — вечер."),`${p[0]} ${p[i+1]}. Сейчас … .`],o:m.o,a:m.a,
    why:Y(`${cap(meal)} — ${MEAL[i]}.`,`${cap(meal)} — ${MEAL[i]}.`,`${cap(meal)} — ${MEAL[i]}.`)}};
  // --- рано или поздно
- B.rp=(d0)=>{const e=pk([2,3,4,5,6,7,8,9,10,11]);let d=d0!==undefined?d0:pk([-2,-1,1,2]);if(e+d<1||e+d>12)d=-d;const now=e+d;const ev=pk(EVS);
+ B.rp=(d0)=>{const ev=pk(EVS);const e=pk(EVR[ev]);let d=d0!==undefined?d0:pk([-2,-1,1,2]);if(e+d<1||e+d>12)d=-d;const now=e+d;
   const right=d<0?"Рано":"Поздно";const m=mk(["Рано","Поздно"],right);
   return {t:"choice",q:[I(CH+". Soʻzni tanlang: «Рано» yoki «Поздно».",CH+". Choose the word: «Рано» or «Поздно».",CH+". Выберите слово: «Рано» или «Поздно»."),`${ev} в ${e} ${frm(e)}. Сейчас ${now} ${frm(now)}. …`],o:m.o,a:m.a,
    why:d<0?Y(`Сейчас ${now}, а ${ev.toLowerCase()} в ${e}: ${now} меньше, чем ${e} — рано.`,`Hozir ${now}, ${ev.toLowerCase()} esa ${e} da: vaqt hali kelmagan — рано.`,`Now it is ${now}, but the ${ev.toLowerCase()} is at ${e}: the time has not come — рано.`)
     :Y(`Сейчас ${now}, а ${ev.toLowerCase()} в ${e}: ${now} больше, чем ${e} — поздно.`,`Hozir ${now}, ${ev.toLowerCase()} esa ${e} da: vaqt oʻtib ketgan — поздно.`,`Now it is ${now}, but the ${ev.toLowerCase()} is at ${e}: the time has passed — поздно.`)}};
  // --- начинается или заканчивается
- B.nb=(w0)=>{const s=pk([1,2,3,4,5,6,7,8,9]);const ev=pk(EVS);const w=w0!==undefined?w0:pk([0,1]);
-  const start=dig(s,0),end=dig(s+1,30);const now=w===0?start:end;
+ B.nb=(w0)=>{const ev=pk(EVS);const s=pk(EVR[ev]);const w=w0!==undefined?w0:pk([0,1]);
+  const start=dig(s,0),end=dig(s%12+1,30);const now=w===0?start:end;
   const right=w===0?"начинается":"заканчивается";const m=mk(["начинается","заканчивается"],right);
   return {t:"choice",q:[I(CH+". Soʻzni tanlang. Birinchi raqam — boshlanish, ikkinchi — tugash.",CH+". Choose the word. The first number is the start, the second is the end.",CH+". Выберите слово. Два времени: начало и конец."),`${ev}: ${start}–${end}. Сейчас ${now}. ${ev} … .`],o:m.o,a:m.a,
    why:w===0?Y(`Сейчас ${now} — это начало: «начинается».`,`Hozir ${now} — bu boshlanish: «начинается».`,`Now ${now} — this is the start: «начинается».`):Y(`Сейчас ${now} — это конец: «заканчивается».`,`Hozir ${now} — bu tugash: «заканчивается».`,`Now ${now} — this is the end: «заканчивается».`)}};
@@ -78,17 +83,17 @@ function bank(sh,pk){
  B.tx=(n0)=>{const n=n0||num();const wm=pk([0,0,1]);
   if(wm===1){const mi=pk(MINS);
    return {t:"type",q:[I(VS+". Soʻzni yozing.",VS+". Type the word.",VS+". Впишите слово."),`Сейчас ${n} ${frm(n)} ${mi} … .`],a:["минут"],ns:1,why:Y(`${mi} → «минут» (5, 10, 15 … 55).`,`${mi} → «минут» (5, 10, 15 … 55).`,`${mi} → «минут» (5, 10, 15 … 55).`)}}
-  const text=pk([0,1])?`Сейчас ${n} … .`:`${pk(EVS)} начинается в ${n} … .`;
+  const evs=EVS.filter(e=>EVR[e].includes(n));const text=(evs.length&&pk([0,1]))?`${pk(evs)} начинается в ${n} … .`:`Сейчас ${n} … .`;
   return {t:"type",q:[I(VS+". Soʻzni yozing: час, часа yoki часов.",VS+". Type the word: час, часа or часов.",VS+". Впишите слово: час, часа или часов."),text],a:[frm(n)],ns:1,why:whyHr(n)}};
  // --- порядок слов
  const ordQ=I("Soʻzlardan gap tuzing. Bosh harfli soʻzdan boshlang.","Make a sentence. Start with the word with a capital letter.","Составьте предложение. Начните со слова с большой буквы.");
- B.ord=(k0)=>{const k=k0!==undefined?k0:pk([0,1,2,3,4]);const n=pk([2,3,4,5,6,7,8,9,10,11,12]);const ev=pk(EVS);
-  const nw=NUMW[n],f=frm(n);
-  if(k===0)return {t:"order",q:ordQ,w:[ev,"начинается","в",nw,f],a:[`${ev} начинается в ${nw} ${f}`,`${ev} в ${nw} ${f} начинается`],end:".",why:Y("Порядок: событие — глагол — «в» + время (можно и «Лекция в два часа начинается»).","Tartib: voqea — feʼl — «в» + vaqt («Лекция в два часа начинается» ham boʻladi).","Order: the event — the verb — «в» + time («Лекция в два часа начинается» is also possible).")};
-  if(k===1)return {t:"order",q:ordQ,w:["Сейчас",nw,f],a:[`Сейчас ${nw} ${f}`],end:".",why:Y("Порядок: «Сейчас» — число — час.","Tartib: «Сейчас» — son — час.","Order: «Сейчас» — number — час.")};
-  if(k===2){const mi=pk(MINS);return {t:"order",q:ordQ,w:["Сейчас",nw,f,MINW[mi].split(" ")[0],...(MINW[mi].split(" ").slice(1)),"минут"],a:[`Сейчас ${nw} ${f} ${MINW[mi]} минут`],end:".",why:Y("Порядок: «Сейчас» — часы — минуты.","Tartib: «Сейчас» — soat — daqiqa.","Order: «Сейчас» — hours — minutes.")}}
+ B.ord=(k0)=>{const k=k0!==undefined?k0:pk([0,1,2,3,4]);const ev=pk(EVS);const n=k===0?pk(EVR[ev]):k===4?pk(SUP):pk([2,3,4,5,6,7,8,9,10,11,12]);
+  const W=hw(n),nw=W.join(" "),f="";
+  if(k===0)return {t:"order",q:ordQ,w:[ev,"начинается","в",...W],a:[`${ev} начинается в ${nw}`,`${ev} в ${nw} начинается`],end:".",why:Y("Порядок: событие — глагол — «в» + время (можно и «Лекция в два часа начинается»).","Tartib: voqea — feʼl — «в» + vaqt («Лекция в два часа начинается» ham boʻladi).","Order: the event — the verb — «в» + time («Лекция в два часа начинается» is also possible).")};
+  if(k===1)return {t:"order",q:ordQ,w:["Сейчас",...W],a:[`Сейчас ${nw}`],end:".",why:Y("Порядок: «Сейчас» — число — час.","Tartib: «Сейчас» — son — час.","Order: «Сейчас» — number — час.")};
+  if(k===2){const mi=pk(MINS);return {t:"order",q:ordQ,w:["Сейчас",...W,...MINW[mi].split(" "),"минут"],a:[`Сейчас ${nw} ${MINW[mi]} минут`],end:".",why:Y("Порядок: «Сейчас» — часы — минуты.","Tartib: «Сейчас» — soat — daqiqa.","Order: «Сейчас» — hours — minutes.")}}
   if(k===3)return {t:"order",q:ordQ,w:["Когда","начинается",EVQ[ev]],a:[`Когда начинается ${EVQ[ev]}`,`Когда ${EVQ[ev]} начинается`],end:"?",why:Y("Вопрос: «Когда начинается …?»","Savol: «Когда начинается …?»","A question: «Когда начинается …?»")};
-  return {t:"order",q:ordQ,w:["Вечером","мы","ужинаем","в",nw,f],a:[`Вечером мы ужинаем в ${nw} ${f}`,`Вечером в ${nw} ${f} мы ужинаем`],end:".",why:Y("Порядок: когда — кто — глагол — «в» + время (можно и «Вечером в семь часов мы ужинаем»).","Tartib: qachon — kim — feʼl — «в» + vaqt («Вечером в семь часов мы ужинаем» ham boʻladi).","Order: when — who — verb — «в» + time («Вечером в семь часов мы ужинаем» is also possible).")};};
+  return {t:"order",q:ordQ,w:["Вечером","мы","ужинаем","в",...W],a:[`Вечером мы ужинаем в ${nw}`,`Вечером в ${nw} мы ужинаем`],end:".",why:Y("Порядок: когда — кто — глагол — «в» + время (можно и «Вечером в семь часов мы ужинаем»).","Tartib: qachon — kim — feʼl — «в» + vaqt («Вечером в семь часов мы ужинаем» ham boʻladi).","Order: when — who — verb — «в» + time («Вечером в семь часов мы ужинаем» is also possible).")};};
  // --- ударение
  B.st=(x)=>{x=x||pk(STRS);const raw=x.replace("'","");const at=x.indexOf("'")-1;
   const vows=[...raw].map((c,i)=>[c,i]).filter(([c])=>/[аеиоуыэюя]/.test(c));
@@ -106,7 +111,7 @@ const sig=q=>JSON.stringify([q.q,Array.isArray(q.o)?q.o.slice().sort():q.w?q.w.s
 function buildTR(){
  const out=[];const seen=new Set();
  const addN=(g,n,fn)=>{let k=0,tries=0;while(k<n&&tries<3000){tries++;const o=fn(k);const sg=g+sig(o);if(seen.has(sg))continue;seen.add(sg);out.push(Object.assign({g},o));k++}};
- shT(WORDS).forEach(w=>{const others=shT(WORDS.filter(v=>v!==w&&tl(v)!==tl(w))).slice(0,2);out.push({g:"tr",t:"tr",w,opts:shT([w,...others]).map(v=>WORDS.indexOf(v))})});
+ shT(WORDS).forEach(w=>{const oth=others(w,shT(WORDS.slice()),2);out.push({g:"tr",t:"tr",w,opts:shT([w,...oth]).map(v=>WORDS.indexOf(v))})});
  addN("hr",14,i=>BT_.hr(shT([1,2,3,4,5,6,7,8,9,10,11,12])[0]));
  addN("rd",14,i=>BT_.rd(shT([1,2,3,4,5,6,7,8,9,10,11,12])[0]));
  addN("mn",14,i=>BT_.mn());
@@ -123,7 +128,7 @@ function buildTR(){
 const shS=a=>shuffle(a),pkS=a=>rnd(a);
 function buildTE(){
  const B=bank(shS,pkS);const T=[];
- {const w=rnd(WORDS);const others=sample(WORDS.filter(v=>v!==w&&tl(v)!==tl(w)),2);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
+ {const w=rnd(WORDS);const oth=others(w,shuffle(WORDS.slice()),2);const op=shuffle([w,...oth]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
  const add=fn=>{let o;for(let i=0;i<60;i++){o=fn();if(!T.some(x=>sig(x)===sig(o)&&x.t===o.t))break}T.push(o)};
  [()=>B.hr(),()=>B.hr(),()=>B.rd(),()=>B.rd(),()=>B.mn(),()=>B.mn(),()=>B.sv(0),()=>B.sv(1),()=>B.dn(),()=>B.rp(),()=>B.rp(),()=>B.nb(),()=>B.tx(),()=>B.tx(),()=>B.ord(),()=>B.st()].forEach(add);
  return T.slice(0,17);

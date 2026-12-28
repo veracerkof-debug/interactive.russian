@@ -13,7 +13,7 @@ LESSON.vocab.words=[
  ["ро'вно","roppa-rosa, aniq","exactly, sharp (on the hour)",0,0],
  ["ра'но","erta","early",0,1],
  ["по'здно","kech (kechikkan)","late",0,1],
- ["ве'чер","oqshom","evening",0,1],
+ ["ве'чер","kechqurun (oqshom)","evening",0,1],
  ["ночь","tun","night",0,1],
  ["но'чью","tunda","at night",0,1],
  ["начина'ется","boshlanadi","it begins, it starts",0,2],

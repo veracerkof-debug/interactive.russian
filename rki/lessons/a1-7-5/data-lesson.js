@@ -12,8 +12,8 @@ LESSON.dlg=[
    ["Алишер: ","Нодира, который час?","Nodira, soat necha?","Nodira, what time is it?"],
    ["Нодира: ","Сейчас три часа десять минут.","Hozir soat uch, oʻn daqiqa.","It is ten past three (3:10)."],
    ["Алишер: ","Тренировка в четыре часа. Я иду на тренировку.","Mashgʻulot soat toʻrtda. Men mashgʻulotga ketyapman.","Training is at four o'clock. I am going to training."],
-   ["Нодира: ","Хорошо! Идём вместе? Я иду в библиотеку.","Yaxshi! Birga ketamizmi? Men kutubxonaga ketyapman.","Good! Shall we go together? I am going to the library."],
-   ["Алишер: ","Да, идём!","Ha, ketamiz!","Yes, let's go!"]
+   ["Нодира: ","Хорошо! А я иду в библиотеку.","Yaxshi! Men esa kutubxonaga ketyapman.","Good! And I am going to the library."],
+   ["Алишер: ","Хорошо, Нодира! До свидания!","Yaxshi, Nodira! Xayr!","OK, Nodira! Goodbye!"]
   ]
  },
  {
@@ -31,9 +31,9 @@ LESSON.dlg=[
   "t": "Диалог 3. Кейт и Мария в Ташкенте",
   "l": [
    ["Кейт: ","Привет, Мария! Какое сегодня число?","Salom, Mariya! Bugun oyning nechasi?","Hi, Maria! What is the date today?"],
-   ["Мария: ","Привет, Кейт! Сегодня двадцать первое марта.","Salom, Keyt! Bugun 21-mart.","Hi, Kate! Today is the twenty-first of March."],
-   ["Кейт: ","Двадцать первое марта? Это праздник?","21-mart? Bu bayrammi?","The twenty-first of March? Is it a holiday?"],
-   ["Мария: ","Да, это Навруз. Сегодня я отдыхаю.","Ha, bu Navroʻz. Bugun men dam olyapman.","Yes, it is Navruz. Today I am resting."],
+   ["Мария: ","Привет, Кейт! Сегодня первое сентября.","Salom, Keyt! Bugun 1-sentabr.","Hi, Kate! Today is the first of September."],
+   ["Кейт: ","Первое сентября? Это праздник?","1-sentabr? Bu bayrammi?","The first of September? Is it a holiday?"],
+   ["Мария: ","Да, это День независимости. Сегодня я отдыхаю.","Ha, bu Mustaqillik kuni. Bugun men dam olyapman.","Yes, it is Independence Day. Today I am resting."],
    ["Кейт: ","Я тоже отдыхаю. Я гуляю в парке.","Men ham dam olyapman. Men parkda sayr qilyapman.","I am resting too. I am walking in the park."]
   ]
  }
@@ -76,8 +76,8 @@ LESSON.text={
  "s": [
   "Меня зовут Ахмад. Я студент. Я живу в Самарканде.",
   "Университет близко. Я хожу в университет пешком.",
-  "Утром я завтракаю в семь часов. В восемь часов я иду в университет.",
-  "Лекция в девять часов. В час я обедаю.",
+  "Утром я завтракаю в семь часов. В девять часов я иду в университет.",
+  "Лекция в десять часов. В час я обедаю.",
   "Вечером я ужинаю в семь часов. Потом я читаю.",
   "В субботу я гуляю и фотографирую город.",
   "В воскресенье я отдыхаю. Это мой день!"
@@ -85,8 +85,8 @@ LESSON.text={
  "u": [
   "Mening ismim Ahmad. Men talabaman. Men Samarqandda yashayman.",
   "Universitet yaqin. Men universitetga piyoda qatnayman.",
-  "Ertalab men soat yettida nonushta qilaman. Soat sakkizda men universitetga ketyapman.",
-  "Maʼruza soat toʻqqizda. Soat birda men tushlik qilaman.",
+  "Ertalab men soat yettida nonushta qilaman. Soat toʻqqizda men universitetga boraman.",
+  "Maʼruza soat oʻnda. Soat birda men tushlik qilaman.",
   "Kechqurun men soat yettida kechki ovqat yeyman. Keyin men oʻqiyman.",
   "Shanba kuni men sayr qilaman va shaharni suratga olaman.",
   "Yakshanba kuni men dam olaman. Bu — mening kunim!"
@@ -94,8 +94,8 @@ LESSON.text={
  "e": [
   "My name is Ahmad. I am a student. I live in Samarkand.",
   "The university is near. I walk to the university.",
-  "In the morning I have breakfast at seven o'clock. At eight o'clock I go to the university.",
-  "The lecture is at nine o'clock. At one o'clock I have lunch.",
+  "In the morning I have breakfast at seven o'clock. At nine o'clock I go to the university.",
+  "The lecture is at ten o'clock. At one o'clock I have lunch.",
   "In the evening I have dinner at seven o'clock. Then I read.",
   "On Saturday I walk and photograph the city.",
   "On Sunday I rest. This is my day!"
@@ -104,17 +104,17 @@ LESSON.text={
 LESSON.models=[
  {
   "ru": "Меня зовут Нодира. Я студентка. Я живу в Самарканде. Утром я завтракаю в восемь часов. В девять часов я еду в университет на автобусе. Вечером я читаю дома. В воскресенье я рисую.",
-  "uz": "Mening ismim Nodira. Men talabaman. Men Samarqandda yashayman. Ertalab men soat sakkizda nonushta qilaman. Soat toʻqqizda men universitetga avtobusda ketyapman. Kechqurun men uyda oʻqiyman. Yakshanba kuni men rasm chizaman.",
+  "uz": "Mening ismim Nodira. Men talabaman. Men Samarqandda yashayman. Ertalab men soat sakkizda nonushta qilaman. Soat toʻqqizda men universitetga avtobusda boraman. Kechqurun men uyda oʻqiyman. Yakshanba kuni men rasm chizaman.",
   "en": "My name is Nodira. I am a student. I live in Samarkand. In the morning I have breakfast at eight o'clock. At nine o'clock I go to the university by bus. In the evening I read at home. On Sunday I draw."
  },
  {
   "ru": "Меня зовут Кейт. Я учительница. Я живу в Ташкенте. В восемь часов я еду на работу на метро. Урок в девять часов. Вечером я гуляю в парке. В субботу я фотографирую город.",
-  "uz": "Mening ismim Keyt. Men oʻqituvchiman. Men Toshkentda yashayman. Soat sakkizda men ishga metroda ketyapman. Dars soat toʻqqizda. Kechqurun men parkda sayr qilaman. Shanba kuni men shaharni suratga olaman.",
+  "uz": "Mening ismim Keyt. Men oʻqituvchiman. Men Toshkentda yashayman. Soat sakkizda men ishga metroda boraman. Dars soat toʻqqizda. Kechqurun men parkda sayr qilaman. Shanba kuni men shaharni suratga olaman.",
   "en": "My name is Kate. I am a teacher. I live in Tashkent. At eight o'clock I go to work by metro. The lesson is at nine o'clock. In the evening I walk in the park. On Saturday I photograph the city."
  },
  {
   "ru": "Меня зовут Анна. Мне 15 лет. Я живу в Ташкенте. В восемь часов я иду в школу. Школа близко. В пять часов я рисую. В пятницу и в субботу я танцую.",
-  "uz": "Mening ismim Anna. Men 15 yoshdaman. Men Toshkentda yashayman. Soat sakkizda men maktabga ketyapman. Maktab yaqin. Soat beshda men rasm chizaman. Juma va shanba kuni men raqsga tushaman.",
+  "uz": "Mening ismim Anna. Men 15 yoshdaman. Men Toshkentda yashayman. Soat sakkizda men maktabga boraman. Maktab yaqin. Soat beshda men rasm chizaman. Juma va shanba kuni men raqsga tushaman.",
   "en": "My name is Anna. I am 15. I live in Tashkent. At eight o'clock I go to school. The school is near. At five o'clock I draw. On Friday and on Saturday I dance."
  }
 ];

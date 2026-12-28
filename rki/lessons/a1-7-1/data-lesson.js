@@ -1,8 +1,8 @@
 // Данные урока A1-7.1 «Сколько времени?»: диалоги, ситуации, текст «День Нодиры», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения: знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
-// Граница знаний: слова A1-0 … A1-6.5 и слова этого урока. Родительный падеж (часа, минут, времени) НЕ объясняется: «час / часа / часов» — готовая счётная формула, как «рубль / рубля / рублей» (A1-5.6); минуты — только числа 5, 10, 15 … 55 (всегда «минут»).
+// Граница знаний: слова A1-0 … A1-6.5 и слова этого урока. Родительный падеж (часа, минут, времени) НЕ объясняется: «час / часа / часов» — готовая счётная формула, как «рубль / рубля / рублей» (A1-5.6); минуты — «минута / минуты / минут» по тому же правилу (1; 2–4; 5 и больше); в примерах — числа 5, 10, 15 … 55 (всегда «минут»).
 // Герои (канон docs/rki-geroi): Нодира 21 (Самарканд, студентка), Ахмад 22 (таджик, Самарканд, студент, живёт рядом с университетом), Кейт 24 (Ташкент, учительница английского), Мария 23 (Ташкент, студентка-экономист), Анна 15 (Ташкент, школьница).
-// Колорит (только подтверждённое): «Marhamat!» и чай гостю (uzbek.md, ДА 1); утренний плов в день праздника (uzbek.md §7 [А], tajik.md ДА 8) — в тексте «День Нодиры».
+// Колорит (только подтверждённое): «Marhamat!» и чай гостю (uzbek.md, ДА 1); праздник в тексте «День Нодиры» — без обрядов (завтрак в шесть часов).
 LESSON.dlg=[
  {
   "t": "Диалог 1. Нодира и Ахмад в Самарканде",
@@ -19,7 +19,7 @@ LESSON.dlg=[
   "l": [
    ["— ","Извините, пожалуйста, который час?","Kechirasiz, iltimos, soat necha?","Excuse me, please, what time is it?"],
    ["— ","Сейчас три часа десять минут.","Hozir soat uch, oʻn daqiqa.","It is three ten now."],
-   ["— ","Спасибо! Урок начинается в три часа пятнадцать минут. Пора идти!","Rahmat! Dars soat uchdan oʻn besh daqiqada boshlanadi. Ketish vaqti boʻldi!","Thank you! The lesson starts at three fifteen. It is time to go!"],
+   ["— ","Спасибо! Урок начинается в три часа пятнадцать минут. Пора идти!","Rahmat! Dars soat uch, oʻn besh daqiqada boshlanadi. Ketish vaqti boʻldi!","Thank you! The lesson starts at three fifteen. It is time to go!"],
    ["— ","Пожалуйста!","Arzimaydi!","You are welcome!"]
   ]
  },
@@ -54,13 +54,13 @@ LESSON.sit=[
   "t": "Когда? В …",
   "l": [
    ["Когда начинается урок? — В девять часов. Когда обед? — В час.","Dars qachon boshlanadi? — Soat toʻqqizda. Tushlik qachon? — Soat birda.","When does the lesson start? — At nine o'clock. When is lunch? — At one o'clock."],
-   ["Лекция начинается в два часа. Футбол заканчивается в шесть часов.","Maʼruza soat ikkida boshlanadi. Futbol soat oltida tugaydi.","The lecture starts at two o'clock. The football ends at six o'clock."]
+   ["Лекция начинается в два часа. Урок заканчивается в шесть часов.","Maʼruza soat ikkida boshlanadi. Dars soat oltida tugaydi.","The lecture starts at two o'clock. The lesson ends at six o'clock."]
   ]
  },
  {
   "t": "Утро, вечер, ночь",
   "l": [
-   ["Утром мы завтракаем. Днём мы обедаем. Вечером мы ужинаем.","Ertalab biz nonushta qilamiz. Kunduzi biz tushlik qilamiz. Kechqurun biz kechki ovqat qilamiz.","In the morning we have breakfast. In the daytime we have lunch. In the evening we have dinner."],
+   ["Утром мы завтракаем. Днём мы обедаем. Вечером мы ужинаем.","Ertalab biz nonushta qilamiz. Kunduzi biz tushlik qilamiz. Kechqurun biz kechki ovqat yeymiz.","In the morning we have breakfast. In the afternoon we have lunch. In the evening we have dinner."],
    ["Урок в девять часов. Сейчас восемь часов. Рано! Сейчас десять часов. Поздно! Пора идти!","Dars soat toʻqqizda. Hozir soat sakkiz. Erta! Hozir soat oʻn. Kech! Ketish vaqti boʻldi!","The lesson is at nine o'clock. It is eight o'clock now. Early! It is ten o'clock now. Late! It is time to go!"]
   ]
  }
@@ -72,24 +72,24 @@ LESSON.text={
   "Каждый день я завтракаю в семь часов.",
   "Лекция начинается в девять часов. Я езжу в университет на автобусе.",
   "Днём, в час, я обедаю. Вечером, в семь часов, мы ужинаем.",
-  "Сегодня праздник! Плов — утром, в шесть часов. Это рано!",
-  "Ночью поздно. Пора спать!"
+  "Сегодня праздник! Мы завтракаем в шесть часов. Это рано!",
+  "Сейчас ночь. Поздно. Пора спать!"
  ],
  "u": [
   "Mening ismim Nodira. Men talabaman. Men Samarqandda yashayman.",
   "Har kuni men soat yettida nonushta qilaman.",
   "Maʼruza soat toʻqqizda boshlanadi. Men universitetga avtobusda qatnayman.",
-  "Kunduzi, soat birda, men tushlik qilaman. Kechqurun, soat yettida, biz kechki ovqat qilamiz.",
-  "Bugun bayram! Palov — ertalab, soat oltida. Bu erta!",
-  "Tunda kech. Uxlash vaqti boʻldi!"
+  "Kunduzi, soat birda, men tushlik qilaman. Kechqurun, soat yettida, biz kechki ovqat yeymiz.",
+  "Bugun bayram! Biz soat oltida nonushta qilamiz. Bu erta!",
+  "Hozir tun. Kech boʻldi. Uxlash vaqti!"
  ],
  "e": [
   "My name is Nodira. I am a student. I live in Samarkand.",
   "Every day I have breakfast at seven o'clock.",
   "The lecture starts at nine o'clock. I go to the university by bus.",
   "In the daytime, at one o'clock, I have lunch. In the evening, at seven o'clock, we have dinner.",
-  "Today is a holiday! The plov is in the morning, at six o'clock. That is early!",
-  "At night it is late. It is time to sleep!"
+  "Today is a holiday! We have breakfast at six o'clock. That is early!",
+  "It is night now. It is late. Time to sleep!"
  ]
 };
 LESSON.models=[
@@ -99,9 +99,9 @@ LESSON.models=[
   "en": "My name is Kate. I am a teacher. I live in Tashkent. The lesson starts at nine o'clock. Every day I go to work by metro. It is eight o'clock now. It is time!"
  },
  {
-  "ru": "Меня зовут Анна. Мне 15 лет. Я живу в Ташкенте. Урок в школе начинается в восемь часов. Вечером, в пять часов, я люблю танцевать.",
-  "uz": "Mening ismim Anna. Men 15 yoshdaman. Men Toshkentda yashayman. Maktabda dars soat sakkizda boshlanadi. Kechqurun, soat beshda, men raqsga tushishni yaxshi koʻraman.",
-  "en": "My name is Anna. I am 15. I live in Tashkent. The lesson at school starts at eight o'clock. In the evening, at five o'clock, I like to dance."
+  "ru": "Меня зовут Анна. Мне 15 лет. Я живу в Ташкенте. Урок в школе начинается в восемь часов. Вечером, в шесть часов, я люблю танцевать.",
+  "uz": "Mening ismim Anna. Men 15 yoshdaman. Men Toshkentda yashayman. Maktabda dars soat sakkizda boshlanadi. Kechqurun, soat oltida, men raqsga tushishni yaxshi koʻraman.",
+  "en": "My name is Anna. I am 15. I live in Tashkent. The lesson at school starts at eight o'clock. In the evening, at six o'clock, I like to dance."
  },
  {
   "ru": "Меня зовут Ахмад. Я студент. Я живу в Самарканде. Университет рядом. Лекция начинается в девять часов. Вечером, в шесть часов, я люблю гулять и фотографировать.",

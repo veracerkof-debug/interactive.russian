@@ -2,7 +2,7 @@
 // Русский текст — без знаков ударения: знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
 // Граница знаний: слова A1-0 … A1-6.5 и слова этого урока. Родительный падеж как теория НЕ вводится: «пятое мая» и «пятого мая» — готовые модели, одна строка «так говорят».
 // Герои (канон docs/rki-geroi): Кейт 24 (Ташкент, учительница), Мария 23 (Ташкент, студентка-экономист), Нодира 21 (Самарканд, студентка), Алишер 12 (Самарканд, брат Нодиры), Ахмад 22 (Самарканд, студент, любит путешествовать), Ержан 30 (Ташкент, друг Ахмада), Анна 15 (Ташкент, школьница).
-// Колорит — только подтверждённое (docs/rki-geroi/uzbekistan-obshchee.md, §5): 1 января — Новый год, 21 марта — Навруз, 1 сентября — День независимости (и начало учебного года), 1 октября — День учи'теля. Дней рождения героям не приписано.
+// Колорит — только подтверждённое (docs/rki-geroi/uzbekistan-obshchee.md, §5): 1 января — Новый год, 21 марта — Навруз, 1 сентября — День независимости (и начало учебного года), 1 октября — День учи'теля и наста'вников. Дней рождения героям не приписано.
 LESSON.dlg=[
  {
   "t": "Диалог 1. Кейт и Мария в Ташкенте",
@@ -11,8 +11,8 @@ LESSON.dlg=[
    ["Мария: ","Привет, Кейт! Сегодня двадцатое марта.","Salom, Keyt! Bugun 20-mart.","Hi, Kate! Today is the twentieth of March."],
    ["Кейт: ","А завтра?","Ertaga-chi?","And tomorrow?"],
    ["Мария: ","Завтра двадцать первое марта. Это Навруз!","Ertaga 21-mart. Bu Navroʻz!","Tomorrow is the twenty-first of March. It is Navruz!"],
-   ["Кейт: ","Навруз? Когда Навруз?","Navroʻz? Navroʻz qachon?","Navruz? When is Navruz?"],
-   ["Мария: ","Двадцать первого марта. Это праздник.","21-martda. Bu bayram.","On the twenty-first of March. It is a holiday."],
+   ["Кейт: ","Навруз — это праздник?","Navroʻz — bu bayrammi?","Is Navruz a holiday?"],
+   ["Мария: ","Да! Это праздник!","Ha! Bu bayram!","Yes! It is a holiday!"],
    ["Кейт: ","Хорошо! Поздравляю!","Yaxshi! Tabriklayman!","Good! Congratulations!"],
    ["Мария: ","Спасибо!","Rahmat!","Thank you!"]
   ]
@@ -32,8 +32,8 @@ LESSON.dlg=[
   "t": "Диалог 3. Ахмад и Ержан по телефону",
   "l": [
    ["Ахмад: ","Алло! Ержан, привет! Это Ахмад.","Allo! Yerjan, salom! Bu Ahmad.","Hello! Yerzhan, hi! It is Ahmad."],
-   ["Ержан: ","Привет, Ахмад! Когда ты едешь в Ташкент?","Salom, Ahmad! Toshkentga qachon ketyapsan?","Hi, Ahmad! When are you going to Tashkent?"],
-   ["Ахмад: ","Пятнадцатого апреля. Я еду на поезде.","15-aprelda. Men poyezdda ketyapman.","On the fifteenth of April. I am going by train."],
+   ["Ержан: ","Привет, Ахмад! Когда ты едешь в Ташкент?","Salom, Ahmad! Toshkentga qachon borasan?","Hi, Ahmad! When are you going to Tashkent?"],
+   ["Ахмад: ","Пятнадцатого апреля. Я еду на поезде.","15-aprelda. Men poyezdda boraman.","On the fifteenth of April. I am going by train."],
    ["Ержан: ","Какое сегодня число?","Bugun oyning nechanchi kuni?","What is the date today?"],
    ["Ахмад: ","Сегодня десятое апреля.","Bugun 10-aprel.","Today is the tenth of April."],
    ["Ержан: ","Хорошо! Я жду тебя на вокзале.","Yaxshi! Men seni vokzalda kutaman.","Good! I will wait for you at the station."]
@@ -52,14 +52,14 @@ LESSON.sit=[
   "t": "Когда?",
   "l": [
    ["Когда твой день рождения? Пятого мая. Первого января. Тридцатого августа.","Tugʻilgan kuning qachon? 5-mayda. 1-yanvarda. 30-avgustda.","When is your birthday? On the fifth of May. On the first of January. On the thirtieth of August."],
-   ["Первого сентября я иду в школу. Двадцатого апреля я еду в Самарканд.","1-sentabrda men maktabga ketyapman. 20-aprelda men Samarqandga ketyapman.","On the first of September I am going to school. On the twentieth of April I am going to Samarkand."]
+   ["Первого сентября я иду в школу. Двадцатого апреля я еду в Самарканд.","1-sentabrda men maktabga boraman. 20-aprelda men Samarqandga boraman.","On the first of September I am going to school. On the twentieth of April I am going to Samarkand."]
   ]
  },
  {
   "t": "Праздники",
   "l": [
    ["Первое января — Новый год. Двадцать первое марта — Навруз.","1-yanvar — Yangi yil. 21-mart — Navroʻz.","The first of January is New Year. The twenty-first of March is Navruz."],
-   ["Первое сентября — День независимости. Первое октября — День учи'теля.","1-sentabr — Mustaqillik kuni. 1-oktabr — Ustoz va murabbiylar kuni.","The first of September is Independence Day. The first of October is Teachers' Day."]
+   ["Первое сентября — День независимости. Первое октября — День учи'теля и наста'вников.","1-sentabr — Mustaqillik kuni. 1-oktabr — Ustoz va murabbiylar kuni.","The first of September is Independence Day. The first of October is Teachers' and Mentors' Day."]
   ]
  },
  {
@@ -74,7 +74,7 @@ LESSON.text={
  "t": "Читаем: «Анна и первое сентября»",
  "s": [
   "Меня зовут Анна. Мне 15 лет. Я живу в Ташкенте.",
-  "Каждый день я хожу в школу пешком.",
+  "Я хожу в школу пешком.",
   "Сегодня тридцать первое августа. Завтра первое сентября.",
   "Первое сентября — День независимости. Это праздник.",
   "Первого сентября я иду в школу.",
@@ -82,15 +82,15 @@ LESSON.text={
  ],
  "u": [
   "Mening ismim Anna. Men 15 yoshdaman. Men Toshkentda yashayman.",
-  "Men har kuni maktabga piyoda qatnayman.",
+  "Men maktabga piyoda qatnayman.",
   "Bugun 31-avgust. Ertaga 1-sentabr.",
   "1-sentabr — Mustaqillik kuni. Bu bayram.",
-  "1-sentabrda men maktabga ketyapman.",
+  "1-sentabrda men maktabga boraman.",
   "Bu yaxshi!"
  ],
  "e": [
   "My name is Anna. I am 15. I live in Tashkent.",
-  "Every day I walk to school.",
+  "I walk to school.",
   "Today is the thirty-first of August. Tomorrow is the first of September.",
   "The first of September is Independence Day. It is a holiday.",
   "On the first of September I am going to school.",
@@ -115,7 +115,7 @@ LESSON.models=[
  },
  {
   "ru": "Меня зовут Ахмад. Я студент. Я живу в Самарканде. Сегодня десятое апреля. Пятнадцатого апреля я еду в Ташкент на поезде.",
-  "uz": "Mening ismim Ahmad. Men talabaman. Men Samarqandda yashayman. Bugun 10-aprel. 15-aprelda men Toshkentga poyezdda ketyapman.",
+  "uz": "Mening ismim Ahmad. Men talabaman. Men Samarqandda yashayman. Bugun 10-aprel. 15-aprelda men Toshkentga poyezdda boraman.",
   "en": "My name is Ahmad. I am a student. I live in Samarkand. Today is the tenth of April. On the fifteenth of April I am going to Tashkent by train."
  }
 ];

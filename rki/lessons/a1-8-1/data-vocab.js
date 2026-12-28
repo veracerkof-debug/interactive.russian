@@ -9,7 +9,7 @@ LESSON.vocab.words=[
  ["был / была' / бы'ло / бы'ли","edi, boʻldi (erkak — был; ayol — была; buyum — было; koʻplik — были)","was / were (he — был; she — была; it — было; they — были)",0,0],
  ["не был / не была' / не бы'ли","boʻlmadi (men parkda boʻlmadim)","was not / were not (я не был в парке — I was not in the park)",0,0],
  ["ра'ньше","ilgari, avval","earlier, before",0,1],
- ["позавчера'","ikki kun oldin (kechadan bir kun oldin)","the day before yesterday",0,1],
+ ["позавчера'","kechadan oldingi kun (ikki kun oldin)","the day before yesterday",0,1],
  ["выходны'е","dam olish kunlari (shanba va yakshanba)","days off, the weekend",0,1],
  ["в гостя'х","mehmonda","visiting (at someone's home)",0,2],
  ["пое'здка","safar","a trip",0,2],
@@ -18,7 +18,7 @@ LESSON.vocab.words=[
  ["жа'рко","issiq (havo issiq)","hot (it is hot)",0,3],
  ["хо'лодно","sovuq (havo sovuq)","cold (it is cold)",0,3],
  ["интере'сно","qiziq","interesting (it is interesting)",0,3],
- ["ве'село","quvnoq, xursandchilik","fun, cheerful (it is fun)",0,3]
+ ["ве'село","quvnoq","fun, cheerful (it is fun)",0,3]
 ];
 // основные слова (показываются первыми)
 LESSON.vocab.core=["был / была' / бы'ло / бы'ли","не был / не была' / не бы'ли","ра'ньше","выходны'е","в гостя'х"];

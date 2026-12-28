@@ -1,6 +1,6 @@
 // Данные урока A1-8.4 (итог модуля A1-8 «Было»): диалоги, ситуации, текст «Мои выходные», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения: знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
-// Граница знаний: слова A1-0 … A1-7.5 и слова этого урока. Прошедшее время вводится ЗДЕСЬ минимальными готовыми моделями (был, была, было, были; -ть → -л, -ла, -ло, -ли); будущее время, родительный, дательный и творительный падежи как теория НЕ вводятся; «не был» — готовая модель.
+// Граница знаний: слова A1-0 … A1-7.5 и слова этого урока; прошедшее время введено в 8.1–8.3 (был, была, было, были; -ть → -л, -ла, -ло, -ли), здесь повторяется; будущее время, родительный, дательный и творительный падежи как теория НЕ вводятся; «не был» — готовая модель.
 // Герои (канон docs/rki-geroi): Нодира 21 (Самарканд, студентка, рисует и читает), Алишер 12 (Самарканд, школьник, футбол), Ахмад 22 (Самарканд, студент, путешествия и фотография), Кейт 24 (Ташкент, учительница английского; путешествия, фотография), Мария 23 (Ташкент, студентка-экономист), Анна 15 (Ташкент, школьница; рисует, танцует), бабушка Хадича и дедушка Абдулла (Самарканд).
 // Колорит: чай гостю, «Marhamat!» — «Rahmat!» (docs/rki-geroi/narody/uzbek.md, разд. 12 «ДА»); визит к бабушке и дедушке (разд. 6, многопоколенная семья). Названий улиц, станций, достопримечательностей нет.
 LESSON.dlg=[
@@ -76,15 +76,15 @@ LESSON.text={
   "В субботу утром я был на стадионе. Я играл в футбол.",
   "Днём я был дома. Я смотрел фильм. Потом я фотографировал.",
   "В воскресенье мы были в гостях. Там были бабушка Хадича и дедушка Абдулла.",
-  "Бабушка: «Пожалуйста, чай!» Мы: «Спасибо!»",
+  "Бабушка: «Вот чай. Пожалуйста!» Мы: «Спасибо!»",
   "Вечером мы были дома. Это был хороший день!"
  ],
  "u": [
   "Mening ismim Alisher. Men 12 yoshdaman. Men Samarqandda yashayman.",
   "Shanba kuni ertalab men stadionda edim. Men futbol oʻynadim.",
   "Kunduzi uyda edim. Men film koʻrdim. Keyin suratga oldim.",
-  "Yakshanba kuni biz mehmonda edik. Oʻsha yerda buvi Xadicha va buva Abdulla bor edi.",
-  "Buvi: «Marhamat, choy!» Biz: «Rahmat!»",
+  "Yakshanba kuni biz mehmonda edik. Oʻsha yerda buvi Xadicha va bobo Abdulla bor edi.",
+  "Buvi: «Mana choy. Marhamat!» Biz: «Rahmat!»",
   "Kechqurun uyda edik. Bu yaxshi kun edi!"
  ],
  "e": [
@@ -92,7 +92,7 @@ LESSON.text={
   "On Saturday morning I was at the stadium. I played football.",
   "In the daytime I was at home. I watched a film. Then I took photos.",
   "On Sunday we were visiting. Grandmother Khadicha and grandfather Abdulla were there.",
-  "Grandmother: «Please, tea!» We: «Thank you!»",
+  "Grandmother: «Here is tea. Please!» We: «Thank you!»",
   "In the evening we were at home. It was a good day!"
  ]
 };

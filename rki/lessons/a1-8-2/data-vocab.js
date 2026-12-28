@@ -9,7 +9,7 @@ LESSON.vocab.sits=["Дома","Работа и отдых","Парк, фото �
 LESSON.vocab.words=[
  ["чита'л / чита'ла","oʻqidi (oʻtgan zamon)","read (past tense)",0,0],
  ["писа'л / писа'ла","yozdi","wrote",0,0],
- ["смотре'л / смотре'ла","qaradi (film, televizor)","watched, looked",0,0],
+ ["смотре'л / смотре'ла","koʻrdi, qaradi (film koʻrdi)","watched, looked",0,0],
  ["слу'шал / слу'шала","tingladi","listened",0,0],
  ["рисова'л / рисова'ла","rasm chizdi","drew",0,0],
  ["игра'л / игра'ла","oʻynadi","played",0,1],

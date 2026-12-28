@@ -45,7 +45,7 @@ LESSON.text={
   "Я гулял и фотографировал город.",
   "Вечером я слушал музыку и писал письмо.",
   "В воскресенье я ездил в Ташкент на поезде.",
-  "Там Ержан и я играли в футбол.",
+  "Там я и Ержан играли в футбол.",
   "Мы очень хорошо отдыхали!"
  ],
  "u": [
@@ -54,7 +54,7 @@ LESSON.text={
   "Men sayr qildim va shaharni suratga oldim.",
   "Kechqurun men musiqa tingladim va xat yozdim.",
   "Yakshanba kuni men Toshkentga poyezdda bordim.",
-  "U yerda Yerjan bilan men futbol oʻynadik.",
+  "U yerda men va Yerjan futbol oʻynadik.",
   "Biz juda yaxshi dam oldik!"
  ],
  "e": [

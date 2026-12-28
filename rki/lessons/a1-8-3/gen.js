@@ -23,36 +23,37 @@ const form=(h,v)=>v[h[1]==="m"?0:h[1]==="f"?1:2];
 const wasF=h=>WAS[0][h[1]==="m"?0:h[1]==="f"?1:2];
 // день: [им. п., после «в», был/была/было, номер 1–7]
 const DAYS=[["понедельник","в понедельник","был",1],["вторник","во вторник","был",2],["среда","в среду","была",3],["четверг","в четверг","был",4],["пятница","в пятницу","была",5],["суббота","в субботу","была",6],["воскресенье","в воскресенье","было",7]];
-const EVS=[["лекция","была"],["экзамен","был"],["тренировка","была"],["встреча","была"],["урок","был"],["концерт","был"],["выставка","была"],["занятие","было"]];
 const NUMW={1:"один",2:"два",3:"три",4:"четыре",5:"пять",6:"шесть",7:"семь",8:"восемь",9:"девять",10:"десять"};
 const hf=n=>n===1?"час":n<=4?"часа":"часов";
 const yf=n=>{const a=n%10,b=n%100;return (a===1&&b!==11)?"год":(a>=2&&a<=4&&(b<10||b>=20))?"года":"лет"};
 const rf=n=>{const a=n%10,b=n%100;return (a>=2&&a<=4&&(b<10||b>=20))?"раза":"раз"};
-const RZ=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,20,21,22,23,24];
-const YRS=[5,6,7,8,9,10,11,12,13,14,15,20,21,22,23,25,30];
+const RZ=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,20];
+const YRS=[5,6,7,8,9,10,11,12,13,14,15,20];
 const STRS=["давно'","неда'вно","ра'ньше","наза'д","уже'","была'","бы'ли","бы'ло","чита'л","ходи'ла","рисова'л","гуля'ла","рабо'тал","отдыха'л","обе'дал","ра'за","вчера'"];
-const whyR=n=>Y(`${n} → ${rf(n)} (1 → раз; 2–4 → раза; 5–20 → раз; 21 → раз; 22–24 → раза).`,`${n} → ${rf(n)} (1 → раз; 2–4 → раза; 5–20 → раз; 21 → раз; 22–24 → раза).`,`${n} → ${rf(n)} (1 → раз; 2–4 → раза; 5–20 → раз; 21 → раз; 22–24 → раза).`);
-const whyForm=(h,v)=>Y(`${h[0]} — ${h[1]==="m"?"он":h[1]==="f"?"она":"они"}: ${v[3]} → ${form(h,v)} (-ть → -л / -ла / -ли).`,`${h[0]} — ${h[1]==="m"?"он (erkak)":h[1]==="f"?"она (ayol)":"они (ular)"}: ${v[3]} → ${form(h,v)} (-ть → -л / -ла / -ли).`,`${h[0]} — ${h[1]==="m"?"он (a man or boy)":h[1]==="f"?"она (a woman or girl)":"они (several people)"}: ${v[3]} → ${form(h,v)} (-ть → -л / -ла / -ли).`);
+const whyR=n=>Y(`${n} → ${rf(n)} (1 → раз; 2–4 → раза; 5–20 → раз).`,`${n} → ${rf(n)} (1 → раз; 2–4 → раза; 5–20 → раз).`,`${n} → ${rf(n)} (1 → раз; 2–4 → раза; 5–20 → раз).`);
+const whyForm=(h,v)=>Y(`${h[0]} — ${h[1]==="m"?"он":h[1]==="f"?"она":"они"}: ${v[3]} → ${form(h,v)} (-ть → -л / -ла / -ло / -ли).`,`${h[0]} — ${h[1]==="m"?"он (erkak)":h[1]==="f"?"она (ayol)":"они (ular)"}: ${v[3]} → ${form(h,v)} (-ть → -л / -ла / -ло / -ли).`,`${h[0]} — ${h[1]==="m"?"он (a man or boy)":h[1]==="f"?"она (a woman or girl)":"они (several people)"}: ${v[3]} → ${form(h,v)} (-ть → -л / -ла / -ло / -ли).`);
 /* ---------- фабрика заданий: одни и те же типы для тренажёра (зерно) и теста (случайно) ---------- */
 function bank(sh,pk){
  const mk=(o,r)=>{const s=sh(o);return {o:s,a:s.indexOf(r)}};
  const B={};
  const insF=ins2("Вы'берите пра'вильную фо'рму.","Toʻgʻri shaklni tanlang.","Choose the correct form.");
  const insW=ins2("Вы'берите сло'во.","Soʻzni tanlang.","Choose the word.");
+ const insUE=ins2("Вы'берите: уже' и'ли ещё не. Расписа'ние: кто — глаго'л — день.","Tanlang: «уже'» yoki «ещё не». Jadval: kim — nima qilish — qaysi kun.","Choose: «уже'» or «ещё не». The schedule: who — what to do — which day.");
  const insV=ins2("Напиши'те сло'во в ну'жной фо'рме.","Soʻzni kerakli shaklda yozing.","Write the word in the right form.");
  const pick=(arr,i)=>i===undefined?pk(arr):arr[i%arr.length];
  const heroV=(i)=>{let h,v,k=0;do{h=i===undefined||k>0?pk(HER):HER[i%HER.length];v=i===undefined||k>0?pk(VB):VB[(i*3+Math.floor(i/HER.length))%VB.length];k++}while(!okV(v,h)&&k<80);return [h,v]};
  // --- давно / недавно
  B.nd=(i)=>{const k=i===undefined?pk(["v","h","y","y"]):["v","h","y","y","h","y","h","y","y","h"][i%10];let when,ans,why;
   if(k==="v"){when="Вчера";ans="недавно";why=Y("Вчера — это недавно.","Вчера — bu yaqinda.","Yesterday is recent.")}
-  else if(k==="h"){const n=i===undefined?pk([1,2,3,4,5,6,7,8,9,10,11,12]):[1,2,3,4,5,6,8,9,10,12][(i*3+1)%10];when=`${n} ${hf(n)} назад`;ans="недавно";why=Y(`${when} — это недавно (часы).`,`${when} — bu yaqinda (soatlar).`,`${when} — recently (hours).`)}
+  else if(k==="h"){const n=i===undefined?pk([1,2,3,4,5,6,7,8,9,10]):[1,2,3,4,5,6,8,9,10,7][(i*3+1)%10];when=`${n} ${hf(n)} назад`;ans="недавно";why=Y(`${when} — это недавно (часы).`,`${when} — bu yaqinda (soatlar).`,`${when} — recently (hours).`)}
   else{const n=i===undefined?pk(YRS):YRS[(i*5+2)%YRS.length];when=`${n} ${yf(n)} назад`;ans="давно";why=Y(`${when} — это давно (годы).`,`${when} — bu ancha oldin (yillar).`,`${when} — a long time ago (years).`)}
   const m=mk(["давно","недавно"],ans);
   return {t:"choice",q:[insW,`${when} — это … .`],o:m.o,a:m.a,ns:1,why}};
- // --- уже / ещё не (дни недели: событие раньше или позже сегодняшнего дня)
- B.ue=(i)=>{let t,e,k=0;do{t=i===undefined||k>0?pk(DAYS):DAYS[i%7];e=i===undefined||k>0?pk(DAYS):DAYS[(i*3+2+Math.floor(i/7))%7];k++}while((e[3]===t[3]||Math.abs(e[3]-t[3])>2)&&k<200);
-  const ev=i===undefined?pk(EVS):EVS[(i*3+1)%EVS.length];const early=e[3]<t[3];const m=mk(["уже","ещё не"],early?"уже":"ещё не");
-  return {t:"choice",q:[insW,`Сегодня ${t[0]}. ${cap(ev[0])} ${e[1]}. ${cap(ev[0])} … ${ev[1]}.`],o:m.o,a:m.a,ns:1,
+ // --- уже / ещё не: расписание (день дела раньше или позже сегодняшнего дня), подлежащее — человек, глагол — действие
+ B.ue=(i)=>{let t,e,h,v,k=0;do{t=i===undefined||k>0?pk(DAYS):DAYS[i%7];e=i===undefined||k>0?pk(DAYS):DAYS[(i*3+2+Math.floor(i/7))%7];
+   const hv=heroV(k>0||i===undefined?undefined:i+k);h=hv[0];v=hv[1];k++}while((e[3]===t[3]||Math.abs(e[3]-t[3])>3||h[2]==="x")&&k<300);
+  const cm=v[3]==="работать"?"":" "+v[4];const early=e[3]<t[3];const m=mk(["уже","ещё не"],early?"уже":"ещё не");
+  return {t:"choice",q:[insUE,`Сегодня ${t[0]}. ${h[0]}: ${v[3]}${cm} — ${e[0]}. ${h[0]} … ${form(h,v)}${cm}.`],o:m.o,a:m.a,ns:1,
    why:early?Y(`${e[0]} — раньше, чем ${t[0]}: уже.`,`${e[0]} — ${t[0]} dan oldin: «уже».`,`${e[0]} is before ${t[0]}: «уже».`):Y(`${e[0]} — позже, чем ${t[0]}: ещё не.`,`${e[0]} — ${t[0]} dan keyin: «ещё не».`,`${e[0]} is after ${t[0]}: «ещё не».`)}};
  // --- форма по подлежащему: читал / читала / читали
  B.sf=(i)=>{const [h,v]=heroV(i);const m=mk([v[0],v[1],v[2]],form(h,v));
@@ -78,16 +79,16 @@ function bank(sh,pk){
   const n=i===undefined?pk(RZ):RZ[(i*3+2)%RZ.length];const h=i===undefined?pk(HS):HS[i%HS.length];const hh=HER.find(x=>x[0]===h);
   return {t:"type",q:[insV,`${h} ${wasF(hh)} там ${n} … .`],a:[rf(n)],ns:1,why:whyR(n)}};
  // --- порядок слов
- const ordQ=ins2("Соста'вьте предложе'ние. Начни'те со сло'ва с большо'й бу'квой.","Soʻzlardan gap tuzing. Bosh harfli soʻzdan boshlang.","Make a sentence. Start with the word with a capital letter.");
+ const ordQ=ins2("Соста'вьте предложе'ние. Пе'рвое сло'во — с большо'й бу'квы.","Soʻzlardan gap tuzing. Birinchi soʻz — bosh harf bilan.","Make a sentence. The first word has a capital letter.");
  B.ord=(k0)=>{const k=k0!==undefined?k0:pk([0,1,2,3,4]);
   if(k===0){const d=pk(DAYS);return {t:"order",q:ordQ,w:["Вчера",d[2],d[0]],a:[`Вчера ${d[2]} ${d[0]}`],end:".",why:Y(`Порядок: Вчера + ${d[2]} + ${d[0]}.`,`Tartib: Вчера + ${d[2]} + ${d[0]}.`,`Order: Вчера + ${d[2]} + ${d[0]}.`)}}
   if(k===1){const nm=pk(HS);const hr=HER.find(x=>x[0]===nm);const vv=VB.find(x=>okV(x,hr))||VB[0];const w=pk(["уже","ещё не"]);
    return {t:"order",q:ordQ,w:[nm,...w.split(" "),form(hr,vv)],a:[`${nm} ${w} ${form(hr,vv)}`],end:".",why:Y(`Порядок: кто + ${w} + глагол.`,`Tartib: kim + ${w} + fe'l.`,`Order: who + ${w} + the verb.`)}}
-  if(k===2){const n=pk([2,3,4,5,6,7,8,9,10]);const g=pk(["был","была"]);return {t:"order",q:ordQ,w:["Я",g,"там",NUMW[n],rf(n)],a:[`Я ${g} там ${NUMW[n]} ${rf(n)}`],end:".",why:Y(`Порядок: Я + ${g} + там + число + ${rf(n)}.`,`Tartib: Я + ${g} + там + son + ${rf(n)}.`,`Order: Я + ${g} + там + number + ${rf(n)}.`)}}
+  if(k===2){const n=pk([2,3,4,5,6,7,8,9,10]);const g=pk(["был","была"]);return {t:"order",q:ordQ,w:["Я",g,"там",NUMW[n],rf(n)],a:[`Я ${g} там ${NUMW[n]} ${rf(n)}`,`Я там ${g} ${NUMW[n]} ${rf(n)}`],end:".",why:Y(`Порядок: Я + ${g} + там + число + ${rf(n)}.`,`Tartib: Я + ${g} + там + son + ${rf(n)}.`,`Order: Я + ${g} + там + number + ${rf(n)}.`)}}
   if(k===3){const nm=pk(["Нодира","Ахмад","Кейт","Мария","Анна"]);const hr=HER.find(x=>x[0]===nm);const ad=pk(["давно","недавно"]);const was=wasF(hr);
-   return {t:"order",q:ordQ,w:[nm,ad,was,"в","музее"],a:[`${nm} ${ad} ${was} в музее`,`${nm} ${was} в музее ${ad}`],end:".",why:Y(`Порядок: кто + ${ad} + ${was} + в музее (можно и «${nm} ${was} в музее ${ad}»).`,`Tartib: kim + ${ad} + ${was} + в музее («${nm} ${was} в музее ${ad}» ham boʻladi).`,`Order: who + ${ad} + ${was} + в музее («${nm} ${was} в музее ${ad}» is also possible).`)}}
+   return {t:"order",q:ordQ,w:[nm,ad,was,"в","музее"],a:[`${nm} ${ad} ${was} в музее`,`${nm} ${was} в музее ${ad}`,`${nm} ${was} ${ad} в музее`,`${cap(ad)} ${nm} ${was} в музее`],end:".",why:Y(`Порядок: кто + ${ad} + ${was} + в музее (можно и «${nm} ${was} в музее ${ad}»).`,`Tartib: kim + ${ad} + ${was} + в музее («${nm} ${was} в музее ${ad}» ham boʻladi).`,`Order: who + ${ad} + ${was} + в музее («${nm} ${was} в музее ${ad}» is also possible).`)}}
   const nm=pk(["Нодира","Ахмад","Анна","Кейт","Мария","Алишер"]);const hr=HER.find(x=>x[0]===nm);const vv=pk(VB.filter(x=>okV(x,hr)&&x[4].indexOf("в ")===0&&x[3]!=="работать"));const pre=vv[4].split(" ");
-  return {t:"order",q:ordQ,w:["Вчера",nm,form(hr,vv),...pre],a:[`Вчера ${nm} ${form(hr,vv)} ${vv[4]}`,`${nm} вчера ${form(hr,vv)} ${vv[4]}`,`${nm} ${form(hr,vv)} ${vv[4]} вчера`],end:".",why:Y(`Порядок: Вчера + кто + глагол + место (можно и «${nm} вчера …»).`,`Tartib: Вчера + kim + fe'l + joy («${nm} вчера …» ham boʻladi).`,`Order: Вчера + who + verb + place («${nm} вчера …» is also possible).`)}};
+  return {t:"order",q:ordQ,w:["Вчера",nm,form(hr,vv),...pre],a:[`Вчера ${nm} ${form(hr,vv)} ${vv[4]}`,`${nm} вчера ${form(hr,vv)} ${vv[4]}`,`${nm} ${form(hr,vv)} ${vv[4]} вчера`,`${nm} ${form(hr,vv)} вчера ${vv[4]}`],end:".",why:Y(`Порядок: Вчера + кто + глагол + место (можно и «${nm} вчера …»).`,`Tartib: Вчера + kim + fe'l + joy («${nm} вчера …» ham boʻladi).`,`Order: Вчера + who + verb + place («${nm} вчера …» is also possible).`)}};
  // --- ударение
  B.st=(x)=>{x=x||pk(STRS);const raw=x.replace("'","");const at=x.indexOf("'")-1;
   const vows=[...raw].map((c,i)=>[c,i]).filter(([c])=>/[аеиоуыэюя]/.test(c));
@@ -130,7 +131,7 @@ function buildTE(){
 const TRKI_TXT="Нодира живёт в Самарканде. Она студентка. Вчера была суббота. Утром Нодира была в университете. Потом она читала в библиотеке два часа. Днём она обедала дома. Вечером она рисовала. В музее Нодира была давно, один раз. Сегодня воскресенье. Нодира уже рисовала. Она ещё не гуляла в парке.";
 function buildTRKI(){
  const P1=TRKI_TXT;const T=[];
- const tf=(s,a,why)=>T.push({t:"choice",p:P1,q:[`«${s}»`,I("Matnda shundaymi?","Is it so in the text?","Так ли в тексте?")],o:["Да, так","Нет, не так"],a,why});
+ const tf=(s,a,why)=>T.push({t:"choice",p:P1,q:[`«${s}»`,ins2("Так в те'ксте?","Matnda shundaymi?","Is it so in the text?")],o:["Да, так","Нет, не так"],a,why});
  // порядок ответов намеренно непредсказуем: 0, 1, 0, 1, 1, 0
  tf("Нодира живёт в Самарканде.",0,Y("В тексте: «Нодира живёт в Самарканде».","Matnda: «Нодира живёт в Самарканде».","In the text: «Нодира живёт в Самарканде»."));
  tf("Вчера была пятница.",1,Y("В тексте: «Вчера была суббота».","Matnda: «Вчера была суббота».","In the text: «Вчера была суббота»."));

@@ -25,7 +25,7 @@ const SUBJ=[
  {s:"Анна",g:"f",hero:1,acts:[["рисовать","дома"],["танцевать","дома"],["ходить","в школу"],["смотреть","фильм"],["слушать","музыку"],["читать","книгу"],["гулять","в парке"]]},
  {s:"Кейт",g:"f",hero:1,acts:[["фотографировать","город"],["гулять","в парке"],["работать","в школе"],["читать","книгу"],["смотреть","фильм"],["слушать","музыку"],["ходить","в магазин"]]},
  {s:"Мария",g:"f",hero:1,acts:[["слушать","музыку"],["читать","книгу"],["писать","письмо"],["отдыхать","дома"],["смотреть","фильм"],["ходить","в магазин"],["гулять","в парке"]]},
- {s:"Ахмад и Ержан",g:"p",acts:[["играть","в футбол"],["гулять","в парке"],["смотреть","фильм"],["слушать","музыку"],["ходить","в парк"]]},
+ {s:"Ахмад и Нодира",g:"p",acts:[["гулять","в парке"],["смотреть","фильм"],["слушать","музыку"],["ходить","в парк"]]},
  {s:"Кейт и Мария",g:"p",acts:[["гулять","в парке"],["слушать","музыку"],["ходить","в магазин"],["смотреть","фильм"],["отдыхать","дома"]]},
  {s:"Нодира и Алишер",g:"p",acts:[["смотреть","фильм"],["слушать","музыку"],["гулять","в парке"],["отдыхать","дома"],["ходить","в парк"]]},
  {s:"Он",g:"m",pron:1,acts:GEN},
@@ -95,16 +95,16 @@ function bank(sh,pk){
   const m=mk([f,pr],past_?f:pr);
   return {t:"choice",q:[insF,`${past_?"Вчера":"Сейчас"} ${sub.s} … ${act[1]}.`],o:m.o,a:m.a,ns:1,why:past_?Y(`Вчера → прошедшее время: ${f}.`,`Вчера → oʻtgan zamon: ${f}.`,`Вчера (yesterday) → the past tense: ${f}.`):Y(`Сейчас → настоящее время: ${pr}.`,`Сейчас → hozirgi zamon: ${pr}.`,`Сейчас (now) → the present tense: ${pr}.`)}};
  // --- порядок слов
- const ordQ=I("Soʻzlardan gap tuzing. Bosh harfli soʻzdan boshlang.","Make a sentence. Start with the word with a capital letter.","Составьте предложение. Начните со слова с большой буквы.");
+ const ordQ=I(A("Соста'вьте предложе'ние. Пе'рвое сло'во — с большо'й бу'квы. Gap tuzing. Birinchi soʻz — bosh harf bilan."),A("Соста'вьте предложе'ние. Пе'рвое сло'во — с большо'й бу'квы. Make a sentence. The first word has a capital letter."),"Составьте предложение. Первое слово — с большой буквы.");
  B.ord=()=>{const sub=pk(HEROES.concat(SUBJ.filter(x=>!x.hero&&!x.pron)));const act=pk(sub.acts);const useT=pk([true,true,false]);const v=past(act[0],sub.g);const tail=act[1]?act[1].split(" "):[];
   const w=[sub.s];if(useT)w.push("вчера");w.push(v,...tail);const T=tail.join(" ");
-  const a=useT?[[sub.s,"вчера",v,T],[sub.s,v,T,"вчера"]]:[[sub.s,v,T]];
-  return {t:"order",q:ordQ,w,a:a.map(x=>x.filter(Boolean).join(" ")),end:".",why:Y("Порядок: кто — (вчера) — что делал(а) — что или где. «Вчера» может стоять и в конце.","Tartib: kim — (вчера) — nima qildi — nima yoki qayerda. «Вчера» oxirida ham turishi mumkin.","Order: who — (вчера) — what he/she did — what or where. «Вчера» can also stand at the end.")}};
+  const a=useT?[[sub.s,"вчера",v,T],["вчера",sub.s,v,T],[sub.s,v,"вчера",T],[sub.s,v,T,"вчера"]]:[[sub.s,v,T]];
+  return {t:"order",q:ordQ,w,a:a.map(x=>x.filter(Boolean).join(" ")),end:".",why:Y("Порядок: кто — что делал(а) — что или где. Слово «вчера» может стоять в начале, после «кто?», после глагола или в конце.","Tartib: kim — nima qildi — nima yoki qayerda. «Вчера» soʻzi boshida, «kim?» dan keyin, feʼldan keyin yoki oxirida turishi mumkin.","Order: who — what he/she did — what or where. The word «вчера» can stand first, after «who?», after the verb or at the end.")}};
  // --- ударение
  B.st=(x)=>{x=x||pk(STRS);const raw=x.replace("'","");const at=x.indexOf("'")-1;
   const vows=[...raw].map((c,i)=>[c,i]).filter(([c])=>/[аеиоуыэюя]/.test(c));
   const mark=i=>raw.slice(0,i+1)+"́"+raw.slice(i+1);const right=mark(at);const others=sh(vows.map(v=>v[1]).filter(i=>i!==at)).slice(0,2).map(mark);
-  return {t:"choice",q:[I("Urgʻu qayerda?","Where is the stress?","Где ударение?"),`«${raw}»`],o:sh([right,...others]),a:null,right,ns:1,nr:1,
+  return {t:"choice",q:[I(A("Где ударе'ние? Urgʻu qayerda?"),A("Где ударе'ние? Where is the stress?"),A("Где ударе'ние?")),`«${raw}»`],o:sh([right,...others]),a:null,right,ns:1,nr:1,
    why:Y("Правильно: "+right+".","Toʻgʻri: "+right+".","Correct: "+right+".")}};
  return B;
 }
@@ -142,7 +142,7 @@ function buildTE(){
 const TRKI_TXT="Мария студентка. Она живёт в Ташкенте. В субботу утром она слушала музыку и отдыхала дома. Днём она ходила в магазин. Потом она ездила на метро в парк. Там она гуляла и фотографировала. Вечером Мария читала книгу. В воскресенье она писала письмо и смотрела фильм. Она не рисовала.";
 function buildTRKI(){
  const P1=TRKI_TXT;const T=[];
- const tf=(s,a,r,u,e)=>T.push({t:"choice",p:P1,q:[`«${s}»`,I("Matnda shundaymi?","Is it so in the text?","Так ли в тексте?")],o:["Да, так","Нет, не так"],a,why:Y(r,u,e)});
+ const tf=(s,a,r,u,e)=>T.push({t:"choice",p:P1,q:[`«${s}»`,I(A("Так? Matnda shundaymi?"),A("Так? Is it so in the text?"),A("Так?"))],o:["Да, так","Нет, не так"],a,why:Y(r,u,e)});
  // порядок ответов намеренно непредсказуем: 1, 0, 0, 1, 0, 1
  tf("Мария живёт в Самарканде.",1,"В тексте: «Она живёт в Ташкенте».","Matnda: «Она живёт в Ташкенте».","In the text: «Она живёт в Ташкенте».");
  tf("Утром Мария слушала музыку.",0,"В тексте: «В субботу утром она слушала музыку».","Matnda: «В субботу утром она слушала музыку».","In the text: «В субботу утром она слушала музыку».");

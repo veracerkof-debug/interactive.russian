@@ -21,15 +21,15 @@ LESSON.dlg=[
    ["Нодира: ","В субботу я была дома. А ты?","Shanba kuni uyda edim. Sen-chi?","On Saturday I was at home. And you?"],
    ["Ахмад: ","Я не был дома. Я был в гостях.","Men uyda emas edim. Men mehmonda edim.","I was not at home. I was visiting."],
    ["Нодира: ","Там было хорошо?","U yerda yaxshi boʻldimi?","Was it good there?"],
-   ["Ахмад: ","Да! Там были чай и хлеб. Было весело!","Ha! U yerda choy va non bor edi. Quvnoq boʻldi!","Yes! There were tea and bread. It was fun!"]
+   ["Ахмад: ","Да! Там был чай. Было весело!","Ha! U yerda choy bor edi. Quvnoq boʻldi!","Yes! There was tea. It was fun!"]
   ]
  },
  {
   "t": "Диалог 3. Кейт и Мария в Ташкенте",
   "l": [
-   ["Кейт: ","Мария, ты была вчера на репетиции?","Mariya, sen kecha repetitsiyada eding?","Maria, were you at the rehearsal yesterday?"],
-   ["Мария: ","Да, я была на репетиции. А ты где была?","Ha, repetitsiyada edim. Sen qayerda eding?","Yes, I was at the rehearsal. And where were you?"],
-   ["Кейт: ","Позавчера я была на работе, а вчера я была в парке.","Ikki kun oldin ishda edim, kecha esa parkda edim.","The day before yesterday I was at work, and yesterday I was in the park."],
+   ["Кейт: ","Мария, ты вчера была в театре?","Mariya, sen kecha teatrda eding?","Maria, were you at the theatre yesterday?"],
+   ["Мария: ","Да, я была в театре. А ты где была?","Ha, teatrda edim. Sen qayerda eding?","Yes, I was at the theatre. And where were you?"],
+   ["Кейт: ","Позавчера я была на работе, а вчера я была в парке.","Kechadan oldingi kuni ishda edim, kecha esa parkda edim.","The day before yesterday I was at work, and yesterday I was in the park."],
    ["Мария: ","Там было хорошо?","U yerda yaxshi boʻldimi?","Was it good there?"],
    ["Кейт: ","Да, было жарко, но очень хорошо!","Ha, issiq edi, lekin juda yaxshi!","Yes, it was hot, but very good!"]
   ]
@@ -56,7 +56,7 @@ LESSON.sit=[
   "t": "Сегодня, вчера, позавчера",
   "l": [
    ["Сегодня пятница. Вчера был четверг. Позавчера была среда.","Bugun juma. Kecha payshanba edi. Ikki kun oldin chorshanba edi.","Today is Friday. Yesterday was Thursday. The day before yesterday was Wednesday."],
-   ["Сегодня понедельник. Вчера было воскресенье. Это был выходной.","Bugun dushanba. Kecha yakshanba edi. U dam olish kuni edi.","Today is Monday. Yesterday was Sunday. It was a day off."],
+   ["Сегодня понедельник. Вчера было воскресенье. В воскресенье был выходной.","Bugun dushanba. Kecha yakshanba edi. Yakshanba dam olish kuni edi.","Today is Monday. Yesterday was Sunday. Sunday was a day off."],
    ["Раньше здесь был парк. Сейчас здесь школа.","Ilgari bu yerda park bor edi. Hozir bu yerda maktab.","Earlier there was a park here. Now there is a school here."]
   ]
  },
@@ -75,7 +75,7 @@ LESSON.text={
   "В субботу я был на стадионе. Там был матч.",
   "Было очень интересно! Потом я был дома.",
   "В воскресенье я не был дома. Я был в гостях.",
-  "Раньше я не был там. Было хорошо!",
+  "Раньше я там не был. Было хорошо!",
   "Вчера был понедельник. Я был в школе."
  ],
  "u": [
@@ -97,9 +97,9 @@ LESSON.text={
 };
 LESSON.models=[
  {
-  "ru": "Меня зовут Ахмад. Я студент. Вчера была суббота. Утром я был в университете. Днём я был в парке. Вечером я был в гостях. Было весело! В воскресенье я был дома.",
-  "uz": "Mening ismim Ahmad. Men talabaman. Kecha shanba edi. Ertalab men universitetda edim. Kunduzi men parkda edim. Kechqurun men mehmonda edim. Quvnoq boʻldi! Yakshanba kuni men uyda edim.",
-  "en": "My name is Ahmad. I am a student. Yesterday was Saturday. In the morning I was at the university. In the daytime I was in the park. In the evening I was visiting. It was fun! On Sunday I was at home."
+  "ru": "Меня зовут Ахмад. Я студент. Позавчера была суббота. Утром я был в парке. Днём я был в библиотеке. Вечером я был в гостях. Было весело! Вчера было воскресенье. Я был дома.",
+  "uz": "Mening ismim Ahmad. Men talabaman. Kechadan oldingi kuni shanba edi. Ertalab men parkda edim. Kunduzi men kutubxonada edim. Kechqurun men mehmonda edim. Quvnoq boʻldi! Kecha yakshanba edi. Men uyda edim.",
+  "en": "My name is Ahmad. I am a student. The day before yesterday was Saturday. In the morning I was in the park. In the daytime I was in the library. In the evening I was visiting. It was fun! Yesterday was Sunday. I was at home."
  },
  {
   "ru": "Меня зовут Нодира. Я студентка. В субботу я была в библиотеке. Потом я была дома. В воскресенье я не была в университете. Было хорошо!",

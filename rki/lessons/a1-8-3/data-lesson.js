@@ -1,7 +1,7 @@
 // Данные урока A1-8.3 «Вчера, давно, уже, ещё» (модуль A1-8 «Было», ступень Л2): диалоги, ситуации, текст, образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения: знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
 // Граница знаний: слова A1-0 … A1-7.5 и слова этого урока. Родительный, дательный, творительный падежи и будущее время как теория НЕ вводятся; вид глагола не вводится.
-// Формы прошедшего времени — готовые модели с переводом (см. data-vocab.js); другие уроки модуля A1-8 не используются.
+// Формы прошедшего времени (был, читал …) — из уроков 8.1 и 8.2; правило — в теории одной строкой.
 // Герои (канон docs/rki-geroi): Ахмад 22 (Самарканд, студент, любит путешествовать и фотографировать), Нодира 21 (Самарканд, студентка, рисует и читает), Алишер 12 (Самарканд, школьник, футбол),
 // Кейт 24 (Ташкент, учительница английского), Мария 23 (Ташкент, студентка-экономист), Анна 15 (Ташкент, школьница; рисует, танцует). Названий улиц, станций и достопримечательностей нет: парк, музей, библиотека.
 LESSON.dlg=[
@@ -13,16 +13,16 @@ LESSON.dlg=[
    ["Ахмад: ","А потом?","Keyin-chi?","And then?"],
    ["Нодира: ","Потом я рисовала дома. А ты?","Keyin uyda rasm chizdim. Sen-chi?","Then I drew at home. And you?"],
    ["Ахмад: ","Я был в библиотеке. Я читал два часа.","Men kutubxonada boʻldim. Ikki soat oʻqidim.","I was in the library. I read for two hours."],
-   ["Нодира: ","Хорошо! Ты уже обедал?","Yaxshi! Tushlik qildingmi?","Good! Have you had lunch yet?"],
+   ["Нодира: ","Хорошо! Ты уже обедал?","Yaxshi! Tushlik qilib boʻldingmi?","Good! Have you had lunch yet?"],
    ["Ахмад: ","Нет, ещё не обедал.","Yoʻq, hali tushlik qilganim yoʻq.","No, not yet."]
   ]
  },
  {
   "t": "Диалог 2. Кейт и Мария в Ташкенте",
   "l": [
-   ["Мария: ","Привет, Кейт! Ты уже обедала?","Salom, Keyt! Tushlik qildingmi?","Hi, Kate! Have you had lunch yet?"],
+   ["Мария: ","Привет, Кейт! Ты уже обедала?","Salom, Keyt! Tushlik qilib boʻldingmi?","Hi, Kate! Have you had lunch yet?"],
    ["Кейт: ","Нет, ещё не обедала. А ты?","Yoʻq, hali tushlik qilganim yoʻq. Sen-chi?","No, not yet. And you?"],
-   ["Мария: ","Я уже обедала. Вчера я была в музее.","Men tushlik qildim. Kecha muzeyda boʻldim.","I have already had lunch. Yesterday I was in the museum."],
+   ["Мария: ","Я уже обедала. Вчера я была в музее.","Men tushlik qilib boʻldim. Kecha muzeyda boʻldim.","I have already had lunch. Yesterday I was in the museum."],
    ["Кейт: ","Ты была там раньше?","Sen u yerda ilgari boʻlganmisan?","Were you there before?"],
    ["Мария: ","Да, давно. Я была там два раза.","Ha, ancha oldin. U yerda ikki marta boʻlganman.","Yes, a long time ago. I was there twice."],
    ["Кейт: ","Я ещё не была там. Там хорошо?","Men u yerda hali boʻlmaganman. U yerda yaxshimi?","I have not been there yet. Is it good there?"],
@@ -36,7 +36,7 @@ LESSON.dlg=[
    ["Алишер: ","Вчера был четверг. Я был в школе.","Kecha payshanba edi. Men maktabda boʻldim.","Yesterday was Thursday. I was at school."],
    ["Нодира: ","А потом?","Keyin-chi?","And then?"],
    ["Алишер: ","Потом я ходил на тренировку. Я был там два часа.","Keyin mashgʻulotga bordim. U yerda ikki soat boʻldim.","Then I went to training. I was there for two hours."],
-   ["Нодира: ","Ты уже читал?","Allaqachon oʻqidingmi?","Have you read yet?"],
+   ["Нодира: ","Ты уже читал книгу?","Kitobni oʻqib boʻldingmi?","Have you read the book yet?"],
    ["Алишер: ","Нет, ещё не читал. Сейчас я читаю.","Yoʻq, hali oʻqiganim yoʻq. Hozir oʻqiyapman.","No, not yet. I am reading now."]
   ]
  }
@@ -53,9 +53,9 @@ LESSON.sit=[
  {
   "t": "Уже или ещё не?",
   "l": [
-   ["— Ты уже обедал? — Да, уже обедал.","— Tushlik qildingmi? — Ha, allaqachon qildim.","— Have you had lunch yet? — Yes, I already have."],
-   ["— Ты уже читала? — Нет, ещё не читала.","— Oʻqidingmi? — Yoʻq, hali oʻqiganim yoʻq.","— Have you read yet? — No, not yet."],
-   ["Я уже работал. Я ещё не отдыхал.","Men allaqachon ishladim. Hali dam olganim yoʻq.","I have already worked. I have not rested yet."]
+   ["— Ты уже обедал? — Да, уже обедал.","— Tushlik qilib boʻldingmi? — Ha, tushlik qilib boʻldim.","— Have you had lunch yet? — Yes, I already have."],
+   ["— Ты уже читала книгу? — Нет, ещё не читала.","— Kitobni oʻqib boʻldingmi? — Yoʻq, hali oʻqiganim yoʻq.","— Have you read the book yet? — No, not yet."],
+   ["Я уже работал. Я ещё не отдыхал.","Men ishlab boʻldim. Hali dam olganim yoʻq.","I have already worked. I have not rested yet."]
   ]
  },
  {
@@ -82,7 +82,7 @@ LESSON.text={
   "Потом я гуляла в парке. Недавно я была там два раза.",
   "В музее я была давно, один раз.",
   "Раньше я часто гуляла. Сейчас я гуляю иногда.",
-  "Сегодня воскресенье. Я уже читала. Я ещё не рисовала."
+  "Сегодня воскресенье. Я уже читала книгу. Я ещё не рисовала."
  ],
  "u": [
   "Mening ismim Anna. Men 15 yoshdaman. Men Toshkentda yashayman.",
@@ -90,7 +90,7 @@ LESSON.text={
   "Keyin parkda sayr qildim. Yaqinda u yerda ikki marta boʻldim.",
   "Muzeyda ancha oldin, bir marta boʻlganman.",
   "Ilgari men koʻp sayr qilardim. Hozir baʼzan sayr qilaman.",
-  "Bugun yakshanba. Men allaqachon oʻqidim. Hali rasm chizganim yoʻq."
+  "Bugun yakshanba. Men kitobni oʻqib boʻldim. Hali rasm chizganim yoʻq."
  ],
  "e": [
   "My name is Anna. I am 15. I live in Tashkent.",
@@ -98,7 +98,7 @@ LESSON.text={
   "Then I walked in the park. I was there twice recently.",
   "I was in the museum a long time ago, once.",
   "Earlier I often walked. Now I walk sometimes.",
-  "Today is Sunday. I have already read. I have not drawn yet."
+  "Today is Sunday. I have already read the book. I have not drawn yet."
  ]
 };
 LESSON.models=[
@@ -113,8 +113,8 @@ LESSON.models=[
   "en": "My name is Kate. I am a teacher. Yesterday was Friday. In the morning I worked. In the daytime I had lunch. In the evening I walked in the park. I was in the museum a long time ago, once."
  },
  {
-  "ru": "Меня зовут Мария. Я студентка. Вчера было воскресенье. Я ходила в музей. Раньше я была там давно, два раза. Сегодня я уже читала.",
-  "uz": "Mening ismim Mariya. Men talabaman. Kecha yakshanba edi. Muzeyga bordim. Ilgari u yerda ancha oldin, ikki marta boʻlganman. Bugun allaqachon oʻqidim.",
-  "en": "My name is Maria. I am a student. Yesterday was Sunday. I went to the museum. Earlier I was there a long time ago, twice. Today I have already read."
+  "ru": "Меня зовут Мария. Я студентка. Вчера было воскресенье. Я ходила в музей. Я была там давно, два раза. Сегодня я уже читала книгу.",
+  "uz": "Mening ismim Mariya. Men talabaman. Kecha yakshanba edi. Muzeyga bordim. U yerda ancha oldin, ikki marta boʻlganman. Bugun kitobni oʻqib boʻldim.",
+  "en": "My name is Maria. I am a student. Yesterday was Sunday. I went to the museum. I was there a long time ago, twice. Today I have already read the book."
  }
 ];

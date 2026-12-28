@@ -11,11 +11,11 @@ const IN=(ru,uz,en)=>I(A(ru)+" — "+uz,A(ru)+" — "+en,A(ru));
 const INF=IN("Вы'берите пра'вильную фо'рму.","Toʻgʻri shaklni tanlang.","Choose the correct form.");
 const INW=IN("Вы'берите пра'вильное сло'во.","Toʻgʻri soʻzni tanlang.","Choose the correct word.");
 const INV=IN("Вста'вьте фо'рму глаго'ла.","Feʼlning kerakli shaklini yozing.","Type the form of the verb.");
-const INO=IN("Составьте предложе'ние. Начни'те со сло'ва с большо'й бу'квы.","Soʻzlardan gap tuzing. Bosh harfli soʻzdan boshlang.","Make a sentence. Start with the word with a capital letter.");
+const INO=IN("Соста'вьте предложе'ние.","Soʻzlardan gap tuzing. Bir nechta toʻgʻri tartib boʻlishi mumkin.","Make a sentence. More than one order can be right.");
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 /* ---------- данные ---------- */
 // подлежащее: [слово, род: m — он, f — она, p — мы, вы, они]
-const SUBJ=[["Алишер","m"],["Ахмад","m"],["папа","m"],["дедушка","m"],["Нодира","f"],["Анна","f"],["Кейт","f"],["Мария","f"],["мама","f"],["бабушка","f"],["мы","p"],["вы","p"],["дети","p"],["Кейт и Мария","p"],["Ахмад и Алишер","p"],["Нодира и Анна","p"]];
+const SUBJ=[["Алишер","m"],["Ахмад","m"],["папа","m"],["дедушка","m"],["Нодира","f"],["Анна","f"],["Кейт","f"],["Мария","f"],["мама","f"],["бабушка","f"],["мы","p"],["вы","p"],["дети","p"],["Кейт и Мария","p"],["Нодира и Алишер","p"],["Нодира и Анна","p"]];
 const SPK=[["Ахмад","m"],["Алишер","m"],["Нодира","f"],["Анна","f"],["Кейт","f"],["Мария","f"]];
 const WAS={m:"был",f:"была",p:"были"};
 const GD={m:"он → -л",f:"она → -ла",p:"мы, вы, они → -ли"};
@@ -25,12 +25,12 @@ const VB=[
  ["читать","читал","читала","читали","газету","читает",null],
  ["смотреть","смотрел","смотрела","смотрели","фильм","смотрит",null],
  ["слушать","слушал","слушала","слушали","музыку","слушает",null],
- ["играть","играл","играла","играли","в футбол","играет",["Алишер","Ахмад","папа","дети","мы","Ахмад и Алишер"]],
+ ["играть","играл","играла","играли","в футбол","играет",["Алишер","Ахмад","папа","дети","мы"]],
  ["гулять","гулял","гуляла","гуляли","в парке","гуляет",null],
  ["рисовать","рисовал","рисовала","рисовали","дома","рисует",["Нодира","Анна","Алишер","дети","мы","мама","Нодира и Анна"]],
  ["фотографировать","фотографировал","фотографировала","фотографировали","город","фотографирует",["Ахмад","Кейт","Алишер","Нодира","Мария","Анна","мы","Кейт и Мария"]],
  ["отдыхать","отдыхал","отдыхала","отдыхали","дома","отдыхает",null],
- ["работать","работал","работала","работали","дома","работает",null]
+ ["работать","работал","работала","работали","дома","работает",["Ахмад","папа","мама","Кейт","Мария","мы","вы","Кейт и Мария"]]
 ];
 const GI={m:1,f:2,p:3};
 const hx=(i,len,salt)=>Number(((BigInt(i+1)*2654435761n+BigInt(salt)*40503n)&0xffffffffn)%BigInt(len));
@@ -67,24 +67,27 @@ function bank(sh,pk){
    return {t:"choice",q:[INW,`Я — ${s[0]}. Вчера я ... ${pl[0]}.`],o:m.o,a:m.a,why:Y(`«Я» — ${s[0]}: ${s[1]==="m"?"мужчина → был":"женщина → была"}.`,`«Я» — ${s[0]}: ${s[1]==="m"?"erkak → был":"ayol → была"}.`,`«Я» — ${s[0]}: ${s[1]==="m"?"a man → был":"a woman → была"}.`)}}
   const ok=VB.filter(v=>!v[6]||v[6].includes(s[0]));const v=i===undefined?pk(ok):ok[i%ok.length];const f=s[1]==="m"?1:2;const m=mk([v[1],v[2]],v[f]);
   return {t:"choice",q:[INW,`Я — ${s[0]}. Вчера я ... ${v[4]}.  (${v[0]})`],o:m.o,a:m.a,why:Y(`«Я» — ${s[0]}: ${s[1]==="m"?"мужчина → -л":"женщина → -ла"}: ${v[f]}.`,`«Я» — ${s[0]}: ${s[1]==="m"?"erkak → -л":"ayol → -ла"}: ${v[f]}.`,`«Я» — ${s[0]}: ${s[1]==="m"?"a man → -л":"a woman → -ла"}: ${v[f]}.`)}};
- // --- вчера или завтра
+ // --- вчера или сейчас
  B.tm=(i)=>{const past=(i===undefined?pk([true,false]):[true,false,true,true,false,false][i%6]);const v=i===undefined?pk(VB):VB[(i*3+Math.floor(i/6))%VB.length];
   const sg=SUBJ.filter(s=>s[1]!=="p"&&(!v[6]||v[6].includes(s[0])));const s=i===undefined?pk(sg):sg[hx(i,sg.length,7)];
-  const verb=past?v[GI[s[1]]]:v[5];const m=mk(["Вчера","Завтра"],past?"Вчера":"Завтра");
-  return {t:"choice",q:[INW,`(Вчера / Завтра) ${s[0]} ${verb} ${v[4]}.`],o:m.o,a:m.a,why:past?Y(`«${verb}» — прошедшее время (-л, -ла): вчера.`,`«${verb}» — oʻtgan zamon (-л, -ла): вчера.`,`«${verb}» is the past (-л, -ла): вчера.`):Y(`«${verb}» — «сейчас»-форма: завтра.`,`«${verb}» — hozirgi shakl: завтра.`,`«${verb}» is the «now» form: завтра.`)}};
+  const verb=past?v[GI[s[1]]]:v[5];const m=mk(["Вчера","Сейчас"],past?"Вчера":"Сейчас");
+  return {t:"choice",q:[INW,`(Вчера / Сейчас) ${s[0]} ${verb} ${v[4]}.`],o:m.o,a:m.a,why:past?Y(`«${verb}» — прошедшее время (-л, -ла): вчера.`,`«${verb}» — oʻtgan zamon (-л, -ла): вчера.`,`«${verb}» is the past (-л, -ла): вчера.`):Y(`«${verb}» — настоящее время: сейчас.`,`«${verb}» — hozirgi zamon: сейчас.`,`«${verb}» is the present: сейчас.`)}};
  // --- впиши форму
  B.vf=(i)=>{const v=i===undefined?pk(VB):VB[i%VB.length];const ss=okS(v);const s=i===undefined?pk(ss):ss[hx(i,ss.length,11)];
   return {t:"type",q:[INV,`Вчера ${s[0]} ... ${v[4]}.  (${v[0]})`],a:[v[GI[s[1]]]],why:Y(`${s[0]}: ${GD[s[1]]}. ${v[0]} → ${v[GI[s[1]]]}.`,`${s[0]}: ${GD[s[1]]}. ${v[0]} → ${v[GI[s[1]]]}.`,`${s[0]}: ${GD[s[1]]}. ${v[0]} → ${v[GI[s[1]]]}.`)}};
  // --- порядок слов
  B.ord=(k0)=>{const k=k0!==undefined?k0:pk([0,1,2,3]);
   if(k===0){const s=pk(SUBJ.filter(x=>x[0]!=="вы"));const pl=pk(PL);
-   return {t:"order",q:INO,w:["Вчера",s[0],WAS[s[1]],pl[0]],a:[`Вчера ${s[0]} ${WAS[s[1]]} ${pl[0]}`,`${cap(s[0])} вчера ${WAS[s[1]]} ${pl[0]}`],end:".",why:Y("Порядок: Вчера + кто + был / была / были + где. Можно и: «Нодира вчера была …».","Tartib: Вчера + kim + был / была / были + qayerda. Boshqa tartib ham mumkin.","Order: Вчера + who + был / была / были + where. Another order is also possible.")}}
+   const w=WAS[s[1]];
+   return {t:"order",q:INO,w:["Вчера",s[0],w,...pl[0].split(" ")],a:[`Вчера ${s[0]} ${w} ${pl[0]}`,`${s[0]} вчера ${w} ${pl[0]}`,`${s[0]} ${w} вчера ${pl[0]}`,`${s[0]} ${w} ${pl[0]} вчера`],end:".",why:Y("Порядок: Вчера + кто + был / была / были + где. Можно и: «Нодира вчера была …», «Нодира была вчера …», «Нодира была … вчера».","Tartib: Вчера + kim + был / была / были + qayerda. Boshqa tartib ham mumkin: vaqt soʻzi boshda, egadan keyin yoki oxirda.","Order: Вчера + who + был / была / были + where. Other orders are possible: the time word at the start, after the subject or at the end.")}}
   if(k===1){const v=pk(VB.filter(x=>x[4]!=="в парке"));const s=pk(okS(v).filter(x=>x[0]!=="вы"));const t=pk(["Утром","Днём","Вечером"]);
-   return {t:"order",q:INO,w:[t,s[0],v[GI[s[1]]],v[4]],a:[`${t} ${s[0]} ${v[GI[s[1]]]} ${v[4]}`,`${cap(s[0])} ${t.toLowerCase()} ${v[GI[s[1]]]} ${v[4]}`],end:".",why:Y("Порядок: время + кто + что делал + что. Можно и: «Нодира утром читала …».","Tartib: vaqt + kim + nima qildi + nima. Boshqa tartib ham mumkin.","Order: time + who + did what + what. Another order is also possible.")}}
+   const tl_=t.toLowerCase(),vb=v[GI[s[1]]];
+   return {t:"order",q:INO,w:[t,s[0],vb,...v[4].split(" ")],a:[`${t} ${s[0]} ${vb} ${v[4]}`,`${s[0]} ${tl_} ${vb} ${v[4]}`,`${s[0]} ${vb} ${tl_} ${v[4]}`,`${s[0]} ${vb} ${v[4]} ${tl_}`],end:".",why:Y("Порядок: время + кто + что делал + что. Можно и: «Нодира утром читала …», «Нодира читала утром …», «Нодира читала … утром».","Tartib: vaqt + kim + nima qildi + nima. Boshqa tartib ham mumkin: vaqt soʻzi boshda, egadan keyin yoki oxirda.","Order: time + who + did what + what. Other orders are possible: the time word at the start, after the subject or at the end.")}}
   if(k===2){const s=pk(SUBJ.filter(x=>x[0]!=="вы"&&x[0]!=="мы"));const pl=pk(PL);
-   return {t:"order",q:INO,w:[cap(s[0]),"не",WAS[s[1]],pl[0]],a:[`${cap(s[0])} не ${WAS[s[1]]} ${pl[0]}`],end:".",why:Y("Порядок: кто + не + был / была / были + где.","Tartib: kim + не + был / была / были + qayerda.","Order: who + не + был / была / были + where.")}}
+   return {t:"order",q:INO,w:[cap(s[0]),"не",WAS[s[1]],...pl[0].split(" ")],a:[`${cap(s[0])} не ${WAS[s[1]]} ${pl[0]}`],end:".",why:Y("Порядок: кто + не + был / была / были + где.","Tartib: kim + не + был / была / были + qayerda.","Order: who + не + был / была / были + where.")}}
   const s=pk(SUBJ.filter(x=>x[1]!=="p"));
-  return {t:"order",q:INO,w:["Что","делал"+(s[1]==="f"?"а":""),s[0],"вчера"],a:[`Что ${"делал"+(s[1]==="f"?"а":"")} ${s[0]} вчера`,`Что ${"делал"+(s[1]==="f"?"а":"")} вчера ${s[0]}`],end:"?",why:Y("Вопрос: Что делал(а) + кто + вчера?","Savol: Что делал(а) + kim + вчера?","A question: Что делал(а) + who + вчера?")}};
+  const dl="делал"+(s[1]==="f"?"а":"");
+  return {t:"order",q:INO,w:["Что",dl,s[0],"вчера"],a:[`Что ${dl} ${s[0]} вчера`,`Что ${dl} вчера ${s[0]}`,`Что ${s[0]} ${dl} вчера`,`Что вчера ${dl} ${s[0]}`],end:"?",why:Y("Вопрос: Что делал(а) + кто + вчера?","Savol: Что делал(а) + kim + вчера?","A question: Что делал(а) + who + вчера?")}};
  // --- ударение
  B.st=(x)=>{x=x||pk(STRS);const raw=x.replace("'","");const at=x.indexOf("'")-1;
   const vows=[...raw].map((c,i)=>[c,i]).filter(([c])=>/[аеиоуыэюя]/.test(c));
@@ -97,7 +100,7 @@ function bank(sh,pk){
 const R=E.rng(84);
 const shT=a=>E.shR(R,a),pkT=a=>E.pkR(R,a);
 const BT_=bank(shT,pkT);
-const MODES=[["mix","Микс — 20 заданий","Aralash — 20 ta topshiriq","Mix — 20 tasks"],["tr","Слова и перевод","Soʻzlar va tarjima","Words and translation"],["bf","Был, была, было, были","Был, была, было, были","Был, была, было, были"],["gd","Где был(а)?","Где был(а)? (qayerda edi)","Где был(а)? (where was he / she)"],["pl","Глагол: -л, -ла, -ли","Feʼl: -л, -ла, -ли","The verb: -л, -ла, -ли"],["sx","Я: он или она?","Я: erkak yoki ayol?","Я: a man or a woman?"],["tm","Вчера или завтра?","Вчера yoki завтра?","Вчера or завтра?"],["vf","Впиши форму","Shaklni yozing","Type the form"],["ord","Порядок слов","Soʻzlar tartibi","Word order"],["st","Ударение","Urgʻu","Stress"]];
+const MODES=[["mix","Микс — 20 заданий","Aralash — 20 ta topshiriq","Mix — 20 tasks"],["tr","Слова и перевод","Soʻzlar va tarjima","Words and translation"],["bf","Был, была, было, были","Был, была, было, были","Был, была, было, были"],["gd","Где был(а)?","Где был(а)? (qayerda edi)","Где был(а)? (where was he / she)"],["pl","Глагол: -л, -ла, -ли","Feʼl: -л, -ла, -ли","The verb: -л, -ла, -ли"],["sx","Я: он или она?","Я: erkak yoki ayol?","Я: a man or a woman?"],["tm","Вчера или сейчас?","Kecha yoki hozir?","Yesterday or now?"],["vf","Впиши форму","Shaklni yozing","Type the form"],["ord","Порядок слов","Soʻzlar tartibi","Word order"],["st","Ударение","Urgʻu","Stress"]];
 const sig=q=>JSON.stringify([q.q,Array.isArray(q.o)?q.o.slice().sort():q.w?q.w.slice().sort():"",q.a&&q.a.length?q.a:"",q.items||"",q.s||""]);
 function buildTR(){
  const out=[];const seen=new Set();
@@ -126,9 +129,9 @@ function buildTE(){
 const TRKI_TXT="Мария живёт в Ташкенте. Она студентка. В субботу утром она была в библиотеке. Она читала. Днём она гуляла в парке. Там было кафе. Вечером Мария была дома. Она слушала музыку и отдыхала. В воскресенье она ездила в Самарканд. Там она фотографировала город.";
 function buildTRKI(){
  const P1=TRKI_TXT;const T=[];
- const tf=(s,a,r,u,e)=>T.push({t:"choice",p:P1,q:[`«${s}»`,I("Matnda shundaymi?","Is it so in the text?","Так ли в тексте?")],o:["Да, так","Нет, не так"],a,why:Y(r,u,e)});
+ const tf=(s,a,r,u,e)=>T.push({t:"choice",p:P1,q:[`«${s}»`,I("Так? — Matnda shundaymi?","Так? — Is it so in the text?","Так?")],o:["Да, так","Нет, не так"],a,why:Y(r,u,e)});
  // порядок ответов намеренно непредсказуем: 0, 1, 1, 0, 1, 0
- tf("Мария живёт в Ташкенте.",0,"В тексте: «Мария живёт в Ташкенте».","Matnda: «Мария живёт в Ташкенте».","In the text: «Мария живёт в Ташкенте».");
+ tf("В субботу Мария была в библиотеке.",0,"В тексте: «В субботу утром она была в библиотеке».","Matnda: «В субботу утром она была в библиотеке».","In the text: «В субботу утром она была в библиотеке».");
  tf("Утром Мария была дома.",1,"В тексте: «В субботу утром она была в библиотеке».","Matnda: «В субботу утром она была в библиотеке».","In the text: «В субботу утром она была в библиотеке».");
  tf("В парке был театр.",1,"В тексте: «Там было кафе».","Matnda: «Там было кафе».","In the text: «Там было кафе».");
  tf("Днём она гуляла в парке.",0,"В тексте: «Днём она гуляла в парке».","Matnda: «Днём она гуляла в парке».","In the text: «Днём она гуляла в парке».");

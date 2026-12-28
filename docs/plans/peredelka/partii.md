@@ -8,16 +8,16 @@
 |---|---|---|---|
 | 1 | slog, udar, proizn | claude/peredelka-01-fonetika | slog 51→93/60/57; udar 53→90/63/51; proizn 58→87/61/52 |
 | 2 | leks, omon, fraz | claude/peredelka-02-leksika | сделана 17.12; проверена автоматикой 22.12 (check-chapter «Ошибок нет») |
-| 3 | sostav, slovoobr, koren, soglas, pristavki | | |
-| 4 | sush, pril, chisl, mest | | |
-| 5 | glag, prichastie, narech | | |
-| 6 | deeprich, sluzh, mezhdom | | |
-| 7 | shipyashie, znaki, nn | | |
-| 8 | ne, slitno, propisn | | |
-| 9 | slovosoch, prostoe, glavn | | |
-| 10 | vtor, odnosost, odnor | | |
-| 11 | obos, obos2, vvod | | |
-| 12 | slozhnoe, ssp, spp, spp2 | | |
+| 3 | sostav, slovoobr, koren, soglas, pristavki | |  сделана и влита в main (PR #238, 22.12); проверена проверяющими |
+| 4 | sush, pril, chisl, mest | |  сделана, проверена, влита (PR #238) |
+| 5 | glag, prichastie, narech | |  glag влита (#238); prichastie 79→217, narech 65→227 — проверены, влиты (#239) |
+| 6 | deeprich, sluzh, mezhdom | |  проверены, влиты (#239) |
+| 7 | shipyashie, znaki, nn | |  проверены, влиты (#239) |
+| 8 | ne, slitno, propisn | |  ne, propisn — проверены; slitno — влиты (#239) |
+| 9 | slovosoch, prostoe, glavn | |  prostoe влита (#239); slovosoch, glavn написаны — на проверке |
+| 10 | vtor, odnosost, odnor | |  vtor, odnosost, odnor написаны — на проверке |
+| 11 | obos, obos2, vvod | |  в работе (23.12 ночью) |
+| 12 | slozhnoe, ssp, spp, spp2 | |  ssp, slozhnoe — в работе |
 | 13 | bsp, raznye, rech, znakisvod | | |
 | 14 | tekst, tipy, stili | | |
 | 15 | vyraz, normy, leknorm | | |

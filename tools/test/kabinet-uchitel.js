@@ -1,7 +1,7 @@
 // Проверка кабинета учителя (kabinet/uchitel/): вход, первая выгрузка в базу, загрузка из базы. Сеть подменена заглушкой.
 // Запуск: node tools/test/kabinet-uchitel.js
 const fs=require('fs'),path=require('path');const html=fs.readFileSync(path.join(__dirname,'../../kabinet/uchitel/index.html'),'utf8');
-let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={vZad,zJourSheet,zNewSheet,consSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
+let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={vZad,vPeople,pasteNames,loadEntry,zJourSheet,zNewSheet,consSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
 const els={};const mk=id=>({id,innerHTML:'',textContent:'',style:{},dataset:{},hidden:false,value:'',children:[],classList:{add(){},remove(){},toggle(){},contains(){return false}},setAttribute(){},getAttribute(){return null},addEventListener(){},removeEventListener(){},querySelector:()=>mk('q'),querySelectorAll:()=>[],contains:()=>false,focus(){},scrollIntoView(){},closest:()=>null,reportValidity:()=>true,getBoundingClientRect:()=>({top:0,left:0,width:100,height:100})});
 const store={};
 global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
@@ -12,12 +12,18 @@ global.requestAnimationFrame=f=>0;global.confirm=()=>true;
 const calls=[];let server={teacher:{name:'Т',is_admin:true},groups:{}};
 global.fetch=async(url,o)=>{const b=JSON.parse(o.body||'{}');calls.push(url.split('/').slice(-1)[0]);
   const ok=(j)=>({ok:true,status:200,json:async()=>j,text:async()=>JSON.stringify(j)});
+  if(url.includes('/auth/v1/user'))return ok({email:'t@example.invalid'});
+  if(url.includes('/auth/v1/signup')){server.signupUrl=url;return ok({id:'u1'})}
   if(url.includes('/auth/v1/token?grant_type=password'))return b.password==='goodpass1'?ok({access_token:'AT',refresh_token:'RT',expires_in:3600,user:{email:b.email}}):{ok:false,status:400,json:async()=>({error_description:'Invalid login credentials'}),text:async()=>''};
   if(url.endsWith('kab_claim'))return ok(server.teacher);
   if(url.endsWith('kab_load'))return ok({teacher:server.teacher,order:Object.keys(server.groups),groups:server.groups});
   if(url.endsWith('kab_save_group')){server.groups[b.gkey]=b.doc;return ok('2026')}
   if(url.endsWith('log_error'))return ok(null);
   if(url.endsWith('kab_consents'))return ok({s1:{version:'v1-test',at:'2026-12-20T10:00:00Z'},s2:{version:'v0',at:'2026-12-01T10:00:00Z'}});
+  if(url.endsWith('kab_group_code')){server.renew=b.renew;return ok(b.renew?'654321':'123456')}
+  if(url.endsWith('kab_student_auth'))return ok({[server.groups.B.students[0].id]:{at:'x'}});
+  if(url.endsWith('kab_reset_password')){server.reset=b.skey;return ok(null)}
+  if(url.endsWith('kab_student_links')){server.linksFor=b.gkey;return ok(Object.fromEntries(server.groups[b.gkey].students.map((s,i)=>[s.id,'abcdefghjk'+(20+i)])))}
   if(url.endsWith('kab_agreed'))return ok(server.agreed||null);
   if(url.endsWith('kab_accept')){server.agreed=b.ver;return ok(null)}
   if(url.endsWith('kab_create_assignment')){server.created=b;return ok('NEWCODE')}
@@ -33,6 +39,7 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   check(els.acmsg.textContent.includes('Неверный'),'неверный пароль');
   els.acpw.value='goodpass1';await els.acf.onsubmit({preventDefault(){}});await new Promise(r=>setTimeout(r,50));
   check(els.sync.textContent==='сохранено'&&server.groups.B&&server.groups.C,'после входа обе группы выгружены в пустую базу');
+  check(store.kab_synced==='1','после первой успешной выгрузки устройство помечено как сверенное с базой');
   // second start: server has data, local differs -> server wins
   server.groups.B.students[0].name='Серверный Ученик';
   calls.length=0;
@@ -55,5 +62,21 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   for(const tab of ['today','lesson','book','prog','journal','zad']){T.ui.tab=tab;let ok=true;try{T.render()}catch(e){ok=false;console.log(e.stack)}check(ok&&els.app.innerHTML.length>50,'вкладка '+tab+' рисуется');}
   T.ui.tab='today';T.render();check(!/Задать|band|tiles3/.test(els.app.innerHTML),'на «Сегодня» только главное');
   T.ui.tab='journal';T.render();check(!/jfoot|lgd jl/.test(els.app.innerHTML),'в журнале нет подписей и нижних кнопок');
+  // ученики: личные ссылки и вставка списка
+  T.ui.gid='B';T.ui.tab='today';const nB=T.S.groups.B.students.length;
+  T.ui.paste='1. Новиков Пётр\n\n'+T.S.groups.B.students[0].name+'\nНовиков Пётр\n  Орлова   Мария ';
+  check(JSON.stringify(T.pasteNames())===JSON.stringify(['Новиков Пётр','Орлова Мария']),'вставка списка: номера, пустые строки, повторы и уже записанные убраны');
+  check(T.vPeople(true).includes('pastestu'),'в «Учениках» есть вставка списка');
+  T.vPeople(true);await new Promise(r=>setTimeout(r,60));const hp=T.vPeople(true);
+  check(hp.includes('123456')&&hp.includes('/kabinet/uchenik/')&&hp.includes('Вошли 1 из')&&hp.includes('data-pwreset')&&hp.includes('не входил'),'«Ученики»: общая ссылка, код группы, кто вошёл, сброс пароля');
+  // первый вход на новом устройстве с несохранёнными правками: берётся версия из базы, а не телефона
+  delete store.kab_synced;const loc=JSON.parse(store.kab_v1);loc.groups.B.students=[{id:'fake1',name:'Вымышленный',notes:[]}];store.kab_v1=JSON.stringify(loc);store.kab_dirty='["B"]';
+  server.groups.B.students=[{id:'real1',name:'Настоящий Ученик',notes:[]}];calls.length=0;
+  eval(code);await new Promise(r=>setTimeout(r,60));
+  check(JSON.parse(store.kab_v1).groups.B.students[0].name==='Настоящий Ученик'&&server.groups.B.students[0].name==='Настоящий Ученик','первый вход: список из базы не затирается старой копией с телефона');
+  // вход по ссылке из письма: токены в адресе
+  delete store.kab_auth;global.location.hash='#access_token=AT2&refresh_token=RT2&expires_in=3600&type=signup';global.history={replaceState(){global.location.hash=''}};
+  eval(code);await new Promise(r=>setTimeout(r,60));
+  check(JSON.parse(store.kab_auth||'{}').at==='AT2'&&global.location.hash===''&&els.sin.innerHTML.includes('подтверждён'),'ссылка из письма: вход по токенам из адреса, адрес очищен');
   process.exit(fail?1:0);
 })();

@@ -1,0 +1,37 @@
+# Кабинет учителя: ежедневная проверка базы Supabase.
+# 1) Обращение к базе раз в сутки — бесплатный проект не «засыпает» (Supabase усыпляет его после недели без запросов).
+# 2) health_check() пишет проблемы (размер базы, много ошибок) в журнал ошибок; подробности видит только администратор.
+# 3) Включает себя и резервные копии заново — GitHub отключает расписание, если в репозитории 60 дней нет изменений.
+# Ключ ниже — публичный (publishable), он же в kabinet/uchitel/sb.js; секретов здесь нет.
+name: Кабинет — проверка базы
+on:
+  schedule:
+    - cron: '17 1 * * *'   # каждый день в 06:17 по Самарканду
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Проверка базы
+        env:
+          URL: https://eutdwaqjgtvusyshenqo.supabase.co
+          KEY: sb_publishable_C9tLTrLqUN66ruNVwGcNdQ_xs3WcYrT
+        run: |
+          for i in 1 2 3; do
+            r=$(curl -fsS --max-time 30 -X POST "$URL/rest/v1/rpc/health_check" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}') && break
+            sleep 20
+          done
+          echo "Ответ базы: ${r:-нет ответа}"
+          [ -n "$r" ]
+      - name: Не дать GitHub отключить расписание
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in kabinet-health.yml kabinet-backup.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable" && echo "$wf включён" || echo "$wf: не удалось включить"
+          done

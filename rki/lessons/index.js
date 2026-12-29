@@ -12,7 +12,8 @@ window.RKI_COURSE={
   "A1-8":{ru:"Было",uz:"Boʻldi",en:"It was"},
   "A1-9":{ru:"Есть и нет",uz:"Bor va yoʻq",en:"There is and there isn't"},
   "A1-10":{ru:"Мне и с кем",uz:"Menga va kim bilan",en:"To me and with whom"},
-  "A1-11":{ru:"Планы",uz:"Rejalar",en:"Plans"}
+  "A1-11":{ru:"Планы",uz:"Rejalar",en:"Plans"},
+  "A2-2":{ru:"Сколько?",uz:"Qancha?",en:"How many?"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -150,6 +151,17 @@ window.RKI_COURSE={
   {id:"a1-11-3",n:"A1-11.3",module:"A1-11",title:{ru:"Скажите, давайте",uz:"Скажите, давайте (ayting, keling)",en:"Скажите, давайте (please tell, let's)"},
    sub:{ru:"на вокзале, у кассы",uz:"на вокзале, у кассы",en:"на вокзале, у кассы"}},
   {id:"a1-11-4",n:"A1-11.4",module:"A1-11",title:{ru:"Расскажи о себе. Итог уровня A1",uz:"Расскажи о себе. A1 darajasi yakuni",en:"Расскажи о себе. Level A1 review"},
-   sub:{ru:"вчера, сегодня, завтра; тест A1",uz:"вчера, сегодня, завтра; тест A1",en:"вчера, сегодня, завтра; тест A1"}}
+   sub:{ru:"вчера, сегодня, завтра; тест A1",uz:"вчера, сегодня, завтра; тест A1",en:"вчера, сегодня, завтра; тест A1"}},
+  {id:"a2-2-1",n:"A2-2.1",module:"A2-2",title:{ru:"Числа 100–1 000 000",uz:"Sonlar 100–1 000 000",en:"Numbers 100–1,000,000"},
+   sub:{ru:"сто, тысяча, цены",uz:"сто, тысяча, цены",en:"сто, тысяча, цены"}},
+  {id:"a2-2-2",n:"A2-2.2",module:"A2-2",title:{ru:"2–4 и 5+",uz:"2–4 va 5+: sondan keyingi soʻz",en:"2–4 and 5+: the word after a number"},
+   sub:{ru:"час, часа, часов",uz:"час, часа, часов",en:"час, часа, часов"}},
+  {id:"a2-2-3",n:"A2-2.3",module:"A2-2",title:{ru:"Родительный мн.: -ов, -ей, ноль",uz:"5 dan keyin: «-ов, -ей, nol» (koʻplik, qaratqich kelishigi)",en:"After 5: «-ов, -ей, zero» (genitive plural)"},
+   sub:{ru:"столов, дней, окон",uz:"столов, дней, окон",en:"столов, дней, окон"}},
+  {id:"a2-2-4",n:"A2-2.4",module:"A2-2",title:{ru:"Исключения и 11–14",uz:"Istisnolar va 11–14: «друг → друзей, ребёнок → детей, год → лет, 5 человек»",en:"Exceptions and 11–14: «друг → друзей, ребёнок → детей, год → лет, 5 человек»"},
+   sub:{ru:"друзей, лет, людей",uz:"друзей, лет, людей",en:"друзей, лет, людей"}},
+  {id:"a2-2-5",n:"A2-2.5",module:"A2-2",title:{ru:"Даты и порядковые: итог модуля",uz:"Sanalar va tartib sonlar: modul yakuni",en:"Dates and ordinals: review of the module"},
+   sub:{ru:"двадцать первого марта",uz:"двадцать первого марта",en:"двадцать первого марта"}}
+
  ]
 };

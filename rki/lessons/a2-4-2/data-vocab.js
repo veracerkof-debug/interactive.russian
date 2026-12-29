@@ -7,7 +7,7 @@ LESSON.vocab.sits=["Хочу́, люблю́, на́чал","Нельзя́","П
 LESSON.vocab.words=[
  ["хочу' чита'ть · хочу' прочита'ть","oʻqishni xohlayman · oʻqib chiqishni xohlayman","I want to read · I want to read it through",0,0],
  ["люблю' чита'ть · люблю' смотре'ть","oʻqishni yaxshi koʻraman · koʻrishni yaxshi koʻraman","I like reading · I like watching",0,0],
- ["нача'л чита'ть · начала' писа'ть","oʻqishni boshladim · yozishni boshladi","I began to read · she began to write",0,0],
+ ["на'чал чита'ть · начала' писа'ть","oʻqishni boshladim · yozishni boshladi","I began to read · she began to write",0,0],
  ["зако'нчил чита'ть · зако'нчила писа'ть","oʻqishni tugatdim · yozishni tugatdi","I finished reading · she finished writing",0,0],
  ["нача'льник","boshliq","boss, manager",0,0],
  ["нельзя' ку'рить · нельзя' фотографи'ровать","chekish mumkin emas · suratga olish mumkin emas","no smoking · no taking photos",0,1],

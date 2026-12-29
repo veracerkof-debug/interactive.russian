@@ -46,7 +46,7 @@ RKI.add("exercises",[
  ku:"«За три часа'», «за пять мину'т», «уже'», «гото'во» — natija. «Ка'ждый день», «два часа'», «ча'сто» — jarayon, takrorlanish.",
  ke:"«За три часа'», «за пять мину'т», «уже'», «гото'во» — a result. «Ка'ждый день», «два часа'», «ча'сто» — a process, repetition."}),
  LESSON._X({n:16,st:4,min:5,g:"Найди́те четы́ре оши́бки",
- ru:"Найди'те четы'ре оши'бки. Испра'вьте глаго'лы. Напиши'те текст пра'вильно. Сло'ва «до'лго», «ка'ждый день», «за час» не меня'йте.\nЭ'то Алише'р. Он шко'льник. Ка'ждый день он сде'лал упражне'ния. Вчера' он до'лго прочита'л кни'гу. Сего'дня он де'лал упражне'ние за час. Пото'м он смотре'л фильм за два часа'.",
+ ru:"Найди'те четы'ре оши'бки. Испра'вьте глаго'лы. Напиши'те текст пра'вильно. Слова' «до'лго», «ка'ждый день», «за час» не меня'йте.\nЭ'то Алише'р. Он шко'льник. Ка'ждый день он сде'лал упражне'ния. Вчера' он до'лго прочита'л кни'гу. Сего'дня он де'лал упражне'ние за час. Пото'м он смотре'л фильм за два часа'.",
  uz:"Toʻrtta xatoni toping. Feʼllarni tuzating. Matnni toʻgʻri yozing. «До'лго», «ка'ждый день», «за час» soʻzlarini oʻzgartirmang.\nBu Alisher. U maktab oʻquvchisi. Har kuni u mashqlarni bajarardi. Kecha u kitobni uzoq oʻqidi. Bugun u mashqni bir soatda bajarib boʻldi. Keyin u filmni ikki soatda koʻrib chiqdi.",
  en:"Find four mistakes. Correct the verbs. Write the text correctly. Do not change the words «до'лго», «ка'ждый день», «за час».\nThis is Alisher. He is a schoolboy. Every day he did the exercises. Yesterday he was reading a book for a long time. Today he did the exercise in an hour. Then he watched a film in two hours.",
  obr:"Он написа'л письмо' ка'ждый день. → Он писа'л письмо' ка'ждый день.",

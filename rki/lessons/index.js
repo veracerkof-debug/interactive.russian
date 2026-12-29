@@ -17,7 +17,8 @@ window.RKI_COURSE={
   "A2-2":{ru:"Сколько?",uz:"Qancha?",en:"How many?"},
   "A2-3":{ru:"Кого? Что?",uz:"Kimni? Nimani?",en:"Whom? What?"},
   "A2-4":{ru:"Делаю и сделал",uz:"Qilaman va qildim",en:"I do and I did"},
-  "A2-5":{ru:"Просьбы и советы",uz:"Iltimos va maslahatlar",en:"Requests and advice"}
+  "A2-5":{ru:"Просьбы и советы",uz:"Iltimos va maslahatlar",en:"Requests and advice"},
+  "A2-6":{ru:"Кому?",uz:"Kimga?",en:"To whom?"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -195,7 +196,17 @@ window.RKI_COURSE={
   {id:"a2-5-2",n:"A2-5.2",module:"A2-5",title:{ru:"Не читай! Не открывай!",uz:"Oʻqima! Ochma!",en:"Don't read! Don't open!"},
    sub:{ru:"не открывай, не опаздывай, не забудь",uz:"не открывай, не опаздывай, не забудь",en:"не открывай, не опаздывай, не забудь"}},
   {id:"a2-5-3",n:"A2-5.3",module:"A2-5",title:{ru:"Давайте, посоветуйте, лучше",uz:"Qani, maslahat bering, yaxshi boʻladi",en:"Let's, could you, it's better"},
-   sub:{ru:"давайте пойдём, вы не могли бы, лучше позвонить",uz:"давайте пойдём, вы не могли бы, лучше позвонить",en:"давайте пойдём, вы не могли бы, лучше позвонить"}}
+   sub:{ru:"давайте пойдём, вы не могли бы, лучше позвонить",uz:"давайте пойдём, вы не могли бы, лучше позвонить",en:"давайте пойдём, вы не могли бы, лучше позвонить"}},
+  {id:"a2-6-1",n:"A2-6.1",module:"A2-6",title:{ru:"Кому? Подруге, брату",uz:"Kimga? Doʻstga, akaga",en:"To whom? To a friend, to a brother"},
+   sub:{ru:"подруге, брату, учителю",uz:"подруге, брату, учителю",en:"подруге, брату, учителю"}},
+  {id:"a2-6-2",n:"A2-6.2",module:"A2-6",title:{ru:"Кому нужно? Кому можно?",uz:"Kimga kerak? Kimga mumkin?",en:"Who needs? Who may?"},
+   sub:{ru:"брату нужно, маме нравится",uz:"брату нужно, маме нравится",en:"брату нужно, маме нравится"}},
+  {id:"a2-6-3",n:"A2-6.3",module:"A2-6",title:{ru:"Сколько тебе лет?",uz:"Necha yoshdasan?",en:"How old are you?"},
+   sub:{ru:"мне 21 год, брату 12 лет",uz:"мне 21 год, брату 12 лет",en:"мне 21 год, брату 12 лет"}},
+  {id:"a2-6-4",n:"A2-6.4",module:"A2-6",title:{ru:"К кому? К врачу, к другу; по",uz:"Kimning oldiga? Shifokorga, doʻstga; po",en:"To whom? To the doctor, to a friend; по"},
+   sub:{ru:"к врачу, к другу, по телефону",uz:"к врачу, к другу, по телефону",en:"к врачу, к другу, по телефону"}},
+  {id:"a2-6-5",n:"A2-6.5",module:"A2-6",title:{ru:"Друзьям, детям, студентам",uz:"Doʻstlarga, bolalarga, talabalarga",en:"To friends, children, students"},
+   sub:{ru:"друзьям, детям, студентам",uz:"друзьям, детям, студентам",en:"друзьям, детям, студентам"}}
 
  ]
 };

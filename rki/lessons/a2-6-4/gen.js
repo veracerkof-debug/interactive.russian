@@ -41,9 +41,9 @@ const TR=[
 ];
 // места: в или на + винительный; kids — для детей, adult — для взрослых
 const PL={
- kids:[["школу","в"],["поликлинику","в"],["аптеку","в"],["магазин","в"],["парк","в"]],
- adult:[["почту","на"],["вокзал","на"],["магазин","в"],["аптеку","в"],["парк","в"],["поликлинику","в"]],
- erj:[["работу","на"],["офис","в"],["почту","на"],["вокзал","на"],["магазин","в"]]
+ kids:[["школу","в"],["больницу","в"],["аптеку","в"],["магазин","в"],["парк","в"]],
+ adult:[["почту","на"],["вокзал","на"],["магазин","в"],["аптеку","в"],["парк","в"],["больницу","в"]],
+ erj:[["работу","на"],["банк","в"],["почту","на"],["вокзал","на"],["магазин","в"]]
 };
 const PLS=[{s:"Алишер",v:"идёт",pl:"kids"},{s:"Анна",v:"идёт",pl:"kids"},{s:"Нодира",v:"идёт",pl:"adult"},{s:"Ахмад",v:"идёт",pl:"adult"},{s:"Мария",v:"идёт",pl:"adult"},{s:"Ержан",v:"идёт",pl:"erj"},
  {s:"Я",v:"иду",pl:"adult"},{s:"Мы",v:"идём",pl:"adult"},{s:"Ты",v:"идёшь",pl:"adult"}];
@@ -53,9 +53,9 @@ const PRN=["ко мне","к тебе","к вам","к нему","к ней","к
 // (говорящий, адресат на «ты») — друзья или семья
 const FR=[["nod","ahm"],["ahm","nod"]];   // друзья из Самарканда (на «ты»; ходят пешком)
 const FORM=[["nod","vrach"],["ahm","uch"],["erj","nach"],["mar","vrach"],["nod","uch"],["erj","vrach"]];   // на «вы»
-const WHEN=["в субботу","в воскресенье","вечером"];
+const WHEN=["в воскресенье","вечером"];   // по субботам Нодира у бабушки, по воскресеньям она дома: звать к себе можно в воскресенье
 // ударение: слова без омографов, без имён и без двух допустимых ударений
-const STRS=["врачу'","подру'ге","ба'бушке","де'душке","нача'льнику","сосе'ду","учи'телю","телефо'ну","по'чте","рабо'те","су'бботам","воскресе'ньям","приходи'","приходи'те","го'сти"];
+const STRS=["врачу'","подру'ге","ба'бушке","де'душке","нача'льнику","сосе'ду","учи'телю","телефо'ну","по'чте","рабо'те","суббо'там","воскресе'ньям","приходи'","приходи'те","го'сти"];
 /* ---------- фабрика заданий ---------- */
 function bank(sh,pk){
  const mk=(o,r)=>{const s=sh(o);return {o:s,a:s.indexOf(r)}};
@@ -94,11 +94,13 @@ function bank(sh,pk){
   return {t:"choice",q:[INPR,fr],o:m.o,a:m.a,why:Y(`Правильно: «${c}». «Ко мне» — это я; «к тебе» — ты; «к вам» — вы; «к нему, к ней, к ним» — он, она, они; «к нам» — мы.`,`Toʻgʻrisi: «${c}». «Ко мне» — men; «к тебе» — sen; «к вам» — siz; «к нему, к ней, к ним» — u, ular; «к нам» — biz.`,`Correct: «${c}». «Ко мне» — I; «к тебе» — you; «к вам» — you (polite); «к нему, к ней, к ним» — he, she, they; «к нам» — we.`)}};
  // --- по телефону, по почте, по работе, по субботам
  const PH=[["Нодира","f"],["Ахмад","m"],["Ержан","m"],["Мария","f"],["Анна","f"]];
- const SAT=[["Алишер","m",["vrach","uch","drug","sos"]],["Нодира","f",["bab","podr"]],["Ахмад","m",["drug","sos"]],["Ержан","m",["drug","sos"]],["Анна","f",["podr","uch"]],["Мария","f",["podr"]]];
+ // кто к кому ходит в субботу (sat) и в воскресенье (sun): по субботам Нодира у бабушки (с Алишером) и дедушки, по воскресеньям она дома; Ержан по субботам дома
+ const SAT=[["Алишер","m",{sat:["bab","ded","drug"],sun:["sos","drug"]}],["Нодира","f",{sat:["bab","ded"],sun:[]}],["Ахмад","m",{sat:["drug","sos"],sun:["drug","sos"]}],["Ержан","m",{sat:[],sun:["drug","sos"]}],["Анна","f",{sat:["podr","uch"],sun:["podr"]}],["Мария","f",{sat:["podr"],sun:["podr"]}]];
+ const SATOK=day=>SAT.filter(p=>p[2][day].length);
  B.po=()=>{const kind=pk(["ph","ph","ml","ml","sat","sat","sun","wk"]);let st,c,wr;
   if(kind==="ph"){const p=pk(PH);st=pk([`Алло! ${p[0]} сейчас говорит … .`,`${p[0]} сейчас звонит другу … .`]);c="по телефону";wr=["по почте","по субботам"]}
   else if(kind==="ml"){const p=pk(PH);st=`Сейчас ${p[0]} отправляет письмо … .`;c="по почте";wr=["по телефону","по субботам"]}
-  else if(kind==="sat"||kind==="sun"){const p=pk(SAT);const d=D[pk(p[2])];const day=kind==="sat"?"субботу":"воскресенье";const pr=p[1]==="m"?"Он":"Она";st=`${p[0]} каждую ${day} идёт к ${d.dat}. ${pr} идёт … .`;c=kind==="sat"?"по субботам":"по воскресеньям";wr=sh([kind==="sat"?"по воскресеньям":"по субботам",pk(["по телефону","по почте"])])}
+  else if(kind==="sat"||kind==="sun"){const dk=kind==="sat"?"sat":"sun";const p=pk(SATOK(dk));const d=D[pk(p[2][dk])];const day=kind==="sat"?"каждую субботу":"каждое воскресенье";const pr=p[1]==="m"?"Он":"Она";st=`${p[0]} ${day} идёт к ${d.dat}. ${pr} идёт … .`;c=kind==="sat"?"по субботам":"по воскресеньям";wr=sh([kind==="sat"?"по воскресеньям":"по субботам",pk(["по телефону","по почте"])])}
   else{st="Ержан идёт к начальнику. Ему нужно говорить о работе. Он идёт … .";c="по работе";wr=["по почте","по телефону"]}
   const m=mk([c,...wr],c);
   return {t:"choice",q:[INPO,st],o:m.o,a:m.a,why:Y(`Правильно: «${c}».`,`Toʻgʻrisi: «${c}».`,`Correct: «${c}».`)}};
@@ -120,17 +122,17 @@ function bank(sh,pk){
  // --- порядок слов
  B.ord=()=>{const kind=pk([0,1,2,3,4]);let w,a,end;
   if(kind===0){const x=trip();const S=x.s,V=x.v,Dt=x.d.dat;w=[S,V,"к",Dt];a=[`${S} ${V} к ${Dt}`,`К ${Dt} ${S} ${V}`,`К ${Dt} ${V} ${S}`,`${S} к ${Dt} ${V}`];end="."}
-  else if(kind===1){const d=pk(["ко мне","к тебе"]);const v=d==="ко мне"?"Приходи":"Я иду";const dd=pk(["в субботу","в воскресенье"]).split(" ");w=[...v.split(" "),...d.split(" "),...dd];
+  else if(kind===1){const d=pk(["ко мне","к тебе"]);const v=d==="ко мне"?"Приходи":"Я иду";const dd=pk(["в воскресенье","вечером"]).split(" ");w=[...v.split(" "),...d.split(" "),...dd];
    a=[`${v} ${d} ${dd.join(" ")}`,`${cap(dd.join(" "))} ${v.charAt(0).toLowerCase()+v.slice(1)} ${d}`];end="!";if(v==="Я иду")end="."}
   else if(kind===2){const p=pk(PH);const d=D[pk(["drug","podr","ahm","nod"].filter(k=>D[k].nom!==p[0]))];w=[p[0],"звонит",d.dat,"по","телефону"];a=[`${p[0]} звонит ${d.dat} по телефону`,`${p[0]} звонит по телефону ${d.dat}`,`По телефону ${p[0]} звонит ${d.dat}`];end="."}
   else if(kind===3){w=["К","кому","ты","идёшь"];a=["К кому ты идёшь","К кому идёшь ты"];end="?"}
-  else{const day=pk(["субботам","воскресеньям"]);const s=pk(["Нодира","Ахмад","Алишер"]);const d=D[pk(["drug","bab","ded"])];w=["По",day,s,"идёт","к",d.dat];a=[`По ${day} ${s} идёт к ${d.dat}`,`${s} идёт к ${d.dat} по ${day}`,`${s} по ${day} идёт к ${d.dat}`];end="."}
+  else{const dk=pk(["sat","sun"]);const day=dk==="sat"?"субботам":"воскресеньям";const sp=pk(SATOK(dk));const s=sp[0];const d=D[pk(sp[2][dk])];w=["По",day,s,"идёт","к",d.dat];a=[`По ${day} ${s} идёт к ${d.dat}`,`${s} идёт к ${d.dat} по ${day}`,`${s} по ${day} идёт к ${d.dat}`];end="."}
   return {t:"order",q:INO,w:sh(w),a,end,why:Y(`Порядок: ${a[0]}${end}`,`Tartib: ${a[0]}${end}`,`The order: ${a[0]}${end}`)}};
  // --- ударение
  B.st=(x)=>{x=x||pk(STRS);const raw=x.replace("'","");const at=x.indexOf("'")-1;
   const vows=[...raw].map((c,i)=>[c,i]).filter(([c])=>/[аеиоуыэюя]/.test(c));
   const mark=i=>raw.slice(0,i+1)+"́"+raw.slice(i+1);const right=mark(at);const others=sh(vows.map(v=>v[1]).filter(i=>i!==at)).slice(0,2).map(mark);
-  return {t:"choice",q:[I("Urgʻu qayerda?","Where is the stress?",ac("Где ударе'ние?")),`«${raw}»`],o:sh([right,...others]),a:null,right,ns:1,nr:1,
+  return {t:"choice",q:[I("Urgʻu qayerda?","Where is the stress?","Где ударение?"),`«${raw}»`],o:sh([right,...others]),a:null,right,ns:1,nr:1,
    why:Y("Правильно: "+right+".","Toʻgʻri: "+right+".","Correct: "+right+".")}};
  return B;
 }
@@ -143,10 +145,14 @@ const sig=q=>JSON.stringify([q.q,q.w?q.w.slice().sort():"",q.items||"",q.s||"",q
 const TRW=WORDS;
 // вариант ответа без примера: пример (скобка с «—») подсказывает или повторяет вопрос
 const tg=w=>tl(w).replace(/\s*\(.*\)\s*$/,"");
+// класс слова: отвлекающие варианты перевода берём из того же класса (имя не путаем с глаголом)
+const cls=w=>/^по /.test(w[0])?"po":/^ко? |^к /.test(w[0])?"k":"o";
+const nm=w=>ac(w[0]).replace(/\?$/,"");
+const pickOthers=(w,shf)=>{const rest=TRW.filter(v=>v!==w&&tg(v)!==tg(w));const same=rest.filter(v=>cls(v)===cls(w));const dif=rest.filter(v=>cls(v)!==cls(w));return shf(same).concat(shf(dif)).slice(0,2)};
 function buildTR(){
  const out=[];const seen=new Set();
  const addN=(g,n,fn)=>{let k=0,tries=0;while(k<n&&tries<n*12){tries++;let at=0,o,sg;do{o=fn(tries);sg=g+JSON.stringify(o.q)+(o.t==="type"&&o.a?o.a:"")+(o.w?o.w.slice().sort().join("|"):"")+(o.o?o.o.slice().sort().join("|"):"");at++}while(seen.has(sg)&&at<400);if(seen.has(sg))continue;seen.add(sg);out.push(Object.assign({g},o));k++}};
- shT(TRW).slice(0,15).forEach(w=>{const others=shT(TRW.filter(v=>v!==w&&tg(v)!==tg(w))).slice(0,2);out.push({g:"tr",t:"tr",w,opts:shT([w,...others]).map(v=>WORDS.indexOf(v))})});
+ shT(TRW).slice(0,15).forEach(w=>{const others=pickOthers(w,shT);out.push({g:"tr",t:"tr",w,opts:shT([w,...others]).map(v=>WORDS.indexOf(v))})});
  addN("kk",14,()=>BT_.kk());
  addN("ex",14,()=>BT_.ex());
  addN("vk",14,()=>BT_.vk());
@@ -162,13 +168,13 @@ function buildTR(){
 const shS=a=>shuffle(a),pkS=a=>rnd(a);
 function buildTE(){
  const B=bank(shS,pkS);const T=[];
- {const w=rnd(TRW);const others=sample(TRW.filter(v=>v!==w&&tg(v)!==tg(w)),2);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
+ {const w=rnd(TRW);const others=pickOthers(w,shuffle);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
  const add=fn=>{let o;for(let i=0;i<60;i++){o=fn();if(!T.some(x=>(sig(x)===sig(o)&&x.t===o.t)||(o.t!=="order"&&x.q&&o.q&&Array.isArray(o.q)&&JSON.stringify(x.q)===JSON.stringify(o.q))))break}T.push(o)};
  [()=>B.kk(),()=>B.kk(),()=>B.ex(),()=>B.vk(),()=>B.vk(),()=>B.uk(),()=>B.uk(),()=>B.pr(),()=>B.pr(),()=>B.pr(),()=>B.po(),()=>B.po(),()=>B.po(),()=>B.sc(),()=>B.sc(),()=>B.ord()].forEach(add);
  return T.slice(0,17);
 }
 /* ---------- «Формат ТРКИ»: текст и 14 вопросов ---------- */
-const TRKI_TXT="Меня зовут Ахмад. Я студент. Я живу в Самарканде. Сегодня пятница. Утром я иду к врачу. Потом я иду к другу. Вечером мне звонит Нодира. Она говорит по телефону: «Приходи ко мне в субботу!» Я говорю: «Хорошо! В субботу я иду к тебе.»";
+const TRKI_TXT="Меня зовут Ахмад. Я студент. Я живу в Самарканде. Сегодня пятница. Утром я иду к врачу. Потом я иду к другу. Вечером мне звонит Нодира. Она говорит по телефону: «Приходи ко мне в воскресенье!» Я говорю: «Хорошо! В воскресенье я иду к тебе.»";
 function buildTRKI(){
  const P1=TRKI_TXT;const T=[];
  const tf=(s,a,r,u,e)=>T.push({t:"choice",p:P1,q:[`«${s}»`,I("Так? — Matnda shundaymi?","Так? — Is it so in the text?","Так?")],o:["Да, так","Нет, не так"],a,why:Y(r,u,e)});
@@ -177,23 +183,23 @@ function buildTRKI(){
  tf("Утром Ахмад идёт к учителю.",1,"В тексте: «Утром я иду к врачу».","Matnda: «Утром я иду к врачу».","In the text: «Утром я иду к врачу».");
  tf("Сегодня суббота.",1,"В тексте: «Сегодня пятница».","Matnda: «Сегодня пятница».","In the text: «Сегодня пятница».");
  tf("Нодира звонит Ахмаду по телефону.",0,"В тексте: «Вечером мне звонит Нодира … по телефону».","Matnda: «Вечером мне звонит Нодира … по телефону».","In the text: «Вечером мне звонит Нодира … по телефону».");
- tf("В субботу Ахмад идёт к Нодире.",0,"В тексте: «В субботу я иду к тебе».","Matnda: «В субботу я иду к тебе».","In the text: «В субботу я иду к тебе».");
- tf("Нодира говорит: «Я иду к тебе!»",1,"В тексте: «Приходи ко мне в субботу!»","Matnda: «Приходи ко мне в субботу!»","In the text: «Приходи ко мне в субботу!»");
+ tf("В воскресенье Ахмад идёт к Нодире.",0,"В тексте: «В воскресенье я иду к тебе».","Matnda: «В воскресенье я иду к тебе».","In the text: «В воскресенье я иду к тебе».");
+ tf("Нодира говорит: «Я иду к тебе!»",1,"В тексте: «Приходи ко мне в воскресенье!»","Matnda: «Приходи ко мне в воскресенье!»","In the text: «Приходи ко мне в воскресенье!»");
  const c=(q,o,a,r,u,e)=>T.push({t:"choice",p:P1,q:[q],o,a,why:Y(r,u,e)});
  c("К кому Ахмад идёт утром?",["К врачу.","К другу.","К учителю."],0,"В тексте: «Утром я иду к врачу».","Matnda: «Утром я иду к врачу».","In the text: «Утром я иду к врачу».");
  c("К кому Ахмад идёт потом?",["К Нодире.","К другу.","К врачу."],1,"В тексте: «Потом я иду к другу».","Matnda: «Потом я иду к другу».","In the text: «Потом я иду к другу».");
  c("Кто звонит Ахмаду вечером?",["Друг.","Нодира.","Врач."],1,"В тексте: «Вечером мне звонит Нодира».","Matnda: «Вечером мне звонит Нодира».","In the text: «Вечером мне звонит Нодира».");
  c("Как Нодира говорит с Ахмадом?",["По почте.","По работе.","По телефону."],2,"В тексте: «Она говорит по телефону».","Matnda: «Она говорит по телефону».","In the text: «Она говорит по телефону».");
- c("Что говорит Нодира?",["«Приходи ко мне в субботу!»","«Я иду к тебе в субботу!»","«Можно к вам?»"],0,"В тексте: «Приходи ко мне в субботу!»","Matnda: «Приходи ко мне в субботу!»","In the text: «Приходи ко мне в субботу!»");
- c("Когда Ахмад идёт к Нодире?",["В пятницу.","В субботу.","В воскресенье."],1,"В тексте: «В субботу я иду к тебе».","Matnda: «В субботу я иду к тебе».","In the text: «В субботу я иду к тебе».");
+ c("Что говорит Нодира?",["«Приходи ко мне в воскресенье!»","«Я иду к тебе в воскресенье!»","«Можно к вам?»"],0,"В тексте: «Приходи ко мне в воскресенье!»","Matnda: «Приходи ко мне в воскресенье!»","In the text: «Приходи ко мне в воскресенье!»");
+ c("Когда Ахмад идёт к Нодире?",["В пятницу.","В воскресенье.","В субботу."],1,"В тексте: «В воскресенье я иду к тебе».","Matnda: «В воскресенье я иду к тебе».","In the text: «В воскресенье я иду к тебе».");
  c("Где живёт Ахмад?",["В Ташкенте.","В Самарканде.","В Лондоне."],1,"В тексте: «Я живу в Самарканде».","Matnda: «Я живу в Самарканде».","In the text: «Я живу в Самарканде».");
  c("Какой сегодня день?",["Пятница.","Суббота.","Воскресенье."],0,"В тексте: «Сегодня пятница».","Matnda: «Сегодня пятница».","In the text: «Сегодня пятница».");
  return T;
 }
 /* варианты и подсказки, зависящие от языка, строятся при показе */
 function resolve(q){
- if(q.t==="tr")return {t:"choice",q:I(`«${ac(q.w[0])}» nimani anglatadi?`,`What does «${ac(q.w[0])}» mean?`,`Что значит «${ac(q.w[0])}»?`),o:q.opts.map(i=>ac(tg(WORDS[i]))),a:q.opts.indexOf(WORDS.indexOf(q.w)),why:Y(`${ac(q.w[0])} — ${ac(tl(q.w))}.`),tr:1,pl:1};
- if(q.tw&&q.ow)return {t:"choice",q:I(`«${ac(q.tw[0])}» nimani anglatadi?`,`What does «${ac(q.tw[0])}» mean?`,`Что значит «${ac(q.tw[0])}»?`),o:q.ow.map(i=>ac(tg(WORDS[i]))),a:q.a,why:Y(`${ac(q.tw[0])} — ${ac(tl(q.tw))}.`),isTr:1,pl:1};
+ if(q.t==="tr")return {t:"choice",q:I(`«${nm(q.w)}» nimani anglatadi?`,`What does «${nm(q.w)}» mean?`,`Что значит «${nm(q.w)}»?`),o:q.opts.map(i=>ac(tg(WORDS[i]))),a:q.opts.indexOf(WORDS.indexOf(q.w)),why:Y(`${ac(q.w[0])} — ${ac(tl(q.w))}.`),tr:1,pl:1};
+ if(q.tw&&q.ow)return {t:"choice",q:I(`«${nm(q.tw)}» nimani anglatadi?`,`What does «${nm(q.tw)}» mean?`,`Что значит «${nm(q.tw)}»?`),o:q.ow.map(i=>ac(tg(WORDS[i]))),a:q.a,why:Y(`${ac(q.tw[0])} — ${ac(tl(q.tw))}.`),isTr:1,pl:1};
  return q;
 }
 return {

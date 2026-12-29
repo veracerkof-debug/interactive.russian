@@ -9,7 +9,7 @@ LESSON.dlg=[
  {
   "t": "Диалог 1. Дома",
   "l": [
-   ["Алише'р: ","Нодира, кому ты звонишь?","Nodira opa, kimga qoʻngʻiroq qilyapsiz?","Nodira, whom are you calling?"],
+   ["Алише'р: ","Нодира, кому ты звонишь?","Nodira opa, kimga qoʻngʻiroq qilyapsan?","Nodira, whom are you calling?"],
    ["Ноди'ра: ","Подруге. А ты кому пишешь?","Dugonamga. Sen kimga yozyapsan?","My friend. And whom are you writing to?"],
    ["Алише'р: ","Я пишу сообщение другу.","Men doʻstimga xabar yozyapman.","I am writing a message to a friend."],
    ["Ноди'ра: ","Хорошо. А я потом помогаю маме.","Yaxshi. Men esa keyin onamga yordam beraman.","Good. And later I help my mother."],
@@ -41,23 +41,23 @@ LESSON.dlg.forEach(d=>d.l.forEach(r=>{r[0]=AL(r[0])}));
 }
 LESSON.sit=[
  {
-  "t": "Кому звоним? Кому пишем?",
+  "t": "Кому звоню? Кому пишу?",
   "l": [
    ["Я звоню подруге. Нодира звонит маме. Алишер звонит сестре.","Men dugonamga qoʻngʻiroq qilaman. Nodira onasiga qoʻngʻiroq qiladi. Alisher opasiga qoʻngʻiroq qiladi.","I call my friend. Nodira calls her mother. Alisher calls his sister."],
    ["Алишер пишет сообщение другу. Анна пишет письмо Нодире. Нодира отправляет открытку Анне.","Alisher doʻstiga xabar yozadi. Anna Nodiraga xat yozadi. Nodira Annaga otkritka joʻnatadi.","Alisher writes a message to a friend. Anna writes a letter to Nodira. Nodira sends a card to Anna."]
   ]
  },
  {
-  "t": "Кому даём? Кому дарим?",
+  "t": "Кому даю? Кому дарю?",
   "l": [
    ["Нодира дарит цветы учительнице. Алишер дарит открытку учителю. Я дарю конфеты бабушке.","Nodira oʻqituvchiga gul sovgʻa qiladi. Alisher oʻqituvchiga otkritka sovgʻa qiladi. Men buvimga konfet sovgʻa qilaman.","Nodira gives flowers to her teacher. Alisher gives a card to his teacher. I give sweets to my grandmother."],
    ["Мама даёт чай дедушке. Я даю книгу брату. Ахмад даёт книгу Алишеру.","Onam bobomga choy beradi. Men kitobni akamga beraman. Ahmad Alisherga kitob beradi.","Mother gives tea to grandfather. I give a book to my brother. Ahmad gives a book to Alisher."]
   ]
  },
  {
-  "t": "Кому помогаем? Кому показываем? Кому объясняем?",
+  "t": "Кому помогаю? Кому показываю? Кому объясняю?",
   "l": [
-   ["Нодира помогает маме. Алишер помогает папе. Мы помогаем дедушке.","Nodira onasiga yordam beradi. Alisher otasiga yordam beradi. Biz bobomizga yordam beramiz.","Nodira helps her mother. Alisher helps his father. We help our grandfather."],
+   ["Нодира помогает маме. Алишер помогает папе. Я помогаю дедушке.","Nodira onasiga yordam beradi. Alisher otasiga yordam beradi. Men bobomga yordam beraman.","Nodira helps her mother. Alisher helps his father. I help my grandfather."],
    ["Ахмад показывает фотографии Нодире. Нодира объясняет правило Алишеру. Учитель объясняет правило ученику.","Ahmad Nodiraga fotosuratlarni koʻrsatadi. Nodira Alisherga qoidani tushuntiradi. Oʻqituvchi oʻquvchiga qoidani tushuntiradi.","Ahmad shows photos to Nodira. Nodira explains the rule to Alisher. The teacher explains the rule to a pupil."]
   ]
  }

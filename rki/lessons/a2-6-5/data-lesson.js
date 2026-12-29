@@ -95,7 +95,7 @@ LESSON.models=[
  {
   "ru": "Друзья — друзьям: Я звоню друзьям. Подруги — подругам: Нодира пишет подругам.",
   "uz": "Doʻstlar — doʻstlarga: Men doʻstlarimga qoʻngʻiroq qilaman. Dugonalar — dugonalarga: Nodira dugonalariga yozadi.",
-  "en": "Friends — to friends: I call my friends. Girlfriends — to girlfriends: Nodira writes to her friends."
+  "en": "Friends — to friends: I call my friends. Female friends — to female friends: Nodira writes to her friends."
  },
  {
   "ru": "Студенты — студентам: Я помогаю студентам. Туристы — туристам: Ахмад показывает город туристам.",

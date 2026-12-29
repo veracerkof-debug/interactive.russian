@@ -12,7 +12,7 @@ LESSON.dlg=[
    ["Ноди́ра: ","Ержану сегодня 30 лет. Сегодня его день рождения.","Yerjan bugun 30 yoshda. Bugun uning tugʻilgan kuni.","Yerzhan is 30 today. Today is his birthday."],
    ["Алише́р: ","А Ахмаду сколько лет?","Ahmad-chi? U necha yoshda?","And how old is Ahmad?"],
    ["Ноди́ра: ","Ахмаду 22 года.","Ahmad 22 yoshda.","Ahmad is 22."],
-   ["Алише́р: ","А тебе?","Senchi?","And you?"],
+   ["Алише́р: ","А тебе?","Sen-chi?","And you?"],
    ["Ноди́ра: ","Мне 21 год. А тебе сколько лет?","Men 21 yoshdaman. Sen necha yoshdasan?","I am 21. And how old are you?"],
    ["Алише́р: ","Мне 12 лет.","Men 12 yoshdaman.","I am 12."]
   ]
@@ -26,7 +26,7 @@ LESSON.dlg=[
    ["Ноди́ра: ","Маме 45 лет, папе 48 лет. Бабушке 71 год, дедушке 80 лет.","Onam 45 yoshda, otam 48 yoshda. Buvim 71 yoshda, bobom 80 yoshda.","My mother is 45, my father is 48. My grandmother is 71, my grandfather is 80."],
    ["Ахма́д: ","А брату сколько лет?","Ukang-chi? U necha yoshda?","And how old is your brother?"],
    ["Ноди́ра: ","Брату 12 лет. Завтра ему будет 13 лет.","Ukam 12 yoshda. Ertaga u 13 yoshda boʻladi.","My brother is 12. Tomorrow he will be 13."],
-   ["Ахма́д: ","Хорошо! Завтра я скажу Алишеру: «С днём рождения!»","Yaxshi! Ertaga Alisherga aytaman: «Tugʻilgan kuningiz bilan!»","Good! Tomorrow I will say to Alisher: «Happy birthday!»"]
+   ["Ахма́д: ","Хорошо! Завтра я скажу Алишеру: «С днём рождения!»","Yaxshi! Ertaga Alisherga aytaman: «Tugʻilgan kuning bilan!»","Good! Tomorrow I will say to Alisher: «Happy birthday!»"]
   ]
  },
  {

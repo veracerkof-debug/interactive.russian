@@ -5,13 +5,13 @@
 // Колорит: в гости идут к бабушке и дедушке (семья Нодиры — Самарканд), у порога снимают обувь, хозяйка говорит «Marhamat!» [А, narody/uzbek.md, раздел 12, пункты 1 и 4]; Ержан — программист, Ташкент; начальник — безымянный, «вы»; Ахмад — друг Нодиры и Ержана.
 LESSON.dlg=[
  {
-  "t": "Диалог 1. В субботу",
+  "t": "Диалог 1. В гости",
   "l": [
    ["Ахма́д: ","Привет, Нодира! Куда ты идёшь?","Salom, Nodira! Qayerga ketyapsan?","Hi, Nodira! Where are you going?"],
    ["Ноди́ра: ","Привет, Ахмад! Я иду к бабушке и дедушке.","Salom, Ahmad! Men buvim va bobomnikiga ketyapman.","Hi, Ahmad! I am going to my grandmother and grandfather."],
    ["Ахма́д: ","А я иду к другу.","Men esa doʻstimnikiga ketyapman.","And I am going to a friend."],
-   ["Ноди́ра: ","Приходи ко мне в субботу! Будет чай.","Shanba kuni menikiga kel! Choy boʻladi.","Come to my place on Saturday! There will be tea."],
-   ["Ахма́д: ","Спасибо! В субботу я буду у тебя.","Rahmat! Shanba kuni men senikida boʻlaman.","Thank you! On Saturday I will be at your place."]
+   ["Ноди́ра: ","Приходи ко мне в воскресенье! Будет чай.","Yakshanba kuni menikiga kel! Choy boʻladi.","Come to my place on Sunday! There will be tea."],
+   ["Ахма́д: ","Спасибо! В воскресенье я буду у тебя.","Rahmat! Yakshanba kuni men senikida boʻlaman.","Thank you! On Sunday I will be at your place."]
   ]
  },
  {
@@ -39,9 +39,9 @@ LESSON.sit=[
  {
   "t": "К врачу, к другу, к бабушке",
   "l": [
-   ["Я иду к врачу. Нодира идёт к подруге. Ахмад идёт к другу. Алишер идёт к учителю.","Men vrachga ketyapman. Nodira dugonasinikiga ketyapti. Ahmad doʻstining oldiga ketyapti. Alisher oʻqituvchining oldiga ketyapti.","I am going to the doctor. Nodira is going to her friend. Ahmad is going to his friend. Alisher is going to the teacher."],
+   ["Я иду к врачу. Нодира идёт к подруге. Ахмад идёт к другу. Алишер идёт к учителю.","Men shifokorga ketyapman. Nodira dugonasinikiga ketyapti. Ahmad doʻstining oldiga ketyapti. Alisher oʻqituvchining oldiga ketyapti.","I am going to the doctor. Nodira is going to her friend. Ahmad is going to his friend. Alisher is going to the teacher."],
    ["Мы едем к бабушке и дедушке. Ержан идёт к начальнику. Алишер идёт к соседу.","Biz buvim va bobomnikiga ketyapmiz. Yerjan boshligining oldiga ketyapti. Alisher qoʻshnisining oldiga ketyapti.","We are going to grandmother and grandfather. Yerzhan is going to his boss. Alisher is going to the neighbour."],
-   ["К кому ты идёшь? — К врачу. К кому вы идёте? — К начальнику.","Kimning oldiga ketyapsan? — Vrachga. Kimning oldiga ketyapsiz? — Boshliqning oldiga.","Whom are you going to see? — The doctor. Whom are you going to see? — The boss."]
+   ["К кому ты идёшь? — К врачу. К кому вы идёте? — К начальнику.","Kimning oldiga ketyapsan? — Shifokorga. Kimning oldiga ketyapsiz? — Boshliqning oldiga.","Whom are you going to see? — The doctor. Whom are you going to see? — The boss."]
   ]
  },
  {
@@ -91,7 +91,7 @@ LESSON.text={
 LESSON.models=[
  {
   "ru": "Я иду к врачу. Нодира идёт к бабушке. Ахмад едет к другу.",
-  "uz": "Men vrachga ketyapman. Nodira buvisinikiga ketyapti. Ahmad doʻstining oldiga ketyapti. (человек → к + «кому?»)",
+  "uz": "Men shifokorga ketyapman. Nodira buvisinikiga ketyapti. Ahmad doʻstining oldiga ketyapti. (человек → к + «кому?»)",
   "en": "I am going to the doctor. Nodira goes to her grandmother. Ahmad goes to his friend. (a person → к + «кому?»)"
  },
  {

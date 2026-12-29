@@ -58,7 +58,7 @@ function bank(sh,pk){
   return {t:"choice",q:[INNG,`${cap(p.d)} … ${x[0]}.`],o:m.o,a:m.a,why:WHYG(x[0],x[1])}};
  // --- можно или нельзя: по ответу «Да» / «Нет»
  B.mn=()=>{const yes=pk([1,0]);let p,inf;
-  if(yes){p=pk(PE);inf=pk(INFS)}else{p=pk(PE);inf=(p.n==="ребёнок"||p.n==="Алишер")?pk(["курить","курить здесь"]):"курить здесь"}
+  if(yes){p=pk(PE);inf=pk(INFS)}else{p=pk(PE);inf=pk(["спать здесь","гулять здесь"])}
   const m=mk(["можно","нельзя"],yes?"можно":"нельзя");
   return {t:"choice",q:[INMN,`— ${cap(p.d)} можно ${inf}? — ${yes?"Да":"Нет"}, ${dl(p)} … ${inf}.`],o:m.o,a:m.a,
    why:yes?Y(`«Да» — можно.`,`«Да» — можно (mumkin).`,`«Да» — можно (may).`):Y(`«Нет» — нельзя.`,`«Нет» — нельзя (mumkin emas).`,`«Нет» — нельзя (must not).`)}};
@@ -75,7 +75,7 @@ function bank(sh,pk){
   const D=cap(p.d);
   if(t===0){const x=pk(THN);w=[D,x[1],x[0]];main=`${p.d} ${x[1]} ${x[0]}`;alts=[`${x[0]} ${x[1]} ${p.d}`]}
   else if(t===1){const x=pk(THG);w=[D,x[1],x[0]];main=`${p.d} ${x[1]} ${x[0]}`;alts=[`${x[0]} ${x[1]} ${p.d}`]}
-  else if(t===2){const m=pk(["нельзя","надо"]);const inf=pk(m==="надо"?["читать","играть","отдыхать","спать","гулять"]:["читать","играть","отдыхать","курить","спать","гулять"]);w=[D,m,inf];main=`${p.d} ${m} ${inf}`;alts=[`${inf} ${p.d} ${m}`]}
+  else if(t===2){const m=pk(["нельзя","надо"]);const inf=pk(m==="надо"?["читать","играть","отдыхать","спать","гулять"]:["читать","играть","отдыхать","спать","гулять"]);w=[D,m,inf];main=`${p.d} ${m} ${inf}`;alts=[`${inf} ${p.d} ${m}`]}
   else{const f=pk(["жарко","холодно","весело","скучно"]);w=[D,f,"сейчас"];main=`${p.d} ${f} сейчас`;alts=[`${p.d} сейчас ${f}`,`сейчас ${p.d} ${f}`]}
   return {t:"order",q:INO,w:sh(w),a:[main,...alts],end,why:WHYD(p)}};
  // --- ударение
@@ -142,9 +142,10 @@ function buildTRKI(){
  return T;
 }
 /* варианты и подсказки, зависящие от языка, строятся при показе */
+const hd=s=>ac(s).replace(/\?$/,"");   // «кому?» в вопросе «Что значит «…»?»: без второго знака вопроса
 function resolve(q){
- if(q.t==="tr")return {t:"choice",q:I(`«${ac(q.w[0])}» nimani anglatadi?`,`What does «${ac(q.w[0])}» mean?`,`Что значит «${ac(q.w[0])}»?`),o:q.opts.map(i=>ac(tg(WORDS[i]))),a:q.opts.indexOf(WORDS.indexOf(q.w)),why:Y(`${ac(q.w[0])} — ${ac(tl(q.w))}.`),tr:1,pl:1};
- if(q.tw&&q.ow)return {t:"choice",q:I(`«${ac(q.tw[0])}» nimani anglatadi?`,`What does «${ac(q.tw[0])}» mean?`,`Что значит «${ac(q.tw[0])}»?`),o:q.ow.map(i=>ac(tg(WORDS[i]))),a:q.a,why:Y(`${ac(q.tw[0])} — ${ac(tl(q.tw))}.`),isTr:1,pl:1};
+ if(q.t==="tr")return {t:"choice",q:I(`«${hd(q.w[0])}» nimani anglatadi?`,`What does «${hd(q.w[0])}» mean?`,`Что значит «${hd(q.w[0])}»?`),o:q.opts.map(i=>ac(tg(WORDS[i]))),a:q.opts.indexOf(WORDS.indexOf(q.w)),why:Y(`${ac(q.w[0])} — ${ac(tl(q.w))}.`),tr:1,pl:1};
+ if(q.tw&&q.ow)return {t:"choice",q:I(`«${hd(q.tw[0])}» nimani anglatadi?`,`What does «${hd(q.tw[0])}» mean?`,`Что значит «${hd(q.tw[0])}»?`),o:q.ow.map(i=>ac(tg(WORDS[i]))),a:q.a,why:Y(`${ac(q.tw[0])} — ${ac(tl(q.tw))}.`),isTr:1,pl:1};
  return q;
 }
 return {

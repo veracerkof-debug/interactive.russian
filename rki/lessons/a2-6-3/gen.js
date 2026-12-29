@@ -74,7 +74,7 @@ function bank(sh,pk){
    return {t:"choice",q:[INPR,`${p.nom}: «… ${p.age} ${yw(p.age)}.»`],o:m.o,a:m.a,why:Y(`${p.nom} говорит о себе: «Мне ${p.age} ${yw(p.age)}.»`,`${p.nom} oʻzi haqida: «Мне ${p.age} ${yw(p.age)}.»`,`${p.nom} speaks about himself or herself: «Мне ${p.age} ${yw(p.age)}.»`)}}
   const ty=kind===0;const fr=ty?pk(TY):pk(VY);const c=ty?"тебе":"вам";
   const m=mk(ty?["тебе","ты","у тебя"]:["вам","вы","у вас"],c);
-  return {t:"choice",q:[INPR,`${fr}: «Сколько … лет?»`],o:m.o,a:m.a,why:ty?Y(`Друг, брат, сестра — «ты»: «Сколько тебе лет?»`,`Doʻst, aka-uka, opa-singil — «ты»: «Сколько тебе лет?»`,`A friend, a brother, a sister — «ты»: «Сколько тебе лет?»`):Y(`Врач говорит «вы»: «Сколько вам лет?»`,`Vrach «вы» deydi: «Сколько вам лет?»`,`A doctor says «вы»: «Сколько вам лет?»`)}};
+  return {t:"choice",q:[INPR,`${fr}: «Сколько … лет?»`],o:m.o,a:m.a,why:ty?Y(`Друг, брат, сестра — «ты»: «Сколько тебе лет?»`,`Doʻst, aka-uka, opa-singil — «ты»: «Сколько тебе лет?»`,`A friend, a brother, a sister — «ты»: «Сколько тебе лет?»`):Y(`Врач говорит «вы»: «Сколько вам лет?»`,`Shifokor «вы» deydi: «Сколько вам лет?»`,`A doctor says «вы»: «Сколько вам лет?»`)}};
  // --- было или будет
  B.wb=()=>{const p=pk(PP);const dir=pk([0,1]);const n=p.age+(dir?1:-1);
   const m=mk(["было","будет","был"],dir?"будет":"было");
@@ -105,10 +105,13 @@ const sig=q=>JSON.stringify([q.q,q.w?q.w.slice().sort():"",q.items||"",q.s||"",q
 const TRW=WORDS;
 // вариант ответа без примера: пример (скобка с «—») подсказывает или повторяет вопрос
 const tg=w=>tl(w).replace(/\s*\(.*\)\s*$/,"");
+// класс слова (w[4]: 0 — формы «кому?», 1 — прочее): отвлекающие варианты перевода берём из того же класса
+const nm=w=>ac(w[0]).replace(/\?$/,"");
+const pickOthers=(w,shf)=>{const rest=TRW.filter(v=>v!==w&&tg(v)!==tg(w));return shf(rest.filter(v=>v[4]===w[4])).concat(shf(rest.filter(v=>v[4]!==w[4]))).slice(0,2)};
 function buildTR(){
  const out=[];const seen=new Set();
  const addN=(g,n,fn)=>{let k=0,tries=0;while(k<n&&tries<n*12){tries++;let at=0,o,sg;do{o=fn(tries);sg=g+JSON.stringify(o.q)+(o.t==="type"&&o.a?o.a:"")+(o.w?o.w.slice().sort().join("|"):"")+(o.o?o.o.slice().sort().join("|"):"");at++}while(seen.has(sg)&&at<400);if(seen.has(sg))continue;seen.add(sg);out.push(Object.assign({g},o));k++}};
- shT(TRW).slice(0,15).forEach(w=>{const others=shT(TRW.filter(v=>v!==w&&tg(v)!==tg(w))).slice(0,2);out.push({g:"tr",t:"tr",w,opts:shT([w,...others]).map(v=>WORDS.indexOf(v))})});
+ shT(TRW).slice(0,15).forEach(w=>{const others=pickOthers(w,shT);out.push({g:"tr",t:"tr",w,opts:shT([w,...others]).map(v=>WORDS.indexOf(v))})});
  addN("yr",14,()=>BT_.yr());
  addN("ex",14,()=>BT_.ex());
  addN("dt",14,()=>BT_.dt());
@@ -123,7 +126,7 @@ function buildTR(){
 const shS=a=>shuffle(a),pkS=a=>rnd(a);
 function buildTE(){
  const B=bank(shS,pkS);const T=[];
- {const w=rnd(TRW);const others=sample(TRW.filter(v=>v!==w&&tg(v)!==tg(w)),2);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
+ {const w=rnd(TRW);const others=pickOthers(w,shuffle);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
  const add=fn=>{let o;for(let i=0;i<60;i++){o=fn();if(!T.some(x=>(sig(x)===sig(o)&&x.t===o.t)||(o.t!=="order"&&x.q&&o.q&&Array.isArray(o.q)&&JSON.stringify(x.q)===JSON.stringify(o.q))))break}T.push(o)};
  [()=>B.yr(),()=>B.yr(),()=>B.yr(),()=>B.ex(),()=>B.ex(),()=>B.dt(),()=>B.dt(),()=>B.sc(),()=>B.sc(),()=>B.pr(),()=>B.pr(),()=>B.wb(),()=>B.wb(),()=>B.ord(),()=>B.ord(),()=>B.st()].forEach(add);
  return T.slice(0,17);
@@ -153,8 +156,8 @@ function buildTRKI(){
 }
 /* варианты и подсказки, зависящие от языка, строятся при показе */
 function resolve(q){
- if(q.t==="tr")return {t:"choice",q:I(`«${ac(q.w[0])}» nimani anglatadi?`,`What does «${ac(q.w[0])}» mean?`,`Что значит «${ac(q.w[0])}»?`),o:q.opts.map(i=>ac(tg(WORDS[i]))),a:q.opts.indexOf(WORDS.indexOf(q.w)),why:Y(`${ac(q.w[0])} — ${ac(tl(q.w))}.`),tr:1,pl:1};
- if(q.tw&&q.ow)return {t:"choice",q:I(`«${ac(q.tw[0])}» nimani anglatadi?`,`What does «${ac(q.tw[0])}» mean?`,`Что значит «${ac(q.tw[0])}»?`),o:q.ow.map(i=>ac(tg(WORDS[i]))),a:q.a,why:Y(`${ac(q.tw[0])} — ${ac(tl(q.tw))}.`),isTr:1,pl:1};
+ if(q.t==="tr")return {t:"choice",q:I(`«${nm(q.w)}» nimani anglatadi?`,`What does «${nm(q.w)}» mean?`,`Что значит «${nm(q.w)}»?`),o:q.opts.map(i=>ac(tg(WORDS[i]))),a:q.opts.indexOf(WORDS.indexOf(q.w)),why:Y(`${ac(q.w[0])} — ${ac(tl(q.w))}.`),tr:1,pl:1};
+ if(q.tw&&q.ow)return {t:"choice",q:I(`«${nm(q.tw)}» nimani anglatadi?`,`What does «${nm(q.tw)}» mean?`,`Что значит «${nm(q.tw)}»?`),o:q.ow.map(i=>ac(tg(WORDS[i]))),a:q.a,why:Y(`${ac(q.tw[0])} — ${ac(tl(q.tw))}.`),isTr:1,pl:1};
  return q;
 }
 return {

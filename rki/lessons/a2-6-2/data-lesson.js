@@ -30,8 +30,8 @@ LESSON.dlg=[
   "t": "Диалог 3. Жарко и весело",
   "l": [
    ["Ахма́д: ","Нодира, тебе жарко?","Nodira, senga issiqmi?","Nodira, are you hot?"],
-   ["Ноди́ра: ","Нет, мне хорошо. А Алишеру жарко.","Yoʻq, menga yaxshi. Alisherga esa issiq.","No, I feel fine. But Alisher is hot."],
-   ["Ахма́д: ","Нодира, а дедушке и бабушке?","Nodira, boboga va buviga-chi?","Nodira, and grandfather and grandmother?"],
+   ["Ноди́ра: ","Нет, мне хорошо. А Алишеру жарко.","Yoʻq, menga yaxshi. Alisherga esa issiq.","No, I feel fine. But Alisher feels hot."],
+   ["Ахма́д: ","Нодира, а что нравится дедушке и бабушке?","Nodira, boboga va buviga nima yoqadi?","Nodira, and what do grandfather and grandmother like?"],
    ["Ноди́ра: ","Дедушке нравится чай, а бабушке нравятся цветы. Им весело.","Boboga choy yoqadi, buviga esa gullar yoqadi. Ular xursand.","Grandfather likes tea, and grandmother likes flowers. They are having fun."],
    ["Алише́р: ","Мне тоже весело!","Men ham xursandman!","I am having fun too!"]
   ]
@@ -48,15 +48,15 @@ LESSON.sit=[
  {
   "t": "Можно, нельзя, надо",
   "l": [
-   ["Ребёнку нельзя курить. Алишеру можно играть. Учителю надо читать.","Bolaga chekish mumkin emas. Alisherga oʻynash mumkin. Oʻqituvchiga oʻqish kerak.","A child must not smoke. Alisher may play. The teacher has to read."],
+   ["Ребёнку нельзя спать здесь. Алишеру можно играть. Учителю надо читать.","Bolaga bu yerda uxlash mumkin emas. Alisherga oʻynash mumkin. Oʻqituvchiga oʻqish kerak.","A child must not sleep here. Alisher may play. The teacher has to read."],
    ["— Врачу можно сидеть здесь? — Да, можно. — А ребёнку? — Тоже можно.","— Shifokorga shu yerda oʻtirish mumkinmi? — Ha, mumkin. — Bolagachi? — Unga ham mumkin.","— May the doctor sit here? — Yes, he may. — And the child? — Also yes."]
   ]
  },
  {
   "t": "Нравится, нравятся, холодно, жарко",
   "l": [
-   ["Дедушке нравится чай. Бабушке нравятся цветы. Нодире жарко. Алишеру весело.","Boboga choy yoqadi. Buviga gullar yoqadi. Nodiraga issiq. Alisher xursand.","Grandfather likes tea. Grandmother likes flowers. Nodira is hot. Alisher is having fun."],
-   ["Марии холодно. Ахмаду скучно. Подруге жарко. Другу весело.","Mariyaga sovuq. Ahmad zerikyapti. Dugonaga issiq. Doʻst xursand.","Maria is cold. Ahmad is bored. A girlfriend is hot. A friend is having fun."]
+   ["Дедушке нравится чай. Бабушке нравятся цветы. Нодире жарко. Алишеру весело.","Boboga choy yoqadi. Buviga gullar yoqadi. Nodiraga issiq. Alisher xursand.","Grandfather likes tea. Grandmother likes flowers. Nodira feels hot. Alisher is having fun."],
+   ["Марии холодно. Ахмаду скучно. Подруге жарко. Другу весело.","Mariyaga sovuq. Ahmad zerikyapti. Dugonaga issiq. Doʻst xursand.","Maria feels cold. Ahmad is bored. A female friend feels hot. A friend is having fun."]
   ]
  }
 ];
@@ -76,7 +76,7 @@ LESSON.text={
   "Bugun uyimizda hamma bor.",
   "Boboga choy kerak, buviga esa suv kerak.",
   "Buviga gullar yoqadi. U xursand.",
-  "Oyim aytadi: «Alisherga hozir oʻynash mumkin emas. U oʻqishi kerak.»",
+  "Onam aytadi: «Alisherga hozir oʻynash mumkin emas. U oʻqishi kerak.»",
   "Keyin Alisherga oʻynash mumkin. U ham xursand.",
   "Ahmadga issiq. Ahmadga sharbat kerak."
  ],
@@ -87,7 +87,7 @@ LESSON.text={
   "Grandmother likes flowers. She is having fun.",
   "Mom says: «Alisher must not play now. He has to read.»",
   "Later Alisher may play. He is having fun too.",
-  "Ahmad is hot. Ahmad needs juice."
+  "Ahmad feels hot. Ahmad needs juice."
  ]
 };
 LESSON.models=[
@@ -97,7 +97,7 @@ LESSON.models=[
   "en": "«Нужен» goes with a masculine word (словарь), «нужна» with a feminine one (книга), «нужно» with a neuter one (молоко), «нужны» with a plural (билеты)."
  },
  {
-  "ru": "Ребёнку нельзя курить. Алишеру можно играть. Учителю надо читать.",
+  "ru": "Ребёнку нельзя спать здесь. Алишеру можно играть. Учителю надо читать.",
   "uz": "Kim? + можно / нельзя / надо + «nima qilish?» (infinitiv).",
   "en": "Who? + можно / нельзя / надо + «what to do?» (the infinitive)."
  },

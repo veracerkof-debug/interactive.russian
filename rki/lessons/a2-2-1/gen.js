@@ -2,7 +2,7 @@
    Фабрика получает помощники движка E (engine/README.md) и возвращает {trainer, test}. Слова — только из словаря урока и предыдущих.
    Правило: в каждом задании ровно один верный ответ. Числа строятся функцией numRu(n): сотни, тысячи (две / три / четыре тысячи; пять и больше — тысяч; «одна тысяча» не говорим — «тысяча»), миллион.
    Не берутся: числа, оканчивающиеся на 11–14 (урок 2.4), «одна / двадцать одна тысяча» (женский род числа не вводится), дроби, порядковые числа. Валюта: рубль, доллар (евро не меняется — в выборе форм не используется).
-   Формула модуля: 1 → рубль · 2, 3, 4 → рубля · 5 и больше → рублей (смотрим на последнее слово числа). Цены — условные числа.
+   Формула модуля: 1 → рубль · 2, 3, 4 → рубля · 5 и больше → рублей (по последней цифре; после «тысяча / миллион» — всегда рублей). Цены — условные числа.
    Ступень Л2: инструкция — по-русски из известных команд, ниже перевод (через « — »; знак ударения — U+0301). */
 RKI.gen(function(E){
 const {P,Y,I,ac,shuffle,sample,rnd,WORDS,tl}=E;
@@ -58,12 +58,12 @@ function bank(sh,pk){
  // --- тысяча / тысячи / тысяч
  B.th=()=>{const k=pk(KT);const f=tForm(k);const kw=k===1?"":b1000(k,true)+" ";const forms=["тысяча","тысячи","тысяч"];const m=mk(forms,f);
   const num=k*1000;
-  return {t:"choice",q:[INW,`Цена — ${kw}… рублей. (${fN(num)})`],o:m.o,a:m.a,why:Y(`${fN(num)} — ${numRu(num)}: ${kw?"последнее слово перед «тысяч…» — «"+kw.trim().split(" ").pop()+"».":"1 000 — «тысяча»."}`,`${fN(num)} — ${numRu(num)}.`,`${fN(num)} — ${numRu(num)}.`)}};
+  return {t:"choice",q:[INW,`Цена — ${kw}… рублей. (${fN(num)})`],o:m.o,a:m.a,why:Y(`${fN(num)} — ${numRu(num)}: ${kw?"последняя цифра числа тысяч ("+k+") → «"+f+"».":"1 000 — «тысяча»."}`,`${fN(num)} — ${numRu(num)}. Soʻnggi raqam (${k}) → «${f}».`,`${fN(num)} — ${numRu(num)}. The last digit (${k}) → «${f}».`)}};
  // --- рубль / рубля / рублей, доллар / доллара / долларов
  B.rb=()=>{const cur=pk(["rub","rub","usd"]);let n;if(pk([0,0,0,1])){n=pk(KT)*1000}else{n=pk([0,100,200,300,400,500,600,700,800,900])+pk([0,1,2,3,4,5,6,7,8,9,10,20,21,22,25,30,31,32,33,35,40,51])}
   if(n<1)n=pk([1,2,3,4,5,21,22,25]);
   const f=cf(n,cur);const m=mk(CUR[cur].slice(),f);const w=numRu(n);
-  return {t:"choice",q:[INF,`Цена — ${w} … (${fN(n)})`],o:m.o,a:m.a,why:Y(`Последнее слово числа — «${w.split(" ").pop()}» → ${f}.`,`Oxirgi soʻz — «${w.split(" ").pop()}» → ${f}.`,`The last word of the number is «${w.split(" ").pop()}» → ${f}.`)}};
+  return {t:"choice",q:[INF,`Цена — ${w} … (${fN(n)})`],o:m.o,a:m.a,why:Y(n%1000===0&&n>=1000?`Число ${fN(n)}: после «тысяч…» всегда ${f}.`:`Число ${fN(n)}: последняя цифра ${n%10} → ${f}.`,n%1000===0&&n>=1000?`Son ${fN(n)}: «тысяч…»dan keyin doim ${f}.`:`Son ${fN(n)}: oxirgi raqam ${n%10} → ${f}.`,n%1000===0&&n>=1000?`The number ${fN(n)}: after «тысяч…» always ${f}.`:`The number ${fN(n)}: the last digit ${n%10} → ${f}.`)}};
  // --- «Сколько стоит …?» — верное предложение
  B.pr=()=>{const it=pk(ITEMS)[0];const n=pk([0,1,1])?pickH(pk):pickT(pk);const cur=pk(["rub","rub","rub","usd"]);
   const good=`${cap(it)} стоит ${numRu(n)} ${cf(n,cur)}.`;
@@ -169,7 +169,7 @@ return {
  test:{shuffle:true,modes:[
   {id:"lesson",label:Y("Тест урока","Dars testi","Lesson test"),build:buildTE},
   {id:"trki",label:Y("Формат ТРКИ","TRKI formati","TRKI format"),build:buildTRKI,record:false,
-   note:Y("ТРКИ — Тест по русскому языку как иностранному. Сначала прочитайте текст, потом отвечайте на вопросы.","TRKI — «Chet til sifatida rus tili testi». Avval matnni oʻqing, keyin savollarga javob bering.","TRKI is the Test of Russian as a Foreign Language. Read the text first, then answer the questions."),
+   note:Y("ТРКИ — Тест по русскому языку как иностранному. Сначала читайте текст, потом отвечайте на вопросы.","TRKI — «Chet til sifatida rus tili testi». Avval matnni oʻqing, keyin savollarga javob bering.","TRKI is the Test of Russian as a Foreign Language. Read the text first, then answer the questions."),
    meta:Y("формат ТРКИ · без подсказок до ответа","TRKI formati · javobgacha maslahatsiz","TRKI format · no hints before the answer")}
  ]},
  debug:{bank,buildTRKI,resolve,numRu,cf,STRS,ITEMS,VFH,HUN,tForm,KT}

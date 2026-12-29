@@ -1,6 +1,6 @@
 // Урок A2-2.1: упражнения в тетрадь n 21–30 (о ценах, о себе, комплексное, устные и парные, по образцу, чтение). Знаки ударения (') ставятся скриптом.
 RKI.add("exercises",[
- LESSON._X({n:21,st:3,min:5,g:"Расскажите: цена",
+ LESSON._X({n:21,st:3,min:5,g:"Напишите: цена",
  ru:"Напиши'те цены' по ка'рточке: 4–5 предложе'ний. «Хлеб сто'ит …»",
  uz:"Kartochka boʻyicha narxlar haqida yozing: 4–5 ta gap. «Хлеб сто'ит …».",
  en:"Write about the prices from the card: 4–5 sentences. «Хлеб сто'ит …».",
@@ -45,7 +45,7 @@ RKI.add("exercises",[
  obr:"Две'сти рубле'й.",
  items:["1) сто — две'сти — три'ста — четы'реста","2) пятьсо'т — шестьсо'т — семьсо'т","3) восемьсо'т — девятьсо'т","4) ты'сяча — миллио'н","5) Хлеб сто'ит сто два'дцать рубле'й."],
  key:"—",
- ku:"Ogʻzaki mashq: avtomatik tekshiruv yoʻq. Urgʻuni yodlang: две́сти, три́ста, четы́реста — oxirgi boʻgʻindan oldin; пятьсо́т, шестьсо́т, семьсо́т, восемьсо́т, девятьсо́т — oxirida; ты́сяча — birinchi boʻgʻinda; миллио́н — oxirida.",
+ ku:"Ogʻzaki mashq: avtomatik tekshiruv yoʻq. Urgʻuni yodlang: две́сти, три́ста — birinchi boʻgʻinda; четы́реста — ikkinchi boʻgʻinda; пятьсо́т, шестьсо́т, семьсо́т, восемьсо́т, девятьсо́т — oxirida; ты́сяча — birinchi boʻgʻinda; миллио́н — oxirida.",
  ke:"A spoken exercise: there is no automatic check. Learn the stress: две́сти, три́ста, четы́реста — on the first syllable (четы́реста — on the second); пятьсо́т, шестьсо́т, семьсо́т, восемьсо́т, девятьсо́т — at the end; ты́сяча — on the first syllable; миллио́н — at the end.",
  check:["ка'ждый ряд прочи'тан два ра'за","есть ме'дленно и бы'стро","ударе'ние: две'сти, три'ста, четы'реста, пятьсо'т, шестьсо'т, семьсо'т, восемьсо'т, девятьсо'т, ты'сяча, миллио'н"],
  cu:["har bir qator ikki marta oʻqildi","sekin va tez oʻqildi","urgʻu: две'сти, три'ста, четы'реста, пятьсо'т, шестьсо'т, семьсо'т, восемьсо'т, девятьсо'т, ты'сяча, миллио'н"],

@@ -15,9 +15,9 @@ LESSON.vocab.words=[
  ["челове'к","odam (1 челове́к, 5 челове́к — 1 ta, 5 ta odam)","person (1 челове́к, 5 челове́к — 1 person, 5 people)",0,1],
  ["челове'ка","odam (2, 3, 4 ta: 3 челове́ка — 3 ta odam)","person (2, 3, 4: 3 челове́ка — 3 people)",0,1],
  ["люде'й","odamlar (В па́рке много люде́й — Parkda koʻp odam bor)","people (В па́рке много люде́й — There are many people in the park)",0,1],
- ["год","yil (1 yosh: 1, 21, 31 …)","year (age 1, 21, 31 …)",0,2],
- ["го'да","yil (2–4 yosh: 2, 3, 4, 22 …)","years (age 2–4, 22 …)",0,2],
- ["лет","yil (5 va undan koʻp; 11–14)","years (age 5+; 11–14)",0,2]
+ ["год","yil, yosh (Мне 21 год — Men 21 yoshdaman)","year (Мне 21 год — I am 21)",0,2],
+ ["го'да","yil, yosh (Мне 22 года — Men 22 yoshdaman)","years (Мне 22 года — I am 22)",0,2],
+ ["лет","yil, yosh (Мне 25 лет — Men 25 yoshdaman)","years (Мне 25 лет — I am 25)",0,2]
 ];
 // основные слова (показываются первыми)
 LESSON.vocab.core=["друг","друзей","ребёнок","детей","человек","людей","год","лет"];

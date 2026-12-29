@@ -17,11 +17,11 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // слова: [начальная форма, 2–4, 5+]
 const FM={
  "час":["час","часа","часов"],"минута":["минута","минуты","минут"],"рубль":["рубль","рубля","рублей"],
- "доллар":["доллар","доллара","долларов"],"евро":["евро","евра","евров"],"билет":["билет","билета","билетов"],
+ "доллар":["доллар","доллара","долларов"],"евро":["евро","евро","евро"],"билет":["билет","билета","билетов"],
  "урок":["урок","урока","уроков"],"стол":["стол","стола","столов"],
  "тысяча":["тысяча","тысячи","тысяч"],"миллион":["миллион","миллиона","миллионов"]
 };
-// у «евро» все три формы — одно слово; верная — «евро», две другие — неверные (не слова русского языка)
+// «евро» не меняется: в заданиях «выберите слово» не берётся (неслов в вариантах нет); только «верное предложение» с формами других валют
 const grp=n=>{const m=n%100,k=n%10;if(m>=11&&m<=14)return 2;if(k===1)return 0;if(k>=2&&k<=4)return 1;return 2};
 const right=(k,n)=>k==="евро"?"евро":FM[k][grp(n)];
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
@@ -67,15 +67,16 @@ function bank(sh,pk){
  const mk=(o,r)=>{const s=sh(o);return {o:s,a:s.indexOf(r)}};
  const B={};
  const pick=(arr)=>{const c=pk(arr);return {c,n:pk(c.pool)}};
+ const pickN=()=>{let r;do{r=pick(CT)}while(r.c.k==="евро");return r};
  // --- выберите слово
- B.fm=()=>{const {c,n}=pick(CT);const f=right(c.k,n);const m=mk(FM[c.k],f);
+ B.fm=()=>{const {c,n}=pickN();const f=right(c.k,n);const m=mk(FM[c.k],f);
   return {t:"choice",q:[INW,gap(c,n)],o:m.o,a:m.a,why:WHY(c.k,n,f)}};
  // --- верное предложение из трёх
- B.sn=()=>{const {c,n}=pick(CT);const f=right(c.k,n);const ss=FM[c.k].map(x=>sent(c,n,x));const good=sent(c,n,f);const m=mk(ss,good);
+ B.sn=()=>{const {c,n}=pick(CT);const f=right(c.k,n);const wg=[0,1,2].filter(x=>x!==grp(n));const ss=c.k==="евро"?[sent(c,n,"евро"),sent(c,n,FM["рубль"][wg[0]]),sent(c,n,FM["доллар"][wg[1]])]:FM[c.k].map(x=>sent(c,n,x));const good=sent(c,n,f);const m=mk(ss,good);
   return {t:"choice",q:[INS,`${c.pre} ${n} …`],o:m.o,a:m.a,why:WHY(c.k,n,f)}};
  // --- найдите ошибку: из трёх предложений одно неверное, два верных
  B.er=()=>{const used=new Set();const parts=[];let tries=0;
-  while(parts.length<3&&tries++<80){const {c,n}=pick(CT);const key=c.pre+"|"+n;if(used.has(key))continue;if(parts.some(p=>p.c.k===c.k&&p.c.pre===c.pre))continue;used.add(key);parts.push({c,n})}
+  while(parts.length<3&&tries++<80){const {c,n}=pickN();const key=c.pre+"|"+n;if(used.has(key))continue;if(parts.some(p=>p.c.k===c.k&&p.c.pre===c.pre))continue;used.add(key);parts.push({c,n})}
   const bi=Math.floor(pk([0,1,2]));const bad=parts[bi];const f=right(bad.c.k,bad.n);
   const wrong=pk(FM[bad.c.k].filter(x=>x!==f));
   const ss=parts.map((p,i)=>i===bi?sent(p.c,p.n,wrong):sent(p.c,p.n,right(p.c.k,p.n)));
@@ -85,7 +86,7 @@ function bank(sh,pk){
  B.tt=()=>{const {c,n}=pick(CTT);const f=right(c.k,n);const m=mk(FM[c.k],f);
   return {t:"choice",q:[INW,gap(c,n)],o:m.o,a:m.a,why:WHY(c.k,n,f)}};
  // --- вопрос о цене и ответ
- B.qa=()=>{const g=pk(GOODS);const k=pk(["рубль","рубль","доллар","евро"]);const pool=k==="рубль"?PRICE:k==="доллар"?PRICE_D:PRICE_E;const n=pk(pool);const f=right(k,n);const m=mk(FM[k],f);
+ B.qa=()=>{const g=pk(GOODS);const k=pk(["рубль","рубль","доллар"]);const pool=k==="рубль"?PRICE:PRICE_D;const n=pk(pool);const f=right(k,n);const m=mk(FM[k],f);
   return {t:"choice",q:[INW,`— Сколько стоит ${g}? — ${cap(g)} стоит ${n} …`],o:m.o,a:m.a,why:WHY(k,n,f)}};
  // --- впишите слово (ввод с клавиатуры)
  B.vf=()=>{const {c,n}=pick(CTV);const f=right(c.k,n);

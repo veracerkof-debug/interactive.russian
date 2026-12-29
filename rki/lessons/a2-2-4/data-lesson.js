@@ -1,39 +1,39 @@
 // Данные урока A2-2.4 «Исключения и 11–14» (модуль A2-2 «Сколько?»): диалоги, ситуации, текст «Нодира: моя семья», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения: знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно. Числа в тексте — цифрами.
 // Граница знаний: слова A1-0 … A1-11.4 и слова этого урока. Единая формула модуля (дословно в теории на uz и en): «После чисел: 1 → стол (именительный); 2, 3, 4 → стола (родительный ед.); 5 и больше → столов (родительный мн.)». Здесь: исключения друг–друзей, ребёнок–детей, человек (5 человек) — люди (много людей), год–лет; 11–14 — как 5+; составные числа — по последней цифре.
-// Герои (канон docs/rki-geroi): Нодира 21 (Самарканд, студентка) и её брат Алишер 12 (школьник); их родители Рустам 48 и Дилфуза 45; бабушка Хадича 71 и дедушка Абдулла 80 (только «ей 71 год, ему 80 лет», без имён); Ахмад 22 (Самарканд, студент); Ержан 30 (Ташкент, программист; жена и сын — за кадром, «1 ребёнок»); Кейт 24 (Ташкент, учительница английского) и Мария 23 (Ташкент, студентка-экономист).
+// Герои (канон docs/rki-geroi): Нодира 21 (Самарканд, студентка) и её брат Алишер 12 (школьник); их родители Рустам 48 и Дилфуза 45; бабушка Хадича 71 и дедушка Абдулла 80 (только «ей 71 год, ему 80 лет», без имён); Ахмад 22 (Самарканд, студент); Ержан 30 (Ташкент, программист; о его семье в уроке не говорится); Кейт 24 (Ташкент, учительница английского) и Мария 23 (Ташкент, студентка-экономист).
 // Колорит: младший брат зовёт старшую сестру «opa» (narody/uzbek.md, «ДА» 2); в узбекском числительное с счётным словом «ta» / «kishi» — существительное не меняется (сравнение в теории); парк, суббота, друзья — нейтральные детали, без цен и без выдуманных названий.
 LESSON.dlg=[
  {
   "t": "Диалог 1. Нодира и Алишер дома",
   "l": [
-   ["Алишер: ","Нодира, сколько тебе лет?","Opa, sen necha yoshdasan?","Nodira, how old are you?"],
-   ["Нодира: ","Мне 21 год. А тебе?","Men 21 yoshdaman. Sen-chi?","I am 21. And you?"],
-   ["Алишер: ","Мне 12 лет. У меня 5 друзей.","Men 12 yoshdaman. Mening 5 ta doʻstim bor.","I am 12. I have 5 friends."],
-   ["Нодира: ","А у меня 2 друга.","Menda esa 2 ta doʻst bor.","And I have 2 friends."],
-   ["Алишер: ","В классе 25 человек. Это много!","Sinfda 25 kishi bor. Bu koʻp!","There are 25 people in the class. That is a lot!"],
-   ["Нодира: ","В университете тоже много людей.","Universitetda ham odam koʻp.","There are many people at the university too."]
+   ["Алише́р: ","Нодира, сколько тебе лет?","Opa, sen necha yoshdasan?","Nodira, how old are you?"],
+   ["Ноди́ра: ","Мне 21 год. А тебе?","Men 21 yoshdaman. Sen-chi?","I am 21. And you?"],
+   ["Алише́р: ","Мне 12 лет. У меня 5 друзей.","Men 12 yoshdaman. Mening 5 ta doʻstim bor.","I am 12. I have 5 friends."],
+   ["Ноди́ра: ","А у меня 2 друга.","Menda esa 2 ta doʻst bor.","And I have 2 friends."],
+   ["Алише́р: ","В классе 25 человек. Это много!","Sinfda 25 kishi bor. Bu koʻp!","There are 25 people in the class. That is a lot!"],
+   ["Ноди́ра: ","В университете тоже много людей.","Universitetda ham odam koʻp.","There are many people at the university too."]
   ]
  },
  {
   "t": "Диалог 2. Ахмад и Ержан",
   "l": [
-   ["Ахмад: ","Ержан, сколько тебе лет?","Yerjan, necha yoshdasan?","Yerzhan, how old are you?"],
-   ["Ержан: ","Мне 30 лет. А тебе?","Men 30 yoshdaman. Sen-chi?","I am 30. And you?"],
-   ["Ахмад: ","Мне 22 года. У тебя есть дети?","Men 22 yoshdaman. Sening bolalaring bormi?","I am 22. Do you have children?"],
-   ["Ержан: ","Да, у меня 1 ребёнок.","Ha, mening 1 ta bolam bor.","Yes, I have 1 child."],
-   ["Ахмад: ","А у меня 14 друзей! В субботу мы будем в парке.","Mening esa 14 ta doʻstim bor! Shanba kuni biz parkda boʻlamiz.","And I have 14 friends! On Saturday we will be in the park."],
-   ["Ержан: ","Хорошо! В парке будет много людей.","Yaxshi! Parkda odam koʻp boʻladi.","Good! There will be many people in the park."]
+   ["Ахма́д: ","Ержан, сколько тебе лет?","Yerjan, necha yoshdasan?","Yerzhan, how old are you?"],
+   ["Ержа́н: ","Мне 30 лет. А тебе?","Men 30 yoshdaman. Sen-chi?","I am 30. And you?"],
+   ["Ахма́д: ","Мне 22 года. У тебя много друзей?","Men 22 yoshdaman. Doʻstlaring koʻpmi?","I am 22. Do you have a lot of friends?"],
+   ["Ержа́н: ","8 друзей. А у тебя?","8 ta doʻstim bor. Senda-chi?","8 friends. And you?"],
+   ["Ахма́д: ","А у меня 14 друзей! В субботу мы будем в парке.","Mening esa 14 ta doʻstim bor! Shanba kuni biz parkda boʻlamiz.","And I have 14 friends! On Saturday we will be in the park."],
+   ["Ержа́н: ","Хорошо! В парке будет много людей.","Yaxshi! Parkda odam koʻp boʻladi.","Good! There will be many people in the park."]
   ]
  },
  {
   "t": "Диалог 3. Кейт и Мария",
   "l": [
-   ["Мария: ","Кейт, сколько детей в классе?","Keyt, sinfda nechta bola bor?","Kate, how many children are there in the class?"],
+   ["Мари́я: ","Кейт, сколько детей в классе?","Keyt, sinfda nechta bola bor?","Kate, how many children are there in the class?"],
    ["Кейт: ","11 детей. А сколько тебе лет, Мария?","11 ta bola. Mariya, sen necha yoshdasan?","11 children. And how old are you, Maria?"],
-   ["Мария: ","Мне 23 года. А тебе?","Men 23 yoshdaman. Sen-chi?","I am 23. And you?"],
+   ["Мари́я: ","Мне 23 года. А тебе?","Men 23 yoshdaman. Sen-chi?","I am 23. And you?"],
    ["Кейт: ","Мне 24 года.","Men 24 yoshdaman.","I am 24."],
-   ["Мария: ","Хорошо! 11 детей — это много!","Yaxshi! 11 ta bola — bu koʻp!","Good! 11 children is a lot!"]
+   ["Мари́я: ","Хорошо! 11 детей — это много!","Yaxshi! 11 ta bola — bu koʻp!","Good! 11 children is a lot!"]
   ]
  }
 ];

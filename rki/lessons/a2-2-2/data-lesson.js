@@ -7,34 +7,34 @@ LESSON.dlg=[
  {
   "t": "Диалог 1. Алишер и Нодира дома",
   "l": [
-   ["Алишер: ","Нодира, сегодня у меня 4 урока.","Nodira, bugun mening 4 ta darsim bor.","Nodira, today I have 4 lessons."],
-   ["Нодира: ","Это много! Один урок — 45 минут?","Bu koʻp! Bitta dars 45 daqiqami?","That is a lot! One lesson is 45 minutes?"],
-   ["Алишер: ","Да, один урок — 45 минут. А в университете?","Ha, bitta dars 45 daqiqa. Universitetda-chi?","Yes, one lesson is 45 minutes. And at the university?"],
-   ["Нодира: ","В университете один урок — 90 минут.","Universitetda bitta dars 90 daqiqa.","At the university one lesson is 90 minutes."],
-   ["Алишер: ","90 минут! Потом я играю в футбол 1 час, а ты читаешь 2 часа?","90 daqiqa! Keyin men 1 soat futbol oʻynayman, sen esa 2 soat kitob oʻqiysanmi?","90 minutes! Then I play football for 1 hour, and you read for 2 hours?"],
-   ["Нодира: ","Да. Вечером мы пьём чай вместе.","Ha. Kechqurun birga choy ichamiz.","Yes. In the evening we have tea together."]
+   ["Алише́р: ","Нодира, сегодня у меня 4 урока.","Nodira, bugun mening 4 ta darsim bor.","Nodira, today I have 4 lessons."],
+   ["Ноди́ра: ","Это много! Один урок — 45 минут?","Bu koʻp! Bitta dars 45 daqiqami?","That is a lot! One lesson is 45 minutes?"],
+   ["Алише́р: ","Да, один урок — 45 минут. А в университете?","Ha, bitta dars 45 daqiqa. Universitetda-chi?","Yes, one lesson is 45 minutes. And at the university?"],
+   ["Ноди́ра: ","В университете один урок — 90 минут.","Universitetda bitta dars 90 daqiqa.","At the university one lesson is 90 minutes."],
+   ["Алише́р: ","90 минут! Потом я играю в футбол 1 час, а ты читаешь 2 часа?","90 daqiqa! Keyin men 1 soat futbol oʻynayman, sen esa 2 soat kitob oʻqiysanmi?","90 minutes! Then I play football for 1 hour, and you read for 2 hours?"],
+   ["Ноди́ра: ","Да. Вечером мы пьём чай вместе.","Ha. Kechqurun birga choy ichamiz.","Yes. In the evening we have tea together."]
   ]
  },
  {
   "t": "Диалог 2. В магазине (покупатель и продавец)",
   "l": [
-   ["Покупатель: ","Здравствуйте! Сколько стоит хлеб?","Assalomu alaykum! Non qancha turadi?","Hello! How much is the bread?"],
-   ["Продавец: ","Хлеб стоит 5 рублей. Пожалуйста!","Non 5 rubl. Marhamat!","The bread costs 5 roubles. Here you are!"],
-   ["Покупатель: ","А сыр?","Pishloq-chi?","And the cheese?"],
-   ["Продавец: ","Сыр стоит 21 рубль.","Pishloq 21 rubl turadi.","The cheese costs 21 roubles."],
-   ["Покупатель: ","Дайте, пожалуйста, хлеб и сыр. Вот 30 рублей.","Iltimos, non va pishloq bering. Mana 30 rubl.","Give me the bread and the cheese, please. Here are 30 roubles."],
-   ["Продавец: ","Спасибо! Вот сдача — 4 рубля.","Rahmat! Mana qaytim — 4 rubl.","Thank you! Here is your change — 4 roubles."]
+   ["Покупа́тель: ","Здравствуйте! Сколько стоит хлеб?","Assalomu alaykum! Non qancha turadi?","Hello! How much is the bread?"],
+   ["Продаве́ц: ","Хлеб стоит 5 рублей. Пожалуйста!","Non 5 rubl. Marhamat!","The bread costs 5 roubles. Here you are!"],
+   ["Покупа́тель: ","А сыр?","Pishloq-chi?","And the cheese?"],
+   ["Продаве́ц: ","Сыр стоит 21 рубль.","Pishloq 21 rubl turadi.","The cheese costs 21 roubles."],
+   ["Покупа́тель: ","Дайте, пожалуйста, хлеб и сыр. Вот 30 рублей.","Iltimos, non va pishloq bering. Mana 30 rubl.","Give me the bread and the cheese, please. Here are 30 roubles."],
+   ["Продаве́ц: ","Спасибо! Вот сдача — 4 рубля.","Rahmat! Mana qaytim — 4 rubl.","Thank you! Here is your change — 4 roubles."]
   ]
  },
  {
   "t": "Диалог 3. Ахмад на вокзале",
   "l": [
-   ["Ахмад: ","Здравствуйте! Мы едем вместе. Дайте, пожалуйста, 5 билетов.","Assalomu alaykum! Biz birga ketyapmiz. Iltimos, 5 ta bilet bering.","Hello! We are travelling together. Give me 5 tickets, please."],
-   ["Кассир: ","Пожалуйста. Поезд едет 4 часа.","Marhamat. Poyezd 4 soat yuradi.","Here you are. The train takes 4 hours."],
-   ["Ахмад: ","4 часа — это хорошо! И ещё 2 билета, пожалуйста.","4 soat — bu yaxshi! Yana 2 ta bilet, iltimos.","4 hours — that is good! And 2 more tickets, please."],
-   ["Кассир: ","Пожалуйста. Это 7 билетов.","Marhamat. Bu 7 ta bilet.","Here you are. That is 7 tickets."],
-   ["Ахмад: ","Спасибо!","Rahmat!","Thank you!"],
-   ["Кассир: ","Пожалуйста!","Marhamat!","You are welcome!"]
+   ["Ахма́д: ","Здравствуйте! Мы едем вместе. Дайте, пожалуйста, 5 билетов.","Assalomu alaykum! Biz birga ketyapmiz. Iltimos, 5 ta bilet bering.","Hello! We are travelling together. Give me 5 tickets, please."],
+   ["Касси́р: ","Пожалуйста. Поезд едет 4 часа.","Marhamat. Poyezd 4 soat yuradi.","Here you are. The train takes 4 hours."],
+   ["Ахма́д: ","4 часа — это хорошо! И ещё 2 билета, пожалуйста.","4 soat — bu yaxshi! Yana 2 ta bilet, iltimos.","4 hours — that is good! And 2 more tickets, please."],
+   ["Касси́р: ","Пожалуйста. Это 7 билетов.","Marhamat. Bu 7 ta bilet.","Here you are. That is 7 tickets."],
+   ["Ахма́д: ","Спасибо!","Rahmat!","Thank you!"],
+   ["Касси́р: ","Пожалуйста!","Marhamat!","You are welcome!"]
   ]
  }
 ];

@@ -2,9 +2,9 @@
 RKI.add("exercises",[
  LESSON._X({n:11,st:3,req:1,min:4,g:"Сколько?",
  ru:"Напиши'те вопро'с: «Ско'лько у тебя' …?»",
- uz:"Savol yozing: «Ско'лько у тебя' …?» (Sendа nechta …?). Misol: стол → Ско'лько у вас столо'в? «Ско'лько» dan keyin — 5 dan keyingi shakl.",
- en:"Write a question: «Ско'лько у тебя' …?» (How many … do you have?). Example: стол → Ско'лько у вас столо'в? After «Ско'лько» — the same form as after 5.",
- obr:"стол → Ско'лько у вас столо'в?",
+ uz:"Savol yozing: «Ско'лько у тебя' …?» (Senda nechta …?). Misol: стол → Ско'лько у тебя' столо'в? «Ско'лько» dan keyin — 5 dan keyingi shakl.",
+ en:"Write a question: «Ско'лько у тебя' …?» (How many … do you have?). Example: стол → Ско'лько у тебя' столо'в? After «Ско'лько» — the same form as after 5.",
+ obr:"стол → Ско'лько у тебя' столо'в?",
  items:["1) кни'га","2) тетра'дь","3) слова'рь","4) уро'к (за'втра)","5) биле'т"],
  key:"1) Ско'лько у тебя' книг? 2) Ско'лько у тебя' тетра'дей? 3) Ско'лько у тебя' словаре'й? 4) Ско'лько у тебя' уро'ков за'втра? 5) Ско'лько у тебя' биле'тов?",
  ku:"Model: «Ско'лько» + «у тебя'» + soʻz (koʻplikdagi qaratqich): книг, тетра'дей, словаре'й, уро'ков, биле'тов. Boshqa tartib ham mumkin: «Ско'лько книг у тебя'?» Oxirida «?» yoziladi.",

@@ -7,34 +7,34 @@ LESSON.dlg=[
  {
   "t": "Диалог 1. Нодира и Алишер дома",
   "l": [
-   ["Алишер: ","Нодира, сколько у тебя книг?","Opa, senda nechta kitob bor?","Nodira, how many books do you have?"],
-   ["Нодира: ","Много! 30 книг и 3 словаря.","Koʻp! 30 ta kitob va 3 ta lugʻat.","A lot! 30 books and 3 dictionaries."],
-   ["Алишер: ","30 книг! А у меня 2 книги и 6 тетрадей.","30 ta kitob! Menda esa 2 ta kitob va 6 ta daftar bor.","30 books! And I have 2 books and 6 notebooks."],
-   ["Нодира: ","А завтра у тебя много уроков?","Ertaga senda darslar koʻpmi?","And tomorrow, do you have a lot of lessons?"],
-   ["Алишер: ","Да, 5 уроков. Потом буду играть в футбол!","Ha, 5 ta dars. Keyin futbol oʻynayman!","Yes, 5 lessons. Then I will play football!"],
-   ["Нодира: ","Хорошо! А я вечером буду дома и буду читать.","Yaxshi! Men esa kechqurun uyda boʻlaman va kitob oʻqiyman.","Good! And in the evening I will be at home and will read."]
+   ["Алише́р: ","Нодира, сколько у тебя книг?","Opa, senda nechta kitob bor?","Nodira, how many books do you have?"],
+   ["Ноди́ра: ","Много! 30 книг и 3 словаря.","Koʻp! 30 ta kitob va 3 ta lugʻat.","A lot! 30 books and 3 dictionaries."],
+   ["Алише́р: ","30 книг! А у меня 2 книги и 6 тетрадей.","30 ta kitob! Menda esa 2 ta kitob va 6 ta daftar bor.","30 books! And I have 2 books and 6 notebooks."],
+   ["Ноди́ра: ","А завтра у тебя много уроков?","Ertaga senda darslar koʻpmi?","And tomorrow, do you have a lot of lessons?"],
+   ["Алише́р: ","Да, 5 уроков. Потом буду играть в футбол!","Ha, 5 ta dars. Keyin futbol oʻynayman!","Yes, 5 lessons. Then I will play football!"],
+   ["Ноди́ра: ","Хорошо! А я вечером буду дома и буду читать.","Yaxshi! Men esa kechqurun uyda boʻlaman va kitob oʻqiyman.","Good! And in the evening I will be at home and will read."]
   ]
  },
  {
   "t": "Диалог 2. Ахмад в магазине",
   "l": [
-   ["Ахмад: ","Скажите, пожалуйста, у вас есть словари?","Iltimos, sizda lugʻatlar bormi?","Excuse me, do you have dictionaries?"],
-   ["Продавец: ","Да, есть. Сколько вам нужно?","Ha, bor. Sizga nechta kerak?","Yes, we do. How many do you need?"],
-   ["Ахмад: ","Мне нужно 3 словаря и 5 тетрадей.","Menga 3 ta lugʻat va 5 ta daftar kerak.","I need 3 dictionaries and 5 notebooks."],
-   ["Продавец: ","Пожалуйста. Вот 3 словаря и 5 тетрадей.","Marhamat. Mana, 3 ta lugʻat va 5 ta daftar.","Here you are. Here are 3 dictionaries and 5 notebooks."],
-   ["Ахмад: ","Спасибо! А книги у вас есть? Много?","Rahmat! Kitoblar ham bormi? Koʻpmi?","Thank you! And do you have books? A lot?"],
-   ["Продавец: ","Да, много — 20 книг.","Ha, koʻp — 20 ta kitob bor.","Yes, a lot — 20 books."]
+   ["Ахма́д: ","Скажите, пожалуйста, у вас есть словари?","Iltimos, sizda lugʻatlar bormi?","Excuse me, do you have dictionaries?"],
+   ["Продаве́ц: ","Да, есть. Сколько вам нужно?","Ha, bor. Sizga nechta kerak?","Yes, we do. How many do you need?"],
+   ["Ахма́д: ","Мне нужно 3 словаря и 5 тетрадей.","Menga 3 ta lugʻat va 5 ta daftar kerak.","I need 3 dictionaries and 5 notebooks."],
+   ["Продаве́ц: ","Пожалуйста. Вот 3 словаря и 5 тетрадей.","Marhamat. Mana, 3 ta lugʻat va 5 ta daftar.","Here you are. Here are 3 dictionaries and 5 notebooks."],
+   ["Ахма́д: ","Спасибо! А книги у вас есть? Много?","Rahmat! Kitoblar ham bormi? Koʻpmi?","Thank you! And do you have books? A lot?"],
+   ["Продаве́ц: ","Да, много — 20 книг.","Ha, koʻp — 20 ta kitob bor.","Yes, a lot — 20 books."]
   ]
  },
  {
   "t": "Диалог 3. Кейт и Мария",
   "l": [
    ["Кейт: ","Мария, завтра у меня 6 уроков. А у тебя?","Mariya, ertaga mening 6 ta darsim bor. Senda-chi?","Maria, tomorrow I have 6 lessons. And you?"],
-   ["Мария: ","А у меня нет уроков! Я буду дома.","Menda esa dars yoʻq! Men uyda boʻlaman.","And I have no lessons! I will be at home."],
+   ["Мари́я: ","А у меня нет уроков! Я буду дома.","Menda esa dars yoʻq! Men uyda boʻlaman.","And I have no lessons! I will be at home."],
    ["Кейт: ","Нет уроков! Что ты будешь делать?","Dars yoʻq! Nima qilasan?","No lessons! What will you do?"],
-   ["Мария: ","Буду читать. У меня много книг — 20!","Kitob oʻqiyman. Menda kitoblar koʻp — 20 ta!","I will read. I have a lot of books — 20!"],
-   ["Кейт: ","20 книг! А у меня в Ташкенте только 5 книг.","20 ta kitob! Mendа esa Toshkentda atigi 5 ta kitob bor.","20 books! And I have only 5 books in Tashkent."],
-   ["Мария: ","Хорошо! Завтра я буду читать, а ты будешь работать.","Yaxshi! Ertaga men kitob oʻqiyman, sen esa ishlaysan.","Good! Tomorrow I will read, and you will work."]
+   ["Мари́я: ","Буду читать. У меня много книг — 20!","Kitob oʻqiyman. Menda kitoblar koʻp — 20 ta!","I will read. I have a lot of books — 20!"],
+   ["Кейт: ","20 книг! А у меня в Ташкенте только 5 книг.","20 ta kitob! Menda esa Toshkentda atigi 5 ta kitob bor.","20 books! And I have only 5 books in Tashkent."],
+   ["Мари́я: ","Хорошо! Завтра я буду читать, а ты будешь работать.","Yaxshi! Ertaga men kitob oʻqiyman, sen esa ishlaysan.","Good! Tomorrow I will read, and you will work."]
   ]
  }
 ];

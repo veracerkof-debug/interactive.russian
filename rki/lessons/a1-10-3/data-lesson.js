@@ -31,7 +31,7 @@ LESSON.dlg=[
   "t": "Диалог 3. Нодира и Анна: кем работает?",
   "l": [
    ["Нодира: ","Анна, кем работает твоя мама?","Anna, onang kim boʻlib ishlaydi?","Anna, what does your mum do for a living?"],
-   ["Анна: ","Моя мама работает врачом. А твоя мама?","Mening onam shifokor boʻlib ishlaydi. Seningki-chi?","My mum works as a doctor. And yours?"],
+   ["Анна: ","Моя мама работает врачом. А твоя мама?","Mening onam shifokor boʻlib ishlaydi. Seningki-chi? (ogʻzaki; toʻliq: «Sening onang-chi?»)","My mum works as a doctor. And yours?"],
    ["Нодира: ","Моя мама работает учителем. Папа тоже работает учителем.","Mening onam oʻqituvchi boʻlib ishlaydi. Dadam ham oʻqituvchi boʻlib ishlaydi.","My mum works as a teacher. My dad also works as a teacher."],
    ["Анна: ","Хорошо!","Yaxshi!","Good!"]
   ]
@@ -41,14 +41,14 @@ LESSON.sit=[
  {
   "t": "С кем? С чем?",
   "l": [
-   ["Алишер идёт с мамой. Нодира идёт с подругой. Ахмад идёт с другом Ержаном.","Alisher oyisi bilan ketyapti. Nodira dugonasi bilan ketyapti. Ahmad doʻsti Yerjan bilan ketyapti.","Alisher goes with his mum. Nodira goes with a friend (a girl). Ahmad goes with his friend Yerjan."],
+   ["Алишер идёт с мамой. Нодира идёт с подругой. Ахмад идёт с другом Ержаном.","Alisher onasi bilan ketyapti. Nodira dugonasi bilan ketyapti. Ahmad doʻsti Yerjan bilan ketyapti.","Alisher goes with his mum. Nodira goes with a friend (a girl). Ahmad goes with his friend Yerjan."],
    ["Чай с лимоном. Кофе с молоком. Чай с сахаром. Хлеб с сыром.","Limonli choy. Sutli kofe. Shakarli choy. Pishloqli non.","Tea with lemon. Coffee with milk. Tea with sugar. Bread with cheese."]
   ]
  },
  {
   "t": "Кем работает?",
   "l": [
-   ["Я работаю учителем. Он работает врачом. Она работает продавцом. Мужчина в кафе работает официантом.","Men oʻqituvchi boʻlib ishlayman. U shifokor boʻlib ishlaydi. U sotuvchi boʻlib ishlaydi. Kafedagi erkak ofitsiant boʻlib ishlaydi.","I work as a teacher. He works as a doctor. She works as a shop assistant. The man in the café works as a waiter."],
+   ["Я работаю учителем. Она работает врачом. Он работает продавцом. Мужчина в кафе работает официантом.","Men oʻqituvchi boʻlib ishlayman. U shifokor boʻlib ishlaydi. U sotuvchi boʻlib ishlaydi. Kafedagi erkak ofitsiant boʻlib ishlaydi.","I work as a teacher. He works as a doctor. She works as a shop assistant. The man in the café works as a waiter."],
    ["— Кем ты работаешь? — Я работаю учителем.","— Sen kim boʻlib ishlaysan? — Men oʻqituvchi boʻlib ishlayman.","— What do you do for a living? — I work as a teacher."]
   ]
  },
@@ -73,7 +73,7 @@ LESSON.text={
   "Men kafedaman: ukam Alisher va doʻstim Ahmad bilan.",
   "Men sutli kofe buyurtma qilaman. Alisher limonli choy buyurtma qiladi.",
   "Ahmad shakarli choy buyurtma qiladi.",
-  "Oyim uyda. U oʻqituvchi boʻlib ishlaydi."
+  "Onam uyda. U oʻqituvchi boʻlib ishlaydi."
  ],
  "e": [
   "My name is Nodira. Today is my birthday.",
@@ -85,9 +85,9 @@ LESSON.text={
 };
 LESSON.models=[
  {
-  "ru": "Меня зовут Кейт. Я живу в Ташкенте. Я работаю учителем. Я люблю кофе с молоком. Сегодня я иду в кафе с подругой Марией.",
-  "uz": "Mening ismim Keyt. Men Toshkentda yashayman. Men oʻqituvchi boʻlib ishlayman. Men sutli kofeni yaxshi koʻraman. Bugun men dugonam Mariya bilan kafega boraman.",
-  "en": "My name is Kate. I live in Tashkent. I work as a teacher. I like coffee with milk. Today I am going to a café with my friend Maria."
+  "ru": "Меня зовут Кейт. Я живу в Ташкенте. Я учительница. Я работаю в школе. Я люблю кофе с молоком. Сегодня я иду в кафе с подругой Марией.",
+  "uz": "Mening ismim Keyt. Men Toshkentda yashayman. Men oʻqituvchiman. Men maktabda ishlayman. Men sutli kofeni yaxshi koʻraman. Bugun men dugonam Mariya bilan kafega boraman.",
+  "en": "My name is Kate. I live in Tashkent. I am a teacher. I work at a school. I like coffee with milk. Today I am going to a café with my friend Maria."
  },
  {
   "ru": "Меня зовут Анна. Я живу в Ташкенте. Моя мама работает врачом. Я люблю чай с лимоном. Я иду в кафе с подругой.",
@@ -95,8 +95,8 @@ LESSON.models=[
   "en": "My name is Anna. I live in Tashkent. My mum works as a doctor. I like tea with lemon. I am going to a café with a friend."
  },
  {
-  "ru": "Меня зовут Алишер. Я живу в Самарканде. Я иду в кафе с сестрой Нодирой и с Ахмадом. Я люблю чай с сахаром.",
-  "uz": "Mening ismim Alisher. Men Samarqandda yashayman. Men opam Nodira va Ahmad bilan kafega boraman. Men shakarli choyni yaxshi koʻraman.",
-  "en": "My name is Alisher. I live in Samarkand. I am going to a café with my sister Nodira and with Ahmad. I like tea with sugar."
+  "ru": "Меня зовут Алишер. Я живу в Самарканде. Я иду в кафе с сестрой Нодирой и с Ахмадом. Я люблю чай с лимоном.",
+  "uz": "Mening ismim Alisher. Men Samarqandda yashayman. Men opam Nodira va Ahmad bilan kafega boraman. Men limonli choyni yaxshi koʻraman.",
+  "en": "My name is Alisher. I live in Samarkand. I am going to a café with my sister Nodira and with Ahmad. I like tea with lemon."
  }
 ];

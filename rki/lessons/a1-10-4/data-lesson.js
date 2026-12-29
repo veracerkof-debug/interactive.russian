@@ -32,7 +32,7 @@ LESSON.dlg=[
    ["Алишер: ","Нодира, с кем ты разговариваешь?","Nodira, kim bilan gaplashyapsan?","Nodira, who are you talking to?"],
    ["Нодира: ","С подругой. Вечером мы встречаемся в кафе.","Dugonam bilan. Kechqurun kafeda uchrashamiz.","With my friend. In the evening we are meeting in a café."],
    ["Алишер: ","А мне можно в кафе?","Menga kafega borsa boʻladimi?","May I come to the café?"],
-   ["Нодира: ","Да, можно. Ты мой брат!","Ha, mumkin. Sen mening ukamsan!","Yes, you may. You are my brother!"],
+   ["Нодира: ","Да, можно. Ты мой брат, мы идём вместе!","Ha, mumkin. Sen mening ukamsan, birga boramiz!","Yes, you may. You are my brother, we go together!"],
    ["Алишер: ","Хорошо! О чём мы там говорим? О футболе?","Yaxshi! U yerda nima haqida gaplashamiz? Futbol haqidami?","Good! What do we talk about there? About football?"],
    ["Нодира: ","Нет! Сегодня мы говорим о празднике и о торте.","Yoʻq! Bugun biz bayram va tort haqida gaplashamiz.","No! Today we talk about the party and the cake."]
   ]
@@ -67,7 +67,7 @@ LESSON.sit=[
   "t": "Кем работает?",
   "l": [
    ["— Кем ты работаешь? — Я работаю учителем.","— Kim boʻlib ishlaysan? — Men oʻqituvchi boʻlib ishlayman.","— What do you do for a living? — I work as a teacher."],
-   ["Кейт работает учительницей. Лариса работает врачом.","Keyt oʻqituvchi boʻlib ishlaydi. Larisa shifokor boʻlib ishlaydi.","Kate works as a teacher. Larisa works as a doctor."],
+   ["Мама Анны работает врачом. Мой друг работает официантом.","Annaning onasi shifokor boʻlib ishlaydi. Doʻstim ofitsiant boʻlib ishlaydi.","Anna's mum works as a doctor. My friend works as a waiter."],
    ["Папа Нодиры и Алишера работает учителем. Официант работает в кафе.","Nodira va Alisherning dadasi oʻqituvchi boʻlib ishlaydi. Ofitsiant kafeda ishlaydi.","The father of Nodira and Alisher works as a teacher. The waiter works in a café."]
   ]
  }
@@ -112,13 +112,13 @@ LESSON.models=[
   "en": "My name is Nodira. Today is my birthday. I am meeting my brother and a friend in a café. We talk about music and football. We feel good."
  },
  {
-  "ru": "Меня зовут Алишер. Мне 12 лет. Я гуляю с другом. Мы говорим о футболе. Мне нравится футбол. Я учусь в школе.",
-  "uz": "Mening ismim Alisher. Men 12 yoshdaman. Men doʻstim bilan sayr qilaman. Biz futbol haqida gaplashamiz. Menga futbol yoqadi. Men maktabda oʻqiyman.",
-  "en": "My name is Alisher. I am 12. I walk with a friend. We talk about football. I like football. I study at school."
+  "ru": "Меня зовут Алишер. Мне 12 лет. Я гуляю с другом. Мы говорим о футболе. Мне нравится футбол. Я школьник.",
+  "uz": "Mening ismim Alisher. Men 12 yoshdaman. Men doʻstim bilan sayr qilaman. Biz futbol haqida gaplashamiz. Menga futbol yoqadi. Men maktab oʻquvchisiman.",
+  "en": "My name is Alisher. I am 12. I walk with a friend. We talk about football. I like football. I am a schoolboy."
  },
  {
-  "ru": "Меня зовут Кейт. Мне 24 года. Я работаю учительницей. Я живу в Ташкенте. Я разговариваю с мамой. Мы говорим о работе и о Лондоне.",
-  "uz": "Mening ismim Keyt. Men 24 yoshdaman. Men oʻqituvchi boʻlib ishlayman. Men Toshkentda yashayman. Men onam bilan gaplashaman. Biz ish va London haqida gaplashamiz.",
-  "en": "My name is Kate. I am 24. I work as a teacher. I live in Tashkent. I talk with my mum. We talk about work and about London."
+  "ru": "Меня зовут Кейт. Мне 24 года. Я учительница. Я работаю в школе. Я живу в Ташкенте. Я разговариваю с мамой. Мы говорим о работе и о Лондоне.",
+  "uz": "Mening ismim Keyt. Men 24 yoshdaman. Men oʻqituvchiman. Men maktabda ishlayman. Men Toshkentda yashayman. Men onam bilan gaplashaman. Biz ish va London haqida gaplashamiz.",
+  "en": "My name is Kate. I am 24. I am a teacher. I work at a school. I live in Tashkent. I talk with my mum. We talk about work and about London."
  }
 ];

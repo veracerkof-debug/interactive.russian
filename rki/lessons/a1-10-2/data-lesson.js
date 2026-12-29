@@ -9,9 +9,9 @@ LESSON.dlg=[
   "l": [
    ["Официант: ","Здравствуйте! Вот чай и хлеб. Пожалуйста!","Assalomu alaykum! Mana choy va non. Marhamat!","Hello! Here are tea and bread. Please!"],
    ["Нодира: ","Спасибо!","Rahmat!","Thank you!"],
-   ["Алишер: ","Нодира, сколько тебе лет сегодня?","Opa, bugun necha yoshdasan?","Nodira, how old are you today?"],
+   ["Алишер: ","Нодира, сколько тебе лет сегодня?","Opa, bugun necha yoshga toʻldingiz?","Nodira, how old are you today?"],
    ["Нодира: ","Мне 21 год. А тебе 12 лет! Ахмад, а сколько тебе лет?","Men 21 yoshdaman. Sen esa 12 yoshdasan! Ahmad, sen necha yoshdasan?","I am 21. And you are 12! Ahmad, how old are you?"],
-   ["Ахмад: ","Мне 22 года. Нодира, как тебе здесь?","Men 22 yoshdaman. Nodira, bu yerda senga qanday?","I am 22. Nodira, how do you like it here?"],
+   ["Ахмад: ","Мне 22 года. Нодира, как тебе здесь?","Men 22 yoshdaman. Nodira, bu yerda senga yoqyaptimi?","I am 22. Nodira, how do you like it here?"],
    ["Нодира: ","Мне здесь очень хорошо! Тепло и весело.","Menga bu yerda juda yaxshi! Iliq va quvnoq.","I feel very good here! It is warm and fun."],
    ["Алишер: ","А мне интересно!","Menga esa qiziq!","And I find it interesting!"]
   ]
@@ -21,14 +21,14 @@ LESSON.dlg=[
   "l": [
    ["Саша: ","Анна, мне скучно!","Anna, men zerikdim!","Anna, I am bored!"],
    ["Анна: ","Саша, тебе 5 лет. Вот альбом и карандаш. Рисуем вместе?","Sasha, sen 5 yoshdasan. Mana albom va qalam. Birga chizamizmi?","Sasha, you are 5. Here are an album and a pencil. Shall we draw together?"],
-   ["Саша: ","Да! Мне уже весело!","Ha! Endi menga quvnoq!","Yes! I am already having fun!"],
-   ["Анна: ","Хорошо! Нам весело.","Yaxshi! Bizga quvnoq.","Good! We are having fun."]
+   ["Саша: ","Да! Мне уже весело!","Ha! Endi men quvnoqman!","Yes! I am already having fun!"],
+   ["Анна: ","Хорошо! Нам весело.","Yaxshi! Biz quvnoqmiz.","Good! We are having fun."]
   ]
  },
  {
   "t": "Диалог 3. Кейт и Мария",
   "l": [
-   ["Мария: ","Кейт, привет! Как тебе в Ташкенте?","Keyt, salom! Toshkentda senga qanday?","Kate, hi! How do you like Tashkent?"],
+   ["Мария: ","Кейт, привет! Как тебе в Ташкенте?","Keyt, salom! Toshkentda senga yoqyaptimi?","Kate, hi! How do you like Tashkent?"],
    ["Кейт: ","Мне здесь интересно! Но зимой мне холодно.","Menga bu yerda qiziq! Lekin qishda menga sovuq.","I find it interesting here! But in winter I am cold."],
    ["Мария: ","Тебе холодно? Вот чай!","Senga sovuqmi? Mana choy!","Are you cold? Here is tea!"],
    ["Кейт: ","Спасибо, Мария! Сейчас мне тепло.","Rahmat, Mariya! Hozir menga iliq.","Thank you, Maria! Now I am warm."],
@@ -42,23 +42,23 @@ LESSON.sit=[
   "l": [
    ["Мне 12 лет. Тебе 15 лет. Ему 22 года. Ей 21 год.","Men 12 yoshdaman. Sen 15 yoshdasan. U (erkak) 22 yoshda. U (ayol) 21 yoshda.","I am 12. You are 15. He is 22. She is 21."],
    ["— Сколько вам лет? — Мне 30 лет.","— Siz necha yoshdasiz? — Men 30 yoshdaman.","— How old are you? — I am 30."],
-   ["Нодире 21 год. Алишеру 12 лет. Брату 5 лет. Маме 44 года. Папе 46 лет.","Nodira 21 yoshda. Alisher 12 yoshda. Ukam 5 yoshda. Onam 44 yoshda. Otam 46 yoshda.","Nodira is 21. Alisher is 12. My brother is 5. My mother is 44. My father is 46."]
+   ["Нодире 21 год. Алишеру 12 лет. Анне 15 лет. Брату 5 лет. Маме 44 года. Папе 46 лет.","Nodira 21 yoshda. Alisher 12 yoshda. Anna 15 yoshda. Ukasi 5 yoshda. Onasi 44 yoshda. Otasi 46 yoshda.","Nodira is 21. Alisher is 12. Anna is 15. Her brother is 5. Her mother is 44. Her father is 46."]
   ]
  },
  {
   "t": "Мне холодно",
   "l": [
-   ["Мне холодно. Тебе жарко. Ему скучно. Ей интересно.","Menga sovuq. Senga issiq. Unga (erkak) zerikarli. Unga (ayol) qiziq.","I am cold. You are hot. He is bored. She is interested."],
-   ["Нам тепло. Вам весело? Им хорошо.","Bizga iliq. Sizga quvnoqmi? Ularga yaxshi.","We are warm. Are you having fun? They are fine."],
+   ["Мне холодно. Тебе жарко. Ему скучно. Ей интересно.","Menga sovuq. Senga issiq. U (erkak) zerikdi. Unga (ayol) qiziq.","I am cold. You are hot. He is bored. She is interested."],
+   ["Нам тепло. Вам весело? Им хорошо.","Bizga iliq. Quvnoqmisiz? Ularga yaxshi.","We are warm. Are you having fun? They feel good."],
    ["На улице снег. На улице холодно, а в кафе тепло.","Koʻchada qor. Koʻchada sovuq, kafeda esa iliq.","There is snow outside. It is cold outside, but warm in the café."]
   ]
  },
  {
   "t": "Как тебе?",
   "l": [
-   ["— Как тебе здесь? — Мне здесь хорошо.","— Bu yerda senga qanday? — Menga bu yerda yaxshi.","— How do you find it here? — I feel good here."],
-   ["— Как вам в кафе? — Нам тепло и весело.","— Kafede sizga qanday? — Bizga iliq va quvnoq.","— How do you like the café? — We are warm and having fun."],
-   ["— Как им там? — Им там интересно.","— Ularga u yerda qanday? — Ularga u yerda qiziq.","— How is it for them there? — They find it interesting there."]
+   ["— Как тебе здесь? — Мне здесь хорошо.","— Bu yerda senga yoqyaptimi? — Menga bu yerda yaxshi.","— How do you find it here? — I feel good here."],
+   ["— Как вам в кафе? — Нам тепло и весело.","— Kafeda sizga yoqyaptimi? — Bizga iliq, biz quvnoqmiz.","— How do you like the café? — We are warm and having fun."],
+   ["— Как им там? — Им там интересно.","— Ularga u yerda yoqyaptimi? — Ularga u yerda qiziq.","— How is it for them there? — They find it interesting there."]
   ]
  }
 ];
@@ -76,7 +76,7 @@ LESSON.text={
   "Bugun Nodiraning tugʻilgan kuni. Nodira — mening opam. U 21 yoshda.",
   "Biz kafedamiz. Koʻchada sovuq, kafeda esa iliq.",
   "Bu yerda Ahmad, Nodiraning doʻsti. U 22 yoshda.",
-  "Bizga juda quvnoq!"
+  "Biz juda quvnoqmiz!"
  ],
  "e": [
   "My name is Alisher. I am 12.",
@@ -94,12 +94,12 @@ LESSON.models=[
  },
  {
   "ru": "Меня зовут Анна. Мне 15 лет. Брату 5 лет. Маме 44 года. Папе 46 лет. Брату иногда скучно. Мы рисуем, и нам весело.",
-  "uz": "Mening ismim Anna. Men 15 yoshdaman. Ukam 5 yoshda. Onam 44 yoshda. Otam 46 yoshda. Ukam ba'zan zerikadi. Biz rasm chizamiz va bizga quvnoq.",
+  "uz": "Mening ismim Anna. Men 15 yoshdaman. Ukam 5 yoshda. Onam 44 yoshda. Otam 46 yoshda. Ukam ba'zan zerikadi. Biz rasm chizamiz va quvnoqmiz.",
   "en": "My name is Anna. I am 15. My brother is 5. My mother is 44. My father is 46. My brother is sometimes bored. We draw, and we have fun."
  },
  {
   "ru": "Меня зовут Мария. Мне 23 года. Дома папа Арам и друзья. Нам тепло и весело. Мне очень хорошо!",
-  "uz": "Mening ismim Mariya. Men 23 yoshdaman. Uyda dadam Aram va doʻstlarim. Bizga iliq va quvnoq. Menga juda yaxshi!",
+  "uz": "Mening ismim Mariya. Men 23 yoshdaman. Uyda dadam Aram va doʻstlarim. Bizga iliq, biz quvnoqmiz. Menga juda yaxshi!",
   "en": "My name is Maria. I am 23. At home there are my dad Aram and friends. We are warm and having fun. I feel very good!"
  }
 ];

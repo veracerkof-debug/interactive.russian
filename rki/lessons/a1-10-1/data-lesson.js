@@ -9,7 +9,7 @@ LESSON.dlg=[
   "l": [
    ["Кейт: ","Привет, Мария! Тебе нравится это кафе?","Salom, Mariya! Senga bu kafe yoqadimi?","Hi, Maria! Do you like this café?"],
    ["Мария: ","Да, мне нравится здесь сидеть. А тебе?","Ha, menga bu yerda oʻtirish yoqadi. Senga-chi?","Yes, I like sitting here. And you?"],
-   ["Кейт: ","Мне тоже нравится. Здесь можно фотографировать!","Menga ham yoqadi. Bu yerda suratga olish mumkin!","I like it too. One may take photos here!"],
+   ["Кейт: ","Мне тоже нравится. Здесь можно фотографировать!","Menga ham yoqadi. Bu yerda suratga olish mumkin!","I like it too. You can take photos here!"],
    ["Мария: ","Хорошо! Но мне нужно идти в университет в три часа.","Yaxshi! Lekin menga soat uchda universitetga borish kerak.","Good! But I need to go to the university at three o'clock."],
    ["Кейт: ","А мне надо идти в школу в два часа.","Menga esa soat ikkida maktabga borish kerak.","And I have to go to school at two o'clock."]
   ]
@@ -17,7 +17,7 @@ LESSON.dlg=[
  {
   "t": "Диалог 2. Кейт и официант",
   "l": [
-   ["Кейт: ","Здравствуйте! Можно меню?","Assalomu alaykum! Menyu mumkinmi?","Hello! May I have the menu?"],
+   ["Кейт: ","Здравствуйте! Можно меню?","Assalomu alaykum! Menyu olsam boʻladimi?","Hello! May I have the menu?"],
    ["Официант: ","Да, пожалуйста. Вот меню.","Ha, marhamat. Mana menyu.","Yes, please. Here is the menu."],
    ["Кейт: ","Спасибо! Здесь можно сидеть?","Rahmat! Bu yerda oʻtirish mumkinmi?","Thank you! May I sit here?"],
    ["Официант: ","Да, можно. Вам нравится чай?","Ha, mumkin. Sizga choy yoqadimi?","Yes, you may. Do you like tea?"],
@@ -32,7 +32,7 @@ LESSON.dlg=[
    ["Нодира: ","Да, мне нравится рисовать. А тебе нравится фотографировать?","Ha, menga rasm chizish yoqadi. Senga-chi, suratga olish yoqadimi?","Yes, I like drawing. And do you like taking photos?"],
    ["Ахмад: ","Да! Мне нравится путешествовать и фотографировать.","Ha! Menga sayohat qilish va suratga olish yoqadi.","Yes! I like travelling and taking photos."],
    ["Алишер: ","Нодира, можно играть в футбол дома?","Nodira, uyda futbol oʻynash mumkinmi?","Nodira, may I play football at home?"],
-   ["Нодира: ","Нет, нельзя. Дома нельзя играть в футбол. Можно на улице.","Yoʻq, mumkin emas. Uyda futbol oʻynash mumkin emas. Koʻchada mumkin.","No, you may not. One must not play football at home. Outside, you may."],
+   ["Нодира: ","Нет, нельзя. Дома нельзя играть в футбол. Можно на улице.","Yoʻq, mumkin emas. Uyda futbol oʻynash mumkin emas. Koʻchada mumkin.","No, you may not. You must not play football at home. Outside you can."],
    ["Алишер: ","Хорошо!","Yaxshi!","Good!"],
    ["Нодира: ","Ахмад, вот чай и хлеб. Пожалуйста!","Ahmad, mana choy va non. Marhamat!","Ahmad, here are tea and bread. Please!"],
    ["Ахмад: ","Спасибо!","Rahmat!","Thank you!"]
@@ -58,9 +58,9 @@ LESSON.sit=[
  {
   "t": "Можно и нельзя",
   "l": [
-   ["Здесь можно сидеть. Здесь можно фотографировать. Здесь нельзя спать.","Bu yerda oʻtirish mumkin. Bu yerda suratga olish mumkin. Bu yerda uxlash mumkin emas.","One may sit here. One may take photos here. One must not sleep here."],
-   ["— Можно меню? — Да, пожалуйста. — Здесь можно фотографировать? — Да, можно.","— Menyu mumkinmi? — Ha, marhamat. — Bu yerda suratga olish mumkinmi? — Ha, mumkin.","— May I have the menu? — Yes, please. — May I take photos here? — Yes, you may."],
-   ["Дома нельзя играть в футбол. На улице можно.","Uyda futbol oʻynash mumkin emas. Koʻchada mumkin.","One must not play football at home. Outside one may."]
+   ["Здесь можно сидеть. Здесь можно фотографировать. Здесь нельзя спать.","Bu yerda oʻtirish mumkin. Bu yerda suratga olish mumkin. Bu yerda uxlash mumkin emas.","You can sit here. You can take photos here. You must not sleep here."],
+   ["— Можно меню? — Да, пожалуйста. — Здесь можно фотографировать? — Да, можно.","— Menyu olsam boʻladimi? — Ha, marhamat. — Bu yerda suratga olish mumkinmi? — Ha, mumkin.","— May I have the menu? — Yes, please. — May I take photos here? — Yes, you may."],
+   ["Дома нельзя играть в футбол. На улице можно.","Uyda futbol oʻynash mumkin emas. Koʻchada mumkin.","You must not play football at home. Outside you can."]
   ]
  }
 ];
@@ -83,7 +83,7 @@ LESSON.text={
  "e": [
   "My name is Kate. I live in Tashkent. I am a teacher.",
   "This is a café in Tashkent. I like this café.",
-  "Here one may sit and take photos. Here one must not sleep.",
+  "Here you can sit and take photos. Here you must not sleep.",
   "I like tea. Maria is my friend. She likes tea too.",
   "We like it here. But I have to go to school. Maria needs to go to the university."
  ]
@@ -92,12 +92,12 @@ LESSON.models=[
  {
   "ru": "Меня зовут Алишер. Мне 12 лет. Мне нравится футбол. Мне нравится фотографировать. Мне нужно идти в школу. Дома мне нельзя играть в футбол.",
   "uz": "Mening ismim Alisher. Men 12 yoshdaman. Menga futbol yoqadi. Menga suratga olish yoqadi. Menga maktabga borish kerak. Uyda menga futbol oʻynash mumkin emas.",
-  "en": "My name is Alisher. I am 12. I like football. I like taking photos. I need to go to school. At home I may not play football."
+  "en": "My name is Alisher. I am 12. I like football. I like taking photos. I need to go to school. At home I must not play football."
  },
  {
   "ru": "Меня зовут Анна. Мне 15 лет. Мне нравится рисовать и танцевать. Мне надо идти в школу. Дома можно рисовать. В классе нельзя танцевать.",
   "uz": "Mening ismim Anna. Men 15 yoshdaman. Menga rasm chizish va raqsga tushish yoqadi. Menga maktabga borish kerak. Uyda rasm chizish mumkin. Sinfda raqsga tushish mumkin emas.",
-  "en": "My name is Anna. I am 15. I like drawing and dancing. I have to go to school. At home one may draw. In class one must not dance."
+  "en": "My name is Anna. I am 15. I like drawing and dancing. I have to go to school. At home you can draw. In class you must not dance."
  },
  {
   "ru": "Меня зовут Ахмад. Мне 22 года. Я студент. Мне нравится путешествовать и фотографировать. Мне надо работать. Нодире нравится рисовать.",

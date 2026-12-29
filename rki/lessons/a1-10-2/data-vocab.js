@@ -13,12 +13,12 @@ LESSON.vocab.words=[
  ["вам","sizga; sizlarga (вы → вам)","to you («вы» → вам)",0,0],
  ["им","ularga (они' → им): Им те'пло","to them (они' → им): Им те'пло",0,0],
  ["хо'лодно","sovuq (Мне хо'лодно — Menga sovuq)","cold (Мне хо'лодно — I am cold)",0,1],
- ["жа'рко","qattiq issiq (Мне жа'рко)","hot (Мне жа'рко — I am hot)",0,1],
+ ["жа'рко","issiq (Мне жа'рко — Menga issiq)","hot (Мне жа'рко — I am hot)",0,1],
  ["те'пло","iliq (Мне те'пло)","warm (Мне те'пло — I am warm)",0,1],
- ["ску'чно","zerikarli (Мне ску'чно — Men zerikdim)","boring, bored (Мне ску'чно — I am bored)",0,1],
+ ["ску'чно","zerikdim; zerikarli (Мне ску'чно — Men zerikdim)","boring, bored (Мне ску'чно — I am bored)",0,1],
  ["интере'сно","qiziq (Мне интере'сно)","interesting (Мне интере'сно — I am interested)",0,1],
- ["ве'село","quvnoq, kulgili (Нам ве'село)","fun, cheerful (Нам ве'село — we are having fun)",0,1],
- ["Как тебе'?","Senga qanday? (Как тебе' здесь? — Bu yerda senga qanday?)","How is it for you? (Как тебе' здесь? — How do you find it here?)",0,2]
+ ["ве'село","quvnoq, xursand (Нам ве'село — Biz quvnoqmiz)","fun, cheerful (Нам ве'село — we are having fun)",0,1],
+ ["Как тебе'?","Senga yoqyaptimi? (Как тебе' здесь? — Bu yerda senga yoqyaptimi?)","How is it for you? (Как тебе' здесь? — How do you find it here?)",0,2]
 ];
 // основные слова (показываются первыми)
 LESSON.vocab.core=["мне","тебе","ему","ей","нам","вам","им","Как тебе?"];

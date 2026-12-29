@@ -53,7 +53,7 @@ const FAM={
  warm:(pl)=>[`Зима. На улице снег, а ${pl} …`,"тепло","холодно"]
 };
 const LOVE=[["Нодира","любит рисовать","Она рисует."],["Алишер","любит футбол","Он играет в футбол."],["Ахмад","любит путешествовать","Он смотрит карту."],["Анна","любит рисовать","Она рисует."],["Кейт","любит фотографировать","Она фотографирует город."]];
-const STRS=["ску'чно","интере'сно","хо'лодно","жа'рко","те'пло","ве'село","ему'","тебе'","ско'лько","сего'дня","хорошо'","Ноди'ра"];
+const STRS=["ску'чно","интере'сно","хо'лодно","жа'рко","те'пло","ве'село","ему'","тебе'","ско'лько","сего'дня","хорошо'","официа'нт"];
 const AGES=[11,12,13,14,15,16,18,21,22,23,24,31,33,41,45,52,64,71];
 /* ---------- фабрика заданий: одни и те же типы для тренажёра (зерно) и теста (случайно) ---------- */
 function bank(sh,pk){
@@ -68,7 +68,7 @@ function bank(sh,pk){
   if(k===3){const p=R(i,PAIRS,17);return {q:`Мы — ${p[0]} и ${p[1]}. … ${R(i,["здесь","там"],19)} ${R(i,["тепло","весело","интересно","хорошо"],21)}.`,f:DAT.мы,who:"мы",bad:ALLD.filter(x=>x!==DAT.мы)}}
   if(k===4){const p=R(i,PAIRS,23);return {q:`Говорит ${p[3]}. ${p[0]} и ${p[1]} — ${p[2]}. … там ${R(i,["интересно","весело","хорошо","жарко"],29)}.`,f:DAT.они,who:"они",bad:ALLD.filter(x=>x!==DAT.они)}}
   if(k===5){const p=R(i,PAIRS,31);return {q:`— ${p[0]} и ${p[1]}, как … здесь?`,f:DAT.вы,who:"вы",bad:ALLD.filter(x=>x!==DAT.вы&&x!==DAT.ты)}}
-  const h=R(i,HER,37);return {q:`Официант не знает ${h[5]}. Он спрашивает: «… тепло?»`,f:DAT.вы,who:"вы",bad:ALLD.filter(x=>x!==DAT.вы&&x!==DAT.ты)}};
+  const h=R(i,HER.filter(x=>x[2]>=21),37);return {q:`Официант не знает ${h[5]}. Он спрашивает: «… тепло?»`,f:DAT.вы,who:"вы",bad:["мне","нам","им"]}};
  const put=(q,form)=>q.replace(/(^|[.?!] |«)?…/,(m,p)=>p!==undefined?p+cap(form):form);
  const whyD=(f,who)=>Y(`«${who}» → ${f}.`,`«${who}» → ${f}.`,`«${who}» → ${f}.`);
  const B={};
@@ -144,7 +144,8 @@ const shS=a=>shuffle(a),pkS=a=>rnd(a);
 function buildTE(){
  const B=bank(shS,pkS);const T=[];
  {const w=rnd(WORDS);const others=sample(WORDS.filter(v=>v!==w&&tl(v)!==tl(w)),2);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
- const add=fn=>{let o;for(let i=0;i<60;i++){o=fn();if(!T.some(x=>sig(x)===sig(o)&&x.t===o.t))break}T.push(o)};
+ const tail=x=>Array.isArray(x.q)?String(x.q[1]):"";
+ const add=fn=>{let o;for(let i=0;i<60;i++){o=fn();if(!T.some(x=>(sig(x)===sig(o)&&x.t===o.t)||(tail(o)&&tail(x)===tail(o))))break}T.push(o)};
  [()=>B.pn(),()=>B.pn(),()=>B.pn(),()=>B.sn(),()=>B.sn(),()=>B.ag(),()=>B.ag(),()=>B.ag(),()=>B.cx(),()=>B.cx(),()=>B.cx(),()=>B.vf(),()=>B.vf(),()=>B.ord(rnd([0,1])),()=>B.ord(rnd([2,3])),()=>B.st()].forEach(add);
  return T.slice(0,17);
 }

@@ -8,21 +8,21 @@ LESSON.dlg=[
  {
   "t": "Диало\u0301г 1. В кафе\u0301",
   "l": [
-   ["Ноди\u0301ра: ","Ахмад, давай закажем суп.","Ahmad, keling, shoʻrva buyurtma beramiz.","Ahmad, let’s order soup."],
-   ["Ахма\u0301д: ","Давай! Официант, посоветуйте, пожалуйста, чай.","Keling! Ofitsiant, iltimos, choy maslahat bering.","Let’s! Waiter, please recommend a tea."],
+   ["Ноди\u0301ра: ","Ахмад, давай закажем суп.","Ahmad, qani, shoʻrva buyurtma beraylik.","Ahmad, let’s order soup."],
+   ["Ахма\u0301д: ","Давай! Официант, посоветуйте, пожалуйста, чай.","Boʻladi! Ofitsiant, iltimos, qaysi choy yaxshi — maslahat bering.","Let’s! Waiter, please recommend a tea."],
    ["Официа\u0301нт: ","Я рекомендую чай и пирог.","Men choy va pirogni tavsiya qilaman.","I recommend tea and a pie."],
-   ["Ноди\u0301ра: ","Хорошо! Давай закажем чай и пирог.","Yaxshi! Keling, choy va pirog buyurtma beramiz.","Good! Let’s order tea and a pie."],
-   ["Ахма\u0301д: ","Давай! Лучше заказать сейчас.","Keling! Yaxshisi, hozir buyurtma berish.","Let’s! It is better to order now."]
+   ["Ноди\u0301ра: ","Хорошо! Давай закажем чай и пирог.","Yaxshi! Qani, choy va pirog buyurtma beraylik.","Good! Let’s order tea and a pie."],
+   ["Ахма\u0301д: ","Давай! Лучше заказать сейчас.","Boʻladi! Hozir buyurtma bergan yaxshi.","Let’s! It is better to order now."]
   ]
  },
  {
   "t": "Диало\u0301г 2. На вокза\u0301ле",
   "l": [
-   ["Мари\u0301я: ","Кейт, давай поедем в Самарканд.","Keyt, keling, Samarqandga boramiz.","Kate, let’s go to Samarkand."],
-   ["Ке\u0301йт: ","Давай! Я советую купить билет заранее.","Keling! Men chiptani oldindan olishni maslahat beraman.","Let’s! I advise you to buy a ticket in advance."],
-   ["Мари\u0301я: ","Хорошо. Давай купим билет сегодня.","Yaxshi. Keling, chiptani bugun sotib olamiz.","Good. Let’s buy a ticket today."],
+   ["Мари\u0301я: ","Кейт, давай поедем в Самарканд.","Keyt, qani, Samarqandga boraylik.","Kate, let’s go to Samarkand."],
+   ["Кейт: ","Давай! Я советую купить билет заранее.","Boʻladi! Men chiptani oldindan olishni maslahat beraman.","Let’s! I advise you to buy a ticket in advance."],
+   ["Мари\u0301я: ","Хорошо. Давай купим билет сегодня.","Yaxshi. Qani, chiptani bugun sotib olaylik.","Good. Let’s buy a ticket today."],
    ["Касси\u0301р: ","Здравствуйте! Вы не могли бы подождать?","Assalomu alaykum! Bir oz kutib tura olmaysizmi?","Hello! Could you wait a little?"],
-   ["Мари\u0301я: ","Хорошо, пожалуйста. Спасибо!","Yaxshi, marhamat. Rahmat!","Good, please. Thank you!"]
+   ["Мари\u0301я: ","Хорошо. Спасибо!","Yaxshi. Rahmat!","Good. Thank you!"]
   ]
  },
  {
@@ -31,7 +31,7 @@ LESSON.dlg=[
    ["Нача\u0301льник: ","Здравствуйте, Ержан! Давайте начнём работу.","Assalomu alaykum, Yerjan! Keling, ishni boshlaymiz.","Hello, Yerzhan! Let’s begin the work."],
    ["Ержа\u0301н: ","Здравствуйте! Вы не могли бы открыть окно?","Assalomu alaykum! Oynani ochib bera olmaysizmi?","Hello! Could you open the window?"],
    ["Нача\u0301льник: ","Хорошо. Я открою окно.","Yaxshi. Men oynani ochaman.","Good. I will open the window."],
-   ["Нача\u0301льник: ","Ержан, лучше позвонить в Самарканд сегодня.","Yerjan, yaxshisi, bugun Samarqandga qoʻngʻiroq qilish.","Yerzhan, it is better to call Samarkand today."],
+   ["Нача\u0301льник: ","Ержан, лучше позвонить в Самарканд сегодня.","Yerjan, bugun Samarqandga qoʻngʻiroq qilgan yaxshi.","Yerzhan, it is better to call Samarkand today."],
    ["Ержа\u0301н: ","Хорошо. Я позвоню сейчас.","Yaxshi. Men hozir qoʻngʻiroq qilaman.","Good. I will call now."]
   ]
  }
@@ -40,7 +40,7 @@ LESSON.sit=[
  {
   "t": "Давай, давайте + «мы»: пойдём, начнём, поедем, посмотрим, сделаем, закажем, купим",
   "l": [
-   ["Давай пойдём в кино. Давай посмотрим фильм. Давай поедем в парк.","Keling, kinoga boramiz. Keling, film koʻramiz. Keling, parkka boramiz.","Let’s go to the cinema. Let’s watch a film. Let’s go to the park."],
+   ["Давай пойдём в кино. Давай посмотрим фильм. Давай поедем в парк.","Qani, kinoga boraylik. Qani, film koʻraylik. Qani, parkka boraylik.","Let’s go to the cinema. Let’s watch a film. Let’s go to the park."],
    ["Давайте начнём урок. Давайте сделаем упражнение. Давайте закажем суп. Давайте купим билет.","Keling, darsni boshlaymiz. Keling, mashq qilamiz. Keling, shoʻrva buyurtma beramiz. Keling, chipta sotib olamiz.","Let’s begin the lesson. Let’s do the exercise. Let’s order soup. Let’s buy a ticket."]
   ]
  },
@@ -54,8 +54,8 @@ LESSON.sit=[
  {
   "t": "Совет: «Лучше …», «Советую …», «Рекомендую …»",
   "l": [
-   ["Лучше позвонить. Лучше говорить тихо. Лучше купить билет заранее.","Yaxshisi, qoʻngʻiroq qilish. Yaxshisi, past ovozda gapirish. Yaxshisi, chiptani oldindan olish.","It is better to call. It is better to speak quietly. It is better to buy a ticket in advance."],
-   ["Я советую купить билет сегодня. Я советую читать каждый день. Я рекомендую суп. Посоветуйте, пожалуйста, чай.","Men chiptani bugun olishni maslahat beraman. Men har kuni oʻqishni maslahat beraman. Men shoʻrvani tavsiya qilaman. Iltimos, choy maslahat bering.","I advise you to buy a ticket today. I advise you to read every day. I recommend the soup. Please recommend a tea."]
+   ["Лучше позвонить. Лучше говорить тихо. Лучше купить билет заранее.","Qoʻngʻiroq qilgan yaxshi. Past ovozda gapirgan yaxshi. Chiptani oldindan olgan yaxshi.","It is better to call. It is better to speak quietly. It is better to buy a ticket in advance."],
+   ["Я советую купить билет сегодня. Я советую читать каждый день. Я рекомендую суп. Посоветуйте, пожалуйста, чай.","Men chiptani bugun olishni maslahat beraman. Men har kuni oʻqishni maslahat beraman. Men shoʻrvani tavsiya qilaman. Iltimos, qaysi choy yaxshi — maslahat bering.","I advise you to buy a ticket today. I advise you to read every day. I recommend the soup. Please recommend a tea."]
   ]
  }
 ];
@@ -71,8 +71,8 @@ LESSON.text={
  ],
  "u": [
   "Mening ismim Mariya. Men talabaman. Ertaga Keyt va men Samarqandga boramiz.",
-  "Keyt aytadi: «Yaxshisi, chiptani oldindan olish».",
-  "Men aytaman: «Keling, chiptani bugun sotib olamiz!»",
+  "Keyt aytadi: «Chiptani oldindan olgan yaxshi».",
+  "Men aytaman: «Qani, chiptani bugun sotib olaylik!»",
   "Biz vokzalga boramiz. Kassir aytadi: «Bir oz kutib tura olmaysizmi?»",
   "Keyin biz chipta sotib olamiz va jadvalga qaraymiz.",
   "Men sizga ham chiptani oldindan olishni maslahat beraman. Keling, birga boramiz!"
@@ -89,12 +89,12 @@ LESSON.text={
 LESSON.models=[
  {
   "ru": "Меня зовут Кейт. Я учительница. Я советую читать каждый день. Лучше говорить медленно. Давайте начнём урок!",
-  "uz": "Mening ismim Keyt. Men oʻqituvchiman. Men har kuni oʻqishni maslahat beraman. Yaxshisi, sekin gapirish. Keling, darsni boshlaymiz!",
+  "uz": "Mening ismim Keyt. Men oʻqituvchiman. Men har kuni oʻqishni maslahat beraman. Sekin gapirgan yaxshi. Keling, darsni boshlaymiz!",
   "en": "My name is Kate. I am a teacher. I advise you to read every day. It is better to speak slowly. Let’s begin the lesson!"
  },
  {
   "ru": "Меня зовут Нодира. Я студентка. Я рекомендую фильм. Давай посмотрим фильм и закажем чай! Лучше купить билет заранее.",
-  "uz": "Mening ismim Nodira. Men talabaman. Men filmni tavsiya qilaman. Keling, film koʻramiz va choy buyurtma beramiz! Yaxshisi, chiptani oldindan olish.",
+  "uz": "Mening ismim Nodira. Men talabaman. Men filmni tavsiya qilaman. Qani, film koʻraylik va choy buyurtma beraylik! Chiptani oldindan olgan yaxshi.",
   "en": "My name is Nodira. I am a student. I recommend a film. Let’s watch the film and order tea! It is better to buy a ticket in advance."
  },
  {

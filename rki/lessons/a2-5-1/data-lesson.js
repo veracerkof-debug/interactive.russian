@@ -8,31 +8,31 @@ LESSON.dlg=[
  {
   "t": "Диалог 1. В школе",
   "l": [
-   ["Учитель: ","Здравствуйте! Откройте тетрадь, пожалуйста.","Assalomu alaykum! Daftarni oching, iltimos.","Hello! Open your notebook, please."],
-   ["Учитель: ","Алишер, читай текст.","Alisher, matnni oʻqi.","Alisher, read the text."],
-   ["Алишер: ","Хорошо. Скажите, пожалуйста, ещё раз.","Xoʻp boʻladi. Iltimos, yana bir marta ayting.","All right. Please say it once more."],
-   ["Учитель: ","Слушайте. Повторяйте: «тетрадь».","Tinglang. Takrorlang: «тетрадь».","Listen. Repeat: «тетрадь»."],
-   ["Алишер: ","Тетрадь. Спасибо!","Тетрадь. Rahmat!","Тетрадь. Thank you!"]
+   ["Учи́тель: ","Здравствуйте! Откройте тетрадь, пожалуйста.","Assalomu alaykum! Daftarni oching, iltimos.","Hello! Open your notebook, please."],
+   ["Учи́тель: ","Алишер, читай текст.","Alisher, matnni oʻqi.","Alisher, read the text."],
+   ["Алише́р: ","Хорошо. Скажите, пожалуйста, ещё раз.","Xoʻp boʻladi. Iltimos, yana bir marta ayting.","All right. Please say it once more."],
+   ["Учи́тель: ","Слушайте. Повторяйте: «тетрадь».","Tinglang. Takrorlang: «тетрадь».","Listen. Repeat: «тетрадь»."],
+   ["Алише́р: ","Тетрадь. Спасибо!","Тетрадь. Rahmat!","Тетрадь. Thank you!"]
   ]
  },
  {
   "t": "Диалог 2. Дома",
   "l": [
-   ["Нодира: ","Ахмад, привет! Садись, пожалуйста.","Ahmad, salom! Oʻtir, iltimos.","Ahmad, hi! Sit down, please."],
-   ["Ахмад: ","Привет, Нодира! Спасибо.","Salom, Nodira! Rahmat.","Hi, Nodira! Thank you."],
-   ["Нодира: ","Возьми чай. Marhamat!","Choyni ol. Marhamat!","Take the tea. Marhamat! (Please, help yourself!)"],
-   ["Нодира: ","Алишер, открой окно, пожалуйста.","Alisher, oynani och, iltimos.","Alisher, open the window, please."],
-   ["Алишер: ","Хорошо. Сейчас.","Xoʻp boʻladi. Hozir.","All right. Now."]
+   ["Ноди́ра: ","Ахмад, привет! Садись, пожалуйста.","Ahmad, salom! Oʻtir, iltimos.","Ahmad, hi! Sit down, please."],
+   ["Ахма́д: ","Привет, Нодира! Спасибо.","Salom, Nodira! Rahmat.","Hi, Nodira! Thank you."],
+   ["Ноди́ра: ","Возьми чай. Marhamat!","Choyni ol. Marhamat!","Take the tea. Marhamat! (Please, help yourself!)"],
+   ["Ноди́ра: ","Алишер, открой окно, пожалуйста.","Alisher, oynani och, iltimos.","Alisher, open the window, please."],
+   ["Алише́р: ","Хорошо. Сейчас.","Xoʻp boʻladi. Hozir.","All right. Now."]
   ]
  },
  {
   "t": "Диалог 3. На вокзале",
   "l": [
-   ["Кассир: ","Здравствуйте! Подождите минуту, пожалуйста.","Assalomu alaykum! Bir daqiqa kuting, iltimos.","Hello! Please wait a minute."],
+   ["Касси́р: ","Здравствуйте! Подождите минуту, пожалуйста.","Assalomu alaykum! Bir daqiqa kuting, iltimos.","Hello! Please wait a minute."],
    ["Кейт: ","Хорошо. Спасибо.","Xoʻp boʻladi. Rahmat.","All right. Thank you."],
-   ["Кассир: ","Возьмите билет, пожалуйста.","Chiptani oling, iltimos.","Take the ticket, please."],
+   ["Касси́р: ","Возьмите билет, пожалуйста.","Chiptani oling, iltimos.","Take the ticket, please."],
    ["Кейт: ","Спасибо! Скажите, пожалуйста, где платформа?","Rahmat! Iltimos, perron qayerda?","Thank you! Please tell me, where is the platform?"],
-   ["Кассир: ","Идите прямо, пожалуйста. Платформа там.","Toʻgʻri boring, iltimos. Perron u yerda.","Go straight, please. The platform is there."]
+   ["Касси́р: ","Идите прямо, пожалуйста. Платформа там.","Toʻgʻri boring, iltimos. Perron u yerda.","Go straight, please. The platform is there."]
   ]
  }
 ];
@@ -40,7 +40,7 @@ LESSON.sit=[
  {
   "t": "Ты: друг, брат, сестра",
   "l": [
-   ["Нодира → Алишер: «Алишер, открой окно, пожалуйста.» Алишер → Нодира: «Нодира, иди сюда!»","Nodira → Alisher: «Alisher, oynani och, iltimos.» Alisher → Nodira: «Nodira, bu yerga kel!»","Nodira → Alisher: «Alisher, open the window, please.» Alisher → Nodira: «Nodira, come here!»"],
+   ["Нодира → Алишер: «Алишер, открой окно, пожалуйста.» Алишер → Нодира: «Нодира, иди сюда!»","Nodira → Alisher: «Alisher, oynani och, iltimos.» Alisher → Nodira: «Nodira opa, bu yerga keling!»","Nodira → Alisher: «Alisher, open the window, please.» Alisher → Nodira: «Nodira, come here!»"],
    ["Ахмад → Ержан: «Ержан, смотри фотографии!» Ержан → Ахмад: «Ахмад, возьми билет.»","Ahmad → Yerjan: «Yerjan, fotosuratlarga qara!» Yerjan → Ahmad: «Ahmad, chiptani ol.»","Ahmad → Yerzhan: «Yerzhan, look at the photos!» Yerzhan → Ahmad: «Ahmad, take the ticket.»"]
   ]
  },
@@ -48,7 +48,7 @@ LESSON.sit=[
   "t": "Вы: учитель, кассир, начальник",
   "l": [
    ["Учитель → класс: «Читайте текст. Пишите упражнение.» Алишер → учитель: «Закройте дверь, пожалуйста.»","Oʻqituvchi → sinf: «Matnni oʻqing. Mashqni yozing.» Alisher → oʻqituvchi: «Eshikni yoping, iltimos.»","Teacher → class: «Read the text. Write the exercise.» Alisher → teacher: «Close the door, please.»"],
-   ["Начальник → Ержан: «Ержан, звоните мне завтра.» Кассир → Кейт: «Ждите здесь, пожалуйста.»","Boshliq → Yerjan: «Yerjan, ertaga menga qoʻngʻiroq qiling.» Kassir → Keyt: «Shu yerda kuting, iltimos.»","Boss → Yerzhan: «Yerzhan, call me tomorrow.» Cashier → Kate: «Wait here, please.»"]
+   ["Начальник → Ержан: «Ержан, звоните мне каждый день.» Кассир → Кейт: «Ждите здесь, пожалуйста.»","Boshliq → Yerjan: «Yerjan, har kuni menga qoʻngʻiroq qiling.» Kassir → Keyt: «Shu yerda kuting, iltimos.»","Boss → Yerzhan: «Yerzhan, call me every day.» Cashier → Kate: «Wait here, please.»"]
   ]
  },
  {

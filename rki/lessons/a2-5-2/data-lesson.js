@@ -8,11 +8,11 @@ LESSON.dlg=[
   "t": "Диалог 1. Дома",
   "l": [
    ["Ноди́ра: ", "Алише́р, не шуми́, пожа́луйста! Я чита́ю.", "Alisher, shovqin qilma, iltimos! Men oʻqiyapman.", "Alisher, do not make noise, please! I am reading."],
-   ["Алише́р: ", "Хорошо́, Ноди́ра. Мо́жно откры́ть окно́? Здесь жа́рко.", "Yaxshi, Nodira. Oynani ochsam boʻladimi? Bu yerda issiq.", "Fine, Nodira. May I open the window? It is hot here."],
+   ["Алише́р: ", "Хорошо́, Ноди́ра. Мо́жно откры́ть окно́? Здесь жа́рко.", "Yaxshi, Nodira opa. Oynani ochsam boʻladimi? Bu yerda issiq.", "Fine, Nodira. May I open the window? It is hot here."],
    ["Ноди́ра: ", "Нет, не открыва́й окно́! Там хо́лодно.", "Yoʻq, oynani ochma! U yerda sovuq.", "No, do not open the window! It is cold there."],
    ["Алише́р: ", "Хорошо́. Я иду́ в шко́лу.", "Yaxshi. Men maktabga ketyapman.", "Fine. I am going to school."],
    ["Ноди́ра: ", "Алише́р, не забу́дь ключи́! И не опа́здывай на уро́к!", "Alisher, kalitlarni unutma! Darsga kechikma!", "Alisher, do not forget the keys! And do not be late for the lesson!"],
-   ["Алише́р: ", "Хорошо́, Ноди́ра. До свида́ния!", "Yaxshi, Nodira. Xayr!", "Fine, Nodira. Goodbye!"]
+   ["Алише́р: ", "Хорошо́, Ноди́ра. До свида́ния!", "Yaxshi, Nodira opa. Xayr!", "Fine, Nodira. Goodbye!"]
   ]
  },
  {
@@ -62,9 +62,9 @@ LESSON.sit=[
 ];
 LESSON.text={
  "t": "Читаем: «Алишер на вокзале»",
- "s": ["Меня́ зову́т Алише́р. Я шко́льник. Мне 12 лет.", "Сего́дня я с Ноди́рой на вокза́ле. По́езд в де́вять часо́в.", "Ноди́ра говори́т: «Алише́р, не кричи́! Не теря́й биле́т!»", "Я ти́хо жду по́езд.", "Ноди́ра говори́т: «Не спеши́! Мы во́время».", "Я говорю́: «Ноди́ра, не волну́йся! Биле́т у меня́».", "Па́спорт в су́мке."],
- "u": ["Mening ismim Alisher. Men maktab oʻquvchisiman. Men 12 yoshdaman.", "Bugun men Nodira bilan vokzaldaman. Poyezd soat toʻqqizda.", "Nodira aytadi: «Alisher, qichqirma! Chiptani yoʻqotma!»", "Men jim poyezdni kutyapman.", "Nodira aytadi: «Shoshma! Biz oʻz vaqtimizdamiz».", "Men aytaman: «Nodira, xavotir olma! Chipta menda».", "Pasport sumkada."],
- "e": ["My name is Alisher. I am a schoolboy. I am 12 years old.", "Today I am at the station with Nodira. The train is at nine o'clock.", "Nodira says: «Alisher, do not shout! Do not lose the ticket!»", "I am waiting for the train quietly.", "Nodira says: «Do not hurry! We are on time».", "I say: «Nodira, do not worry! I have the ticket».", "The passport is in the bag."]
+ "s": ["Меня́ зову́т Алише́р. Я шко́льник. Мне 12 лет.", "Сего́дня я с Ноди́рой на вокза́ле. По́езд в де́вять часо́в.", "Ноди́ра говори́т: «Алише́р, не кричи́! Не теря́й биле́т!»", "Я жду по́езд и не кричу́.", "Ноди́ра говори́т: «Не спеши́! Мы во́время».", "Я говорю́: «Ноди́ра, не волну́йся! Биле́т у меня́».", "Па́спорт в су́мке."],
+ "u": ["Mening ismim Alisher. Men maktab oʻquvchisiman. Men 12 yoshdaman.", "Bugun men Nodira bilan vokzaldaman. Poyezd soat toʻqqizda.", "Nodira aytadi: «Alisher, qichqirma! Chiptani yoʻqotma!»", "Men poyezdni kutyapman va qichqirmayman.", "Nodira aytadi: «Shoshma! Biz oʻz vaqtimizdamiz».", "Men aytaman: «Nodira opa, xavotir olmang! Chipta menda».", "Pasport sumkada."],
+ "e": ["My name is Alisher. I am a schoolboy. I am 12 years old.", "Today I am at the station with Nodira. The train is at nine o'clock.", "Nodira says: «Alisher, do not shout! Do not lose the ticket!»", "I am waiting for the train and I am not shouting.", "Nodira says: «Do not hurry! We are on time».", "I say: «Nodira, do not worry! I have the ticket».", "The passport is in the bag."]
 };
 LESSON.models=[
  {

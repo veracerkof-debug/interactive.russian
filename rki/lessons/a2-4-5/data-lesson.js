@@ -11,7 +11,7 @@ LESSON.dlg=[
    ["Алише́р: ", "Да! Я реши́л её за час. Я ка́ждый день реша́ю зада́чи.", "Ha! Men uni bir soatda yechdim. Men har kuni masalalar yechaman.", "Yes! I solved it in an hour. I solve problems every day."],
    ["Ноди́ра: ", "Хорошо́! А ты всегда́ встаёшь в семь часо́в?", "Yaxshi! Sen doim soat yettida turasanmi?", "Good! And do you always get up at seven o'clock?"],
    ["Алише́р: ", "Да, я всегда́ встаю́ в семь часо́в. Сего́дня я то́же встал в семь часо́в.", "Ha, men doim soat yettida turaman. Bugun ham soat yettida turdim.", "Yes, I always get up at seven. Today I also got up at seven."],
-   ["Ноди́ра: ", "Хорошо́! Спаси́бо, Алише́р!", "Yaxshi! Rahmat, Alisher!", "Good! Thank you, Alisher!"]
+   ["Ноди́ра: ", "Поня́тно! Спаси́бо, Алише́р!", "Tushunarli! Rahmat, Alisher!", "I see! Thank you, Alisher!"]
   ]
  },
  {
@@ -29,8 +29,8 @@ LESSON.dlg=[
   "l": [
    ["Ноди́ра: ", "Приве́т, Ахма́д! Ты уже́ получи́л биле́т?", "Salom, Ahmad! Chiptani allaqachon oldingmi?", "Hi, Ahmad! Have you already got the ticket?"],
    ["Ахма́д: ", "Приве́т, Ноди́ра! Да, получи́л. Но я забы́л до́ма телефо́н. Я ча́сто забыва́ю его́.", "Salom, Nodira! Ha, oldim. Lekin telefonni uyda unutib qoldirdim. Men uni tez-tez unutaman.", "Hi, Nodira! Yes, I got it. But I forgot my phone at home. I often forget it."],
-   ["Ноди́ра: ", "Хорошо́! Я встре́тила Мари́ю на вокза́ле. Она́ показа́ла мне фотогра́фии.", "Yaxshi! Men vokzalda Mariyani uchratdim. U menga suratlarni koʻrsatdi.", "Good! I met Maria at the station. She showed me photos."],
-   ["Ахма́д: ", "Хорошо́! До свида́ния!", "Yaxshi! Xayr!", "Good! Goodbye!"]
+   ["Ноди́ра: ", "Поня́тно! Я встре́тила Мари́ю на вокза́ле. Она́ показа́ла мне фотогра́фии.", "Tushunarli! Men vokzalda Mariyani uchratdim. U menga suratlarni koʻrsatdi.", "I see! I met Maria at the station. She showed me photos."],
+   ["Ахма́д: ", "Поня́тно! До свида́ния!", "Tushunarli! Xayr!", "I see! Goodbye!"]
   ]
  }
 ];
@@ -45,27 +45,27 @@ LESSON.sit=[
  {
   "t": "Что сделать? Наконец, вдруг, за час, уже",
   "l": [
-   ["Ноди́ра решила́ зада́чу за час. Ержа́н наконе́ц зако́нчил рабо́ту.", "Nodira masalani bir soatda yechdi. Yerjan nihoyat ishni tugatdi.", "Nodira solved the problem in an hour. Yerzhan finally finished the work."],
+   ["Ноди́ра реши́ла зада́чу за час. Ержа́н наконе́ц зако́нчил рабо́ту.", "Nodira masalani bir soatda yechdi. Yerjan nihoyat ishni tugatdi.", "Nodira solved the problem in an hour. Yerzhan finally finished the work."],
    ["Вдруг Алише́р по́нял вопро́с. Рабо́та готова́. Кейт уже́ зако́нчила её.", "Birdan Alisher savolni tushundi. Ish tayyor. Keyt uni allaqachon tugatdi.", "Suddenly Alisher understood the question. The work is done. Kate has already finished it."]
   ]
  },
  {
   "t": "Пары: открыть — открывать, спросить — спрашивать",
   "l": [
-   ["Мари́я открыла́ окно́. Мари́я ка́ждый день открыва́ет окно́.", "Mariya oynani ochdi. Mariya har kuni oynani ochadi.", "Maria opened the window. Maria opens the window every day."],
-   ["Ноди́ра спросила́ Ахма́да. Ноди́ра всегда́ спра́шивает Ахма́да.", "Nodira Ahmaddan soʻradi. Nodira Ahmaddan doim soʻraydi.", "Nodira asked Ahmad. Nodira always asks Ahmad."]
+   ["Мари́я откры́ла окно́. Мари́я ка́ждый день открыва́ет окно́.", "Mariya oynani ochdi. Mariya har kuni oynani ochadi.", "Maria opened the window. Maria opens the window every day."],
+   ["Ноди́ра спроси́ла Ахма́да. Ноди́ра всегда́ спра́шивает Ахма́да.", "Nodira Ahmaddan soʻradi. Nodira Ahmaddan doim soʻraydi.", "Nodira asked Ahmad. Nodira always asks Ahmad."]
   ]
  }
 ];
 LESSON.text={
  "t": "Читаем: «Кейт и урок»",
- "s": ["Меня́ зову́т Кейт. Я учи́тельница.", "Ка́ждый день я начина́ю уро́к в де́вять часо́в.", "Я всегда́ спра́шиваю: «Вы по́няли?»", "Вчера́ я получила́ письмо́ от Мари́и.", "Мари́я рассказа́ла о го́роде и показа́ла фотогра́фии.", "Сего́дня я вста́ла в семь часо́в. Я забы́ла до́ма телефо́н.", "За́втра я начну́ но́вый уро́к."],
+ "s": ["Меня́ зову́т Кейт. Я учи́тельница.", "Ка́ждый день я начина́ю уро́к в де́вять часо́в.", "Я всегда́ спра́шиваю: «Вы по́няли?»", "Вчера́ я получи́ла письмо́ от Мари́и.", "Мари́я рассказа́ла о го́роде и показа́ла фотогра́фии.", "Сего́дня я встала́ в семь часо́в. Я забы́ла до́ма телефо́н.", "За́втра я начну́ но́вый уро́к."],
  "u": ["Mening ismim Keyt. Men oʻqituvchiman.", "Har kuni men darsni soat toʻqqizda boshlayman.", "Men doim soʻrayman: «Tushundingizmi?»", "Kecha men Mariyadan xat oldim.", "Mariya shahar haqida gapirib berdi va suratlarni koʻrsatdi.", "Bugun men soat yettida turdim. Men telefonni uyda unutdim.", "Ertaga men yangi darsni boshlayman."],
  "e": ["My name is Kate. I am a teacher.", "Every day I start the lesson at nine.", "I always ask: «Did you understand?»", "Yesterday I got a letter from Maria.", "Maria told me about the city and showed me photos.", "Today I got up at seven. I forgot my phone at home.", "Tomorrow I will start a new lesson."]
 };
 LESSON.models=[
  {
-  "ru": "Меня́ зову́т Ноди́ра. Я студе́нтка. Ка́ждый день я получа́ю пи́сьма. Вчера́ я наконе́ц получила́ письмо́ от Ахма́да.",
+  "ru": "Меня́ зову́т Ноди́ра. Я студе́нтка. Ка́ждый день я получа́ю пи́сьма. Вчера́ я наконе́ц получи́ла письмо́ от Ахма́да.",
   "uz": "Mening ismim Nodira. Men talabaman. Men har kuni xat olaman. Kecha men nihoyat Ahmaddan xat oldim.",
   "en": "My name is Nodira. I am a student. I get letters every day. Yesterday I finally got a letter from Ahmad."
  },

@@ -53,7 +53,7 @@ LESSON.sit=[
   "t": "Приставка: звонил — позвонил, платил — заплатил",
   "l": [
    ["Ахмад два часа фотографировал мост. Ахмад сфотографировал вокзал за пять минут.","Ahmad koʻprikni ikki soat suratga oldi. Ahmad vokzalni besh daqiqada suratga oldi.","Ahmad was photographing the bridge for two hours. Ahmad photographed the station in five minutes."],
-   ["Кейт часто платила за чай. Кейт заплатила за билет за две минуты.","Keyt koʻpincha choy uchun toʻlardi. Keyt chipta uchun ikki daqiqada toʻladi.","Kate often paid for tea. Kate paid for the ticket in two minutes."]
+   ["Кейт часто платила за чай. Кейт уже заплатила за билет.","Keyt koʻpincha choy uchun toʻlardi. Keyt chipta uchun allaqachon toʻladi.","Kate often paid for tea. Kate has already paid for the ticket."]
   ]
  }
 ];

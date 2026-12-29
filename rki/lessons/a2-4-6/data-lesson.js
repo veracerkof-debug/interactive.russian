@@ -6,7 +6,7 @@
 // Колорит: дома (мяч, диван, стол), вокзал и такси, офис Ержана [geroi.json: футбол Алишера, поездки Ахмада, офис Ержана].
 LESSON.dlg=[
  {
-  "t": "Диалог 1. Дома",
+  "t": "Диалог 1. До\u0301ма",
   "l": [
    ["Ноди\u0301ра: ","Алишер, где мой телефон?","Alisher, telefonim qani?","Alisher, where is my phone?"],
    ["Алише\u0301р: ","Я взял его утром. Сейчас я положу его на стол.","Men uni ertalab oldim. Hozir uni stolga qoʻyaman.","I took it in the morning. Now I will put it on the table."],
@@ -19,9 +19,9 @@ LESSON.dlg=[
   "t": "Диалог 2. На вокзале",
   "l": [
    ["Ахма\u0301д: ","Нодира, ты уже взяла билет?","Nodira, chiptani allaqachon oldingmi?","Nodira, have you already taken the ticket?"],
-   ["Ноди\u0301ра: ","Да, я взяла билет. Сейчас я ловлю такси.","Ha, chiptani oldim. Hozir taksi tutyapman.","Yes, I took the ticket. Now I am trying to catch a taxi."],
-   ["Ахма\u0301д: ","Ты долго ловила такси?","Taksini uzoq tutdingmi?","Were you trying to catch a taxi for a long time?"],
-   ["Ноди\u0301ра: ","Нет, я поймала такси за пять минут.","Yoʻq, taksini besh daqiqada tutdim.","No, I caught a taxi in five minutes."],
+   ["Ноди\u0301ра: ","Да, я взяла билет. И я уже поймала такси.","Ha, chiptani oldim. Taksi ham allaqachon tutdim.","Yes, I took the ticket. And I have already caught a taxi."],
+   ["Ахма\u0301д: ","Ты долго ловила такси?","Taksini uzoq tutishga urindingmi?","Did you try to catch a taxi for a long time?"],
+   ["Ноди\u0301ра: ","Нет, я поймала такси за пять минут.","Yoʻq, taksini besh daqiqada tutib oldim.","No, I caught a taxi in five minutes."],
    ["Ахма\u0301д: ","Хорошо! Мы сядем в такси.","Yaxshi! Biz taksiga oʻtiramiz.","Good! We will get into the taxi."]
   ]
  },
@@ -45,9 +45,9 @@ LESSON.sit=[
   ]
  },
  {
-  "t": "Результат: сначала … потом",
+  "t": "Результат: за … минут, наконец, вдруг",
   "l": [
-   ["Нодира взяла книгу, а потом написала письмо. Алишер поймал мяч. Кейт положила ключ на стол.","Nodira kitobni oldi, keyin xat yozdi. Alisher toʻpni tutib oldi. Keyt kalitni stolga qoʻydi.","Nodira took the book, and then wrote a letter. Alisher caught the ball. Kate put the key on the table."],
+   ["Нодира за пять минут взяла книгу. Наконец Алишер поймал мяч. Вдруг Кейт положила ключ на стол.","Nodira besh daqiqada kitob oldi. Nihoyat Alisher toʻpni tutib oldi. Birdan Keyt kalitni stolga qoʻydi.","Nodira took a book in five minutes. Finally Alisher caught the ball. Suddenly Kate put the key on the table."],
    ["Ахмад сел за стол. Мария легла на диван. Ержан сказал «до свидания».","Ahmad stol oldiga oʻtirdi. Mariya divanga yotdi. Yerjan «xayr» dedi.","Ahmad sat down at the table. Maria lay down on the sofa. Yerzhan said «goodbye»."]
   ]
  },

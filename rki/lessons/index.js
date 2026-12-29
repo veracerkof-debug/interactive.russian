@@ -13,7 +13,8 @@ window.RKI_COURSE={
   "A1-9":{ru:"Есть и нет",uz:"Bor va yoʻq",en:"There is and there isn't"},
   "A1-10":{ru:"Мне и с кем",uz:"Menga va kim bilan",en:"To me and with whom"},
   "A1-11":{ru:"Планы",uz:"Rejalar",en:"Plans"},
-  "A2-2":{ru:"Сколько?",uz:"Qancha?",en:"How many?"}
+  "A2-2":{ru:"Сколько?",uz:"Qancha?",en:"How many?"},
+  "A2-3":{ru:"Кого? Что?",uz:"Kimni? Nimani?",en:"Whom? What?"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -161,7 +162,13 @@ window.RKI_COURSE={
   {id:"a2-2-4",n:"A2-2.4",module:"A2-2",title:{ru:"Исключения и 11–14",uz:"Istisnolar va 11–14: «друг → друзей, ребёнок → детей, год → лет, 5 человек»",en:"Exceptions and 11–14: «друг → друзей, ребёнок → детей, год → лет, 5 человек»"},
    sub:{ru:"друзей, лет, людей",uz:"друзей, лет, людей",en:"друзей, лет, людей"}},
   {id:"a2-2-5",n:"A2-2.5",module:"A2-2",title:{ru:"Даты и порядковые: итог модуля",uz:"Sanalar va tartib sonlar: modul yakuni",en:"Dates and ordinals: review of the module"},
-   sub:{ru:"двадцать первого марта",uz:"двадцать первого марта",en:"двадцать первого марта"}}
+   sub:{ru:"двадцать первого марта",uz:"двадцать первого марта",en:"двадцать первого марта"}},
+  {id:"a2-3-1",n:"A2-3.1",module:"A2-3",title:{ru:"Вижу книги, вижу друзей",uz:"Kitoblarni koʻraman, doʻstlarni koʻraman",en:"I see books, I see friends"},
+   sub:{ru:"вижу книги, вижу друзей",uz:"вижу книги, вижу друзей",en:"вижу книги, вижу друзей"}},
+  {id:"a2-3-2",n:"A2-3.2",module:"A2-3",title:{ru:"Какие? Новые книги, новых друзей",uz:"Qanday? Yangi kitoblar, yangi doʻstlar",en:"Which? New books, new friends"},
+   sub:{ru:"новые книги, новых друзей",uz:"новые книги, новых друзей",en:"новые книги, новых друзей"}},
+  {id:"a2-3-3",n:"A2-3.3",module:"A2-3",title:{ru:"Когда? В понедельник, на неделю, через…, назад: итог модуля",uz:"Qachon? В понедельник, на неделю, через…, назад: modul yakuni",en:"When? В понедельник, на неделю, через…, назад: review of the module"},
+   sub:{ru:"в понедельник, на неделю, через неделю",uz:"в понедельник, на неделю, через неделю",en:"в понедельник, на неделю, через неделю"}}
 
  ]
 };

@@ -8,12 +8,12 @@ LESSON.dlg=[
  {
   "t": "Диалог 1. В магазине",
   "l": [
-   ["Продаве\u0301ц: ","Здравствуйте! Чья это сумка?","Assalomu alaykum! Bu sumka kimniki?","Hello! Whose bag is this?"],
+   ["Продаве\u0301ц: ","Здравствуйте! Здесь сумка. Чья это сумка?","Assalomu alaykum! Bu yerda sumka bor. Bu sumka kimniki?","Hello! There is a bag here. Whose bag is this?"],
    ["Мари\u0301я: ","Здравствуйте! Это сумка подруги.","Assalomu alaykum! Bu dugonamning sumkasi.","Hello! It is my friend’s bag."],
    ["Продаве\u0301ц: ","А чей это телефон?","Bu telefon esa kimniki?","And whose phone is this?"],
    ["Мари\u0301я: ","Это мой телефон. Спасибо!","Bu mening telefonim. Rahmat!","It is my phone. Thank you!"],
    ["Продаве\u0301ц: ","А чьи это ключи?","Bu kalitlar esa kimniki?","And whose keys are these?"],
-   ["Мари\u0301я: ","Это ключи подруги. Я ищу подругу.","Bu dugonamning kalitlari. Men dugonamni izlayapman.","They are my friend’s keys. I am looking for my friend."]
+   ["Мари\u0301я: ","Это ключи подруги. Я жду подругу.","Bu dugonamning kalitlari. Men dugonamni kutyapman.","They are my friend’s keys. I am waiting for my friend."]
   ]
  },
  {
@@ -34,8 +34,8 @@ LESSON.dlg=[
    ["Ре\u0301за: ","Здравствуйте! Это телефон коллеги.","Assalomu alaykum! Bu hamkasbning telefoni.","Hello! It is a colleague’s phone."],
    ["Секрета\u0301рь: ","А чья это сумка?","Bu sumka esa kimniki?","And whose bag is this?"],
    ["Ре\u0301за: ","Это моя сумка. Спасибо!","Bu mening sumkam. Rahmat!","It is my bag. Thank you!"],
-   ["Секрета\u0301рь: ","Пожалуйста. Коллега ищет свой телефон и свои ключи.","Marhamat. Hamkasb oʻz telefonini va oʻz kalitlarini izlayapti.","You are welcome. The colleague is looking for his phone and his keys."],
-   ["Ре\u0301за: ","Я знаю! Вот ключи коллеги.","Bilaman! Mana hamkasbning kalitlari.","I know! Here are the colleague’s keys."]
+   ["Секрета\u0301рь: ","Пожалуйста. А чьи это ключи?","Marhamat. Bu kalitlar esa kimniki?","You are welcome. And whose keys are these?"],
+   ["Ре\u0301за: ","Это ключи коллеги. Я знаю своего коллегу!","Bu hamkasbning kalitlari. Men oʻz hamkasbimni bilaman!","They are the colleague’s keys. I know my colleague!"]
   ]
  }
 ];
@@ -44,13 +44,13 @@ LESSON.sit=[
   "t": "Чей? Чья? Чьё? Чьи?",
   "l": [
    ["Чей это дом? Чья это сумка? Чьё это окно? Чьи это ключи?","Bu uy kimniki? Bu sumka kimniki? Bu deraza kimniki? Bu kalitlar kimniki?","Whose house is this? Whose bag is this? Whose window is this? Whose keys are these?"],
-   ["Это дом брата. Это сумка сестры. Это окно друга. Это ключи мамы.","Bu akaning uyi. Bu opaning sumkasi. Bu doʻstning derazasi. Bu onaning kalitlari.","It is my brother’s house. It is my sister’s bag. It is a friend’s window. They are my mum’s keys."]
+   ["Это дом брата. Это сумка сестры. Это окно друга. Это ключи мамы.","Bu akaning uyi. Bu opaning sumkasi. Bu doʻstning derazasi. Bu onaning kalitlari.","It is the brother’s house. It is the sister’s bag. It is a friend’s window. They are mum’s keys."]
   ]
  },
  {
   "t": "Кто владелец? Брата, сестры, Нодиры",
   "l": [
-   ["Это книга брата. Это ручка сестры. Это дом друга. Это письмо подруги.","Bu akaning kitobi. Bu opaning ruchkasi. Bu doʻstning uyi. Bu dugonaning xati.","It is my brother’s book. It is my sister’s pen. It is a friend’s house. It is a friend’s letter."],
+   ["Это книга брата. Это ручка сестры. Это дом друга. Это письмо подруги.","Bu akaning kitobi. Bu opaning ruchkasi. Bu doʻstning uyi. Bu dugonaning xati.","It is the brother’s book. It is the sister’s pen. It is a friend’s house. It is a friend’s letter."],
    ["Это сумка Нодиры. Это телефон Алишера. Это ключи Ахмада. Это тетрадь Марии.","Bu Nodiraning sumkasi. Bu Alisherning telefoni. Bu Ahmadning kalitlari. Bu Mariyaning daftari.","It is Nodira’s bag. It is Alisher’s phone. They are Ahmad’s keys. It is Maria’s notebook."]
   ]
  },
@@ -66,7 +66,7 @@ LESSON.text={
  "t": "Читаем: «Вещи Нодиры и Алишера»",
  "s": [
   "Это Нодира. Она студентка в Самарканде.",
-  "Это сумка Нодиры. Это телефон брата Алишера.",
+  "Это сумка Нодиры. Это телефон Алишера, брата Нодиры.",
   "Алишер любит фотографировать. Он любит свой телефон.",
   "Нодира любит своего брата. Алишер любит свою сестру.",
   "Ахмад — друг Нодиры. Он ждёт своих друзей.",
@@ -74,7 +74,7 @@ LESSON.text={
  ],
  "u": [
   "Bu Nodira. U Samarqanddagi talaba.",
-  "Bu Nodiraning sumkasi. Bu uning ukasi Alisherning telefoni.",
+  "Bu Nodiraning sumkasi. Bu Nodiraning ukasi Alisherning telefoni.",
   "Alisher suratga olishni yaxshi koʻradi. U oʻz telefonini yaxshi koʻradi.",
   "Nodira oʻz ukasini yaxshi koʻradi. Alisher oʻz opasini yaxshi koʻradi.",
   "Ahmad — Nodiraning doʻsti. U oʻz doʻstlarini kutadi.",
@@ -82,7 +82,7 @@ LESSON.text={
  ],
  "e": [
   "This is Nodira. She is a student in Samarkand.",
-  "This is Nodira’s bag. This is the phone of her brother Alisher.",
+  "This is Nodira’s bag. This is the phone of Alisher, Nodira’s brother.",
   "Alisher likes taking photos. He loves his own phone.",
   "Nodira loves her own brother. Alisher loves his own sister.",
   "Ahmad is Nodira’s friend. He is waiting for his friends.",
@@ -101,8 +101,8 @@ LESSON.models=[
   "en": "My name is Ahmad. This is a fellow student’s pen. I love my university. I am waiting for my friends."
  },
  {
-  "ru": "Меня зовут Кейт. Я учительница. Это ручка Кейт. Это тетради учеников. Я люблю свою работу.",
-  "uz": "Mening ismim Keyt. Men oʻqituvchiman. Bu Keytning ruchkasi. Bu oʻquvchilarning daftarlari. Men oʻz ishimni yaxshi koʻraman.",
-  "en": "My name is Kate. I am a teacher. This is Kate’s pen. These are the pupils’ notebooks. I love my work."
+  "ru": "Меня зовут Кейт. Я учительница. Это моя ручка. Это тетради учеников. Я люблю свою работу.",
+  "uz": "Mening ismim Keyt. Men oʻqituvchiman. Bu mening ruchkam. Bu oʻquvchilarning daftarlari. Men oʻz ishimni yaxshi koʻraman.",
+  "en": "My name is Kate. I am a teacher. This is my pen. These are the pupils’ notebooks. I love my work."
  }
 ];

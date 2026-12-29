@@ -17,8 +17,7 @@ LESSON.dlg=[
   "t": "Диалог 2. На вокзале",
   "l": [
    ["Ахмад: ","Кейт, привет! Ты едешь из Ташкента?","Keyt, salom! Sen Toshkentdan kelyapsanmi?","Kate, hi! Are you coming from Tashkent?"],
-   ["Кейт: ","Да, из Ташкента. Я из Лондона, но живу в Ташкенте.","Ha, Toshkentdan. Men Londondanman, lekin Toshkentda yashayman.","Yes, from Tashkent. I am from London, but I live in Tashkent."],
-   ["Кейт: ","Ахмад, далеко до дома?","Ahmad, uygacha uzoqmi?","Ahmad, is it far to the house?"],
+   ["Кейт: ","Да, из Ташкента. Я из Лондона, но живу в Ташкенте. Ахмад, далеко до дома?","Ha, Toshkentdan. Men Londondanman, lekin Toshkentda yashayman. Ahmad, uygacha uzoqmi?","Yes, from Tashkent. I am from London, but I live in Tashkent. Ahmad, is it far to the house?"],
    ["Ахмад: ","Нет, от вокзала до дома 10 минут пешком.","Yoʻq, vokzaldan uygacha piyoda 10 daqiqa.","No, from the station to the house it is 10 minutes on foot."],
    ["Кейт: ","Хорошо!","Yaxshi!","Good!"]
   ]
@@ -47,7 +46,7 @@ LESSON.sit=[
  {
   "t": "От кого? До вокзала",
   "l": [
-   ["Письмо от брата. Письмо от мамы. Письмо от Нодиры. Письмо от Кейт.","Aka/ukadan xat. Onadan xat. Nodiradan xat. Keytdan xat.","A letter from my brother. A letter from mum. A letter from Nodira. A letter from Kate."],
+   ["Письмо от брата. Письмо от мамы. Письмо от Нодиры. Письмо от Кейт.","Aka yoki ukadan xat. Onadan xat. Nodiradan xat. Keytdan xat.","A letter from my brother. A letter from mum. A letter from Nodira. A letter from Kate."],
    ["Это письмо из Англии. Это письмо из Лондона.","Bu Angliyadan xat. Bu Londondan xat.","This is a letter from England. This is a letter from London."],
    ["От дома до вокзала 10 минут пешком. От школы до дома 5 минут. До университета 15 минут.","Uydan vokzalgacha piyoda 10 daqiqa. Maktabdan uygacha 5 daqiqa. Universitetgacha 15 daqiqa.","From the house to the station it is 10 minutes on foot. From the school to the house it is 5 minutes. To the university it is 15 minutes."]
   ]
@@ -64,7 +63,7 @@ LESSON.sit=[
   "t": "Нет, не было, не будет. Чья?",
   "l": [
    ["Сегодня нет молока. Вчера не было молока. Завтра не будет молока.","Bugun sut yoʻq. Kecha sut yoʻq edi. Ertaga sut boʻlmaydi.","There is no milk today. There was no milk yesterday. There will be no milk tomorrow."],
-   ["Это книга брата. Это сумка Нодиры. Это дом друга.","Bu aka/ukaning kitobi. Bu Nodiraning sumkasi. Bu doʻstning uyi.","This is my brother’s book. This is Nodira’s bag. This is a friend’s house."],
+   ["Это книга брата. Это сумка Нодиры. Это дом друга.","Bu aka yoki ukaning kitobi. Bu Nodiraning sumkasi. Bu doʻstning uyi.","This is my brother’s book. This is Nodira’s bag. This is a friend’s house."],
    ["Алишер читает свою книгу. Нодира берёт свою сумку. Я люблю свой дом.","Alisher oʻz kitobini oʻqiydi. Nodira oʻz sumkasini oladi. Men oʻz uyimni yaxshi koʻraman.","Alisher reads his own book. Nodira takes her own bag. I like my own house."]
   ]
  }

@@ -8,8 +8,8 @@ LESSON.dlg=[
  {
   "t": "Диалог 1. В магазине",
   "l": [
-   ["Продаве\u0301ц: ","Здравствуйте! Что вы ищете?","Assalomu alaykum! Nimani izlayapsiz?","Hello! What are you looking for?"],
-   ["Мари\u0301я: ","Здравствуйте! Я ищу хлеб и сахар.","Assalomu alaykum! Men non va shakar izlayapman.","Hello! I am looking for bread and sugar."],
+   ["Продаве\u0301ц: ","Здравствуйте! Что вы хотите?","Assalomu alaykum! Nima xohlaysiz?","Hello! What would you like?"],
+   ["Мари\u0301я: ","Здравствуйте! Я хочу хлеб и сахар.","Assalomu alaykum! Men non va shakar xohlayman.","Hello! I want bread and sugar."],
    ["Продаве\u0301ц: ","Хлеба сегодня нет. Вчера тоже не было хлеба.","Bugun non yoʻq. Kecha ham non yoʻq edi.","There is no bread today. There was no bread yesterday either."],
    ["Мари\u0301я: ","А сахар?","Shakar-chi?","And sugar?"],
    ["Продаве\u0301ц: ","Сахар есть. Но завтра не будет сахара.","Shakar bor. Lekin ertaga shakar boʻlmaydi.","There is sugar. But tomorrow there will be no sugar."],
@@ -66,23 +66,23 @@ LESSON.text={
  "s": [
   "Меня зовут Ахмад. Я студент. Вчера у меня не было времени.",
   "Сегодня время есть, но денег нет.",
-  "В магазине нет хлеба. Вчера в магазине тоже не было хлеба.",
+  "Сегодня в магазине нет хлеба. Вчера в магазине тоже не было хлеба.",
   "Завтра у меня не будет урока. Завтра у меня будет время.",
-  "Завтра я иду в магазин. Я покупаю хлеб и чай."
+  "Завтра я иду в магазин. Я хочу купить хлеб и чай."
  ],
  "u": [
   "Mening ismim Ahmad. Men talabaman. Kecha mening vaqtim yoʻq edi.",
   "Bugun vaqt bor, lekin pul yoʻq.",
-  "Doʻkonda non yoʻq. Kecha doʻkonda ham non yoʻq edi.",
+  "Bugun doʻkonda non yoʻq. Kecha doʻkonda ham non yoʻq edi.",
   "Ertaga mening darsim boʻlmaydi. Ertaga mening vaqtim boʻladi.",
-  "Ertaga men doʻkonga boraman. Men non va choy sotib olaman."
+  "Ertaga men doʻkonga boraman. Men non va choy sotib olmoqchiman."
  ],
  "e": [
   "My name is Ahmad. I am a student. Yesterday I had no time.",
   "Today I have time, but no money.",
-  "There is no bread in the shop. There was no bread in the shop yesterday either.",
+  "Today there is no bread in the shop. There was no bread in the shop yesterday either.",
   "Tomorrow I will have no lesson. Tomorrow I will have time.",
-  "Tomorrow I am going to the shop. I am buying bread and tea."
+  "Tomorrow I am going to the shop. I want to buy bread and tea."
  ]
 };
 LESSON.models=[
@@ -99,6 +99,6 @@ LESSON.models=[
  {
   "ru": "Меня зовут Кейт. Я учительница. Вчера на уроке не было ученика. Сегодня в школе нет секретаря. Завтра у меня не будет урока.",
   "uz": "Mening ismim Keyt. Men oʻqituvchiman. Kecha darsda oʻquvchi yoʻq edi. Bugun maktabda kotib yoʻq. Ertaga mening darsim boʻlmaydi.",
-  "en": "My name is Kate. I am a teacher. Yesterday a pupil was not at the lesson. Today there is no secretary at the school. Tomorrow I will have no lesson."
+  "en": "My name is Kate. I am a teacher. Yesterday there was no pupil at the lesson. Today there is no secretary at the school. Tomorrow I will have no lesson."
  }
 ];

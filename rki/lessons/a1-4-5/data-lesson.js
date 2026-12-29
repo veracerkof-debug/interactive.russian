@@ -83,7 +83,7 @@ LESSON.dlg=[
   "l": [
    [
     "— ",
-    "Али'шер, где ты?",
+    "Алише'р, где ты?",
     "Alisher, sen qayerdasan?",
     "Alisher, where are you?"
    ],
@@ -160,7 +160,7 @@ LESSON.sit=[
     "Mum is in a new pharmacy. Dad is in a big shop."
    ],
    [
-    "Ноди'ра в интере'сном музе'е. Али'шер на шу'мном стадио'не.",
+    "Ноди'ра в интере'сном музе'е. Алише'р на шу'мном стадио'не.",
     "Nodira qiziqarli muzeyda. Alisher shovqinli stadionda.",
     "Nodira is in an interesting museum. Alisher is at a noisy stadium."
    ]
@@ -170,7 +170,7 @@ LESSON.sit=[
   "t": "Лес и река'",
   "l": [
    [
-    "Али'шер в тёмном лесу'. Кейт на ста'ром мосту'.",
+    "Алише'р в тёмном лесу'. Кейт на ста'ром мосту'.",
     "Alisher qorongʻi oʻrmonda. Keyt eski koʻprikda.",
     "Alisher is in a dark forest. Kate is on an old bridge."
    ],

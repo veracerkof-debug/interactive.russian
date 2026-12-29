@@ -184,7 +184,7 @@ LESSON.models=[
   "en": "My name is Nodira. In the morning I have breakfast at home and read. In the afternoon I study at the university. In the evening I walk in the park. I like to draw."
  },
  {
-  "ru": "Меня' зову'т Али'шер. У'тром я за'втракаю. Днём я учу'сь в шко'ле и обе'даю до'ма. Ве'чером я смотрю' кино'. Я люблю' фотографи'ровать и игра'ть.",
+  "ru": "Меня' зову'т Алише'р. У'тром я за'втракаю. Днём я учу'сь в шко'ле и обе'даю до'ма. Ве'чером я смотрю' кино'. Я люблю' фотографи'ровать и игра'ть.",
   "uz": "Mening ismim Alisher. Ertalab men nonushta qilaman. Kunduzi men maktabda oʻqiyman va uyda tushlik qilaman. Kechqurun men kino koʻraman. Men suratga olishni va oʻynashni yaxshi koʻraman.",
   "en": "My name is Alisher. In the morning I have breakfast. In the afternoon I study at school and have lunch at home. In the evening I watch a film. I like to take photos and to play."
  },

@@ -18,7 +18,7 @@ LESSON.dlg=[
   "l": [
    ["Мария: ","Здравствуйте! Мне нужно платье.","Assalomu alaykum! Menga koʻylak kerak.","Hello! I need a dress."],
    ["Продавец: ","Пожалуйста! Вот новые платья. Когда вам нужно платье?","Marhamat! Mana yangi koʻylaklar. Koʻylak sizga qachon kerak?","Please! Here are the new dresses. When do you need the dress?"],
-   ["Мария: ","В субботу, в 6 часов. Я приглашаю друзей.","Shanba kuni, soat 6 da. Men doʻstlarni taklif qilaman.","On Saturday, at 6 o’clock. I am inviting my friends."],
+   ["Мария: ","В субботу, в 6 часов. Я иду в гости.","Shanba kuni, soat 6 da. Men mehmonga boraman.","On Saturday, at 6 o’clock. I am going to a party."],
    ["Продавец: ","О, праздник! Вот красивые платья. Вы видите?","Oh, bayram! Mana chiroyli koʻylaklar. Koʻryapsizmi?","Oh, a party! Here are the beautiful dresses. Do you see them?"],
    ["Мария: ","Да, я вижу. Дайте, пожалуйста, это платье.","Ha, koʻryapman. Iltimos, mana bu koʻylakni bering.","Yes, I see. Give me this dress, please."]
   ]
@@ -75,7 +75,7 @@ LESSON.text={
  "s": [
   "Меня зовут Нодира. Мне 21 год. Я студентка.",
   "В понедельник я иду в библиотеку.",
-  "Библиотекарь даёт мне 3 книги на неделю.",
+  "Я беру 3 книги на неделю.",
   "Я читаю всю неделю. Я очень люблю читать новые книги.",
   "В субботу в 6 часов мой друг Ахмад ждёт друзей.",
   "Я знаю Марию и Кейт. Они будут в Самарканде на неделю.",
@@ -85,7 +85,7 @@ LESSON.text={
  "u": [
   "Mening ismim Nodira. Men 21 yoshdaman. Men talabaman.",
   "Dushanba kuni men kutubxonaga boraman.",
-  "Kutubxonachi menga 3 ta kitobni bir haftaga beradi.",
+  "Men 3 ta kitobni bir haftaga olaman.",
   "Men butun hafta oʻqiyman. Men yangi kitoblarni oʻqishni juda yaxshi koʻraman.",
   "Shanba kuni soat 6 da doʻstim Ahmad doʻstlarini kutadi.",
   "Men Mariya va Keytni bilaman. Ular Samarqandda bir hafta boʻlishadi.",
@@ -95,7 +95,7 @@ LESSON.text={
  "e": [
   "My name is Nodira. I am 21. I am a student.",
   "On Monday I go to the library.",
-  "The librarian gives me 3 books for a week.",
+  "I take 3 books for a week.",
   "I read all week. I like reading new books very much.",
   "On Saturday at 6 o’clock my friend Ahmad is waiting for friends.",
   "I know Mariya and Kate. They will be in Samarkand for a week.",

@@ -10,7 +10,7 @@ LESSON.dlg=[
   "t": "Диалог 1. В магазине",
   "l": [
    ["Продаве\u0301ц: ","Здравствуйте! Что вы ищете?","Assalomu alaykum! Nimani izlayapsiz?","Hello! What are you looking for?"],
-   ["Мари\u0301я: ","Здравствуйте! Я ищу платья и куртки.","Assalomu alaykum! Men koʻylaklar va kurtkalar izlayapman.","Hello! I am looking for dresses and jackets."],
+   ["Мари\u0301я: ","Здравствуйте! Я ищу платья и куртки.","Assalomu alaykum! Men koʻylaklarni va kurtkalarni izlayapman.","Hello! I am looking for dresses and jackets."],
    ["Продаве\u0301ц: ","Вот платья. Вот куртки. Вы видите?","Mana koʻylaklar. Mana kurtkalar. Koʻryapsizmi?","Here are the dresses. Here are the jackets. Do you see them?"],
    ["Мари\u0301я: ","Да, я вижу платья. Я люблю платья.","Ha, koʻylaklarni koʻryapman. Men koʻylaklarni yaxshi koʻraman.","Yes, I see the dresses. I like dresses."],
    ["Продаве\u0301ц: ","Хорошо. Вы покупаете платья?","Yaxshi. Koʻylaklarni sotib olasizmi?","Good. Are you buying the dresses?"],
@@ -20,10 +20,10 @@ LESSON.dlg=[
  {
   "t": "Диалог 2. В библиотеке",
   "l": [
-   ["Ноди\u0301ра: ","Здравствуйте! Я ищу книги и словари.","Assalomu alaykum! Men kitoblar va lugʻatlar izlayapman.","Hello! I am looking for books and dictionaries."],
-   ["Библиотека\u0301рь: ","Вот книги. Вот словари. Вы студентка?","Mana kitoblar. Mana lugʻatlar. Siz talabamisiz?","Here are the books. Here are the dictionaries. Are you a student?"],
+   ["Ноди\u0301ра: ","Здравствуйте! Я ищу книги и словари.","Assalomu alaykum! Men kitoblarni va lugʻatlarni izlayapman.","Hello! I am looking for books and dictionaries."],
+   ["Библиоте\u0301карь: ","Вот книги. Вот словари. Вы студентка?","Mana kitoblar. Mana lugʻatlar. Siz talabamisiz?","Here are the books. Here are the dictionaries. Are you a student?"],
    ["Ноди\u0301ра: ","Да, я студентка. Я читаю книги каждый день.","Ha, men talabaman. Men har kuni kitob oʻqiyman.","Yes, I am a student. I read books every day."],
-   ["Библиотека\u0301рь: ","В библиотеке я вижу студентов каждый день. Я знаю студентов.","Kutubxonada men har kuni talabalarni koʻraman. Men talabalarni bilaman.","In the library I see students every day. I know the students."],
+   ["Библиоте\u0301карь: ","В библиотеке я вижу студентов каждый день. Я знаю студентов.","Kutubxonada men har kuni talabalarni koʻraman. Men talabalarni bilaman.","In the library I see students every day. I know the students."],
    ["Ноди\u0301ра: ","Я тоже знаю студентов! Спасибо!","Men ham talabalarni bilaman! Rahmat!","I know the students too! Thank you!"]
   ]
  },
@@ -32,7 +32,7 @@ LESSON.dlg=[
   "l": [
    ["Ахма\u0301д: ","Привет, Нодира! Завтра я приглашаю друзей.","Salom, Nodira! Ertaga men doʻstlarni taklif qilaman.","Hi, Nodira! Tomorrow I am inviting friends."],
    ["Ноди\u0301ра: ","Хорошо! Кого ты приглашаешь?","Yaxshi! Kimlarni taklif qilasan?","Good! Whom are you inviting?"],
-   ["Ахма\u0301д: ","Я приглашаю друзей и студентов. Я покупаю хлеб и чай.","Men doʻstlarni va talabalarni taklif qilaman. Men non va choy sotib olaman.","I am inviting friends and students. I am buying bread and tea."],
+   ["Ахма\u0301д: ","Я приглашаю друзей и учителей. Я покупаю хлеб и чай.","Men doʻstlarni va oʻqituvchilarni taklif qilaman. Men non va choy sotib olaman.","I am inviting friends and teachers. I am buying bread and tea."],
    ["Ноди\u0301ра: ","Я люблю чай! Я тоже жду друзей.","Men choyni yaxshi koʻraman! Men ham doʻstlarni kutaman.","I like tea! I am also waiting for friends."],
    ["Ахма\u0301д: ","Приглашаю и тебя!","Seni ham taklif qilaman!","I invite you too!"],
    ["Ноди\u0301ра: ","Спасибо!","Rahmat!","Thank you!"]
@@ -44,14 +44,14 @@ LESSON.sit=[
   "t": "Что я вижу? Книги, платья, письма",
   "l": [
    ["Я вижу книги. Я вижу платья. Я вижу куртки.","Men kitoblarni koʻraman. Men koʻylaklarni koʻraman. Men kurtkalarni koʻraman.","I see books. I see dresses. I see jackets."],
-   ["Я читаю письма. Я покупаю билеты. Я ищу словари.","Men xatlarni oʻqiyman. Men biletlar sotib olaman. Men lugʻatlarni izlayman.","I read letters. I buy tickets. I look for dictionaries."]
+   ["Я читаю письма. Я покупаю билеты. Я ищу словари.","Men xatlarni oʻqiyman. Men biletlarni sotib olaman. Men lugʻatlarni izlayapman.","I read letters. I buy tickets. I look for dictionaries."]
   ]
  },
  {
   "t": "Кого я вижу? Друзей, студентов",
   "l": [
    ["Я вижу друзей. Я вижу студентов. Я знаю детей. Я знаю людей.","Men doʻstlarni koʻraman. Men talabalarni koʻraman. Men bolalarni bilaman. Men odamlarni bilaman.","I see friends. I see students. I know the children. I know the people."],
-   ["Я приглашаю учителей. Я жду учеников. Я люблю друзей. Я ищу девушек.","Men oʻqituvchilarni taklif qilaman. Men oʻquvchilarni kutaman. Men doʻstlarni yaxshi koʻraman. Men qizlarni izlayman.","I invite the teachers. I am waiting for the pupils. I love my friends. I am looking for the girls."]
+   ["Я приглашаю учителей. Я жду учеников. Я люблю друзей. Я ищу девушек.","Men oʻqituvchilarni taklif qilaman. Men oʻquvchilarni kutaman. Men doʻstlarni yaxshi koʻraman. Men qizlarni izlayapman.","I invite the teachers. I am waiting for the pupils. I love my friends. I am looking for the girls."]
   ]
  },
  {
@@ -73,7 +73,7 @@ LESSON.text={
  ],
  "u": [
   "Mening ismim Nodira. Men talabaman. Bugun men kutubxonadaman.",
-  "Men kitoblar va lugʻatlar izlayapman. Men har kuni kitob oʻqiyman.",
+  "Men kitoblarni va lugʻatlarni izlayapman. Men har kuni kitob oʻqiyman.",
   "Kutubxonada men talabalarni koʻraman. Men talabalarni bilaman.",
   "Ertaga men doʻstlarni taklif qilaman. Men doʻstlarni yaxshi koʻraman.",
   "Men non va choy sotib olaman."
@@ -89,7 +89,7 @@ LESSON.text={
 LESSON.models=[
  {
   "ru": "Меня зовут Нодира. Я в библиотеке. Я ищу книги и словари. Я знаю студентов.",
-  "uz": "Mening ismim Nodira. Men kutubxonadaman. Men kitoblar va lugʻatlar izlayapman. Men talabalarni bilaman.",
+  "uz": "Mening ismim Nodira. Men kutubxonadaman. Men kitoblarni va lugʻatlarni izlayapman. Men talabalarni bilaman.",
   "en": "My name is Nodira. I am in the library. I am looking for books and dictionaries. I know the students."
  },
  {

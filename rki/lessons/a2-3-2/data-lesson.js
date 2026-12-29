@@ -46,7 +46,7 @@ LESSON.sit=[
  {
   "t": "Какие? Новые, красивые, большие …",
   "l": [
-   ["Какие книги? Новые книги. Какие джинсы? Тёплые джинсы.","Qanday kitoblar? Yangi kitoblar. Qanday jinsi? Iliq jinsi.","What kind of books? New books. What kind of jeans? Warm jeans."],
+   ["Какие книги? Новые книги. Какие джинсы? Тёплые джинсы.","Qanday kitoblar? Yangi kitoblar. Qanday jinsi shim? Iliq jinsi shim.","What kind of books? New books. What kind of jeans? Warm jeans."],
    ["Какие рубашки? Красивые рубашки. Какие кроссовки? Белые кроссовки.","Qanday koʻylaklar? Chiroyli koʻylaklar. Qanday krossovka? Oq krossovka.","What kind of shirts? Beautiful shirts. What kind of trainers? White trainers."]
   ]
  },
@@ -71,15 +71,15 @@ LESSON.text={
   "Меня зовут Нодира. Я студентка в Самарканде.",
   "Я люблю читать интересные книги и новые журналы.",
   "Сегодня я в магазине. Я покупаю красивые рубашки и тёплые джинсы.",
-  "Потом я иду в библиотеку. Я знаю библиотекаря. Он добрый человек.",
+  "Потом я иду в библиотеку. Я знаю библиотекаря. Он весёлый человек.",
   "В библиотеке я вижу новых студентов. Они читают русские книги.",
   "Вечером я приглашаю друзей в гости."
  ],
  "u": [
   "Mening ismim Nodira. Men Samarqanddagi talabaman.",
   "Men qiziqarli kitoblar va yangi jurnallarni oʻqishni yaxshi koʻraman.",
-  "Bugun men doʻkondaman. Men chiroyli koʻylaklar va iliq jinsi sotib olaman.",
-  "Keyin men kutubxonaga boraman. Men kutubxonachini bilaman. U mehribon odam.",
+  "Bugun men doʻkondaman. Men chiroyli koʻylaklar va iliq jinsi shim sotib olaman.",
+  "Keyin men kutubxonaga boraman. Men kutubxonachini bilaman. U quvnoq odam.",
   "Kutubxonada men yangi talabalarni koʻraman. Ular rus kitoblarini oʻqishadi.",
   "Kechqurun men doʻstlarimni mehmonga taklif qilaman."
  ],
@@ -87,7 +87,7 @@ LESSON.text={
   "My name is Nodira. I am a student in Samarkand.",
   "I like reading interesting books and new magazines.",
   "Today I am in a shop. I buy beautiful shirts and warm jeans.",
-  "Then I go to the library. I know the librarian. He is a kind person.",
+  "Then I go to the library. I know the librarian. He is a cheerful person.",
   "In the library I see new students. They read Russian books.",
   "In the evening I invite friends to my place."
  ]

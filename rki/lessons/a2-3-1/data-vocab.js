@@ -6,12 +6,12 @@ LESSON.vocab=LESSON.vocab||{};
 // Граница знаний: слова A1-0 … A2-2.5 и слова этого урока. Единая формула модуля (дословно в теории): вижу: неодушевлённое — как в именительном (книги, столы); одушевлённое — как в родительном (друзей, студентов). Прилагательные в вин. мн., время в вин. п., числа с одушевлёнными — НЕ вводятся.
 LESSON.vocab.sits=["Что? Неодушевлённое","Кого'? Одушевлённое","Глаго'л и слова"].map(s=>s.replace(/'/g,"\u0301"));
 LESSON.vocab.words=[
- ["кни'ги","kitoblar (Я чита́ю кни́ги — Men kitoblarni oʻqiyman)","books (Я чита́ю кни́ги — I read books)",0,0],
- ["пи'сьма","xatlar (Я чита́ю пи́сьма — Men xatlarni oʻqiyman)","letters (Я чита́ю пи́сьма — I read letters)",0,0],
- ["библиотека'рь","kutubxonachi (Библиотека́рь — челове́к в библиотеке́ — kutubxonadagi odam)","librarian (Библиотека́рь — челове́к в библиотеке́ — a person in the library)",0,2],
- ["биле'ты","biletlar (Я покупа́ю биле́ты — Men biletlar sotib olaman)","tickets (Я покупа́ю биле́ты — I buy tickets)",0,0],
- ["пла'тья","koʻylaklar (Я ищу́ пла́тья — Men koʻylaklar izlayapman)","dresses (Я ищу́ пла́тья — I am looking for dresses)",0,0],
- ["ку'ртки","kurtkalar (Я ищу́ ку́ртки — Men kurtkalar izlayapman)","jackets (Я ищу́ ку́ртки — I am looking for jackets)",0,0],
+ ["кни'ги","kitoblarni (Я чита́ю кни́ги — Men kitoblarni oʻqiyman)","books (Я чита́ю кни́ги — I read books)",0,0],
+ ["пи'сьма","xatlarni (Я чита́ю пи́сьма — Men xatlarni oʻqiyman)","letters (Я чита́ю пи́сьма — I read letters)",0,0],
+ ["библиоте'карь","kutubxonachi (Библиоте́карь — челове́к в библиотеке́ — kutubxonadagi odam)","librarian (Библиоте́карь — челове́к в библиотеке́ — a person in the library)",0,2],
+ ["биле'ты","biletlarni (Я покупа́ю биле́ты — Men biletlarni sotib olaman)","tickets (Я покупа́ю биле́ты — I buy tickets)",0,0],
+ ["пла'тья","ayollar koʻylaklarini (Я ищу́ пла́тья — Men koʻylaklarni izlayapman)","dresses (Я ищу́ пла́тья — I am looking for dresses)",0,0],
+ ["ку'ртки","kurtkalarni (Я ищу́ ку́ртки — Men kurtkalarni izlayapman)","jackets (Я ищу́ ку́ртки — I am looking for jackets)",0,0],
  ["друзе'й","doʻstlarni (Я приглаша́ю друзе́й — Men doʻstlarni taklif qilaman)","friends (Я приглаша́ю друзе́й — I invite friends)",0,1],
  ["студе'нтов","talabalarni (Я зна́ю студе́нтов — Men talabalarni bilaman)","students (Я зна́ю студе́нтов — I know the students)",0,1],
  ["дете'й","bolalarni (Я люблю́ дете́й — Men bolalarni yaxshi koʻraman)","children (Я люблю́ дете́й — I love children)",0,1],

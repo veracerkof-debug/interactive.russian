@@ -29,7 +29,7 @@ LESSON.text={t:"Читаем: «Анна, Ахмад и Нодира»",
 // «Расскажи о себе»: образцы итоговой задачи (имя — что люблю — как часто и где)
 LESSON.models=[
  {ru:"Меня' зову'т Ноди'ра. Я люблю' рисова'ть и чита'ть. Я ча'сто рису'ю до'ма.",uz:"Mening ismim Nodira. Men rasm chizishni va oʻqishni yaxshi koʻraman. Men tez-tez uyda rasm chizaman.",en:"My name is Nodira. I like to draw and to read. I often draw at home."},
- {ru:"Меня' зову'т Али'шер. Я люблю' фотографи'ровать и гуля'ть. Я ча'сто гуля'ю в па'рке.",uz:"Mening ismim Alisher. Men suratga olishni va sayr qilishni yaxshi koʻraman. Men tez-tez parkda sayr qilaman.",en:"My name is Alisher. I like to take photos and to walk. I often walk in the park."},
+ {ru:"Меня' зову'т Алише'р. Я люблю' фотографи'ровать и гуля'ть. Я ча'сто гуля'ю в па'рке.",uz:"Mening ismim Alisher. Men suratga olishni va sayr qilishni yaxshi koʻraman. Men tez-tez parkda sayr qilaman.",en:"My name is Alisher. I like to take photos and to walk. I often walk in the park."},
  {ru:"Меня' зову'т Ке'йт. Я о'чень люблю' путеше'ствовать. Я ча'сто фотографи'рую в го'роде.",uz:"Mening ismim Keyt. Men sayohat qilishni juda yaxshi koʻraman. Men tez-tez shaharda suratga olaman.",en:"My name is Kate. I like to travel very much. I often take photos in the city."}
 ];
 // формы глагола «рисовать»: [местоимение, форма, uz, en]

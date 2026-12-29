@@ -12,7 +12,7 @@ LESSON.dlg=[
   ["— ","Я учу'сь в университе'те. Когда' ты гуля'ешь?","Men universitetda oʻqiyman. Sen qachon sayr qilasan?","I study at the university. When do you walk?"],
   ["— ","Я гуля'ю ве'чером. Я всегда' гуля'ю в па'рке.","Men kechqurun sayr qilaman. Men doim parkda sayr qilaman.","I walk in the evening. I always walk in the park."]]},
  {t:"Диалог 3. Кто? Как? Когда?",l:[
-  ["— ","Али'шер, кто э'то?","Alisher, bu kim?","Alisher, who is this?"],
+  ["— ","Алише'р, кто э'то?","Alisher, bu kim?","Alisher, who is this?"],
   ["— ","Э'то Ке'йт. Она' учи'тельница.","Bu Keyt. U oʻqituvchi (ayol).","This is Kate. She is a teacher."],
   ["— ","Ке'йт, как вы говори'те по-ру'сски?","Keyt, siz ruscha qanday gapirasiz?","Kate, how do you speak Russian?"],
   ["— ","Пло'хо. Я учу' ру'сский язы'к.","Yomon. Men rus tilini oʻrganyapman.","Badly. I am learning Russian."],

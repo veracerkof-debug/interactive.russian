@@ -29,7 +29,7 @@ LESSON.text={t:"Читаем: «Анна и Ахмад»",
  e:["Anna is my friend (female). She likes to read. She does not like to walk.","Ahmad is my friend (male). He likes to walk. He does not like to read.","I want to drink. Anna wants tea. Ahmad wants juice. We can speak Russian."]};
 // «Расскажи о себе»: образцы (я люблю — я не люблю — я хочу — я могу)
 LESSON.models=[
- {ru:"Меня' зову'т Али'шер. Я люблю' чита'ть и гуля'ть. Я не люблю' спать. Я хочу' пить. Я могу' говори'ть по-ру'сски.",uz:"Mening ismim Alisher. Men oʻqishni va sayr qilishni yaxshi koʻraman. Men uxlashni yaxshi koʻrmayman. Men ichishni xohlayman. Men ruscha gapira olaman.",en:"My name is Alisher. I like to read and to walk. I do not like to sleep. I want to drink. I can speak Russian."},
+ {ru:"Меня' зову'т Алише'р. Я люблю' чита'ть и гуля'ть. Я не люблю' спать. Я хочу' пить. Я могу' говори'ть по-ру'сски.",uz:"Mening ismim Alisher. Men oʻqishni va sayr qilishni yaxshi koʻraman. Men uxlashni yaxshi koʻrmayman. Men ichishni xohlayman. Men ruscha gapira olaman.",en:"My name is Alisher. I like to read and to walk. I do not like to sleep. I want to drink. I can speak Russian."},
  {ru:"Меня' зову'т Ке'йт. Я люблю' гуля'ть. Я не люблю' спать. Я хочу' есть. Я могу' писа'ть по-ру'сски.",uz:"Mening ismim Keyt. Men sayr qilishni yaxshi koʻraman. Men uxlashni yaxshi koʻrmayman. Men yeyishni xohlayman. Men ruscha yoza olaman.",en:"My name is Kate. I like to walk. I do not like to sleep. I want to eat. I can write in Russian."}
 ];
 // спряжение: [местоимение ru, uz, en, любить, хотеть, мочь]

@@ -77,7 +77,7 @@ LESSON.dlg=[
    ],
    [
     "— ",
-    "Мы говори'м об А'нне и об Али'шере.",
+    "Мы говори'м об А'нне и об Алише'ре.",
     "Biz Anna va Alisher haqida gapiryapmiz.",
     "We are talking about Anna and Alisher."
    ],
@@ -107,7 +107,7 @@ LESSON.sit=[
   "t": "О лю'дях",
   "l": [
    [
-    "Ахма'д говори'т о ма'ме. Ноди'ра ду'мает об Али'шере.",
+    "Ахма'д говори'т о ма'ме. Ноди'ра ду'мает об Алише'ре.",
     "Ahmad onasi haqida gapiradi. Nodira Alisher haqida oʻylaydi.",
     "Ahmad talks about his mum. Nodira thinks about Alisher."
    ],
@@ -127,7 +127,7 @@ LESSON.sit=[
     "Kate reads about Moscow. Anna dreams about Italy."
    ],
    [
-    "Мари'я расска'зывает о Ташке'нте. Али'шер ду'мает о шко'ле.",
+    "Мари'я расска'зывает о Ташке'нте. Алише'р ду'мает о шко'ле.",
     "Mariya Toshkent haqida hikoya qiladi. Alisher maktab haqida oʻylaydi.",
     "Maria tells about Tashkent. Alisher thinks about school."
    ]
@@ -169,7 +169,7 @@ LESSON.text={
  "s": [
   "Меня' зову'т Ноди'ра. Э'то моя' семья'.",
   "Ма'ма ча'сто ду'мает обо мне. Па'па мно'го говори'т о рабо'те.",
-  "Брат Али'шер чита'ет расска'з о Москве'. Ба'бушка мечта'ет об Ита'лии.",
+  "Брат Алише'р чита'ет расска'з о Москве'. Ба'бушка мечта'ет об Ита'лии.",
   "Па'па ду'мает о нас, а мы ду'маем о нём.",
   "А я расска'зываю о них. Мы мно'го говори'м о семье'."
  ],

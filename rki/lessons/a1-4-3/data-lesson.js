@@ -22,12 +22,12 @@ LESSON.dlg=[
 ];
 LESSON.sit=[
  {t:"Страны",l:[["Ахма'д сейча'с в Ита'лии. Кейт в Герма'нии.","Ahmad hozir Italiyada. Keyt Germaniyada.","Ahmad is in Italy now. Kate is in Germany."],["Кейт из А'нглии. Сейча'с она' в Узбекиста'не.","Keyt Angliyadan. Hozir u Oʻzbekistonda.","Kate is from England. Now she is in Uzbekistan."]]},
- {t:"Город",l:[["А'нна на ста'нции. Али'шер в поликли'нике.","Anna stansiyada. Alisher poliklinikada.","Anna is at the station. Alisher is at the clinic."],["Ахма'д на заво'де. Ноди'ра на вы'ставке.","Ahmad zavodda. Nodira koʻrgazmada.","Ahmad is at the factory. Nodira is at the exhibition."]]},
+ {t:"Город",l:[["А'нна на ста'нции. Алише'р в поликли'нике.","Anna stansiyada. Alisher poliklinikada.","Anna is at the station. Alisher is at the clinic."],["Ахма'д на заво'де. Ноди'ра на вы'ставке.","Ahmad zavodda. Nodira koʻrgazmada.","Ahmad is at the factory. Nodira is at the exhibition."]]},
  {t:"Университет",l:[["Ноди'ра на ле'кции. Она' студе'нтка.","Nodira maʼruzada. U talaba.","Nodira is at a lecture. She is a student."],["Брат в общежи'тии. Он студе'нт.","Aka yotoqxonada. U talaba.","The brother is in the dormitory. He is a student."]]},
- {t:"Дела и дом",l:[["Па'па на заво'де. Ма'ма в гости'нице.","Dada zavodda. Onam mehmonxonada.","Dad is at the factory. Mum is at the hotel."],["Ба'бушка до'ма. Али'шер в шко'ле.","Buvi uyda. Alisher maktabda.","Grandmother is at home. Alisher is at school."]]}
+ {t:"Дела и дом",l:[["Па'па на заво'де. Ма'ма в гости'нице.","Dada zavodda. Onam mehmonxonada.","Dad is at the factory. Mum is at the hotel."],["Ба'бушка до'ма. Алише'р в шко'ле.","Buvi uyda. Alisher maktabda.","Grandmother is at home. Alisher is at school."]]}
 ];
 LESSON.text={t:"Читаем: «Где они?»",
- s:["Меня' зову'т Кейт. Я из А'нглии. Сейча'с я в Узбекиста'не. Я рабо'таю в шко'ле.","Э'то Ахма'д. Он из Узбекиста'на. Сейча'с он в Ита'лии, на экску'рсии.","Э'то Ноди'ра. Она' студе'нтка. Сейча'с она' на ле'кции. Э'то А'нна. Она' на ста'нции.","Э'то Али'шер. Он в поликли'нике. Э'то ма'ма и па'па. Они' на заня'тии."],
+ s:["Меня' зову'т Кейт. Я из А'нглии. Сейча'с я в Узбекиста'не. Я рабо'таю в шко'ле.","Э'то Ахма'д. Он из Узбекиста'на. Сейча'с он в Ита'лии, на экску'рсии.","Э'то Ноди'ра. Она' студе'нтка. Сейча'с она' на ле'кции. Э'то А'нна. Она' на ста'нции.","Э'то Алише'р. Он в поликли'нике. Э'то ма'ма и па'па. Они' на заня'тии."],
  u:["Mening ismim Keyt. Men Angliyadanman. Hozir Oʻzbekistondaman. Men maktabda ishlayman.","Bu Ahmad. U Oʻzbekistondan. Hozir u Italiyada, ekskursiyada.","Bu Nodira. U talaba. Hozir u maʼruzada. Bu Anna. U stansiyada.","Bu Alisher. U poliklinikada. Bu onam va dadam. Ular mashgʻulotda."],
  e:["My name is Kate. I am from England. Now I am in Uzbekistan. I work at a school.","This is Ahmad. He is from Uzbekistan. Now he is in Italy, on an excursion.","This is Nodira. She is a student. Now she is at a lecture. This is Anna. She is at the station.","This is Alisher. He is at the clinic. These are mum and dad. They are at class."]};
 // слова на -ия / -ие: [Кто? Что?, Где? (с «в» / «на»), uz, en]

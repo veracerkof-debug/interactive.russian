@@ -5,13 +5,13 @@
 LESSON.dlg=[
  {t:"Диалог 1. Здравствуйте! (вы)",l:[
   ["— ","Здра'вствуйте! Как вас зову'т?","Assalomu alaykum! Ismingiz nima?","Hello! What is your name?"],
-  ["— ","Здра'вствуйте! Меня' зову'т Нодира'.","Assalomu alaykum! Mening ismim Nodira.","Hello! My name is Nodira."],
+  ["— ","Здра'вствуйте! Меня' зову'т Ноди'ра.","Assalomu alaykum! Mening ismim Nodira.","Hello! My name is Nodira."],
   ["— ","Меня' зову'т Ахма'д. О'чень прия'тно.","Mening ismim Ahmad. Tanishganimdan xursandman.","My name is Ahmad. Nice to meet you."],
   ["— ","О'чень прия'тно. До свида'ния!","Men ham xursandman. Xayr!","Nice to meet you too. Goodbye!"]]},
  {t:"Диалог 2. Привет! (ты)",l:[
   ["— ","Приве'т! Как тебя' зову'т?","Salom! Isming nima?","Hi! What is your name?"],
   ["— ","Приве'т! Меня' зову'т Мари'я. Как тебя' зову'т?","Salom! Mening ismim Mariya. Isming nima?","Hi! My name is Maria. What is your name?"],
-  ["— ","Меня' зову'т Али'шер. О'чень прия'тно.","Mening ismim Alisher. Tanishganimdan xursandman.","My name is Alisher. Nice to meet you."],
+  ["— ","Меня' зову'т Алише'р. О'чень прия'тно.","Mening ismim Alisher. Tanishganimdan xursandman.","My name is Alisher. Nice to meet you."],
   ["— ","О'чень прия'тно. До свида'ния!","Men ham xursandman. Xayr!","Nice to meet you too. Goodbye!"]]},
  {t:"Диалог 3. Кто это? (фото)",l:[
   ["— ","Это фо'то. Это я. Это ма'ма. Она' врач.","Bu fotosurat. Bu men. Bu ona. U shifokor.","This is a photo. This is me. This is mum. She is a doctor."],
@@ -22,14 +22,14 @@ LESSON.dlg=[
 LESSON.sit=[
  {t:"В классе (вы)",l:[["— Здра'вствуйте! Вы студе'нт?","— Assalomu alaykum! Siz talabamisiz?","— Hello! Are you a student? (polite)"],["— Да, я студе'нт. Меня' зову'т Ахма'д.","— Ha, men talabaman. Mening ismim Ahmad.","— Yes, I am a student. My name is Ahmad."]]},
  {t:"В парке (ты)",l:[["— Приве'т! Ты студе'нтка?","— Salom! Sen qiz talabamisan?","— Hi! Are you a student?"],["— Да, я студе'нтка. Меня' зову'т Мари'я.","— Ha, men qiz talabaman. Mening ismim Mariya.","— Yes, I am a student. My name is Maria."]]},
- {t:"Кто он? Кто она?",l:[["— Кто это? — Это Ахма'д. Он студе'нт.","— Bu kim? — Bu Ahmad. U yigit talaba.","— Who is this? — This is Ahmad. He is a student."],["— А это кто? — Это Нодира'. Она' студе'нтка.","— Bu esa kim? — Bu Nodira. U qiz talaba.","— And who is this? — This is Nodira. She is a student."]]},
- {t:"Где они? Где вы?",l:[["— Где Нодира' и Ахма'д? — Они' там.","— Nodira va Ahmad qayerda? — Ular oʻsha yerda.","— Where are Nodira and Ahmad? — They are there."],["— А где вы? — Мы здесь.","— Siz esa qayerdasiz? — Biz bu yerdamiz.","— And where are you? — We are here."]]}
+ {t:"Кто он? Кто она?",l:[["— Кто это? — Это Ахма'д. Он студе'нт.","— Bu kim? — Bu Ahmad. U yigit talaba.","— Who is this? — This is Ahmad. He is a student."],["— А это кто? — Это Ноди'ра. Она' студе'нтка.","— Bu esa kim? — Bu Nodira. U qiz talaba.","— And who is this? — This is Nodira. She is a student."]]},
+ {t:"Где они? Где вы?",l:[["— Где Ноди'ра и Ахма'д? — Они' там.","— Nodira va Ahmad qayerda? — Ular oʻsha yerda.","— Where are Nodira and Ahmad? — They are there."],["— А где вы? — Мы здесь.","— Siz esa qayerdasiz? — Biz bu yerdamiz.","— And where are you? — We are here."]]}
 ];
-LESSON.text={t:"Читаем: «Привет!»",s:["Приве'т! Меня' зову'т Мари'я. Я студе'нтка.","Это Ахма'д. Он студе'нт. Он здесь. Мы здесь.","Это Нодира' и Али'шер. Они' там.","До свида'ния!"],
+LESSON.text={t:"Читаем: «Привет!»",s:["Приве'т! Меня' зову'т Мари'я. Я студе'нтка.","Это Ахма'д. Он студе'нт. Он здесь. Мы здесь.","Это Ноди'ра и Алише'р. Они' там.","До свида'ния!"],
  u:["Salom! Mening ismim Mariya. Men qiz talabaman.","Bu Ahmad. U yigit talaba. U bu yerda. Biz bu yerdamiz.","Bu Nodira va Alisher. Ular oʻsha yerda.","Xayr!"],
  e:["Hi! My name is Maria. I am a student.","This is Ahmad. He is a student. He is here. We are here.","This is Nodira and Alisher. They are there.","Goodbye!"]};
 LESSON.langtip={
- uz:"<b>Oʻzbek tilida soʻzlashuvchilar uchun.</b> «Sen» — «ты», «siz» — «вы»: xuddi oʻzbek tilidagidek. Lekin ota-onaga va aka-opaga oʻzbekchada «siz» deymiz, ruscha esa «ты» (oilada hamma «ты»). Rus tilida «вы» yana koʻplikni ham bildiradi: «Ахма'д и Али'шер — вы». Oʻzbekchada «u» erkak ham, ayol ham; ruscha ikkita: «он» (erkak) va «она'» (ayol). «Men talabaman» dagi «-man» ruscha yoʻq: «Я студе'нт» («есть» kerak emas). «Меня' зову'т Ахма'д» soʻzma-soʻz «meni Ahmad deb atashadi» degani; «меня'», «тебя'», «вас» — «я», «ты», «вы» ning boshqa shakllari (hozircha butun iborani yodlang). «Здра'вствуйте» dagi birinchi «в» eshitilmaydi.",
+ uz:"<b>Oʻzbek tilida soʻzlashuvchilar uchun.</b> «Sen» — «ты», «siz» — «вы»: xuddi oʻzbek tilidagidek. Lekin ota-onaga va aka-opaga oʻzbekchada «siz» deymiz, ruscha esa «ты» (oilada hamma «ты»). Rus tilida «вы» yana koʻplikni ham bildiradi: «Ахма'д и Алише'р — вы». Oʻzbekchada «u» erkak ham, ayol ham; ruscha ikkita: «он» (erkak) va «она'» (ayol). «Men talabaman» dagi «-man» ruscha yoʻq: «Я студе'нт» («есть» kerak emas). «Меня' зову'т Ахма'д» soʻzma-soʻz «meni Ahmad deb atashadi» degani; «меня'», «тебя'», «вас» — «я», «ты», «вы» ning boshqa shakllari (hozircha butun iborani yodlang). «Здра'вствуйте» dagi birinchi «в» eshitilmaydi.",
  en:"<b>For English speakers.</b> English has one «you»; Russian has two: «ты» (a friend, a child, family) and «вы» (polite, or several people). If you are not sure, say «вы». There is no word for «am / is / are»: «Я студе'нт», «Он врач» (do not add «есть»). Russian does not say «My name is Ahmad»: it says «Меня' зову'т Ахма'д», literally «they call me Ahmad»; «меня'», «тебя'», «вас» are other forms of «я», «ты», «вы» (for now learn the whole phrase). «Я» is written with a small letter inside a sentence. In «Здра'вствуйте» the first «в» is not heard."
 };
 LESSON.extra={
@@ -64,9 +64,9 @@ LESSON.extra={
    uz:"Ohang: «Как вас зову'т?» savolida ovoz oxirida pasayadi. «Приве'т!» quvnoq, «Здра'вствуйте!» — vazmin aytiladi.",
    en:"Melody: in «Как вас зову'т?» the voice falls at the end. «Приве'т!» sounds lively, «Здра'вствуйте!» sounds even."}
  ],
- note:{ru:"Три роли: я, мы — кто говорит; ты, вы — с кем говорят; он, она, они — о ком говорят. «Он» — мужчина или мальчик, «она'» — женщина или девочка, «они'» — несколько людей. Я и Ахма'д — «мы». Ахма'д и Али'шер — «они'» (о них) или «вы» (если с ними говорят).",
-  uz:"Uch rol: я, мы — kim gapiryapti; ты, вы — kim bilan gaplashyapti; он, она, они — kim haqida gapiryapti. «Он» — erkak yoki oʻgʻil bola, «она'» — ayol yoki qiz bola, «они'» — bir necha odam. Я va Ахма'д — «мы». Ахма'д va Али'шер — «они'» (ular haqida) yoki «вы» (ular bilan gaplashsak).",
-  en:"Three roles: я, мы — who speaks; ты, вы — who is spoken to; он, она, они — who is spoken about. «Он» is a man or a boy, «она'» is a woman or a girl, «они'» is several people. Я and Ахма'д are «мы». Ахма'д and Али'шер are «они'» (about them) or «вы» (if we speak to them)."},
+ note:{ru:"Три роли: я, мы — кто говорит; ты, вы — с кем говорят; он, она, они — о ком говорят. «Он» — мужчина или мальчик, «она'» — женщина или девочка, «они'» — несколько людей. Я и Ахма'д — «мы». Ахма'д и Алише'р — «они'» (о них) или «вы» (если с ними говорят).",
+  uz:"Uch rol: я, мы — kim gapiryapti; ты, вы — kim bilan gaplashyapti; он, она, они — kim haqida gapiryapti. «Он» — erkak yoki oʻgʻil bola, «она'» — ayol yoki qiz bola, «они'» — bir necha odam. Я va Ахма'д — «мы». Ахма'д va Алише'р — «они'» (ular haqida) yoki «вы» (ular bilan gaplashsak).",
+  en:"Three roles: я, мы — who speaks; ты, вы — who is spoken to; он, она, они — who is spoken about. «Он» is a man or a boy, «она'» is a woman or a girl, «они'» is several people. Я and Ахма'д are «мы». Ахма'д and Алише'р are «они'» (about them) or «вы» (if we speak to them)."},
  neg:[
   {ru:"«Я студе'нт», «Ты врач?», «Она' студе'нтка», «Мы здесь», «Они' там»: слова «есть» здесь нет. Не говорите «Я есть студент».",
    uz:"«Я студе'нт», «Ты врач?», «Она' студе'нтка», «Мы здесь», «Они' там»: bu yerda «есть» soʻzi yoʻq. «Я есть студент» demang.",
@@ -76,7 +76,7 @@ LESSON.extra={
    en:"The negation is as in A1-1.1: «не» stands BEFORE the word: Я не врач."}
  ],
  punct:[
-  {ru:"Имя и начало предложения — с заглавной буквы: Меня' зову'т Нодира'. Привет! Здра'вствуйте!",uz:"Ism va gap boshi — bosh harf bilan: Меня' зову'т Нодира'. Привет! Здра'вствуйте!",en:"A name and the start of a sentence take a capital letter: Меня' зову'т Нодира'. Привет! Здра'вствуйте!"},
+  {ru:"Имя и начало предложения — с заглавной буквы: Меня' зову'т Ноди'ра. Привет! Здра'вствуйте!",uz:"Ism va gap boshi — bosh harf bilan: Меня' зову'т Ноди'ра. Привет! Здра'вствуйте!",en:"A name and the start of a sentence take a capital letter: Меня' зову'т Ноди'ра. Привет! Здра'вствуйте!"},
   {ru:"«Я» внутри предложения — с маленькой буквы: Да, я студе'нт. (В английском «I» всегда большая.)",uz:"«Я» gap ichida — kichik harf bilan: Да, я студе'нт. (Inglizchada «I» doim bosh harf.)",en:"«Я» inside a sentence is written with a small letter: Да, я студе'нт. (In English «I» is always capital.)"},
   {ru:"Вопрос кончается знаком «?»: Как вас зову'т? После приветствия обычно «!»: Приве'т! До свида'ния!",uz:"Savol «?» bilan tugaydi: Как вас зову'т? Salomdan keyin odatda «!»: Приве'т! До свида'ния!",en:"A question ends with «?»: Как вас зову'т? After a greeting there is usually «!»: Приве'т! До свида'ния!"},
   {ru:"После «Да» и «Нет» — запятая: Нет, я не студе'нт.",uz:"«Да» va «Нет» dan keyin — vergul: Нет, я не студе'нт.",en:"After «Да» and «Нет» — a comma: Нет, я не студе'нт."}

@@ -10,7 +10,7 @@ LESSON.dlg=[
   ["— ","Мне два'дцать два го'да.","Men 22 yoshdaman.","I am 22."],
   ["— ","А мне со'рок оди'н год.","Men esa 41 yoshdaman.","And I am 41."]]},
  {t:"Диалог 2. На фото",l:[
-  ["— ","Э'то Али'шер. Ско'лько ему' лет?","Bu Alisher. U necha yoshda?","This is Alisher. How old is he?"],
+  ["— ","Э'то Алише'р. Ско'лько ему' лет?","Bu Alisher. U necha yoshda?","This is Alisher. How old is he?"],
   ["— ","Ему' двена'дцать лет.","U 12 yoshda.","He is 12."],
   ["— ","А э'то кто?","Bu esa kim?","And who is this?"],
   ["— ","Э'то А'нна. Ей пятна'дцать лет.","Bu Anna. U 15 yoshda.","This is Anna. She is 15."]]},
@@ -26,7 +26,7 @@ LESSON.sit=[
  {t:"Дома",l:[["Э'то ба'бушка. Ей шестьдеся'т лет. Она' до'ма.","Bu buvi. U 60 yoshda. U uyda.","This is a grandmother. She is 60. She is at home."],["Э'то де'душка. Ему' девяно'сто лет. Он до'ма.","Bu bobo. U 90 yoshda. U uyda.","This is a grandfather. He is 90. He is at home."]]}
 ];
 LESSON.text={t:"Читаем: «Это фото»",
- s:["Меня' зову'т Ноди'ра. Мне два'дцать оди'н год.","Э'то Али'шер. Он ма'льчик. Ему' двена'дцать лет. Э'то А'нна. Она' де'вочка. Ей пятна'дцать лет.","Э'то па'па. Он учи'тель. Ему' со'рок во'семь лет. Э'то ма'ма. Она' учи'тельница. Ей со'рок пять лет.","Э'то ба'бушка. Ей се'мьдесят оди'н год. Э'то де'душка. Ему' во'семьдесят лет."],
+ s:["Меня' зову'т Ноди'ра. Мне два'дцать оди'н год.","Э'то Алише'р. Он ма'льчик. Ему' двена'дцать лет. Э'то А'нна. Она' де'вочка. Ей пятна'дцать лет.","Э'то па'па. Он учи'тель. Ему' со'рок во'семь лет. Э'то ма'ма. Она' учи'тельница. Ей со'рок пять лет.","Э'то ба'бушка. Ей се'мьдесят оди'н год. Э'то де'душка. Ему' во'семьдесят лет."],
  u:["Mening ismim Nodira. Men 21 yoshdaman.","Bu Alisher. U oʻgʻil bola. U 12 yoshda. Bu Anna. U qiz bola. U 15 yoshda.","Bu ota. U oʻqituvchi. U 48 yoshda. Bu ona. U oʻqituvchi (ayol). U 45 yoshda.","Bu buvi. U 71 yoshda. Bu bobo. U 80 yoshda."],
  e:["My name is Nodira. I am 21.","This is Alisher. He is a boy. He is 12. This is Anna. She is a girl. She is 15.","This is dad. He is a teacher. He is 48. This is mum. She is a teacher. She is 45.","This is grandmother. She is 71. This is grandfather. He is 80."]};
 // числа: [значение, слово со знаком ударения]
@@ -51,6 +51,6 @@ LESSON.ages=[
 // модели итогового рассказа
 LESSON.models=[
  {ru:"Меня' зову'т Кейт. Мне два'дцать четы'ре го'да. Я рабо'таю в шко'ле.",uz:"Mening ismim Keyt. Men 24 yoshdaman. Men maktabda ishlayman.",en:"My name is Kate. I am 24. I work at school."},
- {ru:"Э'то Али'шер. Ему' двена'дцать лет. Он игра'ет в па'рке. Э'то А'нна. Ей пятна'дцать лет.",uz:"Bu Alisher. U 12 yoshda. U parkda oʻynaydi. Bu Anna. U 15 yoshda.",en:"This is Alisher. He is 12. He plays in the park. This is Anna. She is 15."},
+ {ru:"Э'то Алише'р. Ему' двена'дцать лет. Он игра'ет в па'рке. Э'то А'нна. Ей пятна'дцать лет.",uz:"Bu Alisher. U 12 yoshda. U parkda oʻynaydi. Bu Anna. U 15 yoshda.",en:"This is Alisher. He is 12. He plays in the park. This is Anna. She is 15."},
  {ru:"Э'то ба'бушка. Ей се'мьдесят оди'н год. Э'то де'душка. Ему' во'семьдесят лет. Они' до'ма.",uz:"Bu buvi. U 71 yoshda. Bu bobo. U 80 yoshda. Ular uyda.",en:"This is grandmother. She is 71. This is grandfather. He is 80. They are at home."}
 ];

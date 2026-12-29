@@ -16,7 +16,8 @@ window.RKI_COURSE={
   "A2-1":{ru:"Нет, не было, чей?",uz:"Yoʻq, boʻlmagan, kimniki?",en:"None, was not, whose?"},
   "A2-2":{ru:"Сколько?",uz:"Qancha?",en:"How many?"},
   "A2-3":{ru:"Кого? Что?",uz:"Kimni? Nimani?",en:"Whom? What?"},
-  "A2-4":{ru:"Делаю и сделал",uz:"Qilaman va qildim",en:"I do and I did"}
+  "A2-4":{ru:"Делаю и сделал",uz:"Qilaman va qildim",en:"I do and I did"},
+  "A2-5":{ru:"Просьбы и советы",uz:"Iltimos va maslahatlar",en:"Requests and advice"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -188,7 +189,13 @@ window.RKI_COURSE={
   {id:"a2-4-5",n:"A2-4.5",module:"A2-4",title:{ru:"Решить — решать",uz:"Решить — решать",en:"Решить — решать"},
    sub:{ru:"решить — решать, открыть — открывать",uz:"решить — решать, открыть — открывать",en:"решить — решать, открыть — открывать"}},
   {id:"a2-4-6",n:"A2-4.6",module:"A2-4",title:{ru:"Другие пары и итог модуля",uz:"Boshqa juftlar va modul yakuni",en:"Other pairs and review of the module"},
-   sub:{ru:"брать — взять, говорить — сказать",uz:"брать — взять, говорить — сказать",en:"брать — взять, говорить — сказать"}}
+   sub:{ru:"брать — взять, говорить — сказать",uz:"брать — взять, говорить — сказать",en:"брать — взять, говорить — сказать"}},
+  {id:"a2-5-1",n:"A2-5.1",module:"A2-5",title:{ru:"Читай! Читайте!",uz:"Oʻqi! Oʻqing!",en:"Read! (ty) Read! (vy)"},
+   sub:{ru:"читай, читайте, пиши, пишите",uz:"читай, читайте, пиши, пишите",en:"читай, читайте, пиши, пишите"}},
+  {id:"a2-5-2",n:"A2-5.2",module:"A2-5",title:{ru:"Не читай! Не открывай!",uz:"Oʻqima! Ochma!",en:"Don't read! Don't open!"},
+   sub:{ru:"не открывай, не опаздывай, не забудь",uz:"не открывай, не опаздывай, не забудь",en:"не открывай, не опаздывай, не забудь"}},
+  {id:"a2-5-3",n:"A2-5.3",module:"A2-5",title:{ru:"Давайте, посоветуйте, лучше",uz:"Qani, maslahat bering, yaxshi boʻladi",en:"Let's, could you, it's better"},
+   sub:{ru:"давайте пойдём, вы не могли бы, лучше позвонить",uz:"давайте пойдём, вы не могли бы, лучше позвонить",en:"давайте пойдём, вы не могли бы, лучше позвонить"}}
 
  ]
 };

@@ -19,9 +19,9 @@ LESSON.dlg=[
   "l": [
    ["Ахмад: ","Мария, привет! Ты уже купила билет?","Mariya, salom! Sen chiptani allaqachon sotib oldingmi?","Mariya, hi! Have you already bought the ticket?"],
    ["Мария: ","Нет, ещё не купила. Завтра я куплю билет.","Yoʻq, hali sotib olmadim. Ertaga chipta sotib olaman.","No, not yet. Tomorrow I will buy the ticket."],
-   ["Ахмад: ","А я вчера смотрел фотографии два часа.","Men esa kecha ikki soat suratlarni koʻrdim.","And yesterday I looked at photos for two hours."],
-   ["Мария: ","Ты уже посмотрел фотографии?","Sen suratlarni allaqachon koʻrib boʻldingmi?","Have you already looked through the photos?"],
-   ["Ахмад: ","Да, уже посмотрел. Завтра я сделаю новые фотографии.","Ha, koʻrib boʻldim. Ertaga yangi suratlar olaman.","Yes, I have. Tomorrow I will take new photos."],
+   ["Ахмад: ","А я вчера смотрел фильм два часа.","Men esa kecha ikki soat film koʻrdim.","And yesterday I watched a film for two hours."],
+   ["Мария: ","Ты уже посмотрел фильм?","Sen filmni allaqachon koʻrib boʻldingmi?","Have you already watched the film?"],
+   ["Ахмад: ","Да, уже посмотрел. Завтра я сделаю новые фотографии.","Ha, koʻrib boʻldim. Ertaga yangi suratlar tushiraman.","Yes, I have. Tomorrow I will take new photos."],
    ["Мария: ","Хорошо! А я ещё не написала письмо. Я напишу письмо завтра.","Yaxshi! Men esa hali xat yozmadim. Xatni ertaga yozaman.","Good! And I have not written the letter yet. I will write the letter tomorrow."]
   ]
  },
@@ -30,7 +30,7 @@ LESSON.dlg=[
   "l": [
    ["Нодира: ","Здравствуйте! Вчера я взяла 2 книги. Одну книгу я уже прочитала.","Assalomu alaykum! Kecha men 2 ta kitob oldim. Bitta kitobni oʻqib boʻldim.","Hello! Yesterday I took 2 books. I have already read one book."],
    ["Женщина: ","Хорошо. А другая книга?","Yaxshi. Ikkinchi kitob-chi?","Fine. And the other book?"],
-   ["Нодира: ","Эту книгу я ещё не прочитала. Завтра я буду читать два часа.","Bu kitobni hali oʻqib boʻlmadim. Ertaga men ikki soat oʻqiyman.","I have not read this book yet. Tomorrow I will read for two hours."],
+   ["Нодира: ","Эту книгу я ещё не прочитала. Завтра я буду читать два часа.","Bu kitobni hali oʻqib chiqmadim. Ertaga men ikki soat oʻqiyman.","I have not read this book yet. Tomorrow I will read for two hours."],
    ["Женщина: ","Когда вы будете здесь?","Siz qachon bu yerda boʻlasiz?","When will you be here?"],
    ["Нодира: ","Через неделю. Я прочитаю книгу в субботу.","Bir haftadan keyin. Kitobni shanba kuni oʻqib chiqaman.","In a week. I will read the book through on Saturday."]
   ]
@@ -49,16 +49,16 @@ LESSON.sit=[
   "t": "Завтра: буду читать, прочитаю",
   "l": [
    ["Завтра я буду читать два часа. Завтра я прочитаю книгу.","Ertaga men ikki soat oʻqiyman. Ertaga men kitobni oʻqib chiqaman.","Tomorrow I will read for two hours. Tomorrow I will read the book through."],
-   ["Завтра Нодира будет писать письмо. Завтра Нодира напишет письмо.","Ertaga Nodira xat yozadi. Ertaga Nodira xatni yozib boʻladi.","Tomorrow Nodira will be writing a letter. Tomorrow Nodira will write the letter."],
-   ["Завтра Ахмад будет делать фотографии. Завтра Ахмад сделает фотографии.","Ertaga Ahmad suratga oladi. Ertaga Ahmad suratlarni olib boʻladi.","Tomorrow Ahmad will be taking photos. Tomorrow Ahmad will take the photos."]
+   ["Завтра Нодира будет писать письмо. Завтра Нодира напишет письмо.","Ertaga Nodira xat yozadi. Ertaga Nodira xatni yozib tugatadi.","Tomorrow Nodira will be writing a letter. Tomorrow Nodira will write the letter."],
+   ["Завтра Ахмад будет делать фотографии. Завтра Ахмад сделает фотографии.","Ertaga Ahmad suratga oladi. Ertaga Ahmad suratlarni tushiradi.","Tomorrow Ahmad will be taking photos. Tomorrow Ahmad will take the photos."]
   ]
  },
  {
   "t": "Уже и ещё не",
   "l": [
-   ["Хлеб дома. Алишер уже купил хлеб.","Non uyda. Alisher non sotib olib boʻldi.","The bread is at home. Alisher has already bought the bread."],
-   ["Хлеба нет. Алишер ещё не купил хлеб.","Non yoʻq. Alisher hali non sotib olmadi.","There is no bread. Alisher has not bought the bread yet."],
-   ["Письма нет. Нодира ещё не написала письмо. Завтра она напишет письмо.","Xat yoʻq. Nodira hali xat yozmadi. Ertaga u xatni yozadi.","There is no letter. Nodira has not written the letter yet. Tomorrow she will write the letter."]
+   ["У Алишера есть хлеб. Алишер уже купил хлеб.","Alisherda non bor. Alisher non allaqachon sotib oldi.","Alisher has bread. Alisher has already bought the bread."],
+   ["У Алишера нет хлеба. Алишер ещё не купил хлеб.","Alisherda non yoʻq. Alisher hali non sotib olmadi.","Alisher has no bread. Alisher has not bought the bread yet."],
+   ["У Нодиры нет письма. Нодира ещё не написала письмо. Завтра она напишет письмо.","Nodirada xat yoʻq. Nodira hali xat yozmadi. Ertaga u xatni yozadi.","Nodira has no letter. Nodira has not written the letter yet. Tomorrow she will write the letter."]
   ]
  }
 ];
@@ -78,7 +78,7 @@ LESSON.text={
   "Mening ismim Nodira. Men 21 yoshdaman. Men talabaman.",
   "Kecha men kutubxonada boʻldim. Men 2 ta kitob oldim.",
   "Kechqurun men ikki soat oʻqidim va bitta kitobni oʻqib chiqdim.",
-  "Ikkinchi kitobni hali oʻqib boʻlmadim. Ertaga men ikki soat oʻqiyman.",
+  "Ikkinchi kitobni hali oʻqib chiqmadim. Ertaga men ikki soat oʻqiyman.",
   "Ukam Alisher kecha film koʻrdi va mashqni bajardi.",
   "Doʻstim Ahmad kecha ikki soat suratlarni koʻrdi. U suratlarni koʻrib boʻldi.",
   "Xat hali yoʻq. Ertaga men xat yozaman.",
@@ -98,12 +98,12 @@ LESSON.text={
 LESSON.models=[
  {
   "ru": "Меня зовут Алишер. Мне 12 лет. Вчера я смотрел фильм два часа и сделал упражнение. Завтра я буду играть в футбол. Я ещё не прочитал книгу. В субботу я прочитаю книгу.",
-  "uz": "Mening ismim Alisher. Men 12 yoshdaman. Kecha men ikki soat film koʻrdim va mashqni bajardim. Ertaga men futbol oʻynayman. Men kitobni hali oʻqib boʻlmadim. Shanba kuni kitobni oʻqib chiqaman.",
+  "uz": "Mening ismim Alisher. Men 12 yoshdaman. Kecha men ikki soat film koʻrdim va mashqni bajardim. Ertaga men futbol oʻynayman. Men kitobni hali oʻqib chiqmadim. Shanba kuni kitobni oʻqib chiqaman.",
   "en": "My name is Alisher. I am 12. Yesterday I watched a film for two hours and did an exercise. Tomorrow I will play football. I have not read the book yet. On Saturday I will read the book through."
  },
  {
   "ru": "Меня зовут Кейт. Мне 24 года. Я учительница. Вчера я читала книгу два часа и написала письмо. Завтра я куплю хлеб и буду смотреть фильм. Я ещё не сделала фотографии.",
-  "uz": "Mening ismim Keyt. Men 24 yoshdaman. Men oʻqituvchiman. Kecha men ikki soat kitob oʻqidim va xat yozdim. Ertaga non sotib olaman va film koʻraman. Men suratlarni hali olmadim.",
+  "uz": "Mening ismim Keyt. Men 24 yoshdaman. Men oʻqituvchiman. Kecha men ikki soat kitob oʻqidim va xat yozdim. Ertaga non sotib olaman va film koʻraman. Suratlarni hali tushirmadim.",
   "en": "My name is Kate. I am 24. I am a teacher. Yesterday I read a book for two hours and wrote a letter. Tomorrow I will buy bread and watch a film. I have not taken the photos yet."
  }
 ];

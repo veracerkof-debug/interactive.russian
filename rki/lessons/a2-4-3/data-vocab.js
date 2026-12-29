@@ -5,7 +5,7 @@ LESSON.vocab=LESSON.vocab||{};
 // Граница знаний: слова A1-0 … A2-3.3 и слова этого урока. НЕ вводятся: образование видовых пар (правила), спряжения СВ, кроме готовых форм 1 л. ед. ч. и 3 л.; «буду + СВ» не берётся.
 LESSON.vocab.sits=["Вчера́: что де́лал? что сде́лал?","За́втра: бу́ду чита́ть, прочита́ю","Уже́ и ещё не"];
 LESSON.vocab.words=[
- ["что де'лать? · что сде'лать?","nima qilish? (jarayon, takrorlanish) · nima qilib boʻlish? (natija)","what to do? (process, repetition) · what to do through? (result)",0,0],
+ ["что де'лать? · что сде'лать?","nima qilmoq? (jarayon, takrorlanish) · nima qilib chiqmoq? (natija)","what to do? (process, repetition) · what to get done? (result)",0,0],
  ["чита'л — прочита'л","oʻqidi (jarayon) — oʻqib chiqdi (natija)","read (process) — read through (result)",0,0],
  ["писа'л — написа'л","yozdi (jarayon) — yozib boʻldi (natija)","wrote (process) — wrote, finished (result)",0,0],
  ["де'лал — сде'лал","qildi (jarayon) — bajardi (natija)","did (process) — did, got done (result)",0,0],
@@ -18,7 +18,8 @@ LESSON.vocab.words=[
  ["прочита'ю · напишу' · сде'лаю · куплю' · возьму","oʻqib chiqaman · yozaman · bajaraman · sotib olaman · olaman (я, natija)","I will read · write · do · buy · take (я, result)",0,1],
  ["прочита'ет · напи'шет · сде'лает · ку'пит · возьмёт","oʻqib chiqadi · yozadi · bajaradi · sotib oladi · oladi (он, она́, natija)","he, she will read · write · do · buy · take (result)",0,1],
  ["уже' + купи'л, написа'ла","allaqachon + natija: allaqachon sotib oldi","already + result: has already bought",0,2],
- ["ещё не + купи'л, написа'ла","hali + natija yoʻq: hali sotib olmadi","not yet + result: has not bought yet",0,2]
+ ["ещё не + купи'л, написа'ла","hali + natija yoʻq: hali sotib olmadi","not yet + result: has not bought yet",0,2],
+ ["гото'в · готова' · гото'во","tayyor","ready, done",0,2]
 ];
-// Основные слова урока — новое: пары видов, будущее СВ, «уже / ещё не + результат».
-LESSON.vocab.core=LESSON.vocab.words.filter((w,i)=>i!==8).map(w=>w[0].replace(/['\u0301]/g,""));
+// Основные слова урока — новое: пары брал — взял, пил — выпил, будущее СВ, «уже / ещё не + результат».
+LESSON.vocab.core=LESSON.vocab.words.filter((w,i)=>i>5&&i!==8&&i!==14).map(w=>w[0].replace(/['\u0301]/g,""));

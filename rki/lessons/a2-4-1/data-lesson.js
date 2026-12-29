@@ -9,7 +9,7 @@ LESSON.dlg=[
   "t": "Диалог 1. Дома",
   "l": [
    ["Ноди\u0301ра: ","Алишер, ты уже сделал упражнение?","Alisher, mashqni bajarib boʻldingmi?","Alisher, have you already done the exercise?"],
-   ["Алише\u0301р: ","Да! Вчера я два часа делал упражнение, а сегодня сделал его за час.","Ha! Kecha mashqni ikki soat qildim, bugun esa uni bir soatda bajarib boʻldim.","Yes! Yesterday I was doing the exercise for two hours, and today I did it in an hour."],
+   ["Алише\u0301р: ","Да! Вчера я два часа делал упражнение, а сегодня сделал его за час.","Ha! Kecha mashqni ikki soat bajardim, bugun esa uni bir soatda bajarib boʻldim.","Yes! Yesterday I was doing the exercise for two hours, and today I did it in an hour."],
    ["Ноди\u0301ра: ","Хорошо! А что ты делал вчера вечером?","Yaxshi! Kecha kechqurun nima qilding?","Good! And what were you doing yesterday evening?"],
    ["Алише\u0301р: ","Я смотрел фильм. А ты?","Men film koʻrdim. Sen-chi?","I was watching a film. And you?"],
    ["Ноди\u0301ра: ","Я читала книгу. Я читаю каждый день. Сегодня я уже прочитала её!","Men kitob oʻqidim. Men har kuni oʻqiyman. Bugun uni allaqachon oʻqib chiqdim!","I was reading a book. I read every day. Today I have already read it all!"],
@@ -21,8 +21,8 @@ LESSON.dlg=[
   "l": [
    ["Колле\u0301га: ","Здравствуйте, Ержан! Вы уже сделали работу?","Assalomu alaykum, Yerjan! Ishni allaqachon bajardingizmi?","Hello, Yerzhan! Have you already done the work?"],
    ["Ержа\u0301н: ","Здравствуйте! Да, работа готова. Я сделал её за два часа.","Assalomu alaykum! Ha, ish tayyor. Men uni ikki soatda bajardim.","Hello! Yes, the work is ready. I did it in two hours."],
-   ["Колле\u0301га: ","А вчера вы долго делали работу?","Kecha esa ishni uzoq qildingizmi?","And yesterday, were you working on it for a long time?"],
-   ["Ержа\u0301н: ","Да, вчера я долго делал её. Я делал её весь день.","Ha, kecha men uni uzoq qildim. Men uni kun boʻyi qildim.","Yes, yesterday I was working on it for a long time. I was doing it all day."],
+   ["Колле\u0301га: ","А вчера вы долго делали работу?","Kecha esa ishni uzoq bajardingizmi?","And yesterday, were you working on it for a long time?"],
+   ["Ержа\u0301н: ","Да, вчера я долго делал её. Я делал её весь день.","Ha, kecha men uni uzoq bajardim. Men uni kun boʻyi bajardim.","Yes, yesterday I was working on it for a long time. I was doing it all day."],
    ["Колле\u0301га: ","Хорошо. Спасибо, Ержан!","Yaxshi. Rahmat, Yerjan!","Good. Thank you, Yerzhan!"]
   ]
  },
@@ -42,7 +42,7 @@ LESSON.sit=[
   "t": "Процесс: долго, каждый день, два часа",
   "l": [
    ["Вчера Нодира долго читала книгу. Каждый день Ахмад смотрел фотографии.","Kecha Nodira kitobni uzoq oʻqidi. Ahmad har kuni fotosuratlarga qarardi.","Yesterday Nodira was reading the book for a long time. Every day Ahmad looked at photos."],
-   ["Алишер два часа делал упражнение. Ержан весь день делал работу.","Alisher mashqni ikki soat qildi. Yerjan butun kun ish qildi.","Alisher was doing the exercise for two hours. Yerzhan was doing the work all day."]
+   ["Алишер два часа делал упражнение. Ержан весь день делал работу.","Alisher mashqni ikki soat bajardi. Yerjan butun kun ishni bajardi.","Alisher was doing the exercise for two hours. Yerzhan was doing the work all day."]
   ]
  },
  {
@@ -100,7 +100,7 @@ LESSON.models=[
  },
  {
   "ru": "Меня зовут Алишер. Я школьник. Вчера я долго делал упражнение. Сегодня я сделал упражнение за час.",
-  "uz": "Mening ismim Alisher. Men maktab oʻquvchisiman. Kecha men mashqni uzoq qildim. Bugun men mashqni bir soatda bajarib boʻldim.",
+  "uz": "Mening ismim Alisher. Men maktab oʻquvchisiman. Kecha men mashqni uzoq bajardim. Bugun men mashqni bir soatda bajarib boʻldim.",
   "en": "My name is Alisher. I am a schoolboy. Yesterday I was doing an exercise for a long time. Today I did the exercise in an hour."
  }
 ];

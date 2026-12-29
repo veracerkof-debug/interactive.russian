@@ -27,7 +27,7 @@ LESSON.dlg=[
   "t": "Диалог 3. На вокзале",
   "l": [
    ["Ахмад: ","Здравствуйте! Я хочу купить билет в Ташкент на завтра.","Assalomu alaykum! Men ertaga Toshkentga bilet sotib olmoqchiman.","Hello! I want to buy a ticket to Tashkent for tomorrow."],
-   ["Кассир: ","На завтра билетов нет. Билет нельзя купить.","Ertaga uchun biletlar yoʻq. Bilet sotib olib boʻlmaydi.","There are no tickets for tomorrow. It is not possible to buy a ticket."],
+   ["Кассир: ","На завтра билетов нет. Билет нельзя купить.","Ertaga uchun biletlar yoʻq. Biletni hozir sotib olish imkonsiz.","There are no tickets for tomorrow. It is not possible to buy a ticket."],
    ["Ахмад: ","А на послезавтра?","Indinga-chi?","And for the day after tomorrow?"],
    ["Кассир: ","На послезавтра билеты есть. Вы хотите купить?","Indinga biletlar bor. Sotib olasizmi?","There are tickets for the day after tomorrow. Do you want to buy one?"],
    ["Ахмад: ","Да, я хочу купить билет. Я люблю ездить в Ташкент.","Ha, men bilet sotib olmoqchiman. Men Toshkentga borishni yaxshi koʻraman.","Yes, I want to buy a ticket. I like travelling to Tashkent."]
@@ -47,7 +47,7 @@ LESSON.sit=[
   "t": "Начал, закончил",
   "l": [
    ["Я начал читать в 5 часов. Нодира начала писать письмо.","Men soat 5 da oʻqishni boshladim. Nodira xat yozishni boshladi.","I began to read at 5 o’clock. Nodira began to write a letter."],
-   ["Алишер закончил делать задание. Мы закончили читать.","Alisher topshiriqni bajarib boʻldi. Biz oʻqishni tugatdik.","Alisher finished doing the task. We finished reading."],
+   ["Алишер закончил делать задание. Мы закончили читать.","Alisher topshiriq bajarishni tugatdi. Biz oʻqishni tugatdik.","Alisher finished doing the task. We finished reading."],
    ["Я люблю читать. Я начал читать. Я закончил читать.","Men oʻqishni yaxshi koʻraman. Men oʻqishni boshladim. Men oʻqishni tugatdim.","I like reading. I began to read. I finished reading."]
   ]
  },
@@ -55,14 +55,14 @@ LESSON.sit=[
   "t": "Нельзя",
   "l": [
    ["Здесь нельзя курить. На уроке нельзя разговаривать. Здесь нельзя фотографировать.","Bu yerda chekish mumkin emas. Darsda gaplashish mumkin emas. Bu yerda suratga olish mumkin emas.","Smoking is not allowed here. Talking is not allowed in class. Taking photos is not allowed here."],
-   ["Билетов нет. Билет нельзя купить. Ключа нет. Дверь нельзя открыть.","Biletlar yoʻq. Bilet sotib olib boʻlmaydi. Kalit yoʻq. Eshikni ochib boʻlmaydi.","There are no tickets. It is not possible to buy a ticket. There is no key. It is not possible to open the door."]
+   ["Билетов нет. Билет нельзя купить. Ключа нет. Дверь нельзя открыть.","Biletlar yoʻq. Biletni hozir sotib olish imkonsiz. Kalit yoʻq. Eshikni hozir ochish imkonsiz.","There are no tickets. It is not possible to buy a ticket. There is no key. It is not possible to open the door."]
   ]
  },
  {
   "t": "Что делать? Что сделать?",
   "l": [
-   ["Что делать? — читать, писать, делать, смотреть. Что сделать? — прочитать, написать, сделать, посмотреть.","Nima qilmoq? — oʻqimoq, yozmoq, qilmoq, qaramoq. Nima qilib boʻlmoq? — oʻqib chiqmoq, yozib tugatmoq, qilib boʻlmoq, qarab chiqmoq.","What to do? — read, write, do, watch. What to get done? — read through, write, do, watch."],
-   ["Что делать? — покупать, открывать, брать, пить. Что сделать? — купить, открыть, взять, выпить.","Nima qilmoq? — sotib olmoq, ochmoq, olmoq, ichmoq. Nima qilib boʻlmoq? — sotib olmoq, ochmoq, olmoq, ichib boʻlmoq.","What to do? — buy, open, take, drink. What to get done? — buy, open, take, drink up."],
+   ["Что делать? — читать, писать, делать, смотреть. Что сделать? — прочитать, написать, сделать, посмотреть.","Nima qilmoq? — oʻqimoq, yozmoq, bajarmoq, qaramoq. Nima qilib boʻldi? / nima qilib chiqmoq? — oʻqib chiqmoq, yozib tugatmoq, bajarib chiqmoq, qarab chiqmoq.","What to do? — read, write, do, watch. What to get done? — read through, write, do, watch."],
+   ["Что делать? — покупать, открывать, брать, пить. Что сделать? — купить, открыть, взять, выпить.","Nima qilmoq? — sotib olib turmoq, ochib turmoq, olib turmoq, ichmoq. Nima qilib boʻldi? / nima qilib chiqmoq? — bir marta sotib olmoq, ochmoq, olmoq, ichib qoʻymoq.","What to do? — buy, open, take, drink. What to get done? — buy, open, take, drink up."],
    ["Каждый день я читаю. Сегодня я хочу прочитать эту книгу.","Men har kuni oʻqiyman. Bugun men bu kitobni oʻqib chiqmoqchiman.","Every day I read. Today I want to read this book through."]
   ]
  }
@@ -83,8 +83,8 @@ LESSON.text={
   "Bugun men soat 5 da topshiriq bajarishni boshladim.",
   "Men topshiriqni bajarib, keyin futbol oʻynamoqchiman.",
   "Singlim Nodira har kuni oʻqishni yaxshi koʻradi.",
-  "Bugun u kitobni oʻqib boʻldi.",
-  "U kitob sotib olmoqchi, lekin pul yoʻq. Kitobni sotib olib boʻlmaydi.",
+  "Bugun u kitob oʻqishni tugatdi.",
+  "U kitob sotib olmoqchi, lekin pul yoʻq. Kitobni hozir sotib olish imkonsiz.",
   "Nodira aytadi: «Uyda futbol oʻynash mumkin emas. Avval topshiriq!»"
  ],
  "e": [

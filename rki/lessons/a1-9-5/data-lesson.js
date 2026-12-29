@@ -19,7 +19,7 @@ LESSON.dlg=[
   "l": [
    ["Кейт: ","Здравствуйте! У вас есть молоко?","Assalomu alaykum! Sizda sut bormi?","Hello! Do you have milk?"],
    ["Продавец: ","Да, есть. Сколько молока?","Ha, bor. Qancha sut kerak?","Yes, we do. How much milk?"],
-   ["Кейт: ","Один пакет, пожалуйста. А у вас есть сахар?","Bitta paket, marhamat. Sizda shakar bormi?","One bag, please. And do you have sugar?"],
+   ["Кейт: ","Один пакет, пожалуйста. А у вас есть сахар?","Bitta paket, iltimos. Sizda shakar bormi?","One carton, please. And do you have sugar?"],
    ["Продавец: ","Нет, у нас нет сахара.","Yoʻq, bizda shakar yoʻq.","No, we do not have sugar."],
    ["Кейт: ","Хорошо. Спасибо!","Yaxshi. Rahmat!","Fine. Thank you!"],
    ["Продавец: ","Пожалуйста!","Marhamat!","You are welcome!"]
@@ -76,17 +76,17 @@ LESSON.text={
   "Меня зовут Ахмад. Я студент. Я из Самарканда.",
   "Моя квартира около университета. Я хожу в университет пешком.",
   "У меня есть комната. В комнате есть стол, шкаф и диван.",
-  "У меня нет телевизора. В комнате мало места, но это хорошо.",
+  "В комнате мало места, но это хорошо.",
   "У меня мало времени: я учусь. Но у меня много друзей.",
   "Для друзей у меня всегда есть чай и хлеб.",
   "После урока я иду домой. Вечером я пью чай без сахара.",
   "Это мой дом. Здесь мои вещи."
  ],
  "u": [
-  "Mening ismim Ahmad. Men yigit talabaman. Men Samarqanddanman.",
+  "Mening ismim Ahmad. Men talabaman. Men Samarqanddanman.",
   "Mening kvartiram universitet yaqinida. Men universitetga piyoda boraman.",
   "Menda xona bor. Xonada stol, shkaf va divan bor.",
-  "Menda televizor yoʻq. Xonada joy kam, lekin bu yaxshi.",
+  "Xonada joy kam, lekin bu yaxshi.",
   "Menda vaqt kam: men oʻqiyman. Lekin doʻstlarim koʻp.",
   "Doʻstlarim uchun menda doim choy va non bor.",
   "Darsdan keyin uyga ketaman. Kechqurun shakarsiz choy ichaman.",
@@ -96,7 +96,7 @@ LESSON.text={
   "My name is Ahmad. I am a student. I am from Samarkand.",
   "My flat is near the university. I walk to the university.",
   "I have a room. In the room there are a table, a wardrobe and a sofa.",
-  "I do not have a TV. There is little space in the room, but that is good.",
+  "There is little space in the room, but that is good.",
   "I have little time: I study. But I have many friends.",
   "For my friends I always have tea and bread.",
   "After the lesson I go home. In the evening I drink tea without sugar.",
@@ -105,9 +105,9 @@ LESSON.text={
 };
 LESSON.models=[
  {
-  "ru": "Меня зовут Нодира. Я живу в Самарканде. У меня есть комната. В комнате есть стол, лампа и полка. На полке — книги и альбом. У меня нет телевизора. После урока я читаю и рисую.",
-  "uz": "Mening ismim Nodira. Men Samarqandda yashayman. Menda xona bor. Xonada stol, chiroq va tokcha bor. Tokchada kitoblar va albom bor. Menda televizor yoʻq. Darsdan keyin kitob oʻqiyman va rasm chizaman.",
-  "en": "My name is Nodira. I live in Samarkand. I have a room. In the room there are a table, a lamp and a shelf. On the shelf there are books and an album. I do not have a TV. After the lesson I read and draw."
+  "ru": "Меня зовут Нодира. Я живу в Самарканде. У меня есть комната. В комнате есть стол и лампа. У меня мало времени. После урока я читаю и рисую.",
+  "uz": "Mening ismim Nodira. Men Samarqandda yashayman. Menda xona bor. Xonada stol va chiroq bor. Menda vaqt kam. Darsdan keyin kitob oʻqiyman va rasm chizaman.",
+  "en": "My name is Nodira. I live in Samarkand. I have a room. In the room there are a table and a lamp. I have little time. After the lesson I read and draw."
  },
  {
   "ru": "Меня зовут Алишер. Мне 12 лет. Это моя сумка. В сумке есть тетрадь, ручка и карандаш. У меня нет альбома. У меня много друзей. После школы я играю в футбол.",

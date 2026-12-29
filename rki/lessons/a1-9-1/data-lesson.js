@@ -7,8 +7,8 @@ LESSON.dlg=[
  {
   "t": "Диалог 1. Нодира и Анна: семья",
   "l": [
-   ["Нодира: ","Привет, Анна! У тебя есть брат?","Salom, Anna! Senda aka-uka bormi?","Hi, Anna! Do you have a brother?"],
-   ["Анна: ","Да, есть. Это Саша. Ему 5 лет. А у тебя есть брат?","Ha, bor. Bu Sasha. U 5 yoshda. Sende-chi, aka-uka bormi?","Yes, I do. This is Sasha. He is 5. And do you have a brother?"],
+   ["Нодира: ","Привет, Анна! У тебя есть брат?","Salom, Anna! Sening akang yoki ukang bormi?","Hi, Anna! Do you have a brother?"],
+   ["Анна: ","Да, есть. Это Саша. Ему 5 лет. А у тебя есть брат?","Ha, bor. Bu Sasha. U 5 yoshda. Sende-chi, aka yoki uka bormi?","Yes, I do. This is Sasha. He is 5. And do you have a brother?"],
    ["Нодира: ","Да, у меня есть брат Алишер. Ему 12 лет. Он любит футбол. У него есть мяч.","Ha, mening ukam bor — Alisher. U 12 yoshda. U futbolni yaxshi koʻradi. Unda toʻp bor.","Yes, I have a brother, Alisher. He is 12. He likes football. He has a ball."],
    ["Анна: ","Хорошо! А у меня есть альбом и карандаш. Я люблю рисовать.","Yaxshi! Menda esa albom va qalam bor. Men rasm chizishni yaxshi koʻraman.","Good! And I have an album and a pencil. I like to draw."]
   ]
@@ -38,7 +38,7 @@ LESSON.sit=[
  {
   "t": "У меня есть …",
   "l": [
-   ["У меня есть книга. У тебя есть телефон. У него есть брат. У неё есть сестра.","Menda kitob bor. Sende telefon bor. Unda aka-uka bor. Unda opa-singil bor.","I have a book. You have a phone. He has a brother. She has a sister."],
+   ["У меня есть книга. У тебя есть телефон. У него есть брат. У неё есть сестра.","Menda kitob bor. Sende telefon bor. Unda aka (uka) bor. Unda opa (singil) bor.","I have a book. You have a phone. He has a brother. She has a sister."],
    ["У нас есть дом. У вас есть сад. У них есть двор.","Bizda uy bor. Sizda bogʻ bor. Ularda hovli bor.","We have a house. You have a garden. They have a yard."],
    ["У меня есть идея. У тебя есть зонт. У Алишера есть мяч. У Кейт есть компьютер.","Menda gʻoya bor. Sende soyabon bor. Alisherda toʻp bor. Keytda kompyuter bor.","I have an idea. You have an umbrella. Alisher has a ball. Kate has a computer."]
   ]
@@ -55,7 +55,7 @@ LESSON.sit=[
   "t": "Есть и без «есть»",
   "l": [
    ["У меня есть дом. У меня новый дом.","Menda uy bor. Mening uyim yangi.","I have a house. I have a new house."],
-   ["У Нодиры есть брат. У Нодиры большая семья.","Nodirada aka-uka bor. Nodiraning oilasi katta.","Nodira has a brother. Nodira has a big family."]
+   ["У Нодиры есть брат. У Нодиры большая семья.","Nodirada uka bor. Nodiraning oilasi katta.","Nodira has a brother. Nodira has a big family."]
   ]
  }
 ];

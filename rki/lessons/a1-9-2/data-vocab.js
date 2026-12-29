@@ -10,6 +10,7 @@ LESSON.vocab.words=[
  ["у нас / у вас / у них","bizda / sizda / ularda","we have / you have / they have",0,0],
  ["есть","bor (У меня есть …)","there is, there are; (у меня) есть = I have",0,0],
  ["нет","yoʻq","no; there is no … (нет + new form)",0,1],
+ ["чего'","nimaning? (чего́ нет? — nima yoʻq?)","of what? (чего́ нет? — what is missing?)",0,1],
  ["брат / бра'та","aka yoki uka","brother",0,1],
  ["сестра' / сестры'","opa yoki singil","sister",0,1],
  ["кни'га / кни'ги","kitob","book",0,1],

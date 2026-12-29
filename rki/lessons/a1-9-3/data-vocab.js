@@ -6,8 +6,8 @@ LESSON.vocab=LESSON.vocab||{};
 // Граница знаний: слова A1-0 … A1-8.4 и слова этого урока. Дательный, творительный, будущее время, «есть» и «нет» + родительный как отдельная тема, «не было» — не вводятся.
 LESSON.vocab.sits=["Мало, много","Что? Форма после «много»","У кого?"];
 LESSON.vocab.words=[
- ["ма'ло","oz, kam","little, few",0,0],
- ["у меня' · у тебя' · у нас · у вас","menda · sende · bizda · sizda (kimda?)","I have · you have · we have · you have (у меня = «at me»)",0,2],
+ ["ма'ло","oz (yetarli emas)","too little, few",0,0],
+ ["у меня' · у тебя' · у нас · у вас","menda · sende · bizda · sizda","I have · you have · we have · you (pl.) have",0,2],
  ["вре'мя → вре'мени","vaqt (koʻp vaqt)","time (a lot of time)",0,1],
  ["де'ньги → де'нег","pul (koʻp pul)","money (a lot of money)",0,1],
  ["вода' → воды'","suv","water",0,1],

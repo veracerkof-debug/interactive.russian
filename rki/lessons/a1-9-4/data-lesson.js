@@ -20,7 +20,7 @@ LESSON.dlg=[
   "l": [
    ["Нодира: ","Привет, Ахмад! Вот чай и хлеб. Пожалуйста!","Salom, Ahmad! Mana choy va non. Marhamat!","Hi, Ahmad! Here are tea and bread. Please, help yourself!"],
    ["Ахмад: ","Спасибо! Чай без сахара, пожалуйста.","Rahmat! Shakarsiz choy, iltimos.","Thank you! Tea without sugar, please."],
-   ["Нодира: ","Хорошо. Ты из университета?","Xoʻp. Universitetdan kelyapsanmi?","Fine. Are you coming from the university?"],
+   ["Нодира: ","Хорошо. Ты идёшь из университета?","Xoʻp. Universitetdan kelyapsanmi?","Fine. Are you coming from the university?"],
    ["Ахмад: ","Да. После лекции я был в библиотеке.","Ha. Maʼruzadan keyin kutubxonada edim.","Yes. After the lecture I was in the library."],
    ["Нодира: ","А твой дом около университета?","Sening uying universitet yonidami?","And is your home near the university?"],
    ["Ахмад: ","Да, мой дом около университета. Я хожу пешком.","Ha, uyim universitet yonida. Men piyoda yuraman.","Yes, my home is near the university. I walk."]
@@ -30,7 +30,7 @@ LESSON.dlg=[
   "t": "Диалог 3. Кейт и Мария в Ташкенте",
   "l": [
    ["Кейт: ","Привет, Мария! Откуда ты идёшь?","Salom, Mariya! Qayerdan kelyapsan?","Hi, Maria! Where are you coming from?"],
-   ["Мария: ","Я из аптеки. Аптека около дома. А ты?","Men dorixonadan. Dorixona uyim yonida. Sen-chi?","I am coming from the pharmacy. The pharmacy is near my home. And you?"],
+   ["Мария: ","Я из аптеки. Аптека около метро. А ты?","Men dorixonadan. Dorixona metro yonida. Sen-chi?","I am coming from the pharmacy. The pharmacy is near the metro. And you?"],
    ["Кейт: ","Я из школы. После урока я иду домой.","Men maktabdan. Darsdan keyin uyga ketyapman.","I am coming from school. After the lesson I am going home."],
    ["Мария: ","Хорошо! До свидания!","Yaxshi! Xayr!","Good! Goodbye!"]
   ]
@@ -48,7 +48,7 @@ LESSON.sit=[
  {
   "t": "Без и для",
   "l": [
-   ["Чай без сахара. Кофе без молока. Хлеб без масла.","Shakarsiz choy. Sutsiz qahva. Yogʻsiz non.","Tea without sugar. Coffee without milk. Bread without butter."],
+   ["Чай без сахара. Кофе без молока. Хлеб без масла.","Shakarsiz choy. Sutsiz qahva. Sariyogʻsiz non.","Tea without sugar. Coffee without milk. Bread without butter."],
    ["Это подарок для друга. Это книга для сестры. Это чай для бабушки.","Bu doʻst uchun sovgʻa. Bu opa yoki singil uchun kitob. Bu buvi uchun choy.","This is a present for a friend. This is a book for a sister. This is tea for a grandmother."]
   ]
  },
@@ -69,7 +69,7 @@ LESSON.text={
  "t": "Читаем: «Алишер: после школы»",
  "s": [
   "Меня зовут Алишер. Мне 12 лет. Я из Самарканда.",
-  "Моя школа около дома. Я хожу в школу пешком.",
+  "Моя школа в Самарканде. Я хожу в школу пешком.",
   "После школы я иду в магазин. Магазин около школы.",
   "Я покупаю подарок для сестры. Это книга.",
   "После магазина я иду на стадион. Там я играю в футбол.",
@@ -77,15 +77,15 @@ LESSON.text={
  ],
  "u": [
   "Mening ismim Alisher. Men 12 yoshdaman. Men Samarqanddanman.",
-  "Mening maktabim uyim yonida. Men maktabga piyoda boraman.",
+  "Mening maktabim Samarqandda. Men maktabga piyoda boraman.",
   "Maktabdan keyin doʻkonga boraman. Doʻkon maktab yonida.",
-  "Men singlim uchun sovgʻa sotib olaman. Bu kitob.",
+  "Men opam uchun sovgʻa sotib olaman. Bu kitob.",
   "Doʻkondan keyin stadionga boraman. U yerda futbol oʻynayman.",
   "Futboldan keyin uydaman. Choy ichaman va kitob oʻqiyman."
  ],
  "e": [
   "My name is Alisher. I am 12. I am from Samarkand.",
-  "My school is near my home. I walk to school.",
+  "My school is in Samarkand. I walk to school.",
   "After school I go to the shop. The shop is near the school.",
   "I buy a present for my sister. It is a book.",
   "After the shop I go to the stadium. There I play football.",
@@ -99,13 +99,13 @@ LESSON.models=[
   "en": "My name is Nodira. I am from Samarkand. I am a student. The library is near the university. After the lecture I am in the library. In the evening I am at home. I draw. It is a picture for my grandmother."
  },
  {
-  "ru": "Меня зовут Кейт. Я из Лондона. Сейчас я в Ташкенте. Моя школа около метро. После урока я иду в парк. Я фотографирую. Это фото для мамы.",
-  "uz": "Mening ismim Keyt. Men Londondanman. Hozir Toshkentdaman. Mening maktabim metro yonida. Darsdan keyin parkka boraman. Suratga olaman. Bu onam uchun surat.",
-  "en": "My name is Kate. I am from London. Now I am in Tashkent. My school is near the metro. After the lesson I go to the park. I take photos. It is a photo for my mother."
+  "ru": "Меня зовут Кейт. Я из Лондона. Сейчас я в Ташкенте. Аптека около метро. После урока я иду в парк. Я фотографирую. Это фото для мамы.",
+  "uz": "Mening ismim Keyt. Men Londondanman. Hozir Toshkentdaman. Dorixona metro yonida. Darsdan keyin parkka boraman. Suratga olaman. Bu onam uchun surat.",
+  "en": "My name is Kate. I am from London. Now I am in Tashkent. The pharmacy is near the metro. After the lesson I go to the park. I take photos. It is a photo for my mother."
  },
  {
-  "ru": "Меня зовут Анна. Мне 15 лет. Я из Ташкента. Моя школа около дома. После школы я танцую. Дома я рисую. Это картина для брата.",
-  "uz": "Mening ismim Anna. Men 15 yoshdaman. Men Toshkentdanman. Mening maktabim uyim yonida. Maktabdan keyin raqsga tushaman. Uyda rasm chizaman. Bu ukam uchun rasm.",
-  "en": "My name is Anna. I am 15. I am from Tashkent. My school is near my home. After school I dance. At home I draw. It is a picture for my brother."
+  "ru": "Меня зовут Анна. Мне 15 лет. Я из Ташкента. После школы я танцую. Дома я рисую. Кресло около окна. Это картина для мамы.",
+  "uz": "Mening ismim Anna. Men 15 yoshdaman. Men Toshkentdanman. Maktabdan keyin raqsga tushaman. Uyda rasm chizaman. Kreslo deraza yonida. Bu onam uchun rasm.",
+  "en": "My name is Anna. I am 15. I am from Tashkent. After school I dance. At home I draw. The armchair is near the window. It is a picture for my mother."
  }
 ];

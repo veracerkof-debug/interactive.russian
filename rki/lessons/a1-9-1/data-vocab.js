@@ -7,8 +7,8 @@ LESSON.vocab=LESSON.vocab||{};
 LESSON.vocab.sits=["Кто и что?","Вещи и идеи"];
 LESSON.vocab.words=[
  ["есть","bor (У меня есть книга — Menda kitob bor). «Yemoq» maʼnosidagi «есть» dan boshqa soʻz","there is / (somebody) has (У меня есть книга — I have a book). Not the same word as «есть» = to eat",0,0],
- ["у меня'","menda (menda bor)","I have (lit. «at me»)",0,0],
- ["у тебя'","sende (sende bor)","you have («ты»)",0,0],
+ ["у меня'","menda","I have",0,0],
+ ["у тебя'","sende","you have («ты»)",0,0],
  ["у него'","unda (erkak) — unda bor","he has",0,0],
  ["у неё","unda (ayol) — unda bor","she has",0,0],
  ["у нас","bizda","we have",0,0],

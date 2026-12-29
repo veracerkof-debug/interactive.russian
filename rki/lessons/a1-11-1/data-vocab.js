@@ -6,13 +6,13 @@ LESSON.vocab=LESSON.vocab||{};
 // Граница знаний: слова A1-0 … A1-10.4 и слова этого урока. БУДУЩЕЕ ВРЕМЯ — только составное «буду / будешь / будет / будем / будете / будут + инфинитив»; «быть» — одной строкой: «Я буду дома». Совершенный вид (прочитаю, сделаю), вид как понятие, «пойду/поеду», «буду идти/ехать», повелительное, «Давайте» — НЕ вводятся; настоящее «читаю» — только для сравнения «сегодня — завтра».
 LESSON.vocab.sits=["Бу́ду, бу́дешь, бу́дет…","Что бу́дешь де́лать?","Гото́вить и ждать"];
 LESSON.vocab.words=[
- ["бу'ду","(men) …aman; boʻlaman (Я буду дома — Men uyda boʻlaman; Я буду читать — Men oʻqiyman)","I will (be) (Я буду дома — I will be at home; Я буду читать — I will read)",0,0],
- ["бу'дешь","(sen) …san; boʻlasan","you will (be) (ты)",0,0],
- ["бу'дет","(u) …di; boʻladi","he, she will (be)",0,0],
- ["бу'дем","(biz) …miz; boʻlamiz","we will (be)",0,0],
- ["бу'дете","(siz) …siz; boʻlasiz","you will (be) (вы)",0,0],
- ["бу'дут","(ular) …di; boʻladi","they will (be)",0,0],
- ["не бу'ду","(men) …mayman (Я не буду читать — Men oʻqimayman)","I will not (Я не буду читать — I will not read)",0,0],
+ ["бу'ду","boʻlaman (men; kelasi zamon) (Я буду дома — Men uyda boʻlaman; Я буду читать — Men oʻqiyman)","I will (be) (Я буду дома — I will be at home; Я буду читать — I will read)",0,0],
+ ["бу'дешь","boʻlasan (sen)","you will (be) (ты)",0,0],
+ ["бу'дет","boʻladi (u)","he, she will (be)",0,0],
+ ["бу'дем","boʻlamiz (biz)","we will (be)",0,0],
+ ["бу'дете","boʻlasiz (siz)","you will (be) (вы)",0,0],
+ ["бу'дут","boʻladi (ular)","they will (be)",0,0],
+ ["не бу'ду","…mayman (men; inkor) (Я не буду читать — Men oʻqimayman)","I will not (Я не буду читать — I will not read)",0,0],
  ["быть","boʻlmoq (Завтра я буду дома — Ertaga men uyda boʻlaman)","to be (Завтра я буду дома — Tomorrow I will be at home)",0,0],
  ["за'втра","ertaga (Завтра я буду дома — Ertaga men uyda boʻlaman)","tomorrow (Завтра я буду дома — Tomorrow I will be at home)",0,1],
  ["де'лать","qilmoq (Что ты будешь делать завтра? — Ertaga nima qilasan?)","to do (Что ты будешь делать завтра? — What will you do tomorrow?)",0,1],

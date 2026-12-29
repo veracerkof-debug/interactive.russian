@@ -11,12 +11,12 @@ LESSON.vocab.words=[
  ["бу'дем / бу'дете / бу'дут","boʻlamiz / boʻlasiz / boʻladi (Мы будем гулять — Biz sayr qilamiz)","we will be / you will be / they will be (Мы будем гулять — We will walk)",0,0],
  ["не бу'ду","boʻlmayman (Я не буду дома — Men uyda boʻlmayman; Я не буду читать — Men oʻqimayman)","I will not (Я не буду дома — I will not be at home; Я не буду читать — I will not read)",0,0],
  ["за'втра","ertaga (Завтра я буду дома — Ertaga men uyda boʻlaman)","tomorrow (Завтра я буду дома — Tomorrow I will be at home)",0,1],
- ["послеза'втра","indinga (Послезавтра будет суббота — Indinga shanba boʻladi)","the day after tomorrow (Послезавтра будет суббота — The day after tomorrow it will be Saturday)",0,1],
+ ["послеза'втра","indin (Послезавтра будет суббота — Indin shanba boʻladi)","the day after tomorrow (Послезавтра будет суббота — The day after tomorrow it will be Saturday)",0,1],
  ["на э'той неде'ле","shu haftada (На этой неделе я буду читать — Shu haftada men oʻqiyman)","this week (На этой неделе я буду читать — This week I will read)",0,1],
  ["в суббо'ту","shanba kuni (в понедельник, в среду, в субботу — dushanba, chorshanba, shanba kuni)","on Saturday (в понедельник, в среду, в субботу — on Monday, on Wednesday, on Saturday)",0,1],
  ["в выходны'е","dam olish kunlari (В выходные мы будем дома — Dam olish kunlari biz uyda boʻlamiz)","at the weekend (В выходные мы будем дома — At the weekend we will be at home)",0,1],
  ["когда'","qachon (Когда будет урок? — Dars qachon boʻladi?)","when (Когда будет урок? — When will the lesson be?)",0,1],
- ["че'рез","…dan keyin (Урок будет через час — Dars bir soatdan keyin boʻladi)","in (a time), after (Урок будет через час — The lesson will be in an hour)",0,2],
+ ["че'рез","…dan keyin (Урок будет через час — Dars bir soatdan keyin boʻladi)","in (a time) (Урок будет через час — The lesson will be in an hour)",0,2],
  ["ле'том / зимо'й","yozda / qishda (Летом мы будем гулять — Yozda biz sayr qilamiz)","in summer / in winter (Летом мы будем гулять — In summer we will walk)",0,2],
  ["весно'й / о'сенью","bahorda / kuzda (Весной будет Навруз — Bahorda Navroʻz boʻladi)","in spring / in autumn (Весной будет Навруз — In spring there will be Navruz)",0,2]
 ];

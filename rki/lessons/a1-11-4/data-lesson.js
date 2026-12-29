@@ -1,7 +1,7 @@
 // Данные урока A1-11.4 (итог модуля A1-11 «Планы» и уровня A1): диалоги, ситуации, текст «Ахмад: вчера, сегодня, завтра», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения: знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
 // Граница знаний: слова A1-0 … A1-10.4 и слова этого урока; будущее время — только «буду / будешь / будет / будем / будете / будут + инфинитив» (единая формула модуля); падежи — повторение, новых форм нет.
-// Герои (канон docs/rki-geroi): Ахмад 22 (Самарканд, студент, друг Ержана), Ержан 30 (Ташкент, друг Ахмада, любит футбол), Нодира 21 и Алишер 12 (Самарканд, сестра и младший брат), Кейт 24 (учительница из Лондона, живёт в Ташкенте), безымянный кассир.
+// Друзья-ровесники говорят друг другу «давай» (ты), «давайте» — «вы» и группе. Герои (канон docs/rki-geroi): Ахмад 22 (Самарканд, студент, друг Ержана), Ержан 30 (Ташкент, друг Ахмада, любит футбол), Нодира 21 и Алишер 12 (Самарканд, сестра и младший брат), Кейт 24 (учительница из Лондона, живёт в Ташкенте), безымянный кассир.
 // Колорит: вокзал и касса (без названий, расписаний и цен), каникулы, парк, футбол, чай. Без алкоголя и без романтики.
 LESSON.dlg=[
  {
@@ -23,8 +23,8 @@ LESSON.dlg=[
    ["Ахмад: ","Вчера я был дома. Я читал.","Kecha uyda edim. Oʻqidim.","Yesterday I was at home. I read."],
    ["Ержан: ","А сегодня?","Bugun-chi?","And today?"],
    ["Ахмад: ","Сегодня я на вокзале. Завтра я буду в Ташкенте!","Bugun vokzaldaman. Ertaga Toshkentda boʻlaman!","Today I am at the station. Tomorrow I will be in Tashkent!"],
-   ["Ержан: ","Хорошо! Давайте гулять в парке.","Yaxshi! Keling, parkda sayr qilaylik.","Good! Let's walk in the park."],
-   ["Ахмад: ","Давайте! Мы будем играть в футбол?","Keling! Futbol oʻynaymizmi?","Let's! Will we play football?"],
+   ["Ержан: ","Хорошо! Давай гулять в парке.","Yaxshi! Keling, parkda sayr qilaylik.","Good! Let's walk in the park."],
+   ["Ахмад: ","Давай! Мы будем играть в футбол?","Keling! Futbol oʻynaymizmi?","Let's! Will we play football?"],
    ["Ержан: ","Да, будем!","Ha, oʻynaymiz!","Yes, we will!"]
   ]
  },
@@ -35,8 +35,8 @@ LESSON.dlg=[
    ["Нодира: ","Хорошо! Что ты будешь делать завтра?","Yaxshi! Ertaga nima qilasan?","Good! What will you do tomorrow?"],
    ["Алишер: ","Я буду играть в футбол. А ты?","Men futbol oʻynayman. Sen-chi?","I will play football. And you?"],
    ["Нодира: ","Я буду дома. Я буду читать и рисовать.","Men uyda boʻlaman. Oʻqiyman va rasm chizaman.","I will be at home. I will read and draw."],
-   ["Алишер: ","А вечером? Давайте гулять!","Kechqurun-chi? Keling, sayr qilaylik!","And in the evening? Let's go for a walk!"],
-   ["Нодира: ","Давайте! Вечером мы будем гулять в парке.","Keling! Kechqurun parkda sayr qilamiz.","Let's! In the evening we will walk in the park."]
+   ["Алишер: ","А вечером? Давай гулять!","Kechqurun-chi? Keling, sayr qilaylik!","And in the evening? Let's go for a walk!"],
+   ["Нодира: ","Давай! Вечером мы будем гулять в парке.","Keling! Kechqurun parkda sayr qilamiz.","Let's! In the evening we will walk in the park."]
   ]
  }
 ];
@@ -61,7 +61,7 @@ LESSON.sit=[
   "t": "Скажите, давайте, дайте, можно",
   "l": [
    ["Скажите, пожалуйста, где касса?","Ayting-chi, iltimos, kassa qayerda?","Tell me, please, where is the ticket office?"],
-   ["Давайте гулять! Давайте читать!","Keling, sayr qilaylik! Keling, oʻqiylik!","Let's walk! Let's read!"],
+   ["Давай гулять! Давайте читать вместе!","Keling, sayr qilaylik! Keling, birga oʻqiylik!","Let's walk! Let's read together!"],
    ["Дайте, пожалуйста, билет. Можно фотографировать?","Iltimos, bilet bering. Suratga olish mumkinmi?","Give me a ticket, please. May I take photos?"]
   ]
  },

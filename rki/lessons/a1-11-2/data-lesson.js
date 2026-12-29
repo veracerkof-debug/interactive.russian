@@ -27,11 +27,11 @@ LESSON.dlg=[
  {
   "t": "Диалог 3. Алишер и Нодира дома",
   "l": [
-   ["Алишер: ","Нодира, сегодня четверг. Мы будем дома в субботу?","Nodira, bugun payshanba. Shanba kuni uyda boʻlamizmi?","Nodira, today is Thursday. Will we be at home on Saturday?"],
-   ["Нодира: ","Да, будем. Завтра я буду в университете, а ты будешь в школе. Послезавтра мы будем дома.","Ha, boʻlamiz. Ertaga men universitetda boʻlaman, sen esa maktabda boʻlasan. Indinga uyda boʻlamiz.","Yes, we will. Tomorrow I will be at the university, and you will be at school. The day after tomorrow we will be at home."],
-   ["Алишер: ","Хорошо! В выходные я буду играть в футбол на улице.","Yaxshi! Dam olish kunlari men koʻchada futbol oʻynayman.","Good! At the weekend I will play football outside."],
-   ["Нодира: ","Да, на улице можно. Весной будет Навруз!","Ha, koʻchada mumkin. Bahorda Navroʻz boʻladi!","Yes, outside you can. In spring there will be Navruz!"],
-   ["Алишер: ","Навруз! Хорошо!","Navroʻz! Yaxshi!","Navruz! Good!"]
+   ["Алишер: ","Нодира, сегодня четверг. Когда мы будем дома?","Nodira, bugun payshanba. Qachon uyda boʻlamiz?","Nodira, today is Thursday. When will we be at home?"],
+   ["Нодира: ","Завтра я буду в университете, а ты будешь в школе. Послезавтра мы будем дома.","Ertaga men universitetda boʻlaman, sen esa maktabda boʻlasan. Indin uyda boʻlamiz.","Tomorrow I will be at the university, and you will be at school. The day after tomorrow we will be at home."],
+   ["Алишер: ","Хорошо! В воскресенье я буду играть в футбол на улице.","Yaxshi! Yakshanba kuni koʻchada futbol oʻynayman.","Good! On Sunday I will play football outside."],
+   ["Нодира: ","Да, на улице можно.","Ha, koʻchada mumkin.","Yes, outside you can."],
+   ["Алишер: ","Хорошо!","Yaxshi!","Good!"]
   ]
  }
 ];
@@ -47,8 +47,8 @@ LESSON.sit=[
  {
   "t": "Когда? Завтра, в субботу",
   "l": [
-   ["Сегодня четверг. Завтра будет пятница. Послезавтра будет суббота.","Bugun payshanba. Ertaga juma boʻladi. Indinga shanba boʻladi.","Today is Thursday. Tomorrow will be Friday. The day after tomorrow will be Saturday."],
-   ["Завтра я буду в школе. Послезавтра я буду дома.","Ertaga men maktabda boʻlaman. Indinga men uyda boʻlaman.","Tomorrow I will be at school. The day after tomorrow I will be at home."],
+   ["Сегодня четверг. Завтра будет пятница. Послезавтра будет суббота.","Bugun payshanba. Ertaga juma boʻladi. Indin shanba boʻladi.","Today is Thursday. Tomorrow will be Friday. The day after tomorrow will be Saturday."],
+   ["Завтра я буду в школе. Послезавтра я буду дома.","Ertaga men maktabda boʻlaman. Indin men uyda boʻlaman.","Tomorrow I will be at school. The day after tomorrow I will be at home."],
    ["В субботу я буду в парке. В воскресенье мы будем в кафе. В выходные Алишер будет играть в футбол.","Shanba kuni men parkda boʻlaman. Yakshanba kuni biz kafeda boʻlamiz. Dam olish kunlari Alisher futbol oʻynaydi.","On Saturday I will be in the park. On Sunday we will be in the café. At the weekend Alisher will play football."],
    ["На этой неделе я буду читать.","Shu haftada men oʻqiyman.","This week I will read."]
   ]

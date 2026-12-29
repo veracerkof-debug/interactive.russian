@@ -10,8 +10,8 @@ LESSON.dlg=[
    ["Алишер: ","Нодира, что ты будешь делать завтра?","Nodira, ertaga nima qilasan?","Nodira, what will you do tomorrow?"],
    ["Нодира: ","Завтра я буду в университете. А вечером буду дома. А ты?","Ertaga men universitetda boʻlaman. Kechqurun esa uyda boʻlaman. Sen-chi?","Tomorrow I will be at the university. And in the evening I will be at home. And you?"],
    ["Алишер: ","Я буду в школе. Потом буду играть в футбол.","Men maktabda boʻlaman. Keyin futbol oʻynayman.","I will be at school. Then I will play football."],
-   ["Нодира: ","А что будет делать мама?","Ona-chi, ona nima qiladi?","And what will Mum do?"],
-   ["Алишер: ","Мама будет работать. Вечером она будет готовить ужин.","Ona ishlaydi. Kechqurun u kechki ovqat tayyorlaydi.","Mum will work. In the evening she will cook supper."],
+   ["Нодира: ","А что будет делать мама?","Onamiz-chi? U nima qiladi?","And what will Mum do?"],
+   ["Алишер: ","Мама будет работать. Вечером она будет готовить ужин.","Onam ishlaydi. Kechqurun u kechki ovqat tayyorlaydi.","Mum will work. In the evening she will cook supper."],
    ["Нодира: ","Хорошо! А вечером мы будем вместе дома.","Yaxshi! Kechqurun esa biz birga uyda boʻlamiz.","Good! And in the evening we will be at home together."]
   ]
  },
@@ -22,18 +22,18 @@ LESSON.dlg=[
    ["Ержан: ","Привет, Ахмад! Завтра я буду работать. А ты?","Salom, Ahmad! Ertaga men ishlayman. Sen-chi?","Hi, Ahmad! Tomorrow I will work. And you?"],
    ["Ахмад: ","Я буду на вокзале. Буду ждать поезд.","Men vokzalda boʻlaman. Poyezdni kutaman.","I will be at the station. I will wait for the train."],
    ["Ержан: ","Ты будешь фотографировать?","Sen suratga olasanmi?","Will you take photos?"],
-   ["Ахмад: ","Да, буду! Потом буду путешествовать. Ты будешь дома вечером?","Ha! Keyin sayohat qilaman. Sen kechqurun uyda boʻlasanmi?","Yes, I will! Then I will travel. Will you be at home in the evening?"],
+   ["Ахмад: ","Да, буду! Потом буду путешествовать. Ты будешь дома вечером?","Ha, suratga olaman! Keyin sayohat qilaman. Sen kechqurun uyda boʻlasanmi?","Yes, I will! Then I will travel. Will you be at home in the evening?"],
    ["Ержан: ","Нет, не буду. Вечером я тоже буду работать.","Yoʻq, boʻlmayman. Kechqurun ham ishlayman.","No, I won't. In the evening I will work too."]
   ]
  },
  {
   "t": "Диалог 3. Кейт и Мария",
   "l": [
-   ["Кейт: ","Мария, что вы с папой будете делать завтра?","Mariya, ertaga siz dadangiz bilan nima qilasiz?","Maria, what will you and your dad do tomorrow?"],
+   ["Кейт: ","Мария, что вы с папой будете делать завтра?","Mariya, ertaga dadang bilan nima qilasizlar?","Maria, what will you and your dad do tomorrow?"],
    ["Мария: ","Мы с папой будем дома. Я буду готовить ужин.","Biz dadam bilan uyda boʻlamiz. Men kechki ovqat tayyorlayman.","Dad and I will be at home. I will cook supper."],
-   ["Кейт: ","А что будет делать папа?","Dadangiz-chi, u nima qiladi?","And what will your dad do?"],
+   ["Кейт: ","А что будет делать папа?","Dadang-chi? U nima qiladi?","And what will your dad do?"],
    ["Мария: ","Папа будет работать. А ты?","Dadam ishlaydi. Sen-chi?","Dad will work. And you?"],
-   ["Кейт: ","Я буду в школе. Вечером буду гулять в парке.","Men maktabda boʻlaman. Kechqurun bogʻda sayr qilaman.","I will be at school. In the evening I will walk in the park."],
+   ["Кейт: ","Я буду в школе. Вечером буду гулять в парке.","Men maktabda boʻlaman. Kechqurun parkda sayr qilaman.","I will be at school. In the evening I will walk in the park."],
    ["Мария: ","Хорошо! Скоро мы будем вместе пить чай в кафе!","Yaxshi! Tez orada biz kafeda birga choy ichamiz!","Good! Soon we will drink tea together in a café!"]
   ]
  }
@@ -42,7 +42,7 @@ LESSON.sit=[
  {
   "t": "Я буду дома, ты будешь в школе …",
   "l": [
-   ["Я буду дома. Ты будешь в школе. Он будет на вокзале. Она будет в парке.","Men uyda boʻlaman. Sen maktabda boʻlasan. U vokzalda boʻladi. U bogʻda boʻladi.","I will be at home. You will be at school. He will be at the station. She will be in the park."],
+   ["Я буду дома. Ты будешь в школе. Он будет на вокзале. Она будет в парке.","Men uyda boʻlaman. Sen maktabda boʻlasan. U vokzalda boʻladi. U parkda boʻladi.","I will be at home. You will be at school. He will be at the station. She will be in the park."],
    ["Мы будем в кафе. Вы будете в университете? Они будут дома.","Biz kafeda boʻlamiz. Siz universitetda boʻlasizmi? Ular uyda boʻladi.","We will be in a café. Will you be at the university? They will be at home."]
   ]
  },
@@ -68,7 +68,7 @@ LESSON.text={
   "Завтра я буду в школе. Потом я буду играть в футбол на улице.",
   "Вечером я буду дома. Моя сестра Нодира будет в университете.",
   "Вечером она будет дома и будет читать.",
-  "Мама не будет дома. Она будет работать. Потом она будет готовить ужин.",
+  "Мама будет работать. Вечером она будет готовить ужин.",
   "Вечером мы будем вместе пить чай."
  ],
  "u": [
@@ -76,7 +76,7 @@ LESSON.text={
   "Ertaga men maktabda boʻlaman. Keyin koʻchada futbol oʻynayman.",
   "Kechqurun men uyda boʻlaman. Opam Nodira universitetda boʻladi.",
   "Kechqurun u uyda boʻladi va kitob oʻqiydi.",
-  "Ona uyda boʻlmaydi. U ishlaydi. Keyin kechki ovqat tayyorlaydi.",
+  "Onam ishlaydi. Kechqurun u kechki ovqat tayyorlaydi.",
   "Kechqurun biz birga choy ichamiz."
  ],
  "e": [
@@ -84,7 +84,7 @@ LESSON.text={
   "Tomorrow I will be at school. Then I will play football in the street.",
   "In the evening I will be at home. My sister Nodira will be at the university.",
   "In the evening she will be at home and will read.",
-  "Mum will not be at home. She will work. Then she will cook supper.",
+  "Mum will work. In the evening she will cook supper.",
   "In the evening we will have tea together."
  ]
 };

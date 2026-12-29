@@ -8,7 +8,7 @@ LESSON.dlg=[
   "t": "Диалог 1. На вокзале",
   "l": [
    ["Кейт: ","Извините, скажите, пожалуйста, где касса?","Kechirasiz, iltimos, ayting, kassa qayerda?","Excuse me, please tell me, where is the ticket office?"],
-   ["Пассажир: ","Касса там, налево.","Kassa u yerda, chapda.","The ticket office is over there, on the left."],
+   ["Пассажир: ","Касса там, налево.","Kassa u yerda, chap tomonda.","The ticket office is over there, on the left."],
    ["Кейт: ","Спасибо! И скажите, пожалуйста, где платформа?","Rahmat! Yana ayting, iltimos, platforma qayerda?","Thank you! And please tell me, where is the platform?"],
    ["Пассажир: ","Платформа там: прямо, потом направо.","Platforma u yerda: toʻgʻri, keyin oʻngga.","The platform is over there: straight on, then to the right."],
    ["Кейт: ","Повторите, пожалуйста, ещё раз.","Iltimos, yana bir marta takrorlang.","Please repeat it once more."],
@@ -29,8 +29,8 @@ LESSON.dlg=[
  {
   "t": "Диалог 3. Нодира, Ахмад и Алишер дома",
   "l": [
-   ["Алишер: ","Ахмад, давай фотографировать!","Ahmad, keling, suratga olamiz!","Ahmad, let's take photos!"],
-   ["Ахмад: ","Давай! Нодира, давай фотографировать!","Keling! Nodira, keling, suratga olamiz!","Come on! Nodira, let's take photos!"],
+   ["Алишер: ","Ахмад, давайте фотографировать!","Ahmad aka, keling, suratga olamiz!","Ahmad, let's take photos!"],
+   ["Ахмад: ","Давай! Нодира, давай фотографировать!","Mayli! Nodira, qani, suratga olamiz!","Come on! Nodira, let's take photos!"],
    ["Нодира: ","Нет, давайте рисовать! Алишер, дай, пожалуйста, альбом.","Yoʻq, keling, rasm chizamiz! Alisher, iltimos, albomni ber.","No, let's draw! Alisher, please give me the album."],
    ["Алишер: ","Вот альбом, Нодира.","Mana albom, Nodira.","Here is the album, Nodira."],
    ["Ахмад: ","Нодира, дай, пожалуйста, чай.","Nodira, iltimos, choy ber.","Nodira, please give me some tea."],
@@ -59,7 +59,7 @@ LESSON.sit=[
  {
   "t": "Давайте … Можно …?",
   "l": [
-   ["Давай читать! Давай гулять! Давайте пить чай! Давайте сидеть здесь!","Keling, oʻqiymiz! Keling, sayr qilamiz! Keling, choy ichamiz! Keling, bu yerda oʻtiramiz!","Let's read! Let's walk! Let's drink tea! Let's sit here!"],
+   ["Давай читать! Давай гулять! Давайте пить чай! Давайте сидеть здесь!","Qani, oʻqiymiz! Qani, sayr qilamiz! Keling, choy ichamiz! Keling, bu yerda oʻtiramiz!","Let's read! Let's walk! Let's drink tea! Let's sit here!"],
    ["— Можно сидеть здесь? — Да, можно. — Можно фотографировать? — Нет, нельзя.","— Bu yerda oʻtirsam boʻladimi? — Ha, boʻladi. — Suratga olsam boʻladimi? — Yoʻq, mumkin emas.","— May I sit here? — Yes, you may. — May I take photos? — No, you must not."]
   ]
  }
@@ -101,7 +101,7 @@ LESSON.models=[
  },
  {
   "ru": "Алишер, давай читать! Давай гулять в парке! Нодира, дай, пожалуйста, книгу. Давайте пить чай!",
-  "uz": "Alisher, keling, oʻqiymiz! Keling, bogʻda sayr qilamiz! Nodira, iltimos, kitobni ber. Keling, choy ichamiz!",
+  "uz": "Alisher, qani, oʻqiymiz! Qani, parkda sayr qilamiz! Nodira, iltimos, kitobni ber. Keling, choy ichamiz!",
   "en": "Alisher, let's read! Let's walk in the park! Nodira, give me the book, please. Let's drink tea!"
  }
 ];

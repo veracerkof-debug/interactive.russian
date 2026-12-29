@@ -1,0 +1,86 @@
+/* Теория урока A1-10.1 «Мне нравится / нужно / надо / можно / нельзя» (модуль A1-10 «Мне и с кем»): функция (E) => HTML; вызывается при каждой отрисовке вкладки «Теория». Ступень Л2: теория — на родном языке (uz / en) с русскими примерами. */
+LESSON.theory=function(E){
+const {S,L,esc,fmt,nat,tl,trF,pl,WORDS,ALL,TESTN,tabN}=E;
+const DLG=L.dlg,SIT=L.sit,TEXT=L.text,DLGT=L.dlgT,SITT=L.sitT,MODELS=L.models;
+const ru=S.lang==="ru";
+const NT=(a,b,c)=>ru?fmt(a):fmt(nat(b,c));   // длинный текст — только родной язык (русская строка — лишь в заголовках и командах)
+const P=(a,b,c)=>`<p>${NT(a,b,c)}</p>`;
+const BT=(a,b,c)=>NT(a,b,c),MT=NT;
+const HD=(tag,cls,a,b,c)=>`<${tag}${cls?` class="${cls}"`:""}>${NT(a,b,c)}</${tag}>`;
+// таблица: head — [ru,uz,en] столбцов; rows — [ячейка, …], ячейка — строка (русский материал), [uz,en] (метаязык) или [ru,uz,en]
+const cell=c=>typeof c==="string"?`<td class="ru">${fmt(c)}</td>`:c.length===3?`<td>${ru?fmt(c[0]):fmt(nat(c[1],c[2],""))}</td>`:`<td>${ru?"":fmt(nat(c[0],c[1],""))}</td>`;
+const TBL=(head,rows)=>`<div class="card tw"><table>${head?`<tr>${head.map(h=>`<th>${BT(h[0],h[1],h[2])}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(cell).join("")}</tr>`).join("")}</table></div>`;
+const NOTE=(title,body)=>`<div class="note"><b>${/[?!]$/.test(title)?title:title+"."}</b> ${body}</div>`;
+const nW=WORDS.length;
+const nR=ALL.filter(e=>e.req).length,mR=ALL.filter(e=>e.req).reduce((a,e)=>a+(e.min||0),0);
+const reqNums=ALL.filter(e=>e.req).map(e=>e.n).join(", ");
+const grid=`<div class="wg">${WORDS.map(w=>`<div><b>${fmt(w[0])}</b>${ru?"":`<i>${esc(tl(w))}</i>`}</div>`).join("")}</div>`;
+const dlg=DLG.map((d,i)=>`<h3>${fmt(nat(DLGT[i][0],DLGT[i][1],d.t))}</h3><div class="card dlg">${d.l.map(r=>`<p><span class="who">${r[0]}</span><span><span class="ru">${fmt(r[1])}</span>${trF(r[2],r[3])}</span></p>`).join("")}</div>`).join("");
+const textB=`<div class="card"><h3 style="margin-top:0">${fmt(nat(L.textT[0],L.textT[1],TEXT.t))}</h3>${TEXT.s.map((s,i)=>`<p><span class="ru">${fmt(s)}</span>${trF(TEXT.u[i],TEXT.e[i])}</p>`).join("")}</div>`;
+const goalRu=`Сказать, что вам нравится («Мне нравится чай»), что вам нужно или надо («Мне нужно идти»), что можно и нельзя («Здесь можно сидеть», «Здесь нельзя спать»). Спросить: «Тебе нравится чай?» Знать семь форм: мне, тебе, ему, ей, нам, вам, им. Сказать о другом человеке: «Нодире нравится рисовать».`;
+const goalUz=`Sizga nima yoqishini aytish («Мне нравится чай»), sizga nima kerakligini aytish («Мне нужно идти»), nima mumkin va nima mumkin emasligini aytish («Здесь можно сидеть», «Здесь нельзя спать»). Soʻrash: «Тебе нравится чай?» Yettita shaklni bilish: мне, тебе, ему, ей, нам, вам, им. Boshqa odam haqida aytish: «Нодире нравится рисовать».`;
+const goalEn=`To say what you like («Мне нравится чай»), what you need («Мне нужно идти»), what is allowed and not allowed («Здесь можно сидеть», «Здесь нельзя спать»). To ask: «Тебе нравится чай?» To know seven forms: мне, тебе, ему, ей, нам, вам, им. To speak about another person: «Нодире нравится рисовать».`;
+const compUz=[`Oʻzbek tilida: «Menga choy yoqadi» — «menga» (men + -ga: kimga?) va «yoqadi». Ruscha ham xuddi shunday: «Мне» (menga) + «нравится» (yoqadi) + narsa: «Мне нравится чай». «Menga kerak» — «Мне нужно / Мне надо», «mumkin» — «можно», «mumkin emas» — «нельзя».`,`Xato: «Я нравится чай» yoki «У меня нравится чай». Ruscha «men yoqtiraman» deb aytilmaydi: «Я» emas, «Мне» kerak.`];
+const compEn=[`In English you say «I like tea» with «I» as the subject. In Russian the person is in the «to whom?» form: «Мне нравится чай» is, word for word, «to me is pleasing tea». «Мне нужно идти» is «to me it is necessary to go».`,`Common mistakes: «Я нравится чай» and «У меня нравится чай». Say «Мне нравится», not «Я нравится».`];
+const compare=ru?"":NOTE(BT("Если сравнить с вашим языком","Ona tilingiz bilan solishtirsak","Compared with your language"),`<ul style="margin:6px 0 0 18px;padding:0">${(S.lang==="uz"?compUz:compEn).map(t=>`<li>${fmt(t)}</li>`).join("")}</ul>`);
+const CMD=[["Читайте","Oʻqing","Read"],["Выберите","Tanlang","Choose"],["Вставьте","Qoʻying","Insert"],["Напишите","Yozing","Write"],["Соедините","Bogʻlang","Match"],["Найдите","Toping","Find"],["Замените","Almashtiring","Replace"],["Составьте","Tuzing","Make (a sentence)"],["Расставьте","Joylashtiring","Put in order"],["Ответьте","Javob bering","Answer"],["Повторите вслух","Ovoz chiqarib takrorlang","Repeat aloud"],["Поменяйтесь ролями","Rollarni almashtiring","Swap roles"],["Расскажите","Gapirib bering","Tell"],["ошибка","xato","a mistake"],["предложение","gap","a sentence"],["реплика","replika","a line (of a dialogue)"],["в паре","juftlikda","in pairs"],["устно","ogʻzaki","aloud (spoken)"],["каждое слово — один раз","har bir soʻz — bir marta","each word once"],["формы готовы","shakllar tayyor","the forms are ready"],["Да, так / Нет, не так","Ha, shunday / Yoʻq, unday emas","Yes, so / No, not so"]];
+const cmdT=`<div class="wg">${CMD.map(c=>`<div><b>${fmt(c[0])}</b>${ru?"":`<i>${esc(nat(c[1],c[2],""))}</i>`}</div>`).join("")}</div>`;
+const FORMULA_RU="я → мне · ты → тебе · он → ему · она → ей · мы → нам · вы → вам · они → им";
+const FORMULA_UZ="«Кому?» (kimga?) — joʻnalish kelishigi (дательный падеж): я → мне · ты → тебе · он → ему · она → ей · мы → нам · вы → вам · они → им";
+const FORMULA_EN="«Кому?» (to whom?) — the dative case (дательный падеж): я → мне · ты → тебе · он → ему · она → ей · мы → нам · вы → вам · они → им";
+return `<h1>${esc(nat(L.title.uz,L.title.en,L.title.ru))}</h1>
+<div class="goal"><b>${BT("Цель урока","Darsning maqsadi","Aim of the lesson")}.</b> ${NT(goalRu,goalUz,goalEn)} ${NT(`Слова урока: вкладка «${tabN("voc")}».`,`Dars soʻzlari: «${tabN("voc")}» boʻlimi.`,`The words of the lesson: the «${tabN("voc")}» tab.`)}</div>
+${HD("h2","part","Часть 1. Читаем","1-qism. Oʻqiymiz","Part 1. Reading")}${HD("h3","","Диалоги","Dialoglar","Dialogues")}${dlg}
+${NOTE(BT("Чай и хлеб","Choy va non","Tea and bread"),NT("В Узбекистане гостю сразу предлагают чай и хлеб. Говорят: «Marhamat!» — «Пожалуйста!», в ответ: «Rahmat!» — «Спасибо!».","Oʻzbekistonda mehmonga darrov choy va non taklif qilishadi. «Marhamat!» — ruscha «Пожалуйста!», javobi: «Rahmat!» — «Спасибо!».","In Uzbekistan a guest is at once offered tea and bread. People say «Marhamat!» — «Пожалуйста!», and the answer is «Rahmat!» — «Спасибо!»."))}
+${HD("h3","","Слова урока","Dars soʻzlari","Words of the lesson")}
+${grid}
+${HD("h3","","Как читать","Qanday oʻqiladi","How to read")}
+<ul>
+<li>${NT("Ударение: нра́вится, ну́жно, мо́жно, нельзя́, сиде́ть, меню́, ему́, тебе́, кому́. Слова «мне, ей, нам, вам, им» — один слог, знака ударения нет.","Urgʻu: нра́вится, ну́жно, мо́жно, нельзя́, сиде́ть, меню́, ему́, тебе́, кому́. «Мне, ей, нам, вам, им» — bir boʻgʻin, urgʻu belgisi yoʻq.","The stress: нра́вится, ну́жно, мо́жно, нельзя́, сиде́ть, меню́, ему́, тебе́, кому́. The words «мне, ей, нам, вам, им» have one syllable, so there is no stress mark.")}</li>
+<li>${NT("Читаем: «нравится» — [нра́вица], «нравятся» — [нра́вятса].","Oʻqiladi: «нравится» — [нра́вица], «нравятся» — [нра́вятса]; «-тся» — [ца] deb oʻqiladi. Yozilishi esa: нравится, нравятся.","It is read: «нравится» — [нра́вица], «нравятся» — [нра́вятса]; «-тся» is read as [ца]. It is written: нравится, нравятся.")}</li>
+</ul>
+${HD("h3","","Команды по-русски","Ruscha buyruqlar","Commands in Russian")}
+${P("В заданиях русская инструкция стоит первой, а перевод — ниже. Вот слова из инструкций этого урока.","Topshiriqlarda ruscha koʻrsatma birinchi, tarjimasi esa pastda turadi. Mana shu darsdagi koʻrsatmalarning soʻzlari.","In the tasks the Russian instruction comes first and the translation is below it. Here are the words of the instructions of this lesson.")}
+${cmdT}
+${HD("h3","","Текст","Matn","Text")}${textB}
+${HD("h2","part","Часть 2. Правила","2-qism. Qoidalar","Part 2. The rules")}
+${HD("h3","","1. Мне нравится …","1. Мне нравится …","1. Мне нравится …")}
+${P("Чтобы сказать, что вам что-то нравится, берём форму «мне, тебе, ему …» + «нравится» + вещь или действие: «Мне нравится чай», «Мне нравится читать». Слова «мне, тебе, ему, ей, вам» вы уже знаете из «Мне 12 лет». Это ответ на вопрос «кому?».","Sizga nimadir yoqishini aytish uchun: «мне, тебе, ему …» shakli + «нравится» + narsa yoki harakat: «Мне нравится чай», «Мне нравится читать». «Мне, тебе, ему, ей, вам» shakllarini «Мне 12 лет» dan bilasiz. Bu «кому?» (kimga?) soʻroqqa javob.","To say that you like something, take the form «мне, тебе, ему …» + «нравится» + a thing or an action: «Мне нравится чай», «Мне нравится читать». You already know «мне, тебе, ему, ей, вам» from «Мне 12 лет». This is the answer to the question «кому?» (to whom?).")}
+<div class="note"><b>${BT("Правило","Qoida","The rule")}.</b> ${NT(FORMULA_RU,FORMULA_UZ,FORMULA_EN)}</div>
+${TBL([["Кто?","Kim?","Who?"],["Кому?","Kimga?","To whom?"],["Пример","Misol","Example"]],[[["я","men","I"],"мне","Мне нравится чай."],[["ты","sen","you"],"тебе","Тебе нравится кафе?"],[["он","u (erkak)","he"],"ему","Ему нравится футбол."],[["она","u (ayol)","she"],"ей","Ей нравится рисовать."],[["мы","biz","we"],"нам","Нам нравится здесь."],[["вы","siz","you (formal)"],"вам","Вам нравится чай?"],[["они","ular","they"],"им","Им нравится дом."]])}
+${P("«Нравится» — если нравится одна вещь или действие (чай, дом, читать). «Нравятся» — если вещей несколько: «Мне нравятся цветы», «Ему нравятся друзья». Слово «люблю» тоже есть: «Я люблю чай». Но говорят чаще «Мне нравится».","«Нравится» — bitta narsa yoki harakat yoqsa (чай, дом, читать). «Нравятся» — bir nechta narsa yoqsa: «Мне нравятся цветы», «Ему нравятся друзья». «Люблю» ham bor: «Я люблю чай», lekin koʻproq «Мне нравится» deyiladi.","«Нравится» — when one thing or one action is pleasing (чай, дом, читать). «Нравятся» — when there are several things: «Мне нравятся цветы», «Ему нравятся друзья». There is also «люблю»: «Я люблю чай». But «Мне нравится» is said more often.")}
+${HD("h3","","2. Вопрос и ответ","2. Savol va javob","2. Question and answer")}
+${P("Вопрос — то же предложение, но голос поднимается: «Тебе нравится чай?» Ответ: «Да, нравится.» или «Нет, не нравится.» Если спрашиваем «кому?» — «Кому нравится футбол?» — отвечаем: «Алишеру.»","Savol — xuddi shu gap, lekin ovoz koʻtariladi: «Тебе нравится чай?» Javob: «Да, нравится.» yoki «Нет, не нравится.» «Кому?» deb soʻrasak — «Кому нравится футбол?» — javob: «Алишеру.»","A question is the same sentence, but the voice goes up: «Тебе нравится чай?» The answer: «Да, нравится.» or «Нет, не нравится.» If we ask «кому?» — «Кому нравится футбол?» — we answer: «Алишеру.»")}
+${TBL([["Вопрос","Savol","Question"],["Ответ","Javob","Answer"]],[["— Тебе нравится чай?","— Да, нравится."],["— Вам нравится кафе?","— Нет, не нравится."],["— Кому нравится футбол?","— Алишеру."]])}
+${HD("h3","","3. Мне нужно / надо …","3. Мне нужно / надо …","3. Мне нужно / надо …")}
+${P("Чтобы сказать, что надо что-то делать, берём «мне, тебе, ему …» + «нужно» или «надо» + действие (инфинитив): «Мне нужно идти», «Ей надо работать». «Нужно» и «надо» — одно и то же. После них — только действие: идти, читать, работать.","Nimadir qilish kerakligini aytish uchun: «мне, тебе, ему …» + «нужно» yoki «надо» + harakat (инфинитив): «Мне нужно идти», «Ей надо работать». «Нужно» va «надо» — bir xil. Ulardan keyin faqat harakat keladi: идти, читать, работать.","To say that you need to do something, take «мне, тебе, ему …» + «нужно» or «надо» + an action (the infinitive): «Мне нужно идти», «Ей надо работать». «Нужно» and «надо» are the same. After them — only an action: идти, читать, работать.")}
+${HD("h3","","4. Можно и нельзя","4. Можно va нельзя","4. Можно and нельзя")}
+${P("«Можно» — разрешено. «Нельзя» — запрещено. После них — действие: «Здесь можно сидеть», «Здесь нельзя спать». В кафе можно сказать: «Можно меню?» — это вежливая просьба.","«Можно» — ruxsat bor. «Нельзя» — ruxsat yoʻq. Ulardan keyin harakat keladi: «Здесь можно сидеть», «Здесь нельзя спать». Kafeda aytish mumkin: «Можно меню?» — bu xushmuomala iltimos.","«Можно» — it is allowed. «Нельзя» — it is not allowed. After them — an action: «Здесь можно сидеть», «Здесь нельзя спать». In a café you can say: «Можно меню?» — this is a polite request.")}
+${TBL([["Знак","Belgi","Sign"],["Пример","Misol","Example"]],[[["можно","mumkin","allowed"],"В парке можно гулять."],[["нельзя","mumkin emas","not allowed"],"В классе нельзя спать."]])}
+${HD("h3","","5. Нодире нравится …","5. Нодире нравится …","5. Нодире нравится …")}
+${P("Если вы говорите о человеке по имени, имя меняется: «Нодира» — «Нодире нравится». Имя «Кейт» не меняется: «Кейт нравится чай». Пока учите такие формы как готовые: Нодире, Алишеру, Ахмаду, Анне, Марии, Кейт; маме, папе, другу, брату. Так говорят.","Agar odam haqida ismi bilan gapirsangiz, ism oʻzgaradi: «Нодира» — «Нодире нравится». «Кейт» ismi oʻzgarmaydi: «Кейт нравится чай». Hozircha bunday shakllarni tayyor holda yodlang: Нодире, Алишеру, Ахмаду, Анне, Марии, Кейт; маме, папе, другу, брату. Shunday deyishadi.","If you speak about a person by name, the name changes: «Нодира» — «Нодире нравится». The name «Кейт» does not change: «Кейт нравится чай». For now learn these forms as ready-made: Нодире, Алишеру, Ахмаду, Анне, Марии, Кейт; маме, папе, другу, брату. This is how people say it.")}
+${TBL([["Кто?","Kim?","Who?"],["Кому?","Kimga?","To whom?"]],[["Нодира","Нодире"],["Алишер","Алишеру"],["Ахмад","Ахмаду"],["Анна","Анне"],["Мария","Марии"],["Кейт","Кейт"],["мама","маме"],["друг","другу"]])}
+${compare}
+${HD("h3","","Пишем правильно","Toʻgʻri yozamiz","Writing correctly")}
+<ul>
+<li>${NT("«Мне» в начале предложения — с большой буквы: «Мне нравится чай». Имя — с большой буквы: Нодира.","Gap boshida «Мне» — bosh harf bilan: «Мне нравится чай». Ism — bosh harf bilan: Нодира.","«Мне» at the start of a sentence has a capital letter: «Мне нравится чай». A name has a capital letter: Нодира.")}</li>
+<li>${NT("«Не нравится» — два слова: «Мне не нравится кофе». «Нельзя» — одно слово.","«Не нравится» — ikki soʻz: «Мне не нравится кофе». «Нельзя» — bitta soʻz.","«Не нравится» — two words: «Мне не нравится кофе». «Нельзя» — one word.")}</li>
+<li>${NT("После «Да» — запятая: «Да, нравится.» В вопросе — «?» в конце.","«Да» dan keyin — vergul: «Да, нравится.» Savolda oxirida «?» yoziladi.","After «Да» — a comma: «Да, нравится.» In a question — «?» at the end.")}</li>
+</ul>
+${HD("h2","part","Часть 3. Образцы","3-qism. Namunalar","Part 3. Models")}
+${MODELS.map(m=>`<div class="card"><p class="ru">${fmt(m.ru)}</p>${trF(m.uz,m.en)}</div>`).join("")}
+${HD("h2","part","Часть 4. Проверьте себя","4-qism. Oʻzingizni tekshiring","Part 4. Check yourself")}
+<ul>
+<li>${NT("Я знаю семь форм: мне, тебе, ему, ей, нам, вам, им.","Men yettita shaklni bilaman: мне, тебе, ему, ей, нам, вам, им.","I know the seven forms: мне, тебе, ему, ей, нам, вам, им.")}</li>
+<li>${NT("Я говорю: «Мне нравится …», «Мне нужно …» и спрашиваю: «Тебе нравится …?»","Men «Мне нравится …», «Мне нужно …» deyman va «Тебе нравится …?» deb soʻrayman.","I say «Мне нравится …», «Мне нужно …» and ask «Тебе нравится …?»")}</li>
+<li>${NT("Я знаю «можно» и «нельзя»: «Здесь можно сидеть», «Здесь нельзя спать».","Men «можно» va «нельзя» ni bilaman: «Здесь можно сидеть», «Здесь нельзя спать».","I know «можно» and «нельзя»: «Здесь можно сидеть», «Здесь нельзя спать».")}</li>
+</ul>
+${HD("h3","","Что делать дальше","Keyin nima qilish kerak","What to do next")}
+<ol>
+<li>${NT(`Повторите слова: «${tabN("voc")}» → «Учить» (10 минут в день).`,`Soʻzlarni takrorlang: «${tabN("voc")}» → «Oʻrganish» (kuniga 10 daqiqa).`,`Review the words: «${tabN("voc")}» → «Learn» (10 minutes a day).`)}</li>
+<li>${NT("«Тренажёр» → «Микс»: 20 заданий; потом режимы по темам.","«Trenajyor» → «Aralash»: 20 ta topshiriq; keyin mavzu rejimlari.","«Trainer» → «Mix»: 20 tasks; then the modes by topic.")}</li>
+<li>${NT(`«Упражнения»: обязательные — ${nR} (около ${mR} минут): ${reqNums}. Ключи — под каждым.`,`«Mashqlar»: majburiy — ${nR} ta (≈ ${mR} daqiqa): ${reqNums}. Kalitlar — har birining ostida.`,`«Exercises»: required — ${nR} (about ${mR} minutes): ${reqNums}. The keys are under each one.`)}</li>
+<li>${NT("«Тест»: тест урока и «Формат ТРКИ» — без подсказок.","«Test»: dars testi va «TRKI formati» — maslahatsiz.","«Test»: the lesson test and the «TRKI format», without hints.")}</li></ol>
+<div class="note"><b>${BT("Русская клавиатура","Rus klaviaturasi","Russian keyboard")}.</b> ${NT("В тренажёре и тесте нужные буквы есть на экране. Для упражнений в тетрадь клавиатура не нужна. Если хотите печатать, добавьте русскую клавиатуру: Настройки → Язык и ввод → Добавить клавиатуру → «Русский».","Trenajyor va testda kerakli harflar ekranda bor. Daftardagi mashqlar uchun klaviatura kerak emas. Yozmoqchi boʻlsangiz, rus klaviaturasini qoʻshing: Sozlamalar → Til va kiritish → Klaviatura qoʻshish → «Русский».","In the trainer and the test the needed letters are on the screen. For the notebook exercises you do not need a keyboard. If you want to type, add the Russian keyboard: Settings → Language & input → Add keyboard → «Русский».")}</div>
+<p><button class="btn" data-go="voc">${BT("К словарю","Lugʻatga","To the words")}</button></p>`;
+};

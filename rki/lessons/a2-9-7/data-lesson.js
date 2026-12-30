@@ -21,8 +21,7 @@ LESSON.dlg=[
   "l": [
    ["Ре'за: ","Извините, вы едете в Ташкент?","Kechirasiz, Toshkentga ketyapsizmi?","Excuse me, are you going to Tashkent?"],
    ["Ноди'ра: ","Да, я еду из Самарканда в Ташкент. А вы?","Ha, men Samarqanddan Toshkentga ketyapman. Siz-chi?","Yes, I am going from Samarkand to Tashkent. And you?"],
-   ["Ре'за: ","Я тоже еду в Ташкент, домой. Я часто езжу в Самарканд. Я фотографирую мосты.","Men ham Toshkentga, uyga ketyapman. Men Samarqandga tez-tez boraman. Men koʻpriklarni suratga olaman.","I am going to Tashkent too, home. I often go to Samarkand. I photograph bridges."],
-   ["Ре'за: ","В Самарканде я остановился в гостинице.","Samarqandda men mehmonxonada qoʻnib qoldim.","In Samarkand I stayed at a hotel."],
+   ["Ре'за: ","Я тоже еду в Ташкент, домой. Я часто езжу в Самарканд. Я фотографирую мосты. В Самарканде я остановился в гостинице.","Men ham Toshkentga, uyga ketyapman. Men Samarqandga tez-tez boraman. Men koʻpriklarni suratga olaman. Samarqandda men mehmonxonada qoʻnib qoldim.","I am going to Tashkent too, home. I often go to Samarkand. I photograph bridges. In Samarkand I stayed at a hotel."],
    ["Ноди'ра: ","Интересно! А я еду к подруге. На следующий день я поеду домой.","Qiziq! Men esa doʻstimnikiga ketyapman. Keyingi kuni uyga qaytaman.","Interesting! And I am going to a friend. The next day I will go home."],
    ["Ре'за: ","Хорошо! Через неделю я снова поеду в Самарканд.","Yaxshi! Bir haftadan keyin men yana Samarqandga boraman.","Good! In a week I will go to Samarkand again."]
   ]

@@ -51,7 +51,7 @@ LESSON.sit=[
   ]
  },
  {
-  "t": "Везти': на транспо'рте",
+  "t": "Везти': на тра'нспорте",
   "l": [
    ["Води'тель везёт дете'й в шко'лу на авто'бусе. Авто'бус везёт тури'стов в музе'й. Такси' везёт Кейт в аэропо'рт.","Haydovchi bolalarni avtobusda maktabga olib boryapti. Avtobus turistlarni muzeyga olib boryapti. Taksi Keytni aeroportga olib boryapti.","The driver is taking the children to school by bus. The bus is taking tourists to the museum. The taxi is taking Kate to the airport."],
    ["Я везу' бага'ж на такси'. Мы везём чемода'н на по'езде. Они' везу'т проду'кты на маши'не.","Men yukni taksida olib boryapman. Biz chamadonni poyezdda olib boryapmiz. Ular oziq-ovqatni mashinada olib boryapti.","I am taking the luggage by taxi. We are taking the suitcase by train. They are taking the food by car."]
@@ -60,7 +60,7 @@ LESSON.sit=[
  {
   "t": "Вести': за ру'ку, пешко'м",
   "l": [
-   ["Ма'ма ведёт сына' в шко'лу. А'нна ведёт Са'шу за ру'ку. Лари'са ведёт Дани'ла за ру'ку. Гид ведёт тури'стов в музе'й.","Ona oʻgʻlini maktabga yetaklab boryapti. Anna Sashani qoʻlidan ushlab olib boryapti. Larisa Danilni qoʻlidan ushlab olib boryapti. Gid turistlarni muzeyga boshlab boryapti.","Mother is taking her son to school. Anna is leading Sasha by the hand. Larisa is leading Danil by the hand. The guide is leading the tourists to the museum."],
+   ["Ма'ма ведёт сы'на в шко'лу. А'нна ведёт Са'шу за ру'ку. Лари'са ведёт Дани'ла за ру'ку. Гид ведёт тури'стов в музе'й.","Ona oʻgʻlini maktabga yetaklab boryapti. Anna Sashani qoʻlidan ushlab olib boryapti. Larisa Danilni qoʻlidan ushlab olib boryapti. Gid turistlarni muzeyga boshlab boryapti.","Mother is taking her son to school. Anna is leading Sasha by the hand. Larisa is leading Danil by the hand. The guide is leading the tourists to the museum."],
    ["Я веду' бра'та в парк. Ты ведёшь сестру' в шко'лу. Мы ведём дете'й в парк. Вы ведёте тури'стов. Они' веду'т Са'шу за ру'ку.","Men ukamni bogʻga yetaklab ketyapman. Sen singlingni maktabga yetaklab ketyapsan. Biz bolalarni bogʻga yetaklab ketyapmiz. Siz turistlarni boshlab ketyapsiz. Ular Sashani qoʻlidan ushlab olib ketyapti.","I am taking my brother to the park. You are taking your sister to school. We are taking the children to the park. You are leading the tourists. They are leading Sasha by the hand."]
   ]
  }
@@ -73,7 +73,7 @@ LESSON.text={
   "Ему' тяжело'. Алише'р несёт рюкза'к, а я несу' паке'т.",
   "Ря'дом гид ведёт тури'стов в авто'бус.",
   "Де'вочка ведёт бра'та за ру'ку.",
-  "Вчера' Ахма'д ходи'л в магази'н и нёс проду'кты домо'й.",
+  "Вчера' Ахма'д шёл из магази'на и нёс проду'кты домо'й.",
   "Вот по'езд! Он везёт Ахма'да в Ташке'нт."
  ],
  "u": [
@@ -82,8 +82,8 @@ LESSON.text={
   "Unga ogʻir. Alisher ryukzakni koʻtarib ketyapti, men esa paketni.",
   "Yonida gid turistlarni avtobusga boshlab ketyapti.",
   "Qiz ukasini qoʻlidan ushlab olib ketyapti.",
-  "Kecha Ahmad doʻkonga bordi va oziq-ovqatni uyga koʻtarib keldi.",
-  "Mana poyezd! U Ahmadni Toshkentga olib ketadi."
+  "Kecha Ahmad doʻkondan uyga ketayotib, oziq-ovqat koʻtarib kelayotgan edi.",
+  "Mana poyezd! U Ahmadni Toshkentga olib ketyapti."
  ],
  "e": [
   "My name is Nodira. Today Alisher and I are at the station.",
@@ -91,7 +91,7 @@ LESSON.text={
   "It is heavy for him. Alisher is carrying the backpack, and I am carrying the bag.",
   "Nearby a guide is leading tourists to the bus.",
   "A girl is leading her brother by the hand.",
-  "Yesterday Ahmad went to the shop and carried the food home.",
+  "Yesterday Ahmad was walking from the shop and carrying the food home.",
   "Here is the train! It is taking Ahmad to Tashkent."
  ]
 };
@@ -102,17 +102,17 @@ LESSON.models=[
   "en": "Нести' — in the hands: I am carrying a bag. Nodira is carrying flowers in her hands. They are carrying food."
  },
  {
-  "ru": "Везти' — на транспо'рте: Води'тель везёт дете'й в шко'лу. Такси' везёт Кейт в аэропо'рт. Мы везём бага'ж на такси'.",
+  "ru": "Везти' — на тра'нспорте: Води'тель везёт дете'й в шко'лу. Такси' везёт Кейт в аэропо'рт. Мы везём бага'ж на такси'.",
   "uz": "Везти' — transportda: Haydovchi bolalarni maktabga olib boryapti. Taksi Keytni aeroportga olib boryapti. Biz yukni taksida olib boryapmiz.",
   "en": "Везти' — by transport: The driver is taking the children to school. The taxi is taking Kate to the airport. We are taking the luggage by taxi."
  },
  {
-  "ru": "Вести' — за ру'ку, пешко'м: Ма'ма ведёт сына' в шко'лу. А'нна ведёт Са'шу за ру'ку. Гид ведёт тури'стов в музе'й.",
+  "ru": "Вести' — за ру'ку, пешко'м: Ма'ма ведёт сы'на в шко'лу. А'нна ведёт Са'шу за ру'ку. Гид ведёт тури'стов в музе'й.",
   "uz": "Вести' — yetaklab, piyoda: Ona oʻgʻlini maktabga yetaklab boryapti. Anna Sashani qoʻlidan ushlab olib boryapti. Gid turistlarni muzeyga boshlab boryapti.",
   "en": "Вести' — by the hand, on foot: Mother is taking her son to school. Anna is leading Sasha by the hand. The guide is leading the tourists to the museum."
  },
  {
-  "ru": "Вчера': Ахма'д нёс чемода'н. Ноди'ра несла' цветы'. Они' несли' проду'кты. Води'тель вёз дете'й. Ма'ма везла' сына'. А'нна вела' Са'шу.",
+  "ru": "Вчера': Ахма'д нёс чемода'н. Ноди'ра несла' цветы'. Они' несли' проду'кты. Води'тель вёз дете'й. Ма'ма везла' сы'на. А'нна вела' Са'шу.",
   "uz": "Kecha: Ahmad chamadon koʻtarib bordi. Nodira gul koʻtarib bordi. Ular oziq-ovqat koʻtarib bordi. Haydovchi bolalarni olib bordi. Ona oʻgʻlini olib bordi. Anna Sashani yetaklab bordi.",
   "en": "Yesterday: Ahmad carried a suitcase. Nodira carried flowers. They carried food. The driver took the children. Mother took her son. Anna led Sasha."
  }

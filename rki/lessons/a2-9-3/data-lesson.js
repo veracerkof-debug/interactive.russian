@@ -10,7 +10,7 @@ LESSON.dlg=[
   "t": "Диало'г 1. В аэропорту'",
   "l": [
    ["Ноди'ра: ","Алло', Ахма'д! Где ты сейча'с?","Allo, Ahmad! Hozir qayerdasan?","Hello, Ahmad! Where are you now?"],
-   ["Ахма'д: ","Я в аэропорту'. Я лечу' в Москву'.","Men aeroportdaman. Men Moskvaga uchyapman.","I am at the airport. I am flying to Moscow."],
+   ["Ахма'д: ","Я в аэропорту'. Сего'дня я лечу' в Москву'.","Men aeroportdaman. Bugun men Moskvaga uchaman.","I am at the airport. Today I am flying to Moscow."],
    ["Ноди'ра: ","В Москву'? Ты лети'шь самолётом?","Moskvaga? Samolyotda uchyapsanmi?","To Moscow? Are you flying by plane?"],
    ["Ахма'д: ","Да, самолётом. А ты где?","Ha, samolyotda. Sen-chi, qayerdasan?","Yes, by plane. And where are you?"],
    ["Ноди'ра: ","Я до'ма.","Men uydaman.","I am at home."],
@@ -28,10 +28,10 @@ LESSON.dlg=[
   ]
  },
  {
-  "t": "Диало'г 3. В порту'",
+  "t": "Диало'г 3. На берегу'",
   "l": [
-   ["Кейт: ","Здра'вствуйте! Скажи'те, пожа'луйста, куда' плывёт э'тот парохо'д?","Assalomu alaykum! Ayting-chi, iltimos, bu kema qayerga suzyapti?","Hello! Tell me, please, where is this ship sailing to?"],
-   ["Касси'р: ","Здра'вствуйте! В порт.","Assalomu alaykum! Portga.","Hello! To the port."],
+   ["Кейт: ","Здра'вствуйте! Скажи'те, пожа'луйста, куда' плывёт э'та ло'дка?","Assalomu alaykum! Ayting-chi, iltimos, bu qayiq qayerga suzyapti?","Hello! Tell me, please, where is this boat sailing to?"],
+   ["Касси'р: ","Здра'вствуйте! На бе'рег.","Assalomu alaykum! Qirgʻoqqa.","Hello! To the shore."],
    ["Кейт: ","А когда'?","Qachon?","And when?"],
    ["Касси'р: ","Че'рез час. Вот биле'т.","Bir soatdan keyin. Mana chipta.","In an hour. Here is the ticket."],
    ["Кейт: ","Спаси'бо!","Rahmat!","Thank you!"],
@@ -71,8 +71,8 @@ LESSON.text={
   "Мы с Алише'ром в аэропорту': Ахма'д лети'т в Москву'.",
   "Он лю'бит путеше'ствовать.",
   "Самолёт лети'т высоко' в не'бе.",
-  "Пото'м мы е'дем на бе'рег. Там ло'дка и парохо'д.",
-  "Ло'дка плывёт на бе'рег, а парохо'д плывёт в порт.",
+  "Пото'м мы е'дем на бе'рег. Там ло'дка.",
+  "Ло'дка плывёт на бе'рег.",
   "Алише'р бежи'т на стадио'н: там сейча'с футбо'л.",
   "А я иду' домо'й."
  ],
@@ -81,8 +81,8 @@ LESSON.text={
   "Biz Alisher bilan aeroportdamiz: Ahmad Moskvaga uchyapti.",
   "U sayohat qilishni yaxshi koʻradi.",
   "Samolyot osmonda baland uchyapti.",
-  "Keyin biz qirgʻoqqa boramiz. U yerda qayiq va kema bor.",
-  "Qayiq qirgʻoqqa suzyapti, kema esa portga suzyapti.",
+  "Keyin biz qirgʻoqqa boramiz. U yerda qayiq bor.",
+  "Qayiq qirgʻoqqa suzyapti.",
   "Alisher stadionga yuguryapti: u yerda hozir futbol.",
   "Men esa uyga ketyapman."
  ],
@@ -91,8 +91,8 @@ LESSON.text={
   "Alisher and I are at the airport: Ahmad is flying to Moscow.",
   "He loves to travel.",
   "The plane is flying high in the sky.",
-  "Then we go to the shore. There is a boat and a ship there.",
-  "The boat is sailing to the shore, and the ship is sailing to the port.",
+  "Then we go to the shore. There is a boat there.",
+  "The boat is sailing to the shore.",
   "Alisher is running to the stadium: there is football there now.",
   "And I am walking home."
  ]
@@ -110,7 +110,7 @@ LESSON.models=[
  },
  {
   "ru": "Проше'дшее: Вчера' Ахма'д лете'л в Москву'. Вчера' Кейт лете'ла в Ло'ндон. Вчера' ло'дка плыла' на бе'рег. Вчера' мы плы'ли на парохо'де. Вчера' Алише'р бежа'л на стадио'н. Они' бежа'ли во двор.",
-  "uz": "Oʻtgan zamon: Kecha Ahmad Moskvaga uchdi. Kecha Keyt Londonga uchdi. Kecha qayiq qirgʻoqqa suzdi. Kecha biz kemada suzdik. Kecha Alisher stadionga yugurdi. Ular hovliga yugurdi.",
+  "uz": "Oʻtgan zamon: Kecha Ahmad Moskvaga uchib ketayotgan edi. Kecha Keyt Londonga uchib ketayotgan edi. Kecha qayiq qirgʻoqqa suzib ketayotgan edi. Kecha biz kemada suzib ketayotgan edik. Kecha Alisher stadionga yugurib ketayotgan edi. Ular hovliga yugurib ketayotgan edi.",
   "en": "The past: Yesterday Ahmad flew to Moscow. Yesterday Kate flew to London. Yesterday the boat sailed to the shore. Yesterday we sailed on a ship. Yesterday Alisher ran to the stadium. They ran to the yard."
  }
 ];

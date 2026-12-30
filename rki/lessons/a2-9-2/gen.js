@@ -2,7 +2,7 @@
    Фабрика получает помощники движка E (engine/README.md) и возвращает {trainer, test}. Слова — только из словаря урока и предыдущих уроков.
    Правило: в каждом задании ровно один верный ответ. Будущее и прошедшее противопоставляются только с «завтра» и «вчера»; «пойду» и «поеду» — по подсказке (пешком / на поезде, на автобусе, на метро); «пошёл» и «ходил» — по фразам «его нет дома» и «сейчас он дома».
    Прошедшее время — только с названным подлежащим (имя, «мы», «они»): «я» и «ты» не берутся, чтобы не спрашивать род. Не берутся: «шёл, ехал», приставки при-/у-/в-/вы-, «лететь», «нести», «возить».
-   Сцены — по базе героев: Нодира, Алишер, Ахмад, Кейт, Реза, Анна, Данил. Расписаний, цен и времени в пути нет.
+   Сцены — по базе героев и их местам (NM: w — куда ходят пешком, r — куда ездят): Нодира, Алишер, Ахмад, Кейт, Реза, Анна; метро только в Ташкенте, дети не едут одни в другие города; Данил и Саша не берутся. Расписаний, цен и времени в пути нет.
    Ступень Л2: инструкция — по-русски из известных команд, ниже перевод (через « — »; знак ударения — U+0301). Знаки ударения в русских текстах ставит движок по словарю урока (LESSON.stress). */
 RKI.gen(function(E){
 const {P,Y,I,ac,shuffle,sample,rnd,WORDS,tl}=E;
@@ -20,21 +20,31 @@ const INO=IN("Составьте предложение.","Soʻzlardan gap tuzin
 const PER={
  "я":{pr:"я",ft:0},"ты":{pr:"ты",ft:1},"он":{pr:"он",ft:2},"она":{pr:"она",ft:2},"мы":{pr:"мы",ft:3},"вы":{pr:"вы",ft:4},"они":{pr:"они",ft:5}
 };
+// места героев (по базе docs/rki-geroi): самаркандцы (Нодира, Алишер, Ахмад) едут в другие города, ташкентцы (Кейт, Реза, Анна) — в Самарканд и Бухару; метро — только в Ташкенте;
+// дети (Алишер 12, Анна 15) — только по городу и к бабушке, не в другие города; Данил (6) и Саша (5) в заданиях тренажёра не участвуют (только с взрослыми)
+const WD={school:["в","школу"],shop:["в","магазин"],park:["в","парк"],mkt:["на","рынок"],stad:["на","стадион"],mus:["в","музей"],kino:["в","кино"]};
+const RD_={bux:["в","Бухару","на поезде"],sam:["в","Самарканд","на поезде"],tash:["в","Ташкент","на автобусе"],vokS:["на","вокзал","на автобусе"],vokT:["на","вокзал","на метро"],mktB:["на","рынок","на автобусе"],musM:["в","музей","на метро"],musB:["в","музей","на автобусе"],stadB:["на","стадион","на автобусе"],babB:["к","бабушке","на автобусе"]};
+const W=(...k)=>k.map(x=>WD[x]),R=(...k)=>k.map(x=>RD_[x]);
 const NM=[
- {s:"Нодира",g:"f",ft:2,pr:"она",gen:"её"},{s:"Алишер",g:"m",ft:2,pr:"он",gen:"его"},{s:"Ахмад",g:"m",ft:2,pr:"он",gen:"его"},
- {s:"Кейт",g:"f",ft:2,pr:"она",gen:"её"},{s:"Реза",g:"m",ft:2,pr:"он",gen:"его"},{s:"Анна",g:"f",ft:2,pr:"она",gen:"её"},{s:"Данил",g:"m",ft:2,pr:"он",gen:"его"},
- {s:"Нодира и Алишер",g:"p",ft:5,pr:"они",gen:"их"},{s:"Кейт и Реза",g:"p",ft:5,pr:"они",gen:"их"},{s:"мы",g:"p",ft:3,pr:"мы",gen:"нас"},{s:"они",g:"p",ft:5,pr:"они",gen:"их"}
+ {s:"Нодира",g:"f",ft:2,pr:"она",gen:"её",w:W("shop","park","mkt","mus","kino"),r:R("bux","tash","vokS","mktB","musB","babB")},
+ {s:"Алишер",g:"m",ft:2,pr:"он",gen:"его",w:W("school","shop","park","stad","kino"),r:R("stadB","babB","mktB")},
+ {s:"Ахмад",g:"m",ft:2,pr:"он",gen:"его",w:W("shop","park","mkt","mus","kino"),r:R("bux","tash","vokS","mktB","musB")},
+ {s:"Кейт",g:"f",ft:2,pr:"она",gen:"её",w:W("school","shop","park","mkt","mus","kino"),r:R("sam","bux","vokT","musM","mktB")},
+ {s:"Реза",g:"m",ft:2,pr:"он",gen:"его",w:W("shop","park","mkt","mus","kino"),r:R("sam","bux","vokT","musM","mktB")},
+ {s:"Анна",g:"f",ft:2,pr:"она",gen:"её",w:W("school","shop","park","mus","kino"),r:R("musM","mktB","babB","stadB")},
+ {s:"Нодира и Алишер",g:"p",ft:5,pr:"они",gen:"их",w:W("shop","park","kino","stad","mus"),r:R("babB","stadB","mktB","tash")},
+ {s:"Кейт и Реза",g:"p",ft:5,pr:"они",gen:"их",w:W("shop","park","mus","kino"),r:R("sam","bux","vokT","musM")},
+ {s:"мы",g:"p",ft:3,pr:"мы",gen:"нас",w:W("school","shop","park","mkt","stad","mus","kino"),r:R("bux","sam","tash","vokS","mktB","babB","stadB")},
+ {s:"они",g:"p",ft:5,pr:"они",gen:"их",w:W("school","shop","park","mkt","stad","mus","kino"),r:R("bux","sam","tash","vokS","mktB","babB","stadB")}
 ];
+const GEN=NM[8];   // «я, ты, вы…»: общий набор мест, без метро
 // формы глаголов: fut — шесть лиц (я, ты, он/она, мы, вы, они), past — [м, ж, мн.]
 const V={
  go:{inf:"пойти",fut:["пойду","пойдёшь","пойдёт","пойдём","пойдёте","пойдут"],past:["пошёл","пошла","пошли"],hab:["ходил","ходила","ходили"]},
  rd:{inf:"поехать",fut:["поеду","поедешь","поедет","поедем","поедете","поедут"],past:["поехал","поехала","поехали"],hab:["ездил","ездила","ездили"]}
 };
 const gi=g=>g==="m"?0:g==="f"?1:2;
-// места пешком (go) и на транспорте (rd): [предлог, слово, вид транспорта или ""]; «к бабушке» — к
-const WALK=[["в","школу"],["в","магазин"],["в","парк"],["на","рынок"],["на","стадион"],["в","музей"],["в","кино"]];
-const RIDE=[["в","Бухару","на поезде"],["в","Самарканд","на поезде"],["в","Ташкент","на автобусе"],["на","вокзал","на метро"],["на","рынок","на автобусе"],["в","музей","на метро"],["на","стадион","на автобусе"],["к","бабушке","на автобусе"]];
-const TRIP=[["в","Бухару"],["в","Самарканд"],["в","Ташкент"],["на","вокзал"],["к","бабушке"]];
+const TRIPS=s=>{const seen=new Set();return s.r.map(x=>[x[0],x[1]]).filter(x=>{const k=x.join(" ");if(seen.has(k))return false;seen.add(k);return true})};
 const pl=a=>a[0]+" "+a[1];
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const ph=x=>x[2]?pl(x)+" "+x[2]:pl(x)+" пешком";
@@ -47,45 +57,45 @@ function bank(sh,pk){
  // выбрать подлежащее и тип пути
  const pickS=()=>pk(NM);
  const pickV=()=>pk(["go","rd"]);
- const placeFor=v=>v==="go"?pk(WALK):pk(TRIP);
+ const placeFor=(v,s)=>v==="go"?pk(s.w):pk(TRIPS(s));
  const futF=(s,v)=>V[v].fut[s.ft];
  const pastF=(s,v)=>V[v].past[gi(s.g)];
  const habF=(s,v)=>V[v].hab[gi(s.g)];
  // --- будущее или прошедшее
- B.ft=()=>{const s=pickS();const v=pickV();const pa=placeFor(v);const fut=pk([0,1])===0;
+ B.ft=()=>{const s=pickS();const v=pickV();const pa=placeFor(v,s);const fut=pk([0,1])===0;
   const cor=fut?futF(s,v):pastF(s,v),wr=fut?pastF(s,v):futF(s,v);const m=mk([cor,wr],cor);
     const sig=fut?pk(["Завтра","Завтра вечером"]):pk(["Вчера","Вчера вечером"]);
   return {t:"choice",q:[INFT,`${sig} ${s.s} … ${pl(pa)}.`],o:m.o,a:m.a,
    why:fut?Y(`«${sig}» — будущее: ${cor}.`,`«${sig}» — kelasi zamon: ${cor}.`,`«${sig}» is the future: ${cor}.`):Y(`«${sig}» — прошедшее: ${cor}.`,`«${sig}» — oʻtgan zamon: ${cor}.`,`«${sig}» is the past: ${cor}.`)}};
  // --- пойду или поеду
- B.pp=()=>{const s=pickS();const walk=pk([0,1])===0;const x=walk?pk(WALK):pk(RIDE);
+ B.pp=()=>{const s=pickS();const walk=pk([0,1])===0;const x=walk?pk(s.w):pk(s.r);
   const cor=walk?futF(s,"go"):futF(s,"rd"),wr=walk?futF(s,"rd"):futF(s,"go");const m=mk([cor,wr],cor);
   return {t:"choice",q:[INPP,`Завтра ${s.s} … ${ph(x)}.`],o:m.o,a:m.a,
    why:walk?Y(`«пешком» — пойти: ${cor}.`,`«пешком» (piyoda) — пойти: ${cor}.`,`«пешком» (on foot) — пойти: ${cor}.`):Y(`«${x[2]}» — поехать: ${cor}.`,`«${x[2]}» — transportda: поехать: ${cor}.`,`«${x[2]}» — by transport: поехать: ${cor}.`)}};
  // --- форма по лицу
- B.fm=()=>{const keys=["я","ты","мы","вы","они","он","она"];const k=pk(keys);const v=pickV();const pa=placeFor(v);const fi=PER[k].ft;
+ B.fm=()=>{const keys=["я","ты","мы","вы","они","он","она"];const k=pk(keys);const v=pickV();const pa=placeFor(v,GEN);const fi=PER[k].ft;
   const forms=V[v].fut;const cor=forms[fi];const wrong=sh(forms.filter((f,i)=>i!==fi&&f!==cor)).slice(0,2);const m=mk([cor,...wrong],cor);
   const sig=v==="go"&&pa?"":"";
   return {t:"choice",q:[INFM,`Завтра ${k} … ${v==="go"?pl(pa)+" пешком":pl(pa)}.`],o:m.o,a:m.a,
    why:Y(`${k} → ${cor}.`,`${k} → ${cor}.`,`${k} → ${cor}.`)}};
  // --- вставь форму (ввод)
- B.vf=()=>{const v=pickV();const pa=placeFor(v);const fut=pk([0,1])===0;
-  if(fut){const k=pk(["я","ты","мы","вы","они"]);const cor=V[v].fut[PER[k].ft];const alt=cor.replace("ё","е");
+ B.vf=()=>{const v=pickV();const fut=pk([0,1])===0;
+  if(fut){const pa=placeFor(v,GEN);const k=pk(["я","ты","мы","вы","они"]);const cor=V[v].fut[PER[k].ft];const alt=cor.replace("ё","е");
    return {t:"type",q:[INV,`Завтра ${k} … ${v==="go"?pl(pa)+" пешком":pl(pa)}. (${V[v].inf})`],a:alt===cor?[cor]:[cor,alt],why:Y(`${k} → ${cor}.`,`${k} → ${cor}.`,`${k} → ${cor}.`)}}
-  const s=pk(NM.filter(z=>z.g!=="p"||z.s!=="мы"));const cor=pastF(s,v);const alt=cor.replace("ё","е");
+  const s=pk(NM.filter(z=>z.s!=="мы"));const pa=placeFor(v,s);const cor=pastF(s,v);const alt=cor.replace("ё","е");
   return {t:"type",q:[INV,`Вчера ${s.s} … ${pl(pa)}. (${V[v].inf})`],a:alt===cor?[cor]:[cor,alt],why:Y(`${s.s} → ${cor}.`,`${s.s} → ${cor}.`,`${s.s} → ${cor}.`)}};
  // --- пошёл или ходил
- B.pg=()=>{const s=pk(NM.filter(z=>z.s!=="мы"));const v=pickV();const pa=placeFor(v);const away=pk([0,1])===0;
+ B.pg=()=>{const s=pk(NM.filter(z=>z.s!=="мы"));const v=pickV();const pa=placeFor(v,s);const away=pk([0,1])===0;
   const cor=away?pastF(s,v):habF(s,v),wr=away?habF(s,v):pastF(s,v);const m=mk([cor,wr],cor);
   const ph2=away?`Сегодня утром ${s.s} … ${pl(pa)}. Сейчас ${s.gen} нет дома.`:`Вчера ${s.s} … ${pl(pa)}. Сейчас ${s.pr} дома.`;
   return {t:"choice",q:[INPG,ph2],o:m.o,a:m.a,
    why:away?Y(`«нет дома» — отправился: ${cor}.`,`«нет дома» — yoʻlga chiqdi: ${cor}.`,`«нет дома» — set off: ${cor}.`):Y(`«дома» — был там, сейчас дома: ${cor}.`,`«дома» — borib keldi: ${cor}.`,`«дома» — went and came back: ${cor}.`)}};
  // --- род и число
- B.gn=()=>{const s=pk(NM.filter(z=>z.s!=="мы"));const v=pickV();const pa=placeFor(v);const all=V[v].past;const cor=pastF(s,v);const m=mk(all,cor);
+ B.gn=()=>{const s=pk(NM.filter(z=>z.s!=="мы"));const v=pickV();const pa=placeFor(v,s);const all=V[v].past;const cor=pastF(s,v);const m=mk(all,cor);
   return {t:"choice",q:[ING,`Вчера ${s.s} … ${pl(pa)}.`],o:m.o,a:m.a,
    why:Y(`${s.s} → ${s.pr} → ${cor}.`,`${s.s} → ${s.pr} → ${cor}.`,`${s.s} → ${s.pr} → ${cor}.`)}};
  // --- порядок слов
- B.ord=()=>{const s=pk(NM.filter(z=>z.s!=="они"&&z.s!=="мы"));const v=pickV();const pa=placeFor(v);const fut=pk([0,1])===0;
+ B.ord=()=>{const s=pk(NM.filter(z=>z.s!=="они"&&z.s!=="мы"));const v=pickV();const pa=placeFor(v,s);const fut=pk([0,1])===0;
   const verb=fut?futF(s,v):pastF(s,v);const time=fut?"завтра":"вчера";
   const subj=s.s.split(" ");const place=pa;
   const tiles=[cap(time),...subj,verb,place[0],place[1]];
@@ -143,7 +153,7 @@ function buildTRKI(){
  tf("Сегодня суббота.",1,"В тексте: «Сегодня пятница».","Matnda: «Сегодня пятница».","In the text: «Сегодня пятница».");
  tf("Алишер пошёл в школу.",0,"В тексте: «Алишер пошёл в школу».","Matnda: «Алишер пошёл в школу».","In the text: «Алишер пошёл в школу».");
  tf("Вчера Ахмад ездил в Бухару.",0,"В тексте: «Ахмад ездил в Бухару».","Matnda: «Ахмад ездил в Бухару».","In the text: «Ахмад ездил в Бухару».");
- tf("Сейчас Ахмад в Бухаре.",1,"В тексте: «Сейчас Ахмад уже дома».","Matnda: «Сейчас Ахмад уже дома».","In the text: «Сейчас Ахмад уже дома».");
+ tf("Сейчас Ахмад в пути.",1,"В тексте: «Сейчас Ахмад уже дома».","Matnda: «Сейчас Ахмад уже дома».","In the text: «Сейчас Ахмад уже дома».");
  tf("Завтра Нодира пойдёт в музей.",0,"В тексте: «Я пойду в музей».","Matnda: «Я пойду в музей».","In the text: «Я пойду в музей».");
  tf("Алишер пойдёт в музей.",1,"В тексте: «Алишер пойдёт на стадион».","Matnda: «Алишер пойдёт на стадион».","In the text: «Алишер пойдёт на стадион».");
  const c=(q,o,a,r,u,e)=>T.push({t:"choice",p:P1,q:[q],o,a,why:Y(r,u,e)});
@@ -153,7 +163,7 @@ function buildTRKI(){
  c("Куда Нодира ходила вчера?",["В музей.","В магазин.","В школу."],1,"В тексте: «Вчера я ходила в магазин».","Matnda: «Вчера я ходила в магазин».","In the text: «Вчера я ходила в магазин».");
  c("Где сейчас Ахмад?",["Дома.","В Бухаре.","В музее."],0,"В тексте: «Сейчас Ахмад уже дома».","Matnda: «Сейчас Ахмад уже дома».","In the text: «Сейчас Ахмад уже дома».");
  c("Когда они пойдут в музей?",["Вечером.","Утром.","Вчера."],1,"В тексте: «Мы пойдём утром».","Matnda: «Мы пойдём утром».","In the text: «Мы пойдём утром».");
- c("К кому они поедут вечером?",["К другу.","К врачу.","К бабушке и дедушке."],2,"В тексте: «вечером поедем к бабушке и дедушке».","Matnda: «вечером поедем к бабушке и дедушке».","In the text: «вечером поедем к бабушке и дедушке».");
+ c("К кому Нодира и Ахмад поедут вечером?",["К другу.","К врачу.","К бабушке и дедушке."],2,"В тексте: «вечером поедем к бабушке и дедушке».","Matnda: «вечером поедем к бабушке и дедушке».","In the text: «вечером поедем к бабушке и дедушке».");
  c("Кто пойдёт на стадион?",["Ахмад.","Алишер.","Нодира."],1,"В тексте: «Алишер пойдёт на стадион».","Matnda: «Алишер пойдёт на стадион».","In the text: «Алишер пойдёт на стадион».");
  return T;
 }

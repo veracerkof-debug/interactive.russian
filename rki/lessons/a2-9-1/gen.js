@@ -27,14 +27,15 @@ const low=s=>s==="Туристы"?"туристы":s;
 const WALK={S:["в парк","в магазин","в кино"],T:["в парк","в магазин","в музей","в кино"],A:["в музей","в парк"]};
 const UNIV=["Нодира","Ахмад","Нодира и Ахмад"];
 const walkPl=s=>{const l=WALK[s.c].slice();if(UNIV.includes(s.n))l.push("в университет");if(s.n==="Алишер")l.push("в школу");return l};
+const KID=s=>["Алишер","Анна","Анна и Саша"].includes(s.n);   // дети: в другие города и на вокзал, в аэропорт — не одни
 const CITY=s=>s.c==="S"?["в Ташкент"]:s.c==="T"?["в Самарканд"]:["в Самарканд","в Ташкент"];
-const TRN=s=>s.c==="T"?["на автобусе","на метро","на поезде"]:["на автобусе","на поезде"];
+const TRN=s=>KID(s)?(s.c==="T"?["на автобусе","на метро"]:["на автобусе"]):s.c==="T"?["на автобусе","на метро","на поезде"]:["на автобусе","на поезде"];
 const TRH=s=>s.c==="T"?["на автобусе","на метро"]:["на автобусе"];     // транспорт «домой»: поезд не берётся
 const sameCity=(s)=>PS.filter(p=>(s.c==="A"||p.c===s.c)&&!(s.m&&s.m.includes(p.n))&&p.n!==s.n);
 /* ---------- фабрика предложений: каждое задание — одно предложение с пропуском и верная форма ---------- */
 // sg: [текст с «…», верная форма, неверные формы; вид: d — шёл / ехал, r — ходил / ездил; verb: go — идти / ходить, ride — ехать / ездить]
 function SG(pk,kind,verb){
- let s;do{s=pk(SUBS)}while(s.c==="A"&&kind==="d");const g=s.g;const F=kind==="d"?(verb==="go"?GO:RD):(verb==="go"?GR:RR);
+ let s;do{s=pk(SUBS)}while((s.c==="A"&&kind==="d")||(verb==="ride"&&kind==="r"&&KID(s)));const g=s.g;const F=kind==="d"?(verb==="go"?GO:RD):(verb==="go"?GR:RR);
  const O=kind==="d"?(verb==="go"?GR:RR):(verb==="go"?GO:RD);
  let txt="";
  if(verb==="go"&&kind==="d"){
@@ -67,7 +68,7 @@ function TP(pk){
  const s=pk(SUBS),g=s.g;const walk=pk([0,1])===0;
  if(walk){const pl=pk(walkPl(s));return {txt:`Вчера ${low(s.n)} … ${pl} пешком.`,right:GO[g],o1:RD[g],o2:GO[WG(g)],s}}
  const tr=pk(TRN(s));
- const dest=tr==="на поезде"?pk(CITY(s)):tr==="на метро"?pk(["в музей","в магазин"]):pk(["в аэропорт","на вокзал","в музей"]);
+ const dest=tr==="на поезде"?pk(CITY(s)):tr==="на метро"||KID(s)?pk(["в музей","в магазин"]):pk(["в аэропорт","на вокзал","в музей"]);
  return {txt:`Вчера ${low(s.n)} … ${dest} ${tr}.`,right:RD[g],o1:GO[g],o2:RD[WG(g)],s};
 }
 // «был = ходил / ездил»
@@ -75,14 +76,14 @@ const EQP=[["в парке","в парк"],["в магазине","в магаз
 const EQC={S:[["в Ташкенте","в Ташкент"],["в аэропорту","в аэропорт"],["на вокзале","на вокзал"]],T:[["в Самарканде","в Самарканд"],["в аэропорту","в аэропорт"],["на вокзале","на вокзал"]]};
 EQC.A=[...EQC.S,EQC.T[0]];
 function EQ(pk){
- const s=pk(SUBS),g=s.g;const far=pk([0,1])===0;
+ const s=pk(SUBS),g=s.g;const far=!KID(s)&&pk([0,1])===0;
  if(!far){const pls=EQP.slice();if(UNIV.includes(s.n))pls.push(["в университете","в университет"]);if(s.n==="Алишер")pls.push(["в школе","в школу"]);
   const p=pk(pls);return {txt:`${s.n} ${BY[g]} ${p[0]}. = ${s.n} … ${p[1]}.`,right:GR[g],o1:GO[g],o2:GR[WG(g)]}}
  const p=pk(EQC[s.c]);return {txt:`${s.n} ${BY[g]} ${p[0]}. = ${s.n} … ${p[1]}.`,right:RR[g],o1:RD[g],o2:RR[WG(g)]};
 }
 // порядок слов: плитки и допустимые порядки
 function OR(pk){
- const s=pk(SUBS),g=s.g;const t=pk([0,1,2,3]);let lead,v,rest;
+ const s=pk(SUBS),g=s.g;const t=pk(KID(s)?[0,1,3]:[0,1,2,3]);let lead,v,rest;
  if(t===0){lead="Вчера";v=GO[g];rest=pk(walkPl(s))}
  else if(t===1){lead="Каждый день";v=GR[g];rest=pk(walkPl(s))}
  else if(t===2){lead="Раньше";v=RR[g];rest=pk(CITY(s))}
@@ -100,7 +101,7 @@ function bank(sh,pk){
  const mk=(o,r)=>{const s=sh(o);return {o:s,a:s.indexOf(r)}};
  // --- форма по роду и числу: глагол в скобках
  B.fm=()=>{const s=pk(SUBS),g=s.g;const ride=pk([0,1])===1;const F=ride?RD:GO;
-  const place=ride?pk(["домой на автобусе","в аэропорт на автобусе","на вокзал на автобусе"]):pk(walkPl(s));
+  const place=ride?pk(KID(s)?["домой на автобусе"]:["домой на автобусе","в аэропорт на автобусе","на вокзал на автобусе"]):pk(walkPl(s));
   const m=mk([F.m,F.f,F.p],F[g]);
   return {t:"choice",q:[INFM,`Вчера ${low(s.n)} … ${place}. (${ride?"ехать":"идти"})`],o:m.o,a:m.a,
    why:Y(`${s.n}: ${g==="m"?"он":g==="f"?"она":"они"} → ${F[g]}.`,`${s.n}: ${g==="m"?"он (erkak)":g==="f"?"она (ayol)":"они (koʻplik)"} → ${F[g]}.`,`${s.n}: ${g==="m"?"он (a man)":g==="f"?"она (a woman)":"они (several people)"} → ${F[g]}.`)}};

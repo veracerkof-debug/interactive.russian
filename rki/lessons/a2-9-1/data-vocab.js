@@ -21,7 +21,7 @@ LESSON.vocab.words=[
  ["в про'шлом году'","oʻtgan yili (В про'шлом году' Ахма'д е'здил в Ташке'нт. — Oʻtgan yili Ahmad Toshkentga borib kelgan)","last year (В про'шлом году' Ахма'д е'здил в Ташке'нт. — Last year Ahmad went to Tashkent)",0,0],
  ["шёл дождь, шёл снег","yomgʻir yogʻdi, qor yogʻdi (Вчера' шёл дождь. — Kecha yomgʻir yogʻdi)","it was raining, it was snowing (Вчера' шёл дождь. — It rained yesterday)",0,0],
  ["случа'йно","tasodifan (Алише'р случа'йно встре'тил Ахма'да. — Alisher tasodifan Ahmadni uchratdi)","by chance (Алише'р случа'йно встре'тил Ахма'да. — Alisher met Ahmad by chance)",0,0],
- ["ходи'ть: ходи'л, ходила', ходи'ли","borib kelmoq, piyoda yurmoq: borib keldi (Я ходи'л в парк. — Men parkka borib keldim)","to go on foot and come back: went (Я ходи'л в парк. — I went to the park and came back)",0,1],
+ ["ходи'ть: ходи'л, ходи'ла, ходи'ли","borib kelmoq, piyoda yurmoq: borib keldi (Я ходи'л в парк. — Men parkka borib keldim)","to go on foot and come back: went (Я ходи'л в парк. — I went to the park and came back)",0,1],
  ["е'здить: е'здил, е'здила, е'здили","transportda borib kelmoq: borib keldi (Он е'здил в Ташке'нт. — U Toshkentga borib keldi)","to go by transport and come back: went (Он е'здил в Ташке'нт. — He went to Tashkent and came back)",0,1],
  ["вчера'","kecha (Вчера' я шёл домо'й. — Kecha men uyga ketayotgan edim)","yesterday (Вчера' я шёл домо'й. — Yesterday I was walking home)",0,1],
  ["ка'ждый день","har kuni (Я ходи'л в шко'лу ка'ждый день. — Men har kuni maktabga borardim)","every day (Я ходи'л в шко'лу ка'ждый день. — I went to school every day)",0,1],

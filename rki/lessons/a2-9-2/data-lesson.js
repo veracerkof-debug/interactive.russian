@@ -14,7 +14,7 @@ LESSON.dlg=[
    ["Ноди'ра: ","На по'езде?","Poyezddami?","By train?"],
    ["Ахма'д: ","Да, на по'езде. А ты?","Ha, poyezdda. Sen-chi?","Yes, by train. And you?"],
    ["Ноди'ра: ","В суббо'ту я пойду' в музе'й. Ты пойдёшь со мной?","Shanba kuni muzeyga boraman. Men bilan borasanmi?","On Saturday I will go to the museum. Will you go with me?"],
-   ["Ахма'д: ","Да, пойдём! В суббо'ту я бу'ду до'ма.","Ha, boramiz! Shanba kuni uyda boʻlaman.","Yes, let us go! On Saturday I will be at home."],
+   ["Ахма'д: ","Да, пойдём! Э'то интере'сно.","Ha, boramiz! Bu qiziq.","Yes, let us go! It is interesting."],
    ["Ноди'ра: ","Хорошо'! Пока'!","Yaxshi! Xayr!","Good! Bye!"]
   ]
  },
@@ -77,7 +77,7 @@ LESSON.text={
   "Сейча'с Ахма'д уже' до'ма. Он лю'бит путеше'ствовать.",
   "За'втра суббо'та. Я пойду' в музе'й, и Ахма'д пойдёт со мной.",
   "Мы пойдём у'тром, а ве'чером пое'дем к ба'бушке и де'душке.",
-  "Алише'р пойдёт на стади'он. Он лю'бит футбо'л."
+  "Алише'р пойдёт на стадио'н. Он лю'бит футбо'л."
  ],
  "u": [
   "Mening ismim Nodira. Bugun juma.",

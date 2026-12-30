@@ -13,7 +13,7 @@ LESSON.dlg=[
    ["Ахма'д: ","Я е'здил в Ташке'нт.","Men Toshkentga borib keldim.","I went to Tashkent."],
    ["Ноди'ра: ","Как ты е'хал?","Qanday bording?","How did you travel?"],
    ["Ахма'д: ","На по'езде. Я е'хал три часа'.","Poyezdda. Men uch soat yoʻlda boʻldim.","By train. I travelled for three hours."],
-   ["Ноди'ра: ","А я вчера' ходила' в университе'т. У'тром я шла пешко'м, а ве'чером е'хала домо'й на авто'бусе.","Men esa kecha universitetga borib keldim. Ertalab piyoda bordim, kechqurun esa avtobusda uyga keldim.","And yesterday I went to the university. In the morning I walked, and in the evening I went home by bus."],
+   ["Ноди'ра: ","А я вчера' ходи'ла в университе'т. У'тром я шла пешко'м, а ве'чером е'хала домо'й на авто'бусе.","Men esa kecha universitetga borib keldim. Ertalab piyoda ketayotgan edim, kechqurun esa avtobusda uyga keldim.","And yesterday I went to the university. In the morning I walked, and in the evening I went home by bus."],
    ["Ахма'д: ","Ты ча'сто хо'дишь в университе'т пешко'м?","Sen universitetga tez-tez piyoda borasanmi?","Do you often walk to the university?"],
    ["Ноди'ра: ","Нет, иногда'.","Yoʻq, baʼzan.","No, sometimes."]
   ]
@@ -36,7 +36,7 @@ LESSON.dlg=[
    ["Алише'р: ","Я шёл домо'й и по доро'ге случа'йно встре'тил Ахма'да.","Men uyga ketayotgan edim, yoʻlda tasodifan Ahmadni uchratdim.","I was walking home and on the way I met Ahmad by chance."],
    ["Ноди'ра: ","Ахма'да? Он верну'лся из Ташке'нта?","Ahmadnimi? U Toshkentdan qaytdimi?","Ahmad? Has he come back from Tashkent?"],
    ["Алише'р: ","Да. Он е'хал с вокза'ла на авто'бусе, а я шёл пешко'м.","Ha. U vokzaldan avtobusda ketayotgan edi, men esa piyoda ketayotgan edim.","Yes. He was going from the station by bus, and I was walking."],
-   ["Ноди'ра: ","Поня'тно! Тепе'рь ты дома'.","Tushunarli! Endi sen uydasan.","I see! Now you are at home."]
+   ["Ноди'ра: ","Поня'тно! Тепе'рь ты до'ма.","Tushunarli! Endi sen uydasan.","I see! Now you are at home."]
   ]
  }
 ];
@@ -51,16 +51,16 @@ LESSON.sit=[
   ]
  },
  {
-  "t": "Ходи'л, ходила', ходи'ли; е'здил — туда' и обра'тно",
+  "t": "Ходи'л, ходи'ла, ходи'ли; е'здил — туда' и обра'тно",
   "l": [
-   ["Я ходи'л в шко'лу ка'ждый день. А'нна ходила' в парк иногда'. Мы ча'сто ходи'ли в кино'.","Men har kuni maktabga borardim. Anna baʼzan parkka borardi. Biz tez-tez kinoga borardik.","I went to school every day. Anna sometimes went to the park. We often went to the cinema."],
+   ["Я ходи'л в шко'лу ка'ждый день. А'нна ходи'ла в парк иногда'. Мы ча'сто ходи'ли в кино'.","Men har kuni maktabga borardim. Anna baʼzan parkka borardi. Biz tez-tez kinoga borardik.","I went to school every day. Anna sometimes went to the park. We often went to the cinema."],
    ["Ахма'д е'здил в Ташке'нт. Кейт е'здила в Самарка'нд. Тури'сты не'сколько раз е'здили в аэропо'рт.","Ahmad Toshkentga borib keldi. Keyt Samarqandga borib keldi. Turistlar bir necha marta aeroportga borib kelishdi.","Ahmad went to Tashkent and came back. Kate went to Samarkand and came back. The tourists went to the airport several times."]
   ]
  },
  {
   "t": "Был = ходи'л, е'здил",
   "l": [
-   ["Я был в Ташке'нте = я е'здил в Ташке'нт. Ноди'ра была' в па'рке = Ноди'ра ходила' в парк.","Men Toshkentda boʻlganman = men Toshkentga borib kelganman. Nodira parkda boʻlgan = Nodira parkka borib kelgan.","I was in Tashkent = I went to Tashkent. Nodira was in the park = Nodira went to the park."],
+   ["Я был в Ташке'нте = я е'здил в Ташке'нт. Ноди'ра была' в па'рке = Ноди'ра ходи'ла в парк.","Men Toshkentda boʻlganman = men Toshkentga borib kelganman. Nodira parkda boʻlgan = Nodira parkka borib kelgan.","I was in Tashkent = I went to Tashkent. Nodira was in the park = Nodira went to the park."],
    ["Ре'за был в аэропорту' = Ре'за е'здил в аэропо'рт. Мы бы'ли в музе'е = мы ходи'ли в музе'й.","Reza aeroportda boʻlgan = Reza aeroportga borib kelgan. Biz muzeyda boʻlganmiz = biz muzeyga borib kelganmiz.","Reza was at the airport = Reza went to the airport. We were in the museum = we went to the museum."]
   ]
  }
@@ -68,13 +68,13 @@ LESSON.sit=[
 LESSON.text={
  "t": "Чита'ем: «Вчера'»",
  "s": [
-  "Меня' зову'т Ноди'ра. Вчера' я ходила' в университе'т.",
+  "Меня' зову'т Ноди'ра. Вчера' я ходи'ла в университе'т.",
   "У'тром я шла пешко'м.",
   "Ве'чером шёл дождь, и я е'хала домо'й на авто'бусе.",
   "В э'то вре'мя Ахма'д е'хал домо'й на по'езде.",
   "Он е'здил в Ташке'нт.",
   "Ахма'д позвони'л: «Я верну'лся!»",
-  "Тепе'рь он дома'."
+  "Тепе'рь он до'ма."
  ],
  "u": [
   "Mening ismim Nodira. Kecha men universitetga borib keldim.",
@@ -107,8 +107,8 @@ LESSON.models=[
   "en": "Е'хать: он е'хал, она' е'хала, они' е'хали. Ahmad was going by train. Kate was going by metro. The tourists were going by bus."
  },
  {
-  "ru": "Ходи'ть, е'здить: он ходи'л, она' ходила', они' ходи'ли; он е'здил, она' е'здила, они' е'здили. Я ходи'л в шко'лу ка'ждый день. Ахма'д е'здил в Ташке'нт. Я был в Ташке'нте = я е'здил в Ташке'нт.",
-  "uz": "Ходи'ть, е'здить: он ходи'л, она' ходила', они' ходи'ли; он е'здил, она' е'здила, они' е'здили. Men har kuni maktabga borardim. Ahmad Toshkentga borib keldi. Men Toshkentda boʻlganman = men Toshkentga borib kelganman.",
-  "en": "Ходи'ть, е'здить: он ходи'л, она' ходила', они' ходи'ли; он е'здил, она' е'здила, они' е'здили. I went to school every day. Ahmad went to Tashkent and came back. I was in Tashkent = I went to Tashkent."
+  "ru": "Ходи'ть, е'здить: он ходи'л, она' ходи'ла, они' ходи'ли; он е'здил, она' е'здила, они' е'здили. Я ходи'л в шко'лу ка'ждый день. Ахма'д е'здил в Ташке'нт. Я был в Ташке'нте = я е'здил в Ташке'нт.",
+  "uz": "Ходи'ть, е'здить: он ходи'л, она' ходи'ла, они' ходи'ли; он е'здил, она' е'здила, они' е'здили. Men har kuni maktabga borardim. Ahmad Toshkentga borib keldi. Men Toshkentda boʻlganman = men Toshkentga borib kelganman.",
+  "en": "Ходи'ть, е'здить: он ходи'л, она' ходи'ла, они' ходи'ли; он е'здил, она' е'здила, они' е'здили. I went to school every day. Ahmad went to Tashkent and came back. I was in Tashkent = I went to Tashkent."
  }
 ];

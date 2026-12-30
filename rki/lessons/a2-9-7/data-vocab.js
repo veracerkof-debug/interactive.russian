@@ -1,7 +1,7 @@
 LESSON.vocab=LESSON.vocab||{};
 // Словарь урока A2-9.7 «Мой маршрут» (итог модуля A2-9 «Идти и ехать», ступень Л2): [русское слово (' — ударение), uz (латиница 1995), en, 0, ситуация]
 // Ситуации: 0 — «Слова урока: мой маршрут» (новые), 1 — «Повторите» (слова A1–A2-8), 2 — «Итог модуля» (готовые модели из уроков 9.1–9.6, только для итоговой таблицы и комплексного упражнения).
-// Новые (9): маршрут, путешествие / о путешествии (готовая форма -ии), затем, остановиться (остановился, остановилась), вещи, собрать (собрал, собрала), на следующий день, обратно, снова.
+// Новые (10): маршрут, путешествие / о путешествии (готовая форма -ии), затем, остановиться (остановился, остановилась), вещи, собрать (собрал, собрала), на следующий день, снова, ждать (ждал, ждала), мост / мосты. «Обратно» — повторение из 9.1 («туда и обратно»).
 // Повторите (A1–A2-8): на поезде / на автобусе / на метро, пешком, домой / дома, вокзал, билет / сумка / паспорт / чемодан, гостиница, сначала / потом / наконец, вчера / завтра / в субботу, Ташкент / Самарканд, часто / каждый день.
 // Итог модуля (модели из 9.1–9.6, без объяснения правил): шёл / ехал / ходил / ездил; пойду / поеду / пошёл / поехал; летит / плывёт / бежит; несёт / везёт / ведёт; куда? откуда? где?; пришёл / ушёл / вошёл / вышел / приехал / уехал.
 // Вложенных скобок нет (движок обрезает перевод по первой «)»). Знак ударения в русских примерах — апостроф после гласной, при показе — U+0301. Единая формула модуля (дословно в теории): «Иду́, е́ду — сейчас, в одну сторону. Хожу́, е́зжу — всегда, туда́ и обра́тно. Пошёл, пое́хал — отпра́вился.»
@@ -15,8 +15,9 @@ LESSON.vocab.words=[
  ["ве'щи","buyumlar, narsalar (Мои' ве'щи — в су'мке. — Mening buyumlarim sumkada)","things, belongings (Мои' ве'щи — в су'мке. — My things are in the bag)",0,0],
  ["собра'ть: собра'л, собрала'","yigʻmoq, joylamoq (Я собрала' ве'щи. — Men buyumlarni joyladim)","to pack, to gather (Я собрала' ве'щи. — I packed my things)",0,0],
  ["на сле'дующий день","keyingi kuni (На сле'дующий день А'нна е'хала домо'й. — Keyingi kuni Anna uyga ketdi)","the next day (На сле'дующий день А'нна е'хала домо'й. — The next day Anna went home)",0,0],
- ["обра'тно","orqaga, qaytib (Обра'тно мы е'хали на по'езде. — Qaytishda biz poyezdda keldik)","back (Обра'тно мы е'хали на по'езде. — We came back by train)",0,0],
  ["сно'ва","yana, qaytadan (Че'рез неде'лю Ре'за сно'ва пое'дет в Самарка'нд. — Bir haftadan keyin Reza yana Samarqandga boradi)","again (Че'рез неде'лю Ре'за сно'ва пое'дет в Самарка'нд. — In a week Reza will go to Samarkand again)",0,0],
+ ["ждать: ждал, ждала'","kutmoq (Ты ждала' меня' до'ма. — Sen meni uyda kutding)","to wait (Ты ждала' меня' до'ма. — You waited for me at home)",0,0],
+ ["мост / мосты'","koʻprik / koʻpriklar (Ре'за фотографи'рует мосты'. — Reza koʻpriklarni suratga oladi)","a bridge / bridges (Ре'за фотографи'рует мосты'. — Reza photographs bridges)",0,0],
  ["на по'езде, на авто'бусе, на метро'","poyezdda, avtobusda, metroda (На чём вы е'дете? — На по'езде. — Nimada ketyapsiz? — Poyezdda)","by train, by bus, by metro (На чём вы е'дете? — На по'езде. — How are you travelling? — By train)",0,1],
  ["пешко'м, домо'й","piyoda, uyga (Я иду' домо'й пешко'м. — Men uyga piyoda ketyapman)","on foot, home (Я иду' домо'й пешко'м. — I am walking home)",0,1],
  ["вокза'л, биле'т, су'мка, па'спорт","vokzal, chipta, sumka, pasport (Биле'т и па'спорт — в су'мке. — Chipta va pasport sumkada)","a station, a ticket, a bag, a passport (Биле'т и па'спорт — в су'мке. — The ticket and the passport are in the bag)",0,1],
@@ -24,6 +25,7 @@ LESSON.vocab.words=[
  ["снача'ла, пото'м, наконе'ц","avval, keyin, nihoyat (Снача'ла я иду' на вокза'л, пото'м е'ду в Ташке'нт. — Avval vokzalga boraman, keyin Toshkentga ketaman)","first, then, at last (Снача'ла я иду' на вокза'л, пото'м е'ду в Ташке'нт. — First I walk to the station, then I go to Tashkent)",0,1],
  ["вчера', за'втра, в суббо'ту","kecha, ertaga, shanba kuni (В суббо'ту мы е'дем в Ташке'нт. — Shanba kuni biz Toshkentga ketamiz)","yesterday, tomorrow, on Saturday (В суббо'ту мы е'дем в Ташке'нт. — On Saturday we are going to Tashkent)",0,1],
  ["ча'сто, ка'ждый день","tez-tez, har kuni (Ка'ждый день А'нна хо'дит в шко'лу. — Anna har kuni maktabga boradi)","often, every day (Ка'ждый день А'нна хо'дит в шко'лу. — Anna goes to school every day)",0,1],
+ ["обра'тно","orqaga, qaytib (Обра'тно мы е'хали на по'езде. — Qaytishda biz poyezdda keldik)","back (Обра'тно мы е'хали на по'езде. — We came back by train)",0,1],
  ["Ташке'нт, Самарка'нд","Toshkent, Samarqand (Ноди'ра живёт в Самарка'нде. — Nodira Samarqandda yashaydi)","Tashkent, Samarkand (Ноди'ра живёт в Самарка'нде. — Nodira lives in Samarkand)",0,1],
  ["иду', е'ду; хожу', е'зжу","ketyapman (piyoda, transportda); boraman (doim) (Я иду' в шко'лу. Я хожу' в шко'лу. — Men maktabga ketyapman. Men maktabga boraman)","I am going (on foot, by transport); I go regularly (Я иду' в шко'лу. Я хожу' в шко'лу. — I am going to school. I go to school)",0,2],
  ["шёл, шла; е'хал, е'хала; ходи'л, е'здил","ketayotgan edi; borib keldi (Он шёл в шко'лу. Он ходи'л в шко'лу. — U maktabga ketayotgan edi. U maktabga borib turdi)","was going; went and came back (Он шёл в шко'лу. Он ходи'л в шко'лу. — He was walking to school. He used to go to school)",0,2],
@@ -32,6 +34,7 @@ LESSON.vocab.words=[
  ["несу', везу', веду'; нёс, вёз, вёл","koʻtarib ketyapman, olib ketyapman (transportda), yetaklab ketyapman (Я несу' су'мку. Води'тель везёт дете'й. Ма'ма ведёт сы'на. — Men sumkani koʻtarib ketyapman. Haydovchi bolalarni olib ketyapti. Ona oʻgʻlini yetaklab ketyapti)","I carry, I take by transport, I lead (Я несу' су'мку. Води'тель везёт дете'й. Ма'ма ведёт сы'на. — I carry a bag. The driver takes the children. Mum leads her son)",0,2],
  ["куда'? отку'да? где?","qayerga? qayerdan? qayerda? (в шко'лу — из шко'лы — в шко'ле; на рабо'ту — с рабо'ты — на рабо'те)","where to? where from? where? (в шко'лу — из шко'лы — в шко'ле; на рабо'ту — с рабо'ты — на рабо'те)",0,2],
  ["пришёл, ушёл, вошёл, вы'шел; прие'хал, уе'хал","keldi, ketdi, kirdi, chiqdi; yetib keldi, ketib qoldi (Он пришёл домо'й. Она' уе'хала. — U uyga keldi. U ketib qoldi)","came, left, went in, went out; arrived, left by transport (Он пришёл домо'й. Она' уе'хала. — He came home. She left)",0,2]
+ ,["парохо'д, ло'дка, рюкза'к, коро'бка, пло'щадь","paroxod, qayiq, ryukzak, quti, maydon (Ло'дка плывёт на бе'рег. — Qayiq qirgʻoqqa suzyapti)","a steamboat, a boat, a backpack, a box, a square (Ло'дка плывёт на бе'рег. — The boat is sailing to the shore)",0,2]
 ].map(w=>[w[0],AV(w[1]),AV(w[2]),w[3],w[4]]);
 // основные слова (показываются первыми)
-LESSON.vocab.core=["маршру'т","путеше'ствие / о путеше'ствии","зате'м","останови'ться: останови'лся, останови'лась","ве'щи","собра'ть: собра'л, собрала'","на сле'дующий день","обра'тно","сно'ва"];
+LESSON.vocab.core=["маршру'т","путеше'ствие / о путеше'ствии","зате'м","останови'ться: останови'лся, останови'лась","ве'щи","собра'ть: собра'л, собрала'","на сле'дующий день","сно'ва","ждать: ждал, ждала'","мост / мосты'"];

@@ -20,7 +20,8 @@ window.RKI_COURSE={
   "A2-5":{ru:"Просьбы и советы",uz:"Iltimos va maslahatlar",en:"Requests and advice"},
   "A2-6":{ru:"Кому?",uz:"Kimga?",en:"To whom?"},
   "A2-7":{ru:"С кем? Чем?",uz:"Kim bilan? Nima bilan?",en:"With whom? With what?"},
-  "A2-8":{ru:"Где и как?",uz:"Qayerda va qanday?",en:"Where and how?"}
+  "A2-8":{ru:"Где и как?",uz:"Qayerda va qanday?",en:"Where and how?"},
+  "A2-9":{ru:"Идти и ехать",uz:"Borish va yurish",en:"Going and riding"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -226,7 +227,21 @@ window.RKI_COURSE={
   {id:"a2-8-3",n:"A2-8.3",module:"A2-8",title:{ru:"Что где стоит, лежит, висит?",uz:"Nima qayerda turadi, yotadi, osilib turadi?",en:"What stands, lies, hangs where?"},
    sub:{ru:"стоит, лежит, висит; ставить, класть",uz:"стоит, лежит, висит; ставить, класть",en:"стоит, лежит, висит; ставить, класть"}},
   {id:"a2-8-4",n:"A2-8.4",module:"A2-8",title:{ru:"В новых домах, о хороших друзьях",uz:"Yangi uylarda, yaxshi doʻstlar haqida",en:"In new houses, about good friends"},
-   sub:{ru:"в домах, о друзьях, в новом доме",uz:"в домах, о друзьях, в новом доме",en:"в домах, о друзьях, в новом доме"}}
+   sub:{ru:"в домах, о друзьях, в новом доме",uz:"в домах, о друзьях, в новом доме",en:"в домах, о друзьях, в новом доме"}},
+  {id:"a2-9-1",n:"A2-9.1",module:"A2-9",title:{ru:"Шёл — ходил, ехал — ездил",uz:"Yurdi — borardi, bordi — qatnadi",en:"Was going — used to go"},
+   sub:{ru:"шёл, ходил, ехал, ездил",uz:"шёл, ходил, ехал, ездил",en:"шёл, ходил, ехал, ездил"}},
+  {id:"a2-9-2",n:"A2-9.2",module:"A2-9",title:{ru:"Пойду, поеду; пошёл, поехал",uz:"Boraman; bordi",en:"I will go; he went"},
+   sub:{ru:"пойду, поеду, пошёл, поехал",uz:"пойду, поеду, пошёл, поехал",en:"пойду, поеду, пошёл, поехал"}},
+  {id:"a2-9-3",n:"A2-9.3",module:"A2-9",title:{ru:"Лететь, плыть, бежать",uz:"Uchmoq, suzmoq, yugurmoq",en:"To fly, to sail, to run"},
+   sub:{ru:"лечу, плыву, бегу",uz:"лечу, плыву, бегу",en:"лечу, плыву, бегу"}},
+  {id:"a2-9-4",n:"A2-9.4",module:"A2-9",title:{ru:"Нести, везти, вести",uz:"Olib bormoq, olib kelmoq",en:"To carry, to transport, to lead"},
+   sub:{ru:"несу, везу, веду",uz:"несу, везу, веду",en:"несу, везу, веду"}},
+  {id:"a2-9-5",n:"A2-9.5",module:"A2-9",title:{ru:"Куда? Откуда? Где?",uz:"Qayerga? Qayerdan? Qayerda?",en:"Where to? From where? Where?"},
+   sub:{ru:"в, на, из, с, у, к, от",uz:"в, на, из, с, у, к, от",en:"в, на, из, с, у, к, от"}},
+  {id:"a2-9-6",n:"A2-9.6",module:"A2-9",title:{ru:"Пришёл — ушёл, вошёл — вышел",uz:"Keldi — ketdi, kirdi — chiqdi",en:"Came — left, went in — went out"},
+   sub:{ru:"при-, у-, в-, вы-",uz:"при-, у-, в-, вы-",en:"при-, у-, в-, вы-"}},
+  {id:"a2-9-7",n:"A2-9.7",module:"A2-9",title:{ru:"Мой маршрут",uz:"Mening marshrutim",en:"My route"},
+   sub:{ru:"маршрут и итоги модуля",uz:"маршрут и итоги модуля",en:"маршрут и итоги модуля"}}
 
  ]
 };

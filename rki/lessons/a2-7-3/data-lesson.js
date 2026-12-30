@@ -11,8 +11,8 @@ LESSON.dlg=[
   "l": [
    ["Алише'р: ","Нодира, кем ты будешь?","Nodira, sen kim boʻlasan?","Nodira, what will you be?"],
    ["Ноди'ра: ","Я буду учительницей. Сейчас я студентка.","Men oʻqituvchi boʻlaman. Hozir men talabaman.","I will be a teacher. Now I am a student."],
-   ["Алише'р: ","А мама кем работает?","Onam-chi, kim boʻlib ishlaydi?","And what does mother work as?"],
-   ["Ноди'ра: ","Мама работает учительницей. И папа работает учителем.","Onam oʻqituvchi boʻlib ishlaydi. Dadam ham oʻqituvchi boʻlib ishlaydi.","Mother works as a teacher. And father works as a teacher too."],
+   ["Алише'р: ","А кем раньше был дедушка Абдулла?","Bobo Abdulla ilgari kim edi?","And what was Grandfather Abdulla before?"],
+   ["Ноди'ра: ","Раньше он был садоводом.","Ilgari u bogʻbon edi.","Before, he was a gardener."],
    ["Алише'р: ","А кем буду я?","Men-chi, men kim boʻlaman?","And what will I be?"],
    ["Ноди'ра: ","Кем ты хочешь быть?","Sen kim boʻlmoqchisan?","What do you want to be?"],
    ["Алише'р: ","Я пока не знаю.","Men hozircha bilmayman.","I do not know yet."]

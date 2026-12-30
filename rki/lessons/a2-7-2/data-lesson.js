@@ -30,8 +30,8 @@ LESSON.dlg=[
   "t": "Диалог 3. Завтра в Ташкент",
   "l": [
    ["Нодира: ","Ахмад, ты едешь завтра в Ташкент?","Ahmad, sen ertaga Toshkentga ketyapsanmi?","Ahmad, are you going to Tashkent tomorrow?"],
-   ["Ахмад: ","Да. Я люблю ездить поездом. А ты?","Ha. Men poyezdda sayohat qilishni yaxshi koʻraman. Sen-chi?","Yes. I like to go by train. And you?"],
-   ["Нодира: ","Я еду автобусом. Мне удобно.","Men avtobusda ketaman. Menga qulay.","I go by bus. It is convenient for me."],
+   ["Ахмад: ","Да. Я люблю ездить поездом. А ты?","Ha. Men poyezd bilan sayohat qilishni yaxshi koʻraman. Sen-chi?","Yes. I like to go by train. And you?"],
+   ["Нодира: ","Я еду автобусом. Мне удобно.","Men avtobus bilan ketaman. Menga qulay.","I go by bus. It is convenient for me."],
    ["Ахмад: ","В Ташкенте я фотографирую город телефоном.","Toshkentda shaharni telefon bilan suratga olaman.","In Tashkent I photograph the city with my phone."],
    ["Нодира: ","А я рисую карандашом.","Men esa qalam bilan chizaman.","And I draw with a pencil."]
   ]
@@ -57,7 +57,7 @@ LESSON.sit=[
  {
   "t": "Чем еду? Чем фотографирую?",
   "l": [
-   ["Мы едем в город автобусом. Ахмад любит ездить поездом. Кейт хочет лететь в Лондон самолётом.","Biz avtobusda shaharga ketyapmiz. Ahmad poyezdda sayohat qilishni yaxshi koʻradi. Keyt Londonga samolyotda uchmoqchi.","We go to the city by bus. Ahmad likes to go by train. Kate wants to fly to London by plane."],
+   ["Мы едем в город автобусом. Ахмад любит ездить поездом. Кейт хочет лететь в Лондон самолётом.","Biz avtobus bilan shaharga ketyapmiz. Ahmad poyezd bilan sayohat qilishni yaxshi koʻradi. Keyt Londonga samolyot bilan uchmoqchi.","We go to the city by bus. Ahmad likes to go by train. Kate wants to fly to London by plane."],
    ["Алишер фотографирует телефоном. Ахмад фотографирует город телефоном.","Alisher telefon bilan suratga oladi. Ahmad shaharni telefon bilan suratga oladi.","Alisher takes photos with his phone. Ahmad photographs the city with his phone."]
   ]
  }
@@ -77,7 +77,7 @@ LESSON.text={
   "Bizda bayram. Onam tortni pichoq bilan kesadi.",
   "Alisher buvisiga otkritkani ruchka bilan yozadi.",
   "Biz tortni vilka bilan yeymiz.",
-  "Keyin biz buvimnikiga avtobusda ketamiz.",
+  "Keyin biz buvimnikiga avtobus bilan ketamiz.",
   "Men telefon bilan suratga olaman."
  ],
  "e": [
@@ -102,7 +102,7 @@ LESSON.models=[
  },
  {
   "ru": "Поезд — поездом: Ахмад едет в Самарканд поездом. Чай с сахаром: с чем? — с + творительный.",
-  "uz": "Poyezd — poyezdda: Ahmad poyezdda Samarqandga ketyapti. Shakarli choy: с чем? — «с» + shu shakl: с сахаром.",
+  "uz": "Poyezd — poyezd bilan: Ahmad poyezd bilan Samarqandga ketyapti. Shakarli choy: с чем? — «с» + shu shakl: с сахаром.",
   "en": "A train — by train: Ahmad goes to Samarkand by train. Tea with sugar: с чем? — «с» + the same form: с сахаром."
  }
 ];

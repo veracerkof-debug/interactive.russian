@@ -16,7 +16,7 @@ LESSON.vocab.words=[
  ["медсестра' / медсестро'й","hamshira / hamshira boʻlib (Она' рабо'тает медсестро'й. — U hamshira boʻlib ishlaydi)","a nurse / as a nurse (Она' рабо'тает медсестро'й. — She works as a nurse)",0,0],
  ["гид / ги'дом","gid / gid boʻlib (Он рабо'тает ги'дом. — U gid boʻlib ishlaydi)","a guide / as a guide (Он рабо'тает ги'дом. — He works as a guide)",0,0],
  ["садово'д / садово'дом","bogʻbon / bogʻbon boʻlib (Де'душка Абдулла' ра'ньше был садово'дом. — Bobo Abdulla ilgari bogʻbon edi)","a gardener / as a gardener (Де'душка Абдулла' ра'ньше был садово'дом. — Grandfather Abdulla was a gardener before)",0,0],
- ["стать: стал, стала', стану'","boʻlmoq (kasb boʻlish): boʻldi, boʻladi (Я хочу' стать врачо'м. — Men shifokor boʻlmoqchiman)","to become: became, will become (Я хочу' стать врачо'м. — I want to become a doctor)",0,0],
+ ["стать: стал, стала', ста'ну","boʻlmoq (kasb boʻlish): boʻldi, boʻlaman (Я хочу' стать врачо'м. — Men shifokor boʻlmoqchiman)","to become: became, I will become (Я хочу' стать врачо'м. — I want to become a doctor)",0,0],
  ["лечи'ть: лечу', лечи'т","davolamoq: davolayman, davolaydi (Врач лечи'т люде'й. — Shifokor odamlarni davolaydi)","to treat a patient: I treat, he treats (Врач лечи'т люде'й. — A doctor treats people)",0,0],
  ["води'ть: вожу', во'дит","haydamoq: haydayman, haydaydi (Води'тель во'дит авто'бус. — Haydovchi avtobus haydaydi)","to drive: I drive, he drives (Води'тель во'дит авто'бус. — The driver drives a bus)",0,0],
  ["шко'льник, шко'льница / шко'льником, шко'льницей","maktab oʻquvchisi / maktab oʻquvchisi boʻlib (Ра'ньше я был шко'льником. — Ilgari men maktab oʻquvchisi edim)","a schoolboy, a schoolgirl / as a schoolboy, as a schoolgirl (Ра'ньше я был шко'льником. — Before, I was a schoolboy)",0,0],
@@ -31,4 +31,4 @@ LESSON.vocab.words=[
  ["быть: был, была', бу'дет","boʻlmoq: edi, boʻladi (Ра'ньше он был води'телем. — Ilgari u haydovchi edi)","to be: was, will be (Ра'ньше он был води'телем. — Before, he was a driver)",0,1]
 ].map(w=>[w[0],AV(w[1]),AV(w[2]),w[3],w[4]]);
 // основные слова (показываются первыми)
-LESSON.vocab.core=["инжене'р / инжене'ром","води'тель / води'телем","по'вар / по'варом","медсестра' / медсестро'й","гид / ги'дом","стать: стал, стала', стану'","мечта'"];
+LESSON.vocab.core=["инжене'р / инжене'ром","води'тель / води'телем","по'вар / по'варом","медсестра' / медсестро'й","гид / ги'дом","стать: стал, стала', ста'ну","мечта'"];

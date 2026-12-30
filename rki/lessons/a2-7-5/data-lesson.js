@@ -30,7 +30,7 @@ LESSON.dlg=[
   "t": "Диалог 3. В Самарканде",
   "l": [
    ["Ноди'ра: ","Ахмад, с кем ты знакомишься сегодня?","Ahmad, bugun kim bilan tanishyapsan?","Ahmad, whom are you getting acquainted with today?"],
-   ["Ахма'д: ","С туристами. Я показываю им город. Самарканд — старый город. А ты?","Turistlar bilan. Men ularga shaharni koʻrsataman. Samarqand — qadimiy shahar. Sen-chi?","With tourists. I show them the city. Samarkand is an old city. And you?"],
+   ["Ахма'д: ","С туристами. Они на экскурсии в Самарканде. Самарканд — старый город. А ты?","Turistlar bilan. Ular Samarqandda ekskursiyada. Samarqand — qadimiy shahar. Sen-chi?","With tourists. They are on an excursion in Samarkand. Samarkand is an old city. And you?"],
    ["Ноди'ра: ","Я гуляю с друзьями. Я занимаюсь литературой.","Men doʻstlarim bilan sayr qilaman. Men adabiyotni oʻrganaman.","I walk with friends. I study literature."],
    ["Ахма'д: ","Я интересуюсь фотографией. Вечером я иду в кино с друзьями. Ты идёшь с нами?","Men fotografiyaga qiziqaman. Kechqurun doʻstlarim bilan kinoga boraman. Biz bilan borasanmi?","I am interested in photography. In the evening I go to the cinema with friends. Are you coming with us?"],
    ["Ноди'ра: ","Да, иду!","Ha, boraman!","Yes, I am coming!"]
@@ -71,7 +71,7 @@ LESSON.text={
   "Гид говорит: «Познакомьтесь, это Реза».",
   "Реза интересуется фотографией. Я тоже интересуюсь фотографией.",
   "Реза занимается русским языком. Я тоже занимаюсь русским языком.",
-  "Вечером я обедаю с Резой и с гидом.",
+  "Вечером я ужинаю с Резой и с гидом.",
   "Я знакомлюсь с людьми. Это очень интересно!"
  ],
  "u": [
@@ -81,7 +81,7 @@ LESSON.text={
   "Gid aytadi: «Tanishing, bu Reza».",
   "Reza fotografiyaga qiziqadi. Men ham fotografiyaga qiziqaman.",
   "Reza rus tilini oʻrganadi. Men ham rus tilini oʻrganyapman.",
-  "Kechqurun men Reza va gid bilan tushlik qilaman.",
+  "Kechqurun men Reza va gid bilan kechki ovqatlanaman.",
   "Men odamlar bilan tanishaman. Bu juda qiziq!"
  ],
  "e": [
@@ -91,7 +91,7 @@ LESSON.text={
   "The guide says: «Meet Reza».",
   "Reza is interested in photography. I am also interested in photography.",
   "Reza studies Russian. I also study Russian.",
-  "In the evening I have lunch with Reza and with the guide.",
+  "In the evening I have dinner with Reza and with the guide.",
   "I get acquainted with people. It is very interesting!"
  ]
 };

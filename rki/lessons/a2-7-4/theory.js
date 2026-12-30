@@ -24,12 +24,12 @@ const compUz=[`Oʻzbek tilida joy soʻzi soʻzdan keyin keladi: «stol tepasida�
 const compEn=[`English also puts the preposition before the noun («above the table», «behind the park»), but the noun does not change. In Russian the noun changes: «над столом», «за парком».`,`Do not say «над стол» or «за парк». After these prepositions the ending is -ом or -ой.`,`«Рядом с метро» means «next to the metro». The «с» here is a part of the preposition, not «with».`,`«Между банком и школой» is «between the bank and the school». Both words change: -ом, -ой.`];
 const compare=ru?"":NOTE(BT("Если сравнить с вашим языком","Ona tilingiz bilan solishtirsak","Compared with your language"),`<ul style="margin:6px 0 0 18px;padding:0">${(S.lang==="uz"?compUz:compEn).map(t=>`<li>${fmt(t)}</li>`).join("")}</ul>`);
 const FORMULA_RU="С кем? Чем? — с подругой, с братом, ручкой, с друзьями: -ой / -ом / -ем / -ами / -ями.";
-const FORMULA_TR_UZ="„С кем? Чем?“ = kim bilan? nima bilan? — с подру́гой = doʻsti (f.) bilan, с бра́том = aka bilan, ру́чкой = ruchka bilan, с друзья́ми = doʻstlar bilan: -ой / -ом / -ем / -ами / -ями.";
+const FORMULA_TR_UZ="„С кем? Чем?“ = kim bilan? nima bilan? — с подру́гой = dugonasi bilan, с бра́том = aka bilan, ру́чкой = ruchka bilan, с друзья́ми = doʻstlar bilan: -ой / -ом / -ем / -ами / -ями.";
 const FORMULA_TR_EN="„С кем? Чем?“ = with whom? with what? — с подру́гой = with a friend (f.), с бра́том = with a brother, ру́чкой = with a pen, с друзья́ми = with friends: -ой / -ом / -ем / -ами / -ями.";
 return `<h1>${esc(nat(L.title.uz,L.title.en,L.title.ru))}</h1>
 <div class="goal"><b>${BT("Цель урока","Darsning maqsadi","Aim of the lesson")}.</b> ${NT(goalRu,goalUz,goalEn)} ${NT(`Слова урока: вкладка «${tabN("voc")}».`,`Dars soʻzlari: «${tabN("voc")}» boʻlimi.`,`The words of the lesson: the «${tabN("voc")}» tab.`)}</div>
 ${HD("h2","part","Часть 1. Читаем","1-qism. Oʻqiymiz","Part 1. Reading")}${HD("h3","","Диалоги","Dialoglar","Dialogues")}${dlg}
-${NOTE(BT("Махалля","Mahalla","The mahalla"),NT("В узбекской махалле соседи хорошо знают друг друга. Гостя встречают словом «Marhamat!» и чаем.","Oʻzbek mahallasida qoʻshnilar bir-birini yaxshi biladi va nima qayerda ekanini doim aytib berishadi. Mehmonni «Marhamat!» soʻzi va choy bilan kutib olishadi.","In an Uzbek mahalla the neighbours know each other well and always tell you where things are. A guest is met with the word «Marhamat!» and with tea."))}
+${NOTE(BT("Махалля","Mahalla","The mahalla"),NT("Соседи хорошо знают, где что находится: где магазин, где школа, где парк.","Oʻzbek mahallasida qoʻshnilar nima qayerda ekanini yaxshi bilishadi: doʻkon qayerda, maktab qayerda, park qayerda.","In an Uzbek mahalla the neighbours know well where things are: where the shop is, where the school is, where the park is."))}
 ${HD("h3","","Слова урока","Dars soʻzlari","Words of the lesson")}
 ${grid}
 ${HD("h3","","Как читать","Qanday oʻqiladi","How to read")}
@@ -45,11 +45,11 @@ ${TBL([["Что?","Nima?","What?"],["Где?","Qayerda?","Where?"],["Оконч�
 ${P("Слово «метро» не меняется: рядом с метро. Другие слова после предлога в этом уроке не берём: учим эти готовые слова.","«Метро» soʻzi oʻzgarmaydi: рядом с метро. Bu darsda predlogdan keyin boshqa soʻzlarni olmaymiz: tayyor soʻzlarni oʻrganamiz.","The word «метро» does not change: рядом с метро. In this lesson we do not take other words after the preposition: we learn these ready words.")}
 ${HD("h3","","2. Над и под","2. Над и под","2. Над и под")}
 ${TBL([["Где?","Qayerda?","Where?"]],[["Лампа над столом."],["Картина над столом."],["Кошка под столом."],["Сумка под столом."],["Цветы под окном."]])}
-${P("Над — наверху: лампа над столом (stol tepasida). Под — внизу: кошка под столом (stol tagida).","Над — tepada: лампа над столом (stol tepasida). Под — pastda: кошка под столом (stol tagida).","Над — higher up: лампа над столом (above the table). Под — lower down: кошка под столом (under the table).")}
+${P("Над — наверху: лампа над столом. Под — внизу: кошка под столом.","Над — tepada: лампа над столом (stol tepasida). Под — pastda: кошка под столом (stol tagida).","Над — higher up: лампа над столом (above the table). Под — lower down: кошка под столом (under the table).")}
 ${HD("h3","","3. Перед и за","3. Перед и за","3. Перед и за")}
 ${P("Вы идёте по улице: сначала банк, потом парк. Банк перед парком. Парк за банком.","Siz koʻchadan ketyapsiz: avval bank, keyin park. Bank park oldida. Park bank orqasida.","You walk along the street: first the bank, then the park. The bank is in front of the park. The park is behind the bank.")}
 ${TBL([["Сначала","Avval","First"],["Потом","Keyin","Then"],["Где?","Qayerda?","Where?"]],[["банк","парк","Банк перед парком. Парк за банком."],["школа","парк","Школа перед парком. Парк за школой."],["дом","магазин","Дом перед магазином. Магазин за домом."]])}
-${P("Так же: «Машина перед домом», «Школа за парком». «Перед» и «за» не путайте: Банк за парком = Парк перед банком.","Xuddi shunday: «Машина перед домом», «Школа за парком». «Перед» va «за» ni aralashtirmang: Банк за парком = Парк перед банком.","The same way: «Машина перед домом», «Школа за парком». Do not mix «перед» and «за»: Банк за парком = Парк перед банком.")}
+${P("Так же: «Машина перед домом», «Школа за парком». «Перед» и «за» не путайте: Банк за парком = Парк перед банком. Смотрим с одной стороны: сначала парк, потом банк.","Xuddi shunday: «Машина перед домом», «Школа за парком». «Перед» va «за» ni aralashtirmang: Банк за парком = Парк перед банком. Bir tomondan qaraymiz: avval park, keyin bank.","The same way: «Машина перед домом», «Школа за парком». Do not mix «перед» and «за»: Банк за парком = Парк перед банком. We look from one side: first the park, then the bank.")}
 ${HD("h3","","4. Между и рядом с","4. Между и рядом с","4. Между и рядом с")}
 ${P("Слева направо: банк, магазин, школа. Магазин в середине: между банком и школой. Слева — банк, справа — магазин: банк рядом с магазином.","Chapdan oʻngga: bank, doʻkon, maktab. Doʻkon oʻrtada: между банком и школой. Chapda — bank, oʻngda — doʻkon: банк рядом с магазином.","From left to right: bank, shop, school. The shop is in the middle: между банком и школой. On the left — a bank, on the right — a shop: банк рядом с магазином.")}
 ${TBL([["Где?","Qayerda?","Where?"]],[["Магазин между банком и школой."],["Школа между магазином и парком."],["Аптека рядом с банком."],["Метро рядом с банком."]])}
@@ -61,7 +61,7 @@ ${P("«В парке» и «за парком» — разные места: п�
 ${compare}
 ${HD("h3","","Пишем правильно","Toʻgʻri yozamiz","Writing correctly")}
 <ul>
-<li>${NT("Предлог пишется отдельно: «над столом», «за парком», «рядом с метро». Перед «где?» запятой нет.","Predlog alohida yoziladi: «над столом», «за парком», «рядом с метро». «Где?» dan oldin vergul qoʻyilmaydi.","The preposition is written separately: «над столом», «за парком», «рядом с метро». There is no comma before the «где?» word.")}</li>
+<li>${NT("Предлог пишется отдельно: «над столом», «за парком», «рядом с метро».","Predlog alohida yoziladi: «над столом», «за парком», «рядом с метро».","The preposition is written separately: «над столом», «за парком», «рядом с метро».")}</li>
 <li>${NT("Столом, домом, парком, окном, магазином, банком — «ом». Школой — «ой». Метро — без окончания.","Столом, домом, парком, окном, магазином, банком — «ом». Школой — «ой». Метро — oxirisiz.","Столом, домом, парком, окном, магазином, банком — «ом». Школой — «ой». Метро has no ending.")}</li>
 </ul>
 ${HD("h2","part","Часть 3. Образцы","3-qism. Namunalar","Part 3. Models")}

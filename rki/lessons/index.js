@@ -18,7 +18,8 @@ window.RKI_COURSE={
   "A2-3":{ru:"Кого? Что?",uz:"Kimni? Nimani?",en:"Whom? What?"},
   "A2-4":{ru:"Делаю и сделал",uz:"Qilaman va qildim",en:"I do and I did"},
   "A2-5":{ru:"Просьбы и советы",uz:"Iltimos va maslahatlar",en:"Requests and advice"},
-  "A2-6":{ru:"Кому?",uz:"Kimga?",en:"To whom?"}
+  "A2-6":{ru:"Кому?",uz:"Kimga?",en:"To whom?"},
+  "A2-7":{ru:"С кем? Чем?",uz:"Kim bilan? Nima bilan?",en:"With whom? With what?"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -206,7 +207,17 @@ window.RKI_COURSE={
   {id:"a2-6-4",n:"A2-6.4",module:"A2-6",title:{ru:"К кому? К врачу, к другу; по",uz:"Kimning oldiga? Shifokorga, doʻstga; po",en:"To whom? To the doctor, to a friend; по"},
    sub:{ru:"к врачу, к другу, по телефону",uz:"к врачу, к другу, по телефону",en:"к врачу, к другу, по телефону"}},
   {id:"a2-6-5",n:"A2-6.5",module:"A2-6",title:{ru:"Друзьям, детям, студентам",uz:"Doʻstlarga, bolalarga, talabalarga",en:"To friends, children, students"},
-   sub:{ru:"друзьям, детям, студентам",uz:"друзьям, детям, студентам",en:"друзьям, детям, студентам"}}
+   sub:{ru:"друзьям, детям, студентам",uz:"друзьям, детям, студентам",en:"друзьям, детям, студентам"}},
+  {id:"a2-7-1",n:"A2-7.1",module:"A2-7",title:{ru:"С кем? С подругой, с братом",uz:"Kim bilan? Dugona bilan, aka bilan",en:"With whom? With a friend, with a brother"},
+   sub:{ru:"с подругой, с братом, с мамой",uz:"с подругой, с братом, с мамой",en:"с подругой, с братом, с мамой"}},
+  {id:"a2-7-2",n:"A2-7.2",module:"A2-7",title:{ru:"Чем? Ручкой, ножом",uz:"Nima bilan? Ruchka bilan, pichoq bilan",en:"With what? With a pen, with a knife"},
+   sub:{ru:"ручкой, ножом, автобусом",uz:"ручкой, ножом, автобусом",en:"ручкой, ножом, автобусом"}},
+  {id:"a2-7-3",n:"A2-7.3",module:"A2-7",title:{ru:"Кем работать? Кем быть?",uz:"Kim boʻlib ishlash? Kim boʻlish?",en:"Work as whom? Be whom?"},
+   sub:{ru:"врачом, учителем, инженером",uz:"врачом, учителем, инженером",en:"врачом, учителем, инженером"}},
+  {id:"a2-7-4",n:"A2-7.4",module:"A2-7",title:{ru:"Над, под, перед, за, между, рядом с",uz:"Ustida, ostida, oldida, orqasida, oraligʻida",en:"Above, under, in front of, behind, between"},
+   sub:{ru:"над столом, за парком",uz:"над столом, за парком",en:"над столом, за парком"}},
+  {id:"a2-7-5",n:"A2-7.5",module:"A2-7",title:{ru:"Интересоваться, заниматься, знакомиться",uz:"Qiziqish, shugʻullanish, tanishish",en:"To be interested, to do, to meet"},
+   sub:{ru:"интересоваться музыкой, знакомиться с",uz:"интересоваться музыкой, знакомиться с",en:"интересоваться музыкой, знакомиться с"}}
 
  ]
 };

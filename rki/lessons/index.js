@@ -21,7 +21,8 @@ window.RKI_COURSE={
   "A2-6":{ru:"Кому?",uz:"Kimga?",en:"To whom?"},
   "A2-7":{ru:"С кем? Чем?",uz:"Kim bilan? Nima bilan?",en:"With whom? With what?"},
   "A2-8":{ru:"Где и как?",uz:"Qayerda va qanday?",en:"Where and how?"},
-  "A2-9":{ru:"Идти и ехать",uz:"Borish va yurish",en:"Going and riding"}
+  "A2-9":{ru:"Идти и ехать",uz:"Borish va yurish",en:"Going and riding"},
+  "A2-10":{ru:"Какой? Лучше?",uz:"Qanday? Yaxshiroq?",en:"What kind? Better?"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -241,7 +242,15 @@ window.RKI_COURSE={
   {id:"a2-9-6",n:"A2-9.6",module:"A2-9",title:{ru:"Пришёл — ушёл, вошёл — вышел",uz:"Keldi — ketdi, kirdi — chiqdi",en:"Came — left, went in — went out"},
    sub:{ru:"при-, у-, в-, вы-",uz:"при-, у-, в-, вы-",en:"при-, у-, в-, вы-"}},
   {id:"a2-9-7",n:"A2-9.7",module:"A2-9",title:{ru:"Мой маршрут",uz:"Mening marshrutim",en:"My route"},
-   sub:{ru:"маршрут и итоги модуля",uz:"маршрут и итоги модуля",en:"маршрут и итоги модуля"}}
+   sub:{ru:"маршрут и итоги модуля",uz:"маршрут и итоги модуля",en:"маршрут и итоги модуля"}},
+  {id:"a2-10-1",n:"A2-10.1",module:"A2-10",title:{ru:"Какой? Какая? Какое? Какие?",uz:"Qanday? (sifatlar)",en:"What kind? (adjectives)"},
+   sub:{ru:"новый, новая, новое, новые",uz:"новый, новая, новое, новые",en:"новый, новая, новое, новые"}},
+  {id:"a2-10-2",n:"A2-10.2",module:"A2-10",title:{ru:"Лучше, быстрее, больше",uz:"Yaxshiroq, tezroq, kattaroq",en:"Better, faster, bigger"},
+   sub:{ru:"быстрее, лучше, чем",uz:"быстрее, лучше, чем",en:"быстрее, лучше, чем"}},
+  {id:"a2-10-3",n:"A2-10.3",module:"A2-10",title:{ru:"Самый; такой же, как",uz:"Eng; xuddi shunday",en:"The most; the same as"},
+   sub:{ru:"самый, такой же",uz:"самый, такой же",en:"самый, такой же"}},
+  {id:"a2-10-4",n:"A2-10.4",module:"A2-10",title:{ru:"Должен, рад, нужен: описание людей",uz:"Kerak, xursand: odamlar tavsifi",en:"Must, glad, needed: describing people"},
+   sub:{ru:"должен, рад, нужен",uz:"должен, рад, нужен",en:"должен, рад, нужен"}}
 
  ]
 };

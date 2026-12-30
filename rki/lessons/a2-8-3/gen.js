@@ -14,7 +14,7 @@ const INFW=IN("Выберите форму «где?».","«Где?» shaklini t
 const INFT=IN("Выберите форму «куда?».","«Куда?» shaklini tanlang.","Choose the form «куда?».");
 const INVF=IN("Вставьте слово в нужной форме. В скобках — слово «что?».","Soʻzni kerakli shaklda yozing. Qavsda — «что?» soʻzi.","Type the word in the right form. In brackets — the «что?» word.");
 const INVV=IN("Вставьте глагол в нужной форме. В скобках — начальная форма.","Feʼlni kerakli shaklda yozing. Qavsda — boshlangʻich shakl.","Type the verb in the right form. In brackets — the basic form.");
-const INIK=IN("Выберите просьбу: поставь, положи или повесь.","Iltimosni tanlang: поставь, положи yoki повесь.","Choose the request: поставь, положи or повесь.");
+const INIK=IN("Выберите просьбу: поставь, положи или повесь. Смотрите на глагол в скобках.","Iltimosni tanlang: поставь, положи yoki повесь. Qavsdagi feʼlga qarang.","Choose the request: поставь, положи or повесь. Look at the verb in brackets.");
 const INO=IN("Составьте предложение.","Soʻzlardan gap tuzing. Bir nechta tartib toʻgʻri; asosiylari qabul qilinadi.","Make a sentence. Several orders are right; the main ones are accepted.");
 /* ---------- данные ---------- */
 // места: p — «в» или «на», w — «где?» (предложный), t — «куда?» (винительный; null — в задания «куда?» не берётся), x — настоящие неверные формы (родительный и др.), n — словарная форма
@@ -38,15 +38,15 @@ const OBJ=[
  {n:"лампа",acc:"лампу",v:"st",pl:0,at:["стол","угол","пол"],vat:["стол","угол"]},
  {n:"цветы",acc:"цветы",v:"st",pl:1,at:["ваза","стол","окно"],vat:["ваза"]},
  {n:"чашка",acc:"чашку",v:"st",pl:0,at:["стол","окно","полка"],vat:["стол","окно","полка"]},
- {n:"книга",acc:"книгу",v:"lg",pl:0,at:["стол","диван","кровать","сумка","полка"],vat:["стол","диван","кровать","сумка"]},
+ {n:"книга",acc:"книгу",v:"lg",pl:0,at:["стол","диван","кровать","сумка","полка"],vat:[]},
  {n:"журнал",acc:"журнал",v:"lg",pl:0,at:["стол","диван","полка"],vat:["стол","диван"]},
- {n:"телефон",acc:"телефон",v:"lg",pl:0,at:["стол","диван","кровать","сумка"],vat:["стол","диван","кровать","сумка"]},
+ {n:"телефон",acc:"телефон",v:"lg",pl:0,at:["стол","диван","кровать","сумка"],vat:[]},
  {n:"ключи",acc:"ключи",v:"lg",pl:1,at:["стол","диван","сумка"],vat:["стол","диван","сумка"]},
  {n:"тетрадь",acc:"тетрадь",v:"lg",pl:0,at:["стол","сумка","полка","кровать"],vat:["стол","сумка","кровать"]},
  {n:"мяч",acc:"мяч",v:"lg",pl:0,at:["пол","диван","кровать"],vat:["пол","диван","кровать"]},
  {n:"ручка",acc:"ручку",v:"lg",pl:0,at:["стол","сумка"],vat:["стол","сумка"]},
- {n:"сумка",acc:"сумку",v:"lg",pl:0,at:["диван","стул","кровать","пол"],vat:["диван","кровать"]},
- {n:"куртка",acc:"куртку",v:"hg",pl:0,at:["шкаф","стул"],vat:["шкаф"]},
+ {n:"сумка",acc:"сумку",v:"lg",pl:0,at:["диван","стул","кровать","пол"],vat:[]},
+ {n:"куртка",acc:"куртку",v:"hg",pl:0,at:["шкаф","стул"],vat:[]},
  {n:"картина",acc:"картину",v:"hg",pl:0,at:["стена"],vat:["стена"]},
  {n:"часы",acc:"часы",v:"hg",pl:1,at:["стена"],vat:["стена"]}
 ];
@@ -61,7 +61,7 @@ const withTo=o=>o.at.filter(k=>PL[k].t);
 const objs=(f)=>OBJ.filter(f);
 // сцена «где?»: {o,k,full,hole,verb}
 function sceneW(pk,strict){
- const o=pk(strict?OBJ:OBJ),ks=strict?o.vat:o.at;const k=pk(ks);const pl=PL[k];
+ const o=pk(strict?OBJ.filter(z=>z.vat.length):OBJ),ks=strict?o.vat:o.at;const k=pk(ks);const pl=PL[k];
  const verb=VS[o.v][o.pl?"many":"one"];
  const mk=w=>cap(o.n)+" "+verb+" "+pl.p+" "+w+".";
  return {o,k,pl,verb,full:mk(pl.w),hole:mk("…"),mk,tiles:[cap(o.n),verb,pl.p,pl.w]};
@@ -109,13 +109,13 @@ function bank(sh,pk){
   return {t:"type",q:[INVV,`${x.s} … ${x.o.acc} ${x.pl.p} ${x.pl.t}. (${inf})`],a:[x.form],why:Y(`${x.s} — ${x.form}.`,`${x.s} — ${x.form}.`,`${x.s} — ${x.form}.`)}};
  // --- поставь / положи / повесь
  B.ik=()=>{const o=pk(OBJ.filter(z=>IMPOBJ.includes(z.n)));const k=pk(withTo(o).filter(z=>!(o.v==="lg"&&z==="полка")));const pl=PL[k];const right=IMP[o.v];
-  const m=mk(["поставь","положи","повесь"],right);
-  return {t:"choice",q:[INIK,`… ${o.acc} ${pl.p} ${pl.t}.`],o:m.o,a:m.a,why:Y(`${right} ${o.acc} ${pl.p} ${pl.t}.`,`${right} ${o.acc} ${pl.p} ${pl.t}.`,`${right} ${o.acc} ${pl.p} ${pl.t}.`)}};
+  const m=mk(["поставь","положи","повесь"],right);const st=cap(o.n)+" "+VS[o.v][o.pl?"many":"one"];
+  return {t:"choice",q:[INIK,`… ${o.acc} ${pl.p} ${pl.t}. (${st})`],o:m.o,a:m.a,why:Y(`${right} ${o.acc} ${pl.p} ${pl.t}.`,`${right} ${o.acc} ${pl.p} ${pl.t}.`,`${right} ${o.acc} ${pl.p} ${pl.t}.`)}};
  // --- порядок слов
  B.ord=()=>{if(pk([0,1])===0){const x=sceneW(pk);const t=x.tiles;
-   return {t:"order",q:INO,w:sh(t),a:[t.join(" "),[t[2],t[3],t[1],t[0]].join(" ")],end:".",why:ruleW(x)}}
+   return {t:"order",q:INO,w:sh(t),a:[t.join(" "),[t[2],t[3],t[1],t[0]].join(" "),[t[0],t[2],t[3],t[1]].join(" "),[t[2],t[3],t[0],t[1]].join(" ")],end:".",why:ruleW(x)}}
   const x=sceneT(pk);const t=x.tiles;
-  return {t:"order",q:INO,w:sh(t),a:[t.join(" "),[t[0],t[1],t[3],t[4],t[2]].join(" ")],end:".",why:ruleT(x)}};
+  return {t:"order",q:INO,w:sh(t),a:[t.join(" "),[t[0],t[1],t[3],t[4],t[2]].join(" "),[t[3],t[4],t[0],t[1],t[2]].join(" ")],end:".",why:ruleT(x)}};
  // --- ударение
  B.st=(x)=>{x=x||pk(STRS);const raw=x.replace("'","");const at=x.indexOf("'")-1;
   const vows=[...raw].map((c,i)=>[c,i]).filter(([c])=>/[аеиоуыэюя]/.test(c));

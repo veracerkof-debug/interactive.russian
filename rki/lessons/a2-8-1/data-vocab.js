@@ -13,7 +13,7 @@ LESSON.vocab.words=[
  ["аэропо'рт / в аэропорту'","aeroport / aeroportda (Ахма'д в аэропорту'. — Ahmad aeroportda)","an airport / at the airport (Ахма'д в аэропорту'. — Ahmad is at the airport)",0,0],
  ["год / в году'","yil / yilda (В э'том году' Кейт живёт в Ташке'нте. — Bu yil Keyt Toshkentda yashaydi)","a year / in the year (В э'том году' Кейт живёт в Ташке'нте. — This year Kate lives in Tashkent)",0,0],
  ["порт / в порту'","port / portda (Ло'дка в порту'. — Qayiq portda)","a port / in the port (Ло'дка в порту'. — The boat is in the port)",0,0],
- ["край / на краю'","chet, qirra / chetda (Дом на краю' города'. — Uy shahar chetida)","an edge / on the edge (Дом на краю' города'. — The house is on the edge of the city)",0,0],
+ ["край / на краю'","chet / chetda (Дом на краю' го'рода. — Uy shahar chetida)","an edge / on the edge (Дом на краю' го'рода. — The house is on the edge of the city)",0,0],
  ["краси'во","chiroyli (В саду' краси'во. — Bogʻda chiroyli)","beautiful, it is beautiful (В саду' краси'во. — It is beautiful in the garden)",0,0],
  ["да'ча / на да'че","dacha / dachada (Серге'й на да'че. — Sergey dachada)","a dacha, a country house / at the dacha (Серге'й на да'че. — Sergey is at the dacha)",0,0],
  ["грибы'","qoʻziqorinlar (Мы собира'ем грибы'. — Biz qoʻziqorin yigʻamiz)","mushrooms (Мы собира'ем грибы'. — We pick mushrooms)",0,0],

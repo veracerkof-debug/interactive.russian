@@ -20,9 +20,9 @@ LESSON.dlg=[
  {
   "t": "Диало'г 2. В кварти'ре",
   "l": [
-   ["Ноди'ра: ","Ахма'д, куда' поста'вить ва'зу?","Ahmad, vazani qayerga qoʻyay?","Ahmad, where shall I put the vase?"],
+   ["Ноди'ра: ","Ахма'д, вот ва'за и вот журна'лы.","Ahmad, mana vaza va mana jurnallar.","Ahmad, here is the vase and here are the magazines."],
    ["Ахма'д: ","Поста'вь ва'зу на стол.","Vazani stolga qoʻy.","Put the vase on the table."],
-   ["Ноди'ра: ","А куда' положи'ть журна'лы?","Jurnallarni-chi, qayerga qoʻyay?","And where shall I put the magazines?"],
+   ["Ноди'ра: ","А журна'лы?","Jurnallar-chi?","And the magazines?"],
    ["Ахма'д: ","Положи' журна'лы на по'лку.","Jurnallarni tokchaga qoʻy.","Put the magazines on the shelf."],
    ["Ноди'ра: ","Хорошо'! Ва'за стои'т на столе', а журна'лы лежа'т на по'лке.","Yaxshi! Vaza stolda turibdi, jurnallar esa tokchada yotibdi.","Good! The vase stands on the table, and the magazines lie on the shelf."],
    ["Ахма'д: ","Спаси'бо, Ноди'ра! Вот чай. Пожа'луйста!","Rahmat, Nodira! Mana choy. Marhamat!","Thank you, Nodira! Here is some tea. Please!"]
@@ -35,8 +35,8 @@ LESSON.dlg=[
    ["Кейт: ","Спаси'бо, Мари'я! Фо'то вися'т на стене'.","Rahmat, Mariya! Suratlar devorda osilib turibdi.","Thank you, Maria! The photos are hanging on the wall."],
    ["Мари'я: ","А где стои'т твоя' ла'мпа?","Lampang qayerda turibdi?","And where does your lamp stand?"],
    ["Кейт: ","Ла'мпа стои'т в углу'. Положи' су'мку на дива'н.","Lampa burchakda turibdi. Sumkani divanga qoʻy.","The lamp stands in the corner. Put your bag on the sofa."],
-   ["Мари'я: ","Хорошо'! Куда' поста'вить цветы'?","Yaxshi! Gullarni qayerga qoʻyay?","OK! Where shall I put the flowers?"],
-   ["Кейт: ","Поста'вь цветы' в ва'зу. Вот ва'за.","Gullarni vazaga qoʻy. Mana vaza.","Put the flowers in the vase. Here is the vase."]
+   ["Мари'я: ","Хорошо'! Вот цветы'. А где ва'за?","Yaxshi! Mana gullar. Vaza qayerda?","OK! Here are the flowers. And where is the vase?"],
+   ["Кейт: ","Вот ва'за. Поста'вь цветы' в ва'зу.","Mana vaza. Gullarni vazaga qoʻy.","Here is the vase. Put the flowers in the vase."]
   ]
  }
 ];

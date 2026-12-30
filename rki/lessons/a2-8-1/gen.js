@@ -100,7 +100,7 @@ function bank(sh,pk){
   return {t:"choice",q:[INSN,hole(x)+" ("+w.n+")"],o:m.o,a:m.a,why:rule(x)}};
  // --- вставь форму (ввод)
  B.vf=()=>{const x=pk(FR);const w=byN[x.n];
-  return {t:"type",q:[INV,`${hole(x)} (${w.n})`],a:[w.l],why:rule(x)}};
+  return {t:"type",q:[INV,`${hole(x)} (${w.n})`],a:w.n==="аэропорт"?[w.l,"аэропорте"]:[w.l],why:rule(x)}};
  // --- окончание -у, -е или -ю
  B.ec=()=>{const x=pk(FR.filter(z=>byN[z.n].g));const w=byN[x.n];const stem=w.l.slice(0,-1);const end="-"+w.l.slice(-1);
   const m=mk(["-у","-е","-ю"],end);

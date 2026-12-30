@@ -61,13 +61,16 @@ const SG=k=>!N[k].mn;
 const VP=[
  {inf:"жить",nn:["дом","город","гостиница","квартира"],no:[]},
  {inf:"гулять",nn:["парк","город","улица"],no:[]},
- {inf:"работать",nn:["школа","магазин","гостиница"],no:["Алишер","Анна","Дети"]}
+ {inf:"работать",nn:["школа","магазин","гостиница"],no:["Алишер","Анна","Дети","Туристы","Нодира","Ахмад","Студенты"]}
 ];
 // глаголы «о ком? о чём?»: любое подлежащее
 const VO=["думать","говорить","рассказывать","мечтать"];
 const NO_P=["дом","город","школа","гостиница","комната","квартира","парк","магазин"];     // «о чём?» (улицу не берём: «об улице» — вне границы знаний)
 const NO_H=["друг","подруга","студент","турист","люди","дети","родители"];                         // «о ком?»
-const okO=(s,k)=>true;
+// неверный вариант для слов без единственного числа (люди, дети, родители): настоящая форма другого слова того же числа
+const altPP=(k,pk)=>pk(NO_H.filter(z=>!N[z].mn&&z!==k).map(z=>N[z].pp));
+// существительное единственного числа для неверного варианта «один вместо много»
+const altSg=(a,pk)=>pk(a.n.filter(z=>!N[z].mn));
 // предложение «где?»: {s,v,k,sg,form}
 function wh(pk,opt){
  opt=opt||{};let v,s,k,sg,t=0;
@@ -77,8 +80,9 @@ function wh(pk,opt){
 }
 // предложение «о ком? о чём?»
 function ab(pk,opt){
- opt=opt||{};const v=pk(VO);let s,k,t=0;
- do{s=pk(SUBJ);k=pk(opt.an===1?NO_H:opt.an===0?NO_P:NO_H.concat(NO_P));t++}while(s[0].toLowerCase()===N[k].p&&t<50);
+ opt=opt||{};let s,k,t=0;const v=pk(opt.an===1?VO.filter(z=>z!=="мечтать"):VO);   // «мечтать о» — только о местах и вещах (мечтать о людях — вне границы)
+ 
+ do{s=pk(SUBJ);k=pk(v==="мечтать"?NO_P:opt.an===1?NO_H:opt.an===0?NO_P:NO_H.concat(NO_P));t++}while(s[0].toLowerCase()===N[k].p&&t<50);
  const sg=N[k].mn?false:(opt.sg===1?true:opt.sg===0?false:pk([true,false]));
  return {s:s[0],v,k,sg,form:VF[v][s[1]]};
 }
@@ -95,7 +99,7 @@ function bank(sh,pk){
   return {t:"choice",q:[INFT,`${x.s} ${x.form} ${x.pr} … (${base}).`],o:m.o,a:m.a,why:rulePl(`${x.pr} ${right}`,k,x.sg)}};
  // --- форма «о ком? о чём?»
  B.ab=()=>{const x=ab(pk,{});const k=x.k,n=N[k];const right=x.sg?n.ps:n.pp;const base=x.sg?n.s:n.p;
-  const o=x.sg?[n.ps,n.pp,n.s]:[n.pp,n.ps,n.p];const m=mk(o,right);
+  const o=x.sg?[n.ps,n.pp,n.s]:[n.pp,n.mn?altPP(k,pk):n.ps,n.p];const m=mk(o,right);
   return {t:"choice",q:[INFT,`${x.s} ${x.form} о … (${base}).`],o:m.o,a:m.a,why:rulePl(`о ${right}`,k,x.sg)}};
  // --- прилагательное: смотрим на существительное
  B.ad=()=>{const t=pk([0,1]);let s,v,k,sg,pr,verb;
@@ -111,7 +115,7 @@ function bank(sh,pk){
   const cand=AJ.filter(a=>a.n.includes(k));const a=pk(cand);const n=N[k];
   const base=ajI(a,k,sg)+" "+(sg?n.s:n.p);
   const right=`${pr} ${ajF(a,k,sg)} ${sg?n.ps:n.pp}`;
-  const other=`${pr} ${ajF(a,k,!sg)} ${!sg?n.ps:n.pp}`;
+  const k2=n.mn?altSg(a,pk):k;const other=n.mn?`${pr} ${ajF(a,k2,true)} ${N[k2].ps}`:`${pr} ${ajF(a,k,!sg)} ${!sg?n.ps:n.pp}`;
   const nom=`${pr} ${ajI(a,k,sg)} ${sg?n.s:n.p}`;
   const m=mk([right,other,nom],right);
   return {t:"choice",q:[INPH,`${s} ${verb} … (${base}).`],o:m.o,a:m.a,
@@ -135,13 +139,14 @@ function bank(sh,pk){
  B.ord=()=>{const k0=pk([0,1]);let s,verb,pr,k,sg;
   if(k0===0){const x=wh(pk,{});s=x.s;verb=x.form;pr=x.pr;k=x.k;sg=x.sg}else{const x=ab(pk,{});s=x.s;verb=x.form;pr="о";k=x.k;sg=x.sg}
   const a=pk(AJ.filter(z=>z.n.includes(k)));const n=N[k];const tiles=[s,verb,pr,ajF(a,k,sg),sg?n.ps:n.pp];
-  const a1=tiles.join(" ");const a2=[s,pr,ajF(a,k,sg),sg?n.ps:n.pp,verb].join(" ");
-  return {t:"order",q:INO,w:sh(tiles),a:[a1,a2],end:".",why:Y("Кто — глагол — «в / на / о» — прилагательное — слово.","Kim — feʼl — «в / на / о» — sifat — soʻz.","Who — verb — «в / на / о» — adjective — noun.")}};
+  const L=[pr,ajF(a,k,sg),sg?n.ps:n.pp];const PRON=["Я","Ты","Мы","Вы","Они"];
+  const A_=[[s,verb,...L],[s,...L,verb],[...L,s,verb]];if(!PRON.includes(s))A_.push([...L,verb,s]);
+  return {t:"order",q:INO,w:sh(tiles),a:A_.map(z=>z.join(" ")),end:".",why:Y("Кто — глагол — «в / на / о» — прилагательное — слово.","Kim — feʼl — «в / на / о» — sifat — soʻz.","Who — verb — «в / на / о» — adjective — noun.")}};
  // --- ударение
  B.st=(x)=>{x=x||pk(STRS);const raw=x.replace("'","");const at=x.indexOf("'")-1;
   const vows=[...raw].map((c,i)=>[c,i]).filter(([c])=>/[аеиоуыэюя]/.test(c));
   const mark=i=>raw.slice(0,i+1)+"\u0301"+raw.slice(i+1);const right=mark(at);const others=sh(vows.map(v=>v[1]).filter(i=>i!==at)).slice(0,2).map(mark);
-  return {t:"choice",q:[I("Urgʻu qayerda?","Where is the stress?","Где ударение?"),`«${raw}»`],o:sh([right,...others]),a:null,right,ns:1,nr:1,
+  return {t:"choice",q:[I(A("Где ударе'ние?")+" — Urgʻu qayerda?",A("Где ударе'ние?")+" — Where is the stress?",A("Где ударе'ние?")),`«${raw}»`],o:sh([right,...others]),a:null,right,ns:1,nr:1,
    why:Y("Правильно: "+right+".","Toʻgʻri: "+right+".","Correct: "+right+".")}};
  return B;
 }
@@ -190,7 +195,7 @@ function buildTRKI(){
  tf("Нодира рисует красивые улицы.",1,"В тексте: «Я люблю рисовать красивые дома».","Matnda: «Я люблю рисовать красивые дома».","In the text: «Я люблю рисовать красивые дома».");
  tf("В Самарканде красивые улицы.",0,"В тексте: «В городе красивые улицы».","Matnda: «В городе красивые улицы».","In the text: «В городе красивые улицы».");
  tf("Нодира думает о хороших друзьях.",0,"В тексте: «Я часто думаю о хороших друзьях».","Matnda: «Я часто думаю о хороших друзьях».","In the text: «Я часто думаю о хороших друзьях».");
- tf("Анна живёт в Самарканде.",1,"В тексте: «Пиши мне о Ташкенте» — Анна в Ташкенте.","Matnda: «Пиши мне о Ташкенте» — Anna Toshkentda.","In the text: «Пиши мне о Ташкенте» — Anna is in Tashkent.");
+ tf("Анна живёт в Самарканде.",1,"В тексте: «Ты живёшь в Ташкенте».","Matnda: «Ты живёшь в Ташкенте».","In the text: «Ты живёшь в Ташкенте».");
  const c=(q,o,a,r,u,e)=>T.push({t:"choice",p:P1,q:[q],o,a,why:Y(r,u,e)});
  c("Кто пишет письмо?",["Анна.","Нодира.","Кейт."],1,"В конце письма: «Нодира».","Xatning oxirida: «Нодира».","At the end of the letter: «Нодира».");
  c("Кому пишет Нодира?",["Анне.","Резе.","Алишеру."],0,"Письмо начинается: «Привет, Анна!»","Xat shunday boshlanadi: «Привет, Анна!»","The letter begins: «Привет, Анна!»");

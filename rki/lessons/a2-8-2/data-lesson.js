@@ -3,18 +3,18 @@
 // Граница знаний: слова A1-0 … A2-7.5 и слова этого урока. Единая формула модуля (дословно в теории): «О ком? О чём? Где? — о маме, в доме, на столе, в саду, в городах: -е / -и / -у / -ах / -ях.»
 // Здесь только предложный падеж после «о»: говорить, думать, рассказывать, спрашивать, мечтать, читать, вспоминать «о ком / о чём». «О» → «об» перед гласной (об Алишере, об Анне, об отпуске — готовые), «обо мне». Окончания -е, -и (о Марии, готовое), мн. ч. -ах/-ях (о друзьях, о родителях, о детях, о людях — готовые). После «о» всегда -е (не -у): «в саду — о саде» не вводится как правило. Положение предметов, «в/на + -у» и прилагательные — НЕ здесь (другие уроки модуля).
 // Герои (канон docs/rki-geroi): Нодира 21 (Самарканд, студентка-филолог, читает), Алишер 12 (брат Нодиры, школьник, футбол), Ахмад 22 (Самарканд, студент, путешествия), Анна 15 (Ташкент, школьница, подруга Нодиры по переписке), Кейт 24 (учительница английского из Англии, живёт в Ташкенте; родители в Англии), Мария 23 (Ташкент, студентка-экономист, поёт в хоре), Реза 34 (переводчик, шахматы, фотографирует мосты). Безымянные: администратор, учитель, врач, друг, подруга.
-// Колорит: «Marhamat!» и чай гостю не нужны; обращение к старшей сестре «opa» [Б, uzbek.md §6]; Мария поёт в хоре, Реза любит шахматы [geroi.json]. Деталей вне базы нет.
+// Колорит: обращение к старшей сестре «opa» [Б, uzbek.md §6]; Реза любит шахматы [geroi.json]. Деталей вне базы нет. Диалог «В школе» убран (теория ≤ 12 экранов).
 {const AL=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
 LESSON.dlg=[
  {
   "t": "Диало'г 1. В гости'нице",
   "l": [
    ["Кейт: ","Здра'вствуйте! Расскажи'те, пожа'луйста, о го'роде.","Assalomu alaykum! Iltimos, shahar haqida gapirib bering.","Hello! Please tell me about the city."],
-   ["Администра'тор: ","Здра'вствуйте! Коне'чно. В го'роде есть музе'й и парк. О чём вы ещё хоти'те спроси'ть?","Assalomu alaykum! Albatta. Shaharda muzey va park bor. Yana nima haqida soʻramoqchisiz?","Hello! Of course. The city has a museum and a park. What else do you want to ask about?"],
+   ["Администра'тор: ","Здра'вствуйте! Хорошо'. В го'роде есть музе'й и парк. О чём вы ещё хоти'те спроси'ть?","Assalomu alaykum! Yaxshi. Shaharda muzey va park bor. Yana nima haqida soʻramoqchisiz?","Hello! Good. The city has a museum and a park. What else do you want to ask about?"],
    ["Кейт: ","О пого'де. За'втра бу'дет дождь?","Ob-havo haqida. Ertaga yomgʻir yogʻadimi?","About the weather. Will it rain tomorrow?"],
    ["Администра'тор: ","Да, за'втра бу'дет дождь. Сего'дня тепло'.","Ha, ertaga yomgʻir yogʻadi. Bugun iliq.","Yes, it will rain tomorrow. Today it is warm."],
    ["Кейт: ","Спаси'бо! Э'то всё.","Rahmat! Hammasi shu.","Thank you! That is all."],
-   ["Администра'тор: ","Пожа'луйста! Э'то моя' рабо'та: я расска'зываю о го'роде и о гости'нице.","Marhamat! Bu mening ishim: men shahar va mehmonxona haqida gapirib beraman.","You are welcome! This is my work: I tell about the city and the hotel."]
+   ["Администра'тор: ","Пожа'луйста! Э'то моя' рабо'та: я расска'зываю о го'роде и о гости'нице.","Marhamat! Bu mening ishim: men shahar va mehmonxona haqida gapirib beraman.","You are welcome! This is my work: I talk about the city and the hotel."]
   ]
  },
  {
@@ -27,16 +27,6 @@ LESSON.dlg=[
    ["Ахма'д: ","С дру'гом. Мы говори'м о пое'здке ка'ждый день.","Doʻstim bilan. Biz har kuni sayohat haqida gaplashamiz.","With a friend. We talk about the trip every day."],
    ["Ноди'ра: ","Интере'сно! Напиши' мне о пое'здке.","Qiziq! Menga sayohat haqida yozib yubor.","Interesting! Write to me about the trip."]
   ]
- },
- {
-  "t": "Диало'г 3. В шко'ле",
-  "l": [
-   ["Учи'тель: ","Здра'вствуй, Алише'р! О чём ты расска'зываешь?","Salom, Alisher! Nima haqida gapirib berayapsan?","Hello, Alisher! What are you telling about?"],
-   ["Алише'р: ","Здра'вствуйте! Я расска'зываю о футбо'ле.","Assalomu alaykum! Men futbol haqida gapirib beryapman.","Hello! I am telling about football."],
-   ["Учи'тель: ","А о ком ты ду'маешь?","Kim haqida oʻylayapsan?","And who are you thinking about?"],
-   ["Алише'р: ","Я ду'маю о ма'ме и о сестре'.","Men onam va opam haqida oʻylayapman.","I am thinking about my mother and my sister."],
-   ["Учи'тель: ","Хорошо'! Расскажи' о футбо'ле и об однокла'ссниках.","Yaxshi! Futbol va sinfdoshlar haqida gapirib ber.","Good! Tell us about football and about your classmates."]
-  ]
  }
 ];
 LESSON.dlg.forEach(d=>d.l.forEach(r=>{r[0]=AL(r[0])}));
@@ -46,7 +36,7 @@ LESSON.sit=[
   "t": "О ком? О чём? — говорю', ду'маю",
   "l": [
    ["Я говорю' о ма'ме. Ноди'ра ду'мает о бра'те. Ахма'д говори'т о дру'ге.","Men onam haqida gapiraman. Nodira ukasi haqida oʻylaydi. Ahmad doʻsti haqida gapiradi.","I speak about my mother. Nodira thinks about her brother. Ahmad speaks about his friend."],
-   ["Алише'р расска'зывает о футбо'ле. Мы говори'м о рабо'те. Кейт ду'мает о семье'. Мы говори'м о друзья'х и о роди'телях.","Alisher futbol haqida gapirib beradi. Biz ish haqida gaplashamiz. Keyt oila haqida oʻylaydi. Biz doʻstlar va ota-ona haqida gaplashamiz.","Alisher tells about football. We talk about work. Kate thinks about her family. We talk about friends and parents."]
+   ["Алише'р расска'зывает о футбо'ле. Мы говори'м о рабо'те. Кейт ду'мает о семье'. Мы говори'м о друзья'х и о роди'телях.","Alisher futbol haqida gapirib beradi. Biz ish haqida gaplashamiz. Keyt oila haqida oʻylaydi. Biz doʻstlar va ota-ona haqida gaplashamiz.","Alisher talks about football. We talk about work. Kate thinks about her family. We talk about friends and parents."]
   ]
  },
  {
@@ -59,13 +49,13 @@ LESSON.sit=[
  {
   "t": "О чём? Где? — говорю' и живу'",
   "l": [
-   ["Ноди'ра живёт в Самарка'нде. Ноди'ра расска'зывает о Самарка'нде.","Nodira Samarqandda yashaydi. Nodira Samarqand haqida gapirib beradi.","Nodira lives in Samarkand. Nodira tells about Samarkand."],
-   ["Мари'я пое'т в хо'ре. Мари'я расска'зывает о хо'ре. Ахма'д путеше'ствует. Ахма'д расска'зывает о пое'здке.","Mariya xorda kuylaydi. Mariya xor haqida gapirib beradi. Ahmad sayohat qiladi. Ahmad sayohat haqida gapirib beradi.","Maria sings in a choir. Maria tells about the choir. Ahmad travels. Ahmad tells about the trip."]
+   ["Ноди'ра живёт в Самарка'нде. Ноди'ра расска'зывает о Самарка'нде.","Nodira Samarqandda yashaydi. Nodira Samarqand haqida gapirib beradi.","Nodira lives in Samarkand. Nodira talks about Samarkand."],
+   ["Ноди'ра гуля'ет в па'рке. Ноди'ра расска'зывает о па'рке. Ахма'д путеше'ствует. Ахма'д расска'зывает о пое'здке.","Nodira parkda sayr qiladi. Nodira park haqida gapirib beradi. Ahmad sayohat qiladi. Ahmad sayohat haqida gapirib beradi.","Nodira walks in the park. Nodira talks about the park. Ahmad travels. Ahmad talks about the trip."]
   ]
  }
 ];
 LESSON.text={
- "t": "Чита'ем: «Воскресе'нье»",
+ "t": "Чита'ем: «Воскресе'нье Ноди'ры»",
  "s": [
   "Меня' зову'т Ноди'ра. Я студе'нтка. Сего'дня воскресе'нье.",
   "У'тром я чита'ю кни'гу о Самарка'нде.",
@@ -86,7 +76,7 @@ LESSON.text={
   "My name is Nodira. I am a student. Today is Sunday.",
   "In the morning I read a book about Samarkand.",
   "At midday I talk with my mother about my brother.",
-  "Alisher tells about football and about his classmates.",
+  "Alisher talks about football and about his classmates.",
   "In the evening I think about my studies and the holidays.",
   "Ahmad writes to me about the trip."
  ]
@@ -105,6 +95,6 @@ LESSON.models=[
  {
   "ru": "Рабо'та — о рабо'те: Мы говори'м о рабо'те. Друзья' — о друзья'х: Ахма'д расска'зывает о друзья'х.",
   "uz": "Ish — ish haqida: Biz ish haqida gaplashamiz. Doʻstlar — doʻstlar haqida: Ahmad doʻstlari haqida gapirib beradi.",
-  "en": "Work — about work: We talk about work. Friends — about friends: Ahmad tells about his friends."
+  "en": "Work — about work: We talk about work. Friends — about friends: Ahmad talks about his friends."
  }
 ];

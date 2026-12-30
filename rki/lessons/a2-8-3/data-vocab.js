@@ -8,9 +8,9 @@ LESSON.vocab=LESSON.vocab||{};
 const AV=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
 LESSON.vocab.sits=["Слова' уро'ка: стои'т, лежи'т, виси'т","Повтори'те"].map(AV);
 LESSON.vocab.words=[
- ["стоя'ть: стои'т, стоя'т","turmoq: turadi, turishadi — tik turmoq (Ва'за стои'т на столе'. — Vaza stolda turibdi)","to stand: stands, stand (Ва'за стои'т на столе'. — The vase stands on the table)",0,0],
+ ["стоя'ть: стои'т, стоя'т","turmoq: turadi — tik turmoq (Ва'за стои'т на столе'. — Vaza stolda turibdi)","to stand: stands, stand (Ва'за стои'т на столе'. — The vase stands on the table)",0,0],
  ["лежа'ть: лежи'т, лежа'т","yotmoq: yotadi, yotishadi (Кни'га лежи'т на столе'. — Kitob stolda yotibdi)","to lie: lies, lie (Кни'га лежи'т на столе'. — The book lies on the table)",0,0],
- ["висе'ть: виси'т, вися'т","osilib turmoq: osilib turadi, osilib turishadi (Карти'на виси'т на стене'. — Rasm devorda osilib turibdi)","to hang: hangs, hang (Карти'на виси'т на стене'. — The picture hangs on the wall)",0,0],
+ ["висе'ть: виси'т, вися'т","osilib turmoq: osilib turadi (Карти'на виси'т на стене'. — Rasm devorda osilib turibdi)","to hang: hangs, hang (Карти'на виси'т на стене'. — The picture hangs on the wall)",0,0],
  ["ста'вить: ста'влю, ста'вит","qoʻymoq, tik qoʻymoq: qoʻyaman, qoʻyadi (Я ста'влю ва'зу на стол. — Men vazani stolga qoʻyaman)","to put, to stand something: I put, he puts (Я ста'влю ва'зу на стол. — I put the vase on the table)",0,0],
  ["класть: кладу', кладёт","qoʻymoq, yotqizib qoʻymoq: qoʻyaman, qoʻyadi (Я кладу' кни'гу на стол. — Men kitobni stolga qoʻyaman)","to put, to lay: I put, he puts (Я кладу' кни'гу на стол. — I put the book on the table)",0,0],
  ["ве'шать: ве'шаю, ве'шает","osmoq: osaman, osadi (Я ве'шаю ку'ртку в шкаф. — Men kurtkani shkafga osaman)","to hang up: I hang up, he hangs up (Я ве'шаю ку'ртку в шкаф. — I hang the jacket in the wardrobe)",0,0],
@@ -21,7 +21,7 @@ LESSON.vocab.words=[
  ["у'гол: в углу'","burchak: burchakda (Ла'мпа стои'т в углу'. — Lampa burchakda turibdi)","a corner: in the corner (Ла'мпа стои'т в углу'. — The lamp stands in the corner)",0,0],
  ["пол: на полу'","pol: polda (Мяч лежи'т на полу'. — Toʻp polda yotibdi)","a floor: on the floor (Мяч лежи'т на полу'. — The ball lies on the floor)",0,0],
  ["шкаф: в шкафу'","shkaf: shkafda (Ку'ртка виси'т в шкафу'. — Kurtka shkafda osilib turibdi)","a wardrobe: in the wardrobe (Ку'ртка виси'т в шкафу'. — The jacket hangs in the wardrobe)",0,0],
- ["где? куда'?","qayerda? qayerga? (Куда' поста'вить ва'зу? — Vazani qayerga qoʻyay?)","where? where to? (Куда' поста'вить ва'зу? — Where shall I put the vase?)",0,1],
+ ["где? куда'?","qayerda? qayerga? (Куда' Ноди'ра ста'вит ва'зу? — Nodira vazani qayerga qoʻyadi?)","where? where to? (Куда' Ноди'ра ста'вит ва'зу? — Where does Nodira put the vase?)",0,1],
  ["стол / на столе'","stol / stolda (Ва'за стои'т на столе'. — Vaza stolda turibdi)","a table / on the table (Ва'за стои'т на столе'. — The vase stands on the table)",0,1],
  ["дива'н / на дива'не","divan / divanda (Телефо'н лежи'т на дива'не. — Telefon divanda yotibdi)","a sofa / on the sofa (Телефо'н лежи'т на дива'не. — The phone lies on the sofa)",0,1],
  ["по'лка / на по'лке","tokcha / tokchada (Журна'л лежи'т на по'лке. — Jurnal tokchada yotibdi)","a shelf / on the shelf (Журна'л лежи'т на по'лке. — The magazine lies on the shelf)",0,1],

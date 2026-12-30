@@ -2,7 +2,7 @@
 // Русский текст — без знаков ударения (кроме подписей реплик): знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
 // Граница знаний: слова A1-0 … A2-7.5 и слова этого урока. Единая формула модуля (дословно в теории): «О ком? О чём? Где? — о маме, в доме, на столе, в саду, в городах: -е / -и / -у / -ах / -ях.»
 // Здесь предложный падеж множественного числа (-ах / -ях), прилагательные в предложном падеже готовыми сочетаниями (в новом доме, в большой комнате, о хорошем друге, в новых домах) и итог модуля A2-8 (8.1 -у, 8.2 о ком? о чём?, 8.3 лежит, стоит, висит — готовыми моделями, 8.4 много и какой).
-// Герои (канон docs/rki-geroi): Нодира 21 (Самарканд, студентка-филолог; рисует дома, читает), Алишер 12 (её брат, школьник), Ахмад 22 (Самарканд, студент, друг Нодиры; рассказывает туристам о городе), Анна 15 (Ташкент, школьница; рисует; подруга Нодиры по переписке), Кейт 24 (Ташкент, учительница английского в частной школе), Реза 34 (Тегеран → Ташкент, переводчик; фотографирует мосты). Колорит: Самарканд — «очень старый город» (tajik.md); гостиница, комната, улица — без названий и деталей вне базы.
+// Герои (канон docs/rki-geroi): Нодира 21 (Самарканд, студентка-филолог; рисует дома, читает), Алишер 12 (её брат, школьник), Ахмад 22 (Самарканд, студент технического университета, друг Нодиры; любит путешествовать), Анна 15 (Ташкент, школьница; рисует; подруга Нодиры по переписке), Кейт 24 (Ташкент, учительница английского в частной школе), Реза 34 (Тегеран → Ташкент, переводчик; фотографирует мосты). Колорит: Самарканд — «очень старый город» (tajik.md); гостиница, комната, улица — без названий и деталей вне базы.
 {const AL=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
 LESSON.dlg=[
  {
@@ -30,8 +30,8 @@ LESSON.dlg=[
   "l": [
    ["Ахма'д: ","Добрый вечер, Кейт! Как ваша комната?","Xayrli kech, Keyt! Xonangiz qanday?","Good evening, Kate! How is your room?"],
    ["Кейт: ","Хорошая! Комната большая и красивая.","Yaxshi! Xona katta va chiroyli.","Good! The room is big and beautiful."],
-   ["Ахма'д: ","Вам нужен ключ?","Sizga kalit kerakmi?","Do you need a key?"],
-   ["Кейт: ","Нет, спасибо. Ключ лежит на столе. Лампа стоит на полу, а картина висит на стене.","Yoʻq, rahmat. Kalit stolda yotibdi. Chiroq polda turibdi, rasm esa devorda osilib turibdi.","No, thank you. The key is lying on the table. The lamp is standing on the floor, and the picture is hanging on the wall."],
+   ["Ахма'д: ","А что в комнате?","Xonada nima bor?","And what is in the room?"],
+   ["Кейт: ","Ключ лежит на столе. Лампа стоит на полу, а картина висит на стене.","Kalit stolda yotibdi. Chiroq polda turibdi, rasm esa devorda osilib turibdi.","The key is lying on the table. The lamp is standing on the floor, and the picture is hanging on the wall."],
    ["Ахма'д: ","В гостиницах Самарканда всегда красивые комнаты.","Samarqand mehmonxonalarida xonalar doim chiroyli.","In the hotels of Samarkand the rooms are always beautiful."],
    ["Кейт: ","Да. Я очень люблю старые города.","Ha. Men qadimiy shaharlarni juda yaxshi koʻraman.","Yes. I like old cities very much."]
   ]
@@ -51,7 +51,7 @@ LESSON.sit=[
   "t": "О ком? О чём? Говорим и думаем",
   "l": [
    ["Анна думает о друзьях. Кейт говорит о детях. Реза рассказывает о людях.","Anna doʻstlari haqida oʻylaydi. Keyt bolalar haqida gapiradi. Reza odamlar haqida gapirib beradi.","Anna thinks about friends. Kate talks about children. Reza tells about people."],
-   ["Нодира рассказывает о городах. Мы говорим о школах. Ахмад рассказывает туристам о Самарканде.","Nodira shaharlar haqida gapirib beradi. Biz maktablar haqida gaplashamiz. Ahmad turistlarga Samarqand haqida gapirib beradi.","Nodira tells about cities. We talk about schools. Ahmad tells tourists about Samarkand."]
+   ["Нодира рассказывает о городах. Мы говорим о школах. Ахмад рассказывает о Самарканде.","Nodira shaharlar haqida gapirib beradi. Biz maktablar haqida gaplashamiz. Ahmad Samarqand haqida gapirib beradi.","Nodira tells about cities. We talk about schools. Ahmad tells about Samarkand."]
   ]
  },
  {
@@ -71,6 +71,7 @@ LESSON.text={
   "Самарканд — очень старый город. В городе красивые улицы, и на улицах всегда много людей.",
   "Я люблю рисовать красивые дома.",
   "Я часто думаю о хороших друзьях. Я думаю о тебе.",
+  "Ты живёшь в Ташкенте.",
   "Пиши мне о Ташкенте, о школе и о друзьях!",
   "Нодира"
  ],
@@ -81,6 +82,7 @@ LESSON.text={
   "Samarqand — juda qadimiy shahar. Shaharda koʻchalar chiroyli, koʻchalarda doim odam koʻp.",
   "Men chiroyli uylarni chizishni yaxshi koʻraman.",
   "Men tez-tez yaxshi doʻstlarim haqida oʻylayman. Men sen haqingda oʻylayman.",
+  "Sen Toshkentda yashaysan.",
   "Menga Toshkent, maktab va doʻstlar haqida yoz!",
   "Nodira"
  ],
@@ -91,6 +93,7 @@ LESSON.text={
   "Samarkand is a very old city. In the city the streets are beautiful, and there are always many people in the streets.",
   "I like to draw beautiful houses.",
   "I often think about good friends. I think about you.",
+  "You live in Tashkent.",
   "Write to me about Tashkent, about school and about friends!",
   "Nodira"
  ]

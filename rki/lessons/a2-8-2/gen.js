@@ -37,7 +37,7 @@ const NN=[
  {n:"фильм",p:"фильме",x:["фильм","фильма"],k:"t"},
  {n:"книга",p:"книге",x:["книга","книгу"],k:"t"},
  {n:"поездка",p:"поездке",x:["поездка","поездку"],k:"t"},
- {n:"семья",p:"семье",x:["семья","семью"],k:"t"},
+ {n:"семья",p:"семье",x:["семья","семью"],k:"t",nq:1},
  {n:"футбол",p:"футболе",x:["футбол","футбола"],k:"t"},
  {n:"Самарканд",p:"Самарканде",x:["Самарканд","Самарканда"],k:"t"},
  {n:"Ташкент",p:"Ташкенте",x:["Ташкент","Ташкента"],k:"t"},
@@ -59,8 +59,8 @@ const V=[
  {inf:"думать",f1:"думаю",f3:"думает",ok:["p","t"]},
  {inf:"рассказывать",f1:"рассказываю",f3:"рассказывает",ok:["p","t"]},
  {inf:"спрашивать",f1:"спрашиваю",f3:"спрашивает",ok:["p","t"]},
- {inf:"мечтать",f1:"мечтаю",f3:"мечтает",ok:["t"],only:["поездка","отпуск","каникулы","семья","музыка","футбол","шахматы"]},
- {inf:"читать",f1:"читаю",f3:"читает",ok:["t"],only:["Самарканд","Ташкент","город","книга","погода","музыка","футбол","шахматы","поездка","школа","гостиница","каникулы","письмо"]},
+ {inf:"мечтать",f1:"мечтаю",f3:"мечтает",ok:["t"],only:["поездка","отпуск","каникулы","семья","музыка","футбол"]},
+ {inf:"читать",f1:"читаю",f3:"читает",ok:["t"],only:["Самарканд","Ташкент","город","книга","погода","музыка","футбол","шахматы","поездка","школа","гостиница","каникулы"]},
  {inf:"вспоминать",f1:"вспоминаю",f3:"вспоминает",ok:["p","t"],only:["детство","друг","друзья","родители","мама","семья","отпуск","поездка","школа","каникулы","брат","сестра","подруга"]}
 ];
 const SUBJ=["Я","Нодира","Алишер","Ахмад","Анна","Кейт","Мария","Реза"];
@@ -82,9 +82,9 @@ const okRec=(s,r,v)=>{
 const pre=r=>/^[АОУИЭаоуиэ]/.test(r.n)?"об":"о";
 const wrongs=r=>r.x;
 // предложение: {s,v,r,form,full,hole,tiles}
-function sent(pk){
- let v,s,r,t=0;
- do{v=pk(V);s=pk(SUBJ);const pool=NN.filter(x=>x.n!=="Мария"||s==="Я").filter(x=>okRec(s,x,v));r=pool.length?pk(pool):null;t++}while(!r&&t<200);
+function sent(pk,o){
+ o=o||{};let v,s,r,t=0;
+ do{v=pk(V);s=pk(SUBJ);const pool=NN.filter(x=>x.n!=="Мария"||s==="Я").filter(x=>!(o.q&&x.nq)).filter(x=>!(o.ob&&!x.ob)).filter(x=>okRec(s,x,v));r=pool.length?pk(pool):null;t++}while(!r&&t<200);
  const form=s==="Я"?v.f1:v.f3;
  const op=pre(r);
  const mk=w=>[s,form,op,w].join(" ")+".";
@@ -98,7 +98,7 @@ function bank(sh,pk){
  const mk=(o,r)=>{const s=sh(o);return {o:s,a:s.indexOf(r)}};
  const B={};
  // --- вопрос к слову: «о ком?» или «о чём?»
- B.ky=()=>{const x=sent(pk);const q=x.r.k==="p"?"о ком?":"о чём?";
+ B.ky=()=>{const x=sent(pk,{q:1});const q=x.r.k==="p"?"о ком?":"о чём?";
   const txt=`${[x.s,x.form,x.op].join(" ")} «${x.r.p}».`;
   const m=mk(["о ком?","о чём?"],q);
   return {t:"choice",q:[INKY,txt],o:m.o,a:m.a,
@@ -120,7 +120,7 @@ function bank(sh,pk){
    const s=pk(subs),v=pk(vs);const m=mk(["о","об","обо"],"обо");
    return {t:"choice",q:[INOB,`${s} ${v} … мне.`],o:m.o,a:m.a,
     why:Y(`«Мне» — особая форма: «обо мне».`,`«Мне» — alohida shakl: «обо мне».`,`«Мне» is a special form: «обо мне».`)}}
-  const x=sent(pk);const m=mk(["о","об","обо"],x.op);
+  const x=sent(pk,{ob:pk([0,1,2])===0});const m=mk(["о","об","обо"],x.op);
   return {t:"choice",q:[INOB,[x.s,x.form,"…",x.r.p].join(" ")+"."],o:m.o,a:m.a,
    why:x.op==="об"?Y(`${x.r.p} — слово начинается с гласной: «об ${x.r.p}».`,`${x.r.p} — unli bilan boshlanadi: «об ${x.r.p}».`,`${x.r.p} starts with a vowel: «об ${x.r.p}».`):Y(`${x.r.p} — слово начинается с согласной: «о ${x.r.p}».`,`${x.r.p} — undosh bilan boshlanadi: «о ${x.r.p}».`,`${x.r.p} starts with a consonant: «о ${x.r.p}».`)}};
  // --- о нём / о ней / о них / обо мне
@@ -141,14 +141,14 @@ function bank(sh,pk){
  // --- где? о ком? о чём? с кем?
  B.ky2=()=>{
   const k=pk([0,1,2,3]);let txt,ans,why;
-  if(k===0){const x=sent(pk);txt=`${[x.s,x.form,x.op].join(" ")} «${x.r.p}».`;ans=x.r.k==="p"?"о ком?":"о чём?";why=ans==="о ком?"?Y(`«${x.op} ${x.r.p}» — человек, о котором говорят: «о ком?».`,`«${x.op} ${x.r.p}» — odam haqida: «о ком?» (kim haqida?).`,`«${x.op} ${x.r.p}» is a person we talk about: «о ком?» (about whom?).`):Y(`«${x.op} ${x.r.p}» — тема: «о чём?».`,`«${x.op} ${x.r.p}» — mavzu: «о чём?» (nima haqida?).`,`«${x.op} ${x.r.p}» is a topic: «о чём?» (about what?).`)}
+  if(k===0){const x=sent(pk,{q:1});txt=`${[x.s,x.form,x.op].join(" ")} «${x.r.p}».`;ans=x.r.k==="p"?"о ком?":"о чём?";why=ans==="о ком?"?Y(`«${x.op} ${x.r.p}» — человек, о котором говорят: «о ком?».`,`«${x.op} ${x.r.p}» — odam haqida: «о ком?» (kim haqida?).`,`«${x.op} ${x.r.p}» is a person we talk about: «о ком?» (about whom?).`):Y(`«${x.op} ${x.r.p}» — тема: «о чём?».`,`«${x.op} ${x.r.p}» — mavzu: «о чём?» (nima haqida?).`,`«${x.op} ${x.r.p}» is a topic: «о чём?» (about what?).`)}
   else if(k===1){
    const place=pk([["живёт","Самарканде",["Нодира","Алишер","Ахмад"]],["живёт","Ташкенте",["Анна","Мария","Кейт","Реза"]],["работает","гостинице",["Администратор"]],["работает","школе",["Кейт"]],["играет","парке",["Алишер"]],["гуляет","парке",["Нодира","Ахмад","Анна","Мария"]]]);
    const s=pk(place[2]);txt=`${s} ${place[0]} «в ${place[1]}».`;ans="где?";why=Y(`«в ${place[1]}» — место: «где?».`,`«в ${place[1]}» — joy: «где?» (qayerda?).`,`«в ${place[1]}» is a place: «где?» (where?).`)}
   else if(k===2){
    const s=pk(["Нодира","Алишер","Ахмад","Анна"]);const fr=(s==="Нодира"||s==="Анна")?"подругой":"другом";const ps=[["гуляет",fr],["обедает","мамой"],["разговаривает",fr]];
    const c=pk(ps);txt=`${s} ${c[0]} «с ${c[1]}».`;ans="с кем?";why=Y(`«с ${c[1]}» — вместе: «с кем?».`,`«с ${c[1]}» — birga: «с кем?» (kim bilan?).`,`«с ${c[1]}» is together: «с кем?» (with whom?).`)}
-  else{const x=sent(pk);txt=`${[x.s,x.form,x.op].join(" ")} «${x.r.p}».`;ans=x.r.k==="p"?"о ком?":"о чём?";why=ans==="о ком?"?Y(`«${x.op} ${x.r.p}» — человек, о котором говорят: «о ком?».`,`«${x.op} ${x.r.p}» — odam haqida: «о ком?» (kim haqida?).`,`«${x.op} ${x.r.p}» is a person we talk about: «о ком?» (about whom?).`):Y(`«${x.op} ${x.r.p}» — тема: «о чём?».`,`«${x.op} ${x.r.p}» — mavzu: «о чём?» (nima haqida?).`,`«${x.op} ${x.r.p}» is a topic: «о чём?» (about what?).`)}
+  else{const x=sent(pk,{q:1});txt=`${[x.s,x.form,x.op].join(" ")} «${x.r.p}».`;ans=x.r.k==="p"?"о ком?":"о чём?";why=ans==="о ком?"?Y(`«${x.op} ${x.r.p}» — человек, о котором говорят: «о ком?».`,`«${x.op} ${x.r.p}» — odam haqida: «о ком?» (kim haqida?).`,`«${x.op} ${x.r.p}» is a person we talk about: «о ком?» (about whom?).`):Y(`«${x.op} ${x.r.p}» — тема: «о чём?».`,`«${x.op} ${x.r.p}» — mavzu: «о чём?» (nima haqida?).`,`«${x.op} ${x.r.p}» is a topic: «о чём?» (about what?).`)}
   const m=mk(["о ком?","о чём?","с кем?","где?"],ans);return {t:"choice",q:[INK2,txt],o:m.o,a:m.a,why}};
  // --- порядок слов
  B.ord=()=>{const x=sent(pk);const base=[x.s,x.form];const tiles=[...base,x.op,x.r.p];
@@ -158,7 +158,7 @@ function bank(sh,pk){
  B.st=(x)=>{x=x||pk(STRS);const raw=x.replace("'","");const at=x.indexOf("'")-1;
   const vows=[...raw].map((c,i)=>[c,i]).filter(([c])=>/[аеиоуыэюя]/.test(c));
   const mark=i=>raw.slice(0,i+1)+"\u0301"+raw.slice(i+1);const right=mark(at);const others=sh(vows.map(v=>v[1]).filter(i=>i!==at)).slice(0,2).map(mark);
-  return {t:"choice",q:[I("Urgʻu qayerda?","Where is the stress?","Где ударение?"),`«${raw}»`],o:sh([right,...others]),a:null,right,ns:1,nr:1,
+  return {t:"choice",q:[I("Где ударение? — Urgʻu qayerda?","Где ударение? — Where is the stress?","Где ударение?"),`«${raw}»`],o:sh([right,...others]),a:null,right,ns:1,nr:1,
    why:Y("Правильно: "+right+".","Toʻgʻri: "+right+".","Correct: "+right+".")}};
  return B;
 }

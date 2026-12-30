@@ -19,7 +19,8 @@ window.RKI_COURSE={
   "A2-4":{ru:"Делаю и сделал",uz:"Qilaman va qildim",en:"I do and I did"},
   "A2-5":{ru:"Просьбы и советы",uz:"Iltimos va maslahatlar",en:"Requests and advice"},
   "A2-6":{ru:"Кому?",uz:"Kimga?",en:"To whom?"},
-  "A2-7":{ru:"С кем? Чем?",uz:"Kim bilan? Nima bilan?",en:"With whom? With what?"}
+  "A2-7":{ru:"С кем? Чем?",uz:"Kim bilan? Nima bilan?",en:"With whom? With what?"},
+  "A2-8":{ru:"Где и как?",uz:"Qayerda va qanday?",en:"Where and how?"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -217,7 +218,15 @@ window.RKI_COURSE={
   {id:"a2-7-4",n:"A2-7.4",module:"A2-7",title:{ru:"Над, под, перед, за, между, рядом с",uz:"Ustida, ostida, oldida, orqasida, oraligʻida",en:"Above, under, in front of, behind, between"},
    sub:{ru:"над столом, за парком",uz:"над столом, за парком",en:"над столом, за парком"}},
   {id:"a2-7-5",n:"A2-7.5",module:"A2-7",title:{ru:"Интересоваться, заниматься, знакомиться",uz:"Qiziqish, shugʻullanish, tanishish",en:"To be interested, to do, to meet"},
-   sub:{ru:"интересоваться музыкой, знакомиться с",uz:"интересоваться музыкой, знакомиться с",en:"интересоваться музыкой, знакомиться с"}}
+   sub:{ru:"интересоваться музыкой, знакомиться с",uz:"интересоваться музыкой, знакомиться с",en:"интересоваться музыкой, знакомиться с"}},
+  {id:"a2-8-1",n:"A2-8.1",module:"A2-8",title:{ru:"В саду, в лесу: -у/-ю",uz:"Bogʻda, oʻrmonda: -u/-yu",en:"In the garden, in the forest: -у/-ю"},
+   sub:{ru:"в саду, в лесу, на мосту",uz:"в саду, в лесу, на мосту",en:"в саду, в лесу, на мосту"}},
+  {id:"a2-8-2",n:"A2-8.2",module:"A2-8",title:{ru:"О ком? О чём?",uz:"Kim haqida? Nima haqida?",en:"About whom? About what?"},
+   sub:{ru:"о маме, о работе, об Алишере",uz:"о маме, о работе, об Алишере",en:"о маме, о работе, об Алишере"}},
+  {id:"a2-8-3",n:"A2-8.3",module:"A2-8",title:{ru:"Что где стоит, лежит, висит?",uz:"Nima qayerda turadi, yotadi, osilib turadi?",en:"What stands, lies, hangs where?"},
+   sub:{ru:"стоит, лежит, висит; ставить, класть",uz:"стоит, лежит, висит; ставить, класть",en:"стоит, лежит, висит; ставить, класть"}},
+  {id:"a2-8-4",n:"A2-8.4",module:"A2-8",title:{ru:"В новых домах, о хороших друзьях",uz:"Yangi uylarda, yaxshi doʻstlar haqida",en:"In new houses, about good friends"},
+   sub:{ru:"в домах, о друзьях, в новом доме",uz:"в домах, о друзьях, в новом доме",en:"в домах, о друзьях, в новом доме"}}
 
  ]
 };

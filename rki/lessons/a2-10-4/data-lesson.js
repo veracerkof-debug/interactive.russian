@@ -8,7 +8,7 @@ LESSON.dlg=[
   "t": "Диалог 1. Дома",
   "l": [
    ["Ноди'ра: ","Алишер, уже восемь часов. Ты должен идти в школу.","Alisher, soat sakkiz boʻldi. Sen maktabga borishing kerak.","Alisher, it is eight o'clock already. You must go to school."],
-   ["Алише'р: ","Я знаю, opa. Но я ещё не готов. Мне нужна тетрадь.","Bilaman, opa. Lekin men hali tayyor emasman. Menga daftar kerak.","I know, opa. But I am not ready yet. I need a notebook."],
+   ["Алише'р: ","Я знаю, Нодира. Но я ещё не готов. Мне нужна тетрадь.","Bilaman, opa. Lekin men hali tayyor emasman. Menga daftar kerak.","I know, Nodira. But I am not ready yet. I need a notebook."],
    ["Ноди'ра: ","Вот тетрадь. Тебе нужна ещё ручка?","Mana daftar. Yana ruchka kerakmi?","Here is the notebook. Do you need a pen too?"],
    ["Алише'р: ","Да, мне нужна ручка.","Ha, menga ruchka kerak.","Yes, I need a pen."],
    ["Ноди'ра: ","Вот ручка. Я рада тебе помочь.","Mana ruchka. Senga yordam berganimdan xursandman.","Here is a pen. I am glad to help you."],
@@ -25,7 +25,7 @@ LESSON.dlg=[
    ["Продаве'ц: ","Тогда ему нужна большая куртка. Вот красная и вот синяя.","Unda unga katta kurtka kerak. Mana qizil, mana koʻk.","Then he needs a big jacket. Here is a red one and here is a blue one."],
    ["Ре'за: ","Синяя куртка дешевле, чем красная?","Koʻk kurtka qizildan arzonroqmi?","Is the blue jacket cheaper than the red one?"],
    ["Продаве'ц: ","Да, синяя дешевле. Но красная лучше, она тёплая.","Ha, koʻki arzonroq. Lekin qizili yaxshiroq, u iliq.","Yes, the blue one is cheaper. But the red one is better, it is warm."],
-   ["Ре'за: ","Хорошо, я согласен. Красная куртка мне нужна.","Yaxshi, men roziman. Menga qizil kurtka kerak.","Good, I agree. I need the red jacket."]
+   ["Ре'за: ","Хорошо, я согласен. Дайте красную куртку.","Yaxshi, men roziman. Qizil kurtkani bering.","Good, I agree. Give me the red jacket."]
   ]
  },
  {
@@ -110,17 +110,17 @@ LESSON.text={
 LESSON.models=[
  {
   "ru": "Должен, рад, нужен. Он должен идти. Она должна идти. Они должны идти. Я рад, она рада, мы рады. Мне нужен словарь. Мне нужна ручка. Мне нужно молоко. Мне нужны тетради.",
-  "uz": "Должен, рад, нужен. Он должен идти. Она должна идти. Они должны идти. Я рад, она рада, мы рады. Мне нужен словарь. Мне нужна ручка. Мне нужно молоко. Мне нужны тетради.",
-  "en": "Должен, рад, нужен. Он должен идти. Она должна идти. Они должны идти. Я рад, она рада, мы рады. Мне нужен словарь. Мне нужна ручка. Мне нужно молоко. Мне нужны тетради."
+  "uz": "Lozim, xursand, kerak. U borishi lozim (erkak). U borishi lozim (ayol). Ular borishi lozim. Men xursandman, u xursand, biz xursandmiz. Menga lugʻat kerak. Menga ruchka kerak. Menga sut kerak. Menga daftarlar kerak.",
+  "en": "Must, glad, needed. He must go. She must go. They must go. I am glad, she is glad, we are glad. I need a dictionary. I need a pen. I need milk. I need notebooks."
  },
  {
   "ru": "Какой он? — Он высокий и добрый. Какая она? — Она спокойная. Какие у неё волосы? — У неё светлые волосы. Какой у неё характер? — Она внимательная.",
-  "uz": "Qanday? Какой он? — Он высокий и добрый. Какая она? — Она спокойная. Какие у неё волосы? — У неё светлые волосы. Какой у неё характер? — Она внимательная.",
-  "en": "What kind? Какой он? — Он высокий и добрый. Какая она? — Она спокойная. Какие у неё волосы? — У неё светлые волосы. Какой у неё характер? — Она внимательная."
+  "uz": "U qanday? — U baland boʻyli va mehribon. U qanday (ayol)? — U xotirjam. Sochlari qanday? — Sochlari och rangli. Xarakteri qanday? — U eʼtiborli.",
+  "en": "What is he like? — He is tall and kind. What is she like? — She is calm. What is her hair like? — She has light hair. What is her character like? — She is attentive."
  },
  {
   "ru": "Итог модуля: новый, новая, новое, новые. Быстрее, лучше, дешевле. Самый большой, самая красивая. Такой же, такая же.",
-  "uz": "Modul yakuni: новый, новая, новое, новые. Быстрее, лучше, дешевле. Самый большой, самая красивая. Такой же, такая же.",
-  "en": "Module review: новый, новая, новое, новые. Быстрее, лучше, дешевле. Самый большой, самая красивая. Такой же, такая же."
+  "uz": "Modul yakuni: yangi (erkak, ayol, oʻrta, koʻplik). Tezroq, yaxshiroq, arzonroq. Eng katta, eng chiroyli. Xuddi shunday.",
+  "en": "Module review: new (m., f., n., pl.). Faster, better, cheaper. The biggest, the most beautiful. The same."
  }
 ];

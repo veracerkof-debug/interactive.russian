@@ -9,11 +9,11 @@ const {P,Y,I,ac,shuffle,sample,rnd,WORDS,tl}=E;
 const A=s=>s.replace(/'/g,"\u0301");
 const strip=s=>s.replace(/'/g,"");
 const IN=(ru,uz,en)=>I(A(ru)+" — "+uz,A(ru)+" — "+en,A(ru));
-const INSG=IN("Выберите слово.","Soʻzni tanlang.","Choose the word.");
-const INGD=IN("Выберите слово по роду и числу.","Soʻzni jins va son boʻyicha tanlang.","Choose the word by gender and number.");
-const INTY=IN("Напишите нужную форму. В скобках — начальная форма.","Kerakli shaklni yozing. Qavsda — boshlangʻich shakl.","Type the right form. In brackets — the first form.");
-const INQ=IN("Выберите слово «какой» в нужной форме.","«Какой» soʻzini kerakli shaklda tanlang.","Choose the word «какой» in the right form.");
-const INO=IN("Составьте предложение.","Soʻzlardan gap tuzing. Bir nechta tartib toʻgʻri; asosiylari qabul qilinadi.","Make a sentence. Several orders are right; the main ones are accepted.");
+const INSG=IN("Вы'берите сло'во.","Soʻzni tanlang.","Choose the word.");
+const INGD=IN("Вы'берите сло'во по ро'ду и числу'.","Soʻzni jins va son boʻyicha tanlang.","Choose the word by gender and number.");
+const INTY=IN("Напиши'те ну'жную фо'рму. В ско'бках — нача'льная фо'рма.","Kerakli shaklni yozing. Qavsda — boshlangʻich shakl.","Type the right form. In brackets — the first form.");
+const INQ=IN("Вы'берите сло'во «како'й» в ну'жной фо'рме.","«Какой» soʻzini kerakli shaklda tanlang.","Choose the word «какой» in the right form.");
+const INO=IN("Соста'вьте предложе'ние.","Soʻzlardan gap tuzing.","Make a sentence.");
 /* ---------- прилагательные: окончания по типам; основа — со знаком ударения (для «ё» знак не нужен) ---------- */
 // m, n: [И, Р, Д, Т, П]; f: [И, В, Р=Д=Т=П]; p: [И, Р, Д, Т, П]
 const EN={
@@ -107,39 +107,40 @@ const thing=n=>n.cl==="cl"||n.cl==="pl"||n.cl==="wk";
 const only=(...ids)=>ids;
 const FR=[
  // [падеж, шаблон, группа с предлогом, существительные, сигнал, число героя]
- {c:"A",tpl:"{S} хочет купить {A} {N}.",np:"{A} {N}",N:["куртка","юбка","шапка","сумка","платье","костюм","свитер","шарф"],sig:["хочет купить → что?","hochet kupit → nima?","hochet kupit → what?"],S:1},
- {c:"A",tpl:"{S} видит {A} {N}.",np:"{A} {N}",N:["друг","брат","студент","подруга","студентка","турист","школа","гостиница","парк","магазин","кафе"],sig:["видит → кого? что?","vidit → kimni? nimani?","vidit → whom? what?"],S:1},
- {c:"A",tpl:"Мы идём в {A} {N}.",np:"в {A} {N}",N:["магазин","парк","школа","гостиница","кафе"],sig:["идём в → куда? (что?)","idyom v → qayerga? (nimaga?)","idyom v → where to?"]},
- {c:"G",tpl:"В магазине нет {A} {N}.",np:"нет {A} {N}",N:["куртка","юбка","шапка","сумка","платье","костюм","свитер","шарф"],sig:["нет → чего?","net → nima?","net → of what?"]},
- {c:"G",tpl:"У {A} {N} есть сестра.",np:"у {A} {N}",N:["друг","подруга","студент","студентка","турист","брат"],sig:["у → у кого?","u → kimda?","u → at whose?"]},
- {c:"G",tpl:"Мы пришли из {A} {N}.",np:"из {A} {N}",N:["магазин","парк","школа","гостиница","кафе"],sig:["из → откуда? из чего?","iz → qayerdan?","iz → from where?"]},
- {c:"G",tpl:"Это подарок для {A} {N}.",np:"для {A} {N}",N:["друг","подруга","студентка","студент","брат"],sig:["для → для кого?","dlya → kim uchun?","dlya → for whom?"]},
- {c:"G",tpl:"Около {A} {N} стоит машина.",np:"около {A} {N}",N:["магазин","школа","гостиница","кафе","вокзал","дом","парк"],sig:["около → около чего?","okolo → nima yonida?","okolo → near what?"]},
- {c:"D",tpl:"{S} звонит {A} {N}.",np:"{A} {N}",N:["друг","подруга","брат","студент","студентка"],sig:["звонит → кому?","zvonit → kimga?","zvonit → to whom?"],S:1},
- {c:"D",tpl:"{S} идёт к {A} {N}.",np:"к {A} {N}",N:["друг","подруга","врач","студент","студентка","учительница"],sig:["идёт к → к кому?","idyot k → kimning oldiga?","idyot k → to whom?"],S:1},
- {c:"D",tpl:"{S} помогает {A} {N}.",np:"{A} {N}",N:["студент","студентка","турист","друг","подруга"],sig:["помогает → кому?","pomogaet → kimga?","pomogaet → whom?"],S:1,adult:1},
- {c:"I",tpl:"{S} гуляет с {A} {N}.",np:"с {A} {N}",N:["друг","подруга","студент","студентка","брат"],sig:["с (вместе) → с кем?","s (birga) → kim bilan?","s (together) → with whom?"],S:1,pair:1},
- {c:"I",tpl:"Машина стоит перед {A} {N}.",np:"перед {A} {N}",N:["магазин","школа","гостиница","кафе","вокзал","дом"],sig:["перед → перед чем?","pered → nima oldida?","pered → in front of what?"]},
- {c:"I",tpl:"Парк рядом с {A} {N}.",np:"рядом с {A} {N}",N:["школа","гостиница","кафе","вокзал","дом","магазин"],sig:["рядом с → рядом с чем?","ryadom s → nima yonida?","ryadom s → next to what?"]},
- {c:"P",tpl:"Мы живём в {A} {N}.",np:"в {A} {N}",N:["дом","квартира","город","гостиница"],sig:["живём в → где?","zhivyom v → qayerda?","zhivyom v → where?"]},
- {c:"P",tpl:"Мы были в {A} {N}.",np:"в {A} {N}",N:["магазин","парк","кафе","гостиница","школа","город"],sig:["были в → где?","bili v → qayerda?","bili v → where?"]},
- {c:"P",tpl:"{S} говорит о {A} {N}.",np:"о {A} {N}",N:["друг","подруга","магазин","работа","школа","студент"],sig:["говорит о → о ком? о чём?","govorit o → kim haqida? nima haqida?","govorit o → about whom? about what?"],S:1}
+ {c:"A",tpl:"{S} хочет купить {A} {N}.",np:"{A} {N}",N:["куртка","юбка","шапка","сумка","платье","костюм","свитер","шарф"],sig:["хочет купить → что?","«хочет купить» → nima?","«хочет купить» → what?"],S:1},
+ {c:"A",tpl:"{S} видит {A} {N}.",np:"{A} {N}",N:["друг","брат","студент","подруга","студентка","турист","школа","гостиница","парк","магазин","кафе"],sig:["видит → кого? что?","«видит» → kimni? nimani?","«видит» → whom? what?"],S:1},
+ {c:"A",tpl:"Мы идём в {A} {N}.",np:"в {A} {N}",N:["магазин","парк","школа","гостиница","кафе"],sig:["идём в → куда? (что?)","«идём в» → qayerga? (nimaga?)","«идём в» → where to?"]},
+ {c:"G",tpl:"В магазине нет {A} {N}.",np:"нет {A} {N}",N:["куртка","юбка","шапка","сумка","платье","костюм","свитер","шарф"],sig:["нет → чего?","«нет» → nimaning?","«нет» → of what?"]},
+ {c:"G",tpl:"У {A} {N} есть сестра.",np:"у {A} {N}",N:["друг","подруга","студент","студентка","турист","брат"],sig:["у → у кого?","«у» → kimda?","«у» → at whose?"]},
+ {c:"G",tpl:"Мы пришли из {A} {N}.",np:"из {A} {N}",N:["магазин","парк","школа","гостиница","кафе"],sig:["из → откуда? из чего?","«из» → qayerdan?","«из» → from where?"]},
+ {c:"G",tpl:"Это подарок для {A} {N}.",np:"для {A} {N}",N:["друг","подруга","студентка","студент","брат"],sig:["для → для кого?","«для» → kim uchun?","«для» → for whom?"]},
+ {c:"G",tpl:"Около {A} {N} стоит машина.",np:"около {A} {N}",N:["магазин","школа","гостиница","кафе","вокзал","дом","парк"],sig:["около → около чего?","«около» → nima yonida?","«около» → near what?"]},
+ {c:"D",tpl:"{S} звонит {A} {N}.",np:"{A} {N}",N:["друг","подруга","брат","студент","студентка"],sig:["звонит → кому?","«звонит» → kimga?","«звонит» → to whom?"],S:1},
+ {c:"D",tpl:"{S} идёт к {A} {N}.",np:"к {A} {N}",N:["друг","подруга","врач","студент","студентка","учительница"],sig:["идёт к → к кому?","«идёт к» → kimning oldiga?","«идёт к» → to whom?"],S:1},
+ {c:"D",tpl:"{S} помогает {A} {N}.",np:"{A} {N}",N:["студент","студентка","турист","друг","подруга"],sig:["помогает → кому?","«помогает» → kimga?","«помогает» → whom?"],S:1,adult:1},
+ {c:"I",tpl:"{S} гуляет с {A} {N}.",np:"с {A} {N}",N:["друг","подруга","студент","студентка","брат"],sig:["с (вместе) → с кем?","«с (вместе)» → kim bilan?","«с (вместе)» → with whom?"],S:1,pair:1},
+ {c:"I",tpl:"Машина стоит перед {A} {N}.",np:"перед {A} {N}",N:["магазин","школа","гостиница","кафе","вокзал","дом"],sig:["перед → перед чем?","«перед» → nima oldida?","«перед» → in front of what?"]},
+ {c:"I",tpl:"Парк рядом с {A} {N}.",np:"рядом с {A} {N}",N:["школа","гостиница","кафе","вокзал","дом","магазин"],sig:["рядом с → рядом с чем?","«рядом с» → nima yonida?","«рядом с» → next to what?"]},
+ {c:"P",tpl:"Мы живём в {A} {N}.",np:"в {A} {N}",N:["дом","квартира","город","гостиница"],sig:["живём в → где?","«живём в» → qayerda?","«живём в» → where?"]},
+ {c:"P",tpl:"Мы были в {A} {N}.",np:"в {A} {N}",N:["магазин","парк","кафе","гостиница","школа","город"],sig:["были в → где?","«были в» → qayerda?","«были в» → where?"]},
+ {c:"P",tpl:"{S} говорит о {A} {N}.",np:"о {A} {N}",N:["друг","подруга","магазин","работа","школа","студент"],sig:["говорит о → о ком? о чём?","«говорит о» → kim haqida? nima haqida?","«говорит о» → about whom? about what?"],S:1}
 ];
 // мн. ч.
 const FRP=[
- {c:"A",tpl:"{S} купила {A} {N}.",np:"{A} {N}",N:["брюки","куртки","шапки","юбки","платья"],sig:["купила → что?","kupila → nimani?","kupila → what?"],S:"F"},
- {c:"A",tpl:"{S} видит {A} {N}.",np:"{A} {N}",N:["друзья","студенты","туристы","подруги"],sig:["видит → кого?","vidit → kimni?","vidit → whom?"],S:1},
- {c:"G",tpl:"В городе нет {A} {N}.",np:"нет {A} {N}",N:["магазины"],sig:["нет → чего?","net → nima?","net → of what?"]},
- {c:"G",tpl:"У {A} {N} есть машина.",np:"у {A} {N}",N:["друзья","студенты","подруги"],sig:["у → у кого?","u → kimda?","u → at whose?"]},
- {c:"D",tpl:"{S} звонит {A} {N}.",np:"{A} {N}",N:["друзья","студенты","подруги"],sig:["звонит → кому?","zvonit → kimga?","zvonit → to whom?"],S:1,adult:1},
- {c:"D",tpl:"{S} помогает {A} {N}.",np:"{A} {N}",N:["студенты","туристы","друзья"],sig:["помогает → кому?","pomogaet → kimga?","pomogaet → whom?"],S:1,adult:1},
- {c:"I",tpl:"{S} гуляет с {A} {N}.",np:"с {A} {N}",N:["друзья","студенты","подруги"],sig:["с (вместе) → с кем?","s (birga) → kim bilan?","s (together) → with whom?"],S:1,pair:1},
- {c:"P",tpl:"Мы были в {A} {N}.",np:"в {A} {N}",N:["магазины"],sig:["были в → где?","bili v → qayerda?","bili v → where?"]},
- {c:"P",tpl:"{S} говорит о {A} {N}.",np:"о {A} {N}",N:["друзья","подруги","студенты","магазины"],sig:["говорит о → о ком? о чём?","govorit o → kim haqida? nima haqida?","govorit o → about whom? about what?"],S:1}
+ {c:"A",tpl:"{S} купила {A} {N}.",np:"{A} {N}",N:["брюки","куртки","шапки","юбки","платья"],sig:["купила → что?","«купила» → nimani?","«купила» → what?"],S:"F"},
+ {c:"A",tpl:"{S} видит {A} {N}.",np:"{A} {N}",N:["друзья","студенты","туристы","подруги"],sig:["видит → кого?","«видит» → kimni?","«видит» → whom?"],S:1},
+ {c:"G",tpl:"В городе нет {A} {N}.",np:"нет {A} {N}",N:["магазины"],sig:["нет → чего?","«нет» → nimaning?","«нет» → of what?"]},
+ {c:"G",tpl:"У {A} {N} есть машина.",np:"у {A} {N}",N:["друзья","студенты","подруги"],sig:["у → у кого?","«у» → kimda?","«у» → at whose?"]},
+ {c:"D",tpl:"{S} звонит {A} {N}.",np:"{A} {N}",N:["друзья","студенты","подруги"],sig:["звонит → кому?","«звонит» → kimga?","«звонит» → to whom?"],S:1,adult:1},
+ {c:"D",tpl:"{S} помогает {A} {N}.",np:"{A} {N}",N:["студенты","туристы","друзья"],sig:["помогает → кому?","«помогает» → kimga?","«помогает» → whom?"],S:1,adult:1},
+ {c:"I",tpl:"{S} гуляет с {A} {N}.",np:"с {A} {N}",N:["друзья","студенты","подруги"],sig:["с (вместе) → с кем?","«с (вместе)» → kim bilan?","«с (вместе)» → with whom?"],S:1,pair:1},
+ {c:"P",tpl:"Мы были в {A} {N}.",np:"в {A} {N}",N:["магазины"],sig:["были в → где?","«были в» → qayerda?","«были в» → where?"]},
+ {c:"P",tpl:"{S} говорит о {A} {N}.",np:"о {A} {N}",N:["друзья","подруги","студенты","магазины"],sig:["говорит о → о ком? о чём?","«говорит о» → kim haqida? nima haqida?","«говорит о» → about whom? about what?"],S:1}
 ];
 // героя подбираем по существительному и рамке
 function hero(fr,n,pk){
  if(!fr.S)return "";
+ if(n.id==="брат")return "Нодира";   // в базе героев брат есть только у Нодиры (Алишер)
  if(fr.pair){ // «гуляет с»: женщины — с подругой, студенткой; мужчины — с другом, студентом; Алишер — с другом, братом
   if(n.id==="подруга"||n.id==="студентка"||n.id==="подруги")return pk(FW);
   if(n.id==="друг"||n.id==="студент")return pk(MW.concat(n.id==="друг"?[KID]:[]));
@@ -158,10 +159,10 @@ function hero(fr,n,pk){
 function build(pk,pl){
  const L=pl?FRP:FR;const fr=pk(L);
  const n=(pl?PN:NO)[pk(fr.N)];
- let a;do{a=adjFor(n,pk)}while((/ о \{A\}/.test(fr.tpl)&&/^[аоуэи]/.test(a))||(/ с \{A\}/.test(fr.tpl)&&/^с/.test(a)));   // «о» → «об» и «с» → «со» здесь не нужны
+ const S=hero(fr,n,pk);
+ let a;do{a=adjFor(n,pk)}while((/ о \{A\}/.test(fr.tpl)&&/^[аоуэи]/.test(a))||(/ с \{A\}/.test(fr.tpl)&&/^с/.test(a))||(a==="розовый"&&/^(Алишер|Ахмад|Реза)$/.test(S)));   // «о» → «об» и «с» → «со» здесь не нужны; розовое — не героям-мужчинам
  const g=pl?"p":n.g;
  const right=af(a,g,fr.c,!!n.an);
- const S=hero(fr,n,pk);
  const nm=nf(n,fr.c);
  const fill=(t,adj)=>t.replace("{S}",S).replace("{A}",adj).replace("{N}",nm);
  return {fr,n,a,g,c:fr.c,right,S,txt:strip(fill(fr.tpl,"…")),np:strip(fill(fr.np,right)),plain:strip(fill(fr.tpl,right)),sig:fr.sig,pl};
@@ -228,7 +229,7 @@ function bank(sh,pk){
  B.ord=()=>{
   const t=pk([0,1,2,3]);let tiles,a;
   if(t===0){const n=NO[pk(["куртка","юбка","шапка","сумка","платье"])],ad=adjFor(n,pk),s=pk(SP),v="купила";
-   const adj=af(ad,n.g,"A",false),nn=nw(nf(n,"A"));tiles=["Вчера",s,v,adj,nn];a=[`Вчера ${s} ${v} ${adj} ${nn}`,`${s} вчера ${v} ${adj} ${nn}`,`${s} ${v} ${adj} ${nn} вчера`]}
+   const adj=af(ad,n.g,"A",false),nn=nw(nf(n,"A"));tiles=["Вчера",s,v,adj,nn];a=[`Вчера ${s} ${v} ${adj} ${nn}`]}
   else if(t===1){const n=NO[pk(["магазин","парк","школа","гостиница","кафе"])],ad=adjFor(n,pk);const adj=af(ad,n.g,"A",false),nn=nw(nf(n,"A"));tiles=["Мы","идём","в",adj,nn];a=[`Мы идём в ${adj} ${nn}`]}
   else if(t===2){const n=NO[pk(["подруга","студентка"])],ad=adjFor(n,pk);const s=pk(FW);const adj=af(ad,n.g,"I",false),nn=nw(nf(n,"I"));tiles=[s,"гуляет","с",adj,nn];a=[`${s} гуляет с ${adj} ${nn}`]}
   else{const n=NO[pk(["дом","квартира","город"])],ad=adjFor(n,pk);const adj=af(ad,n.g,"P",false),nn=nw(nf(n,"P"));tiles=["Мы","живём","в",adj,nn];a=[`Мы живём в ${adj} ${nn}`]}
@@ -263,10 +264,12 @@ const sig=q=>JSON.stringify([q.q,q.w?q.w.slice().sort():"",q.items||"",q.s||"",q
 const TRW=WORDS;
 // вариант ответа без примера: пример (скобка с «—») подсказывает или повторяет вопрос
 const tg=w=>tl(w).replace(/\s*\(.*\)\s*$/,"");
+const BLUE=w=>/^(си'ний|голубо'й)/.test(w[0]);   // «синий» и «голубой» не стоят в одном вопросе (по-узбекски близки)
+const clash=(w,v)=>tg(v)===tg(w)||(BLUE(w)&&BLUE(v));
 function buildTR(){
  const out=[];const seen=new Set();
  const addN=(g,n,fn)=>{let k=0,tries=0;while(k<n&&tries<n*12){tries++;let at=0,o,sg;do{o=fn(tries);sg=g+JSON.stringify(o.q)+(o.t==="type"&&o.a?o.a:"")+(o.w?o.w.slice().sort().join("|"):"");at++}while(seen.has(sg)&&at<400);if(seen.has(sg))continue;seen.add(sg);out.push(Object.assign({g},o));k++}};
- shT(TRW).slice(0,15).forEach(w=>{const others=shT(TRW.filter(v=>v!==w&&tg(v)!==tg(w))).slice(0,2);out.push({g:"tr",t:"tr",w,opts:shT([w,...others]).map(v=>WORDS.indexOf(v))})});
+ shT(TRW).slice(0,15).forEach(w=>{const others=shT(TRW.filter(v=>v!==w&&!clash(w,v))).slice(0,2);out.push({g:"tr",t:"tr",w,opts:shT([w,...others]).map(v=>WORDS.indexOf(v))})});
  addN("gd",14,()=>BT_.gd());
  addN("ca",15,()=>BT_.ca());
  addN("pl",14,()=>BT_.pl());
@@ -280,7 +283,7 @@ function buildTR(){
 const shS=a=>shuffle(a),pkS=a=>rnd(a);
 function buildTE(){
  const B=bank(shS,pkS);const T=[];
- {const w=rnd(TRW);const others=sample(TRW.filter(v=>v!==w&&tg(v)!==tg(w)),2);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
+ {const w=rnd(TRW);const others=sample(TRW.filter(v=>v!==w&&!clash(w,v)),2);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
  const add=fn=>{let o;for(let i=0;i<60;i++){o=fn();if(!T.some(x=>(sig(x)===sig(o)&&x.t===o.t)||(o.t!=="order"&&x.q&&o.q&&Array.isArray(o.q)&&JSON.stringify(x.q)===JSON.stringify(o.q))))break}T.push(o)};
  [()=>B.gd(),()=>B.gd(),()=>B.ca(),()=>B.ca(),()=>B.ca(),()=>B.ca(),()=>B.ca(),()=>B.ca(),()=>B.pl(),()=>B.pl(),()=>B.ty(),()=>B.ty(),()=>B.qu(),()=>B.qu(),()=>B.ord(),()=>B.st()].forEach(add);
  return T.slice(0,17);
@@ -300,9 +303,9 @@ function buildTRKI(){
  const c=(q,o,a,r,u,e)=>T.push({t:"choice",p:P1,q:[q],o,a,why:Y(r,u,e)});
  c("Где Нодира сегодня?",["В большом магазине.","В новой школе.","В маленьком кафе."],0,"В тексте: «Сегодня я в большом магазине».","Matnda: «Сегодня я в большом магазине».","In the text: «Сегодня я в большом магазине».");
  c("С кем Нодира в магазине?",["С подругой.","С Алишером.","С Ахмадом."],1,"В тексте: «в большом магазине с Алишером».","Matnda: «в большом магазине с Алишером».","In the text: «в большом магазине с Алишером».");
- c("Какой куртки нет у Алишера?",["Серой.","Синей.","Тёплой."],2,"В тексте: «У Алишера нет тёплой куртки».","Matnda: «У Алишера нет тёплой куртки».","In the text: «У Алишера нет тёплой куртки».");
+ c("Какой куртки нет у Алишера?",["Тёплой.","Красной.","Чёрной."],0,"В тексте: «У Алишера нет тёплой куртки».","Matnda: «У Алишера нет тёплой куртки».","In the text: «У Алишера нет тёплой куртки».");
  c("Какую куртку хочет примерить Алишер?",["Синюю.","Серую.","Розовую."],0,"В тексте: «Алишер хочет примерить синюю куртку».","Matnda: «Алишер хочет примерить синюю куртку».","In the text: «Алишер хочет примерить синюю куртку».");
- c("Какая куртка маленькая?",["Синяя.","Новая.","Серая."],2,"В тексте: «серая куртка маленькая».","Matnda: «серая куртка маленькая».","In the text: «серая куртка маленькая».");
+ c("Какая куртка маленькая?",["Синяя.","Серая.","Розовая."],1,"В тексте: «серая куртка маленькая».","Matnda: «серая куртка маленькая».","In the text: «серая куртка маленькая».");
  c("Что показывает продавец?",["Серую и синюю куртки.","Новое платье.","Розовую шапку."],0,"В тексте: «Продавец показывает серую и синюю куртки».","Matnda: «Продавец показывает серую и синюю куртки».","In the text: «Продавец показывает серую и синюю куртки».");
  c("Что покупают Нодира и Алишер?",["Синюю куртку.","Серую куртку.","Серую шапку."],1,"В тексте: «Мы покупаем серую куртку».","Matnda: «Мы покупаем серую куртку».","In the text: «Мы покупаем серую куртку».");
  c("Что теперь есть у Алишера?",["Новая шапка.","Новая куртка.","Серый костюм."],1,"В тексте: «Теперь у Алишера есть новая куртка».","Matnda: «Теперь у Алишера есть новая куртка».","In the text: «Теперь у Алишера есть новая куртка».");
@@ -311,8 +314,8 @@ function buildTRKI(){
 /* варианты и подсказки, зависящие от языка, строятся при показе */
 const hd=s=>ac(s).replace(/\?$/,"");   // слово в вопросе «Что значит «…»?»: без второго знака вопроса
 function resolve(q){
- if(q.t==="tr")return {t:"choice",q:I(`«${hd(q.w[0])}» nimani anglatadi?`,`What does «${hd(q.w[0])}» mean?`,`Что значит «${hd(q.w[0])}»?`),o:q.opts.map(i=>ac(tg(WORDS[i]))),a:q.opts.indexOf(WORDS.indexOf(q.w)),why:Y(`${ac(q.w[0])} — ${ac(tl(q.w))}.`),tr:1,pl:1};
- if(q.tw&&q.ow)return {t:"choice",q:I(`«${hd(q.tw[0])}» nimani anglatadi?`,`What does «${hd(q.tw[0])}» mean?`,`Что значит «${hd(q.tw[0])}»?`),o:q.ow.map(i=>ac(tg(WORDS[i]))),a:q.a,why:Y(`${ac(q.tw[0])} — ${ac(tl(q.tw))}.`),isTr:1,pl:1};
+ if(q.t==="tr")return {t:"choice",q:I(`«${hd(q.w[0])}» nimani anglatadi?`,`What does «${hd(q.w[0])}» mean?`,`Что зна́чит «${hd(q.w[0])}»?`),o:q.opts.map(i=>ac(tg(WORDS[i]))),a:q.opts.indexOf(WORDS.indexOf(q.w)),why:Y(`${ac(q.w[0])} — ${ac(tl(q.w))}.`),tr:1,pl:1};
+ if(q.tw&&q.ow)return {t:"choice",q:I(`«${hd(q.tw[0])}» nimani anglatadi?`,`What does «${hd(q.tw[0])}» mean?`,`Что зна́чит «${hd(q.tw[0])}»?`),o:q.ow.map(i=>ac(tg(WORDS[i]))),a:q.a,why:Y(`${ac(q.tw[0])} — ${ac(tl(q.tw))}.`),isTr:1,pl:1};
  return q;
 }
 return {

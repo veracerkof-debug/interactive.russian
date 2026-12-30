@@ -9,7 +9,7 @@ LESSON.dlg=[
  {
   "t": "Диало'г 1. В магази'не",
   "l": [
-   ["Продаве'ц: ","Здра'вствуйте! Что вы хоти'те?","Assalomu alaykum! Nima xohlaysiz?","Hello! What do you want?"],
+   ["Продаве'ц: ","Здра'вствуйте! Что вы хоти'те?","Assalomu alaykum! Nima xohlaysiz?","Hello! What would you like?"],
    ["Ноди'ра: ","Здра'вствуйте! Мне нужна' ку'ртка.","Assalomu alaykum! Menga kurtka kerak.","Hello! I need a jacket."],
    ["Продаве'ц: ","У нас есть си'няя ку'ртка и се'рая ку'ртка.","Bizda koʻk kurtka va kulrang kurtka bor.","We have a dark blue jacket and a grey jacket."],
    ["Ноди'ра: ","Мо'жно приме'рить си'нюю ку'ртку?","Koʻk kurtkani kiyib koʻrsam boʻladimi?","May I try on the dark blue jacket?"],
@@ -36,7 +36,7 @@ LESSON.dlg=[
    ["Ахма'д: ","Ноди'ра, где ты была' вчера'?","Nodira, kecha qayerda eding?","Nodira, where were you yesterday?"],
    ["Ноди'ра: ","Я была' у подру'ги. Она' живёт в но'вой кварти'ре.","Men dugonamnikida edim. U yangi kvartirada yashaydi.","I was at a friend's. She lives in a new flat."],
    ["Ахма'д: ","Кака'я кварти'ра?","Qanday kvartira?","What kind of flat?"],
-   ["Ноди'ра: ","Больша'я и све'тлая. В большо'й ко'мнате виси'т краси'вая карти'на.","Katta va yorugʻ. Katta xonada chiroyli rasm osilib turibdi.","Big and light. In the big room a beautiful picture hangs."],
+   ["Ноди'ра: ","Больша'я и све'тлая. В большо'й ко'мнате виси'т краси'вая карти'на.","Katta va yorugʻ. Katta xonada chiroyli rasm osilib turibdi.","Big and light. There is a beautiful picture in the big room."],
    ["Ахма'д: ","А кака'я у тебя' подру'га?","Dugonang qanday?","And what kind of friend is she?"],
    ["Ноди'ра: ","До'брая и у'мная. Мы говори'ли о но'вой рабо'те.","Mehribon va aqlli. Biz yangi ish haqida gaplashdik.","Kind and clever. We talked about a new job."]
   ]
@@ -100,17 +100,17 @@ LESSON.text={
 LESSON.models=[
  {
   "ru": "Кто? Что? Како'й? Кака'я? Како'е? Каки'е? — но'вый магази'н, но'вая ку'ртка, но'вое кафе', но'вые брю'ки. Я ви'жу но'вый магази'н, но'вую ку'ртку, но'вого дру'га.",
-  "uz": "Кто? Что? Како'й? Кака'я? Како'е? Каки'е? — но'вый магази'н, но'вая ку'ртка, но'вое кафе', но'вые брю'ки. Я ви'жу но'вый магази'н, но'вую ку'ртку, но'вого дру'га. Men yangi doʻkonni, yangi kurtkani, yangi doʻstimni koʻryapman.",
-  "en": "Кто? Что? Како'й? Кака'я? Како'е? Каки'е? — но'вый магази'н, но'вая ку'ртка, но'вое кафе', но'вые брю'ки. Я ви'жу но'вый магази'н, но'вую ку'ртку, но'вого дру'га. I see a new shop, a new jacket, a new friend."
+  "uz": "Kim? Nima? Qanday? — yangi doʻkon, yangi kurtka, yangi kafe, yangi shim. Men yangi doʻkonni, yangi kurtkani, yangi doʻstimni koʻryapman.",
+  "en": "Who? What? What kind? — a new shop, a new jacket, a new cafe, new trousers. I see a new shop, a new jacket, a new friend."
  },
  {
   "ru": "У кого'? Нет чего'? К кому'? С кем? — у но'вого дру'га, нет но'вой ку'ртки, к но'вому дру'гу, с но'вой подру'гой, с но'вым дру'гом.",
-  "uz": "У кого'? Нет чего'? К кому'? С кем? — у но'вого дру'га, нет но'вой ку'ртки, к но'вому дру'гу, с но'вой подру'гой, с но'вым дру'гом. Yangi doʻstning yonida; yangi kurtka yoʻq; yangi doʻstning oldiga; yangi dugona bilan; yangi doʻst bilan.",
-  "en": "У кого'? Нет чего'? К кому'? С кем? — у но'вого дру'га, нет но'вой ку'ртки, к но'вому дру'гу, с но'вой подру'гой, с но'вым дру'гом. At a new friend's; there is no new jacket; to a new friend; with a new friend (f.); with a new friend."
+  "uz": "Kimda? Nima yoʻq? Kimning oldiga? Kim bilan? — Yangi doʻstning yonida; yangi kurtka yoʻq; yangi doʻstning oldiga; yangi dugona bilan; yangi doʻst bilan.",
+  "en": "At whose? What is missing? To whom? With whom? — At a new friend's; there is no new jacket; to a new friend; with a new friend (f.); with a new friend."
  },
  {
   "ru": "Где? О ком? О чём? — в но'вом магази'не, в но'вой кварти'ре, в но'вом кафе', о но'вом дру'ге, о но'вых друзья'х.",
-  "uz": "Где? О ком? О чём? — в но'вом магази'не, в но'вой кварти'ре, в но'вом кафе', о но'вом дру'ге, о но'вых друзья'х. Yangi doʻkonda, yangi kvartirada, yangi kafeda; yangi doʻst haqida; yangi doʻstlar haqida.",
-  "en": "Где? О ком? О чём? — в но'вом магази'не, в но'вой кварти'ре, в но'вом кафе', о но'вом дру'ге, о но'вых друзья'х. In a new shop, in a new flat, in a new cafe; about a new friend; about new friends."
+  "uz": "Qayerda? Kim haqida? Nima haqida? — Yangi doʻkonda, yangi kvartirada, yangi kafeda; yangi doʻst haqida; yangi doʻstlar haqida.",
+  "en": "Where? About whom? About what? — In a new shop, in a new flat, in a new cafe; about a new friend; about new friends."
  }
 ];

@@ -10,7 +10,7 @@ LESSON.dlg=[
   "t": "Диало'г 1. На ры'нке",
   "l": [
    ["Ноди'ра: ","Здра'вствуйте! Кака'я ды'ня са'мая вку'сная?","Assalomu alaykum! Qaysi qovun eng mazali?","Hello! Which melon is the tastiest?"],
-   ["Продаве'ц: ","Вот э'та. Э'то са'мая све'жая ды'ня на ры'нке.","Mana bu. Bu bozordagi eng yangi qovun.","This one. It is the freshest melon at the market."],
+   ["Продаве'ц: ","Вот э'та. Э'то са'мая све'жая ды'ня на ры'нке.","Mana bu. Bu bozordagi eng taza qovun.","This one. It is the freshest melon at the market."],
    ["Ноди'ра: ","А кака'я са'мая больша'я?","Eng kattasi qaysi?","And which one is the biggest?"],
    ["Продаве'ц: ","Вот э'та. Она' о'чень тяжёлая.","Mana bu. U juda ogʻir.","This one. It is very heavy."],
    ["Ноди'ра: ","Да'йте, пожа'луйста, са'мую большу'ю ды'ню.","Iltimos, eng katta qovunni bering.","Please give me the biggest melon."],
@@ -82,7 +82,7 @@ LESSON.text={
   "Mening ismim Nodira. Kecha Ahmad bilan bozorda edik.",
   "Ahmad — mening eng yaqin doʻstim.",
   "Biz eng katta qovunni tanladik. U juda ogʻir.",
-  "Sotuvchi dedi: «Bu bozordagi eng yangi qovun».",
+  "Sotuvchi dedi: «Bu bozordagi eng taza qovun».",
   "Ahmadning yangi ryukzagi bor. Mening ryukzagim uniki bilan bir xil.",
   "Uyda biz issiq choy ichdik.",
   "Bu eng mazali choy edi!"
@@ -100,13 +100,13 @@ LESSON.text={
 LESSON.models=[
  {
   "ru": "Са'мый, са'мая, са'мое, са'мые: са'мый большо'й дом, са'мая вку'сная ды'ня, са'мое краси'вое кафе', са'мые дороги'е часы'. Э'то са'мый большо'й магази'н в го'роде.",
-  "uz": "Са'мый, са'мая, са'мое, са'мые: са'мый большо'й дом, са'мая вку'сная ды'ня, са'мое краси'вое кафе', са'мые дороги'е часы'. Bu shahardagi eng katta doʻkon.",
-  "en": "Са'мый, са'мая, са'мое, са'мые: са'мый большо'й дом, са'мая вку'сная ды'ня, са'мое краси'вое кафе', са'мые дороги'е часы'. This is the biggest shop in the city."
+  "uz": "Eng katta uy, eng mazali qovun, eng chiroyli kafe, eng qimmat soat. Bu shahardagi eng katta doʻkon.",
+  "en": "The biggest house, the tastiest melon, the most beautiful café, the most expensive watch. This is the biggest shop in the city."
  },
  {
   "ru": "Тако'й же, така'я же, тако'е же, таки'е же: У меня' тако'й же телефо'н, как у тебя'. У Ноди'ры така'я же су'мка, как у А'нны. У Кейт таки'е же часы', как у Ре'зы.",
-  "uz": "Тако'й же, така'я же, тако'е же, таки'е же: Mening telefonim seniki bilan bir xil. Nodiraning sumkasi Anniki bilan bir xil. Keytning soati Rezaniki bilan bir xil.",
-  "en": "Тако'й же, така'я же, тако'е же, таки'е же: I have the same phone as you. Nodira has the same bag as Anna. Kate has the same watch as Reza."
+  "uz": "Xuddi shunday (bir xil): Mening telefonim seniki bilan bir xil. Nodiraning sumkasi Anniki bilan bir xil. Keytning soati Rezaniki bilan bir xil.",
+  "en": "The same: I have the same phone as you. Nodira has the same bag as Anna. Kate has the same watch as Reza."
  },
  {
   "ru": "Я люблю' са'мую вку'сную ды'ню. Ноди'ра вы'брала са'мое краси'вое пла'тье. Кейт хо'чет таку'ю же су'мку, как у Мари'и. Ахма'д — мой лу'чший друг.",

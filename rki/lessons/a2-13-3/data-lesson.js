@@ -1,6 +1,6 @@
 // Данные урока A2-13.3 «Письмо и открытка; итоговый тест A2» (итог модуля A2-13 «Всё вместе»): диалоги, ситуации, текст «Письмо от Кейт», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения (кроме подписей реплик): знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
-// Граница знаний: слова A1-0 … A2-12.3 и слова этого урока. Единая формула урока (дословно в теории): «Дорого́й друг! — Спаси́бо за письмо́. — До встре́чи!»
+// Граница знаний: слова A1-0 … A2-12.3 и слова этого урока. Единая формула модуля (дословно в теории): «Кто́? Кого́? Кому́? Кем? О ком? — все падежи́ вме́сте. Одна́ кни́га, две кни́ги, пять книг.»
 // Герои (канон docs/rki-geroi): Нодира 21 и Алишер 12 (Самарканд; сестра и брат), Ахмад 22 (Самарканд, студент, друг Нодиры; в письме из Бухары), Кейт 24 (Ташкент, учительница английского), Реза 34 и Мария 23 (Ташкент; на «вы»).
 {const AL=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
 LESSON.dlg=[
@@ -50,9 +50,9 @@ LESSON.dlg=[
   "l": [
    [
     "Ноди'ра: ",
-    "Кейт, привет! Я пишу тебе письмо. Приглашаю тебя в Самарканд!",
-    "Keyt, salom! Senga xat yozyapman. Seni Samarqandga taklif qilaman!",
-    "Kate, hi! I am writing you a letter. I invite you to Samarkand!"
+    "Кейт, привет! Я звоню тебе. Приглашаю тебя в Самарканд!",
+    "Keyt, salom! Senga qoʻngʻiroq qilyapman. Seni Samarqandga taklif qilaman!",
+    "Kate, hi! I am calling you. I invite you to Samarkand!"
    ],
    [
     "Кейт: ",
@@ -236,9 +236,9 @@ LESSON.text={
 };
 LESSON.models=[
  {
-  "ru": "Дорогая Нодира! Приглашаю тебя на праздник. Он будет в воскресенье, в шесть часов. Приезжай! Жду тебя. До встречи! Кейт",
-  "uz": "Aziz Nodira! Seni bayramga taklif qilaman. U yakshanba kuni, soat oltida boʻladi. Kel! Seni kutaman. Koʻrishguncha! Keyt",
-  "en": "Dear Nodira! I invite you to the party. It will be on Sunday, at six o'clock. Come! I am waiting for you. See you! Kate"
+  "ru": "Ташкент, 21 марта. Дорогая Нодира! Приглашаю тебя на праздник. Он будет в воскресенье, в шесть часов. Приезжай! Жду тебя. До встречи! Кейт",
+  "uz": "Toshkent, 21-mart. Aziz Nodira! Seni bayramga taklif qilaman. U yakshanba kuni, soat oltida boʻladi. Kel! Seni kutaman. Koʻrishguncha! Keyt",
+  "en": "Tashkent, March 21. Dear Nodira! I invite you to the party. It will be on Sunday, at six o'clock. Come! I am waiting for you. See you! Kate"
  },
  {
   "ru": "Уважаемые коллеги! Благодарю вас за помощь. Желаю вам здоровья и успехов. С уважением, Реза",

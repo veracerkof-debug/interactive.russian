@@ -1,6 +1,6 @@
 // Данные урока A2-13.1 «Все падежи: таблица и вопросы» (модуль A2-13 «Всё вместе»): диалоги, ситуации, текст «Письмо подруге», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения (кроме подписей реплик): знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
-// Граница знаний: слова A1-0 … A2-12.3 и слова этого урока; все формы падежей — только те, что уже встречались в A2-1…A2-8. Единая формула модуля (дословно в теории): «Кто́? Кого́? Кому́? Кем? О ком? — все паде́жи вме́сте. Одна́ кни́га, две кни́ги, пять книг.»
+// Граница знаний: слова A1-0 … A2-12.3 и слова этого урока; все формы падежей — только те, что уже встречались в A2-1…A2-8. Единая формула модуля (дословно в теории): «Кто́? Кого́? Кому́? Кем? О ком? — все падежи́ вме́сте. Одна́ кни́га, две кни́ги, пять книг.»
 // Герои (канон docs/rki-geroi): Алишер 12 и Нодира 21 (Самарканд; брат и сестра; Нодира — студентка), Ахмад 22 (Самарканд, студент, друг Нодиры), Анна 15 (Ташкент; подруга Нодиры по переписке), Кейт 24 (Ташкент, учительница английского). Безымянный: прохожий.
 {const AL=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
 LESSON.dlg=[
@@ -30,7 +30,7 @@ LESSON.dlg=[
   "l": [
    ["Ахма'д: ","Нодира, привет! Мы идём в парк с друзьями. Ты идёшь с нами?","Nodira, salom! Biz doʻstlar bilan parkka ketyapmiz. Biz bilan borasanmi?","Hi, Nodira! We are going to the park with friends. Are you coming with us?"],
    ["Ноди'ра: ","Нет, у меня письмо для Анны. Мне нужно идти на почту.","Yoʻq, menda Anna uchun xat bor. Menga pochtaga borish kerak.","No, I have a letter for Anna. I need to go to the post office."],
-   ["Ахма'д: ","Почта напротив парка. Пойдём вместе!","Pochta parkning roʻparasida. Birga boraylik!","The post office is opposite the park. Let us go together!"],
+   ["Ахма'д: ","Почта напротив университета. Пойдём вместе!","Pochta universitetning roʻparasida. Birga boraylik!","The post office is opposite the university. Let us go together!"],
    ["Ноди'ра: ","Хорошо. Только тихо: Алишер делает уроки, и шум ему мешает.","Yaxshi. Faqat tinch: Alisher dars qilyapti, shovqin unga xalaqit beradi.","Good. Only quietly: Alisher is doing his homework, and the noise disturbs him."]
   ]
  }
@@ -74,7 +74,7 @@ LESSON.text={
   "Она будет учительницей.",
   "Вечером Нодира идёт на почту.",
   "Почта напротив университета.",
-  "Анна ждёт письма.",
+  "Анна ждёт письмо.",
   "Она радуется письму и улыбается.",
   "Потом она пишет ответ."
  ],
@@ -114,7 +114,7 @@ LESSON.text={
 LESSON.models=[
  {
   "ru": "Это брат. Я вижу брата. Нет брата. Я звоню брату. Я иду с братом. Я думаю о брате.",
-  "uz": "Bu aka. Men akamni koʻryapman. Akam yoʻq. Men akamga qoʻngʻiroq qilaman. Men akam bilan ketyapman. Men akam haqida oʻylayman.",
+  "uz": "Bu uka. Men ukamni koʻryapman. Ukam yoʻq. Men ukamga qoʻngʻiroq qilaman. Men ukam bilan ketyapman. Men ukam haqida oʻylayman.",
   "en": "This is a brother. I see my brother. There is no brother. I call my brother. I go with my brother. I think about my brother."
  },
  {

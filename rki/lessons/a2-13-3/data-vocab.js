@@ -28,7 +28,7 @@ LESSON.vocab.words=[
  ["пода'рок, пра'здник", "sovgʻa, bayram (Спаси'бо за пода'рок! — Sovgʻa uchun rahmat!)", "a present, a holiday (Спаси'бо за пода'рок! — Thank you for the present!)", 0, 1],
  ["гости'ница, но'мер, за'втрак", "mehmonxona, xona, nonushta (В гости'нице вку'сный за'втрак. — Mehmonxonada mazali nonushta bor.)", "a hotel, a room, breakfast (В гости'нице вку'сный за'втрак. — The hotel has a tasty breakfast.)", 0, 1],
  ["потому' что, что'бы, е'сли, кото'рый", "chunki, ... uchun, agar, qaysiki (Я прие'ду, потому' что жду встре'чи. — Uchrashuvni kutganim uchun kelaman.)", "because, in order to, if, which (Я прие'ду, потому' что жду встре'чи. — I will come because I look forward to the meeting.)", 0, 1],
- ["кто-нибудь, никто' не, ничего' не", "biror kishi, hech kim, hech narsa (Кто-нибудь зна'ет а'дрес? — Manzilni biror kishi biladimi?)", "anyone, nobody, nothing (Кто-нибудь зна'ет а'дрес? — Does anyone know the address?)", 0, 1]
+ ["кто'-нибудь, никто' не, ничего' не", "biror kishi, hech kim, hech narsa (Кто'-нибудь зна'ет а'дрес? — Manzilni biror kishi biladimi?)", "anyone, nobody, nothing (Кто'-нибудь зна'ет а'дрес? — Does anyone know the address?)", 0, 1]
 ].map(w=>[w[0],AV(w[1]),AV(w[2]),w[3],w[4]]);
 // основные слова (показываются первыми)
 LESSON.vocab.core=["приглаше'ние", "благодарю'", "о'тзыв", "с уваже'нием", "до встре'чи", "понра'вилось"];

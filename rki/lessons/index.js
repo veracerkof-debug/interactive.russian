@@ -24,7 +24,8 @@ window.RKI_COURSE={
   "A2-9":{ru:"Идти и ехать",uz:"Borish va yurish",en:"Going and riding"},
   "A2-10":{ru:"Какой? Лучше?",uz:"Qanday? Yaxshiroq?",en:"What kind? Better?"},
   "A2-11":{ru:"Потому что, чтобы, если",uz:"Chunki, uchun, agar",en:"Because, in order to, if"},
-  "A2-12":{ru:"Кто-то и никто",uz:"Kimdir va hech kim",en:"Someone and no one"}
+  "A2-12":{ru:"Кто-то и никто",uz:"Kimdir va hech kim",en:"Someone and no one"},
+  "A2-13":{ru:"Всё вместе",uz:"Hammasi birga",en:"All together"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -270,7 +271,13 @@ window.RKI_COURSE={
   {id:"a2-12-2",n:"A2-12.2",module:"A2-12",title:{ru:"Никто, ничего, нигде, никогда",uz:"Hech kim, hech narsa, hech qayerda",en:"Nobody, nothing, nowhere, never"},
    sub:{ru:"никто, ничего, нигде, никогда",uz:"никто, ничего, нигде, никогда",en:"никто, ничего, нигде, никогда"}},
   {id:"a2-12-3",n:"A2-12.3",module:"A2-12",title:{ru:"Безличные: мне нужно, у меня болит",uz:"Shaxssiz gaplar: menga kerak, ogʻriydi",en:"Impersonal: I need, it hurts"},
-   sub:{ru:"мне нужно, у меня болит, идёт дождь",uz:"мне нужно, у меня болит, идёт дождь",en:"мне нужно, у меня болит, идёт дождь"}}
+   sub:{ru:"мне нужно, у меня болит, идёт дождь",uz:"мне нужно, у меня болит, идёт дождь",en:"мне нужно, у меня болит, идёт дождь"}},
+  {id:"a2-13-1",n:"A2-13.1",module:"A2-13",title:{ru:"Все падежи: таблица и вопросы",uz:"Barcha kelishiklar: jadval va savollar",en:"All cases: table and questions"},
+   sub:{ru:"шесть падежей, вопросы, предлоги",uz:"шесть падежей, вопросы, предлоги",en:"шесть падежей, вопросы, предлоги"}},
+  {id:"a2-13-2",n:"A2-13.2",module:"A2-13",title:{ru:"Числительные в предложении",uz:"Gapda sonlar",en:"Numerals in a sentence"},
+   sub:{ru:"один день, два дня, пять дней",uz:"один день, два дня, пять дней",en:"один день, два дня, пять дней"}},
+  {id:"a2-13-3",n:"A2-13.3",module:"A2-13",title:{ru:"Письмо и открытка; итоговый тест A2",uz:"Xat va otkritka; A2 yakuniy test",en:"Letter and postcard; final A2 test"},
+   sub:{ru:"письмо, открытка, итоговый тест",uz:"письмо, открытка, итоговый тест",en:"письмо, открытка, итоговый тест"}}
 
  ]
 };

@@ -13,7 +13,7 @@ LESSON.dlg=[
    ["Ноди'ра: ","Не зна'ю. Е'сли бу'дет со'лнечно, мы с Алише'ром пойдём в парк.","Bilmayman. Agar havo quyoshli boʻlsa, Alisher bilan parkka boramiz.","I do not know. If it is sunny, Alisher and I will go to the park."],
    ["Ахма'д: ","А е'сли бу'дет дождь?","Agar yomgʻir yogʻsa-chi?","And if it rains?"],
    ["Ноди'ра: ","Е'сли бу'дет дождь, мы бу'дем до'ма. Приходи'!","Agar yomgʻir yogʻsa, uyda boʻlamiz. Kel!","If it rains, we will be at home. Come over!"],
-   ["Ахма'д: ","Хорошо'. Когда' я бу'ду о'коло до'ма, я позвоню'.","Yaxshi. Uy yonida boʻlganimda, qoʻngʻiroq qilaman.","Good. When I am near the house, I will call."]
+   ["Ахма'д: ","Хорошо'. Когда' я бу'ду ря'дом, я позвоню'.","Yaxshi. Yaqin boʻlganimda, qoʻngʻiroq qilaman.","Good. When I am nearby, I will call."]
   ]
  },
  {
@@ -23,8 +23,8 @@ LESSON.dlg=[
    ["Ноди'ра: ","В шесть часо'в. Когда' я приду', мы бу'дем у'жинать.","Soat oltida. Kelganimda, kechki ovqatlanamiz.","At six o'clock. When I come, we will have dinner."],
    ["Алише'р: ","Хорошо'. Е'сли ты бу'дешь в магази'не, купи' хлеб.","Yaxshi. Agar doʻkonda boʻlsang, non ol.","OK. If you are in the shop, buy bread."],
    ["Ноди'ра: ","Хорошо'. А ма'ма до'ма?","Yaxshi. Onam uydami?","OK. Is Mum at home?"],
-   ["Алише'р: ","Да. Вчера', когда' я пришёл из шко'лы, она' спала'. Она' уста'ла.","Ha. Kecha maktabdan kelganimda, u uxlayotgan edi. U charchagan.","Yes. Yesterday, when I came from school, she was asleep. She is tired."],
-   ["Ноди'ра: ","Е'сли она' уста'ла, я помогу'. Я приду' в шесть часо'в.","Agar u charchagan boʻlsa, men yordam beraman. Men soat oltida kelaman.","If she is tired, I will help. I will come at six o'clock."]
+   ["Алише'р: ","Да. Сего'дня, когда' я пришёл из шко'лы, она' спала'. Она' уста'ла.","Ha. Bugun maktabdan kelganimda, u uxlayotgan edi. U charchagan.","Yes. Today, when I came from school, she was asleep. She is tired."],
+   ["Ноди'ра: ","Она' уста'ла? Я помогу'. Я приду' в шесть часо'в.","U charchaganmi? Men yordam beraman. Men soat oltida kelaman.","Is she tired? I will help. I will come at six o'clock."]
   ]
  },
  {
@@ -32,7 +32,7 @@ LESSON.dlg=[
   "l": [
    ["Ре'за: ","Кейт, вы свобо'дны в суббо'ту?","Keyt, shanba kuni vaqtingiz bormi?","Kate, are you free on Saturday?"],
    ["Кейт: ","Е'сли у меня' бу'дет вре'мя, да.","Agar vaqtim boʻlsa, ha.","If I have time, yes."],
-   ["Ре'за: ","Хорошо'. Когда' вы бу'дете свобо'дны, позвони'те мне.","Yaxshi. Boʻsh boʻlganingizda, menga qoʻngʻiroq qiling.","Good. When you are free, call me."],
+   ["Ре'за: ","Хорошо'. Е'сли вы бу'дете свобо'дны, позвони'те мне.","Yaxshi. Agar boʻsh boʻlsangiz, menga qoʻngʻiroq qiling.","Good. If you are free, call me."],
    ["Кейт: ","Хорошо'. Когда' я бу'ду до'ма, я позвоню' вам.","Yaxshi. Uyda boʻlganimda, sizga qoʻngʻiroq qilaman.","OK. When I am at home, I will call you."],
    ["Ре'за: ","Спаси'бо. Тогда' мы встре'тимся в кафе'.","Rahmat. Unda kafeda uchrashamiz.","Thank you. Then we will meet in the cafe."]
   ]
@@ -100,7 +100,7 @@ LESSON.models=[
  {
   "ru": "Е'сли — мо'жет быть. Е'сли бу'дет дождь, я бу'ду до'ма. Е'сли ты хо'чешь, приходи'. Е'сли Ахма'д позвони'т, я помогу'.",
   "uz": "Е'сли — «ehtimol» (agar). Agar yomgʻir yogʻsa, uyda boʻlaman. Agar xohlasang, kel. Agar Ahmad qoʻngʻiroq qilsa, yordam beraman.",
-  "en": "Е'сли — «maybe» (if). If it rains, I will be at home. If you want, come over. If Ahmad calls, I will help."
+  "en": "Е'сли — «maybe» (if; it may happen or not). If it rains, I will be at home. If you want, come over. If Ahmad calls, I will help."
  },
  {
   "ru": "Когда' — э'то то'чно. Когда' я приду', я позвоню'. Когда' Ноди'ра пришла', Алише'р спал. Когда' мы бу'дем до'ма, мы бу'дем у'жинать.",

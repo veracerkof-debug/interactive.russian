@@ -7,12 +7,12 @@ LESSON.dlg=[
  {
   "t": "Диалог 1. В кафе",
   "l": [
-   ["Официа'нт: ","Здравствуйте! Что вы хотите заказать?","Assalomu alaykum! Nima buyurtma qilmoqchisiz?","Hello! What would you like to order?"],
-   ["Ре'за: ","Здравствуйте! Я хотел бы заказать чай. А Кейт хотела бы кофе.","Assalomu alaykum! Men choy buyurtma qilmoqchi edim. Keyt esa qahva ichmoqchi edi.","Hello! I would like to order tea. And Kate would like coffee."],
-   ["Официа'нт: ","Пожалуйста. Вот меню.","Marhamat. Mana menyu.","Here you are. Here is the menu."],
-   ["Ре'за: ","Не могли бы вы принести ещё воды?","Yana suv olib kelolmaysizmi?","Could you bring some more water?"],
+   ["Официа'нт: ","Здравствуйте! Вот меню.","Assalomu alaykum! Mana menyu.","Hello! Here is the menu."],
+   ["Ре'за: ","Спасибо. Я хотел бы заказать чай. А Кейт хотела бы кофе.","Rahmat. Men choy buyurtma qilmoqchi edim. Keyt esa qahva buyurtma qilmoqchi edi.","Thank you. I would like to order tea. And Kate would like coffee."],
+   ["Официа'нт: ","Конечно. Вот чай и кофе.","Albatta. Mana choy va qahva.","Of course. Here are the tea and the coffee."],
+   ["Ре'за: ","Не могли бы вы принести ещё воды?","Yana suv olib kela olasizmi?","Could you bring some more water?"],
    ["Официа'нт: ","Конечно.","Albatta.","Of course."],
-   ["Ре'за: ","И счёт, пожалуйста. Спасибо!","Va hisobni ham, marhamat. Rahmat!","And the bill, please. Thank you!"]
+   ["Ре'за: ","Спасибо. И счёт, пожалуйста.","Rahmat. Va hisobni ham, marhamat.","Thank you. And the bill, please."]
   ]
  },
  {
@@ -107,7 +107,7 @@ LESSON.text={
 LESSON.models=[
  {
   "ru": "Я хотел бы заказать кофе. Я хотела бы заказать кофе. Мы хотели бы пойти в театр. Не могли бы вы принести воды?",
-  "uz": "Men qahva buyurtma qilmoqchi edim (erkak). Men qahva buyurtma qilmoqchi edim (ayol). Biz teatrga bormoqchi edik. Suv olib kelolmaysizmi?",
+  "uz": "Men qahva buyurtma qilmoqchi edim (erkak). Men qahva buyurtma qilmoqchi edim (ayol). Biz teatrga bormoqchi edik. Suv olib kela olasizmi?",
   "en": "I would like to order coffee (a man). I would like to order coffee (a woman). We would like to go to the theatre. Could you bring some water?"
  },
  {

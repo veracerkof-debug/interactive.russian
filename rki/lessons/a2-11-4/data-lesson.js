@@ -32,12 +32,12 @@ LESSON.dlg=[
   "t": "Диало'г 3. Экза'мен",
   "l": [
    ["Ахма'д: ","Ноди'ра, ты зна'ешь, что за'втра бу'дет экза'мен?","Nodira, ertaga imtihon boʻlishini bilasanmi?","Nodira, do you know that there will be an exam tomorrow?"],
-   ["Ноди'ра: ","Нет, я не зна'ла. Кто тебе' сказа'л?","Yoʻq, bilmasdim. Senga kim aytdi?","No, I did not know. Who told you?"],
+   ["Ноди'ра: ","Нет, я не знала'. Кто тебе' сказа'л?","Yoʻq, bilmasdim. Senga kim aytdi?","No, I did not know. Who told you?"],
    ["Ахма'д: ","Преподава'тель. Он сказа'л, что экза'мен бу'дет в де'сять.","Oʻqituvchi. U imtihon oʻnda boʻladi, dedi.","The teacher. He said that the exam will be at ten."],
    ["Ноди'ра: ","Я не зна'ю, готова' ли я.","Men tayyormanmi, bilmayman.","I do not know whether I am ready."],
    ["Ахма'д: ","Я ду'маю, что ты готова'.","Menimcha, sen tayyorsan.","I think that you are ready."],
    ["Ноди'ра: ","Спаси'бо! Я слы'шала по ра'дио, что за'втра бу'дет дождь.","Rahmat! Radioda ertaga yomgʻir yogʻadi, deyishdi.","Thank you! I heard on the radio that it will rain tomorrow."],
-   ["Ахма'д: ","Я наде'юсь, что дождя' не бу'дет. Но экза'мен — в университе'те.","Yomgʻir yogʻmaydi, deb umid qilaman. Lekin imtihon universitetda.","I hope that it will not rain. But the exam is at the university."]
+   ["Ахма'д: ","Я наде'юсь, что за'втра бу'дет хоро'шая пого'да. Экза'мен — в университе'те.","Ertaga ob-havo yaxshi boʻladi, deb umid qilaman. Imtihon universitetda.","I hope that the weather will be good tomorrow. The exam is at the university."]
   ]
  }
 ];
@@ -70,9 +70,9 @@ LESSON.text={
  "t": "Чита'ем: «Но'вости»",
  "s": [
   "Меня' зову'т Ноди'ра. Вчера' мне позвони'л Ахма'д.",
-  "Он сказа'л, что за'втра бу'дет экза'мен. Я не зна'ла, что экза'мен за'втра.",
+  "Он сказа'л, что за'втра бу'дет экза'мен. Я не знала', что экза'мен за'втра.",
   "Ахма'д спроси'л, готова' ли я. Я отве'тила, что готова'.",
-  "По ра'дио сказа'ли, что за'втра бу'дет дождь. Я наде'юсь, что дождя' не бу'дет.",
+  "По ра'дио сказа'ли, что за'втра бу'дет дождь. Я наде'юсь, что за'втра бу'дет хоро'шая пого'да.",
   "Ма'ма спроси'ла, до'ма ли Алише'р. Он был в па'рке.",
   "Он обеща'л, что бу'дет до'ма в пять. Ве'чером Алише'р был до'ма.",
   "Он знал, что у меня' за'втра экза'мен."
@@ -81,7 +81,7 @@ LESSON.text={
   "Mening ismim Nodira. Kecha menga Ahmad qoʻngʻiroq qildi.",
   "U ertaga imtihon boʻlishini aytdi. Men imtihon ertaga ekanini bilmasdim.",
   "Ahmad tayyormanmi, deb soʻradi. Men tayyorman, deb javob berdim.",
-  "Radioda ertaga yomgʻir yogʻadi, deyishdi. Yomgʻir yogʻmaydi, deb umid qilaman.",
+  "Radioda ertaga yomgʻir yogʻadi, deyishdi. Ertaga ob-havo yaxshi boʻladi, deb umid qilaman.",
   "Onam Alisher uydami, deb soʻradi. U parkda edi.",
   "U beshda uyda boʻlaman, deb vaʼda bergan edi. Kechqurun Alisher uyda edi.",
   "U mening ertaga imtihonim borligini bilardi."
@@ -90,7 +90,7 @@ LESSON.text={
   "My name is Nodira. Yesterday Ahmad called me.",
   "He said that there will be an exam tomorrow. I did not know that the exam is tomorrow.",
   "Ahmad asked whether I am ready. I answered that I am ready.",
-  "On the radio they said that it will rain tomorrow. I hope that it will not rain.",
+  "On the radio they said that it will rain tomorrow. I hope that the weather will be good tomorrow.",
   "Mum asked whether Alisher is at home. He was in the park.",
   "He promised that he would be at home at five. In the evening Alisher was at home.",
   "He knew that I have an exam tomorrow."
@@ -106,10 +106,5 @@ LESSON.models=[
   "ru": "Ли — э'то вопро'с: Я не зна'ю, до'ма ли он. Ма'ма спроси'ла, есть ли биле'ты. Ахма'д спроси'л, бу'дет ли за'втра дождь.",
   "uz": "«Ли» — savol: u uydami, bilmayman; onam chiptalar bormi, deb soʻradi; Ahmad ertaga yomgʻir yogʻadimi, deb soʻradi.",
   "en": "«Ли» is a question: I do not know whether he is at home; Mum asked whether there are tickets; Ahmad asked whether it will rain tomorrow."
- },
- {
-  "ru": "Ноди'ра сказа'ла: «Я до'ма». → Ноди'ра сказа'ла, что она' до'ма. Ма'ма спроси'ла: «Па'па до'ма?» → Ма'ма спроси'ла, до'ма ли па'па.",
-  "uz": "Nodira: «Men uydaman», dedi. → Nodira uyda ekanini aytdi. Onam: «Dadam uydami?» deb soʻradi. → Onam dadam uydami, deb soʻradi.",
-  "en": "Nodira said: «I am at home». → Nodira said that she is at home. Mum asked: «Is Dad at home?» → Mum asked whether Dad is at home."
  }
 ];

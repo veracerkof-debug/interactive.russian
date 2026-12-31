@@ -117,7 +117,7 @@ LESSON.dlg=[
    ],
    [
     "Ноди'ра: ",
-    "Он лю'бит фотогра'фии, кото'рые рассказы'вают о лю'дях.",
+    "Он лю'бит фотогра'фии, кото'рые расска'зывают о лю'дях.",
     "U odamlar haqida hikoya qiladigan suratlarni yaxshi koʻradi.",
     "He likes photos that tell about people."
    ],
@@ -145,7 +145,7 @@ LESSON.sit=[
    [
     "Э'то друг, кото'рый живёт в Ташке'нте. Э'то подру'га, кото'рая живёт в Самарка'нде. Э'то письмо', кото'рое лежи'т на столе'. Э'то друзья', кото'рые рабо'тают в шко'ле.",
     "Bu Toshkentda yashaydigan doʻst. Bu Samarqandda yashaydigan dugona. Bu stolda yotgan xat. Bu maktabda ishlaydigan doʻstlar.",
-    "This is a friend who lives in Tashkent. This is a girl friend who lives in Samarkand. This is a letter that is on the table. These are friends who work at a school."
+    "This is a friend who lives in Tashkent. This is a (female) friend who lives in Samarkand. This is a letter that is on the table. These are friends who work at a school."
    ],
    [
     "Э'то дом, кото'рый стои'т о'коло па'рка. Э'то су'мка, кото'рая лежи'т на дива'не. Э'то кафе', кото'рое нахо'дится ря'дом с вокза'лом. Э'то перча'тки, кото'рые лежа'т на столе'.",
@@ -193,7 +193,7 @@ LESSON.text={
   "На пе'рвой фотогра'фии — ста'рый дом, кото'рый стои'т о'коло ры'нка.",
   "На второ'й — же'нщина, кото'рая рабо'тает на ры'нке.",
   "На тре'тьей — кни'га, кото'рую Ахма'д чита'ет в по'езде.",
-  "Алише'р лю'бит фотогра'фии, кото'рые рассказы'вают о лю'дях.",
+  "Алише'р лю'бит фотогра'фии, кото'рые вися'т на стене'.",
   "Ахма'д да'рит нам фотогра'фию, кото'рая нра'вится Алише'ру."
  ],
  "u": [
@@ -202,7 +202,7 @@ LESSON.text={
   "Birinchi suratda — bozor yonida turgan eski uy.",
   "Ikkinchisida — bozorda ishlaydigan ayol.",
   "Uchinchisida — Ahmad poyezdda oʻqiyotgan kitob.",
-  "Alisher odamlar haqida hikoya qiladigan suratlarni yaxshi koʻradi.",
+  "Alisher devorda osilib turgan suratlarni yaxshi koʻradi.",
   "Ahmad bizga Alisherga yoqadigan suratni sovgʻa qilyapti."
  ],
  "e": [
@@ -211,7 +211,7 @@ LESSON.text={
   "In the first photo — an old house that stands near the market.",
   "In the second — a woman who works at the market.",
   "In the third — a book that Ahmad reads on the train.",
-  "Alisher likes photos that tell about people.",
+  "Alisher likes photos that hang on the wall.",
   "Ahmad gives us a photo that Alisher likes."
  ]
 };
@@ -219,12 +219,12 @@ LESSON.models=[
  {
   "ru": "Кто? Что? — друг, кото'рый живёт; подру'га, кото'рая живёт; письмо', кото'рое лежи'т; друзья', кото'рые живу'т.",
   "uz": "Kim? Nima? — yashaydigan doʻst; yashaydigan dugona; yotgan xat; yashaydigan doʻstlar. Soʻz oldidagi otga mos: кото'рый, кото'рая, кото'рое, кото'рые.",
-  "en": "Who? What? — a friend who lives; a girl friend who lives; a letter that lies; friends who live. It fits the noun before it: кото'рый, кото'рая, кото'рое, кото'рые."
+  "en": "Who? What? — a friend who lives; a (female) friend who lives; a letter that lies; friends who live. It fits the noun before it: кото'рый, кото'рая, кото'рое, кото'рые."
  },
  {
   "ru": "Что я де'лаю? — кни'га, кото'рую я чита'ю; дом, кото'рый я ви'жу; письмо', кото'рое я пишу'; фи'льмы, кото'рые мы смо'трим.",
-  "uz": "Men nima qilyapman? — men oʻqiyotgan kitob; men koʻrayotgan uy; men yozayotgan xat; biz koʻrayotgan filmlar. Faqat ayol jinsi oʻzgaradi: кото'рая → кото'рую.",
-  "en": "What am I doing? — a book that I am reading; a house that I see; a letter that I am writing; films that we are watching. Only the feminine changes: кото'рая → кото'рую."
+  "uz": "Men nima qilyapman? — men oʻqiyotgan kitob; men koʻrayotgan uy; men yozayotgan xat; biz koʻrayotgan filmlar. Narsalarda faqat ayol jinsi oʻzgaradi: кото'рая → кото'рую.",
+  "en": "What am I doing? — a book that I am reading; a house that I see; a letter that I am writing; films that we are watching. With things only the feminine changes: кото'рая → кото'рую."
  },
  {
   "ru": "Запята'я стои'т пе'ред «кото'рый»: Э'то друг, кото'рый живёт ря'дом. Э'то су'мка, кото'рую я купи'ла.",

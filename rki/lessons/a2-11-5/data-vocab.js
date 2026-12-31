@@ -6,11 +6,11 @@
 const AV=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
 LESSON.vocab.sits=["Слова' уро'ка","Повтори'те"].map(AV);
 LESSON.vocab.words=[
- ["кото'рый, кото'рая, кото'рое, кото'рые", "qaysi, qanday (Э'то друг, кото'рый живёт в Ташке'нте. — Bu Toshkentda yashaydigan doʻst)", "who, which, that (Э'то друг, кото'рый живёт в Ташке'нте. — This is a friend who lives in Tashkent)", 0, 0],
+ ["кото'рый, кото'рая, кото'рое, кото'рые", "bogʻlovchi soʻz «-gan / -adigan» (Э'то друг, кото'рый живёт в Ташке'нте. — Bu Toshkentda yashaydigan doʻst)", "who, which, that (Э'то друг, кото'рый живёт в Ташке'нте. — This is a friend who lives in Tashkent)", 0, 0],
  ["писа'тель", "yozuvchi (Э'то писа'тель. — Bu yozuvchi)", "a writer (Э'то писа'тель. — This is a writer)", 0, 0],
  ["худо'жник", "rassom (Э'то худо'жник. — Bu rassom)", "an artist, a painter (Э'то худо'жник. — This is an artist)", 0, 0],
  ["актёр", "aktyor (Э'то актёр. — Bu aktyor)", "an actor (Э'то актёр. — This is an actor)", 0, 0],
- ["певе'ц", "qoʻshiqchi (Э'то певе'ц. — Bu qoʻshiqchi)", "a singer, a man (Э'то певе'ц. — This is a singer)", 0, 0],
+ ["певе'ц", "qoʻshiqchi (Э'то певе'ц. — Bu qoʻshiqchi)", "a (male) singer (Э'то певе'ц. — This is a singer)", 0, 0],
  ["гита'ра", "gitara (Э'то гита'ра. — Bu gitara)", "a guitar (Э'то гита'ра. — This is a guitar)", 0, 0],
  ["пиани'но", "pianino (Пиани'но стои'т в ко'мнате. — Pianino xonada turibdi)", "a piano (Пиани'но стои'т в ко'мнате. — The piano stands in the room)", 0, 0],
  ["посы'лка", "posilka (Посы'лка пришла' вчера'. — Posilka kecha keldi)", "a parcel (Посы'лка пришла' вчера'. — The parcel came yesterday)", 0, 0],

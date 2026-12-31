@@ -16,11 +16,11 @@ LESSON.vocab.words=[
  ["узна'ть: узна'л, узнала'","bilib olmoq: bilib oldi (Ахма'д узна'л, что за'втра экза'мен. — Ahmad ertaga imtihon ekanini bilib oldi)","to find out: found out (Ахма'д узна'л, что за'втра экза'мен. — Ahmad found out that the exam is tomorrow)",0,0],
  ["слы'шать: слы'шал, слы'шала","eshitmoq: eshitdi (Мари'я слы'шала, что бу'дет дождь. — Mariya yomgʻir yogʻishini eshitdi)","to hear: heard (Мари'я слы'шала, что бу'дет дождь. — Maria heard that it will rain)",0,0],
  ["обеща'ть: обеща'л, обеща'ла","vaʼda bermoq: vaʼda berdi (Алише'р обеща'л, что бу'дет до'ма. — Alisher uyda boʻlishga vaʼda berdi)","to promise: promised (Алише'р обеща'л, что бу'дет до'ма. — Alisher promised to be at home)",0,0],
- ["знать: знал, зна'ла","bilmoq: bilardi (Я не зна'ла, что экза'мен за'втра. — Men imtihon ertaga ekanini bilmagan edim)","to know: knew (Я не зна'ла, что экза'мен за'втра. — I did not know that the exam was tomorrow)",0,0],
+ ["знать: знал, знала'","bilmoq: bilgan edi (Я не знала', что экза'мен за'втра. — Men imtihon ertaga ekanini bilmagan edim)","to know: knew (Я не знала', что экза'мен за'втра. — I did not know that the exam was tomorrow)",0,0],
  ["ду'мать: ду'мал, ду'мала","oʻylamoq: oʻyladi (Я ду'мала, что он до'ма. — Men u uyda deb oʻylagan edim)","to think: thought (Я ду'мала, что он до'ма. — I thought that he was at home)",0,0],
  ["ли","-mi, -mikan (Не зна'ю, до'ма ли он. — U uydami, bilmayman)","whether, if (Не зна'ю, до'ма ли он. — I do not know whether he is at home)",0,0],
  ["что (не вопро'с)","ekanini, deb (Я зна'ю, что он до'ма. — Men uning uyda ekanini bilaman)","that (Я зна'ю, что он до'ма. — I know that he is at home)",0,0],
- ["наде'юсь: я наде'юсь","umid qilaman (Я наде'юсь, что дождя' не бу'дет. — Yomgʻir yogʻmaydi, deb umid qilaman)","I hope (Я наде'юсь, что дождя' не бу'дет. — I hope that it will not rain)",0,0],
+ ["наде'юсь: я наде'юсь","umid qilaman (Я наде'юсь, что за'втра бу'дет хоро'шая пого'да. — Ertaga ob-havo yaxshi boʻladi, deb umid qilaman)","I hope (Я наде'юсь, что за'втра бу'дет хоро'шая пого'да. — I hope that the weather will be good tomorrow)",0,0],
  ["ка'жется: мне ка'жется","menimcha, shunday koʻrinadi (Мне ка'жется, что он до'ма. — Menimcha, u uyda)","it seems to me (Мне ка'жется, что он до'ма. — It seems to me that he is at home)",0,0],
  ["наве'рное","ehtimol (Он, наве'рное, до'ма. — U, ehtimol, uyda)","probably (Он, наве'рное, до'ма. — He is probably at home)",0,0],
  ["ра'дио: по ра'дио","radio: radioda (По ра'дио сказа'ли, что за'втра бу'дет дождь. — Radioda ertaga yomgʻir yogʻadi, deyishdi)","a radio: on the radio (По ра'дио сказа'ли, что за'втра бу'дет дождь. — On the radio they said that it will rain tomorrow)",0,0],
@@ -40,4 +40,4 @@ LESSON.vocab.words=[
  ["университе'т, шко'ла, парк, кафе', кино'","universitet, maktab, park, kafe, kino (Ахма'д в университе'те. — Ahmad universitetda)","a university, a school, a park, a cafe, the cinema (Ахма'д в университе'те. — Ahmad is at the university)",0,1]
 ].map(w=>[w[0],AV(w[1]),AV(w[2]),w[3],w[4]]);
 // основные слова (показываются первыми)
-LESSON.vocab.core=["сказа'ть: сказа'л, сказа'ла, сказа'ли","спроси'ть: спроси'л, спроси'ла","ли","что (не вопро'с)","знать: знал, зна'ла","узна'ть: узна'л, узнала'"];
+LESSON.vocab.core=["сказа'ть: сказа'л, сказа'ла, сказа'ли","спроси'ть: спроси'л, спроси'ла","ли","что (не вопро'с)","знать: знал, знала'","узна'ть: узна'л, узнала'"];

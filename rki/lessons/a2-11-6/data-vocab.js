@@ -8,12 +8,12 @@ LESSON.vocab=LESSON.vocab||{};
 const AV=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
 LESSON.vocab.sits=["Слова' уро'ка: про'сьба и мечта'","Повтори'те","Ито'г мо'дуля: гото'вые моде'ли"].map(AV);
 LESSON.vocab.words=[
- ["хоте'л бы / хоте'ла бы / хоте'ли бы","xohlardim, xohlardik, bormoqchi edim (Я хоте'л бы заказа'ть ко'фе. — Men qahva buyurtma qilmoqchi edim)","I would like (Я хоте'л бы заказа'ть ко'фе. — I would like to order coffee)",0,0],
+ ["хоте'л бы / хоте'ла бы / хоте'ли бы","xohlardim, xohlardik (Я хоте'л бы заказа'ть ко'фе. — Men qahva buyurtma qilmoqchi edim)","I would like (Я хоте'л бы заказа'ть ко'фе. — I would like to order coffee)",0,0],
  ["мог бы / могла' бы / могли' бы","qila olardim (Е'сли бы я мог, я бы пошёл. — Agar imkonim boʻlsa, borardim)","could, would be able (Е'сли бы я мог, я бы пошёл. — If I could, I would go)",0,0],
- ["не могли' бы вы…?","… olmaysizmi? muloyim iltimos (Не могли' бы вы помо'чь? — Yordam bera olmaysizmi?)","could you…? a polite request (Не могли' бы вы помо'чь? — Could you help?)",0,0],
+ ["не могли' бы вы…?","… olasizmi? muloyim iltimos (Не могли' бы вы помо'чь? — Yordam bera olasizmi?)","could you…? a polite request (Не могли' бы вы помо'чь? — Could you help?)",0,0],
  ["е'сли бы","agar … boʻlsa (Е'сли бы у меня' бы'ло вре'мя… — Agar vaqtim boʻlsa…)","if, would (Е'сли бы у меня' бы'ло вре'мя… — If I had time…)",0,0],
- ["пошёл бы / пошла' бы / пошли' бы","borardim (Я бы пошёл в парк. — Men bogʻga borardim)","would go on foot (Я бы пошёл в парк. — I would go to the park)",0,0],
- ["пое'хал бы / пое'хала бы / пое'хали бы","ketardim, borardik (Мы бы пое'хали в го'ры. — Biz togʻga borardik)","would go by transport (Мы бы пое'хали в го'ры. — We would go to the mountains)",0,0],
+ ["пошёл бы / пошла' бы / пошли' бы","borardim (Я бы пошёл в парк. — Men bogʻga borardim)","would go, on foot (Я бы пошёл в парк. — I would go to the park)",0,0],
+ ["пое'хал бы / пое'хала бы / пое'хали бы","ketardim, borardik (Мы бы пое'хали в го'ры. — Biz togʻga borardik)","would go, by transport (Мы бы пое'хали в го'ры. — We would go to the mountains)",0,0],
  ["принести': принеси'те","olib kelmoq: olib keling (Принеси'те, пожа'луйста, воды'. — Suv olib keling, marhamat)","to bring: bring (Принеси'те, пожа'луйста, воды'. — Please bring some water)",0,0],
  ["сто'лик","stol, kafedagi stol (Я хоте'л бы заказа'ть сто'лик. — Men stol buyurtma qilmoqchi edim)","a table in a cafe (Я хоте'л бы заказа'ть сто'лик. — I would like to book a table)",0,0],
  ["счёт","hisob, chek (Счёт, пожа'луйста. — Hisobni, marhamat)","the bill (Счёт, пожа'луйста. — The bill, please)",0,0],

@@ -9,12 +9,12 @@ LESSON.dlg=[
  {
   "t": "Диалог 1. На курсах",
   "l": [
-   ["Ноди'ра: ","Кейт, зачем ты учишь русский язык?","Keyt, nima uchun rus tilini oʻrganyapsan?","Kate, what do you learn Russian for?"],
+   ["Мари'я: ","Кейт, зачем ты учишь русский язык?","Keyt, nima uchun rus tilini oʻrganyapsan?","Kate, what do you learn Russian for?"],
    ["Кейт: ","Чтобы работать в Ташкенте и говорить с друзьями.","Toshkentda ishlash va doʻstlar bilan gaplashish uchun.","To work in Tashkent and to talk with friends."],
    ["Кейт: ","А зачем ты ходишь на курсы?","Sen esa nima uchun kurslarga qatnaysan?","And what do you go to the courses for?"],
-   ["Ноди'ра: ","Я хожу на курсы английского языка, чтобы говорить свободно.","Men ingliz tili kurslariga erkin gapirish uchun qatnayman.","I go to English language courses to speak fluently."],
+   ["Мари'я: ","Я хожу на курсы английского языка, чтобы говорить свободно.","Men ingliz tili kurslariga erkin gapirish uchun qatnayman.","I go to English language courses to speak fluently."],
    ["Кейт: ","Я тоже хочу говорить свободно.","Men ham ravon gapirishni xohlayman.","I also want to speak fluently."],
-   ["Ноди'ра: ","Ты уже хорошо говоришь!","Sen allaqachon yaxshi gapirasan!","You already speak well!"]
+   ["Мари'я: ","Ты уже хорошо говоришь!","Sen allaqachon yaxshi gapirasan!","You already speak well!"]
   ]
  },
  {
@@ -23,7 +23,7 @@ LESSON.dlg=[
    ["Алише'р: ","Нодира, куда ты идёшь?","Nodira, qayerga ketyapsan?","Nodira, where are you going?"],
    ["Ноди'ра: ","В магазин. Я иду в магазин, чтобы купить цветы.","Doʻkonga. Men gul sotib olish uchun doʻkonga ketyapman.","To the shop. I am going to the shop to buy flowers."],
    ["Алише'р: ","Зачем ты покупаешь цветы?","Nima uchun gul sotib olyapsan?","What are you buying flowers for?"],
-   ["Ноди'ра: ","Чтобы подарить маме. Сегодня у мамы день рождения.","Onamga sovgʻa qilish uchun. Bugun onamning tugʻilgan kuni.","To give them to Mum. Today is Mum's birthday."],
+   ["Ноди'ра: ","Чтобы подарить маме. Сегодня праздник.","Onamga sovgʻa qilish uchun. Bugun bayram.","To give them to Mum. Today is a holiday."],
    ["Алише'р: ","Я тоже иду! Я хочу поздравить маму.","Men ham boraman! Men onamni tabriklamoqchiman.","I am coming too! I want to congratulate Mum."],
    ["Ноди'ра: ","Хорошо, пойдём вместе.","Yaxshi, birga boraylik.","Good, let us go together."]
   ]
@@ -35,7 +35,7 @@ LESSON.dlg=[
    ["Ноди'ра: ","Да, дома. Зачем?","Ha, uydaman. Nima uchun?","Yes, I am. What for?"],
    ["Ахма'д: ","Я хочу, чтобы ты пришла в гости.","Men sening mehmonga kelishingni xohlayman.","I want you to come to visit."],
    ["Ноди'ра: ","Зачем?","Nima uchun?","What for?"],
-   ["Ахма'д: ","Чтобы встретиться с Ержаном. Он мой друг.","Yerjan bilan uchrashish uchun. U mening doʻstim.","To meet Yerzhan. He is my friend."],
+   ["Ахма'д: ","Чтобы ты встретилась с Ержаном. Он мой друг.","Sening Yerjan bilan uchrashishing uchun. U mening doʻstim.","So that you meet Yerzhan. He is my friend."],
    ["Ноди'ра: ","Хорошо. Спасибо, Ахмад!","Yaxshi. Rahmat, Ahmad!","Good. Thank you, Ahmad!"]
   ]
  }
@@ -47,7 +47,7 @@ LESSON.sit=[
   "t": "Зачем? — Чтобы…",
   "l": [
    ["Зачем ты идёшь в аптеку? Чтобы купить лекарство. Зачем ты учишь русский язык? Чтобы работать.","Nima uchun dorixonaga ketyapsan? Dori sotib olish uchun. Nima uchun rus tilini oʻrganyapsan? Ishlash uchun.","What are you going to the pharmacy for? To buy medicine. What do you learn Russian for? To work."],
-   ["Зачем вы едете в Бухару? Чтобы отдохнуть. Зачем Нодира ходит на курсы? Чтобы говорить свободно.","Nima uchun Buxoroga ketyapsizlar? Dam olish uchun. Nima uchun Nodira kurslarga qatnaydi? Erkin gapirish uchun.","What are you going to Bukhara for? To have a rest. What does Nodira go to the courses for? To speak fluently."]
+   ["Зачем вы едете в Бухару? Чтобы отдохнуть. Зачем Мария ходит на курсы? Чтобы говорить свободно.","Nima uchun Buxoroga ketyapsizlar? Dam olish uchun. Nima uchun Mariya kurslarga qatnaydi? Erkin gapirish uchun.","What are you going to Bukhara for? To have a rest. What does Maria go to the courses for? To speak fluently."]
   ]
  },
  {
@@ -68,7 +68,7 @@ LESSON.sit=[
 LESSON.text={
  "t": "Читаем: «Зачем?»",
  "s": [
-  "Меня зовут Нодира. Сегодня у мамы день рождения.",
+  "Меня зовут Нодира. Сегодня праздник.",
   "Я иду в магазин с Алишером.",
   "Мы покупаем цветы, чтобы подарить маме.",
   "Алишер хочет, чтобы мама была дома вечером.",
@@ -77,7 +77,7 @@ LESSON.text={
   "Я иду к Ахмаду, чтобы встретиться с Ержаном."
  ],
  "u": [
-  "Mening ismim Nodira. Bugun onamning tugʻilgan kuni.",
+  "Mening ismim Nodira. Bugun bayram.",
   "Men Alisher bilan doʻkonga ketyapman.",
   "Biz onamga sovgʻa qilish uchun gul sotib olyapmiz.",
   "Alisher onam kechqurun uyda boʻlishini xohlaydi.",
@@ -86,7 +86,7 @@ LESSON.text={
   "Men Yerjan bilan uchrashish uchun Ahmadnikiga ketyapman."
  ],
  "e": [
-  "My name is Nodira. Today is my mother's birthday.",
+  "My name is Nodira. Today is a holiday.",
   "I am going to the shop with Alisher.",
   "We are buying flowers to give them to Mum.",
   "Alisher wants Mum to be at home in the evening.",

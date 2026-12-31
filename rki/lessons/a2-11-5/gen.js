@@ -4,13 +4,14 @@
    Герои по базе docs/rki-geroi: Нодира, Мария, Кейт — женщины; Ахмад, Реза — мужчины; Алишер (12) и дети в генераторах не покупают вещей и не работают; новых героев и подробностей биографий нет. Ступень Л2: инструкция — по-русски из известных команд, ниже перевод (через « — »). */
 RKI.gen(function(E){
 const {P,Y,I,ac,shuffle,sample,rnd,WORDS,tl}=E;
-const IN=(ru,uz,en)=>I(ru+" — "+uz,ru+" — "+en,ru);
-const INSG=IN("Выберите слово.","Soʻzni tanlang.","Choose the word.");
-const INFM=IN("Выберите слово: который, которая, которое или которые.","Soʻzni tanlang: который, которая, которое yoki которые.","Choose the word: который, которая, которое or которые.");
-const INRO=IN("Выберите слово: которая или которую.","Soʻzni tanlang: которая yoki которую.","Choose the word: которая or которую.");
-const INTY=IN("Напишите нужную форму: который, которая, которое, которые или которую.","Kerakli shaklni yozing: который, которая, которое, которые yoki которую.","Type the right form: который, которая, которое, которые or которую.");
-const INCM=IN("Выберите предложение с запятой на нужном месте.","Vergul kerakli oʻrinda turgan gapni tanlang.","Choose the sentence with the comma in the right place.");
-const INO=IN("Составьте предложение.","Soʻzlardan gap tuzing.","Make a sentence.");
+const A0=s=>s.replace(/'/g,"\u0301");
+const IN=(ru,uz,en)=>I(A0(ru+" — "+uz),A0(ru+" — "+en),A0(ru));
+const INSG=IN("Вы'берите сло'во.","Soʻzni tanlang.","Choose the word.");
+const INFM=IN("Вы'берите сло'во: кото'рый, кото'рая, кото'рое и'ли кото'рые.","Soʻzni tanlang: кото'рый, кото'рая, кото'рое yoki кото'рые.","Choose the word: кото'рый, кото'рая, кото'рое or кото'рые.");
+const INRO=IN("Вы'берите сло'во: кото'рая и'ли кото'рую.","Soʻzni tanlang: кото'рая yoki кото'рую.","Choose the word: кото'рая or кото'рую.");
+const INTY=IN("Напиши'те ну'жную фо'рму: кото'рый, кото'рая, кото'рое, кото'рые и'ли кото'рую.","Kerakli shaklni yozing: кото'рый, кото'рая, кото'рое, кото'рые yoki кото'рую.","Type the right form: кото'рый, кото'рая, кото'рое, кото'рые or кото'рую.");
+const INCM=IN("Вы'берите предложе'ние с запято'й на ну'жном ме'сте.","Vergul kerakli oʻrinda turgan gapni tanlang.","Choose the sentence with the comma in the right place.");
+const INO=IN("Соста'вьте предложе'ние.","Soʻzlardan gap tuzing.","Make a sentence.");
 /* ---------- слова перед запятой: id, род (m, f, n, p), одушевлённое, подлежащие-глаголы (S) ---------- */
 const GL={m:["м. р.","erkak jinsi","masc."],f:["ж. р.","ayol jinsi","fem."],n:["ср. р.","oʻrta jins","neut."],p:["мн.","koʻplik","pl."]};
 const KN={m:"который",f:"которая",n:"которое",p:"которые"};
@@ -164,6 +165,7 @@ function bank(sh,pk){
   }else{
    tiles=[x.fr,x.h.id+",",x.right,x.sj,x.vp];
    a=[`${x.fr} ${x.h.id}, ${x.right} ${x.sj} ${x.vp}`];
+   if(x.sj!=="я"&&x.sj!=="мы")a.push(`${x.fr} ${x.h.id}, ${x.right} ${x.vp} ${x.sj}`);
   }
   return {t:"order",q:[INO],w:sh(tiles),a,end:".",why:Y(`Правильно: ${a[0]}.`,`Toʻgʻri: ${a[0]}.`,`Right: ${a[0]}.`)};
  };
@@ -207,7 +209,7 @@ const shS=a=>shuffle(a),pkS=a=>rnd(a);
 function buildTE(){
  const B=bank(shS,pkS);const T=[];
  {const w=rnd(TRW);const others=sample(TRW.filter(v=>v!==w&&!clash(w,v)),2);const op=shuffle([w,...others]);T.push({t:"choice",tw:w,ow:op.map(v=>WORDS.indexOf(v)),a:op.indexOf(w),isTr:1,pl:1})}
- const add=fn=>{let o;for(let i=0;i<60;i++){o=fn();if(!T.some(x=>(sig(x)===sig(o)&&x.t===o.t)||(o.t!=="order"&&x.q&&o.q&&Array.isArray(o.q)&&JSON.stringify(x.q)===JSON.stringify(o.q))))break}T.push(o)};
+ const add=fn=>{let o;for(let i=0;i<60;i++){o=fn();if(!T.some(x=>(sig(x)===sig(o)&&x.t===o.t)||(o.t!=="order"&&!o.o&&x.q&&o.q&&Array.isArray(o.q)&&JSON.stringify(x.q)===JSON.stringify(o.q))))break}T.push(o)};
  [()=>B.hd(),()=>B.hd(),()=>B.hd(),()=>B.ro(),()=>B.ro(),()=>B.ro(),()=>B.ob(),()=>B.ob(),()=>B.ob(),()=>B.ty(),()=>B.ty(),()=>B.cm(),()=>B.cm(),()=>B.ord(),()=>B.ord(),()=>B.st()].forEach(add);
  return T.slice(0,17);
 }
@@ -230,7 +232,7 @@ function buildTRKI(){
  c("Кто на второй фотографии?",["Женщина.","Девушка.","Мужчина."],0,"В тексте: «На второй — женщина».","Matnda: «На второй — женщина».","In the text: «На второй — женщина».");
  c("Где работает женщина?",["В магазине.","На рынке.","В школе."],1,"В тексте: «женщина, которая работает на рынке».","Matnda: «женщина, которая работает на рынке».","In the text: «женщина, которая работает на рынке».");
  c("Что Ахмад читает в поезде?",["Письмо.","Журнал.","Книгу."],2,"В тексте: «книга, которую Ахмад читает в поезде».","Matnda: «книга, которую Ахмад читает в поезде».","In the text: «книга, которую Ахмад читает в поезде».");
- c("Кто любит фотографии, которые рассказывают о людях?",["Алишер.","Ахмад.","Нодира."],0,"В тексте: «Алишер любит фотографии, которые рассказывают о людях».","Matnda: «Алишер любит фотографии, которые рассказывают о людях».","In the text: «Алишер любит фотографии, которые рассказывают о людях».");
+ c("Кто любит фотографии, которые висят на стене?",["Алишер.","Ахмад.","Нодира."],0,"В тексте: «Алишер любит фотографии, которые висят на стене».","Matnda: «Алишер любит фотографии, которые висят на стене».","In the text: «Алишер любит фотографии, которые висят на стене».");
  c("Что нравится Алишеру?",["Новая гитара.","Фотография.","Старая книга."],1,"В тексте: «фотографию, которая нравится Алишеру».","Matnda: «фотографию, которая нравится Алишеру».","In the text: «фотографию, которая нравится Алишеру».");
  return T;
 }

@@ -25,7 +25,7 @@ LESSON.dlg=[
    ["Алише'р: ","Идёт дождь, поэ'тому мы не идём в парк?","Yomgʻir yogʻyapti, shuning uchun biz parkka bormaymizmi?","It is raining, so we are not going to the park?"],
    ["Ноди'ра: ","Да, поэ'тому мы до'ма.","Ha, shuning uchun biz uydamiz.","Yes, that is why we are at home."],
    ["Алише'р: ","Мне гру'стно.","Men gʻamginman.","I am sad."],
-   ["Ноди'ра: ","Дава'й игра'ть в ша'хматы!","Qani, shaxmat oʻynaylik!","Let us play chess!"]
+   ["Ноди'ра: ","Дава'й смотре'ть фотогра'фии!","Qani, fotosuratlarni koʻraylik!","Let us look at the photos!"]
   ]
  },
  {
@@ -70,27 +70,27 @@ LESSON.text={
  "s": [
   "Меня' зову'т Ноди'ра. Сего'дня Алише'р до'ма, потому' что он боле'ет.",
   "На у'лице идёт дождь, поэ'тому мы не гуля'ем.",
-  "Алише'ру гру'стно, потому' что он не в шко'ле.",
+  "Алише'ру гру'стно, потому' что он не игра'ет в футбо'л.",
   "Ахма'д звони'т и говори'т: «Я за'нят, поэ'тому я не иду' к вам».",
-  "Алише'р лю'бит игра'ть, поэ'тому мы игра'ем в ша'хматы.",
+  "Алише'р лю'бит фотографи'ровать, поэ'тому мы смо'трим фотогра'фии.",
   "Тепе'рь ему' не ску'чно.",
   "Ве'чером мы ждём ма'му и у'жинаем."
  ],
  "u": [
   "Mening ismim Nodira. Bugun Alisher uyda, chunki u kasal.",
   "Koʻchada yomgʻir yogʻyapti, shuning uchun biz sayr qilmayapmiz.",
-  "Alisher gʻamgin, chunki u maktabda emas.",
+  "Alisher gʻamgin, chunki u futbol oʻynamayapti.",
   "Ahmad qoʻngʻiroq qilib aytadi: «Men bandman, shuning uchun sizning oldingizga bormayman».",
-  "Alisher oʻynashni yaxshi koʻradi, shuning uchun biz shaxmat oʻynayapmiz.",
-  "Endi unga zerikarli emas.",
+  "Alisher suratga olishni yaxshi koʻradi, shuning uchun biz fotosuratlarni koʻryapmiz.",
+  "Endi u zerikmayapti.",
   "Kechqurun biz onamizni kutamiz va kechki ovqat qilamiz."
  ],
  "e": [
   "My name is Nodira. Today Alisher is at home because he is ill.",
   "It is raining outside, so we are not going for a walk.",
-  "Alisher is sad because he is not at school.",
+  "Alisher is sad because he is not playing football.",
   "Ahmad calls and says: «I am busy, so I am not coming to you».",
-  "Alisher likes to play, so we are playing chess.",
+  "Alisher likes to take photos, so we are looking at photos.",
   "Now he is not bored.",
   "In the evening we are waiting for Mum and having dinner."
  ]

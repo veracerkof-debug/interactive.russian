@@ -7,12 +7,12 @@ RKI.gen(function(E){
 const {P,Y,I,ac,shuffle,sample,rnd,WORDS,tl}=E;
 const A=s=>s.replace(/'/g,"\u0301");
 const IN=(ru,uz,en)=>I(A(ru)+" — "+uz,A(ru)+" — "+en,A(ru));
-const INCH=IN("Выберите слово: что или ли?","Soʻzni tanlang: что yoki ли?","Choose the word: что or ли?");
-const INVB=IN("Выберите глагол.","Feʼlni tanlang.","Choose the verb.");
-const INTN=IN("Выберите слово: какое время?","Soʻzni tanlang: qaysi zamon?","Choose the word: which tense?");
-const INPN=IN("Выберите слово: он или она?","Soʻzni tanlang: он yoki она?","Choose the word: он or она?");
-const INV=IN("Напишите слово: что или ли.","Soʻzni yozing: что yoki ли.","Type the word: что or ли.");
-const INO=IN("Составьте предложение.","Soʻzlardan gap tuzing. Bir nechta tartib toʻgʻri boʻlishi mumkin; asosiylari qabul qilinadi.","Make a sentence. Several orders may be right; the main ones are accepted.");
+const INCH=IN("Вы'берите сло'во: что и'ли ли?","Soʻzni tanlang: что yoki ли?","Choose the word: что or ли?");
+const INVB=IN("Вы'берите глаго'л.","Feʼlni tanlang.","Choose the verb.");
+const INTN=IN("Вы'берите сло'во: како'е вре'мя?","Soʻzni tanlang: qaysi zamon?","Choose the word: which tense?");
+const INPN=IN("Вы'берите сло'во: он и'ли она'?","Soʻzni tanlang: он yoki она?","Choose the word: он or она?");
+const INV=IN("Напиши'те сло'во: что и'ли ли.","Soʻzni yozing: что yoki ли.","Type the word: что or ли.");
+const INO=IN("Соста'вьте предложе'ние.","Soʻzlardan gap tuzing. Bir nechta tartib toʻgʻri boʻlishi mumkin; asosiylari qabul qilinadi.","Make a sentence. Several orders may be right; the main ones are accepted.");
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 /* ---------- данные ---------- */
 // люди: n — имя в начале предложения, nl — имя внутри предложения, g — род, kid — ребёнок, grp — город, pl — места («дома», «в парке»)
@@ -36,13 +36,14 @@ const VCH=[p=>"знает",p=>"думает",p=>SAY(p),p=>HEAR(p),p=>LEARN(p)];
 // «ли»: спросил(а), не знает, хочет узнать
 const VLI=[p=>ASK(p),p=>"не знает",p=>"хочет узнать"];
 const THING=["урок","экзамен","дождь","концерт"];
+const DAY=["завтра","в субботу","в воскресенье"];
 const DEST=["в кино","в парк","в театр","в кафе"];
 const WORK=["аптека","банк","почта","библиотека","кафе"];
 // факт: [фраза после «что», вид]; a — говорящий, b — о ком
 function FACT(pk,b){
  const k=pk([1,2,3,4]);
  if(k===1)return {s:`${b.nl} ${pk(b.pl)}`,p:b};
- if(k===2)return {s:`завтра будет ${pk(THING)}`,p:b};
+ if(k===2){const d=pk(DAY),t=pk(THING);return {s:`${d} будет ${t}`,p:b,day:d,thing:t}}
  if(k===3)return {s:`${b.nl} будет ${pk(b.pl)}`,p:b};
  if(k===4)return {s:`${b.nl} ${BYL(b)} ${pk(b.pl)}`,p:b};
  return {s:`${b.nl} ${BYL(b)} ${pk(b.pl)}`,p:b};
@@ -52,7 +53,7 @@ function QLI(pk,b){
  const k=pk([1,2,3,4,5]);
  if(k===1)return {key:"дома",rest:b.nl,direct:`${cap(b.nl)} дома?`,pre:[],post:[b.nl]};
  if(k===2){const t=pk([["билеты","на завтра"],["места","в кафе"]]);return {key:"есть",rest:`${t[0]} ${t[1]}`,direct:`Есть ${t[0]} ${t[1]}?`,post:[t[0],t[1]]}}
- if(k===3){const t=pk(THING);return {key:"будет",rest:`завтра ${t}`,direct:`Завтра будет ${t}?`,post:["завтра",t],alt:[[t,"завтра"]]}}
+ if(k===3){const t=pk(THING),d=pk(DAY);return {key:"будет",rest:`${d} ${t}`,direct:`${cap(d)} будет ${t}?`,post:[...d.split(" "),t],alt:[[t,...d.split(" ")]]}}
  if(k===4){const d=pk(DEST);return {key:"пойдёт",rest:`${b.nl} ${d}`,direct:`${cap(b.nl)} пойдёт ${d}?`,post:[b.nl,...d.split(" ")]}}
  const w=pk(WORK);return {key:"работает",rest:w,direct:`${cap(w)} работает?`,post:[w]};
 }
@@ -129,13 +130,15 @@ function bank(sh,pk){
   if(pk([0,1,1])===0){
    const f=FACT(pk,b);const v=pk(VCH)(a);const w=f.s.split(" ");
    const t=[a.n,v,"что",...w];const ans=`${a.n} ${v}, что ${f.s}`;
-   const alts=[ans];if(f.s.startsWith("завтра будет "))alts.push(`${a.n} ${v}, что ${f.s.slice(13)} будет завтра`);
+   const alts=[ans];if(f.day)alts.push(`${a.n} ${v}, что ${f.thing} будет ${f.day}`);
+   const NEU=["знает","думает"];if(f.s.startsWith(b.nl+" ")&&(a.g===b.g||(NEU.includes(v)&&!/ (была|был) /.test(f.s))))alts.push(`${cap(b.nl)} ${v}, что ${a.nl} ${f.s.slice(b.nl.length+1)}`);
    return {t:"order",q:INO,w:sh(t),a:alts,end:".",why:Y(`Правильно: ${ans}.`,`Toʻgʻri: ${ans}.`,`Right: ${ans}.`)};
   }
   const q=QLI(pk,b);const v=pk(VLI)(a);const vw=v.split(" ");
   const t=[a.n,...vw,q.key,"ли",...q.post];
   const ans=`${a.n} ${v}, ${q.key} ли ${q.post.join(" ")}`;
   const alts=[ans];if(q.alt)alts.push(`${a.n} ${v}, ${q.key} ли ${q.alt[0].join(" ")}`);
+  const NEU2=["не знает","хочет узнать"];if(q.post.includes(b.nl)&&(NEU2.includes(v)||a.g===b.g))alts.push(`${cap(b.nl)} ${v}, ${q.key} ли ${q.post.map(x=>x===b.nl?a.nl:x).join(" ")}`);
   return {t:"order",q:INO,w:sh(t),a:alts,end:".",why:Y(`Правильно: ${ans}. «Ли» — сразу после «${q.key}».`,`Toʻgʻri: ${ans}. «Ли» — «${q.key}» dan keyin darrov.`,`Right: ${ans}. «Ли» comes right after «${q.key}».`)};
  };
  // --- ударение
@@ -147,7 +150,7 @@ function bank(sh,pk){
  return B;
 }
 // ударение: слова без омографов и без двух допустимых ударений
-const STRS=["сказа'ла","спроси'ла","отве'тила","узнала'","слы'шала","обеща'ла","наде'юсь","ка'жется","наве'рное","ра'дио","ду'мала","зна'ла"];
+const STRS=["сказа'ла","спроси'ла","отве'тила","узнала'","слы'шала","обеща'ла","наде'юсь","ка'жется","наве'рное","ра'дио","ду'мала","знала'"];
 /* ---------- тренажёр (набор строится один раз с зерном) ---------- */
 const RN=E.rng(2114);
 const shT=a=>E.shR(RN,a),pkT=a=>E.pkR(RN,a);
@@ -194,11 +197,11 @@ function buildTRKI(){
  tf("Мама спросила, дома ли Алишер.",0,"В тексте: «Мама спросила, дома ли Алишер».","Matnda: «Мама спросила, дома ли Алишер».","In the text: «Мама спросила, дома ли Алишер».");
  const c=(q,o,a,r,u,e)=>T.push({t:"choice",p:P1,q:[q],o,a,why:Y(r,u,e)});
  c("Кто спросил Нодиру, готова ли она?",["Мама.","Ахмад.","Алишер."],1,"В тексте: «Ахмад спросил, готова ли я».","Matnda: «Ахмад спросил, готова ли я».","In the text: «Ахмад спросил, готова ли я».");
- c("Что Нодира ответила Ахмаду?",["Что экзамен завтра.","Что дождя не будет.","Что она готова."],2,"В тексте: «Я ответила, что готова».","Matnda: «Я ответила, что готова».","In the text: «Я ответила, что готова».");
+ c("Что Нодира ответила Ахмаду?",["Что экзамен завтра.","Что завтра будет хорошая погода.","Что она готова."],2,"В тексте: «Я ответила, что готова».","Matnda: «Я ответила, что готова».","In the text: «Я ответила, что готова».");
  c("Что сказали по радио?",["Что завтра будет дождь.","Что завтра будет экзамен.","Что Алишер дома."],0,"В тексте: «По радио сказали, что завтра будет дождь».","Matnda: «По радио сказали, что завтра будет дождь».","In the text: «По радио сказали, что завтра будет дождь».");
  c("Кто сказал, что завтра будет экзамен?",["Алишер.","Мама.","Ахмад."],2,"В тексте: «Вчера мне позвонил Ахмад. Он сказал, что завтра будет экзамен».","Matnda: «Вчера мне позвонил Ахмад. Он сказал, что завтра будет экзамен».","In the text: «Вчера мне позвонил Ахмад. Он сказал, что завтра будет экзамен».");
  c("Что Нодира не знала?",["Что экзамен завтра.","Что Алишер дома.","Что Ахмад готов."],0,"В тексте: «Я не знала, что экзамен завтра».","Matnda: «Я не знала, что экзамен завтра».","In the text: «Я не знала, что экзамен завтра».");
- c("Когда Алишер обещал, что будет дома?",["Завтра.","В пять.","Утром."],1,"В тексте: «Он обещал, что будет дома в пять».","Matnda: «Он обещал, что будет дома в пять».","In the text: «Он обещал, что будет дома в пять».");
+ c("Когда Алишер обещал быть дома?",["В шесть.","В семь.","В пять."],2,"В тексте: «Он обещал, что будет дома в пять».","Matnda: «Он обещал, что будет дома в пять».","In the text: «Он обещал, что будет дома в пять».");
  c("Что знал Алишер?",["Что завтра будет дождь.","Что у Нодиры завтра экзамен.","Что Нодира готова."],1,"В тексте: «Он знал, что у меня завтра экзамен».","Matnda: «Он знал, что у меня завтра экзамен».","In the text: «Он знал, что у меня завтра экзамен».");
  c("Где был Алишер, когда мама спросила?",["Дома.","В школе.","В парке."],2,"В тексте: «Мама спросила, дома ли Алишер. Он был в парке».","Matnda: «Мама спросила, дома ли Алишер. Он был в парке».","In the text: «Мама спросила, дома ли Алишер. Он был в парке».");
  return T;

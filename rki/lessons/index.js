@@ -22,7 +22,8 @@ window.RKI_COURSE={
   "A2-7":{ru:"С кем? Чем?",uz:"Kim bilan? Nima bilan?",en:"With whom? With what?"},
   "A2-8":{ru:"Где и как?",uz:"Qayerda va qanday?",en:"Where and how?"},
   "A2-9":{ru:"Идти и ехать",uz:"Borish va yurish",en:"Going and riding"},
-  "A2-10":{ru:"Какой? Лучше?",uz:"Qanday? Yaxshiroq?",en:"What kind? Better?"}
+  "A2-10":{ru:"Какой? Лучше?",uz:"Qanday? Yaxshiroq?",en:"What kind? Better?"},
+  "A2-11":{ru:"Потому что, чтобы, если",uz:"Chunki, uchun, agar",en:"Because, in order to, if"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -250,7 +251,19 @@ window.RKI_COURSE={
   {id:"a2-10-3",n:"A2-10.3",module:"A2-10",title:{ru:"Самый; такой же, как",uz:"Eng; xuddi shunday",en:"The most; the same as"},
    sub:{ru:"самый, такой же",uz:"самый, такой же",en:"самый, такой же"}},
   {id:"a2-10-4",n:"A2-10.4",module:"A2-10",title:{ru:"Должен, рад, нужен: описание людей",uz:"Kerak, xursand: odamlar tavsifi",en:"Must, glad, needed: describing people"},
-   sub:{ru:"должен, рад, нужен",uz:"должен, рад, нужен",en:"должен, рад, нужен"}}
+   sub:{ru:"должен, рад, нужен",uz:"должен, рад, нужен",en:"должен, рад, нужен"}},
+  {id:"a2-11-1",n:"A2-11.1",module:"A2-11",title:{ru:"Потому что / поэтому",uz:"Chunki / shuning uchun",en:"Because / therefore"},
+   sub:{ru:"потому что, поэтому",uz:"потому что, поэтому",en:"потому что, поэтому"}},
+  {id:"a2-11-2",n:"A2-11.2",module:"A2-11",title:{ru:"Чтобы",uz:"... uchun (maqsad)",en:"In order to"},
+   sub:{ru:"чтобы + инфинитив",uz:"чтобы + инфинитив",en:"чтобы + инфинитив"}},
+  {id:"a2-11-3",n:"A2-11.3",module:"A2-11",title:{ru:"Если, когда",uz:"Agar, qachon",en:"If, when"},
+   sub:{ru:"если, когда",uz:"если, когда",en:"если, когда"}},
+  {id:"a2-11-4",n:"A2-11.4",module:"A2-11",title:{ru:"Что и ли: он сказал, что…",uz:"Что va ли: u dedi, что…",en:"What and ли: he said that…"},
+   sub:{ru:"что, ли",uz:"что, ли",en:"что, ли"}},
+  {id:"a2-11-5",n:"A2-11.5",module:"A2-11",title:{ru:"Который",uz:"Который (qaysi)",en:"Который (who, which)"},
+   sub:{ru:"который, которая, которую",uz:"который, которая, которую",en:"который, которая, которую"}},
+  {id:"a2-11-6",n:"A2-11.6",module:"A2-11",title:{ru:"Хотел бы, если бы",uz:"Xohlardim, agar … bo‘lsa",en:"I would like, if only"},
+   sub:{ru:"хотел бы, если бы",uz:"хотел бы, если бы",en:"хотел бы, если бы"}}
 
  ]
 };

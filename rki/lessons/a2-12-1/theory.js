@@ -47,24 +47,24 @@ ${TBL([["Слово","Soʻz","Word"],["Значение","Maʼnosi","Meaning"],[
 ["что'-то",["nimadir","something"],"Я что'-то слышу."],
 ["где'-то",["qayerdadir","somewhere"],"Мой ключ где'-то лежит."],
 ["куда'-то",["qayergadir","to somewhere"],"Ахмад куда'-то ушёл."],
-["когда'-то",["bir paytlar","once"],"Нодира когда'-то читала эту книгу."],
+["когда'-то",["qachondir, bir paytlar","once, at some time"],"Нодира когда'-то читала эту книгу."],
 ["како'й-то",["qandaydir","some"],"Како'й-то человек ждёт у двери."]])}
 ${HD("h3","","2. Кто'-нибудь — любой","2. Кто'-нибудь — istalgan","2. Кто'-нибудь — anyone")}
-${P("Слово с «-нибудь» говорит: любой человек, любой предмет, любое место — всё равно какой. Такое слово нужно в вопросе, в просьбе, после «если» и когда это будет потом.","«-нибудь» bilan soʻz: istalgan odam, istalgan narsa, istalgan joy — farqi yoʻq. Bunday soʻz savolda, iltimosda, «если» dan keyin va keyin boʻladigan ishda kerak.","A word with «-нибудь» says: any person, any thing, any place — it does not matter which. We need it in a question, in a request, after «если» and when it will happen later.")}
+${P("Слово с «-нибудь» говорит: любой человек, любой предмет, любое место — всё равно какой. Такое слово нужно в вопросе, в просьбе, после «если» (обычно) и когда это будет потом.","«-нибудь» bilan soʻz: istalgan odam, istalgan narsa, istalgan joy — farqi yoʻq. Bunday soʻz savolda, iltimosda, «если» dan keyin (odatda) va keyin boʻladigan ishda kerak.","A word with «-нибудь» says: any person, any thing, any place — it does not matter which. We need it in a question, in a request, after «если» (usually) and when it will happen later.")}
 ${TBL([["Слово","Soʻz","Word"],["Значение","Maʼnosi","Meaning"],["Пример","Misol","Example"]],[
 ["кто'-нибудь",["birov","anyone"],"Кто'-нибудь знает ответ?"],
 ["что'-нибудь",["biror narsa","something, anything"],"Купи что'-нибудь."],
 ["где'-нибудь",["biror joyda","somewhere, anywhere"],"Посмотри где'-нибудь!"],
 ["куда'-нибудь",["biror joyga","anywhere"],"Давай куда'-нибудь пойдём!"],
-["когда'-нибудь",["qachondir","some day"],"Когда'-нибудь я поеду в Бухару."]])}
+["когда'-нибудь",["qachon boʻlsa ham","some day, ever"],"Когда'-нибудь я поеду в Бухару."]])}
 ${HD("h3","","3. Как выбрать","3. Qanday tanlash kerak","3. How to choose")}
-${P("Ищите сигнал в предложении. Спросите себя: это уже есть или было? Тогда -то. Это любой, ещё не известный, и это вопрос, просьба, «если» или потом? Тогда -нибудь.","Gapda signalni qidiring. Oʻzingizdan soʻrang: bu allaqachon bor yoki boʻlganmi? Unda -то. Bu istalgan, hali nomaʼlum va bu savol, iltimos, «если» yoki keyinmi? Unda -нибудь.","Look for the signal in the sentence. Ask yourself: does it already exist or did it happen? Then -то. Is it anyone, not known yet, and is it a question, a request, «если» or later? Then -нибудь.")}
+${P("Ищите сигнал в предложении. Спросите себя: это уже есть или было? Тогда -то. Это вопрос, просьба, «если» или потом? Тогда -нибудь.","Gapda signalni qidiring. Oʻzingizdan soʻrang: bu allaqachon bor yoki boʻlganmi? Unda -то. Bu savol, iltimos, «если» yoki kelasi zamonmi? Unda -нибудь.","Look for the signal in the sentence. Ask yourself: does it already exist or did it happen? Then -то. Is it a question, a request, «если» or something in the future? Then -нибудь.")}
 ${TBL([["Сигнал","Signal","Signal"],["Слово","Soʻz","Word"],["Пример","Misol","Example"]],[
 [["было, не знаю кто","boʻlgan, kimligini bilmayman","it happened, I do not know who"],"-то","Кто'-то звонил."],
 [["есть сейчас, не знаю где","hozir bor, qayerdaligini bilmayman","it is here, I do not know where"],"-то","Мой ключ где'-то лежит."],
 [["вопрос","savol","a question"],"-нибудь","Кто'-нибудь знает ответ?"],
 [["просьба, «давай»","iltimos, «давай»","a request, «давай»"],"-нибудь","Купи что'-нибудь."],
-[["«если»","«если»","«если»"],"-нибудь","Если кто'-нибудь позвонит, скажи мне."],
+[["«если» (обычно)","«если» (odatda)","«если» (usually)"],"-нибудь","Если кто'-нибудь позвонит, скажи мне."],
 [["потом, будущее","keyin, kelasi zamon","later, the future"],"-нибудь","Когда'-нибудь я поеду в Бухару."]])}
 <div class="card"><p class="ru">${fmt("Кто'-то звонил в дверь. Если кто'-нибудь позвонит, скажи мне.")}</p></div>
 ${HD("h3","","4. Готовые формы","4. Tayyor shakllar","4. Ready forms")}
@@ -75,7 +75,7 @@ ${TBL([["Форма","Shakl","Form"],["Пример","Misol","Example"]],[
 ["с ке'м-то, с ке'м-нибудь","Он с ке'м-то говорит. Говори с ке'м-нибудь!"],
 ["о ко'м-то","Они говорят о ко'м-то."],
 ["че'м-нибудь","Вам че'м-нибудь помочь?"]])}
-${NOTE(BT("Не путайте","Adashtirmang","Do not mix up"),NT("«Кто'-то звонил» — это факт. «Позвони кому'-нибудь» — просьба. После «Давай», «Купи», «Если» и в вопросе «-то» не ставим. Если уже было — «-нибудь» не ставим.","«Кто'-то звонил» — fakt. «Позвони кому'-нибудь» — iltimos. «Давай», «Купи», «Если» dan keyin va savolda «-то» qoʻymaymiz. Agar boʻlgan boʻlsa — «-нибудь» qoʻymaymiz.","«Кто'-то звонил» is a fact. «Позвони кому'-нибудь» is a request. After «Давай», «Купи», «Если» and in a question we do not use «-то». If it already happened, we do not use «-нибудь»."))}
+${NOTE(BT("Не путайте","Adashtirmang","Do not mix up"),NT("«Кто'-то звонил» — это факт. «Позвони кому'-нибудь» — просьба. После «Давай» и «Купи» «-то» не ставим (это просьба). После «Если» обычно «-нибудь». Если уже было — «-нибудь» не ставим.","«Кто'-то звонил» — fakt. «Позвони кому'-нибудь» — iltimos. «Давай» va «Купи» dan keyin «-то» qoʻymaymiz (bu iltimos). «Если» dan keyin odatda «-нибудь». Agar boʻlgan boʻlsa — «-нибудь» qoʻymaymiz.","«Кто'-то звонил» is a fact. «Позвони кому'-нибудь» is a request. After «Давай» and «Купи» we do not use «-то» (it is a request). After «Если» it is usually «-нибудь». If it already happened, we do not use «-нибудь»."))}
 ${compare}
 ${HD("h2","part","Часть 3. Образцы","3-qism. Namunalar","Part 3. Models")}
 ${MODELS.map(m=>`<div class="card"><p class="ru">${fmt(m.ru)}</p>${trF(m.uz,m.en)}</div>`).join("")}
@@ -83,7 +83,7 @@ ${HD("h2","part","Часть 4. Проверьте себя","4-qism. Oʻzingizn
 <ul>
 <li>${NT("Я говорю «Кто'-то звонил», когда не знаю кто.","Kimligini bilmaganimda «Кто'-то звонил» deyman.","I say «Кто'-то звонил» when I do not know who.")}</li>
 <li>${NT("Я говорю «Купи что'-нибудь» и «Кто'-нибудь знает?»: просьба и вопрос — «-нибудь».","Men «Купи что'-нибудь» va «Кто'-нибудь знает?» deyman: iltimos va savol — «-нибудь».","I say «Купи что'-нибудь» and «Кто'-нибудь знает?»: a request and a question take «-нибудь».")}</li>
-<li>${NT("После «если» и «давай» я ставлю «-нибудь».","«если» va «давай» dan keyin «-нибудь» qoʻyaman.","After «если» and «давай» I use «-нибудь».")}</li>
+<li>${NT("Если это просьба или «давай», я ставлю «-нибудь».","Iltimos yoki «давай» boʻlsa, «-нибудь» qoʻyaman.","If it is a request or «давай», I use «-нибудь».")}</li>
 <li>${NT("Я знаю готовые формы: кому'-то, кого'-нибудь, с ке'м-то.","Tayyor shakllarni bilaman: кому'-то, кого'-нибудь, с ке'м-то.","I know the ready forms: кому'-то, кого'-нибудь, с ке'м-то.")}</li>
 </ul>
 ${HD("h3","","Что делать дальше","Keyin nima qilish kerak","What to do next")}

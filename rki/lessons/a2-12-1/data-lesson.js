@@ -13,18 +13,18 @@ LESSON.dlg=[
    ["Алише'р: ","Я не зна'ю кто. Я был в ко'мнате.","Men kimligini bilmayman. Men xonada edim.","I do not know who. I was in the room."],
    ["Ноди'ра: ","Кто'-нибудь ещё до'ма?","Uyda yana birov bormi?","Is anyone else at home?"],
    ["Алише'р: ","Нет, то'лько мы. Е'сли кто'-нибудь позвони'т, я откро'ю.","Yoʻq, faqat biz. Agar birov qoʻngʻiroq qilsa, men ochaman.","No, only us. If anyone rings, I will open."],
-   ["Ноди'ра: ","Хорошо'. Кто'-то положи'л письмо' у две'ри.","Yaxshi. Kimdir xatni eshik yoniga qoʻyibdi.","Good. Someone put a letter by the door."],
+   ["Ноди'ра: ","Хорошо'. Кто'-то положи'л письмо' у две'ри.","Yaxshi. Kimdir xatni eshik yoniga qoʻygan.","Good. Someone put a letter by the door."],
    ["Алише'р: ","Дай мне письмо'!","Xatni menga ber!","Give me the letter!"]
   ]
  },
  {
   "t": "Диало'г 2. Дава'й куда'-нибудь пойдём",
   "l": [
-   ["Ахма'д: ","Ноди'ра, у меня' что'-то есть для тебя'.","Nodira, menda sen uchun nimadir bor.","Nodira, I have something for you."],
+   ["Ахма'д: ","Ноди'ра, у меня' что'-то есть.","Nodira, menda nimadir bor.","Nodira, I have something."],
    ["Ноди'ра: ","Что?","Nima?","What?"],
-   ["Ахма'д: ","Приходи' за'втра! Дава'й куда'-нибудь пойдём.","Ertaga kel! Qani, biror joyga boraylik.","Come tomorrow! Let us go somewhere."],
+   ["Ахма'д: ","Приходи' за'втра с друзья'ми! Дава'й куда'-нибудь пойдём.","Ertaga doʻstlar bilan kel! Qani, biror joyga boraylik.","Come tomorrow with friends! Let us go somewhere."],
    ["Ноди'ра: ","Хорошо'! Куда' ты хо'чешь пойти'?","Yaxshi! Qayerga bormoqchisan?","Good! Where do you want to go?"],
-   ["Ахма'д: ","Не зна'ю. Скажи' что'-нибудь!","Bilmayman. Biror narsa ayt!","I do not know. Say something!"],
+   ["Ахма'д: ","Не зна'ю. Куда'-нибудь!","Bilmayman. Biror joyga!","I do not know. Anywhere!"],
    ["Ноди'ра: ","Дава'й в кафе'. Я там когда'-то была'.","Qani, kafega boraylik. Men u yerda bir paytlar boʻlganman.","Let us go to the cafe. I was there once."]
   ]
  },
@@ -33,8 +33,8 @@ LESSON.dlg=[
   "l": [
    ["Кейт: ","Здра'вствуйте, Ре'за! Вы что'-то и'щете?","Assalomu alaykum, Reza! Siz nimadir qidiryapsizmi?","Hello, Reza! Are you looking for something?"],
    ["Ре'за: ","Здра'вствуйте, Кейт! Да, я где'-то потеря'л ключ.","Assalomu alaykum, Keyt! Ha, men kalitni qayerdadir yoʻqotdim.","Hello, Kate! Yes, I lost my key somewhere."],
-   ["Кейт: ","Вам че'м-нибудь помо'чь?","Sizga biror narsa bilan yordam beraymi?","Can I help you with anything?"],
-   ["Ре'за: ","Да. Е'сли вы где'-нибудь ви'дите ключ, скажи'те мне.","Ha. Agar siz biror joyda kalitni koʻrsangiz, menga ayting.","Yes. If you see a key anywhere, tell me."],
+   ["Кейт: ","Вам че'м-нибудь помо'чь?","Sizga biror narsada yordam beraymi?","Can I help you with anything?"],
+   ["Ре'за: ","Да. Посмотри'те, пожа'луйста, где'-нибудь!","Ha. Iltimos, biror joyda qarab koʻring!","Yes. Please look somewhere!"],
    ["Кейт: ","Хорошо'. Кто'-нибудь здесь зна'ет про ключ?","Yaxshi. Bu yerda kalit haqida birov biladimi?","Good. Does anyone here know about a key?"],
    ["Ре'за: ","Спаси'бо. Я спрошу' кого'-нибудь.","Rahmat. Men birovdan soʻrayman.","Thank you. I will ask someone."]
   ]
@@ -53,15 +53,15 @@ LESSON.sit=[
  {
   "t": "Кто'-нибудь — любо'й",
   "l": [
-   ["Кто'-нибудь зна'ет отве'т? Купи' что'-нибудь. Скажи' что'-нибудь!","Birov javobni biladimi? Biror narsa sotib ol. Biror narsa ayt!","Does anyone know the answer? Buy something. Say something!"],
-   ["Дава'й куда'-нибудь пойдём! Е'сли кто'-нибудь позвони'т, скажи' мне. Когда'-нибудь я пое'ду в Бухару'.","Qani, biror joyga boraylik! Agar birov qoʻngʻiroq qilsa, menga ayt. Qachondir Buxoroga boraman.","Let us go somewhere! If anyone calls, tell me. Some day I will go to Bukhara."]
+   ["Кто'-нибудь зна'ет отве'т? Купи' что'-нибудь. Принеси' что'-нибудь!","Birov javobni biladimi? Biror narsa sotib ol. Biror narsa olib kel!","Does anyone know the answer? Buy something. Bring something!"],
+   ["Дава'й куда'-нибудь пойдём! Е'сли кто'-нибудь позвони'т, скажи' мне. Когда'-нибудь я пое'ду в Бухару'.","Qani, biror joyga boraylik! Agar birov qoʻngʻiroq qilsa, menga ayt. Biror kuni Buxoroga boraman.","Let us go somewhere! If anyone calls, tell me. Some day I will go to Bukhara."]
   ]
  },
  {
   "t": "Гото'вые фо'рмы: кому', кого', с кем",
   "l": [
    ["Ноди'ра кому'-то звони'т. Позвони' кому'-нибудь. Спроси' кого'-нибудь.","Nodira kimgadir qoʻngʻiroq qilyapti. Birovga qoʻngʻiroq qil. Birovdan soʻra.","Nodira is calling someone. Call someone. Ask someone."],
-   ["Ахма'д с ке'м-то говори'т по телефо'ну. Вам че'м-нибудь помо'чь? Говори' с ке'м-нибудь!","Ahmad telefonda kim bilandir gaplashyapti. Sizga biror narsa bilan yordam beraymi? Birov bilan gaplash!","Ahmad is talking with someone on the phone. Can I help you with anything? Talk to someone!"]
+   ["Ахма'д с ке'м-то говори'т по телефо'ну. Вам че'м-нибудь помо'чь? Говори' с ке'м-нибудь!","Ahmad telefonda kim bilandir gaplashyapti. Sizga biror narsada yordam beraymi? Birov bilan gaplash!","Ahmad is talking with someone on the phone. Can I help you with anything? Talk to someone!"]
   ]
  }
 ];
@@ -71,8 +71,8 @@ LESSON.text={
   "Меня' зову'т Ноди'ра. Вчера' ве'чером кто'-то звони'л в дверь.",
   "Я была' на ку'хне и не откры'ла дверь.",
   "Пото'м я посмотре'ла: у две'ри письмо'. Кто'-то положи'л его' и куда'-то ушёл.",
-  "Письмо' от Ахма'да. Он пи'шет: «У меня' что'-то есть для тебя'».",
-  "«Позвони' мне, е'сли ты до'ма. Дава'й за'втра куда'-нибудь пойдём!»",
+  "Письмо' от Ахма'да. Он пи'шет: «У меня' что'-то есть. Приходи' за'втра с друзья'ми».",
+  "«Позвони' мне, е'сли ты до'ма. Дава'й все вме'сте куда'-нибудь пойдём!»",
   "Я позвони'ла Ахма'ду, и он сказа'л: «Приходи' за'втра в кафе'».",
   "Тепе'рь я ду'маю: что у него'? За'втра я спрошу'."
  ],
@@ -80,8 +80,8 @@ LESSON.text={
   "Mening ismim Nodira. Kecha kechqurun kimdir eshik qoʻngʻirogʻini bosdi.",
   "Men oshxonada edim va eshikni ochmadim.",
   "Keyin qaradim: eshik yonida xat. Kimdir uni qoʻyib, qayergadir ketibdi.",
-  "Xat Ahmaddan. U yozadi: «Menda sen uchun nimadir bor».",
-  "«Agar uyda boʻlsang, menga qoʻngʻiroq qil. Qani, ertaga biror joyga boraylik!»",
+  "Xat Ahmaddan. U yozadi: «Menda nimadir bor. Ertaga doʻstlar bilan kel».",
+  "«Agar uyda boʻlsang, menga qoʻngʻiroq qil. Qani, hammamiz birga biror joyga boraylik!»",
   "Men Ahmadga qoʻngʻiroq qildim va u dedi: «Ertaga kafega kel».",
   "Endi oʻylayman: unda nima bor? Ertaga soʻrayman."
  ],
@@ -89,8 +89,8 @@ LESSON.text={
   "My name is Nodira. Yesterday evening someone rang the doorbell.",
   "I was in the kitchen and did not open the door.",
   "Then I looked: a letter by the door. Someone put it there and went off somewhere.",
-  "The letter is from Ahmad. He writes: «I have something for you».",
-  "«Call me if you are at home. Let us go somewhere tomorrow!»",
+  "The letter is from Ahmad. He writes: «I have something. Come tomorrow with friends».",
+  "«Call me if you are at home. Let us all go somewhere together!»",
   "I called Ahmad and he said: «Come to the cafe tomorrow».",
   "Now I am thinking: what does he have? Tomorrow I will ask."
  ]
@@ -108,7 +108,7 @@ LESSON.models=[
  },
  {
   "ru": "Гото'вые фо'рмы. Позвони' кому'-нибудь. Спроси' кого'-нибудь. Он с ке'м-то говори'т. Вам че'м-нибудь помо'чь?",
-  "uz": "Tayyor shakllar. Birovga qoʻngʻiroq qil. Birovdan soʻra. U kim bilandir gaplashyapti. Sizga biror narsa bilan yordam beraymi?",
+  "uz": "Tayyor shakllar. Birovga qoʻngʻiroq qil. Birovdan soʻra. U kim bilandir gaplashyapti. Sizga biror narsada yordam beraymi?",
   "en": "Ready forms. Call someone. Ask someone. He is talking with someone. Can I help you with anything?"
  }
 ];

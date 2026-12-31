@@ -35,15 +35,15 @@ LESSON.dlg=[
    ],
    [
     "Ноди'ра: ",
-    "Подожди', я иду' домо'й. Никому' не открыва'й дверь!",
-    "Kutib tur, men uyga ketyapman. Hech kimga eshikni ochma!",
-    "Wait, I am coming home. Do not open the door to anyone!"
+    "Подожди', я иду' домо'й. Закро'й дверь и никому' не открыва'й!",
+    "Kutib tur, men uyga ketyapman. Eshikni yop va hech kimga ochma!",
+    "Wait, I am coming home. Close the door and do not open it to anyone!"
    ],
    [
     "Алише'р: ",
-    "Хорошо'. Никто' не стучи'т.",
-    "Xoʻp. Hech kim taqillatmayapti.",
-    "All right. Nobody is knocking."
+    "Хорошо'. Никто' не стучи'т, и звонка' нет.",
+    "Xoʻp. Hech kim taqillatmayapti, eshik qoʻngʻirogʻi ham yoʻq.",
+    "All right. Nobody is knocking, and there is no doorbell."
    ]
   ]
  },
@@ -52,9 +52,9 @@ LESSON.dlg=[
   "l": [
    [
     "Ноди'ра: ",
-    "Ахма'д, я нигде' не ви'жу ключ!",
-    "Ahmad, men kalitni hech qayerda koʻrmayapman!",
-    "Ahmad, I cannot see the key anywhere!"
+    "Ахма'д, мой ключ пропа'л! Я нигде' не ви'жу ключ!",
+    "Ahmad, kalitim yoʻqoldi! Men kalitni hech qayerda koʻrmayapman!",
+    "Ahmad, my key is lost! I cannot see the key anywhere!"
    ],
    [
     "Ахма'д: ",
@@ -88,9 +88,9 @@ LESSON.dlg=[
    ],
    [
     "Ноди'ра: ",
-    "Пра'вда! Ты мне помо'г. Спаси'бо!",
-    "Rost! Sen menga yordam berding. Rahmat!",
-    "True! You helped me. Thank you!"
+    "Пра'вда! Ты нашёл ключ и помо'г мне. Спаси'бо!",
+    "Rost! Sen kalitni topding va menga yordam berding. Rahmat!",
+    "True! You found the key and helped me. Thank you!"
    ]
   ]
  },
@@ -111,9 +111,9 @@ LESSON.dlg=[
    ],
    [
     "Кейт: ",
-    "Я хочу' пое'хать в Самарка'нд, но я ни с кем не е'ду.",
-    "Men Samarqandga bormoqchiman, lekin hech kim bilan ketmayapman.",
-    "I want to go to Samarkand, but I am not going with anyone."
+    "Я хочу' пое'хать в Самарка'нд, но я там никого' не зна'ю.",
+    "Men Samarqandga bormoqchiman, lekin u yerda hech kimni tanimayman.",
+    "I want to go to Samarkand, but I do not know anyone there."
    ],
    [
     "Ре'за: ",
@@ -129,9 +129,9 @@ LESSON.dlg=[
    ],
    [
     "Ре'за: ",
-    "Никогда'. Я там никого' не зна'ю.",
-    "Hech qachon. Men u yerda hech kimni tanimayman.",
-    "Never. I do not know anyone there."
+    "Никогда'. Я там то'же никого' не зна'ю.",
+    "Hech qachon. Men u yerda ham hech kimni tanimayman.",
+    "Never. I do not know anyone there either."
    ],
    [
     "Кейт: ",
@@ -166,7 +166,7 @@ LESSON.sit=[
    [
     "Мы нигде' не бы'ли. Ноди'ра нигде' не ви'дит ключ.",
     "Biz hech qayerda boʻlmadik. Nodira kalitni hech qayerda koʻrmayapti.",
-    "We were nowhere. Nodira cannot see the key anywhere."
+    "We have not been anywhere. Nodira cannot see the key anywhere."
    ],
    [
     "Алише'р никуда' не идёт. Ахма'д никуда' не е'дет в выходно'й.",
@@ -186,7 +186,7 @@ LESSON.sit=[
    [
     "До'ма никого' нет. В су'мке ничего' нет. Нигде' нет ключа'.",
     "Uyda hech kim yoʻq. Sumkada hech narsa yoʻq. Hech qayerda kalit yoʻq.",
-    "Nobody is at home. There is nothing in the bag. The key is nowhere."
+    "Nobody is at home. There is nothing in the bag. There is no key anywhere."
    ],
    [
     "Вчера' до'ма никого' не бы'ло. На столе' ничего' не бы'ло.",
@@ -201,7 +201,7 @@ LESSON.text={
  "s": [
   "Меня' зову'т Ноди'ра. Сего'дня выходно'й, и до'ма никого' нет.",
   "Алише'р у дру'га, а ма'ма и па'па у ба'бушки.",
-  "В до'ме ти'хо. Никто' не звони'т и никто' не стучи'т.",
+  "В до'ме ти'хо. Тишина'. Никто' не звони'т и никто' не стучи'т.",
   "Я ничего' не слы'шу и никуда' не спешу': я чита'ю кни'гу и пью чай.",
   "Я никуда' не иду', потому' что на у'лице идёт дождь.",
   "Но мне не ску'чно.",
@@ -210,7 +210,7 @@ LESSON.text={
  "u": [
   "Mening ismim Nodira. Bugun dam olish kuni va uyda hech kim yoʻq.",
   "Alisher doʻstinikida, dadam va oyim esa buvimnikida.",
-  "Uyda tinch. Hech kim qoʻngʻiroq qilmayapti va hech kim taqillatmayapti.",
+  "Uyda tinch. Sukunat. Hech kim qoʻngʻiroq qilmayapti va hech kim taqillatmayapti.",
   "Men hech narsa eshitmayapman va hech qayerga shoshmayapman: kitob oʻqiyapman va choy ichyapman.",
   "Men hech qayerga bormayapman, chunki koʻchada yomgʻir yogʻyapti.",
   "Lekin menga zerikarli emas.",
@@ -219,7 +219,7 @@ LESSON.text={
  "e": [
   "My name is Nodira. Today is a day off and nobody is at home.",
   "Alisher is at a friend's, and Mum and Dad are at Grandmother's.",
-  "It is quiet at home. Nobody is calling and nobody is knocking.",
+  "It is quiet at home. Silence. Nobody is calling and nobody is knocking.",
   "I cannot hear anything and I am not hurrying anywhere: I am reading a book and drinking tea.",
   "I am not going anywhere because it is raining outside.",
   "But I am not bored.",
@@ -230,12 +230,12 @@ LESSON.models=[
  {
   "ru": "Никто' не пришёл. Я никого' не ви'жу. Я ничего' не зна'ю. Мы нигде' не бы'ли. Он никогда' не звони'т.",
   "uz": "Hech kim kelmadi. Men hech kimni koʻrmayapman. Men hech narsani bilmayman. Biz hech qayerda boʻlmadik. U hech qachon qoʻngʻiroq qilmaydi. Rus tilida «не» feʼl oldida turadi: hech kim + не + feʼl.",
-  "en": "Nobody came. I do not see anyone. I do not know anything. We were nowhere. He never calls. In Russian there are two negative words: the «ни-» word and «не» before the verb."
+  "en": "Nobody came. I do not see anyone. I do not know anything. We have not been anywhere. He never calls. In Russian there are two negative words: the «ни-» word and «не» before the verb."
  },
  {
   "ru": "До'ма никого' нет. В су'мке ничего' нет. Нигде' нет ключа'. Вчера' до'ма никого' не бы'ло.",
   "uz": "Uyda hech kim yoʻq. Sumkada hech narsa yoʻq. Hech qayerda kalit yoʻq. Kecha uyda hech kim yoʻq edi. Bu yerda «не» yoʻq: «нет» oʻzi inkor. Oʻtgan zamonda: не бы'ло.",
-  "en": "Nobody is at home. There is nothing in the bag. The key is nowhere. Yesterday nobody was at home. There is no «не» here: «нет» is already the negative. In the past: не бы'ло."
+  "en": "Nobody is at home. There is nothing in the bag. There is no key anywhere. Yesterday nobody was at home. There is no «не» here: «нет» is already the negative. In the past: не бы'ло."
  },
  {
   "ru": "Кто звони'л? — Никто'. Что ты купи'л? — Ничего'. Куда' ты идёшь? — Никуда'.",

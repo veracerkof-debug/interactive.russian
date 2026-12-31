@@ -23,7 +23,8 @@ window.RKI_COURSE={
   "A2-8":{ru:"Где и как?",uz:"Qayerda va qanday?",en:"Where and how?"},
   "A2-9":{ru:"Идти и ехать",uz:"Borish va yurish",en:"Going and riding"},
   "A2-10":{ru:"Какой? Лучше?",uz:"Qanday? Yaxshiroq?",en:"What kind? Better?"},
-  "A2-11":{ru:"Потому что, чтобы, если",uz:"Chunki, uchun, agar",en:"Because, in order to, if"}
+  "A2-11":{ru:"Потому что, чтобы, если",uz:"Chunki, uchun, agar",en:"Because, in order to, if"},
+  "A2-12":{ru:"Кто-то и никто",uz:"Kimdir va hech kim",en:"Someone and no one"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -263,7 +264,13 @@ window.RKI_COURSE={
   {id:"a2-11-5",n:"A2-11.5",module:"A2-11",title:{ru:"Который",uz:"Который (qaysi)",en:"Который (who, which)"},
    sub:{ru:"который, которая, которую",uz:"который, которая, которую",en:"который, которая, которую"}},
   {id:"a2-11-6",n:"A2-11.6",module:"A2-11",title:{ru:"Хотел бы, если бы",uz:"Xohlardim, agar … bo‘lsa",en:"I would like, if only"},
-   sub:{ru:"хотел бы, если бы",uz:"хотел бы, если бы",en:"хотел бы, если бы"}}
+   sub:{ru:"хотел бы, если бы",uz:"хотел бы, если бы",en:"хотел бы, если бы"}},
+  {id:"a2-12-1",n:"A2-12.1",module:"A2-12",title:{ru:"Кто-то, что-нибудь, где-нибудь",uz:"Kimdir, nimadir, qayerdadir",en:"Someone, something, anywhere"},
+   sub:{ru:"кто-то, что-нибудь, где-нибудь",uz:"кто-то, что-нибудь, где-нибудь",en:"кто-то, что-нибудь, где-нибудь"}},
+  {id:"a2-12-2",n:"A2-12.2",module:"A2-12",title:{ru:"Никто, ничего, нигде, никогда",uz:"Hech kim, hech narsa, hech qayerda",en:"Nobody, nothing, nowhere, never"},
+   sub:{ru:"никто, ничего, нигде, никогда",uz:"никто, ничего, нигде, никогда",en:"никто, ничего, нигде, никогда"}},
+  {id:"a2-12-3",n:"A2-12.3",module:"A2-12",title:{ru:"Безличные: мне нужно, у меня болит",uz:"Shaxssiz gaplar: menga kerak, ogʻriydi",en:"Impersonal: I need, it hurts"},
+   sub:{ru:"мне нужно, у меня болит, идёт дождь",uz:"мне нужно, у меня болит, идёт дождь",en:"мне нужно, у меня болит, идёт дождь"}}
 
  ]
 };

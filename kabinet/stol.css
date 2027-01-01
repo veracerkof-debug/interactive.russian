@@ -105,11 +105,11 @@
 .obx:focus-visible{outline-color:#F4EEE2;outline-offset:-4px}.obx{background:none;color:#F4EEE2;font-size:17px;padding:0 12px;min-height:48px;text-shadow:0 1px 2px rgb(0 0 0/.5);flex:none;margin-right:auto}
 /* закладки: группы сверху, четверти снизу */
 .otabs{display:flex;gap:3px;min-width:0;overflow-x:auto;scrollbar-width:none}
-.otabs button,.oqs button{background:var(--off);border-radius:6px 6px 0 0;min-height:44px;padding:0 14px 2px;font-size:15px;font-weight:500;white-space:nowrap;color:#3A362E;box-shadow:inset 0 -7px 6px -5px rgb(30 20 8/.35)}
+.otabs button,.oqs button{flex:none;background:var(--off);border-radius:6px 6px 0 0;min-height:44px;padding:0 14px 2px;font-size:15px;font-weight:500;white-space:nowrap;color:#3A362E;box-shadow:inset 0 -7px 6px -5px rgb(30 20 8/.35)}
 .otabs b{font-size:18px;font-weight:800}
 .otabs button[aria-pressed=true],.oqs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:none;font-weight:700}
 .oqs{display:flex;gap:3px;align-items:flex-start;flex:none;position:relative;z-index:1;margin:-21px 0 4px;padding:0 12px}
-.oqs button{border-radius:0 0 6px 6px;min-width:52px;padding:2px 0 0;font-size:16px;box-shadow:inset 0 7px 6px -5px rgb(30 20 8/.35)}.oqs span{color:#E9E2D4;font-size:14px;align-self:center;margin-left:8px;text-shadow:0 1px 2px rgb(0 0 0/.5)}
+.oqs button{border-radius:0 0 6px 6px;min-width:52px;padding:2px 10px 0;font-size:16px;box-shadow:inset 0 7px 6px -5px rgb(30 20 8/.35)}.oqs span{color:#E9E2D4;font-size:14px;align-self:center;margin-left:8px;text-shadow:0 1px 2px rgb(0 0 0/.5)}
 .obk{flex:1;min-height:0;display:flex;position:relative}
 .bk{flex:1;min-width:0;display:flex;border:solid transparent}
 .bk.r{border-width:9px 34px 29px 14px;border-image:var(--R) 18 68 58 28 fill stretch;margin-right:-14px}

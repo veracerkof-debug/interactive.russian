@@ -36,7 +36,7 @@ function quarter(c,o){o=o||{};const ms=c.filter(x=>x.m),hw=c.filter(x=>x.hw),no=
   if(c.length)h+=`<section><h3>${ab.length?'Пропусков: '+ab.length:'Без пропусков'}</h3>${ab.length?`<p class="mut">${ab.map(x=>esc(x.d)).join(', ')}</p>`:''}</section>`;
   return h}
 // сколько пятёрок поднимут средний до ближайшей половины: чистый счёт, без обещаний
-function up(m){const n=m.length,s=m.reduce((a,b)=>a+b,0),v=n?s/n:0;if(!n||v>=4.5)return '';const t=v>=3.5?4.5:v>=2.5?3.5:2.5,k=Math.ceil((t*n-s)/(5-t)-1e-9);if(k<1||k>6)return '';
+function up(m){const n=m.length,s=m.reduce((a,b)=>a+b,0),v=n?s/n:0;if(!n||v>=4.5)return '';const t=v>=3.5?4.5:v>=2.5?3.5:2.5,k=Math.ceil((t*n-s)/(5-t)-1e-9);if(k<1||k>9)return '';
   return `Ещё ${k===1?'одна пятёрка':k+' '+pl(k,'пятёрка','пятёрки','пятёрок')}, и средний станет ${num((s+5*k)/(n+k))}.`}
 function tip(e){const b=e.target.closest&&e.target.closest('[data-tip]');if(!b)return;const g=b.closest('[data-graf]'),o=g&&g.querySelector('[data-tipout]');if(!o)return;
   if(e.type==='pointerover'&&e.pointerType!=='mouse')return;

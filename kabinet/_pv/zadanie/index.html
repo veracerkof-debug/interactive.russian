@@ -26,7 +26,7 @@
     if(f==='kab_claim')r={name:'Учитель (пример)',is_admin:true};if(f==='kab_agreed')r=window.KabAgree&&KabAgree.VER;
     if(f==='kab_load')r={order:['B','C'],groups:DB};if(f==='kab_assignments')r=AS(b.gkey);if(f==='kab_group_code')r='482 615'.replace(' ','');
     if(f==='kab_student_auth')r={};if(f==='kab_consents')r=Object.fromEntries(DB[b.gkey].students.slice(2).map(s=>[s.id,{version:KabAgree.VER,at:'2026-12-21'}]));
-    if(f==='student_open')r={list:DB[b.gshort].students.map((s,i)=>({k:s.id,n:s.name,reg:i%3===1}))};if(f==='student_login'||f==='student_register')r={code:'abcdefghjk23'};if(f==='student_view')r=view();if(f==='get_assignment')r={code:'DEMO234',title:'Причастный оборот',chapter:'prichastie',lessons:[1],due:'',group_name:'',students:[DB.B.students[1].name],steps:{theory:true,train:true,test:true},rules:{qSec:45,nTest:5,nTrain:4,cheat:'log'}};
+    if(f==='student_open')r={list:DB[b.gshort].students.map((s,i)=>({k:s.id,n:s.name,reg:i%3===1}))};if(f==='student_login'||f==='student_register')r={code:'abcdefghjk23'};if(f==='student_view')r=view();if(f==='get_assignment')r={code:'DEMO234',title:'Причастный оборот',chapter:'prichastie',lessons:[1],due:'',group_name:'',students:[DB.B.students[1].name],steps:{theory:!q.get('test'),train:!q.get('test'),test:true},rules:{qSec:+(q.get('sec')||45),nTest:5,nTrain:4,cheat:'log'}};
     return{ok:true,status:200,json:async()=>Q(r),text:async()=>J.stringify(r)}};
   try{['kab_v1','kab_dirty','kab_synced','kab_auth','kab_hello','kab_student','kab_last'].forEach(k=>localStorage.removeItem(k));
     if(q.get('in'))localStorage.setItem('kab_auth',J.stringify({at:'x',rt:'x',exp:Date.now()+9e9,email:'demo@example.com'}));

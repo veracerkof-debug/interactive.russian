@@ -1,0 +1,57 @@
+/* «Учебник» выглядит как сайт interactive.russian (слово владельца): свои цвета и шрифт, новые принципы его не меняют */
+.irbook{--ib-bg:light-dark(#F3F2EE,#000000)}
+.irbook{--bg:var(--ib-bg);--cell:light-dark(#FFFFFF,#1C1C1E);--ink:light-dark(#161514,#FFFFFF);--l2:light-dark(#87847E,#8D8D93);--l3:light-dark(#B3AFA7,#5A5A5E);
+ --sep:light-dark(rgba(60,55,45,.15),rgba(84,84,88,.55));--fill:light-dark(rgba(120,115,105,.12),rgba(118,118,128,.24));--fill2:light-dark(rgba(120,115,105,.2),rgba(118,118,128,.36));
+ --tint:light-dark(#9C7242,#BC9361);--tint-text:light-dark(#765A38,#BC9361);--on-tint:light-dark(#FFFFFF,#1A0E00);
+ --T:light-dark(#5E8A55,#7FAE74);--S:light-dark(#5B7FA6,#7FA0C6);--D:light-dark(#A75750,#C47D74);--V:light-dark(#7A6A9E,#9C8CC0);--A:light-dark(#4E8079,#6FA59D);--M:light-dark(#7C7A3A,#ABA86A);--K:light-dark(#8E5E7C,#BC8DAB);
+ --irf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+ font:16px/1.55 var(--irf);color:var(--ink);display:flex;flex-direction:column;gap:14px;margin-top:14px;letter-spacing:normal;text-transform:none}
+.irbook *{font-family:var(--irf)!important;letter-spacing:normal!important;text-transform:none!important}
+.irbook ol{list-style:none;margin:0;padding:0}
+.irbook button{all:unset;cursor:pointer;box-sizing:border-box}
+.irbook .tpart{background:var(--cell);border:1px solid var(--sep);border-radius:18px;overflow:hidden}
+.irbook .tpart>header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--sep);background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 14%,var(--cell)),var(--cell))}
+.irbook .pnum{flex:0 0 32px;height:32px;border-radius:10px;background:var(--pc);color:#fff;display:grid;place-items:center;font-weight:800}
+.irbook .pt{font-weight:700;font-size:17px;line-height:1.2}
+.irbook .pc{margin-left:auto;font-size:12px;color:var(--l2);white-space:nowrap}
+.irbook .tchs{padding:8px;display:flex;flex-direction:column;gap:6px}
+.irbook .tch.rdy{border:1px solid var(--sep);border-radius:14px;background:color-mix(in srgb,var(--pc) 5%,var(--cell));overflow:hidden}
+.irbook .tch.rdy.open{border-color:color-mix(in srgb,var(--pc) 55%,var(--sep))}
+.irbook .tchb{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 12px;width:100%;min-height:64px}
+.irbook .tchb:hover{background:color-mix(in srgb,var(--pc) 8%,var(--cell))}
+.irbook .tchb:focus-visible{outline:2px solid var(--tint);outline-offset:-2px;border-radius:14px}
+.irbook .tch.open .tchb{border-bottom:1px solid var(--sep)}
+.irbook .cn{flex:0 0 auto;min-width:38px;height:30px;padding:0 6px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--pc) 16%,var(--cell));color:var(--pc);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.irbook .cb{display:flex;flex-direction:column;min-width:0;flex:1}
+.irbook .ct{font-weight:700;font-size:16px;line-height:1.25}
+.irbook .cs{font-size:13px;color:var(--l2);line-height:1.35}
+.irbook .cpr{font-size:12.5px;color:var(--l2);margin-top:2px;font-weight:600}
+.irbook .chev{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--ink)}
+.irbook .chev::before{content:"▸";display:block;font-size:14px;line-height:1;transition:transform .2s}
+.irbook .tch.open .chev{background:var(--pc);color:#fff}
+.irbook .tch.open .chev::before{transform:rotate(90deg)}
+.irbook .tpanel{padding:8px 10px 12px}
+.irbook .tles{margin:0 0 0 20px;padding:0 0 0 12px;display:flex;flex-direction:column;gap:2px;border-left:2px solid color-mix(in srgb,var(--pc) 40%,var(--sep))}
+.irbook .irl{padding:6px 8px 8px;border-radius:10px}
+.irbook .irl.on{background:color-mix(in srgb,var(--tint) 10%,var(--cell))}
+.irbook .irlh{display:flex;gap:10px;align-items:center;min-height:44px}
+.irbook .ln{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--cell);border:1px solid var(--sep);font-size:13px;font-weight:700;color:var(--pc);font-variant-numeric:tabular-nums}
+.irbook .lb{display:flex;flex-direction:column;flex:1;min-width:0}
+.irbook .lt{font-weight:600;font-size:15px;line-height:1.3}
+.irbook .ls{font-size:12.5px;color:var(--l2);line-height:1.4}
+.irbook .lgo{flex:0 0 36px;height:36px;display:grid;place-items:center;border-radius:10px;color:var(--l2);font-size:18px;text-decoration:none}
+.irbook .lgo:hover{background:var(--fill);color:var(--ink)}
+.irbook .tquick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 0 36px}
+.irbook .tquick button{background:var(--fill);border-radius:10px;min-height:38px;padding:0 11px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-variant-numeric:tabular-nums}
+.irbook .tquick button:hover{background:var(--fill2)}
+.irbook .tquick button:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.irbook .tquick button i{font-style:normal;font-size:10px;color:var(--pc);letter-spacing:-1px!important}
+.irbook .tquick button.sel{background:var(--tint);color:var(--on-tint)}
+.irbook .tquick button.sel i{color:inherit}
+@media (max-width:520px){.irbook .tquick{padding-left:0}.irbook .tles{margin-left:10px;padding-left:8px}.irbook .tchb{gap:8px;padding-right:8px}}
+@media (prefers-reduced-motion:reduce){.irbook .chev::before{transition:none}}
+.irbook button{min-height:0}
+.irbook .cs,.irbook .cpr,.irbook .pc,.irbook .ls{display:none!important}
+.irbook :is(.tpart,.tpart>header,.tch.rdy,.tch.open .tchb,.tles,.ln){border-color:transparent}
+.irbook .tpart{background:none}.irbook .tpart>header{position:static;background:light-dark(#F3F2EE,#1C1C1E);padding:6px 16px}
+.irbook .tch.rdy{background:var(--soft)}

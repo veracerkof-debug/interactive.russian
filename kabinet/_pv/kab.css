@@ -42,7 +42,7 @@ input[type=checkbox]::after{content:"";width:12px;height:6px;margin-top:-3px;bor
 input[type=checkbox]:checked{background:var(--ink)}input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
 /* объёмный предмет на входах: раскрытая книга (scene.js). Все размеры в --u, поэтому книга вписывается в любое поле */
 .scene{container-type:size;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.scene .pl{--u:min(calc(100cqw/344),calc(100cqh/236));position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;
+.scene .pl{--u:min(calc(100cqw/368),calc(100cqh/248));position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;
  transform:perspective(calc(var(--u)*1000)) translateY(calc(var(--u)*2)) rotateX(calc(44deg + var(--ty,0)*1deg)) rotateZ(calc(-14deg + var(--tx,0)*1deg))}
 .scene .cv{position:absolute;left:calc(var(--u)*-156);top:calc(var(--u)*-108);width:calc(var(--u)*312);height:calc(var(--u)*216);border-radius:calc(var(--u)*5);background:light-dark(#2A2A2D,#3A3A3E);box-shadow:calc(var(--u)*-8) calc(var(--u)*16) calc(var(--u)*26) rgb(0 0 0/light-dark(.2,.5));transform:translateZ(calc(var(--u)*-13))}
 .scene .hf{position:absolute;left:0;top:calc(var(--u)*-102);width:0;height:calc(var(--u)*204);transform-style:preserve-3d;transform:translateZ(calc(var(--u)*-3*var(--k)))}
@@ -51,7 +51,8 @@ input[type=checkbox]:checked{background:var(--ink)}input[type=checkbox]:checked:
 .scene svg{position:absolute;inset:0;width:calc(100% + .6px);height:100%;display:block}
 .scene .p0{fill:light-dark(#F7F6F3,#E9E6E0)}.scene .p1,.scene .p3{fill:light-dark(#D9D7D2,#A9A69F)}.scene .p2{fill:light-dark(#EFEDE8,#CFCCC5)}.scene .sh{fill:#000}
 .scene .fl{opacity:0}
-.scene text{font:600 21px var(--font);fill:#18181A;letter-spacing:-.02em}.scene text.L{font-size:86px;font-weight:700;letter-spacing:-.05em}.scene .g{fill:#CFCCC6}.scene .u path{fill:none;stroke:#9C7242;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* содержимое страниц вставляется через <use>, поэтому селекторы — одиночные классы */
+.kbt{font:600 21px var(--font);fill:#18181A;letter-spacing:-.02em}.kbl{font-size:86px;font-weight:700;letter-spacing:-.05em}.kbg{fill:#CFCCC6}.kbu{fill:none;stroke:#9C7242;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 /* движение: коротко, по делу, и не мешает нажимать */
 @media(prefers-reduced-motion:no-preference){
  button{transition:transform .12s var(--e),background-color .16s,color .16s}button:active{transform:scale(.96)}

@@ -39,7 +39,7 @@ const form=(vals)=>{for(const[k,v] of Object.entries(vals)){el(k).value=v;el(k).
   check(r.calls.some(c=>c[0]==='student_register'&&c[1].gcode==='123456'),'регистрация отправляет код группы, введённый раньше');
   check(JSON.parse(store.kab_student).code==='abcdefghjk23'&&r.asked===1&&r.calls.some(c=>c[0]==='student_accept'),'регистрация: вход запомнен, окно согласия, согласие в базу');
   await click({q:'1'});const h2=app.innerHTML;
-  check(h2.includes('Иванов Иван')&&h2.includes('3.5')&&h2.includes('не сдал')&&h2.includes('контрольная')&&h2.includes('../zadanie/#ABCD234')&&h2.includes('оценка 4')&&/<b>1<\/b><span>пропусков/.test(h2),'II четверть: средний, отметки, пропуски, домашка, задания');
+  check(h2.includes('Иванов Иван')&&h2.includes('3.5')&&h2.includes('не сдал')&&h2.includes('контрольная')&&h2.includes('../zadanie/#ABCD234')&&h2.includes('оценка 4')&&h2.includes('пропусков: 1')&&h2.includes('rh big'),'II четверть: средний, отметки, пропуски, домашка, задания');
   r=run('');await wait();check(app.innerHTML.includes('Иванов Иван')&&!r.calls.some(c=>c[0]==='student_roster'),'повторный заход — сразу свои отметки, без входа');
   await click({out:''});check(!store.kab_student&&app.innerHTML.includes('data-lg'),'«Выйти» — снова экран входа');
   check(app.innerHTML.includes('data-llast')&&app.innerHTML.includes('Иванов Иван'),'на этом устройстве — «Войти как …» без кода группы');

@@ -141,7 +141,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 }
 /* журнал книгой: таблица листается в обе стороны, имена и числа остаются на виду */
 body[data-obj] nav,body[data-obj] header{visibility:hidden}body[data-obj]{overflow:hidden;background:#3A2C1F}body[data-obj] #toast{z-index:12;bottom:calc(140px + env(safe-area-inset-bottom))}
-.jhd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding-left:8px;flex:none}.jhd h2{font-size:var(--t3)}.jhd small{display:inline-block;margin-left:10px;font-size:15px;font-weight:500;letter-spacing:0}.pg.sc .jhd{padding-left:0}
+.jhd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding-left:8px;flex:none}.jhd h2{font-size:var(--t3);white-space:nowrap}.jhd small{display:inline-block;margin-left:8px;font-size:14px;font-weight:500;letter-spacing:0}.pg.sc .jhd{padding-left:0}
 .obj .jgrid{min-height:0;border-width:1px 0 0;scroll-padding:81px 90px 4px 114px;scrollbar-width:none}.obj .jgrid::-webkit-scrollbar{display:none}
 .obj .jgrid thead{position:sticky;top:0;z-index:3}.obj .jgrid tbody tr:last-child>*{border-bottom-width:1px}.obj .jgrid tr>:last-child{border-right-width:1px}
 .obj .jgrid .jc span{font-size:19px}.obj .jgrid .cur>.jn button{font-weight:800}.obj .jc.cur{box-shadow:inset 0 0 0 3px var(--ink);background:#fff8}

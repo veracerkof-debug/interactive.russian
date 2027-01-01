@@ -90,7 +90,7 @@
 :root:not([data-theme]) .dsk{--pp:#EADDC2;--np:#E0CFA6;--mut:#362D1E;background-color:#33271C}
 :root:not([data-theme]) #sheet.lift .in{background:#DDD0B6;--lp:#DDD0B6;--soft:#C9BA9C;--mut:#4A4232}}
 /* ───── раскрытый предмет: вещь со стола во весь экран. Рамки (r-*.webp) сняты строго сверху, середина — ровная страница с обычным текстом ───── */
-.obj{--bg:#F1F0EC;--soft:#E4E1D9;--soft2:#DDD9CF;--ink:#18181A;--mut:#5A564D;--jl:rgb(40 40 44/.3);--pri-text:#73501F;--alarm:#8A6236;--on-pri:#F4F3F0;--R:url(stol/r-jr-l.webp);--L:url(stol/r-jl-l.webp);--P:url(stol/r-pan-l.webp);--Y:url(stol/r-key-l.webp);--off:#CFC8BA;
+.obj{--tile:var(--soft2);--bg:#F1F0EC;--soft:#E4E1D9;--soft2:#DDD9CF;--ink:#18181A;--mut:#5A564D;--jl:rgb(40 40 44/.3);--pri-text:#73501F;--alarm:#8A6236;--on-pri:#F4F3F0;--R:url(stol/r-jr-l.webp);--L:url(stol/r-jl-l.webp);--P:url(stol/r-pan-l.webp);--Y:url(stol/r-key-l.webp);--off:#CFC8BA;
   position:fixed;inset:0;z-index:6;overflow:hidden;color-scheme:light;color:var(--ink);display:flex;flex-direction:column;overscroll-behavior:contain;
   padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}
 .obj[hidden]{display:none}

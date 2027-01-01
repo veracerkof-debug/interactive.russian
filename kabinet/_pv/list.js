@@ -25,7 +25,7 @@ function turn(o){
     // доиграть: ok — страница перевёрнута, иначе лист возвращается
     end(ok){if(over)return;T.ok=ok;const q=back?!ok:ok,p0=P.slice(),p1=q?[sp-s*w,h]:C.slice(),t0=performance.now(),ms=Math.max(160,420*Math.min(1,Math.abs(p1[0]-p0[0])/(w*1.4))),lift=Math.min(w*.16,h*.14);
       const f=now=>{const t=Math.min(1,(now-t0)/ms),v=1-Math.pow(1-t,2.4);put(p0[0]+(p1[0]-p0[0])*v,p0[1]+(p1[1]-p0[1])*v-Math.sin(Math.PI*v)*lift);if(t<1)raf=requestAnimationFrame(f);else T.fin()};raf=requestAnimationFrame(f)},
-    play(){const ms=o.ms||480,t0=performance.now(),f=now=>{const t=Math.min(1,(now-t0)/ms),v=t<.5?2*t*t:1-Math.pow(2-2*t,2)/2;put(...arc(back?1-v:v));if(t<1)raf=requestAnimationFrame(f);else T.fin()};put(...arc(back?1:0));raf=requestAnimationFrame(f)}};
+    play(){const ms=window.LEAF_MS||o.ms||480,t0=performance.now(),f=now=>{const t=Math.min(1,(now-t0)/ms),v=t<.5?2*t*t:1-Math.pow(2-2*t,2)/2;put(...arc(back?1-v:v));if(t<1)raf=requestAnimationFrame(f);else T.fin()};put(...arc(back?1:0));raf=requestAnimationFrame(f)}};
   T.back=back;put(...arc(back?1:0));cur=T;if(!o.hand)T.play();return T}
 // касание и сдвиг вбок: start(dir) возвращает пульт листа; края экрана оставлены системному жесту «назад»
 function swipe(e,start,ok){let d=null;

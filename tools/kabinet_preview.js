@@ -47,7 +47,7 @@ const stub=String(function(){
     if(q.get('theme'))document.documentElement.dataset.theme=q.get('theme')}catch(e){}
   window.PREVIEW=q;
 });
-const tail=String(function(){const q=window.PREVIEW;   // для съёмки: ?in=1&tab=journal — сразу нужный экран
+const tail=String(function(){const q=window.PREVIEW;if(q.get('slow'))window.LEAF_MS=+q.get('slow');   // для съёмки: ?in=1&tab=journal — сразу нужный экран
   addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('acem'),p=document.getElementById('acpw');if(e){e.value='demo@example.com';p.value='demo-demo'}});
   const C=(q.get('tab')?['#app [data-tab="'+q.get('tab')+'"],#app .go[data-open]'].map(x=>q.get('tab')==='lesson'?'#app .go':q.get('tab')==='journal'?'#app .jp button':x.split(',')[0]):[]).concat((q.get('click')||'').split('~').filter(Boolean));C.forEach((c,i)=>setTimeout(()=>{const x=document.querySelector(c);x&&x.click()},250+i*450));   // нажатия подряд через ~
   if(q.get('hide'))setTimeout(()=>['app','nav','sheet','obj'].forEach(i=>{const x=document.getElementById(i);x&&x.setAttribute('aria-hidden','true')}),300);

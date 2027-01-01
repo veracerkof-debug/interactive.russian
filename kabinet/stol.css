@@ -94,7 +94,7 @@
   position:fixed;inset:0;z-index:6;overflow:hidden;color-scheme:light;color:var(--ink);display:flex;flex-direction:column;overscroll-behavior:contain;
   padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}
 .obj[hidden]{display:none}
-.dsk.op{height:100dvh!important}.dsk::after{content:"";position:absolute;inset:0;background:rgb(24 15 7/.5);opacity:0;pointer-events:none;z-index:9}.dsk.op::after{opacity:1}
+.dsk{isolation:isolate}.dsk.op{height:100dvh!important}.dsk::after{content:"";position:absolute;inset:0;background:rgb(24 15 7/.5);opacity:0;pointer-events:none;z-index:9}.dsk.op::after{opacity:1}
 .otop{display:flex;align-items:flex-end;gap:12px;flex:none;position:relative;z-index:1;margin-bottom:-9px;padding:0 20px 0 4px}
 .obx{background:none;color:#F4EEE2;font-size:17px;padding:0 12px;min-height:48px;text-shadow:0 1px 2px rgb(0 0 0/.5);flex:none;margin-right:auto}
 /* закладки: группы сверху, четверти снизу */

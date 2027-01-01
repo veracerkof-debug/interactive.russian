@@ -45,8 +45,8 @@ const stub=String(function(){
 });
 const tail=String(function(){const q=window.PREVIEW;   // для съёмки: ?in=1&tab=journal — сразу нужный экран
   addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('acem'),p=document.getElementById('acpw');if(e){e.value='demo@example.com';p.value='demo-demo'}});
-  if(q.get('tab'))setTimeout(()=>{const b=document.querySelector('nav [data-tab="'+q.get('tab')+'"]');b&&b.click();const c=q.get('click');if(c)setTimeout(()=>{const x=document.querySelector(c);x&&x.click()},200)},250);
-  if(q.get('hide'))setTimeout(()=>['app','nav','sheet'].forEach(i=>{const x=document.getElementById(i);x&&x.setAttribute('aria-hidden','true')}),300);
+  const C=(q.get('tab')?['nav [data-tab="'+q.get('tab')+'"]']:[]).concat((q.get('click')||'').split('~').filter(Boolean));C.forEach((c,i)=>setTimeout(()=>{const x=document.querySelector(c);x&&x.click()},250+i*450));   // нажатия подряд через ~
+  if(q.get('hide'))setTimeout(()=>['app','nav','sheet','obj'].forEach(i=>{const x=document.getElementById(i);x&&x.setAttribute('aria-hidden','true')}),300);
   if(q.get('shot')){document.documentElement.style.scrollbarWidth='none';setTimeout(()=>document.querySelectorAll('input[type=password]').forEach(x=>{const d=document.createElement('div'),c=getComputedStyle(x);d.textContent='••••••••';d.style.cssText='box-sizing:border-box;width:'+x.offsetWidth+'px;height:'+x.offsetHeight+'px;line-height:'+x.offsetHeight+'px;padding:0 14px;letter-spacing:2px;background:'+c.backgroundColor+';border-radius:'+c.borderRadius+';margin:'+c.margin;x.replaceWith(d)}),60)}   // для снимка: браузер съёмки закрашивает поля пароля
   if(q.get('y'))setTimeout(()=>scrollTo(0,+q.get('y')),700)});
 for(const f of ['uchitel/index.html','uchenik/index.html','zadanie/index.html']){const p=path.join(out,f);let s=fs.readFileSync(p,'utf8').replace('<link rel="manifest" href="../manifest.webmanifest">','').replace(/<link rel="(icon|apple-touch-icon)"[^>]*>\n?/g,'');s=s.replace('</title>','</title>\n<script>('+stub+')()</script>').replace('</body>','<script>('+tail+')()</script>\n</body>');fs.writeFileSync(p,s)}

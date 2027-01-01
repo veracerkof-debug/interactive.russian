@@ -456,20 +456,20 @@ function loadEntry(gid,force){
 }
 // у кого какой вход: new — ещё нет, own — зарегистрировался сам, log — логин выдан
 const entOf=(g,gid)=>{const E=(ui.ent||{})[gid];if(!E||!E.reg)return null;const o={new:[],own:[],log:[]};abc(g).forEach(s=>{const r=E.reg[s.id];o[!r?'new':r.login?'log':'own'].push(s)});return o};
-const wasIn=r=>r.last?'заходил '+dm(ymd(new Date(r.last))):'ещё не заходил';
+const wasIn=r=>r.last?'последний вход '+dm(ymd(new Date(r.last))):'входа ещё не было';
 function vEntry(g){
   if(!auth||!teacher)return `<div class="card"><strong>Вход учеников</strong><p class="mut">Войдите в кабинет («⋯» → Аккаунт), тогда здесь можно будет выдать логины.</p></div>`;
   loadEntry(ui.gid);const E=(ui.ent||{})[ui.gid]||{},o=entOf(g,ui.gid);
   if(E.err)return `<div class="card"><strong>Вход учеников</strong><p class="mut">Не загрузилось: ${esc(E.err)} <button class="ghost" data-entre>Ещё раз</button></p></div>`;
   if(!o)return '<div class="card"><strong>Вход учеников</strong><p class="mut">Загружаю…</p></div>';
   return `<div class="card"><strong>Вход учеников</strong>
-  <p class="mut">${[o.new.length?'Без входа: '+o.new.length:'',o.log.length?'с логином: '+o.log.length:'',o.own.length?'вошли сами: '+o.own.length:''].filter(Boolean).join(', ')||'Учеников пока нет'}.</p>
+  <p class="mut">${[o.new.length?'Без входа: '+o.new.length:'',o.log.length?'с логином: '+o.log.length:'',o.own.length?'со своим паролем: '+o.own.length:''].filter(Boolean).join(', ')||'Учеников пока нет'}.</p>
   <p class="row2">${o.new.length?`<button class="pri" data-issall>Выдать логины: ${o.new.length}</button>`:''}${g.students.length?'<button data-cards>Карточки входа</button>':''}</p>
-  ${o.own.length?`<details class="more"><summary>Кто вошёл сам</summary><p class="mut note">${esc(o.own.map(s=>s.name).join(', '))}. Они входят как раньше: на своём телефоне сразу, на новом по коду группы и своему паролю.</p>
+  ${o.own.length?`<details class="more"><summary>Кто со своим паролем</summary><p class="mut note">${esc(o.own.map(s=>s.name).join(', '))}. Они входят как раньше: на своём телефоне сразу, на новом по коду группы и своему паролю.</p>
   <p style="margin:6px 0">Код группы: <b class="gcode">${E.code?esc(E.code):'…'}</b></p><button data-entnew>Сделать новый код</button></details>`:''}</div>`;
 }
 function stAuthBtn(g,s){const o=entOf(g,ui.gid);if(!o)return '';const r=ui.ent[ui.gid].reg[s.id];
-  return `<button class="slink" data-card="${s.id}" aria-label="Вход: ${esc(s.name)}, ${r?r.login?'логин '+esc(r.login):'вошёл сам':'нет входа'}">${r?r.login?esc(r.login):'вошёл сам':'нет входа'}</button>`}
+  return `<button class="slink" data-card="${s.id}" aria-label="Вход: ${esc(s.name)}, ${r?r.login?'логин '+esc(r.login):'свой пароль':'нет входа'}">${r?r.login?esc(r.login):'свой пароль':'нет входа'}</button>`}
 // сообщение, которое учитель отправляет ученику сам; логин уже вписан в ссылку
 const entMsg=c=>`Твой вход на страницу с отметками и заданиями по русскому языку:\n${STU_URL}#l=${c.login}\n\nЛогин: ${c.login}\nПароль: ${c.pw}\n\nЭто только твой вход, никому его не передавай.`;
 const cardsOn=()=>$('sheet').style.display==='flex'&&String($('sin').innerHTML).includes('id="cards"');
@@ -481,7 +481,7 @@ function cardsSheet(sid){
   const card=s=>{const r=reg[s.id],c=issOf(gid,s.id);
     return `<li class="ecd${c&&!c.ok?' fresh':''}" data-ec="${s.id}"><b class="en">${esc(s.name)}</b>${c?`<dl><dt>логин</dt><dd>${esc(c.login)}</dd><dt>пароль</dt><dd>${esc(c.pw)}</dd></dl><p class="row2">${navigator.share?`<button class="${c.ok?'':'pri'}" data-ecshare="${s.id}">${c.ok?'Отправить ещё раз':'Отправить'}</button>`:''}<button class="${navigator.share||c.ok?'':'pri'}" data-eccopy="${s.id}">${c.ok?'Скопировать ещё раз':'Скопировать'}</button></p>`
       :r&&r.login?`<dl><dt>логин</dt><dd>${esc(r.login)}</dd></dl><p class="mut">Пароль выдан ${dm(ymd(new Date(r.at)))}, ${wasIn(r)}${r.locked?', сейчас закрыт на 15 минут из-за ошибок':''}.</p><p><button data-ecnew="${s.id}">Новый пароль</button></p>`
-      :r?`<p class="mut">Вошёл сам ${dm(ymd(new Date(r.at)))}, со своим паролем. Ничего выдавать не нужно.</p><p><button class="ghost" data-ecnew="${s.id}">Забыл пароль</button></p>`
+      :r?`<p class="mut">Свой пароль с ${dm(ymd(new Date(r.at)))}, ${wasIn(r)}. Ничего выдавать не нужно.</p><p><button class="ghost" data-ecnew="${s.id}">Пароль забыт</button></p>`
       :`<p class="mut">Входа пока нет.</p><p><button data-econe="${s.id}">Выдать логин и пароль</button></p>`}</li>`};
   $('sin').innerHTML=`<div class="row2" style="justify-content:space-between" id="cards"><h2>${sid?'Карточка входа':'Карточки входа, '+esc(g.name)}</h2><button data-close>Готово</button></div>
   ${!o?`<p class="mut">${((ui.ent||{})[gid]||{}).err?'Не загрузилось: '+esc(ui.ent[gid].err)+' <button class="ghost" data-entre>Ещё раз</button>':auth&&teacher?'Загружаю…':'Сначала войди в кабинет.'}</p>`:`${!sid&&o.new.length?`<p><button class="pri" data-issall>Выдать логины: ${o.new.length}</button></p>`:''}

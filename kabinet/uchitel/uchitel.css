@@ -145,3 +145,4 @@ body[data-obj] header{visibility:hidden}body[data-obj]{overflow:hidden;backgroun
 .ecd{background:rgb(255 255 255/.42);border-radius:4px;padding:12px 14px 14px;box-shadow:0 1px 3px rgb(20 12 4/.28),0 0 0 1px rgb(40 36 30/.08)}.ecd .en{display:block;font-size:17px;line-height:1.2}
 .ecd dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;margin:8px 0 0}.ecd dt{font-size:var(--t1);color:var(--mut)}.ecd dd{margin:0;font-size:20px;font-weight:700;letter-spacing:.01em;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .ecd p{margin-top:8px}.ecd .row2 button{flex:1 1 130px}
+.card.hol{margin:8px 0 24px}.card.hol p{margin-top:6px}.card.hol+.card{margin-bottom:20px}.card.hol+.card .row2{margin-top:8px}

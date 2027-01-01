@@ -84,10 +84,10 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   check(JSON.stringify(T.pasteNames())===JSON.stringify(['Новиков Пётр','Орлова Мария']),'вставка списка: номера, пустые строки, повторы и уже записанные убраны');
   check(T.vPeople(true).includes('pastestu'),'в «Учениках» есть вставка списка');
   T.vPeople(true);await new Promise(r=>setTimeout(r,60));const hp=T.vPeople(true),B=()=>T.S.groups.B.students;
-  check(/Выдать логины: 7/.test(hp)&&hp.includes('вошли сами: 1')&&hp.includes('123456')&&!hp.includes('data-pwreset')&&hp.includes('нет входа'),'«Ученики»: кому выдать логин, кто вошёл сам, код группы для них');
+  check(/Выдать логины: 7/.test(hp)&&hp.includes('со своим паролем: 1')&&hp.includes('123456')&&!hp.includes('data-pwreset')&&hp.includes('нет входа'),'«Ученики»: кому выдать логин, кто вошёл сам, код группы для них');
   T.ui.tab='today';T.ui.dk='B';T.ui.dkA=T.desk().ak;
   await T.issue(B().map(x=>x.id));check(server.issued.renew===false&&!T.issOf('B',B()[0].id)&&B().slice(1).every(x=>T.issOf('B',x.id)),'выдача всем: вошедший сам не затронут, даже если его прислали');
-  T.cardsSheet(null);const cs=els.sin.innerHTML,c1=T.issOf('B',B()[1].id);check(cs.includes(c1.login)&&cs.includes(c1.pw)&&/Отправлено 0 из 7/.test(cs)&&cs.includes('Вошёл сам'),'карточки: логин, пароль, счёт отправленных');
+  T.cardsSheet(null);const cs=els.sin.innerHTML,c1=T.issOf('B',B()[1].id);check(cs.includes(c1.login)&&cs.includes(c1.pw)&&/Отправлено 0 из 7/.test(cs)&&cs.includes('Свой пароль с'),'карточки: логин, пароль, счёт отправленных');
   check(T.entMsg(c1).includes('/kabinet/uchenik/#l='+c1.login)&&T.entMsg(c1).includes('Пароль: '+c1.pw)&&!T.entMsg(c1).includes(B()[1].name),'сообщение ученику: ссылка с логином, логин, пароль');
   await T.issue([B()[1].id],true);check(T.issOf('B',B()[1].id).pw==='reka-mart-7777'&&T.issOf('B',B()[1].id).login===c1.login,'новый пароль одному, логин прежний');
   check(!Object.values(store).some(v=>/reka-mart/.test(v))&&/reka-mart/.test(ses.kab_iss),'пароли только в памяти вкладки, в постоянную память и в журнал не попадают');

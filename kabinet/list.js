@@ -8,9 +8,9 @@ const poly=P=>P.length<3?'polygon(0 0,0 0,0 0)':'polygon('+P.map(p=>p[0].toFixed
 function el(c,x,y,w,h,p){const e=document.createElement('div');e.className=c;e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;p.appendChild(e);return e}
 function turn(o){
   if(cur)cur.fin();if(calm()||!o.host||!o.r.w||typeof requestAnimationFrame!=='function'){if(o.done)o.done();return null}
-  const{x,y,w,h}=o.r,back=o.single&&o.dir<0,s=o.single?1:o.dir,sp=s>0?0:w,box=el('lf',0,0,o.host.offsetWidth,o.host.offsetHeight,o.host);box.setAttribute('aria-hidden','true');box.inert=true;
+  const{x,y,w,h}=o.r,back=o.single&&(o.left?o.dir>0:o.dir<0),s=o.single?o.left?-1:1:o.dir,sp=s>0?0:w,box=el('lf',0,0,o.host.offsetWidth,o.host.offsetHeight,o.host);box.setAttribute('aria-hidden','true');box.inert=true;
   if(o.stat){const q=o.sr||o.r,e=el('lfp',q.x,q.y,q.w,q.h,box);e.appendChild(o.stat)}
-  const un=el('lfc',x,y,w,h,box),us=el('lfs u',0,0,90,h*3,un),A=el('lfp',x,y,w,h,box),cs=el('lfc',o.single?x-8:Math.min(x,o.sr?o.sr.x:x),y,o.single?w+8:w+(o.sr?o.sr.w:0)+2,h,box),t1=el('lfs t',0,0,26,10,cs),t2=el('lfs t',0,0,26,10,cs),B=el('lfp bk_',x,y,w,h,box);A.appendChild(o.A);if(o.B)B.appendChild(o.B);else B.classList.add('bl');const bs=el('lfs b',0,0,130,h*3,B);
+  const un=el('lfc',x,y,w,h,box),us=el('lfs u',0,0,90,h*3,un),A=el('lfp',x,y,w,h,box),cs=el('lfc',o.single?o.left?x:x-8:Math.min(x,o.sr?o.sr.x:x),y,o.single?w+8:w+(o.sr?o.sr.w:0)+2,h,box),t1=el('lfs t',0,0,26,10,cs),t2=el('lfs t',0,0,26,10,cs),B=el('lfp bk_',x,y,w,h,box);A.appendChild(o.A);if(o.B)B.appendChild(o.B);else B.classList.add('bl');const bs=el('lfs b',0,0,130,h*3,B);
   const R=[[0,0],[w,0],[w,h],[0,h]],C=[s>0?w:0,h];let P=C.slice(),raf=0,over=0;
   // P — куда ушёл угол. Бумага не рвётся: до корешка не дальше ширины листа
   function put(px,py){let dx=px-sp,dy=py-h,d=Math.hypot(dx,dy);if(d>w){dx*=w/d;dy*=w/d}const D=Math.hypot(w,h);let ex=sp+dx,ey=h+dy;const q=Math.hypot(ex-sp,ey);if(q>D){ex=sp+(ex-sp)*D/q;ey*=D/q}P=[ex,ey];
@@ -20,7 +20,7 @@ function turn(o){
     const at=(z,m,v,ox,oy)=>{z.style.transform=`translate(${F(m[0]-ox)}px,${F(m[1]-oy)}px) rotate(${F(Math.atan2(v[1],v[0]))}rad) translate(0,${-h*1.5}px)`},up=Math.min(1,L/(w*.5),(2*w-Math.abs(C[0]-ex))/(w*.35)+.15);
     at(bs,[w-M[0],M[1]],[-n[0],n[1]],0,0);at(us,M,n,0,0);us.style.opacity=up;cs.style.opacity=up;
     // тень падает от двух свободных краёв листа
-    const gone=cutp(R,M,n,-1),q0=gone.map(p=>{const z=2*((p[0]-M[0])*n[0]+(p[1]-M[1])*n[1]);return[p[0]-z*n[0],p[1]-z*n[1]]}),i=q0.reduce((m,p,j)=>Math.hypot(p[0]-ex,p[1]-ey)<Math.hypot(q0[m][0]-ex,q0[m][1]-ey)?j:m,0),ox=(o.single?x-8:Math.min(x,o.sr?o.sr.x:x))-x;
+    const gone=cutp(R,M,n,-1),q0=gone.map(p=>{const z=2*((p[0]-M[0])*n[0]+(p[1]-M[1])*n[1]);return[p[0]-z*n[0],p[1]-z*n[1]]}),i=q0.reduce((m,p,j)=>Math.hypot(p[0]-ex,p[1]-ey)<Math.hypot(q0[m][0]-ex,q0[m][1]-ey)?j:m,0),ox=(o.single?o.left?x:x-8:Math.min(x,o.sr?o.sr.x:x))-x;
     [[t1,q0[(i+1)%q0.length]],[t2,q0[(i+q0.length-1)%q0.length]]].forEach(([z,e])=>{let d=[e[0]-ex,e[1]-ey],l=Math.hypot(...d)||1,g=[d[1]/l,-d[0]/l],p=[ex,ey];if((M[0]-ex)*g[0]+(M[1]-ey)*g[1]>0){g=[-g[0],-g[1]];p=e}z.style.height=l+'px';const a=Math.atan2(g[1],g[0]),v=[-Math.sin(a),Math.cos(a)],w0=(d[0]*v[0]+d[1]*v[1])>0?[ex,ey]:e;z.style.transform=`translate(${F(w0[0]-ox)}px,${F(w0[1])}px) rotate(${F(a)}rad)`})}
   const arc=t=>[sp+s*w*Math.cos(Math.PI*t),h-Math.sin(Math.PI*t)*Math.min(w*.3,h*.24)];
   const T={fin(){if(over)return;over=1;cancelAnimationFrame(raf);box.remove();if(cur===T)cur=null;if(o.done)o.done(T.ok!==false)},
@@ -30,6 +30,7 @@ function turn(o){
       const f=now=>{const t=Math.min(1,(now-t0)/ms),v=1-Math.pow(1-t,2.4);put(p0[0]+(p1[0]-p0[0])*v,p0[1]+(p1[1]-p0[1])*v-Math.sin(Math.PI*v)*lift);if(t<1)raf=requestAnimationFrame(f);else T.fin()};raf=requestAnimationFrame(f)},
     play(){const ms=window.LEAF_MS||o.ms||480,t0=performance.now(),f=now=>{const t=Math.min(1,(now-t0)/ms),v=t<.5?2*t*t:1-Math.pow(2-2*t,2)/2;put(...arc(back?1-v:v));if(t<1)raf=requestAnimationFrame(f);else T.fin()};put(...arc(back?1:0));raf=requestAnimationFrame(f)}};
   T.back=back;put(...arc(back?1:0));cur=T;if(!o.hand)T.play();return T}
+// left — одиночная левая страница: корешок у неё справа
 // касание и сдвиг вбок: start(dir) возвращает пульт листа; края экрана оставлены системному жесту «назад»
 function swipe(e,start,ok){let d=null;
   e.addEventListener('pointerdown',v=>{if(v.button||d||ok&&!ok(v))return;if(v.pointerType!=='mouse'&&(v.clientX<22||v.clientX>innerWidth-22))return;if(v.target.closest('input,textarea,select,.qo,.qs')||v.pointerType==='mouse'&&v.target.closest('.clh')&&v.target.closest('.clh').querySelector('[data-kpk]'))return;d={id:v.pointerId,x:v.clientX,y:v.clientY,t:0,lx:v.clientX,lt:v.timeStamp,v:0}});
@@ -40,8 +41,8 @@ function swipe(e,start,ok){let d=null;
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('pointerdown',()=>{if(cur)cur.fin()},true);
 // раскрытая вещь перерисована, а старая страница ещё переворачивается поверх новой: snap до, over после
 const pgs=o=>[...o.querySelectorAll('.obk .pg')],snap=e=>{const c=e.cloneNode(true),s=getComputedStyle(e);c.style.padding=s.padding;c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));const S=x=>[x.scrollLeft,x.scrollTop],g=e.querySelector('.jgrid'),a=S(e),b=g?S(g):null;c.back=()=>{[c.scrollLeft,c.scrollTop]=a;const q=c.querySelector('.jgrid');if(q&&b)[q.scrollLeft,q.scrollTop]=b};return c};
-function leafOver(o,old,dir){const h=o.querySelector('.obk'),P=pgs(o),L={turn:window.KabLeaf.turn};if(!h||P.length!==old.length)return;const H=h.getBoundingClientRect(),R=e=>{const a=e.getBoundingClientRect();return{x:a.left-H.left,y:a.top-H.top,w:a.width,h:a.height}},two=P.length>1,i=two&&dir>0?1:0,j=1-i,q={host:h,dir,single:!two,r:R(P[i]),ms:440},nu=two?snap(P[j]):dir<0?snap(P[0]):null;
-  if(two){q.A=old[i];q.B=nu;q.stat=old[j];q.sr=R(P[j])}else if(dir>0)q.A=old[0];else{q.A=nu;q.stat=old[0]}if(L.turn(q))[...old,nu].forEach(x=>x&&x.back())}
+function leafOver(o,old,dir){const h=o.querySelector('.obk'),P=pgs(o),L={turn:window.KabLeaf.turn};if(!h||P.length!==old.length)return;const H=h.getBoundingClientRect(),R=e=>{const a=e.getBoundingClientRect();return{x:a.left-H.left,y:a.top-H.top,w:a.width,h:a.height}},two=P.length>1,left=!two&&!!P[0].closest('.bk.l'),fw=dir>0!==left,i=two&&dir>0?1:0,j=1-i,q={host:h,dir,single:!two,left,r:R(P[i]),ms:440},nu=two?snap(P[j]):fw?null:snap(P[0]);
+  if(two){q.A=old[i];q.B=nu;q.stat=old[j];q.sr=R(P[j])}else if(fw)q.A=old[0];else{q.A=nu;q.stat=old[0]}if(L.turn(q))[...old,nu].forEach(x=>x&&x.back())}
 // откуда взяли лист: там он и начинает подниматься
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('#sheet'),S=document.documentElement.style;if(t||!S)return;const k=e.detail&&e.clientX;S.setProperty('--ox',k?Math.round(e.clientX-innerWidth/2)+'px':'0px');S.setProperty('--oy',k?Math.round(e.clientY-innerHeight/2)+'px':'40px');S.setProperty('--os',k?.24:1);S.setProperty('--or',k?'-4deg':'0deg')},true);
 window.KabLeaf={snap:o=>typeof getComputedStyle==='function'?pgs(o).map(snap):null,over:leafOver,turn:o=>{const T=turn(o);if(T)T.host=o.host;return T},swipe,calm}})();

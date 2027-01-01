@@ -215,7 +215,7 @@ function vToday(){
   if(hv.length){const ck=yes+no.length;h+=`<button class="ob o-stack" data-lift="h" aria-label="Домашнее: ${ck?'сдано '+yes+' из '+hv.length+(un?', не проверено '+un:''):'не проверено'}. Открыть список"><span class="im"></span><span class="num"><b>${ck?yes:hv.length}</b><span>${ck?'сдали из '+hv.length:'проверить'}</span></span></button>`;
     h+=bk.map((x,i)=>`<button class="ob o-book" data-hwy="${x.id}" style="${bx(i)};--fz:${fz(x.n,82,13.5)}" aria-label="${esc(x.n)}: домашнее не сдано. Отметить, что сдано"><span class="im"></span><span>${esc(x.n)}<small>не сдано</small></span></button>`).join('')+(no.length>6?`<button class="ob o-book" data-lift="h" style="${bx(5)}"><span class="im"></span><span>ещё ${no.length-5}</span></button>`:'');
     if(!no.length)h+=`<button class="slip" data-lift="h" style="--x:${wide?780:122};--y:${wide?448:566};--w:${wide?300:222}"><small>${un?'Домашнее, ещё не проверено':'Домашнее сдали все'}</small>${esc(P.hw)}</button>`;
-  }else h+=`<p class="slip" style="--x:${wide?700:60};--y:${wide?448:566};--w:240"><small>Домашнее</small>${wait?'Сначала урок '+dm(mid)+', на нём и зададим':'К этому уроку не задавали'}</p>`;
+  }else h+=`<p class="slip" style="--x:${wide?700:60};--y:${wide?448:566};--w:240"><small>Домашнее</small>${wait?'Появится после урока '+dm(mid):'К этому уроку не задавали'}</p>`;
   return h+`</section><div class="glow"></div>`;
 }
 // тема всегда помещается на лист: крупно, если коротка

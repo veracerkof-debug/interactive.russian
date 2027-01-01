@@ -10,7 +10,6 @@ b.lo,.lo>b{color:var(--pri-text)}
 .wv small{font-size:11px;line-height:14px;font-weight:600;white-space:nowrap;letter-spacing:-.02em}
 .wv.big{--s:22px;--f:39px;margin-top:8px}.wv.big>*{flex:1 1 0;max-width:56px;grid-template-rows:calc(var(--s)*3 + var(--f)*1.05) 18px 20px}
 .wv.big button{min-height:0;padding:0;background:none;border-radius:8px}.wv.big small{font-size:var(--t1);line-height:18px}.wv.big .mo{padding-top:4px;font-weight:400;justify-self:start;width:0;margin-left:25%}.wv.big .cur{background:var(--soft)}
-@media(max-width:480px){.ph{gap:2px 6px}.ph b{font-size:13px}.ph .now{font-size:60px;margin:0}}
 @container wv (max-width:420px){.wv.big{--f:31px;--s:18px}.wv.big small{font-size:11px;letter-spacing:-.04em}}[data-graf]{container:wv/inline-size}
 .ln{color:var(--mut);font-size:var(--t1);white-space:nowrap}.ln b{font-size:var(--t2);font-weight:700;color:var(--ink);letter-spacing:0}.ln b.lo{color:var(--pri-text)}
 /* счёт галочками */
@@ -25,6 +24,7 @@ b.lo,.lo>b{color:var(--pri-text)}
 .sd4 b{display:block;font-size:var(--t6);line-height:.9;font-weight:800;letter-spacing:-.05em}
 /* путь по плану */
 .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;margin:16px 0 8px;color:var(--mut);line-height:1}.ph b{font-size:var(--t2);font-weight:500;opacity:.75}.ph .done{color:var(--ink);font-weight:800;opacity:1}.ph .now{font-size:84px;line-height:.9;font-weight:800;letter-spacing:-.05em;color:var(--ink);opacity:1;margin:0 2px}
+@media(max-width:480px){.ph{gap:2px 6px}.ph b{font-size:13px}.ph .now{font-size:60px;margin:0}}
 .bigv{font-size:84px;line-height:.9;font-weight:800;letter-spacing:-.055em;display:block;margin:8px 0 10px}.bigv .rgd{margin-left:.2em}
 @media(prefers-reduced-motion:no-preference){
  .enter .wv b{animation:hop .36s calc(var(--i)*18ms) var(--e) backwards}@keyframes hop{from{transform:translateY(calc(var(--v)*var(--s)));opacity:0}}

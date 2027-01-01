@@ -1,18 +1,17 @@
-/* Рабочий стол экрана «Сегодня» глазами сидящего за ним. Стол со всеми предметами — одна картинка (делает tools/scene/stol.py), тетради, стопка и закладки — кусками с общего листа.
+/* Рабочий стол глазами сидящего за ним: экран «Сегодня», страница ученика, вход. Стол со всеми предметами — одна картинка (делает tools/scene/stol.py), тетради, стопка и закладки — кусками с общего листа.
    Всё написанное — живой текст и кнопки: каждая поверхность положена в перспективу своей матрицей из stol/geo.js. Размеры здесь в единицах макета, .stg растягивает их под экран. */
-.dsk{--pp:#F4F3F0;--np:#F3E8CF;--mut:#57534B;--ink:#18181A;--H:calc(100dvh - var(--bh,68px) - env(safe-area-inset-bottom));--bas:url(stol/p-l.webp);--spr:url(stol/ps-l.webp);
+.dsk{--pp:#F4F3F0;--np:#F3E8CF;--mut:#57534B;--ink:#18181A;--H:calc(100dvh - var(--bh,68px) - env(safe-area-inset-bottom));
   position:relative;height:var(--H);overflow:clip;color-scheme:light;color:var(--ink);background-color:#80664A;user-select:none;-webkit-user-select:none}
-.dsk.w{--bas:url(stol/w-l.webp);--spr:url(stol/ws-l.webp)}
 .dsk textarea,.dsk select{user-select:text;-webkit-user-select:text}
 .stg{position:absolute;left:0;top:0;transform-origin:0 0;font-size:13px;line-height:1.2}
 .stg>*,.jou>*{position:absolute}.jou{inset:0;pointer-events:none}.jou>*{pointer-events:auto}
-.bas{background:var(--bas) 0 0/100% 100%;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent) intersect,linear-gradient(transparent,#000 5%,#000 95%,transparent)}
-.im{position:absolute;background-image:var(--spr);background-repeat:no-repeat;pointer-events:none}
+.bas{background:var(--bas,none) 0 0/100% 100%;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent) intersect,linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+.im{position:absolute;background-image:var(--spr,none);background-repeat:no-repeat;pointer-events:none}
 .sf,.stg .on{position:absolute;left:0;top:0;transform-origin:0 0;margin:0}
 .dsk button{background:none;padding:0;min-height:0;border-radius:5px;font-size:inherit;font-weight:500;color:inherit;line-height:1.2}
 .dsk :focus-visible{outline:2px solid #18181A;outline-offset:1px;box-shadow:0 0 0 4px #F4F3F0}
 .lmp svg{position:absolute;left:25%;top:40%;width:20px;height:20px;color:#CFC8BA;pointer-events:none}
-.w .lmp svg{left:40%;top:78%;width:26px;height:26px}
+.w .lmp svg,.sw .lmp svg{left:40%;top:78%;width:26px;height:26px}
 .dl{pointer-events:none}.dl svg{width:100%;height:100%}
 .plt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#F4F3F0;white-space:nowrap;line-height:1}.plt small{font-size:13px;color:#CFC8BA}.plt b{font-size:var(--fz,20px);font-weight:700}
 /* календарь */
@@ -47,6 +46,16 @@
 .jp b{justify-self:stretch;text-align:center;font-weight:800;font-size:18px;line-height:21px;border-radius:3px;min-height:20px}
 .jp b:empty{box-shadow:inset 0 0 0 1.5px rgb(40 40 44/.3)}.jp .lo b{background:#8A6236;color:#fff}.jp .ab_ span,.jp .ab_ b{color:var(--mut);font-weight:500}
 .dsk .jp .non{display:block;padding:14px;border:0;height:auto;font-size:16px}
+/* вход: бланк прямо перед глазами */
+.ent .dsk,.dsk.ent{--H:100dvh}.dsk.e,.dsk.u{background-color:#5A4634}.e .lmp svg,.u .lmp svg{left:77%;top:43%;width:22px;height:22px}
+.frm{display:flex;flex-direction:column;overflow:hidden}.frm form{display:flex;flex-direction:column;flex:1;min-height:0}
+.frm h1{font-size:23px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:12px 16px 6px}
+.dsk .frm label{display:block;margin:4px 16px 0;font-size:13px;line-height:1.2;color:var(--mut)}
+.dsk .frm input{display:block;width:268px;margin:2px 16px 0;height:42px;min-height:0;padding:0 10px;border-radius:4px;border:0;box-shadow:inset 0 0 0 1.5px rgb(40 36 30/.42);background:rgb(255 255 255/.34);color:var(--ink);font-size:17px;user-select:text;-webkit-user-select:text}
+.dsk .frm input:focus-visible{outline:0;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.frm [role=status],.frm [role=alert]{margin:4px 16px;min-height:16px;font-size:13px;line-height:1.2;font-weight:600}
+.dsk .frm .pri{background:#2A2A2C;color:#F4F3F0;font-weight:700;font-size:17px;height:46px;flex:none;margin:0 16px;border-radius:5px;width:268px}
+.frm .links{display:flex;justify-content:space-between;margin:0 10px}.dsk .frm .links button{height:44px;padding:0 6px;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mut)}
 /* домашнее: стопка сданных, отдельно тетради тех, кто не сдал */
 .stk .on,.bok .on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
 .stk b{font-size:35px;line-height:.9;font-weight:800;letter-spacing:-.04em}.stk .on span{font-size:13px;color:var(--mut)}
@@ -74,10 +83,8 @@
 .lr.cur{box-shadow:0 0 0 3px #F4F3F0,0 0 0 5px rgb(24 24 26/.5)}
 .hb{display:flex;gap:4px;flex:none}.hb button{min-width:76px;padding:0 10px;font-size:15px;border-radius:6px}.hb .sel{background:#2A2A2C;color:#F4F3F0}.hb .sel.no{background:#8A6236;color:#fff}
 /* вечер: те же предметы при зажжённой лампе */
-:root[data-theme=dark] .dsk{--pp:#EADDC2;--np:#E0CFA6;--mut:#4A4030;--bas:url(stol/p-d.webp);--spr:url(stol/ps-d.webp);background-color:#33271C}
-:root[data-theme=dark] .dsk.w{--bas:url(stol/w-d.webp);--spr:url(stol/ws-d.webp)}
+:root[data-theme=dark] .dsk{--pp:#EADDC2;--np:#E0CFA6;--mut:#4A4030;background-color:#33271C}
 :root[data-theme=dark] #sheet.lift .in{background:#DDD0B6;--lp:#DDD0B6;--soft:#C9BA9C;--mut:#4A4232}
 @media(prefers-color-scheme:dark){
-:root:not([data-theme]) .dsk{--pp:#EADDC2;--np:#E0CFA6;--mut:#4A4030;--bas:url(stol/p-d.webp);--spr:url(stol/ps-d.webp);background-color:#33271C}
-:root:not([data-theme]) .dsk.w{--bas:url(stol/w-d.webp);--spr:url(stol/ws-d.webp)}
+:root:not([data-theme]) .dsk{--pp:#EADDC2;--np:#E0CFA6;--mut:#4A4030;background-color:#33271C}
 :root:not([data-theme]) #sheet.lift .in{background:#DDD0B6;--lp:#DDD0B6;--soft:#C9BA9C;--mut:#4A4232}}

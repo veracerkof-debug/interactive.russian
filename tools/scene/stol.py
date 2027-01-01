@@ -1,18 +1,18 @@
 # Картинки стола «Сегодня»: общий кадр без подвижных вещей, блик стекла и лист с тетрадями, стопкой, закладками.
-# python3 tools/scene/stol.py [p,w] [--n лучей] [--k точек на единицу] [--re: только собрать темы] [--out папка] [--only base]
+# python3 tools/scene/stol.py [p,w — стол учителя, sp,sw — ученика, e,u — вход] [--n лучей] [--k точек на единицу] [--re: только собрать темы] [--out папка] [--only base]
 import subprocess,argparse,os,json,numpy as np
 from PIL import Image
-A=argparse.ArgumentParser();A.add_argument('v',nargs='?',default='p,w');A.add_argument('--n',type=int,default=196);A.add_argument('--k',type=float,default=0);A.add_argument('--re',action='store_true');A.add_argument('--only',default='');A.add_argument('--out',default='kabinet/stol');a=A.parse_args()
+A=argparse.ArgumentParser();A.add_argument('v',nargs='?',default='p,w,sp,sw,e,u');A.add_argument('--n',type=int,default=196);A.add_argument('--k',type=float,default=0);A.add_argument('--re',action='store_true');A.add_argument('--only',default='');A.add_argument('--out',default='kabinet/stol');a=A.parse_args()
 H=os.path.dirname(os.path.abspath(__file__));T='/tmp/kabscene';os.makedirs(T,exist_ok=True);os.makedirs(a.out,exist_ok=True)
 srgb=lambda x:np.where(x<=.0031308,x*12.92,1.055*np.maximum(x,1e-9)**(1/2.4)-.055)
 if not a.re:subprocess.check_call(['gcc','-O3','-march=native','-ffast-math','-fopenmp',H+'/trace.c','-o',T+'/trace','-lm'])
 # свет: небо, окно, лампа
 TH={'l':dict(d=(.43,.445,.475),k=(.95,.895,.79),l=(.0,.0,.0),s=.72,sc=(52,32,16)),
     'd':dict(d=(.125,.118,.115),k=(.10,.088,.072),l=(1.75,1.30,.86),s=.86,sc=(8,5,3))}
-SPR=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require('"+H+"/stol.js').SPR))"]))
+J=H+'/'+os.environ.get('SJ','stol.js');M_=json.loads(subprocess.check_output(['node','-e',"const S=require('"+J+"');console.log(JSON.stringify(Object.fromEntries(Object.keys(S.LAY).map(v=>[v,[S.LAY[v].k,S.SPR(v)]]))))"]))
 def go(v,w,k):
     m,o=f'{T}/{v}-{w}.bin',f'{T}/{v}-{w}.out'
-    if not a.re:subprocess.check_call(['node',H+'/stol.js',v,w,str(k),m],stdout=subprocess.DEVNULL);subprocess.check_call([T+'/trace',m,str(a.n),o])
+    if not a.re:subprocess.check_call(['node',J,v,w,str(k),m],stdout=subprocess.DEVNULL);subprocess.check_call([T+'/trace',m,str(a.n),o])
     b=open(o,'rb').read();W,Hh=np.frombuffer(b,'u4',2);ky=np.frombuffer(b,'f4',1,8)[0];x=np.frombuffer(b,'f4',offset=12);S=int(W)*int(Hh)
     return x[:S*9].reshape(Hh,W,3,3),x[S*9:S*18].reshape(Hh,W,3,3),x[S*18:S*19].reshape(Hh,W,1),ky
 def tone(c):return np.where(c>.62,.62+.38*(1-np.exp(-(c-.62)/.38)),c)
@@ -22,14 +22,14 @@ def calm(c):   # одиночные точки на рёбрах: не ярче 
     return np.clip(c,n[1],n[6])
 dith=lambda s:np.random.default_rng(1).random(s+(1,))-.5
 for v in a.v.split(','):
-    k=a.k or (2.5 if v=='p' else 1.5)
+    k=a.k or M_[v][0]
     if a.only in('','base'):
         ob,gd,cv,ky=go(v,'base',k)
         for t,q in TH.items():
             im=calm(calm(srgb(np.clip(tone(mixl(ob,q)),0,1))))*255+dith(ob.shape[:2])*.9
             Image.fromarray((im.clip(0,255)+.5).clip(0,255).astype('u1')).save(f'{a.out}/{v}-{t}.webp',quality=82,method=6)
     if a.only in('','spr'):
-        fr=[go(v,'glass',k)]+[go(v,w,k) for w in SPR];
+        fr=[go(v,'glass',k)]+[go(v,w,k) for w in M_[v][1]]
         for t,q in TH.items():
             ims=[]
             for i,(ob,gd,cv,ky) in enumerate(fr):

@@ -4,7 +4,7 @@
 .kpage{position:absolute;inset:0;background:var(--sh) -14px 0/calc(100% + 14px) 100% no-repeat var(--bg);display:flex;flex-direction:column;overflow:hidden}
 .khd,.kft{flex:none;height:26px;line-height:26px;font-size:12.5px;color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:right;font-family:"Old Standard TT",Georgia,serif;font-style:italic}
 .kft{height:32px;line-height:34px;font-style:normal;font-size:15px;font-variant-numeric:lining-nums;text-align:center}.kpage.l .khd{text-align:left}.kpage.l::before{content:"";position:absolute;inset:0 -14px 0 0;background:var(--sh);transform:scaleX(-1);z-index:-1}.kpage.l{background:var(--bg);isolation:isolate}
-.kwin{overflow:hidden;position:relative;flex:none}.kcol,.kmeas{column-fill:auto}.kcol{will-change:auto}.kmeas{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;overflow:visible}
+.kbox.kbox{position:fixed;left:0;top:0;width:0;height:0;max-width:none;margin:0;padding:0;display:block;overflow:hidden;visibility:hidden}.kwin{overflow:hidden;position:relative;flex:none}.kcol,.kmeas{column-fill:auto}.kcol{will-change:auto}.kmeas{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;overflow:visible}
 /* страница учебника всегда печатная, светлая; вечером её освещает лампа */
 .kn{--bg:transparent;--cell:#FBFAF7;--l2:#6A655C;color:#161514;font:400 17px/1.5 var(--font);letter-spacing:0;text-align:left;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto;orphans:2;widows:2}
 @media(min-width:960px){.kn{font-size:17.5px}}

@@ -25,7 +25,7 @@ function sizes(c,label){const mx=Math.max(1,...c.map(x=>x.n));
 // кто на какой оценке: плашки с фамилиями стоят стопкой над цифрой
 const stand=(c,label)=>`<div class="sd4" role="group" aria-label="${esc(label||'')}">${c.map(x=>`<div><ul>${x.a.map(p=>`<li><button type="button" data-tip="${esc(p.tip)}" aria-label="${esc(p.tip)}">${esc(p.n)}</button></li>`).join('')}</ul><b class="${x.a.length?(x.k===2?'lo':''):'no'}">${x.k}</b></div>`).join('')}</div>`;
 // путь по плану: пройденные темы на плашках, нынешняя на высокой тёмной, впереди — одни номера
-const path=(a,label)=>`<div class="ph" role="img" aria-label="${esc(label)}">${a.map((s,i)=>`<b class="${s}">${i+1}</b>`).join(' ')}</div>`;
+const path=(a,label)=>`<div class="ph${a.length>18?' w':''}" role="img" aria-label="${esc(label)}">${a.map((s,i)=>`<b class="${s}">${i+1}</b>`).join(' ')}</div>`;
 // фамилии; у однофамильцев добавлена буква имени, у полных тёзок по букве — имя целиком
 function short(names){const p=names.map(n=>String(n).trim().split(/\s+/)),c=(f,t)=>p.filter(x=>f(x)===t).length,f0=x=>x[0],f1=x=>x[0]+' '+(x[1]||'')[0];
   return p.map(x=>c(f0,x[0])<2||!x[1]?x[0]:c(f1,f1(x))<2?f1(x)+'.':x.join(' '))}

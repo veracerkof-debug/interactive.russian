@@ -43,7 +43,10 @@ for v in a.v.split(','):
                 al=np.where(g<0,0,np.clip(1-g/ref-.02,0,1))*q['s'];ed=np.minimum.reduce([xx,hw[1]-1-xx,yy,hw[0]-1-yy])/(5*k);al=(al*np.clip(ed,0,1))[...,None]
                 Aa=cv+(1-cv)*al;rgb=(c*cv+np.array(q['sc'])/255*(1-cv)*al)/np.maximum(Aa,1e-4);ims.append(np.concatenate([rgb*255,Aa*255],-1))
             if EA:   # рамки раскрытых предметов: каждая своим файлом
-                for w,i in zip(W_,ims):i[...,:3]+=dith(i.shape[:2])*.9;Image.fromarray((i.clip(0,255)+.5).clip(0,255).astype('u1'),'RGBA').save(f'{a.out}/{v}-{w}-{t}.webp',quality=84,method=6,alpha_quality=90)
+                for w,i in zip(W_,ims):
+                    if w=='ds':   # голая столешница: фон для стопок тетрадей
+                        im=calm(calm(srgb(np.clip(tone(mixl(fr[W_.index(w)][0],q)),0,1))))*255+dith(i.shape[:2])*.9;Image.fromarray((im.clip(0,255)+.5).clip(0,255).astype('u1')).save(f'{a.out}/{v}-{w}-{t}.webp',quality=80,method=6);continue
+                    i[...,:3]+=dith(i.shape[:2])*.9;Image.fromarray((i.clip(0,255)+.5).clip(0,255).astype('u1'),'RGBA').save(f'{a.out}/{v}-{w}-{t}.webp',quality=84,method=6,alpha_quality=90)
                 continue
             # лист: куски столбиком
             W=max(i.shape[1] for i in ims);Y=0;out=[]

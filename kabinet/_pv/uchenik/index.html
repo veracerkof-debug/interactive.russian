@@ -34,7 +34,9 @@
     return{ok:true,status:200,json:async()=>Q(r),text:async()=>J.stringify(r)}};
   try{['kab_v1','kab_dirty','kab_synced','kab_auth','kab_hello','kab_student','kab_last'].forEach(k=>localStorage.removeItem(k));
     if(q.get('in'))localStorage.setItem('kab_auth',J.stringify({at:'x',rt:'x',exp:Date.now()+9e9,email:'demo@example.com'}));
-    if(q.get('new'))Object.keys(localStorage).filter(k=>/^natija|kab_agree/.test(k)).forEach(k=>localStorage.removeItem(k));
+    if(q.get('new'))Object.keys(localStorage).filter(k=>/^natija/.test(k)).forEach(k=>localStorage.removeItem(k));
+    if(!q.get('consent'))localStorage.setItem('kab_agree','v1-2026-12-20');   // окно согласия в предпросмотре: ?consent=1
+    else localStorage.removeItem('kab_agree');
     if(q.get('stu'))localStorage.setItem('kab_student',J.stringify({code:'abcdefghjk23'}));
     if(q.get('theme'))document.documentElement.dataset.theme=q.get('theme')}catch(e){}
   window.PREVIEW=q;

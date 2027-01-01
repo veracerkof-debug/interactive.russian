@@ -57,6 +57,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .st .nm{font-weight:600;line-height:1.2}.st.abs .nm{color:var(--mut);font-weight:400}
 .mk{display:flex;gap:0;flex:none}
 .mk button{width:40px;min-height:44px;padding:0;background:none;color:var(--mut);font-weight:500;border-radius:var(--r)}
+@media(max-width:420px){.mk button{width:36px}.st{gap:8px}}.st .nm{overflow-wrap:anywhere}
 .mk button.sel{background:var(--ink);color:var(--bg);font-weight:700}
 .tog{background:none;min-height:36px;padding:0;color:var(--mut);font-size:var(--t1);font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .tog i{width:32px;height:20px;border-radius:10px;background:var(--soft2);position:relative;flex:none}

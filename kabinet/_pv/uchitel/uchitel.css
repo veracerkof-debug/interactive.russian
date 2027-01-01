@@ -145,3 +145,4 @@ body[data-obj] header{visibility:hidden}body[data-obj]{overflow:hidden;backgroun
 @media(min-width:960px){.one{max-width:1120px}.obg{display:grid}.one .pg.sc{padding:18px 28px 32px}}
 /* разделы списком: запасной путь в «⋯» */
 .msec{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.msec button{flex:1 1 30%}
+@media(min-width:960px) and (min-aspect-ratio:5/4){.obj[data-k=book] .otop,.obj[data-k=book] .oqs{max-width:1240px;padding-left:34px;padding-right:34px}}

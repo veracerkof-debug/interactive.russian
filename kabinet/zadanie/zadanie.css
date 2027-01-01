@@ -16,7 +16,7 @@ main{max-width:760px;margin:0 auto;padding:16px 16px 80px}
 .mut{color:var(--mut)}.small{font-size:var(--t1)}
 .btn{border:1px solid var(--acc);background:var(--acc);color:var(--on-pri);border-radius:12px;padding:11px 18px;font:inherit;font-size:16px;cursor:pointer;min-height:44px}
 .btn.sec{background:transparent;color:var(--acc)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]{background:var(--soft);color:var(--mut);cursor:not-allowed}
 .btn.wide{width:100%}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row.sb{justify-content:space-between}

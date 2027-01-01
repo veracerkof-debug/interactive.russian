@@ -47,11 +47,17 @@ def cover(letters, size=96, gap=22, kid=dict(skin=3, hair='h_black', style='shor
     return o
 
 
-def badge(word, w=None):
+# положение шнурка и бейджа по возрасту (единицы «человека» h=200): (верх шнурка — под подбородком, верх бейджа)
+# у ребёнка голова крупнее и ниже (подбородок ≈ −122), поэтому шнурок начинается под подбородком, а не на лице
+_BADGE_Y = {'adult': (-146, -118), 'elder': (-146, -118), 'teen': (-143, -116), 'child': (-122, -104)}
+
+
+def badge(word, w=None, age='adult'):
     w = w or max(54, int(len(word) * 11 + 14))
     size = fit(word, w - 8, 15)
-    return (line('M-12,-146 L-4,-118 M12,-146 L4,-118', 'inkbg', 1)
-            + rect(-w / 2, -118, w, 28, 'paper', 5, .8) + (tx(word, 0, -97, size, 'ink', 'paper', spacing=1) if word else ''))
+    ny, by = _BADGE_Y[age]
+    return (line(f'M-10,{ny} L-4,{by} M10,{ny} L4,{by}', 'inkbg', 1)
+            + rect(-w / 2, by, w, 28, 'paper', 5, .8) + (tx(word, 0, by + 21, size, 'ink', 'paper', spacing=1) if word else ''))
 
 
 def blackboard(x, y, w, h, lines=None, size=44, spacing=3):

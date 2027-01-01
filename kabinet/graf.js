@@ -21,7 +21,7 @@ const line=(a,cap)=>a.length?`<span class="ln">${cap?esc(cap)+' ':''}${a.map(m=>
 const tally=(a,label)=>`<div class="tl" style="--n:${a.length>12&&a.length<16?a.length:12}" role="img" aria-label="${esc(label||'')}">${a.map(v=>`<i class="${v||'u'}">${v?pen(v):''}</i>`).join('')}</div>`;
 // каких отметок больше: над цифрой плашка, высота — строго число отметок, оно же подписано (так же стоят фамилии в stand)
 function sizes(c,label){const mx=Math.max(1,...c.map(x=>x.n));
-  return `<div class="sz" role="img" aria-label="${esc(label)}">${c.map(x=>`<div class="${x.n?(x.k===2?'lo':''):'no'}"><small>${x.n}</small><i style="height:${Math.round(x.n/mx*120)}px"></i><b>${x.k}</b></div>`).join('')}</div>`}
+  return `<div class="sz" role="img" aria-label="${esc(label)}">${c.map(x=>`<div class="${x.n?(x.k===2?'lo':''):'no'}"><small>${x.n} ${pl(x.n,'раз','раза','раз')}</small><i style="height:${Math.round(x.n/mx*120)}px"></i><b>${x.k}</b></div>`).join('')}</div>`}
 // кто на какой оценке: плашки с фамилиями стоят стопкой над цифрой
 const stand=(c,label)=>`<div class="sd4" role="group" aria-label="${esc(label||'')}">${c.map(x=>`<div><ul>${x.a.map(p=>`<li><button type="button" data-tip="${esc(p.tip)}" aria-label="${esc(p.tip)}">${esc(p.n)}</button></li>`).join('')}</ul><b class="${x.a.length?(x.k===2?'lo':''):'no'}">${x.k}</b></div>`).join('')}</div>`;
 // путь по плану: пройденные темы на плашках, нынешняя на высокой тёмной, впереди — одни номера

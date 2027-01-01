@@ -186,11 +186,8 @@ const OB={q:{k:'jou',n:'Дневник',v(){const LL=lessons(),{ms,avg}=mean(LL)
  b:{k:'tb',n:'Учебник',v:()=>`<div class="obk kbk">${KabBook.html()}</div>${KabBook.parts()}`}};
 function openO(w,dir){const o=$('obj'),O=OB[w],e=app.querySelector('.dsk'),was=!o.hidden&&lift.w===w,old=was&&dir?KabLeaf.snap(o):null;lift.w=w;o.hidden=false;o.inert=false;app.inert=true;
   o.innerHTML=`<div class="otop"><button class="obx" data-close>‹ Стол</button>${w==='b'?'<div class="otabs ktb">'+KabBook.modes()+'<button data-kgo="toc"><b>Содержание</b></button></div>':''}</div>`+O.v();o.dataset.k=w==='b'?'book':w;
-  if(was)KD.dive(e,o,O.k,false,true);if(old)KabLeaf.over(o,old,dir);if(!was){const x=w==='q'&&landQ(o);KD.dive(e,o,O.k);if(x)x.click();o.querySelector('.obx').focus({preventScroll:true});try{history.pushState({o:1},'',location.href)}catch(x){}}
+  if(was)KD.dive(e,o,O.k,false,true);if(old)KabLeaf.over(o,old,dir);if(!was){KD.dive(e,o,O.k);o.querySelector('.obx').focus({preventScroll:true});try{history.pushState({o:1},'',location.href)}catch(x){}}
   if(w==='b'){const r=KabBook.rib(),t=tasks().todo[0],at=openO.at;KabBook.ready().catch(()=>{}).then(()=>{if(lift.w!=='b')return;KabBook.open(o.querySelector('.kbk'),{go:at?at:r?r.id+'~rib':t&&KabBook.match(t.title)||'toc'})})}}
-// дневник открывается на том, чего коснулись: справа — отметки, у отметки сразу видно, за что она; несданное — у домашнего
-function landQ(o){const t=KD.tap;if(!t)return null;const p=o.querySelector('.qt0'),s=p&&p.closest('.sc'),hw=p&&p.querySelector('.ow');if(!s)return null;const q=t.at==='hw'?hw&&hw.closest('section'):t.k==='jb'&&!KD.wide()?p:null;
-  if(q)s.scrollTop+=q.getBoundingClientRect().top-s.getBoundingClientRect().top-4;return t.at&&t.at!=='hw'?p.querySelector(`[data-tip$=" ${t.at}"]`):null}
 function closeO(){const o=$('obj'),w=lift.w,e=app.querySelector('.dsk');if(o.hidden||!OB[w])return;lift.w='';app.inert=false;o.inert=true;const end=()=>{if(!lift.w){o.hidden=true;o.innerHTML=''}},A=KD.dive(e,o,OB[w].k,true);if(A)A.onfinish=end;else end();const b=app.querySelector(`[data-lift="${w}"]`);if(b)b.focus({preventScroll:true})}
 const backO=()=>{if(history.state&&history.state.o)history.back();else closeO()};
 addEventListener('popstate',()=>closeO());
@@ -200,6 +197,9 @@ function lift(w){if(OB[w]){openO(w);return}const h=`<div class="lh"><div><h2>${e
   lift.w=w;const s=$('sheet');$('sin').innerHTML=h;s.classList.add('lift');s.style.display='flex';$('sin').scrollTop=0;const b=$('sin').querySelector('[data-close]');if(b)b.focus({preventScroll:true})}
 function drop(){$('sheet').style.display='none';$('sin').innerHTML='';const b=lift.w&&app.querySelector(`[data-lift="${lift.w}"]`);lift.w='';if(b)b.focus({preventScroll:true})}
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet')||e.target.closest('[data-close]'))drop();else if(e.target.closest('[data-out]')){drop();out()}});
+// дневник открывается на том, чего коснулись: справа — отметки, у отметки сразу видно, за что она; несданное — у домашнего
+KD.onopen=(o,k)=>{const t=KD.tap;if(!t||k!=='jou')return null;const p=o.querySelector('.qt0'),s=p&&p.closest('.sc'),hw=p&&p.querySelector('.ow');if(!s)return null;const q=t.at==='hw'?hw&&hw.closest('section'):t.k==='jb'&&!KD.wide()?p:null;
+  if(q)s.scrollTop+=q.getBoundingClientRect().top-s.getBoundingClientRect().top-4;return t.at&&t.at!=='hw'?p.querySelector(`[data-tip$=" ${t.at}"]`):null};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lift.w){if(OB[lift.w])backO();else drop()}});
 addEventListener('resize',()=>{const e=app.querySelector('.dsk');if(!e)return;const o=OB[lift.w];if(D&&(e.dataset.v==='sw')!==KD.wide()){openO.at=lift.w==='b'?KabBook.place():'';draw();if(o){openO(lift.w);openO.at=''}}else KD.fit(e);if(o){KD.dive(app.querySelector('.dsk'),$('obj'),o.k,false,true);if(lift.w==='b')KabBook.resize()}});
 function out(){setS(null);code='';D=null;L={};document.title='Вход для учеников';try{history.replaceState(null,'',location.pathname)}catch(x){}drawLogin()}

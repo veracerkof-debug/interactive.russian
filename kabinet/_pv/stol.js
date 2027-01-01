@@ -64,8 +64,11 @@ ease(x){const s=x*x*(3-2*x);return 1-Math.pow(1-s,1.9)},
 // место взятой вещи на столе: голая столешница (кадр без неё), пока вещь в руках
 gap(e,k,on){const T=K.T(e.dataset.v),Q=K.LIFT[k],f=(T.no||{})[k],t=Q&&e.querySelector(Q.t),g=e.querySelector('.gap');if(g)g.remove();if(t)t.style.visibility=on?'hidden':'';if(!on||!f)return;
   const n=document.createElement('div');n.className='gap';n.style.cssText=K.hit(f)+`;background-image:url(${base}${e.dataset.v}-no-${k}-${K.dark()?'d':'l'}.webp)`;const b=e.querySelector('.bas');b.parentNode.insertBefore(n,b.nextSibling)},
+// onopen — страница может прокрутить раскрываемую вещь к тронутому; вернёт кнопку, которую нажать, когда вещь раскрыта
+onopen:null,
 // o — раскрытая вещь, её страница (.obk) встаёт на место вещи k; back — обратный путь; возвращает пульт с onfinish
-dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstElementChild,T=K.T(e.dataset.v),b=o.querySelector('.obk'),D=e.getBoundingClientRect(),[u,ox,oy]=K.v,own=`translate(${ox}px,${oy}px) scale(${u})`;if(b.classList.contains('pls'))return K.deal(e,o,back,quick);
+dive(e,o,k,back,quick){const x=!back&&!quick&&K.onopen&&K.onopen(o,k),A=K.move(e,o,k,back,quick);if(x)x.click();return A},
+move(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstElementChild,T=K.T(e.dataset.v),b=o.querySelector('.obk'),D=e.getBoundingClientRect(),[u,ox,oy]=K.v,own=`translate(${ox}px,${oy}px) scale(${u})`;if(b.classList.contains('pls'))return K.deal(e,o,back,quick);
   let p0=null;if(K.run){const R=K.run;if(R.o===o&&R.k===k&&R.back!==!!back)p0=1-R.at();R.stop()}
   const Q=T.s[(K.LIFT[k]||{}).c]&&K.LIFT[k],J=k==='jou',jou=J&&/^j/.test(K.org(e,k)),far=jou?1:.34,ow=o.offsetWidth,bx=[b.offsetLeft,b.offsetTop],m=b.querySelector('.bk:not(.l)'),s=K.aim(e,k);
   // куда встаёт вещь, в точках экрана: крышка ложится на правую (или единственную) страницу вместе с её краем

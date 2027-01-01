@@ -50,6 +50,9 @@ spot:{jou:T=>{const a=T.w>T.h?'ja':'jb',b='jb',[w,h]=T.z.jb;return[K.ap(T.s[a],0
 LIFT:{tb:{c:'tbc',t:'.tbk'},plan:{c:'plc',t:'.pln'},zad:{c:'zad',t:'.zdn',in:1}},
 run:null,
 ease(x){const s=x*x*(3-2*x);return 1-Math.pow(1-s,1.9)},
+// место взятой вещи на столе: голая столешница (кадр без неё), пока вещь в руках
+gap(e,k,on){const T=K.T(e.dataset.v),Q=K.LIFT[k],f=(T.no||{})[k],t=Q&&e.querySelector(Q.t),g=e.querySelector('.gap');if(g)g.remove();if(t)t.style.visibility=on?'hidden':'';if(!on||!f)return;
+  const n=document.createElement('div');n.className='gap';n.style.cssText=K.hit(f)+`;background-image:url(${K.src||'../stol/'}${e.dataset.v}-no-${k}-${K.dark()?'d':'l'}.webp)`;const b=e.querySelector('.bas');b.parentNode.insertBefore(n,b.nextSibling)},
 // o — раскрытая вещь, её страница (.obk) встаёт на место вещи k; back — обратный путь; возвращает пульт с onfinish
 dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstElementChild,T=K.T(e.dataset.v),b=o.querySelector('.obk'),D=e.getBoundingClientRect(),[u,ox,oy]=K.v,own=`translate(${ox}px,${oy}px) scale(${u})`;if(b.classList.contains('pls'))return K.deal(e,o,back,quick);
   let p0=null;if(K.run){const R=K.run;if(R.o===o&&R.k===k&&R.back!==!!back)p0=1-R.at();R.stop()}
@@ -59,18 +62,18 @@ dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstE
     R4=([x,y,w,h])=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],q1=R4(r),q0=s.map(a=>[a[0]*u+ox+D.left,a[1]*u+oy+D.top]),si=K.inv(K.h3(s)),oi=K.inv(K.h3(q1)),
     lerp=(t,dx,dy)=>K.h3(q0.map((a,i)=>[a[0]+(q1[i][0]-a[0])*t-dx,a[1]+(q1[i][1]-a[1])*t-dy])),desk=t=>K.m4(K.mul(lerp(t,D.left,D.top),si)),item=t=>K.m4(K.mul(lerp(t,0,0),oi));
   e.classList.toggle('op',!back);st.style.transform=back?own:desk(far);
-  if(quick||K.calm()||!st.animate)return null;
+  if(quick||K.calm()||!st.animate){if(Q)K.gap(e,k,!back);return null}
   const ms=(back?520:640)*(jou||!Q?.82:1),N=26,zs=[...Array(N+1)].map((_,i)=>i/N),A=[],add=(x,f)=>{const a=x.animate((back?zs.slice().reverse():zs).map(f),{duration:ms,easing:'linear'});A.push(a);return a},cl=x=>Math.min(1,Math.max(0,x)),land=Q?.74:1;
   o.style.transformOrigin='0 0';let cv=null,sh=null;
   if(Q){cv=document.createElement('div');cv.className='cv';cv.setAttribute('aria-hidden','true');cv.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;const t=e.querySelector(Q.t);
-    cv.innerHTML=`<div class="cvi" style="transform:${K.m4(K.mul(K.h3(R4([0,0,r[2],r[3]])),si))}"><div class="bas" style="${K.hit(T.img)};background-image:${getComputedStyle(e).getPropertyValue('--bas')}"></div></div>`;if(t){const c=t.cloneNode(true);c.removeAttribute('id');cv.firstChild.appendChild(c)}
+    cv.innerHTML=`<div class="cvi" style="transform:${K.m4(K.mul(K.h3(R4([0,0,r[2],r[3]])),si))}"><div class="bas" style="${K.hit(T.img)};background-image:${getComputedStyle(e).getPropertyValue('--bas')}"></div></div>`;if(t){const c=t.cloneNode(true);c.removeAttribute('id');c.style.visibility='';cv.firstChild.appendChild(c)}K.gap(e,k,true);
     sh=document.createElement('div');sh.className='cvs';sh.style.cssText=cv.style.cssText;o.prepend(sh);o.appendChild(cv)}
-  const main=add(o,z=>{const v=K.ease(cl(z/land));return{transform:item(v),opacity:Q?1:cl((z-.04)/.3)}});add(st,z=>({transform:desk(K.ease(cl(z/land))*far)}));
+  const main=add(o,z=>{const v=K.ease(cl(z/land));return{transform:item(v),opacity:Q?1:cl((z-.03)/.15)}});if(jou)e.querySelectorAll('.jp').forEach(x=>add(x,z=>({opacity:1-cl(z/.1)})));add(st,z=>({transform:desk(K.ease(cl(z/land))*far)}));
   if(Q){const wide=b.querySelector('.bk.l'),an=z=>{const x=cl((z-.36)/.64);return(1-Math.cos(Math.PI*x))/2*(wide?180:112)};
     add(cv,z=>({transform:`perspective(${Math.round(ow*3+900)}px) rotateY(${-an(z)}deg)`}));add(sh,z=>({opacity:cl(z*3)*.9}));
     if(wide){wide.style.transformOrigin='100% 50%';wide.style.backfaceVisibility='hidden';add(wide,z=>({transform:`perspective(${Math.round(ow*3+900)}px) rotateY(${180-an(z)}deg)`}))}}
   o.querySelectorAll('.otop,.oqs,.kdv,.clp,.ktn,.pickbar').forEach(x=>add(x,z=>{const y=cl((z-.62)/.38);return{opacity:y,translate:`0 ${((1-y)*(x.matches('.otop')?10:-10)).toFixed(1)}px`}}));
-  return K.play(o,k,back,A,main,ms,p0,()=>{if(cv)cv.remove();if(sh)sh.remove();const w=b.querySelector('.bk.l');if(w)w.style.transformOrigin=w.style.backfaceVisibility=''})},
+  return K.play(o,k,back,A,main,ms,p0,()=>{if(cv)cv.remove();if(sh)sh.remove();if(back&&Q)K.gap(e,k,false);const w=b.querySelector('.bk.l');if(w)w.style.transformOrigin=w.style.backfaceVisibility=''})},
 // пульт идущего движения: at — сколько пройдено, stop — убрать, end — доиграть сразу
 play(o,k,back,A,main,ms,p0,clean){const h={onfinish:null};let over=0;const R=K.run={o,k,back:!!back,at:()=>(main.currentTime||0)/ms,stop(){if(over)return;over=1;A.forEach(a=>{a.onfinish=null;a.cancel()});clean();if(K.run===R)K.run=null},end(){A.forEach(a=>a.finish())}};
   main.onfinish=()=>{R.stop();if(h.onfinish)h.onfinish()};if(p0)A.forEach(a=>{a.currentTime=p0*ms});if(window.DIVE_AT!=null)A.forEach(a=>{a.pause();a.currentTime=window.DIVE_AT*ms});return h},

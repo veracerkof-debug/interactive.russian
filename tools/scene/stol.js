@@ -87,7 +87,8 @@ const hold=f=>{const a=G.mesh().v.length;f();G.tag(a,15)};
 function scene(v,what){const L=LAY[v],S={};G.reset();let bulb;const B=S.box={},bx=(k,f)=>{const a=G.mesh().v.length,r=f(),q=G.mesh().v,c=cam(v);let m=[1e9,1e9,-1e9,-1e9];for(let i=a;i<q.length;i+=13){const[x,y]=proj(c,[q[i],q[i+1],q[i+2]]);m=[min(m[0],x),min(m[1],y),max(m[2],x),max(m[3],y)]}B[k]=[m[0],m[1],m[2]-m[0],m[3]-m[1]].map(Math.round);return r};
   const lm=P0(L,'lamp',L.ls||1),LH=L.head;
   const sb=L.board||L.ms===1.62;   // вход: лист крупный, надпись ровно 300 точек в ширину
-  if(what==='base'||what==='glass'){desk(L.wall);
+  const no=/^no-(.+)/.exec(what)?.[1];   // no-tb: тот же стол без книги — место под вещью, когда её взяли
+  if(what==='base'||what==='glass'||no){desk(L.wall);
     {const m=M(at(0,L.wall?119:0,0),P0(L,'clock',L.cs||1),rx(-17),sc(5.7));bx('clock',()=>clock(m,true));
       const f=M(m,at(0,10.4,0),rx(90));lathe([[7.1,3.2],[6.2,3.75,6],[3.6,4.15,6],[0,4.25]],f,C.paper,12,56);S.dial=[[-7.9,18.3],[7.9,18.3],[7.9,2.5],[-7.9,2.5]].map(([x,y])=>pt(m,[x,y,3.05]))}
     if(L.plate)S.plate=sfc(plate(P0(L,'plate',L.ps||1)),158,46);
@@ -100,7 +101,7 @@ function scene(v,what){const L=LAY[v],S={};G.reset();let bulb;const B=S.box={},b
     if(L.task){S.task=sfc(paper(P0(L,'task',L.ts),236,140,C.paper),236,140,1);S.bar=sfc(bar(P0(L,'bar',L.ts)),150,38,1)}
     if(L.jour){const jm=P0(L,'jour',L.js||1),j=journal(jm,L.jd);S.ja=j.a;S.jb=j.b;if(!L.task)S.go=sfc(tab(M(jm,at(58,0,0)),112,36,C.graph,13,L.jd/2),112,38,1)}
     if(L.tb)S.tbc=sfc(M(P0(L,'tb',L.tbs),at(-46,21.9,-56)),92,112,1);if(L.fold)S.plc=sfc(M(P0(L,'fold',L.fs),at(-59,8.2,-43)),118,88,1);   // крышки книги и папки целиком: по ним вещь раскрывается
-    if(L.tb)S.tb=sfc(bx('tb',()=>tbook(P0(L,'tb',L.tbs))),78,104,1);if(L.fold)S.plan=sfc(bx('plan',()=>folder(P0(L,'fold',L.fs))),98,58,1);if(L.tray)S.zad=sfc(bx('zad',()=>tray(P0(L,'tray',L.ts_))),104,80,1);
+    if(L.tb&&no!=='tb')S.tb=sfc(bx('tb',()=>tbook(P0(L,'tb',L.tbs))),78,104,1);if(L.fold&&no!=='plan')S.plan=sfc(bx('plan',()=>folder(P0(L,'fold',L.fs))),98,58,1);if(L.tray&&no!=='zad')S.zad=sfc(bx('zad',()=>tray(P0(L,'tray',L.ts_))),104,80,1);
     bulb=bx('lamp',()=>lamp(lm,LH,L.hl))}
   else{const q=[];bulb=pt(M(lm,at(...LH),rz(L.hl[0]),rx(L.hl[1])),[0,6,0])}
   const bk=(i,one)=>{const[x,z]=(one?L.book1:L.book)(i);return M(at(x,i>2?.01:0,z),ry([2,-1.5,1,-2.5,1.6,-1][i]),sc(L.bs))};
@@ -110,21 +111,22 @@ function scene(v,what){const L=LAY[v],S={};G.reset();let bulb;const B=S.box={},b
   m=/^tab(\d)(o?)/.exec(what);if(m){const jm=P0(L,'jour',L.js||1);hold(()=>journal(jm,L.jd));S.sf=sfc(tab(M(jm,at(-160+m[1]*72,0,0)),68,m[2]?30:33,m[2]?card:C.paper,0,L.jd/2),68,m[2]?32:35,1)}
   m=/^qt(\d)(o?)/.exec(what);if(m){const jm=P0(L,'jour',L.js||1);hold(()=>journal(jm,L.jd));S.sf=sfc(tab(M(jm,at(-162+m[1]*41,0,0)),38,m[2]?30:33,m[2]?card:C.paper,0,L.jd/2),38,m[2]?32:35,1)}
   return{S,bulb}}
+const NO=v=>[['tb','tb'],['plan','fold'],['zad','tray']].filter(x=>LAY[v][x[1]]).map(x=>x[0]);
 const SPR=v=>LAY[v].wall?[]:LAY[v].task?['stack','qt0','qt1','qt2','qt3','qt0o','qt1o','qt2o','qt3o','solo0','solo1']:['stack','slip','tab0','tab1','tab2','tab0o','tab1o','tab2o',...[0,1,2,3,4,5].map(i=>'book'+i),...[0,1,2].map(i=>'solo'+i)];
 // кадр куска: рамка по углам предмета с запасом на тень
-function frame(v,what){const L=LAY[v],c=cam(v);if(what==='base')return L.img;scene(v,what);const q=G.mesh().v;let a=[1e9,1e9],b=[-1e9,-1e9];for(let i=0;i<q.length;i+=13){if(what==='glass'&&q[i+9]!==12||q[i+9]===15)continue;const s=proj(c,[q[i],q[i+1],q[i+2]]);a=a.map((x,j)=>min(x,s[j]));b=b.map((x,j)=>max(x,s[j]))}
+function frame(v,what){const L=LAY[v],c=cam(v);if(what==='base')return L.img;{const n=/^no-(.+)/.exec(what);if(n){const[x,y,w,h]=scene(v,'base').S.box[n[1]],i=L.img,X=max(i[0],x-16),Y=max(i[1],y-16);return[X,Y,min(i[0]+i[2],x+w+44)-X,min(i[1]+i[3],y+h+30)-Y]}}scene(v,what);const q=G.mesh().v;let a=[1e9,1e9],b=[-1e9,-1e9];for(let i=0;i<q.length;i+=13){if(what==='glass'&&q[i+9]!==12||q[i+9]===15)continue;const s=proj(c,[q[i],q[i+1],q[i+2]]);a=a.map((x,j)=>min(x,s[j]));b=b.map((x,j)=>max(x,s[j]))}
   const g=what==='glass'?[2,2,2,2]:/tab|qt/.test(what)?[6,4,9,0]:[10,8,20,18];return[Math.floor(a[0]-g[0]),Math.floor(a[1]-g[1]),Math.ceil(b[0]-a[0]+g[0]+g[2]),Math.ceil(b[1]-a[1]+g[1]+g[3])]}
 // плоскость w×h → экран: матрица для CSS
 function homo(q,w,h){const[a,b,c,d]=q,dx1=b[0]-c[0],dy1=b[1]-c[1],dx2=d[0]-c[0],dy2=d[1]-c[1],sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],D=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/D,k=(dx1*sy-sx*dy1)/D;
   const A=b[0]-a[0]+g*b[0],B=d[0]-a[0]+k*d[0],E=b[1]-a[1]+g*b[1],F=d[1]-a[1]+k*d[1],r=x=>+x.toPrecision(7);return[A/w,E/w,0,g/w,B/h,F/h,0,k/h,0,0,1,0,a[0],a[1],0,1].map(r)}
-module.exports={LAY,SPR,frame};
+module.exports={NO,LAY,SPR,frame};
 if(require.main===module){const[,,v,what,K,out]=process.argv;
   if(v==='geo'){const o={};for(const l in LAY){const L=LAY[l],c=cam(l),jh=Math.round((L.jd-12)*.86),sz={form:L.board?[300,404]:[300,318],task:[236,120],bar:[150,33],dial:[150,150],plate:[158,46],cal:[98,98],topic:[184,80],note:[118,129],ja:[147,jh],jb:[147,jh],go:[112,33],tb:[78,88],tbc:[92,112],plc:[118,88],plan:[98,49],zad:[104,68]}   /* лежащие листы сжаты по высоте: в перспективе буквы выходят обычных пропорций */,S=scene(l,'base').S,r={w:L.w,h:L.h,...(L.vy&&!L.board&&{vy:L.vy}),img:L.img,s:{},q:{},box:S.box,keys:S.keys,z:{}};delete S.box;delete S.keys;
       for(const k in S){r.z[k]=sz[k];r.s[k]=homo(S[k].map(p=>proj(c,p)),...sz[k])}r.glass={f:frame(l,'glass')};
-      for(const k of SPR(l)){const s=scene(l,k).S.sf,z=/book|solo/.test(k)?[68,32]:k==='stack'?[78,57]:k==='slip'?[210,55]:[/^qt/.test(k)?38:68,/o$/.test(k)?28:30];r.q[k]={f:frame(l,k),z,m:homo(s.map(p=>proj(c,p)),...z)}}
+      r.no={};for(const k of NO(l))r.no[k]=frame(l,'no-'+k);for(const k of SPR(l)){const s=scene(l,k).S.sf,z=/book|solo/.test(k)?[68,32]:k==='stack'?[78,57]:k==='slip'?[210,55]:[/^qt/.test(k)?38:68,/o$/.test(k)?28:30];r.q[k]={f:frame(l,k),z,m:homo(s.map(p=>proj(c,p)),...z)}}
       // место куска на общем листе: столбиком, зазор 2 точки (как в stol.py)
       let y=0,ww=0;for(const q of[r.glass,...Object.values(r.q)]){q.y=+(y/L.k).toFixed(3);y+=Math.round(q.f[3]*L.k)+2;ww=max(ww,Math.round(q.f[2]*L.k))}r.a=[+(ww/L.k).toFixed(3),+(y/L.k).toFixed(3)];o[l]=r}
     fs.writeFileSync(path.join(__dirname,'../../kabinet/stol/geo.js'),'// делает tools/scene/stol.js: кадры картинок и матрицы поверхностей стола\nwindow.STOL='+JSON.stringify(o)+';\n');process.exit()}
   const L=LAY[v],c=cam(v),[x0,y0,w,h]=frame(v,what),{bulb}=scene(v,what),{v:vv,f}=G.mesh(),W=Math.round(w*K),H=Math.round(h*K);
-  const P=new Float32Array([...c.E,...c.x,...c.y,...c.f,h/2/c.F,1,-(x0+w/2-c.cx)/(h/2),-(c.cy-y0-h/2)/(h/2),w/h,...nz(L.wall?[-.8,1,.34]:[-.8,1,-.28]),...bulb,L.R||(L.w>1000?430:360),15,what==='glass'?2:what==='base'?1:.5,0]);
+  const P=new Float32Array([...c.E,...c.x,...c.y,...c.f,h/2/c.F,1,-(x0+w/2-c.cx)/(h/2),-(c.cy-y0-h/2)/(h/2),w/h,...nz(L.wall?[-.8,1,.34]:[-.8,1,-.28]),...bulb,L.R||(L.w>1000?430:360),15,what==='glass'?2:what==='base'||/^no-/.test(what)?1:.5,0]);
   fs.writeFileSync(out,Buffer.concat([new Uint32Array([vv.length/13,f.length/3,W,H]),P,vv,f].map(a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength))));console.log(JSON.stringify([x0,y0,w,h]))}

@@ -303,7 +303,7 @@ function qDates(g,qi){const[a,b]=quarters()[qi],end=b<TODAY?b:TODAY,r=new Set(Ob
 function qStat(g,sid,ds){const m=ds.map(d=>g.lessons[d]&&g.lessons[d].marks[sid]).filter(Number);const ab=ds.filter(d=>g.lessons[d]&&g.lessons[d].absent.includes(sid)).length;
   return {m,avg:m.length?m.reduce((x,y)=>x+y,0)/m.length:0,ab}}
 // ───────── раскрытые предметы: вещь со стола во весь экран, работа идёт прямо на ней (движение — ../stol.js, вид — ../stol.css и uchitel.css) ─────────
-const OBJ={journal:{k:'jou',view:vJournal,name:'Журнал'},book:{k:'tb',view:vBook,name:'Учебник',keep:1},prog:{k:'plan',view:()=>leaf('fo',vProg()),name:'План'},hw:{k:'stack',view:vHw,name:'Домашнее'},zad:{k:'zad',view:()=>leaf('ty',vZad()),name:'Задания'},lesson:{k:'dial',view:()=>leaf('bo',vLesson()),name:'Урок'}};
+const OBJ={journal:{k:'jou',view:vJournal,name:'Журнал'},book:{k:'tb',view:vBook,name:'Учебник',keep:1},prog:{k:'plan',view:()=>leaf('fo',vProg()),name:'План'},hw:{k:'stack',view:vHw,name:'Домашнее'},zad:{k:'zad',view:()=>leaf('ty',vZad()),name:'Задания'},lesson:{k:'les',view:()=>leaf('bo',vLesson()),name:'Урок'}};
 // верх раскрытой вещи: назад к столу и закладки групп
 const oTop=mid=>`<div class="otop"><button class="obx" data-oback>‹ ${ui.from&&OBJ[ui.from]?OBJ[ui.from].name:'Стол'}</button>${mid||`<div class="otabs" role="group" aria-label="Группа">${ORDER.map(k=>`<button data-g="${k}" aria-pressed="${ui.gid===k}" aria-label="${esc(S.groups[k].name)}, урок в ${hm(S.groups[k].time)}"><b>${grpShort(k)}</b> ${hm(S.groups[k].time)}</button>`).join('')}</div>`}</div>`;
 // лист в папке, в лотке, на планшете

@@ -28,6 +28,12 @@ for v in a.v.split(','):
         for t,q in TH.items():
             im=calm(calm(srgb(np.clip(tone(mixl(ob,q)),0,1))))*255+dith(ob.shape[:2])*.9
             Image.fromarray((im.clip(0,255)+.5).clip(0,255).astype('u1')).save(f'{a.out}/{v}-{t}.webp',quality=82,method=6)
+    if a.only in('','no'):   # столешница на месте взятой вещи: края сходят на нет
+        for w in json.loads(subprocess.check_output(['node','-e',"const S=require('"+J+"');console.log(JSON.stringify(S.NO?S.NO('"+v+"'):[]))"])):
+            ob,gd,cv,ky=go(v,'no-'+w,k);hw=ob.shape[:2];yy,xx=np.mgrid[0:hw[0],0:hw[1]];ed=np.minimum.reduce([xx,hw[1]-1-xx,yy,hw[0]-1-yy])/(9*k)
+            for t,q in TH.items():
+                im=np.concatenate([calm(calm(srgb(np.clip(tone(mixl(ob,q)),0,1))))*255+dith(hw)*.9,(np.clip(ed,0,1)*255)[...,None]],-1)
+                Image.fromarray((im.clip(0,255)+.5).clip(0,255).astype('u1'),'RGBA').save(f'{a.out}/{v}-no-{w}-{t}.webp',quality=82,method=6,alpha_quality=80)
     if a.only in('','spr'):
         EA=len(M_[v])>2 and M_[v][2];W_=[w for w in M_[v][1] if not a.it or w in a.it.split(',')];fr=([] if EA else [go(v,'glass',k)])+[go(v,w,k) for w in W_]
         for t,q in TH.items():

@@ -184,3 +184,4 @@
 .kpd p .knm{margin:-8px 0;padding:10px 0;font-size:17px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .dsb{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(30 18 9/.66),rgb(30 18 9/.5) 108px,rgb(30 18 9/.1) 190px,rgb(30 18 9/.16)),url(stol/r-ds-l.webp) 50% 0/cover}:root[data-theme=dark] .dsb{background-image:radial-gradient(circle at 28% 20%,transparent,rgb(10 5 1/.55) 95%),url(stol/r-ds-d.webp)}@media(prefers-color-scheme:dark){:root:not([data-theme]) .dsb{background-image:radial-gradient(circle at 28% 20%,transparent,rgb(10 5 1/.55) 95%),url(stol/r-ds-d.webp)}}
 .obj[data-k=hw]{isolation:isolate}
+.gap{position:absolute;background-size:100% 100%;pointer-events:none}

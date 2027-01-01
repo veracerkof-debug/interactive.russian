@@ -1,30 +1,30 @@
-// Графика данных кабинета говорит знаками школьного журнала, поэтому ей не нужна легенда:
-//   5 4 3 2 — отметки, н — пропуск, ✓ — сдано, ✗ — не сдано. Знаки ✓, ✗ и кружок нарисованы «от руки», как пометка учителя.
-//   Бронза значит одно: «нужно внимание» (двойка, не сдано, средний ниже 3). Больше нигде в кабинете её нет.
+// Графика данных кабинета: одна семья знаков. Знаки школьного журнала (5 4 3 2, н, ✓, ✗) одной толщины и высоты, как цифры шрифта,
+// и стоят на одинаковых плашках по общей сетке в 12 колонок. Поэтому легенда не нужна:
+//   плашка есть — что-то есть: отметка, сданная работа, человек, тема. Плашки нет — в ряду дыра: н (не был), ✗ (не сдано).
+//   выше плашка — лучше отметка или больше число. Тёмная плашка — «сейчас» или выбрано. Бронза — только «нужно внимание».
 // Подробность по нажатию — data-tip: нажатие, наведение или фокус пишет её в строку [data-tipout] ближайшего [data-graf].
 (function(){
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>v.toFixed(1).replace('.',',');
 const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<11||n%100>14)?b:c;
-const pen=k=>`<svg class="pm ${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${k==='y'?'M3.5 13.4c2.3 1.4 4 3.4 5.2 6.1C11 13.2 15.2 7.6 21 3.8':'M5 5.2c4.7 3.9 9.3 8.4 14 13.8M18.6 4.6C13.8 9 9.3 14 5.6 19.4'}"/></svg>`;
-// обводка пером: число или имя, на которое стоит посмотреть
-const ringed=h=>`<span class="rgd">${h}<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M64 4C30-1 4 11 4 31c0 17 21 26 48 25 28-1 45-12 44-29C95 11 72 3 42 8"/></svg></span>`;
-const avg=v=>v?(v<3?ringed(num(v)):num(v)):'–';
-// отметки волной: каждая цифра стоит на высоте своего значения; под ней вид работы, если это не обычный урок
+const pen=k=>`<svg class="pm ${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${k==='y'?'M2.4 12.4l6.9 6.9L21.6 5':'M4.6 4.6l14.8 14.8M19.4 4.6L4.6 19.4'}"/></svg>`;
+// средний ниже 3: то же число на бронзовой плашке
+const avg=v=>v?(v<3?`<span class="att">${num(v)}</span>`:num(v)):'–';
+// отметки плашками: высота — сама отметка, под плашкой вид работы, если это не обычный урок
 function wave(c,o){o=o||{};const a=c.filter(x=>x.m||x.ab);let mon='';if(!a.length)return '';
   return `<div class="wv${o.big?' big':''}"${o.big?` role="group" aria-label="${esc(o.label||'')}"`:' aria-hidden="true"'}>${a.map((x,i)=>{const nm=o.big&&x.mon&&x.mon!==mon?(mon=x.mon):'',
-    d=`<b class="${x.ab?'ab':x.m<=2?'lo':''}" style="--v:${x.ab?1:x.m-2};--i:${i}">${x.ab?'н':x.m}</b><small>${esc(x.w||'')}</small>${o.big?`<small class="mo">${nm}</small>`:''}`;
+    d=`<b class="${x.ab?'ab':x.m<=2?'lo':''}" style="--v:${x.ab?0:x.m-2};--i:${i%12}">${x.ab?'н':x.m}</b><small>${esc(x.w||'')}</small>${o.big?`<small class="mo">${nm}</small>`:''}`;
     return o.big?`<button type="button" data-tip="${esc(x.tip)}" aria-label="${esc(x.tip)}">${d}</button>`:`<span>${d}</span>`}).join('')}</div>`}
 // прошлые отметки строкой у имени
 const line=(a,cap)=>a.length?`<span class="ln">${cap?esc(cap)+' ':''}${a.map(m=>`<b class="${m<=2?'lo':''}">${m}</b>`).join(' ')}</span>`:'';
-// счёт: по знаку на человека или на работу; '' — ещё не проверено
-const tally=(a,label)=>`<div class="tl" role="img" aria-label="${esc(label||'')}">${a.map(v=>v==='y'||v==='n'?pen(v):'<i></i>').join('')}</div>`;
-// каких отметок больше: размер цифры растёт с их числом, число подписано
+// счёт: по плашке на человека или на работу; не сдано — дыра с крестиком, '' — ещё не проверено, плашка пустая
+const tally=(a,label)=>`<div class="tl" style="--n:${a.length>12&&a.length<16?a.length:12}" role="img" aria-label="${esc(label||'')}">${a.map(v=>`<i class="${v||'u'}">${v?pen(v):''}</i>`).join('')}</div>`;
+// каких отметок больше: высота плашки растёт с их числом, число подписано
 function sizes(c,label){const mx=Math.max(1,...c.map(x=>x.n));
-  return `<div class="sz" role="img" aria-label="${esc(label)}">${c.map(x=>`<div><b class="${x.n?(x.k===2?'lo':''):'no'}" style="--z:${(.3+.7*Math.sqrt(x.n/mx)).toFixed(3)}">${x.k}</b><small>${x.n} ${pl(x.n,'раз','раза','раз')}</small></div>`).join('')}</div>`}
-// кто на какой оценке: фамилии стоят над цифрой
+  return `<div class="sz" role="img" aria-label="${esc(label)}">${c.map(x=>`<div><b class="${x.n?(x.k===2?'lo':''):'no'}" style="--z:${(x.n/mx).toFixed(3)}">${x.k}</b><small>${x.n} ${pl(x.n,'раз','раза','раз')}</small></div>`).join('')}</div>`}
+// кто на какой оценке: плашки с фамилиями стоят стопкой над цифрой
 const stand=(c,label)=>`<div class="sd4" role="group" aria-label="${esc(label||'')}">${c.map(x=>`<div><ul>${x.a.map(p=>`<li><button type="button" data-tip="${esc(p.tip)}" aria-label="${esc(p.tip)}">${esc(p.n)}</button></li>`).join('')}</ul><b class="${x.a.length?(x.k===2?'lo':''):'no'}">${x.k}</b></div>`).join('')}</div>`;
-// путь по плану: номера тем подряд, нынешняя крупно
+// путь по плану: пройденные темы на плашках, нынешняя на высокой тёмной, впереди — одни номера
 const path=(a,label)=>`<div class="ph" role="img" aria-label="${esc(label)}">${a.map((s,i)=>`<b class="${s}">${i+1}</b>`).join(' ')}</div>`;
 // фамилии; у однофамильцев добавлена буква имени, у полных тёзок по букве — имя целиком
 function short(names){const p=names.map(n=>String(n).trim().split(/\s+/)),c=(f,t)=>p.filter(x=>f(x)===t).length,f0=x=>x[0],f1=x=>x[0]+' '+(x[1]||'')[0];
@@ -42,5 +42,5 @@ function tip(e){const b=e.target.closest&&e.target.closest('[data-tip]');if(!b)r
   if(e.type==='pointerover'&&e.pointerType!=='mouse')return;
   g.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'));b.classList.add('cur');o.textContent=b.dataset.tip;o.classList.add('on')}
 ['click','focusin','pointerover'].forEach(t=>document.addEventListener(t,tip));
-window.KabGraf={num,pl,pen,ringed,avg,wave,line,tally,sizes,stand,path,short,quarter,up};
+window.KabGraf={num,pl,pen,avg,wave,line,tally,sizes,stand,path,short,quarter,up};
 })();

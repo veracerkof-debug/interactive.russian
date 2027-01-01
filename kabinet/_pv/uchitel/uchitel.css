@@ -92,7 +92,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .jr small{display:block;margin-top:2px;font-weight:500;color:var(--ink)}.jr>b{font-size:var(--t4);line-height:1;letter-spacing:-.03em}.jr .wv{grid-column:1/-1}
 @media(min-width:960px){.jr{grid-template-columns:220px minmax(0,1fr) auto;align-items:center}.jr>b{order:3}.jr .wv{grid-column:2}.jg .c7>h3:first-child{margin-top:0}}
 /* Ученик */
-.clh{margin-bottom:12px}.qt h3{margin-top:28px}@media(min-width:960px){.qt section:first-child h3{margin-top:0}}
+.clh{margin-bottom:12px}.qt h3{margin-top:28px}
 .dotrow{display:inline-flex;gap:5px;flex-wrap:wrap;vertical-align:middle}.d{width:12px;height:12px;border-radius:50%;display:block;background:var(--soft2)}.d.y{background:var(--ink)}
 /* Задания */
 .ztop{display:flex;justify-content:space-between;gap:8px;margin-bottom:16px}
@@ -146,5 +146,6 @@ body[data-obj] nav,body[data-obj] header{visibility:hidden}body[data-obj]{overfl
 .obj .jgrid thead{position:sticky;top:0;z-index:3}.obj .jgrid tbody tr:last-child>*{border-bottom:1px solid var(--jl)}.obj .jgrid tr>:last-child{border-right:1px solid var(--jl)}
 .obj .jgrid .jc span{font-size:19px}.obj .jgrid .cur>.jn button{font-weight:800}.obj .jc.cur{box-shadow:inset 0 0 0 3px var(--ink);background:#fff8}
 .obj .grid{display:block}.obj .jr{grid-template-columns:minmax(0,1fr) auto}.obj .jr>b{order:0}.obj .jr .wv{grid-column:1/-1}.jbk_ button{margin-left:-4px}.obj .c7>h3:first-child{margin-top:28px}
+.obj .jgrid .jn{width:var(--jn,132px);min-width:var(--jn,132px);max-width:var(--jn,132px)}
 @media(max-width:480px){.obj .jgrid .jn{width:var(--jn,112px);min-width:var(--jn,112px);max-width:var(--jn,112px)}}
 @media(min-width:960px){.obj{left:176px}body[data-obj] nav{visibility:visible}.obj .jgrid .jn{width:var(--jn,200px);min-width:var(--jn,200px);max-width:var(--jn,200px)}.obj .jgrid{scroll-padding-left:202px}.obj .pg.sc{padding-right:12px}}

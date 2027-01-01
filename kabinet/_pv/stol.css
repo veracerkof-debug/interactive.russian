@@ -60,8 +60,8 @@
 /* учебник, папка плана, лоток с заданиями */
 .tbk,.pln,.zdn{pointer-events:none;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
 .tbk{color:#E9DFC6;text-align:center;align-items:center;font-family:"Old Standard TT",Georgia,serif;padding-top:13px;box-shadow:inset 0 0 0 1px rgb(233 223 198/.5)}.tbk b{font-size:19px;line-height:1.02;font-weight:700}.tbk span{font-size:13.5px;margin-top:3px}.tbk small{margin-top:auto;padding-bottom:6px;font:500 11.5px/1.1 inherit;font-family:inherit}
-.pln,.zdn{padding:6px 8px}.pln b,.zdn b{font-size:17px;line-height:1.05;font-weight:800;letter-spacing:-.02em}.pln span,.zdn span{font-size:12.5px;line-height:1.15;margin-top:2px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pln i{height:5px;margin-top:5px;background:linear-gradient(90deg,var(--ink) calc(var(--d)*100%),rgb(40 40 44/.2) 0)}.zdn em{font-style:normal;font-weight:700;font-size:13px;line-height:1.1;margin-top:auto}
+.pln,.zdn{padding:4px 8px}.pln b,.zdn b{font-size:17px;line-height:1.05;font-weight:800;letter-spacing:-.02em}.pln span,.zdn span{font-size:12.5px;line-height:1.15;margin-top:2px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pln i{flex:none;height:5px;margin-top:4px;background:linear-gradient(90deg,var(--ink) calc(var(--d)*100%),rgb(40 40 44/.2) 0)}.zdn em{font-style:normal;font-weight:700;font-size:13px;line-height:1.1;margin-top:auto}
 .dsk .big{z-index:2;border-radius:8px}
 /* домашнее: стопка сданных, отдельно тетради тех, кто не сдал */
 .stk .on,.bok .on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
@@ -127,7 +127,8 @@
 .kpd button:focus-visible{outline:2px solid #F4F3F0;outline-offset:-1px;border-radius:12px}
 .kpd{bottom:calc(34px + env(safe-area-inset-bottom))}.kp .jgrid{margin-bottom:98px}
 /* страница книги: у корешка тень, на сгибе свет, к краю темнее */
-.bk.l,.bk.r{position:relative}.bk.r::after,.bk.l::after{content:"";position:absolute;inset:-7px -14px -10px -14px;pointer-events:none;z-index:2;background:linear-gradient(90deg,rgb(40 26 8/.34),rgb(40 26 8/.13) 9px,rgb(40 26 8/.05) 22px,rgb(255 255 255/.28) 40px,transparent 74px calc(100% - 46px),rgb(40 26 8/.06))}.bk.l::after{transform:scaleX(-1)}
+.obj{--sh:linear-gradient(90deg,rgb(40 26 8/.34),rgb(40 26 8/.13) 9px,rgb(40 26 8/.045) 24px,rgb(255 255 255/.3) 44px,transparent 84px)}
+.bk.l,.bk.r{position:relative;isolation:isolate}.bk.r::after,.bk.l::after{content:"";position:absolute;inset:-7px -14px -10px -14px;pointer-events:none;z-index:-1;background:var(--sh)}.bk.l::after{transform:scaleX(-1)}
 @media(prefers-reduced-motion:no-preference){.kpd div button:active>*{translate:0 2px;opacity:.8}.kpd div button:active::before{translate:0 2px}.dsk::after{transition:opacity .3s}}
 :root[data-theme=dark] .obj{--bg:#CDB9A0;--soft:#BFA98D;--soft2:#B9A386;--mut:#41372A;--jl:rgb(50 36 20/.4);--pri-text:#5B3A0E;--alarm:#6F4A1E;--R:url(stol/r-jr-d.webp);--L:url(stol/r-jl-d.webp);--P:url(stol/r-pan-d.webp);--Y:url(stol/r-key-d.webp);--off:#9C8A73}
 @media(prefers-color-scheme:dark){:root:not([data-theme]) .obj{--bg:#CDB9A0;--soft:#BFA98D;--soft2:#B9A386;--mut:#41372A;--jl:rgb(50 36 20/.4);--pri-text:#5B3A0E;--alarm:#6F4A1E;--R:url(stol/r-jr-d.webp);--L:url(stol/r-jl-d.webp);--P:url(stol/r-pan-d.webp);--Y:url(stol/r-key-d.webp);--off:#9C8A73}}

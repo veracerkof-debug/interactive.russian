@@ -32,7 +32,7 @@ global.fetch=async(url,o)=>{const b=JSON.parse(o.body||'{}');calls.push(url.spli
 global.setInterval=()=>0;let asked=0;global.KabAgree={VER:'v1-test',need:()=>true,ask:async k=>{asked++;return 'v1-test'},docs:'../dokumenty/'};global.addEventListener=()=>{};
 (0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/graf.js'),'utf8'));
 (0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/stol/geo.js'),'utf8'));
-(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/stol.js'),'utf8'));
+for(const f of ['stol.js','list.js','kniga.js'])(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/'+f),'utf8'));
 try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
 (async()=>{
   await new Promise(r=>setTimeout(r,50));
@@ -50,8 +50,8 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   check(JSON.parse(store.kab_v1).groups.B.students[0].name==='Серверный Ученик'&&!calls.includes('kab_save_group'),'при запуске берётся версия из базы');
   check(store.kab_dirty==='[]','несохранённых правок нет');
   const T=global.__T;T.ui.tab='zad';T.ui.gid='B';T.render();await new Promise(r=>setTimeout(r,30));T.render();
-  const h=els.app.innerHTML;check(h.includes('Звуки и буквы')&&h.includes('сдали 1 из 8'),'вкладка «Задания»: задание и счёт сдавших');
-  T.ui.zopen='ABCD234';T.render();check(els.app.innerHTML.includes('нет в группе')&&els.app.innerHTML.includes('нарушений: 2'),'результаты: чужое имя и нарушения видны');
+  const h=els.obj.innerHTML;check(h.includes('Звуки и буквы')&&h.includes('сдали 1 из 8'),'вкладка «Задания»: задание и счёт сдавших');
+  T.ui.zopen='ABCD234';T.render();check(els.obj.innerHTML.includes('нет в группе')&&els.obj.innerHTML.includes('нарушений: 2'),'результаты: чужое имя и нарушения видны');
   T.zJourSheet('ABCD234');document.getElementById('zjd').value='2026-12-18';calls.length=0;els.zjgo.onclick();
   const sid=T.S.groups.B.students[1].id;check(T.S.groups.B.lessons['2026-12-18'].marks[sid]===5&&T.S.groups.B.lessons['2026-12-18'].wt==='t','оценка из теста поставлена в журнал, вид работы «Тест»');
   await new Promise(r=>setTimeout(r,900));check(calls.includes('kab_save_group'),'и ушла в базу');
@@ -62,7 +62,7 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   await T.consSheet();check(els.sin.innerHTML.includes('1/8')&&els.sin.innerHTML.includes('старая версия')&&els.sin.innerHTML.includes('ещё нет'),'согласия: счёт и состояние по ученикам');
   check(asked===1&&server.agreed==='v1-test','учитель видит окно согласия один раз, согласие записано в базу');
   global.navigator.clipboard={writeText:async t=>{server.copied=t}};
-  for(const tab of ['today','lesson','book','prog','journal','zad']){T.ui.tab=tab;let ok=true;try{T.render()}catch(e){ok=false;console.log(e.stack)}check(ok&&(tab==='journal'?els.obj:els.app).innerHTML.length>50,'вкладка '+tab+' рисуется');}
+  for(const tab of ['today','lesson','book','prog','journal','zad']){T.ui.tab=tab;let ok=true;try{T.render()}catch(e){ok=false;console.log(e.stack)}check(ok&&(tab==='today'?els.app:els.obj).innerHTML.length>50,'вкладка '+tab+' рисуется');}
   T.ui.tab='today';T.render();check(!/Задать|band|tiles3/.test(els.app.innerHTML),'на «Сегодня» только главное');
   // стол: тема прошлых уроков не переписывается, открытое окно держит группу
   {const g=T.S.groups.B,gid=T.ui.gid;T.ui.dk='B';T.ui.dkA=T.desk().ak;T.render();const k=T.ui.gid,G=T.S.groups[k],d=T.ui.date,L=T.lesson(G,d,true),t0=G.topics.find(x=>x.id===L.topicId),past=Object.keys(G.lessons).filter(x=>x<d).pop();

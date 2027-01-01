@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="../graf.css">
 <link rel="stylesheet" href="../stol.css">
 <link rel="stylesheet" href="uchitel.css">
-<link rel="stylesheet" href="uchebnik.css">
+<link rel="stylesheet" href="../kniga/site.css">
+<link rel="stylesheet" href="../kniga.css">
 </head>
 <body>
 <header><div class="row"><h1 id="htitle">Кабинет учителя</h1><small id="hsub"></small><span id="sync" role="status">загружаю…</span><div class="hrt"><div id="hgrp"></div><button class="hbtn more" id="morebtn" aria-haspopup="dialog" aria-label="Ещё: тема, вход, ученики, согласия">⋯</button><button hidden id="vwbtn">Тема</button><button id="aibtn" hidden>Помощник</button></div></div></header>
 <main id="app" class="grid"><p>Загружаю кабинет…</p></main>
 <div id="obj" class="obj" hidden></div>
-<nav id="nav" aria-label="Разделы"></nav>
 <div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tundo">Отменить</button></div>
 <div id="ai" role="dialog" aria-modal="true" aria-label="Помощник по журналу">
 <div class="top"><b>Помощник</b><button class="ghost" data-aiclose aria-label="Закрыть помощника">Закрыть</button></div>
@@ -32,6 +32,8 @@
 <script src="../graf.js"></script>
 <script src="../stol/geo.js"></script>
 <script src="../stol.js"></script>
+<script src="../list.js"></script>
+<script src="../kniga.js"></script>
 <script>
 {
 const DAYS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
@@ -109,9 +111,6 @@ function stats(g){const done=g.topics.filter(t=>t.status==='done').length;const 
 
 const ICONS={zad:'<path d="M9 4h6v3H9z M7 5H5v15h14V5h-2 M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',book:'<path d="M4 5c3-1 6-1 8 1v14c-2-2-5-2-8-1z M20 5c-3-1-6-1-8 1v14c2-2 5-2 8-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',today:'<path d="M4 6h16v14H4z M4 10h16 M9 3v5 M15 3v5" fill="none" stroke="currentColor" stroke-width="2"/>',lesson:'<path d="M5 4h11l3 3v13H5z M9 10h7 M9 14h7 M9 18h4" fill="none" stroke="currentColor" stroke-width="2"/>',prog:'<path d="M5 6h3 M11 6h8 M5 12h3 M11 12h8 M5 18h3 M11 18h8" fill="none" stroke="currentColor" stroke-width="2"/>',journal:'<path d="M4 4h16v16H4z M4 10h16 M4 15h16 M10 4v16 M15 4v16" fill="none" stroke="currentColor" stroke-width="2"/>',people:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6 M16 5a3 3 0 010 6 M17 14c2.5.5 4 2.5 4 6" fill="none" stroke="currentColor" stroke-width="2"/>'};
 const TABS=[['today','Сегодня'],['lesson','Урок'],['book','Учебник'],['prog','План'],['journal','Журнал'],['zad','Задания']];
-function renderNav(){const n=$('nav');n.dataset.n=TABS.findIndex(t=>t[0]===ui.tab);
-  if(!renderNav.ok){renderNav.ok=true;n.innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||''}</svg><span>${l}</span></button>`).join('')}
-  n.querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===ui.tab;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})}
 function groupChips(){return `<div class="chips gch" role="group" aria-label="Группа">${ORDER.map(k=>`<button data-g="${k}" class="${ui.gid===k?'on':''}" aria-pressed="${ui.gid===k}" aria-label="${esc(S.groups[k].name)}">${esc(S.groups[k].name.replace(/^группа\s+/i,''))}</button>`).join('')}</div>`}
 function head(t,grp){$('htitle').textContent=t;$('hgrp').innerHTML=grp?groupChips():''}
 function sampleLine(){return ORDER.some(k=>S.groups[k].sample)?`<p class="mut note">Ученики и отметки пока для примера, заменить их можно в «Журнале» → «Ученики и расписание».</p>`:''}
@@ -163,7 +162,7 @@ function vToday(){
   const fl=vToday.d&&vToday.d!==d,back=ui.dday&&d!==K.auto;vToday.d=d;
   let ks=K.ks.length?K.ks:[k];const many=ks.length>3;if(many){const i=ks.indexOf(k);ks=[k,ks[(i+1)%ks.length],ks[(i+2)%ks.length]]}   // на столе три закладки, дальше — по кругу
   let h=`${KD.lamp(T)}${KD.clock(T,dialAt(g,d))}
-  <button class="clk" data-sched aria-label="Часы. ${esc(wt)}. Открыть расписание" style="${KD.hit(T.box.clock)}"></button>
+  <button class="clk" data-open="${k}|${d}" aria-label="Часы. ${esc(wt)}. Открыть урок" style="${KD.hit(T.box.clock)}"></button>
   <p ${sf('plate','plt')} id="dwhen" data-cd="${k}|${d}">${plateHTML(g,d)}</p>
   <div ${sf('cal','cal'+(back?' bk':''))} role="group" aria-label="Календарь: ${esc(nice(d))}"><div class="cpg${fl?' fl':''}"><span>${DAYF[D.getDay()]}</span><b>${D.getDate()}</b><span>${MON[D.getMonth()]}</span></div>
   <button class="pv" data-dday="${K.prev||''}" aria-label="Предыдущий урок"${K.prev?'':' disabled'}></button><button class="nx" data-dday="${K.next||''}" aria-label="Следующий урок"${K.next?'':' disabled'}></button>${back?`<button class="bck" data-dday="0">${K.auto===TODAY?'сегодня':'ближайший'}</button>`:''}</div>
@@ -173,6 +172,12 @@ function vToday(){
   <div ${sf('note','pap nte')}><label for="lnote">заметка</label><textarea id="lnote" placeholder="Пиши прямо здесь, видно только тебе">${esc(L.note)}</textarea></div>
   <div class="jou" role="group" aria-label="Журнал, ${esc(g.name)}">${ks.map((x,i)=>{const on=x===k,m=many&&i===2;return thing('tab'+i+(on?'':'o'),'tab'+(on?' on':''),`data-dk="${x}" aria-pressed="${on}" aria-label="${m?'Следующая группа: ':''}${esc(S.groups[x].name)}, урок в ${hm(S.groups[x].time)}"`,m?'ещё':`<b>${esc(S.groups[x].name.replace(/^группа\s+/i,''))}</b>&nbsp;${hm(S.groups[x].time)}`)}).join('')}<button ${sf('go','go')} data-open="${k}|${d}">${d===TODAY&&!L.fin?'Начать урок':'Открыть урок'}</button>
   ${st.length?`<div ${sf('ja','jp')}><div style="--n:${rows}">${shown.slice(0,rows).map(row).join('')}</div></div><div ${sf('jb','jp')}><div style="--n:${rows}">${shown.slice(rows).map((x,i)=>row(x,i+rows)).join('')}</div></div>`:`<div ${sf('ja','jp')}><button class="non" data-sched>Учеников пока нет. Добавить список</button></div>`}</div>`;
+  const pn=g.topics.filter(x=>x.status==='done').length,pa=g.topics.length,Z=(ui.zad||{})[k],zl=Z&&Z.list&&Z.list[0],zr=zl?zRows(g,zl).filter(x=>x.s):[],zd=zr.filter(x=>x.t&&x.t.status==='done').length,pg=topicPage&&topicPage[0]===tl?topicPage[1]:'';
+  setTimeout(()=>{if(auth&&teacher&&!(ui.zad||{})[k])zLoad(k)},0);if(KB&&(!topicPage||topicPage[0]!==tl))KB.ready().then(()=>{const o=topicLes(),n=o&&KB.page(o);topicPage=[tl,n||''];const e=document.querySelector('.tbk small');if(e&&n)e.textContent='тема на с. '+n}).catch(()=>{});
+  const big=(tab,box,a)=>`<button class="big" data-tab="${tab}" style="${KD.hit(T.box[box])}" aria-label="${a}"></button>`;
+  h+=big('book','tb','Учебник русского языка. Открыть')+`<div ${sf('tb','tbk')} aria-hidden="true"><b>Русский язык</b><span>учебник</span><small>${pg?'тема на с. '+pg:''}</small></div>`
+   +big('prog','plan','План: пройдено '+pn+' из '+pa+'. Открыть')+`<div ${sf('plan','pln')} aria-hidden="true"><b>План</b><span>пройдено ${pn} из ${pa}</span><i style="--d:${pa?pn/pa:0}"></i></div>`
+   +big('zad','zad','Задания. '+(zl?zl.title+': сдали '+zd+' из '+zr.length+'. ':'')+'Открыть')+`<div ${sf('zad','zdn')} aria-hidden="true"><b>Задания</b><span>${zl?esc(zl.title):'по ссылке, с проверкой'}</span>${zl?`<em>сдали ${zd} из ${zr.length}</em>`:''}</div>`;
   const bn=i=>v==='p'&&!two?'solo'+i:'book'+i,slip=(at,a,b)=>thing('slip','slp',at,`<small>${a}</small><span>${b}</span>`);
   if(hv.length){const ck=yes+no.length;h+=thing('stack','stk',`data-lift="h" aria-label="Домашнее: ${ck?'сдано '+yes+' из '+hv.length+(un?', не проверено '+un:''):'не проверено'}. Открыть список"`,`<span>домашнее</span><b>${ck?yes:hv.length}</b><span>${ck?'сдали из '+hv.length:'проверить'}</span>`);
     h+=bk.map((x,i)=>thing(bn(i),'bok',`${two?'data-lift="h"':`data-hwy="${x.id}"`} aria-label="${esc(x.n)}: домашнее не сдано. ${two?'Открыть список':'Отметить, что сдано'}"`,`${esc(x.n)}<small>не сдано</small>`,`--fz:${fz(x.n,64,13.5)}px`)).join('')+(no.length>6?thing(bn(5),'bok','data-lift="h"','ещё '+(no.length-5)):'');
@@ -183,7 +188,7 @@ function vToday(){
 const theDesk=()=>document.querySelector?document.querySelector('#app .dsk'):null;
 // тема всегда помещается на лист: крупно, если коротка
 function fitTopic(){const e=$('dtopic');if(!e||!e.scrollHeight)return;for(let z=21;z>=11;z-=1){e.style.setProperty('--fz',z+'px');if(e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1)break}}
-addEventListener('resize',()=>{if(OBJ[ui.tab]){const o=$('obj'),e=theDesk();if(!e)return;if((e.dataset.v==='w')!==KD.wide()){o.dataset.k='';o.hidden=true;render()}KD.fit(theDesk());KD.dive(theDesk(),o,OBJ[ui.tab].k,false,true);return}if(ui.tab!=='today')return;const e=theDesk();if(e&&!KD.near.el&&(e.dataset.v==='w')!==KD.wide())render();else KD.fit(e)});   // поворот экрана: предметы раскладываются заново
+addEventListener('resize',()=>{if(OBJ[ui.tab]){const o=$('obj'),e=theDesk();if(!e)return;if((e.dataset.v==='w')!==KD.wide()){o.dataset.k='';o.hidden=true;render()}KD.fit(theDesk());KD.dive(theDesk(),o,OBJ[ui.tab].k,false,true);if(ui.tab==='book')KB.resize();return}if(ui.tab!=='today')return;const e=theDesk();if(e&&!KD.near.el&&(e.dataset.v==='w')!==KD.wide())render();else KD.fit(e)});   // поворот экрана: предметы раскладываются заново
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTopic);
 function deskTick(){const e=$('dwhen'),busy=$('sheet').style.display==='flex'||document.activeElement&&/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName);
   if(!busy&&ymd(new Date())!==TODAY){location.reload();return}   // настал новый день: TODAY считается при загрузке
@@ -220,7 +225,7 @@ function vLesson(){
   head('Урок',true);
   const pv=prevLessonDate(g,d),P=pv?g.lessons[pv]:null;
   let h=`<div class="grid les"><div class="c5 ca"><div class="ldate"><button data-dshift="-1" aria-label="Предыдущий урок">‹</button><label class="dt">${DAYF[pd(d).getDay()][0].toUpperCase()+DAYF[pd(d).getDay()].slice(1)}, ${pd(d).getDate()} ${MON[pd(d).getMonth()]}<input type="date" id="ldate" value="${d}" aria-label="День урока" onclick="try{this.showPicker()}catch(e){}"></label><button data-dshift="1" aria-label="Следующий урок">›</button></div>`;
-  h+=`<div><h2>${esc(t?t.title:'Тема не выбрана')}</h2>${t&&t.book?`<p style="margin-top:8px"><a class="lnk" href="${urlTheory(t.book.ch,t.book.lid)}" target="_blank" rel="noopener">Открыть тему в учебнике</a></p>`:''}<details class="more"><summary>Сменить тему</summary><select id="ltopic" aria-label="Тема урока">${g.topics.map(x=>`<option value="${x.id}" ${x.id===L.topicId?'selected':''}>${esc(x.title)}</option>`).join('')}</select></details></div>`;
+  h+=`<div><h2>${esc(t?t.title:'Тема не выбрана')}</h2>${t&&t.book?`<p style="margin-top:8px"><button class="ghost lnk" data-bgo="${t.book.lid}">Открыть тему в учебнике</button></p>`:''}<details class="more"><summary>Сменить тему</summary><select id="ltopic" aria-label="Тема урока">${g.topics.map(x=>`<option value="${x.id}" ${x.id===L.topicId?'selected':''}>${esc(x.title)}</option>`).join('')}</select></details></div>`;
   const sd=L.steps.filter(x=>x.done).length;
   h+=`<details class="more"${ui.stepEd?' open':''} data-keep="stepEd"><summary>План урока: ${sd} из ${L.steps.length}</summary><div class="card">${L.steps.map((s,i)=>`<div class="step ${s.done?'done':''}"><label><input type="checkbox" data-step="${i}" ${s.done?'checked':''}><span>${esc(s.t)}</span></label><button class="ghost del" data-delstep="${i}" aria-label="Удалить шаг">✕</button></div>`).join('')}</div>
   <div class="row2"><input id="newstep" placeholder="Новый шаг" aria-label="Новый шаг"><button data-addstep>Добавить</button></div></details></div>`;
@@ -238,7 +243,7 @@ function vProg(){
   const g=G(),st=stats(g);head('План',true);
   const ST={done:'пройдено',now:'сейчас',next:'впереди'};
   const row=(t,i)=>ui.edit?`<div class="tp ${t.status}" data-i="${i}"><button class="handle" data-handle="${i}" aria-label="Перетащить тему «${esc(t.title)}»">⠿</button><span class="t">${esc(t.title)}</span><button class="ghost x" data-tmv="${i}|-1" aria-label="Выше">↑</button><button class="ghost x" data-tmv="${i}|1" aria-label="Ниже">↓</button></div>`
-    :`<div class="tp ${t.status}"><span class="tn">${i+1}</span><button class="t" data-tedit="${t.id}" aria-label="Изменить тему «${esc(t.title)}»">${esc(t.title)}${t.n>1?`<small>уроков: ${t.n}</small>`:''}</button>${t.book?`<a class="lnk" href="${urlTheory(t.book.ch,t.book.lid)}" target="_blank" rel="noopener">учебник</a>`:''}<button class="stb" data-tst="${t.id}" aria-label="Статус: ${ST[t.status]}, нажми, чтобы сменить">${t.status==='done'?GR.pen('y'):`<span class="ps ${t.status}">${ST[t.status]}</span>`}</button></div>`;
+    :`<div class="tp ${t.status}"><span class="tn">${i+1}</span><button class="t" data-tedit="${t.id}" aria-label="Изменить тему «${esc(t.title)}»">${esc(t.title)}${t.n>1?`<small>уроков: ${t.n}</small>`:''}</button>${t.book?`<button class="ghost lnk" data-bgo="${t.book.lid}" aria-label="Открыть тему в учебнике">учебник</button>`:''}<button class="stb" data-tst="${t.id}" aria-label="Статус: ${ST[t.status]}, нажми, чтобы сменить">${t.status==='done'?GR.pen('y'):`<span class="ps ${t.status}">${ST[t.status]}</span>`}</button></div>`;
   const by=s=>g.topics.map((t,i)=>t.status===s?row(t,i):'').join('');
   const nowT=curTopic(g);
   const left=g.topics.filter(t=>t.status!=='done'),need=left.reduce((a,t)=>a+(t.n||1),0),have=quarters().reduce((a,[x,y])=>{let n=0;for(let d=pd(x>TODAY?x:TODAY);ymd(d)<=y;d.setDate(d.getDate()+1))if(g.days.includes(d.getDay()))n++;return a+n},0);
@@ -250,32 +255,16 @@ function vProg(){
   return h;
 }
 function lessonDates(g){const r=[];if(!g.days.length)return [TODAY];if(g.days.includes(new Date().getDay()))r.push(TODAY);let d=TODAY;while(r.length<5){d=nextDate(g,d);if(!d)break;r.push(d)}return r}
-function vBook(){
-  head('Учебник',true);
-  const q=ui.bq.trim().toLowerCase();
-  let h=`<div><input id="bookq" type="search" placeholder="Найти главу или урок…" value="${esc(ui.bq)}" aria-label="Поиск по учебнику" autocomplete="off" spellcheck="false"><div id="blist" class="irbook">${bookList(q)}</div></div>`;
-  return h+pickBar();
-}
-function bookList(q){
-  const PC=['A','V','M','tint','T','tint','S','K','D'];
-  let h='';
-  BOOK.forEach(([pt,chs],pi)=>{
-    const shown=chs.filter(c=>!q||c[1].toLowerCase().includes(q)||c[2].toLowerCase().includes(q)||c[3].some(l=>l[1].toLowerCase().includes(q)));
-    if(!shown.length)return;
-    h+=`<section class="tpart" style="--pc:var(--${PC[pi]||'tint'})"><header><span class="pnum">${pi+1}</span><span class="pt">${esc(pt)}</span><span class="pc">глав: ${chs.length}</span></header><ol class="tchs">`;
-    shown.forEach(c=>{const open=ui.bch===c[0]||(q&&shown.length<=3);
-      h+=`<li class="tch rdy${open?' open':''}"><button class="tchb" data-bch="${c[0]}" aria-expanded="${open}"><span class="cn">${pi+1}.${chs.indexOf(c)+1}</span><span class="cb"><span class="ct">${esc(c[1])}</span><span class="cs">${esc(c[2])}</span><span class="cpr">уроков: ${c[3].length}</span></span><span class="chev" aria-hidden="true"></span></button>`;
-      if(open)h+=`<div class="tpanel"><ol class="tles">`+c[3].map((l,i)=>{const pk=ui.pick&&ui.pick.lid===l[0];
-        return `<li class="irl${pk?' on':''}"><div class="irlh"><span class="ln">${i+1}</span><span class="lb"><span class="lt">${esc(l[1])}</span><span class="ls">упражнений: ${l[2].length}</span></span><a class="lgo" href="${urlTheory(c[0],l[0])}" target="_blank" rel="noopener" aria-label="Открыть урок на сайте">↗</a></div>
-        <div class="tquick"><button class="${pk&&ui.pick.th?'sel':''}" data-bth="${c[0]}|${l[0]}" aria-pressed="${!!(pk&&ui.pick.th)}">Теория</button>${l[2].map(e=>{const on=pk&&ui.pick.ex.includes(e[0]);return `<button class="${on?'sel':''}" data-bex="${c[0]}|${l[0]}|${e[0]}" aria-pressed="${!!on}" title="${esc(e[1])}">Упр. ${e[0]}${e[2]?'<i>'+'★'.repeat(e[2])+'</i>':''}</button>`}).join('')}</div></li>`}).join('')+`</ol></div>`;
-      h+='</li>';
-    });
-    h+='</ol></section>';
-  });
-  return h||'<p class="mut">Ничего не нашлось.</p>';
-}
+// учебник — книга (../kniga.js): открывается на теме урока, иначе на содержании
+const KB=window.KabBook;let topicPage='';
+function vBook(){head('Учебник');const r=KB.rib();return `${oTop(`<div class="otabs ktb"><button data-kgo="toc"><b>Содержание</b></button><button class="krb" data-krib hidden></button></div>`)}<div class="obk kbk">${KB.html()}</div><div class="oqs" role="group" aria-label="Как объяснять">${KB.modes()}</div><div id="kpick"></div>`}
+const topicLes=()=>{const g=G(),t=topicById(g,lesson(g,ui.date).topicId);return t?t.book&&t.book.lid||KB.match(t.title):''};
+function bookOpen(o){KB.ready().catch(()=>{}).then(()=>{if(ui.tab!=='book'||!o.querySelector('.kbk'))return;const go=ui.bgo||topicLes()||'toc';ui.bgo='';
+  KB.open(o.querySelector('.kbk'),{go,picked:(l,k)=>!!ui.pick&&ui.pick.lid===l&&(k==='th'?ui.pick.th:ui.pick.ex.includes(+k)),
+    pick(l,k){const c=(BLES[l]||[[]])[0][0]||l;if(!ui.pick||ui.pick.lid!==l)ui.pick={ch:c,lid:l,th:false,ex:[]};const p=ui.pick;if(k==='th')p.th=!p.th;else{const n=+k,i=p.ex.indexOf(n);i<0?p.ex.push(n):p.ex.splice(i,1);p.ex.sort((a,b)=>a-b)}$('kpick').innerHTML=pickBar()},
+    turned(p){const r=KB.rib(),b=o.querySelector('.krb');if(b&&r){b.hidden=p.id===r.id||!bookOpen.r;if(!bookOpen.r)return;b.textContent='закладка, с. '+String(bookOpen.r.p).split(/[,–]/)[0]}}});$('kpick').innerHTML=pickBar()})}
 function pickBar(){const p=ui.pick;if(!p||(!p.th&&!p.ex.length))return '';
-  return `<div style="height:120px"></div><div class="pickbar"><div class="in2"><div style="margin-bottom:8px">${esc(hwText(p))}</div><div class="row2"><button class="pri" data-hwsheet style="flex:1">Задать на дом</button><button data-mktopic>Сделать темой</button><button class="ghost" data-pickclear aria-label="Сбросить выбор">✕</button></div></div></div>`}
+  return `<div class="pickbar"><div class="in2"><div style="margin-bottom:8px">${esc(hwText(p))}</div><div class="row2"><button class="pri" data-hwsheet style="flex:1">Задать на дом</button><button data-mktopic>Сделать темой</button><button class="ghost" data-pickclear aria-label="Сбросить выбор">✕</button></div></div></div>`}
 function hwSheet(){
   const p=ui.pick,g=G(),ds=lessonDates(g);
   $('sin').innerHTML=`<h2>Задать на дом</h2><div class="hwi">${esc(hwText(p))}<br>${hwLinks(p)}</div>
@@ -298,8 +287,12 @@ function qDates(g,qi){const[a,b]=quarters()[qi],end=b<TODAY?b:TODAY,r=new Set(Ob
 function qStat(g,sid,ds){const m=ds.map(d=>g.lessons[d]&&g.lessons[d].marks[sid]).filter(Number);const ab=ds.filter(d=>g.lessons[d]&&g.lessons[d].absent.includes(sid)).length;
   return {m,avg:m.length?m.reduce((x,y)=>x+y,0)/m.length:0,ab}}
 // ───────── раскрытые предметы: вещь со стола во весь экран, работа идёт прямо на ней (движение — ../stol.js, вид — ../stol.css и uchitel.css) ─────────
-const OBJ={journal:{k:'jou',view:vJournal,name:'Журнал'}};
-function openJournal(sid,d){ui.tab='journal';ui.jstu=null;ui.jv='t';ui.jq=[0,1,2,3].find(i=>qIn(d,i));ui.cell=sid?sid+'|'+d:null;render()}
+const OBJ={journal:{k:'jou',view:vJournal,name:'Журнал'},book:{k:'tb',view:vBook,name:'Учебник',keep:1},prog:{k:'plan',view:()=>leaf('fo',vProg()),name:'План'},zad:{k:'zad',view:()=>leaf('ty',vZad()),name:'Задания'},lesson:{k:'dial',view:()=>leaf('bo',vLesson()),name:'Урок'}};
+// верх раскрытой вещи: назад к столу и закладки групп
+const oTop=mid=>`<div class="otop"><button class="obx" data-oback>‹ ${ui.from&&OBJ[ui.from]?OBJ[ui.from].name:'Стол'}</button>${mid||`<div class="otabs" role="group" aria-label="Группа">${ORDER.map(k=>`<button data-g="${k}" aria-pressed="${ui.gid===k}" aria-label="${esc(S.groups[k].name)}, урок в ${hm(S.groups[k].time)}"><b>${grpShort(k)}</b> ${hm(S.groups[k].time)}</button>`).join('')}</div>`}</div>`;
+// лист в папке, в лотке, на планшете
+const leaf=(f,h)=>`${oTop()}<div class="obk one"><div class="bk ${f}"><div class="pg sc" data-pg="${f}"><div class="grid obg">${h}</div></div></div>${f==='bo'?'<i class="clp" aria-hidden="true"></i>':''}</div>`;
+function openJournal(sid,d){ui.from=null;ui.tab='journal';ui.jstu=null;ui.jv='t';ui.jq=[0,1,2,3].find(i=>qIn(d,i));ui.cell=sid?sid+'|'+d:null;render()}
 // клетка журнала: фамилия, день и что в ней стоит
 const cellOf=()=>{if(!ui.cell)return null;const[sid,d]=ui.cell.split('|'),g=G(),st=g.students.find(x=>x.id===sid);if(!st)return null;const L=g.lessons[d];return{sid,d,st,L,v:L?L.absent.includes(sid)?'н':L.marks[sid]||'':''}};
 const jDates=g=>{const r=qDates(g,ui.jq),x=[ui.cell&&ui.cell.split('|')[1],ui.date].filter(d=>d&&qIn(d,ui.jq)&&!r.includes(d)&&(g.lessons[d]||g.days.includes(pd(d).getDay())));return r.concat([...new Set(x)]).sort()};
@@ -311,7 +304,7 @@ function vJournal(){
   const tog=W||ui.jstu?'':`<button class="jv" data-jv="${gv?'t':'g'}"><svg viewBox="0 0 24 24" aria-hidden="true">${gv?ICONS.journal:'<path d="M5 20v-8 M12 20V5 M19 20v-5" fill="none" stroke="currentColor" stroke-width="4"/>'}</svg>${gv?'Таблица':'Графика'}</button>`,
     h2=`<div class="jhd"><h2>${esc(g.name)}<small>${RIM[ui.jq]} четверть</small></h2>${tog}</div>`,left=()=>ui.jstu?vStudent(g):ds.length?jGraph(g,ds):'<p class="mut">В этой четверти уроков пока не было.</p>';
   const grid=all.length&&g.students.length?jTable(g,all,ds,C):`<p class="mut">${g.students.length?'В этой четверти уроков пока не было.':'Учеников пока нет.'}</p>${g.students.length?'':'<p style="margin-top:12px"><button data-jset>Добавить список</button></p>'}`;
-  return `<div class="otop"><button class="obx" data-oback>‹ Стол</button><div class="otabs" role="group" aria-label="Группа">${ORDER.map(k=>`<button data-g="${k}" aria-pressed="${ui.gid===k}" aria-label="${esc(S.groups[k].name)}, урок в ${hm(S.groups[k].time)}"><b>${grpShort(k)}</b> ${hm(S.groups[k].time)}</button>`).join('')}</div></div>
+  return `${oTop()}
   <div class="obk jbk">${W?`<div class="bk l"><div class="pg sc" data-pg="l">${ui.jstu?'':`<div class="jhd"><h2>${esc(g.name)}<small>${RIM[ui.jq]} четверть</small></h2></div>`}${left()}</div></div><div class="bk r"><div class="pg">${grid}</div></div>`
     :`<div class="bk r">${ui.jstu||gv?`<div class="pg sc" data-pg="r">${ui.jstu?'':h2}${left()}</div>`:`<div class="pg">${h2}${grid}</div>`}</div>`}</div>
   <div class="oqs" role="group" aria-label="Четверть">${RIM.map((r,i)=>`<button data-jq="${i}" aria-pressed="${ui.jq===i}" aria-label="${r} четверть">${r}</button>`).join('')}<span>четверть</span></div>${keypad(C)}`;
@@ -329,8 +322,8 @@ function putMark(v){const C=cellOf();if(!C)return;const{sid,d}=C,st=abc(G()),i=s
   if(v!=='x')ui.cell=i<st.length-1?st[i+1].id+'|'+d:null;
   change(ui.gid,g=>{const L=lesson(g,d,true);L.absent=L.absent.filter(x=>x!==sid);delete L.marks[sid];if(v==='н')L.absent.push(sid);else if(v!=='x')L.marks[sid]=+v});if(!ui.cell)$('toast').style.display='none'}
 // шаг назад: сначала клетка или страница ученика, потом сама книга ложится на стол
-function up(){if(ui.cell)ui.cell=null;else if(ui.jstu)ui.jstu=null;else{ui.dk=ui.gid;ui.dkA=desk().ak;ui.tab='today'}}
-const lvl=()=>OBJ[ui.tab]?ui.cell||ui.jstu?2:1:0;
+function up(){if(ui.cell)ui.cell=null;else if(ui.jstu)ui.jstu=null;else if(ui.from){ui.tab=ui.from;ui.from=null}else{ui.dk=ui.gid;ui.dkA=desk().ak;ui.tab='today'}}
+const lvl=()=>OBJ[ui.tab]?1+(ui.from?1:0)+(ui.cell||ui.jstu?1:0):0;
 let depth=0,skip=false;
 // кнопка «назад» на телефоне идёт по тем же шагам
 function hist(){if(typeof history==='undefined'||!history.pushState||skip)return;const n=lvl();
@@ -347,13 +340,14 @@ function fitCols(g){const w=g.clientWidth,n=g.querySelector('.jn'),c=g.querySele
 // предмет рисуется поверх стола; стол под ним остаётся на месте и ждёт
 function renderObj(){const o=$('obj'),O=OBJ[ui.tab],app=$('app'),q=x=>o.querySelector(x),was=!o.hidden&&o.dataset.k===ui.tab;let e=was&&theDesk();
   if(!e){const k=[ui.gid,ui.date];app.innerHTML=vToday();[ui.gid,ui.date]=k;e=theDesk();KD.show(e);KD.fit(e)}
-  const id=ui.gid+ui.jq,g0=was&&o.dataset.id===id&&q('.jgrid'),pos=g0?[g0.scrollLeft,g0.scrollTop]:null,pid=ui.gid+ui.jq+(ui.jstu||''),p0=was&&o.dataset.pid===pid&&q('.sc'),py=p0?p0.scrollTop:0;
+  if(was&&O.keep){KB.sync();$('kpick').innerHTML=pickBar();return}
+  const id=ui.gid+ui.jq,g0=was&&o.dataset.id===id&&q('.jgrid'),pos=g0?[g0.scrollLeft,g0.scrollTop]:null,pid=[ui.tab,ui.gid,ui.tab==='journal'?ui.jq+(ui.jstu||''):ui.tab==='lesson'?ui.date:ui.edit].join(),p0=was&&o.dataset.pid===pid&&q('.sc'),py=p0?p0.scrollTop:0;
   const a=document.activeElement,f=was&&a&&o.contains(a)?[...a.attributes].find(x=>x.name.startsWith('data-')):null;
   o.hidden=false;o.dataset.k=ui.tab;o.dataset.id=id;o.dataset.pid=pid;o.inert=false;o.innerHTML=O.view();o.classList.toggle('kp',!!ui.cell);
   const g=q('.jgrid'),c=q('.jc.cur'),s=q('.sc');if(g){fitCols(g);if(pos)[g.scrollLeft,g.scrollTop]=pos;else g.scrollLeft=g.scrollWidth}if(s)s.scrollTop=py;
   if(c&&c.scrollIntoView){c.scrollIntoView({block:'nearest',inline:'nearest'});c.focus({preventScroll:true})}else if(f){const b=q(`button[${f.name}="${f.value}"]`);if(b)b.focus({preventScroll:true})}
   app.inert=true;document.body.dataset.obj=ui.tab;
-  if(!was){KD.dive(e,o,O.k);if(!c){const b=q('.obx');if(b)b.focus({preventScroll:true})}}}
+  if(!was){KD.dive(e,o,O.k);if(ui.tab==='book'){bookOpen.r=KB.rib()||null;bookOpen(o)}if(!c){const b=q('.obx');if(b)b.focus({preventScroll:true})}}}
 function closeObj(e){const o=$('obj'),k=o.dataset.k;if(o.hidden||!k)return;$('app').inert=false;delete document.body.dataset.obj;o.dataset.k='';
   const end=()=>{if(!o.dataset.k){o.hidden=true;o.innerHTML=''}};if(!e){end();return}
   o.inert=true;const A=KD.dive(e,o,OBJ[k].k,true);if(A)A.onfinish=end;else end();const b=document.querySelector('#app .tab.on');if(b)b.focus({preventScroll:true})}
@@ -390,13 +384,13 @@ function vPeople(inner){
 setInterval(()=>{if(!document.hidden)deskTick()},10000);
 function fxGo(){if(!render.fx)return;const el=document.querySelector(render.fx);if(el)el.classList.add('fx');render.fx=null}
 function render(){
-  renderNav();if(document.body)document.body.dataset.tab=OBJ[ui.tab]?'today':ui.tab;
+  if(document.body)document.body.dataset.tab='today';
   const a=document.activeElement;if(a&&a.id&&/^(lhw|lnote|dtopic|newstep|newtopic|newstu|gname|bookq|hwnote|pastestu)$/.test(a.id)&&render.skip){return}
   if(OBJ[ui.tab]){render.key='';renderObj();fxGo();hist();return}
   const app=$('app'),key=[ui.tab,ui.tab==='today'?'':ui.gid].join(),fresh=key!==render.key;render.key=key;
   const q=s=>document.querySelector?document.querySelector(s):null;
   const fk=!fresh&&a&&a.tagName==='BUTTON'&&app.contains&&app.contains(a)?[...a.attributes].find(x=>x.name.startsWith('data-')):null;
-  $('app').inert=false;app.innerHTML=({today:vToday,lesson:vLesson,book:vBook,prog:vProg,journal:vJournal,people:vPeople,zad:vZad})[ui.tab]();if(ui.tab!=='today')closeObj();
+  $('app').inert=false;app.innerHTML=vToday();
   if(fk){let e=q(`#app button[${fk.name}="${fk.value}"]`);if(fk.name==='data-dday')e=q(a.classList.contains('nx')?'#app .nx':'#app .pv');if(e)e.focus({preventScroll:true})}   // с клавиатуры: после отметки курсор остаётся на месте
   app.classList.toggle('enter',fresh);app.classList.toggle('rise',fresh);
   fxGo();
@@ -431,7 +425,7 @@ function pasteNames(){const have=new Set(G().students.map(s=>s.name.trim().toLow
 function note(m){toast(m);$('tundo').style.display='none';clearTimeout(note.t);note.t=setTimeout(()=>{$('tundo').style.display=''},4100)}
 async function copyText(t,msg){try{await navigator.clipboard.writeText(t);note(msg)}catch(e){prompt('Скопируйте:',t)}}
 function peopleSheet(){ui.lift='';$('sheet').classList.remove('lift');$('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2>Ученики и расписание</h2><button data-close>Готово</button></div>${vPeople(true)}`;$('sheet').style.display='flex'}
-function go(tab){ui.tab=tab;ui.cell=ui.jstu=null;render();scrollTo(0,0)}
+function go(tab){ui.from=OBJ[ui.tab]&&OBJ[tab]&&ui.tab!==tab?ui.tab:null;if(tab==='book')ui.pick=ui.pick||null;ui.tab=tab;ui.cell=ui.jstu=null;render()}
 
 function openStudent(sid){
   const g=G(),s=g.students.find(x=>x.id===sid);if(!s)return;
@@ -464,13 +458,12 @@ document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.datase
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const D=b.dataset;
   if(e.target===$('sheet')){closeSheet();return}
-  if(D.tab){go(D.tab);return}
+  if(D.tab){closeSheet();go(D.tab);return}
+  if(D.bgo){ui.bgo=D.bgo;go('book');return}
   if(D.g){ui.gid=D.g;ui.cell=ui.jstu=null;if($('sheet').style.display==='flex'&&$('hwdate')){render();hwSheet()}else render();return}
   if(D.open){const[g,d]=D.open.split('|');ui.gid=g;ui.date=d;ui.cell=ui.jstu=null;go('lesson');return}
   if('close' in D){closeSheet();return}
   if(D.theme){setTheme(D.theme);return}
-  if(D.bch){ui.bch=ui.bch===D.bch?null:D.bch;render();return}
-  if(D.bth||D.bex){const[ch,lid,n]=(D.bth||D.bex).split('|');if(!ui.pick||ui.pick.lid!==lid)ui.pick={ch,lid,th:false,ex:[]};const p=ui.pick;if(D.bth)p.th=!p.th;else{const k=+n,i=p.ex.indexOf(k);i<0?p.ex.push(k):p.ex.splice(i,1);p.ex.sort((a,b)=>a-b)}const y=scrollY;render();scrollTo(0,y);return}
   if('pickclear' in D){ui.pick=null;render();return}
   if('hwsheet' in D){hwSheet();return}
   if('hwsave' in D){const p=ui.pick,d=$('hwdate').value,note=$('hwnote').value.trim(),it={ch:p.ch,lid:p.lid,th:p.th,ex:p.ex.slice()};if(note)it.note=note;
@@ -528,7 +521,7 @@ document.addEventListener('click',e=>{
   if('clearsample' in D){change(gid,g=>{for(const[k,L]of Object.entries(g.lessons))if(L.sample)delete g.lessons[k]},'Примеры убраны');return}
 });
 // мимо предмета — назад к столу
-$('obj').addEventListener('click',e=>{if(e.target===$('obj')||/^(otop|otabs|oqs)$/.test(e.target.className)){ui.cell=ui.jstu=null;up();render()}});
+$('obj').addEventListener('click',e=>{if(e.target===$('obj')||/^(otop|otabs.*|oqs|obk.*)$/.test(e.target.className)){ui.cell=ui.jstu=null;up();render()}});
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
 document.addEventListener('change',e=>{
   const el=e.target,gid=ui.gid,d=ui.date;
@@ -542,18 +535,18 @@ document.addEventListener('change',e=>{
   if(el.id==='gname'&&el.value.trim()){change(gid,g=>{g.name=el.value.trim()});return}
   if(el.id==='sname'&&el.value.trim()){const sid=$('sheet').dataset.sid;change(gid,g=>{g.students.find(x=>x.id===sid).name=el.value.trim()})}
 });
-document.addEventListener('input',e=>{if(e.target.id==='pastestu'){ui.paste=e.target.value;const p=$('pasteprev');if(p)p.innerHTML=pastePrev();return}if(e.target.id==='bookq'){ui.bq=e.target.value;$('blist').innerHTML=bookList(ui.bq.trim().toLowerCase())}});
+document.addEventListener('input',e=>{if(e.target.id==='pastestu'){ui.paste=e.target.value;const p=$('pasteprev');if(p)p.innerHTML=pastePrev();return}});
 // перетаскивание тем пальцем (Pointer Events: касание, мышь, перо)
-let DR=null;
+let DR=null;const scE=()=>document.querySelector('#obj .pg.sc'),scY=()=>{const e=scE();return e?e.scrollTop:0};
 document.addEventListener('pointerdown',e=>{const hb=e.target.closest('[data-handle]');if(!hb||!ui.edit)return;e.preventDefault();
   const row=hb.closest('.tp'),list=$('tlist'),rows=[...list.children],i=rows.indexOf(row);
-  DR={row,rows,i,to:i,y0:e.clientY,s0:scrollY,h:row.getBoundingClientRect().height,id:e.pointerId,mids:rows.map(r=>{const b=r.getBoundingClientRect();return b.top+scrollY+b.height/2})};
+  DR={row,rows,i,to:i,y0:e.clientY,s0:scY(),h:row.getBoundingClientRect().height,id:e.pointerId,mids:rows.map(r=>{const b=r.getBoundingClientRect();return b.top+scY()+b.height/2})};
   try{hb.setPointerCapture(e.pointerId)}catch(_){}row.classList.add('drag');rows.forEach(r=>r!==row&&r.classList.add('moving'));navigator.vibrate?.(12);DR.raf=requestAnimationFrame(autoScroll)});
-function dragMove(y){if(!DR)return;DR.y=y;const dy=y-DR.y0+(scrollY-DR.s0);DR.row.style.transform=`translateY(${dy}px)`;
+function dragMove(y){if(!DR)return;DR.y=y;const dy=y-DR.y0+(scY()-DR.s0);DR.row.style.transform=`translateY(${dy}px)`;
   const cy=DR.mids[DR.i]+dy;let to=DR.i;DR.mids.forEach((m,j)=>{if(j<DR.i&&cy<m)to=Math.min(to,j);if(j>DR.i&&cy>m)to=Math.max(to,j)});
   if(to!==DR.to){DR.to=to;navigator.vibrate?.(5)}
   DR.rows.forEach((r,j)=>{if(r===DR.row)return;let t=0;if(DR.i<DR.to&&j>DR.i&&j<=DR.to)t=-DR.h;if(DR.i>DR.to&&j<DR.i&&j>=DR.to)t=DR.h;r.style.transform=t?`translateY(${t}px)`:''})}
-function autoScroll(){if(!DR)return;const y=DR.y??DR.y0,H=innerHeight;let v=0;if(y<90)v=-Math.ceil((90-y)/6);else if(y>H-150)v=Math.ceil((y-(H-150))/6);if(v){scrollBy(0,v);dragMove(y)}DR.raf=requestAnimationFrame(autoScroll)}
+function autoScroll(){if(!DR)return;const y=DR.y??DR.y0,H=innerHeight;let v=0;if(y<90)v=-Math.ceil((90-y)/6);else if(y>H-150)v=Math.ceil((y-(H-150))/6);if(v){const e=scE();if(e)e.scrollTop+=v;dragMove(y)}DR.raf=requestAnimationFrame(autoScroll)}
 document.addEventListener('pointermove',e=>{if(DR&&e.pointerId===DR.id){e.preventDefault();dragMove(e.clientY)}},{passive:false});
 function dragEnd(e){if(!DR||e.pointerId!==DR.id)return;cancelAnimationFrame(DR.raf);const{i,to}=DR;DR.rows.forEach(r=>{r.style.transform='';r.classList.remove('drag','moving')});DR=null;
   if(to!==i&&e.type==='pointerup')change(ui.gid,g=>{const[t]=g.topics.splice(i,1);g.topics.splice(to,0,t)},'Порядок тем изменён')}
@@ -757,7 +750,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ai').style.displ
 })();
 
 // прямая ссылка на раздел: …/uchitel/#/journal
-function start(data){if(data&&data.tab)ui=Object.assign(ui,data);const m=/^#\/(\w+)$/.exec(location.hash||'');if(m){if(TABS.some(t=>t[0]===m[1]))ui.tab=m[1];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}render()}
+function start(data){if(data&&data.tab)ui=Object.assign(ui,data);const m=/^#\/(\w+)(?:\/([\w@~]+))?$/.exec(location.hash||'');if(m){if(TABS.some(t=>t[0]===m[1]))ui.tab=m[1];if(m[2])ui.bgo=m[2];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}render()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>ui);
 hot?.ready?hot.ready(start):start(hot?.data??{});
 
@@ -877,7 +870,7 @@ async function zLoad(gid,force){
   if(z.loading||(z.list&&!force))return;
   z.loading=true;
   try{z.list=await rpc('kab_assignments',{gkey:gid});z.err=''}catch(e){z.err='Не удалось загрузить: '+e.message}
-  z.loading=false;if(ui.tab==='zad')render();
+  z.loading=false;if(ui.tab==='zad'||ui.tab==='today'&&!KD.near.el&&$('sheet').style.display!=='flex'&&!(document.activeElement&&/^(TEXTAREA|SELECT)$/.test(document.activeElement.tagName)))render();
 }
 function zRows(g,a){ // по каждому ученику группы: лучшая попытка
   const by={};(a.attempts||[]).forEach(t=>{const k=zN(t.name),o=by[k];const rk=x=>x.status==='done'?3:x.status==='ended_by_rule'||x.status==='aborted'?2:1;if(!o||rk(t)>rk(o))by[k]=t});
@@ -1019,6 +1012,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&'
 function moreSheet(){
   const ai=!$('aibtn').hidden,D=window.KabAgree?KabAgree.docs:'../dokumenty/';
   $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2>Ещё</h2><button data-close>Закрыть</button></div>
+  <div class="msec" role="group" aria-label="Открыть">${TABS.slice(1).map(([k,l])=>`<button data-tab="${k}">${l}</button>`).join('')}</div>
   <div class="mlist">
    <button data-macc><b>${auth&&teacher?esc(teacher.name):'Войти'}</b><small>${esc(syncLabel())}</small></button>
    <button data-mpeople><b>Ученики и расписание</b><small>${esc(G().name)}</small></button>

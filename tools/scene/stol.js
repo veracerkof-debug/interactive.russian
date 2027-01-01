@@ -10,15 +10,17 @@ const note=hex('#F3E8CF'),card=hex('#B9AF9C'),WOOD=['#80664A','#775B40','#896E51
 const sheet=(w,d,t,m,c,k,g,q=16)=>box(w,t,d,min(.9,t/2),m,c,k,g,q);
 /* --- раскладка: x вправо, z к сидящему, y вверх; стол — плоскость y=0 --- */
 const LAY={
-p:{k:2.5,w:360,h:650,img:[-84,-110,528,820],cam:{el:54,az:7,d:1150,at:[2,0,20],f:1060},
+p:{k:2.5,w:360,h:742,img:[-84,-110,528,912],cam:{el:54,az:7,d:1150,at:[2,0,20],f:1060,dy:-46},
+  tb:[-53,426,3],tbs:.84,fold:[50,428,-1.5],fs:.84,tray:[155,426,-4],ts_:.84,
   lamp:[-134,-330,0],head:[4,330,250],hl:[20,-20],clock:[-34,-330,9],cs:.96,plate:[109,-206,-4],ps:.9,cal:[108,-318,-6],mach:[-57,-64,4],ms:.96,note:[127,-66,-3],ns:.92,pen:[120,-157,-7],jour:[14,156,0],js:.93,jd:208,stack:[-85,312,3],slip:[46,312],
   book:i=>[-6+i%3*77,i>2?324:292],book1:i=>[-6+i%3*77,310],bs:.76},
-w:{k:1.5,w:1160,h:640,img:[-130,-150,1420,1000],cam:{el:52,az:7,d:1900,at:[0,0,0],f:1845,dy:14},
+w:{k:1.5,w:1160,h:765,img:[-130,-150,1420,1060],cam:{el:52,az:7,d:1900,at:[0,0,0],f:1845,dy:-48.5},
+  tb:[-395,412,4],tbs:1.42,fold:[-196,416,-2],fs:1.42,tray:[10,414,-4],ts_:1.42,
   lamp:[-236,-420,0],head:[60,350,400],hl:[6,-16],ls:1.1,clock:[16,-222,6],cs:1.25,plate:[196,-206,-2],ps:1.1,cal:[378,-218,-7],ks:1.25,mach:[-386,40,5],ms:1.42,note:[-122,60,-4],ns:1.15,pen:[-112,176,-16],jour:[304,24,-2],js:1.42,jd:194,stack:[-416,262,4],slip:[-170,268],
   book:i=>[-290+i*113,268],book1:i=>[-290+i*113,268],bs:1.12},
 // стол ученика: лист с заданием вместо машинки, дневник вместо журнала
-sp:{like:'p',task:[-56,-112,1],ts:.98,bar:[-50,-4,0],cup:[132,-66,0],pen:null},
-sw:{like:'w',task:[-384,-44,1],ts:1.5,bar:[-372,118,0],cup:[-118,36,0],pen:[-116,150,-16]},
+sp:{like:'p',h:650,img:[-84,-110,528,820],cam:{el:54,az:7,d:1150,at:[2,0,20],f:1060},tb:null,fold:null,tray:null,task:[-56,-112,1],ts:.98,bar:[-50,-4,0],cup:[132,-66,0],pen:null},
+sw:{like:'w',h:640,img:[-130,-150,1420,1000],cam:{el:52,az:7,d:1900,at:[0,0,0],f:1845,dy:14},tb:null,fold:null,tray:null,task:[-384,-44,1],ts:1.5,bar:[-372,118,0],cup:[-118,36,0],pen:[-116,150,-16]},
 // вход: лист прямо перед глазами — в машинке у учителя, на планшете у ученика
 e:{k:2,w:360,h:650,img:[-420,-110,1200,820],cam:{el:40,az:4,d:1150,at:[0,233,-155],f:1060},wall:1,R:460,
   lamp:[-380,-560,0],head:[200,486,420],hl:[16,-10],ls:1.25,clock:[-30,-740,0],cs:1.4,cal:[142,-740,-6],ks:1.4,mach:[0,0,0],ms:1.62,stack:[-395,60,8],bs:1.5,cup:[330,-180,0],note:[350,120,-8],ns:1.5},
@@ -67,6 +69,14 @@ function cup(m){lathe([[0,0],[21,0,4],[23,57],[20.5,57.5],[19.5,6],[0,6]],m,C.iv
 function bar(m){const t=M(m,rx(12));box(150,11,38,4,M(t,at(0,6,0)),C.graph,13);return M(t,at(-75,11.6,-19))}
 function board(m){const t=M(m,rx(-31));box(330,452,7,3,M(t,at(0,226,0)),C.graph,14);for(let i=0;i<3;i++)box(306-i,416,1.1,.4,M(t,at(i-1,213-i*.6,4.2+i*1.1),rz(i*.25-.25)),i<2?C.ivory:C.paper,0);
   box(96,20,7,3,M(t,at(0,436,8)),C.grey,2);lathe([[0,0],[5,0,1],[5,96,1],[0,96]],M(t,at(-48,426,11),rz(-90)),C.grey,2,24);box(40,9,12,3,M(t,at(0,448,14),rx(20)),C.grey,2);return M(t,at(-150,418,7.1))}
+// учебник в тканевом переплёте, папка плана, лоток с заданиями: лежат ближе всех
+const CLOTH=hex('#3C4A40'),CARD=hex('#A58C66');
+function tbook(m){box(92,2.6,112,1.2,M(m,at(0,1.3,0)),CLOTH,14);for(let i=0;i<9;i++)box(87-i%2*.5,1.7,107-i%3*.4,.3,M(m,at(1.6,3.5+i*1.75,0)),i%2?C.ivory:C.paper,0);box(92,2.6,112,1.2,M(m,at(0,20.4,0)),CLOTH,14);box(6,20,112,2.8,M(m,at(-44.2,10.8,0)),CLOTH,14);
+  box(1.2,.5,112,.2,M(m,at(-37,21.8,0)),hex('#2C3830'),14);tube([[16,20,50],[17,17,57],[18,8,64],[21,1.6,72],[20,1.4,84]],1.7,m,hex('#8E5A4A'),14);return M(m,at(-34,21.9,-52))}
+function folder(m){box(118,1.6,88,.7,M(m,at(0,.8,0)),CARD,14);for(let i=0;i<4;i++)box(111-i,1.1,82,.3,M(m,at(i*.8-1,2.1+i*1.1,2+i*.7),ry(i*.5-.8)),i%2?C.ivory:C.paper,0);
+  box(40,1.3,16,.6,M(m,at(-36,6.8,-48)),CARD,14);box(118,1.6,86,.7,M(m,at(0,7.2,0)),CARD,14,p=>[p[0],p[1]+max(0,p[2]-12)**2*.0022,p[2]],14);box(98,.6,58,.2,M(m,at(0,8.3,-9)),C.paper,0);return M(m,at(-49,8.8,-38))}
+function tray(m){const w=118,d=92;box(w,3,d,1.2,M(m,at(0,1.5,0)),C.graph,13);for(const s of[-1,1])box(4,17,d,1.8,M(m,at(s*(w/2-2),8.5,0)),C.graph,13);box(w,17,4,1.8,M(m,at(0,8.5,-d/2+2)),C.graph,13);
+  for(let i=0;i<7;i++)box(104,1,84,.3,M(m,at((i*5%3-1)*.9,3.6+i*1.25,2+(i*7%4)*.7),ry((i*3%5-2)*.5)),i%2?C.ivory:C.paper,0,i<6?0:p=>[p[0],p[1]+max(0,p[0]+p[2]-62)**2*.012,p[2]],22);return M(m,at(-52,13.1,-40))}
 function globe(m){lathe([[0,0],[40,0,3],[40,7,4],[9,14,10],[6,31],[0,31]],m,C.graph,13,64);const b=M(m,at(0,95,0),rz(23)),a=[];for(let i=0;i<=18;i++){const t=-PI/2-.12-i/18*(PI-.1)+PI;a.push([65*Math.cos(t),65*Math.sin(t),0])}tube(a,2.6,b,C.grey,2,5);ball(57,b,C.ivory,4,64)}
 /* --- сборка --- */
 function cam(v){const c=LAY[v].cam,a=c.az*PI/180,e=c.el*PI/180,o=[Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)],E=add(c.at,o,c.d),z=o,x=nz(X([0,1,0],z)),y=X(z,x),L=LAY[v];return{E,x,y,f:z.map(q=>-q),F:c.f,cx:L.w/2,cy:L.h/2+(c.dy||0)}}
@@ -89,6 +99,7 @@ function scene(v,what){const L=LAY[v],S={};G.reset();let bulb;const B=S.box={},b
     if(L.pen)pencil(P0(L,'pen',L.ns||1));if(L.wall)stack(P0(L,'stack',L.bs));
     if(L.task){S.task=sfc(paper(P0(L,'task',L.ts),236,140,C.paper),236,140,1);S.bar=sfc(bar(P0(L,'bar',L.ts)),150,38,1)}
     if(L.jour){const jm=P0(L,'jour',L.js||1),j=journal(jm,L.jd);S.ja=j.a;S.jb=j.b;if(!L.task)S.go=sfc(tab(M(jm,at(58,0,0)),112,36,C.graph,13,L.jd/2),112,38,1)}
+    if(L.tb)S.tb=sfc(bx('tb',()=>tbook(P0(L,'tb',L.tbs))),78,104,1);if(L.fold)S.plan=sfc(bx('plan',()=>folder(P0(L,'fold',L.fs))),98,58,1);if(L.tray)S.zad=sfc(bx('zad',()=>tray(P0(L,'tray',L.ts_))),104,80,1);
     bulb=bx('lamp',()=>lamp(lm,LH,L.hl))}
   else{const q=[];bulb=pt(M(lm,at(...LH),rz(L.hl[0]),rx(L.hl[1])),[0,6,0])}
   const bk=(i,one)=>{const[x,z]=(one?L.book1:L.book)(i);return M(at(x,i>2?.01:0,z),ry([2,-1.5,1,-2.5,1.6,-1][i]),sc(L.bs))};
@@ -107,7 +118,7 @@ function homo(q,w,h){const[a,b,c,d]=q,dx1=b[0]-c[0],dy1=b[1]-c[1],dx2=d[0]-c[0],
   const A=b[0]-a[0]+g*b[0],B=d[0]-a[0]+k*d[0],E=b[1]-a[1]+g*b[1],F=d[1]-a[1]+k*d[1],r=x=>+x.toPrecision(7);return[A/w,E/w,0,g/w,B/h,F/h,0,k/h,0,0,1,0,a[0],a[1],0,1].map(r)}
 module.exports={LAY,SPR,frame};
 if(require.main===module){const[,,v,what,K,out]=process.argv;
-  if(v==='geo'){const o={};for(const l in LAY){const L=LAY[l],c=cam(l),jh=Math.round((L.jd-12)*.86),sz={form:L.board?[300,404]:[300,318],task:[236,120],bar:[150,33],dial:[150,150],plate:[158,46],cal:[98,98],topic:[184,80],note:[118,129],ja:[147,jh],jb:[147,jh],go:[112,33]}   /* лежащие листы сжаты по высоте: в перспективе буквы выходят обычных пропорций */,S=scene(l,'base').S,r={w:L.w,h:L.h,img:L.img,s:{},q:{},box:S.box,keys:S.keys,z:{}};delete S.box;delete S.keys;
+  if(v==='geo'){const o={};for(const l in LAY){const L=LAY[l],c=cam(l),jh=Math.round((L.jd-12)*.86),sz={form:L.board?[300,404]:[300,318],task:[236,120],bar:[150,33],dial:[150,150],plate:[158,46],cal:[98,98],topic:[184,80],note:[118,129],ja:[147,jh],jb:[147,jh],go:[112,33],tb:[78,88],plan:[98,49],zad:[104,68]}   /* лежащие листы сжаты по высоте: в перспективе буквы выходят обычных пропорций */,S=scene(l,'base').S,r={w:L.w,h:L.h,img:L.img,s:{},q:{},box:S.box,keys:S.keys,z:{}};delete S.box;delete S.keys;
       for(const k in S){r.z[k]=sz[k];r.s[k]=homo(S[k].map(p=>proj(c,p)),...sz[k])}r.glass={f:frame(l,'glass')};
       for(const k of SPR(l)){const s=scene(l,k).S.sf,z=/book|solo/.test(k)?[68,32]:k==='stack'?[78,57]:k==='slip'?[210,55]:[/^qt/.test(k)?38:68,/o$/.test(k)?28:30];r.q[k]={f:frame(l,k),z,m:homo(s.map(p=>proj(c,p)),...z)}}
       // место куска на общем листе: столбиком, зазор 2 точки (как в stol.py)

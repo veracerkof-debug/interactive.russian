@@ -57,6 +57,12 @@
 .frm [role=status],.frm [role=alert]{margin:4px 16px;min-height:16px;font-size:13px;line-height:1.2;font-weight:600}
 .dsk .frm .pri{background:#2A2A2C;color:#F4F3F0;font-weight:700;font-size:17px;height:46px;flex:none;margin:0 16px;border-radius:5px;width:268px}
 .frm .links{display:flex;justify-content:space-between;margin:0 10px}.dsk .frm .links button{height:44px;padding:0 6px;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mut)}
+/* учебник, папка плана, лоток с заданиями */
+.tbk,.pln,.zdn{pointer-events:none;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.tbk{color:#E9DFC6;text-align:center;align-items:center;font-family:"Old Standard TT",Georgia,serif;padding-top:13px;box-shadow:inset 0 0 0 1px rgb(233 223 198/.5)}.tbk b{font-size:19px;line-height:1.02;font-weight:700}.tbk span{font-size:13.5px;margin-top:3px}.tbk small{margin-top:auto;padding-bottom:6px;font:500 11.5px/1.1 inherit;font-family:inherit}
+.pln,.zdn{padding:6px 8px}.pln b,.zdn b{font-size:17px;line-height:1.05;font-weight:800;letter-spacing:-.02em}.pln span,.zdn span{font-size:12.5px;line-height:1.15;margin-top:2px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pln i{height:5px;margin-top:5px;background:linear-gradient(90deg,var(--ink) calc(var(--d)*100%),rgb(40 40 44/.2) 0)}.zdn em{font-style:normal;font-weight:700;font-size:13px;line-height:1.1;margin-top:auto}
+.dsk .big{z-index:2;border-radius:8px}
 /* домашнее: стопка сданных, отдельно тетради тех, кто не сдал */
 .stk .on,.bok .on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
 .stk b{font-size:31px;line-height:.9;font-weight:800;letter-spacing:-.04em}.stk .on span{font-size:13px;color:var(--mut)}
@@ -119,7 +125,9 @@
 .kpd div button::before{content:"";position:absolute;left:50%;top:50%;width:70px;height:74px;margin:-37px 0 0 -35px;background:var(--Y) 0 0/100% 100%}
 .kpd div b,.kpd svg{position:relative}.kpd svg{width:25px;height:25px}.kpd .sel::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-21px 0 0 -20px;border-radius:50%;box-shadow:0 0 0 2.5px #F4F3F0}
 .kpd button:focus-visible{outline:2px solid #F4F3F0;outline-offset:-1px;border-radius:12px}
-.kp .jgrid{margin-bottom:66px}
+.kpd{bottom:calc(34px + env(safe-area-inset-bottom))}.kp .jgrid{margin-bottom:98px}
+/* страница книги: у корешка тень, на сгибе свет, к краю темнее */
+.bk.l,.bk.r{position:relative}.bk.r::after,.bk.l::after{content:"";position:absolute;inset:-7px -14px -10px -14px;pointer-events:none;z-index:2;background:linear-gradient(90deg,rgb(40 26 8/.34),rgb(40 26 8/.13) 9px,rgb(40 26 8/.05) 22px,rgb(255 255 255/.28) 40px,transparent 74px calc(100% - 46px),rgb(40 26 8/.06))}.bk.l::after{transform:scaleX(-1)}
 @media(prefers-reduced-motion:no-preference){.kpd div button:active>*{translate:0 2px;opacity:.8}.kpd div button:active::before{translate:0 2px}.dsk::after{transition:opacity .3s}}
 :root[data-theme=dark] .obj{--bg:#CDB9A0;--soft:#BFA98D;--soft2:#B9A386;--mut:#41372A;--jl:rgb(50 36 20/.4);--pri-text:#5B3A0E;--alarm:#6F4A1E;--R:url(stol/r-jr-d.webp);--L:url(stol/r-jl-d.webp);--P:url(stol/r-pan-d.webp);--Y:url(stol/r-key-d.webp);--off:#9C8A73}
 @media(prefers-color-scheme:dark){:root:not([data-theme]) .obj{--bg:#CDB9A0;--soft:#BFA98D;--soft2:#B9A386;--mut:#41372A;--jl:rgb(50 36 20/.4);--pri-text:#5B3A0E;--alarm:#6F4A1E;--R:url(stol/r-jr-d.webp);--L:url(stol/r-jl-d.webp);--P:url(stol/r-pan-d.webp);--Y:url(stol/r-key-d.webp);--off:#9C8A73}}

@@ -42,14 +42,15 @@ mul:(a,b)=>{const o=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)o.push(a[i*3]*b[j
 inv(m){const[a,b,c,d,e,f,g,h,i]=m,A=e*i-f*h,B=f*g-d*i,C=d*h-e*g,D=a*A+b*B+c*C;return[A,c*h-b*i,b*f-c*e,B,a*i-c*g,c*d-a*f,C,b*g-a*h,a*e-b*d].map(x=>x/D)},
 m4:h=>{const n=h.map(x=>(x/h[8]).toPrecision(9));return`matrix3d(${n[0]},${n[3]},0,${n[6]},${n[1]},${n[4]},0,${n[7]},0,0,1,0,${n[2]},${n[5]},0,1)`},
 // где вещь лежит на столе: углы в единицах макета
+quad:(T,k)=>{const[w,h]=T.z[k];return[[0,0],[w,0],[w,h],[0,h]].map(p=>K.ap(T.s[k],...p))},
 spot:{jou:T=>{const a=T.w>T.h?'ja':'jb',b='jb',[w,h]=T.z.jb;return[K.ap(T.s[a],0,0),K.ap(T.s[b],w,0),K.ap(T.s[b],w,h),K.ap(T.s[a],0,h)]}},
 // o — раскрытая вещь, её страница (.obk) встаёт на место вещи k; back — обратный путь
-dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstElementChild,T=K.T(e.dataset.v),b=o.querySelector('.obk'),D=e.getBoundingClientRect(),O=o.getBoundingClientRect(),[u,ox,oy]=K.v,p=k==='jou'?T.w>T.h?[54,24,54,46]:[0,12,36,32]:[0,0,0,0];
-  const x=O.left-D.left+b.offsetLeft+p[0],y=O.top-D.top+b.offsetTop+p[1],w=b.offsetWidth-p[0]-p[2],h=b.offsetHeight-p[1]-p[3],s=K.spot[k](T),q0=s.map(a=>[a[0]*u+ox,a[1]*u+oy]),q1=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],si=K.inv(K.h3(s)),oi=K.inv(K.h3(q1.map(a=>[a[0]-(O.left-D.left),a[1]-(O.top-D.top)]))),
+dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstElementChild,T=K.T(e.dataset.v),b=o.querySelector('.obk'),D=e.getBoundingClientRect(),O=o.getBoundingClientRect(),[u,ox,oy]=K.v,p=k==='jou'?T.w>T.h?[54,24,54,46]:[0,12,36,32]:[14,14,14,14],far=k==='jou'?1:.22;
+  const x=O.left-D.left+b.offsetLeft+p[0],y=O.top-D.top+b.offsetTop+p[1],w=b.offsetWidth-p[0]-p[2],h=b.offsetHeight-p[1]-p[3],s=K.spot[k]?K.spot[k](T):K.quad(T,k),q0=s.map(a=>[a[0]*u+ox,a[1]*u+oy]),q1=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],si=K.inv(K.h3(s)),oi=K.inv(K.h3(q1.map(a=>[a[0]-(O.left-D.left),a[1]-(O.top-D.top)]))),
     at=t=>{const q=q0.map((a,i)=>[a[0]+(q1[i][0]-a[0])*t,a[1]+(q1[i][1]-a[1])*t]),H=K.h3(q);return[K.m4(K.mul(H,si)),K.m4(K.mul(K.h3(q.map(a=>[a[0]-(O.left-D.left),a[1]-(O.top-D.top)])),oi))]};
-  const own=`translate(${ox}px,${oy}px) scale(${u})`;e.classList.toggle('op',!back);st.style.transform=back?own:at(1)[0];
+  const own=`translate(${ox}px,${oy}px) scale(${u})`;e.classList.toggle('op',!back);st.style.transform=back?own:at(far)[0];
   if(quick||K.calm()||!st.animate)return null;
-  const A=[],B=[],N=14;for(let i=0;i<=N;i++){const t=i/N,z=back?1-t:t,v=z<.5?4*z*z*z:1-Math.pow(2-2*z,3)/2,[a,c]=at(v);A.push({transform:a});B.push({transform:c,opacity:Math.min(1,Math.max(0,(v-.25)/.45))})}
+  const A=[],B=[],N=14;for(let i=0;i<=N;i++){const t=i/N,z=back?1-t:t,v=z<.5?4*z*z*z:1-Math.pow(2-2*z,3)/2,a=at(v*far)[0],c=at(v)[1];A.push({transform:a});B.push({transform:c,opacity:Math.min(1,Math.max(0,(v-.25)/.45))})}
   const op={duration:back?300:360,easing:'linear'};st.animate(A,op);o.style.transformOrigin='0 0';return o.animate(B,op)},
 // лист, на котором пишут, подъезжает к глазам и ложится ровно, потом возвращается на место
 near:{el:null,m:'',t:0,id:''},

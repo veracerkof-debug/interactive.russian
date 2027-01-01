@@ -1,7 +1,7 @@
 // Проверка кабинета учителя (kabinet/uchitel/): вход, первая выгрузка в базу, загрузка из базы. Сеть подменена заглушкой.
 // Запуск: node tools/test/kabinet-uchitel.js
 const fs=require('fs'),path=require('path');const html=fs.readFileSync(path.join(__dirname,'../../kabinet/uchitel/index.html'),'utf8');
-let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={vZad,vPeople,pasteNames,loadEntry,zJourSheet,zNewSheet,consSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
+let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={desk,typeTopic,lesson,peopleSheet,closeSheet,vZad,vPeople,pasteNames,loadEntry,zJourSheet,zNewSheet,consSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
 const els={};const mk=id=>({id,innerHTML:'',textContent:'',style:{},dataset:{},hidden:false,value:'',children:[],classList:{add(){},remove(){},toggle(){},contains(){return false}},setAttribute(){},getAttribute(){return null},addEventListener(){},removeEventListener(){},querySelector:()=>mk('q'),querySelectorAll:()=>[],contains:()=>false,focus(){},scrollIntoView(){},closest:()=>null,reportValidity:()=>true,getBoundingClientRect:()=>({top:0,left:0,width:100,height:100})});
 const store={};
 global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
@@ -62,6 +62,11 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   global.navigator.clipboard={writeText:async t=>{server.copied=t}};
   for(const tab of ['today','lesson','book','prog','journal','zad']){T.ui.tab=tab;let ok=true;try{T.render()}catch(e){ok=false;console.log(e.stack)}check(ok&&els.app.innerHTML.length>50,'вкладка '+tab+' рисуется');}
   T.ui.tab='today';T.render();check(!/Задать|band|tiles3/.test(els.app.innerHTML),'на «Сегодня» только главное');
+  // стол: тема прошлых уроков не переписывается, открытое окно держит группу
+  {const g=T.S.groups.B,gid=T.ui.gid;T.ui.dk='B';T.ui.dkA=T.desk().ak;T.render();const k=T.ui.gid,G=T.S.groups[k],d=T.ui.date,L=T.lesson(G,d,true),t0=G.topics.find(x=>x.id===L.topicId),past=Object.keys(G.lessons).filter(x=>x<d).pop();
+    if(past&&t0){const was=G.lessons[past].topicId;G.lessons[past].topicId=t0.id;const name=t0.title,n=G.topics.length;els.dtopic=els.dtopic||{value:'',style:{setProperty(){}}};T.typeTopic('Контрольная работа');const H=T.S.groups[k];
+      check(H.topics.find(x=>x.id===t0.id).title===name&&H.topics.length===n+1&&H.topics.find(x=>x.id===H.lessons[d].topicId).title==='Контрольная работа','новая тема на листе не переписывает прошлый урок');H.lessons[past].topicId=was}
+    T.peopleSheet();const o=T.ORDER||['B','C'],other=o.find(x=>x!==k);T.ui.dk=other;T.ui.dkA=T.desk().ak;T.render();check(T.ui.gid===k,'пока открыто окно, стол не меняет группу');T.closeSheet();T.ui.dk=null;T.ui.gid=gid}
   T.ui.tab='journal';T.render();check(!/jfoot|lgd jl/.test(els.app.innerHTML),'в журнале нет подписей и нижних кнопок');
   // ученики: личные ссылки и вставка списка
   T.ui.gid='B';T.ui.tab='today';const nB=T.S.groups.B.students.length;

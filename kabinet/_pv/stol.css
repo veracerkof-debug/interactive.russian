@@ -12,7 +12,7 @@
 .dsk :focus-visible{outline:2px solid #18181A;outline-offset:1px;box-shadow:0 0 0 4px #F4F3F0}
 /* предметы */
 .o-lamp{--i:url(stol/lamp-l.webp);--w:240;--h:240;--x:-98;--y:-98}
-.o-lamp svg{position:absolute;left:50%;top:50%;width:calc(24*var(--v));height:calc(24*var(--v));transform:translate(-50%,-50%)}
+.o-lamp{z-index:4}.o-lamp svg{position:absolute;left:50%;top:50%;width:calc(24*var(--v));height:calc(24*var(--v));transform:translate(-50%,-50%)}
 .o-clock{--i:url(stol/clock-l.webp);--w:150;--h:196;--x:106;--y:-2;--sc:.76}
 .o-clock svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .o-cal{--i:url(stol/calendar-l.webp);--w:112;--h:120;--x:216;--y:15;--sc:.94}

@@ -44,7 +44,7 @@ m4:h=>{const n=h.map(x=>(x/h[8]).toPrecision(9));return`matrix3d(${n[0]},${n[3]}
 // где вещь лежит на столе: углы в единицах макета
 spot:{jou:T=>{const a=T.w>T.h?'ja':'jb',b='jb',[w,h]=T.z.jb;return[K.ap(T.s[a],0,0),K.ap(T.s[b],w,0),K.ap(T.s[b],w,h),K.ap(T.s[a],0,h)]}},
 // o — раскрытая вещь, её страница (.obk) встаёт на место вещи k; back — обратный путь
-dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstElementChild,T=K.T(e.dataset.v),b=o.querySelector('.obk'),D=e.getBoundingClientRect(),O=o.getBoundingClientRect(),[u,ox,oy]=K.v,p=k==='jou'?[T.w>T.h?18:0,7,18,14]:[0,0,0,0];
+dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstElementChild,T=K.T(e.dataset.v),b=o.querySelector('.obk'),D=e.getBoundingClientRect(),O=o.getBoundingClientRect(),[u,ox,oy]=K.v,p=k==='jou'?[T.w>T.h?36:0,12,36,32]:[0,0,0,0];
   const x=O.left-D.left+b.offsetLeft+p[0],y=O.top-D.top+b.offsetTop+p[1],w=b.offsetWidth-p[0]-p[2],h=b.offsetHeight-p[1]-p[3],s=K.spot[k](T),q0=s.map(a=>[a[0]*u+ox,a[1]*u+oy]),q1=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],si=K.inv(K.h3(s)),oi=K.inv(K.h3(q1.map(a=>[a[0]-(O.left-D.left),a[1]-(O.top-D.top)]))),
     at=t=>{const q=q0.map((a,i)=>[a[0]+(q1[i][0]-a[0])*t,a[1]+(q1[i][1]-a[1])*t]),H=K.h3(q);return[K.m4(K.mul(H,si)),K.m4(K.mul(K.h3(q.map(a=>[a[0]-(O.left-D.left),a[1]-(O.top-D.top)])),oi))]};
   const own=`translate(${ox}px,${oy}px) scale(${u})`;e.classList.toggle('op',!back);st.style.transform=back?own:at(1)[0];

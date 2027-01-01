@@ -1,11 +1,14 @@
 /* Генераторы урока B1-1.1 «Таблица шести падежей: вопросы и окончания» (модуль B1-1 «Падежи: система»): тренажёр (11 режимов + «Микс — 20»), тест урока (17 вопросов) и «Формат ТРКИ» (14 вопросов).
    Фабрика получает помощники движка E (engine/README.md) и возвращает {trainer, test}. Слова — только из словаря урока, предыдущих уроков и таблиц урока (образцы: стол, студент, учитель, окно, море, женщина, неделя, тетрадь, дверь).
    Правило: в каждом задании ровно один верный ответ. Падеж определяет стимул: вопрос в скобках («кому?», «с кем?»), предлог («из», «к», «над») или глагол («звонить», «видеть», «работать с»). Неверные варианты — формы того же слова в других падежах; строки, совпадающие с верной формой (женщине = дательный = предложный), из вариантов убираются. Живое и неживое в винительном различаются: студента, но стол; режим «Окончание» даёт только окончание (корень общий у всех форм слова); режим «Множественное число» — только формы таблицы урока (студенты, женщины, тетради), в стимуле — слово во множественном числе.
-   Сцены — по базе героев: Нодира 21, Ахмад 22 (Самарканд; студенты), Реза 34 (переводчик), Кейт 24 (учительница); безымянные: клиент, директор, сотрудник, преподаватель. Дети в деловых сценах не участвуют.
+   Сцены — по базе героев: Нодира 21, Ахмад 22 (Самарканд; друзья, студенты разных вузов), Реза 34 (переводчик), Кейт 24 (учительница); безымянные: клиент, директор, сотрудник, преподаватель. Дети в деловых сценах не участвуют.
    Ступень Л2: инструкция — по-русски из известных команд, ниже перевод (через « — »; знак ударения — U+0301). Знаки ударения в русских текстах ставит словарь stress.extra (одно ударение на слово). */
 RKI.gen(function(E){
 const {P,Y,I,ac,shuffle,sample,rnd,WORDS,tl}=E;
 const A=s=>s.replace(/'/g,"\u0301");
+// форма предлога по первой букве слова: о/об, с/со (верно: «об учителе», «об отчёте», «со студентом»)
+const PRE=(p,w)=>{w=w.toLowerCase();return p==="о"?(/^[аоуэи]/.test(w)?"об":"о"):p==="с"?(/^(?:[сзшж][бвгджзклмнпрстфхцчшщ]|вс|мн)/.test(w)?"со":"с"):p};
+const FP=(fr,lem)=>fr.replace(/(^|\s)(о|с)(?= …)/,(m,a,p)=>a+PRE(p,lem));
 const IN=(ru,uz,en)=>I(A(ru)+" — "+uz,A(ru)+" — "+en,A(ru));
 const INQ=IN("Вы'берите сло'во. Смотри'те на вопро'с.","Soʻzni tanlang. Savolga qarang.","Choose the word. Look at the question.");
 const INP=IN("Вы'берите сло'во. Смотри'те на предло'г.","Soʻzni tanlang. Predlogga qarang.","Choose the word. Look at the preposition.");
@@ -33,6 +36,8 @@ const N={
  drug:["друг","друга","друга","другу","другом","друге",1],
  podruga:["подруга","подругу","подруги","подруге","подругой","подруге",1],
  mama:["мама","маму","мамы","маме","мамой","маме",1],
+ vrach:["врач","врача","врача","врачу","врачом","враче",1],
+ kollega:["коллега","коллегу","коллеги","коллеге","коллегой","коллеге",1],
  direktor:["директор","директора","директора","директору","директором","директоре",1],
  sotrudnik:["сотрудник","сотрудника","сотрудника","сотруднику","сотрудником","сотруднике",1],
  klient:["клиент","клиента","клиента","клиенту","клиентом","клиенте",1],
@@ -60,23 +65,23 @@ function bank(sh,pk){
  const B={};
  // --- вопрос → форма: сила — в стимуле «(кому?)»
  const QF=[
-  [ACC,"кого?","Я вижу … .",POOL("student","uchitel","sotrudnik","direktor","zhenshchina","brat","sestra")],
-  [ACC,"кого?","Мы ждём … .",POOL("uchitel","direktor","student","podruga","zhenshchina","klient")],
+  [ACC,"кого?","Я вижу … .",POOL("student","uchitel","sotrudnik","vrach","zhenshchina","brat","sestra")],
+  [ACC,"кого?","Мы ждём … .",POOL("uchitel","kollega","student","podruga","zhenshchina","klient")],
   [ACC,"кого?","Я люблю … .",POOL("mama","brat","sestra","drug","podruga")],
-  [DAT,"кому?","Я звоню … .",POOL("direktor","sotrudnik","uchitel","student","podruga","zhenshchina","klient")],
-  [DAT,"кому?","Я помогаю … .",POOL("sotrudnik","student","mama","zhenshchina","direktor","brat")],
+  [DAT,"кому?","Я звоню … .",POOL("vrach","sotrudnik","uchitel","student","podruga","zhenshchina","klient")],
+  [DAT,"кому?","Я помогаю … .",POOL("sotrudnik","student","mama","zhenshchina","kollega","brat")],
   [DAT,"кому?","Преподаватель даёт задание … .",POOL("student")],
   [DAT,"кому?","Сотрудник даёт отчёт … .",POOL("direktor")],
   [DAT,"кому?","Нодира пишет письмо … .",POOL("podruga","uchitel","sestra","drug")],
-  [INS,"с кем?","Я иду с … .",POOL("uchitel","direktor","sotrudnik","student","zhenshchina","drug","podruga")],
+  [INS,"с кем?","Я иду с … .",POOL("uchitel","kollega","sotrudnik","student","zhenshchina","drug","podruga")],
   [INS,"с кем?","Реза говорит с … .",POOL("klient","direktor","sotrudnik")],
   [INS,"кем?","Кейт работает … .",POOL("uchitelnitsa")],
-  [PRP,"о ком?","Мы говорим о … .",POOL("direktor","sotrudnik","student","uchitel","zhenshchina","klient")],
-  [PRP,"о ком?","Я думаю о … .",POOL("direktor","student","uchitel","zhenshchina","brat","sestra","drug","podruga")],
+  [PRP,"о ком?","Мы говорим о … .",POOL("vrach","sotrudnik","student","uchitel","zhenshchina","klient")],
+  [PRP,"о ком?","Я думаю о … .",POOL("kollega","student","uchitel","zhenshchina","brat","sestra","drug","podruga")],
   [GEN,"кого?","В отделе нет … .",POOL("direktor","sotrudnik","student","zhenshchina","uchitel")],
   [GEN,"кого?","Это документ для … .",POOL("direktor","sotrudnik","student","uchitel","klient")],
   [GEN,"кого?","Учебник у … .",POOL("student","uchitel","sotrudnik","brat","podruga")],
-  [GEN,"кого?","Я иду от … .",POOL("direktor","sotrudnik","uchitel","student","klient")]
+  [GEN,"кого?","Я иду от … .",POOL("vrach","sotrudnik","uchitel","student","klient")]
  ];
  const BADQ={[ACC]:[NOM,DAT,INS],[DAT]:[NOM,ACC,INS],[INS]:[NOM,ACC,DAT],[PRP]:[NOM,ACC,INS],[GEN]:[NOM,DAT,PRP]};
  const WHYQ={
@@ -88,7 +93,7 @@ function bank(sh,pk){
  };
  B.q=()=>{const x=pk(QF);const k=pk(x[3]);const f=N[k];
   const m=three(k,x[0],BADQ[x[0]]);
-  return {t:"choice",q:[INQ,`(${x[1]}) ${x[2]} (${f[NOM]})`],o:m.o,a:m.a,why:WHYQ[x[0]]};
+  return {t:"choice",q:[INQ,`(${x[1]}) ${FP(x[2],f[NOM])} (${f[NOM]})`],o:m.o,a:m.a,why:WHYQ[x[0]]};
  };
  // --- предлог → форма
  const PF=[
@@ -98,15 +103,15 @@ function bank(sh,pk){
   [GEN,"Это документ для … .",POOL("direktor","sotrudnik","klient")],
   [GEN,"Откуда? Студент идёт с … .",POOL("seminar","rabota","pochta")],
   [GEN,"Учебник у … .",POOL("student","uchitel","sotrudnik")],
-  [GEN,"Я иду от … .",POOL("direktor","uchitel","klient")],
-  [DAT,"Я иду к … .",POOL("direktor","uchitel","sotrudnik","student","dver","more")],
+  [GEN,"Я иду от … .",POOL("vrach","uchitel","klient")],
+  [DAT,"Я иду к … .",POOL("vrach","uchitel","sotrudnik","student","dver","more")],
   [DAT,"Сотрудник идёт к … .",POOL("direktor","uchitel","klient")],
-  [INS,"(с кем?) Я иду с … .",POOL("direktor","uchitel","student","zhenshchina","sotrudnik")],
+  [INS,"(с кем?) Я иду с … .",POOL("kollega","uchitel","student","zhenshchina","sotrudnik")],
   [INS,"Где? Лампа над … .",POOL("stol","okno","dver")],
   [INS,"Где? Кошка под … .",POOL("stol","okno")],
   [INS,"Где? Машина перед … .",POOL("otdel","univer","shkola")],
   [INS,"Где? Парк за … .",POOL("shkola","univer")],
-  [PRP,"Мы говорим о … .",POOL("direktor","student","uchitel","zhenshchina","zachet","otchet")],
+  [PRP,"Мы говорим о … .",POOL("kollega","student","uchitel","zhenshchina","zachet","otchet")],
   [PRP,"Учебник лежит на … .",POOL("stol")],
   [PRP,"Где? Нодира пишет в … .",POOL("tetrad")]
  ];
@@ -119,7 +124,7 @@ function bank(sh,pk){
  };
  B.pr=()=>{const x=pk(PF);const k=pk(x[2]);const f=N[k];
   const m=three(k,x[0],BADP[x[0]]);
-  return {t:"choice",q:[INP,`${x[1]} (${f[NOM]})`],o:m.o,a:m.a,why:WHYP[x[0]]};
+  return {t:"choice",q:[INP,`${FP(x[1],f[NOM])} (${f[NOM]})`],o:m.o,a:m.a,why:WHYP[x[0]]};
  };
  // --- в и на: куда? где?
  const WH=[
@@ -136,7 +141,7 @@ function bank(sh,pk){
  };
  // --- живое и неживое
  const AN=[
-  ["student",["Я вижу … .","Мы ждём … ."]],["uchitel",["Я вижу … .","Мы ждём … ."]],["direktor",["Я вижу … .","Мы ждём … ."]],["sotrudnik",["Я вижу … ."]],["zhenshchina",["Я вижу … .","Мы ждём … ."]],
+  ["student",["Я вижу … .","Мы ждём … ."]],["uchitel",["Я вижу … .","Мы ждём … ."]],["vrach",["Я вижу … .","Мы ждём … ."]],["sotrudnik",["Я вижу … ."]],["zhenshchina",["Я вижу … .","Мы ждём … ."]],
   ["stol",["Я вижу … .","Я покупаю … ."]],["uchebnik",["Я читаю … .","Я покупаю … ."]],["konspekt",["Я пишу … .","Я читаю … ."]],["otchet",["Я пишу … .","Я читаю … ."]],["dokument",["Я читаю … .","Я вижу … ."]],["okno",["Я вижу … .","Он открывает … ."]]
  ];
  B.an=()=>{const x=pk(AN);const k=x[0];const f=N[k];const fr=pk(x[1]);
@@ -146,7 +151,7 @@ function bank(sh,pk){
  };
  // --- глагол → форма (готовые пары: падеж, стимул, ключ слова)
  const VB=[
-  [DAT,"Нодира звонит … . (директор)","direktor"],
+  [DAT,"Нодира звонит … . (врач)","vrach"],
   [DAT,"Преподаватель даёт учебник … . (студент)","student"],
   [DAT,"Реза звонит … . (клиент)","klient"],
   [DAT,"Сотрудник пишет … . (директор)","direktor"],
@@ -172,7 +177,7 @@ function bank(sh,pk){
  const KQ=[
   ["Нодира пишет конспект. (конспект)","что?",["кого?","что?","кому?"]],
   ["Нодира пишет письмо подруге. (подруге)","кому?",["кого?","кому?","с кем?"]],
-  ["Мы говорим о директоре. (о директоре)","о ком?",["кому?","о ком?","кого?"]],
+  ["Мы говорим о враче. (о враче)","о ком?",["кому?","о ком?","кого?"]],
   ["Я жду учителя. (учителя)","кого?",["кому?","кого?","кем?"]],
   ["Кейт работает учительницей. (учительницей)","кем?",["кого?","кем?","кому?"]],
   ["Нодира идёт с подругой. (с подругой)","с кем?",["кому?","кого?","с кем?"]],
@@ -180,7 +185,7 @@ function bank(sh,pk){
   ["Ахмад думает о зачёте. (о зачёте)","о чём?",["о чём?","чему?","чего?"]],
   ["Реза работает с документом. (с документом)","с чем?",["с чем?","чему?","чего?"]],
   ["Сотрудник идёт к директору. (к директору)","к кому?",["к кому?","кого?","с кем?"]],
-  ["Студент звонит директору. (директору)","кому?",["кого?","кому?","о ком?"]],
+  ["Студент звонит врачу. (врачу)","кому?",["кого?","кому?","о ком?"]],
   ["Это документ для сотрудника. (для сотрудника)","для кого?",["с кем?","о ком?","для кого?"]],
   ["Преподаватель даёт студентам задание. (студентам)","кому?",["кому?","кого?","кем?"]],
   ["Учебник лежит на столе. (на столе)","где?",["куда?","где?","откуда?"]],
@@ -193,14 +198,14 @@ function bank(sh,pk){
  // --- окончание: корень общий у всех форм слова, в вариантах — только окончания
  const stemOf=f=>{const s=f.slice(0,6).filter(Boolean);let p=s[0];s.forEach(x=>{while(x.indexOf(p)!==0)p=p.slice(0,-1)});return p};
  const OKQ=[
-  [ACC,"кого?","Я вижу … .",POOL("student","uchitel","sotrudnik","direktor","zhenshchina")],
+  [ACC,"кого?","Я вижу … .",POOL("student","uchitel","sotrudnik","vrach","zhenshchina")],
   [GEN,"кого?","В отделе нет … .",POOL("direktor","sotrudnik","student","zhenshchina","uchitel")],
   [GEN,"чего?","В комнате нет … .",POOL("okno","stol","tetrad","dver","nedelya")],
-  [DAT,"кому?","Я звоню … .",POOL("direktor","sotrudnik","uchitel","student","zhenshchina")],
+  [DAT,"кому?","Я звоню … .",POOL("vrach","sotrudnik","uchitel","student","zhenshchina")],
   [DAT,"к чему?","Нодира идёт к … .",POOL("dver","okno","more","stol")],
-  [INS,"с кем?","Я иду с … .",POOL("direktor","uchitel","student","zhenshchina","sotrudnik")],
+  [INS,"с кем?","Я иду с … .",POOL("kollega","uchitel","student","zhenshchina","sotrudnik")],
   [INS,"чем?","Лампа над … .",POOL("stol","okno","dver")],
-  [PRP,"о ком?","Мы говорим о … .",POOL("direktor","uchitel","student","zhenshchina","sotrudnik")],
+  [PRP,"о ком?","Мы говорим о … .",POOL("vrach","uchitel","student","zhenshchina","sotrudnik")],
   [PRP,"о чём?","Мы говорим о … .",POOL("tetrad","nedelya","more","okno","zachet","otchet")],
   [PRP,"где?","Нодира пишет в … .",POOL("tetrad")]
  ];
@@ -208,7 +213,7 @@ function bank(sh,pk){
   const en=i=>"-"+f[i].slice(st.length);
   const r=en(x[0]);const c=[];[NOM,ACC,GEN,DAT,INS,PRP].forEach(i=>{if(i===NOM)return;const e=en(i);if(e!=="-"&&e!==r&&c.indexOf(e)<0)c.push(e)});
   const m=mk([r,...sh(c).slice(0,2)],r);
-  return {t:"choice",q:[INE,`(${x[1]}) ${x[2].replace("…",st+"…")} (${f[NOM]})`],o:m.o,a:m.a,why:Y(`${f[NOM]} → ${f[x[0]]}: окончание ${r}.`,`${f[NOM]} → ${f[x[0]]}: oxiri ${r}.`,`${f[NOM]} → ${f[x[0]]}: the ending ${r}.`)};
+  return {t:"choice",q:[INE,`(${x[1]}) ${FP(x[2],f[NOM]).replace("…",st+"…")} (${f[NOM]})`],o:m.o,a:m.a,why:Y(`${f[NOM]} → ${f[x[0]]}: окончание ${r}.`,`${f[NOM]} → ${f[x[0]]}: oxiri ${r}.`,`${f[NOM]} → ${f[x[0]]}: the ending ${r}.`)};
  };
  // --- множественное число: только формы таблицы урока
  const PLQ=[
@@ -226,7 +231,7 @@ function bank(sh,pk){
   const others=sh([1,2,3,4].filter(i=>i!==x[0]).map(i=>f[PL+i]).filter(s=>s!==r));
   const c=[others[0]];if(sg&&sg!==r&&sg!==f[PL]&&c.indexOf(sg)<0)c.push(sg);else c.push(others[1]);
   const m=mk([r,...c.filter(Boolean)],r);
-  return {t:"choice",q:[INL,`(${x[1]}) ${x[2]} (${f[PL]} — мн. ч.)`],o:m.o,a:m.a,why:Y(`${f[PL]} → ${r}: множественное число, ${x[1]}`,`${f[PL]} → ${r}: koʻplik, ${x[1]}`,`${f[PL]} → ${r}: the plural, ${x[1]}`)};
+  return {t:"choice",q:[INL,`(${x[1]}) ${FP(x[2],f[NOM])} (${f[PL]} — мн. ч.)`],o:m.o,a:m.a,why:Y(`${f[PL]} → ${r}: множественное число, ${x[1]}`,`${f[PL]} → ${r}: koʻplik, ${x[1]}`,`${f[PL]} → ${r}: the plural, ${x[1]}`)};
  };
  // --- порядок слов (основные порядки принимаются)
  const OR=[
@@ -241,7 +246,7 @@ function bank(sh,pk){
   [["Учебник","лежит","на","столе"],["Учебник лежит на столе"]],
   [["Лампа","над","окном"],["Лампа над окном"]],
   [["Нодира","даёт","тетрадь","Ахмаду"],["Нодира даёт тетрадь Ахмаду","Нодира даёт Ахмаду тетрадь"]],
-  [["Мы","идём","к","директору"],["Мы идём к директору"]]
+  [["Мы","идём","к","врачу"],["Мы идём к врачу"]]
  ];
  B.ord=()=>{const x=pk(OR);
   return {t:"order",q:INO,w:sh(x[0]),a:x[1],end:".",why:Y("Кто? + глагол + кому? кого? куда? с кем? Слова после предлога — в нужном падеже.","Kim? + fe'l + кому? кого? куда? с кем? Predlogdan keyingi soʻz — kerakli kelishikda.","Who? + a verb + кому? кого? куда? с кем? A word after a preposition is in the right case.")};
@@ -265,7 +270,7 @@ MODES.forEach(m=>{for(let k=1;k<m.length;k++)m[k]=E.stressify(m[k])});
 const sig=q=>JSON.stringify([q.q,q.w?q.w.slice().sort():"",q.items||"",q.s||"",q.o?q.o.slice().sort():""]);
 const TRW=WORDS.filter(w=>w[4]===0);   // «повторите» в задания «слова и перевод» не берутся
 const tg=w=>tl(w).replace(/\s*\(.*\)\s*$/,"");
-const qw=w=>ac(w[0]).replace(/\?$/,"");
+const qw=w=>ac(w[0].split(" / ")[0]).replace(/\?$/,"");
 const cls=w=>w[0].indexOf(":")>=0?"v":E.isCore(w)?"n":"o";
 const near=(w)=>{const same=TRW.filter(v=>v!==w&&tg(v)!==tg(w)&&cls(v)===cls(w));return same.length>=2?same:TRW.filter(v=>v!==w&&tg(v)!==tg(w))};
 function buildTR(){
@@ -299,8 +304,8 @@ function buildTRKI(){
  const P1=TRKI_TXT;const T=[];
  const tf=(s,a,r,u,e)=>T.push({t:"choice",p:P1,q:[`«${s}»`,I("Так? — Matnda shundaymi?","Так? — Is it so in the text?","Так?")],o:["Да, так","Нет, не так"],a,why:Y(r,u,e)});
  // порядок ответов намеренно непредсказуем: 0, 1, 1, 0, 1, 0
- tf("Нодира и Ахмад — студенты.",0,"В тексте: «Нодира и Ахмад — студенты университета».","Matnda: «Нодира и Ахмад — студенты университета».","In the text: «Нодира и Ахмад — студенты университета».");
- tf("Семинар в среду.",1,"В тексте: «В понедельник у них семинар».","Matnda: «В понедельник у них семинар».","In the text: «В понедельник у них семинар».");
+ tf("Нодира — студентка.",0,"В тексте: «Нодира — студентка университета».","Matnda: «Нодира — студентка университета».","In the text: «Нодира — студентка университета».");
+ tf("Семинар в среду.",1,"В тексте: «В понедельник у неё семинар».","Matnda: «В понедельник у неё семинар».","In the text: «В понедельник у неё семинар».");
  tf("Нодира пишет конспект в учебнике.",1,"В тексте: «Нодира пишет конспект в тетради…».","Matnda: «Нодира пишет конспект в тетради…».","In the text: «Нодира пишет конспект в тетради…».");
  tf("Во вторник Ахмад звонит Нодире.",0,"В тексте: «Во вторник вечером Ахмад звонит Нодире».","Matnda: «Во вторник вечером Ахмад звонит Нодире».","In the text: «Во вторник вечером Ахмад звонит Нодире».");
  tf("Ахмад идёт в кафе с подругой.",1,"В тексте: «Ахмад идёт в кафе с друзьями».","Matnda: «Ахмад идёт в кафе с друзьями».","In the text: «Ахмад идёт в кафе с друзьями».");
@@ -309,7 +314,7 @@ function buildTRKI(){
  c("Кто даёт студентам задание?",["Директор.","Преподаватель.","Сотрудник."],1,"В тексте: «Преподаватель даёт студентам задание и учебник».","Matnda: «Преподаватель даёт студентам задание и учебник».","In the text: «Преподаватель даёт студентам задание и учебник».");
  c("Когда зачёт?",["В понедельник.","Во вторник.","В среду."],2,"В тексте: «Зачёт в среду».","Matnda: «Зачёт в среду».","In the text: «Зачёт в среду».");
  c("О чём думает Ахмад?",["О зачёте.","О семинаре.","О кафе."],0,"В тексте: «Ахмад читает учебник и думает о зачёте».","Matnda: «Ахмад читает учебник и думает о зачёте».","In the text: «Ахмад читает учебник и думает о зачёте».");
- c("Где Нодира пишет конспект?",["В учебнике.","В тетради.","На столе."],1,"В тексте: «Нодира пишет конспект в тетради».","Matnda: «Нодира пишет конспект в тетради».","In the text: «Нодира пишет конспект в тетради».");
+ c("Где Нодира пишет конспект?",["В учебнике.","В тетради.","В кафе."],1,"В тексте: «Нодира пишет конспект в тетради».","Matnda: «Нодира пишет конспект в тетради».","In the text: «Нодира пишет конспект в тетради».");
  c("Кому Ахмад звонит во вторник?",["Друзьям.","Подруге.","Нодире."],2,"В тексте: «Ахмад звонит Нодире».","Matnda: «Ахмад звонит Нодире».","In the text: «Ахмад звонит Нодире».");
  c("О чём спрашивает Ахмад?",["О тетради.","О конспекте.","О зачёте."],1,"В тексте: «Ахмад … спрашивает о конспекте».","Matnda: «Ахмад … спрашивает о конспекте».","In the text: «Ахмад … спрашивает о конспекте».");
  c("Кому Нодира даёт тетрадь?",["Ахмаду.","Подруге.","Друзьям."],0,"В тексте: «Нодира даёт тетрадь Ахмаду».","Matnda: «Нодира даёт тетрадь Ахмаду».","In the text: «Нодира даёт тетрадь Ахмаду».");

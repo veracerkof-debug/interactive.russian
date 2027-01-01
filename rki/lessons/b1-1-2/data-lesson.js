@@ -18,7 +18,7 @@ LESSON.dlg=[
  {
   "t": "Диалог 2. В кабинете",
   "l": [
-   ["Кейт: ","Здравствуйте! Я ищу мои бумаги.","Assalomu alaykum! Men oʻz qogʻozlarimni qidiryapman.","Hello! I am looking for my papers."],
+   ["Кейт: ","Здравствуйте! Я ищу мои бумаги.","Assalomu alaykum! Men qogʻozlarimni qidiryapman.","Hello! I am looking for my papers."],
    ["Администра'тор: ","Здравствуйте, Кейт. Ваши бумаги в вашей папке. Это в нашем кабинете, на втором этаже. Лифт там.","Assalomu alaykum, Keyt. Sizning qogʻozlaringiz sizning papkangizda. Bu bizning xonamizda, ikkinchi qavatda. Lift oʻsha yerda.","Hello, Kate. Your papers are in your folder. It is in our office, on the second floor. The lift is there."],
    ["Кейт: ","Спасибо. А кого мне спросить?","Rahmat. Kimdan soʻrashim kerak?","Thank you. And whom should I ask?"],
    ["Администра'тор: ","Спросите нашего нового секретаря. Он знает всех учителей.","Bizning yangi kotibimizdan soʻrang. U barcha oʻqituvchilarni biladi.","Ask our new secretary. He knows all the teachers."],
@@ -72,10 +72,10 @@ LESSON.text={
   "Я часто звоню нашей бабушке и нашему дедушке.",
   "Мой лучший друг — Ахмад. Он тоже студент.",
   "Мы часто гуляем в парке около моего университета.",
-  "Я думаю о моих друзьях и о моей семье каждый день.",
+  "Я думаю о своих друзьях и о своей семье каждый день.",
   "Все мои друзья добрые и весёлые.",
   "Этот университет большой и старый. Это университет, в котором я учусь.",
-  "Я люблю мою группу и всех моих учителей.",
+  "Я люблю свою группу и всех своих учителей.",
   "Моя жизнь интересная, и я очень довольна."
  ],
  "u": [
@@ -86,7 +86,7 @@ LESSON.text={
   "Men buvimizga va bobomizga tez-tez qoʻngʻiroq qilaman.",
   "Mening eng yaxshi doʻstim — Ahmad. U ham talaba.",
   "Biz universitetim yaqinidagi bogʻda tez-tez sayr qilamiz.",
-  "Men har kuni doʻstlarim va oilam haqida oʻylayman.",
+  "Men har kuni oʻz doʻstlarim va oilam haqida oʻylayman.",
   "Mening barcha doʻstlarim mehribon va quvnoq.",
   "Bu universitet katta va eski. Bu men oʻqiydigan universitet.",
   "Men oʻz guruhimni va barcha oʻqituvchilarimni yaxshi koʻraman.",

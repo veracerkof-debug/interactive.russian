@@ -21,8 +21,8 @@ LESSON.dlg=[
  {"t":"Диалог 3. Договор","l":[
   ["Ержа'н: ","Реза, договор готов?","Reza, shartnoma tayyormi?","Reza, is the contract ready?"],
   ["Ре'за: ","Да. Вот договор на русском языке.","Ha. Mana rus tilidagi shartnoma.","Yes. Here is the contract in Russian."],
-  ["Ержа'н: ","Спасибо. Где моя должность?","Rahmat. Mening lavozimim qayerda?","Thank you. Where is my position?"],
-  ["Ре'за: ","В договоре написано: программист.","Shartnomada yozilgan: dasturchi.","It is written in the contract: programmer."],
+  ["Ержа'н: ","Спасибо. А моя должность там есть?","Rahmat. Lavozimim ham bormi?","Thank you. Is my position there too?"],
+  ["Ре'за: ","Да. В договоре написано: программист.","Ha. Shartnomada yozilgan: dasturchi.","Yes. It is written in the contract: programmer."],
   ["Ержа'н: ","Хорошо. Я подпишу договор в пятницу.","Yaxshi. Shartnomani juma kuni imzolayman.","Good. I will sign the contract on Friday."]
  ]}
 ];
@@ -30,16 +30,16 @@ LESSON.dlg.forEach(d=>d.l.forEach(r=>{r[0]=AL(r[0])}));
 }
 LESSON.sit=[
  {"t":"Объявление","l":[
-  ["Нодира и Ахмад — студенты университета. На двери объявление: «Собрание студентов в среду, в четыре часа. Приходите!»","Nodira va Ahmad — universitet talabalari. Eshikda eʼlon: «Talabalar yigʻilishi chorshanba kuni, soat toʻrtda. Keling!»","Nodira and Ahmad are students of the university. There is a notice on the door: «A meeting of students on Wednesday, at four o'clock. Come!»"],
+  ["Нодира и Ахмад — студенты. На двери объявление: «Собрание студентов в среду, в четыре часа. Приходите!»","Nodira va Ahmad — talabalar. Eshikda eʼlon: «Talabalar yigʻilishi chorshanba kuni, soat toʻrtda. Keling!»","Nodira and Ahmad are students. There is a notice on the door: «A meeting of students on Wednesday, at four o'clock. Come!»"],
   ["Около двадцати студентов идут на собрание. Нодира идёт с подругой, Ахмад — с друзьями.","Yigirmaga yaqin talaba yigʻilishga boradi. Nodira dugonasi bilan, Ahmad doʻstlari bilan boradi.","About twenty students are going to the meeting. Nodira is going with a friend, Ahmad with his friends."]
  ]},
  {"t":"Заявление","l":[
   ["Кейт — учительница английского. Она хочет записаться на курсы русского языка.","Keyt — ingliz tili oʻqituvchisi. U rus tili kurslariga yozilmoqchi.","Kate is an English teacher. She wants to sign up for the Russian language courses."],
-  ["Кейт пишет заявление: «Я, Кейт Браун, хочу записаться на курсы русского языка. Справка с работы у меня есть. Прошу вас помочь мне».","Keyt ariza yozyapti: «Men, Keyt Braun, rus tili kurslariga yozilmoqchiman. Ishdan maʼlumotnoma menda bor. Sizdan menga yordam berishingizni soʻrayman».","Kate is writing an application: «I, Kate Brown, want to sign up for the Russian language courses. I have a note from work. I ask you to help me»."]
+  ["Кейт пишет заявление: «Я, Кейт Браун, хочу записаться на курсы русского языка. Справка с работы у меня есть. Прошу записать меня в группу».","Keyt ariza yozyapti: «Men, Keyt Braun, rus tili kurslariga yozilmoqchiman. Ishdan maʼlumotnoma menda bor. Meni guruhga yozib qoʻyishingizni soʻrayman».","Kate is writing an application: «I, Kate Brown, want to sign up for the Russian language courses. I have a note from work. I ask you to put me in the group»."]
  ]},
  {"t":"Договор и должность","l":[
   ["Реза — переводчик. Его должность — переводчик. Ержан — программист. Это его должность.","Reza — tarjimon. Uning lavozimi — tarjimon. Yerjan — dasturchi. Bu uning lavozimi.","Reza is a translator. His position is translator. Yerzhan is a programmer. This is his position."],
-  ["Ержан читает договор о работе. В пятницу он подпишет договор.","Yerjan ish haqidagi shartnomani oʻqiyapti. Juma kuni u shartnomani imzolaydi.","Yerzhan is reading the contract about work. On Friday he will sign the contract."]
+  ["Ержан читает договор о работе. Он говорит: «В пятницу я подпишу договор».","Yerjan ish haqidagi shartnomani oʻqiyapti. U aytadi: «Juma kuni shartnomani imzolayman».","Yerzhan is reading the contract about work. He says: «On Friday I will sign the contract»."]
  ]}
 ];
 LESSON.text={
@@ -52,7 +52,7 @@ LESSON.text={
   "Я хочу записаться на эти курсы, поэтому пишу заявление.",
   "Для заявления мне нужна справка с работы.",
   "Мой друг Реза помог мне с заявлением.",
-  "Я приеду в Самарканд в субботу и буду жить у вас.",
+  "Я приеду в Самарканд в субботу и буду жить у тебя.",
   "Мы будем гулять по городу с твоими друзьями.",
   "Напиши мне об уроках и о погоде.",
   "Желаю тебе здоровья и успехов.",
@@ -67,7 +67,7 @@ LESSON.text={
   "Men bu kurslarga yozilmoqchiman, shuning uchun ariza yozyapman.",
   "Ariza uchun menga ishdan maʼlumotnoma kerak.",
   "Doʻstim Reza menga ariza bilan yordam berdi.",
-  "Men shanba kuni Samarqandga kelaman va sizlarning uyingizda yashayman.",
+  "Men shanba kuni Samarqandga kelaman va sening uyingda yashayman.",
   "Biz shahar boʻylab sening doʻstlaring bilan sayr qilamiz.",
   "Menga darslar va ob-havo haqida yoz.",
   "Senga sogʻliq va muvaffaqiyat tilayman.",
@@ -94,7 +94,7 @@ LESSON.models=[
  {"ru":"Объявление! Собрание студентов в среду, в четыре часа, в университете. Будет около двадцати человек. Приходите!",
   "uz":"Eʼlon! Talabalar yigʻilishi chorshanba kuni, soat toʻrtda, universitetda. Yigirmaga yaqin odam boʻladi. Keling!",
   "en":"Notice! A meeting of students on Wednesday, at four o'clock, at the university. About twenty people will be there. Come!"},
- {"ru":"Заявление. Я, Нодира Рахимова, хочу записаться на курсы английского языка. Справка из университета у меня есть. Прошу вас помочь мне. Спасибо за помощь. Нодира Рахимова",
-  "uz":"Ariza. Men, Nodira Rahimova, ingliz tili kurslariga yozilmoqchiman. Universitetdan maʼlumotnoma menda bor. Sizdan menga yordam berishingizni soʻrayman. Yordam uchun rahmat. Nodira Rahimova",
-  "en":"Application. I, Nodira Rahimova, want to sign up for the English language courses. I have a note from the university. I ask you to help me. Thank you for your help. Nodira Rahimova"}
+ {"ru":"Заявление. Я, Нодира Рахимова, хочу записаться на курсы английского языка. Справка из университета у меня есть. Прошу записать меня в группу. Спасибо за помощь. Нодира Рахимова",
+  "uz":"Ariza. Men, Nodira Rahimova, ingliz tili kurslariga yozilmoqchiman. Universitetdan maʼlumotnoma menda bor. Meni guruhga yozib qoʻyishingizni soʻrayman. Yordam uchun rahmat. Nodira Rahimova",
+  "en":"Application. I, Nodira Rahimova, want to sign up for the English language courses. I have a note from the university. I ask you to put me in the group. Thank you for your help. Nodira Rahimova"}
 ];

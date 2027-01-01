@@ -25,7 +25,8 @@ window.RKI_COURSE={
   "A2-10":{ru:"Какой? Лучше?",uz:"Qanday? Yaxshiroq?",en:"What kind? Better?"},
   "A2-11":{ru:"Потому что, чтобы, если",uz:"Chunki, uchun, agar",en:"Because, in order to, if"},
   "A2-12":{ru:"Кто-то и никто",uz:"Kimdir va hech kim",en:"Someone and no one"},
-  "A2-13":{ru:"Всё вместе",uz:"Hammasi birga",en:"All together"}
+  "A2-13":{ru:"Всё вместе",uz:"Hammasi birga",en:"All together"},
+  "B1-1":{ru:"Падежи: система",uz:"Kelishiklar tizimi",en:"The case system"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -277,7 +278,17 @@ window.RKI_COURSE={
   {id:"a2-13-2",n:"A2-13.2",module:"A2-13",title:{ru:"Числительные в предложении",uz:"Gapda sonlar",en:"Numerals in a sentence"},
    sub:{ru:"один день, два дня, пять дней",uz:"один день, два дня, пять дней",en:"один день, два дня, пять дней"}},
   {id:"a2-13-3",n:"A2-13.3",module:"A2-13",title:{ru:"Письмо и открытка; итоговый тест A2",uz:"Xat va otkritka; A2 yakuniy test",en:"Letter and postcard; final A2 test"},
-   sub:{ru:"письмо, открытка, итоговый тест",uz:"письмо, открытка, итоговый тест",en:"письмо, открытка, итоговый тест"}}
+   sub:{ru:"письмо, открытка, итоговый тест",uz:"письмо, открытка, итоговый тест",en:"письмо, открытка, итоговый тест"}},
+  {id:"b1-1-1",n:"B1-1.1",module:"B1-1",title:{ru:"Таблица шести падежей: вопросы и окончания",uz:"Oltita kelishik: savollar va qoʻshimchalar",en:"Six cases: questions and endings"},
+   sub:{ru:"шесть падежей, вопросы, окончания",uz:"шесть падежей, вопросы, окончания",en:"шесть падежей, вопросы, окончания"}},
+  {id:"b1-1-2",n:"B1-1.2",module:"B1-1",title:{ru:"Прилагательные и местоимения в падежах",uz:"Sifat va olmoshlar kelishiklarda",en:"Adjectives and pronouns in cases"},
+   sub:{ru:"мой, этот, весь, который",uz:"мой, этот, весь, который",en:"мой, этот, весь, который"}},
+  {id:"b1-1-3",n:"B1-1.3",module:"B1-1",title:{ru:"Множественное число: друзья, дети, люди, имена",uz:"Koʻplik: doʻstlar, bolalar, odamlar, ismlar",en:"Plural: friends, children, people, names"},
+   sub:{ru:"друзья, дети, люди, имена",uz:"друзья, дети, люди, имена",en:"друзья, дети, люди, имена"}},
+  {id:"b1-1-4",n:"B1-1.4",module:"B1-1",title:{ru:"Числительные в падежах",uz:"Sonlar kelishiklarda",en:"Numerals in cases"},
+   sub:{ru:"два, пять, двадцать, сто",uz:"два, пять, двадцать, сто",en:"два, пять, двадцать, сто"}},
+  {id:"b1-1-5",n:"B1-1.5",module:"B1-1",title:{ru:"Контроль: все падежи в одном тексте",uz:"Nazorat: hamma kelishiklar bir matnda",en:"Review: all cases in one text"},
+   sub:{ru:"все падежи в одном тексте",uz:"все падежи в одном тексте",en:"все падежи в одном тексте"}}
 
  ]
 };

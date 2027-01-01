@@ -1,6 +1,6 @@
 // Данные урока B1-1.3 «Множественное число: друзья, дети, люди, имена» (модуль B1-1 «Падежи: система»): диалоги, ситуации, текст «Праздник в субботу», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения (кроме подписей реплик): знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ); -mi слитно.
-// Граница знаний: слова A1-0 … A2-13.3 и слова этого урока; формы множественного числа, которых не было раньше (братьям, сёстрам, соседях, глазам, ушам, сотрудникам, родственникам…), даются в таблицах теории. Единая формула модуля (дословно в теории): «Кто́? Кого́? Кому́? Кем? О ком? — шесть падежей. Мой, э́тот, весь, все меняются, как существи́тельное. Двадцать, пятьдеся́т, сто тоже склоняются.»
+// Граница знаний: слова A1-0 … A2-13.3 и слова этого урока; формы множественного числа, которых не было раньше (братьям, сёстрам, соседях, глазам, ушам, сотрудникам, родственникам…), даются в таблицах теории. Единая формула модуля (дословно в теории): «Кто́? Кого́? Кому́? Кем? О ком? — шесть падеже́й. Мой, э́тот, весь, все меняются, как существи́тельное. Двадцать, пятьдеся́т, сто то́же склоня́ются.»
 // Герои (канон docs/rki-geroi): Алишер 12 и Нодира 21 (Самарканд; брат и сестра; Нодира — студентка), Ахмад 22 (Самарканд, студент, друг Нодиры), Кейт 24 (Ташкент, учительница английского в частной школе), Реза 34 (Ташкент, переводчик). Кейт и Реза — знакомые, говорят на «вы».
 {const AL=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
 LESSON.dlg=[
@@ -27,7 +27,7 @@ LESSON.dlg=[
   "t": "Диалог 3. Задание для школы",
   "l": [
    ["Алише'р: ","Нодира, мне нужна помощь. Учитель просит написать о семье.","Nodira, menga yordam kerak. Oʻqituvchi oila haqida yozishni soʻrayapti.","Nodira, I need help. The teacher asks us to write about the family."],
-   ["Ноди'ра: ","Хорошо. Расскажи о родителях, о бабушке и о дедушке.","Yaxshi. Ota-onang, buving va bobong haqida yoz.","Fine. Tell about our parents, grandmother and grandfather."],
+   ["Ноди'ра: ","Хорошо. Расскажи о родителях, о бабушке и о дедушке.","Yaxshi. Ota-onang, buving va bobong haqida yoz.","Fine. Tell about your parents, grandmother and grandfather."],
    ["Алише'р: ","А братья и сёстры? У меня нет братьев. Одна сестра — это ты.","Aka-ukalar va opa-singillar-chi? Mening aka-ukam yoʻq. Bitta opam bor — bu sensan.","And brothers and sisters? I have no brothers. One sister — that is you."],
    ["Ноди'ра: ","А у меня нет сестёр. У меня только брат. Пиши: «У меня сестра Нодира».","Menda esa opa-singil yoʻq. Faqat ukam bor. Yoz: «Mening opam Nodira».","And I have no sisters. I have only a brother. Write: «I have a sister, Nodira»."],
    ["Алише'р: ","Можно написать о соседях? Я знаю их имена.","Qoʻshnilar haqida yozsam boʻladimi? Men ularning ismlarini bilaman.","May I write about the neighbours? I know their names."],
@@ -68,8 +68,8 @@ LESSON.text={
   "Мама готовит обед и заботится о гостях.",
   "Родственники приезжают из разных городов.",
   "Нодира давно ждёт родственников.",
-  "Гости собираются в доме вечером.",
-  "Дети играют с детьми, а родители говорят о работе, о городах и о друзьях.",
+  "Гости собираются в доме днём.",
+  "Дети играют во дворе, а родители говорят о работе, о городах и о друзьях.",
   "Вечером она прощается с друзьями и родственниками и говорит всем: «Спасибо!»",
   "Потом она пишет друзьям письмо о празднике."
  ],
@@ -80,8 +80,8 @@ LESSON.text={
   "Ona tushlik tayyorlaydi va mehmonlar haqida qaygʻuradi.",
   "Qarindoshlar turli shaharlardan keladi.",
   "Nodira qarindoshlarini anchadan beri kutyapti.",
-  "Mehmonlar kechqurun uyga yigʻiladi.",
-  "Bolalar bolalar bilan oʻynaydi, ota-onalar esa ish, shaharlar va doʻstlar haqida gaplashadi.",
+  "Mehmonlar kunduzi uyga yigʻiladi.",
+  "Bolalar hovlida oʻynaydi, ota-onalar esa ish, shaharlar va doʻstlar haqida gaplashadi.",
   "Kechqurun u doʻstlari va qarindoshlari bilan xayrlashadi va hammaga «Rahmat!» deydi.",
   "Keyin u doʻstlariga bayram haqida xat yozadi."
  ],
@@ -92,8 +92,8 @@ LESSON.text={
   "Mother cooks dinner and takes care of the guests.",
   "The relatives arrive from different cities.",
   "Nodira has been waiting for her relatives for a long time.",
-  "The guests gather in the house in the evening.",
-  "The children play with the children, and the parents talk about work, cities and friends.",
+  "The guests gather in the house in the daytime.",
+  "The children play in the yard, and the parents talk about work, cities and friends.",
   "In the evening she says goodbye to her friends and relatives and says «Thank you!» to everyone.",
   "Then she writes a letter about the party to her friends."
  ]

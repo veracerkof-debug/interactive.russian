@@ -8,8 +8,8 @@ const P=(a,b,c)=>`<p>${NT(a,b,c)}</p>`;
 const BT=(a,b,c)=>NT(a,b,c),MT=NT;
 const HD=(tag,cls,a,b,c)=>`<${tag}${cls?` class="${cls}"`:""}>${NT(a,b,c)}</${tag}>`;
 // таблица: head — [ru,uz,en] столбцов; rows — [ячейка, …], ячейка — строка (русский материал), [uz,en] (метаязык) или [ru,uz,en]
-const cell=c=>typeof c==="string"?`<td class="ru">${fmt(c)}</td>`:c.length===3?`<td>${ru?fmt(c[0]):fmt(nat(c[1],c[2],""))}</td>`:`<td>${ru?"":fmt(nat(c[0],c[1],""))}</td>`;
-const TBL=(head,rows)=>`<div class="card tw"><table>${head?`<tr>${head.map(h=>`<th>${BT(h[0],h[1],h[2])}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(cell).join("")}</tr>`).join("")}</table></div>`;
+const cell=(c,st)=>typeof c==="string"?`<td class="ru"${st}>${fmt(c)}</td>`:c.length===3?`<td${st}>${ru?fmt(c[0]):fmt(nat(c[1],c[2],""))}</td>`:`<td${st}>${ru?"":fmt(nat(c[0],c[1],""))}</td>`;
+const TBL=(head,rows,compact=1)=>{const st=compact?' style="padding:5px 2px"':"";return `<div class="card tw"${compact?' style="padding:4px 4px"':""}><table${compact?` style="font-size:${compact===2?12:12.5}px"`:""}>${head?`<tr>${head.map(h=>`<th${st}>${BT(h[0],h[1],h[2])}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(c=>cell(c,st)).join("")}</tr>`).join("")}</table></div>`};
 const NOTE=(title,body)=>`<div class="note"><b>${/[?!]$/.test(title)?title:title+"."}</b> ${body}</div>`;
 const nW=WORDS.length;
 const nR=ALL.filter(e=>e.req).length,mR=ALL.filter(e=>e.req).reduce((a,e)=>a+(e.min||0),0);
@@ -21,21 +21,17 @@ const textB=`<div class="card"><h3 style="margin-top:0">${fmt(nat(L.textT[0],L.t
 const goalRu=`Выбрать падеж и окончание: сначала вопрос и предлог, потом слово (на что оно оканчивается). Прочитать таблицу шести падежей: стол, студент, женщина, окно.`;
 const goalUz=`Kelishikni va oxirini (qoʻshimchani) tanlash: avval savol va predlog, keyin soʻz (u nima bilan tugaydi). Oltita kelishik jadvalini oʻqish.`;
 const goalEn=`To choose the case and the ending: first the question and the preposition, then the word (what it ends in). To read the table of six cases on the models (стол, студент, женщина, окно).`;
-const compUz=[`Oʻzbek tilida ham oltita kelishik bor, lekin ular rus kelishiklariga bir-bir mos kelmaydi. Oʻzbekcha qoʻshimcha hamma soʻzda bir xil («-ga»: direktorga, daftarga), ruscha oxiri soʻzga bogʻliq: кому? — директору, тетради, окну.`];
-const compEn=[`English nouns do not change by case; in Russian the ending shows the role: «Сотрудник даёт отчёт директору» — отчёт is the thing, директору is the receiver. The ending also depends on the word: директору, тетради, окну. One English «to» is two Russian cases: «в отдел» (accusative) and «директору» (dative).`];
+const compUz=[`Oʻzbek tilida ham oltita kelishik bor, lekin ular ruscha oltitasiga bir-bir mos kelmaydi. Oʻzbekcha qoʻshimcha deyarli hamma soʻzda bir xil («-ga»: direktorga, daftarga), ruscha oxiri soʻzga bogʻliq: кому? — директору, тетради, окну.`,`Oʻzbekcha: bosh (kim?), qaratqich (kimning?), tushum (kimni?), joʻnalish (kimga?), oʻrin-payt (kimda?), chiqish (kimdan?). Ruscha: именительный = bosh; родительный = qaratqich + chiqish (из, от, с, у); дательный = joʻnalish (кому?); винительный = tushum (кого? что?) + «в/на + куда?»; творительный = bilan / vosita kelishigi (с кем?); предложный = «о ком?» (haqida) + «в/на + где?» (oʻrin-payt).`];
+const compEn=[`English nouns do not change by case; in Russian the ending shows the role: «Сотрудник даёт отчёт директору» — отчёт is the thing, директору is the receiver. The ending also depends on the word: директору, тетради, окну. One English «to» is two Russian cases: «в отдел» (accusative) and «директору» (dative).`,`The six questions cover the English «of, to, with, about»: кого? = whom / of whom; кому? = to whom; кем? = with / by whom; о ком? = about whom.`];
 const compare=ru?"":NOTE(BT("Если сравнить с вашим языком","Ona tilingiz bilan solishtirsak","Compared with your language"),`<ul style="margin:6px 0 0 18px;padding:0">${(S.lang==="uz"?compUz:compEn).map(t=>`<li>${fmt(t)}</li>`).join("")}</ul>`);
-const FORMULA_RU="Кто́? Кого́? Кому́? Кем? О ком? — шесть падежей. Мой, э́тот, весь, все меняются, как существи́тельное. Двадцать, пятьдеся́т, сто тоже склоняются.";
-const FORMULA_TR_UZ="Кто́? Кого́? Кому́? Кем? О ком? = kim? kimni? kimga? kim bilan? kim haqida? — oltita kelishik. Мой, э́тот, весь, все = ot kabi o‘zgaradi. Двадцать, пятьдеся́т, сто = ular ham o‘zgaradi.";
+const FORMULA_RU="Кто́? Кого́? Кому́? Кем? О ком? — шесть падеже́й. Мой, э́тот, весь, все меняются, как существи́тельное. Двадцать, пятьдеся́т, сто то́же склоня́ются.";
+const FORMULA_TR_UZ="Кто́? Кого́? Кому́? Кем? О ком? = kim? kimni? kimga? kim bilan? kim haqida? — oltita kelishik. Мой, э́тот, весь, все = ot kabi oʻzgaradi. Двадцать, пятьдеся́т, сто = ular ham oʻzgaradi.";
 const FORMULA_TR_EN="Кто́? Кого́? Кому́? Кем? О ком? = who? whom? to whom? with whom? about whom? — six cases. Мой, э́тот, весь, все = change like a noun. Двадцать, пятьдеся́т, сто = also change.";
 return `<h1>${esc(nat(L.title.uz,L.title.en,L.title.ru))}</h1>
 <div class="goal"><b>${BT("Цель урока","Darsning maqsadi","Aim of the lesson")}.</b> ${NT(goalRu,goalUz,goalEn)} ${NT(`Слова урока: вкладка «${tabN("voc")}».`,`Dars soʻzlari: «${tabN("voc")}» boʻlimi.`,`The words of the lesson: the «${tabN("voc")}» tab.`)}</div>
 ${HD("h2","part","Часть 1. Читаем","1-qism. Oʻqiymiz","Part 1. Reading")}${HD("h3","","Диалоги","Dialoglar","Dialogues")}${dlg}
 ${HD("h3","","Слова урока","Dars soʻzlari","Words of the lesson")}
 ${grid}
-${HD("h3","","Как читать","Qanday oʻqiladi","How to read")}
-<ul>
-<li>${NT("Ударение: склоня́ться, оконча́ние, семина́р, конспе́кт, уче́бник, докуме́нт, отде́л, сотру́дник, дире́ктор.","Urgʻu: склоня́ться, оконча́ние, семина́р, конспе́кт, уче́бник, докуме́нт, отде́л, сотру́дник, дире́ктор.","Stress: склоня́ться, оконча́ние, семина́р, конспе́кт, уче́бник, докуме́нт, отде́л, сотру́дник, дире́ктор.")}</li>
-</ul>
 ${HD("h3","","Текст","Matn","Text")}${textB}
 ${HD("h2","part","Часть 2. Правила","2-qism. Qoidalar","Part 2. The rules")}
 ${HD("h3","","1. Формула модуля","1. Modul formulasi","1. The formula of the module")}
@@ -44,7 +40,7 @@ ${HD("h3","","2. Шесть падежей и их вопросы","2. Oltita ke
 ${TBL([["Падеж","Kelishik","Case"],["Вопрос","Savol","Question"],["Пример","Misol","Example"]],[["именительный","кто? что?","Это студент."],["винительный","кого? что?","Я вижу студента."],["родительный","кого? чего?","Нет студента."],["дательный","кому? чему?","Я звоню студенту."],["творительный","кем? чем?","Я говорю со студентом."],["предложный","о ком? о чём?","Я думаю о студенте."]])}
 ${compare}
 ${HD("h3","","3. Таблица окончаний","3. Oxirlar (qoʻshimchalar) jadvali","3. The table of endings")}
-${TBL([["Вопрос","Savol","Question"],["мужской","erkak","masc."],["средний","oʻrta","neuter"],["-а, -я","-а, -я","-а, -я"],["-ь","-ь","-ь"]],[["кто? что?","—","-о, -е","-а, -я","-ь"],["кого? что?","— / -а","-о, -е","-у, -ю","-ь"],["кого? чего?","-а, -я","-а, -я","-ы, -и","-и"],["кому? чему?","-у, -ю","-у, -ю","-е","-и"],["кем? чем?","-ом, -ем","-ом, -ем","-ой, -ей","-ью"],["о ком? о чём?","-е","-е","-е","-и"]])}
+${TBL([["Вопрос","Savol","Question"],["мужской","erkak","masc."],["средний","oʻrta","neuter"],["-а, -я","-а, -я","-а, -я"],["жен. -ь","ayol -ь","fem. -ь"]],[["кто? что?","—","-о, -е","-а, -я","-ь"],["кого? что?","— / -а","-о, -е","-у, -ю","-ь"],["кого? чего?","-а, -я","-а, -я","-ы, -и","-и"],["кому? чему?","-у, -ю","-у, -ю","-е","-и"],["кем? чем?","-ом, -ем","-ом, -ем","-ой, -ей","-ью"],["о ком? о чём?","-е","-е","-е","-и"]])}
 ${P("Мягкое слово: -я, -ю, -ем, -ей (учитель — учителя; неделя — недели).","Yumshoq soʻz: -я, -ю, -ем, -ей (учитель — учителя; неделя — недели).","A soft word: -я, -ю, -ем, -ей (учитель — учителя; неделя — недели).")}
 ${HD("h3","","4. Образцы: мужской род","4. Namunalar: erkak jinsi","4. Models: masculine")}
 ${TBL([["Вопрос","Savol","Question"],["стол","stol","table"],["студент","talaba","student"],["учитель","oʻqituvchi","teacher"]],[["кто? что?","стол","студент","учитель"],["кого? что?","стол","студента","учителя"],["кого? чего?","стола","студента","учителя"],["кому? чему?","столу","студенту","учителю"],["кем? чем?","столом","студентом","учителем"],["о ком? о чём?","о столе","о студенте","об учителе"]])}
@@ -63,9 +59,7 @@ ${HD("h3","","8. Как выбрать падеж","8. Kelishikni qanday tanlash
 ${P("Три шага: 1) вопрос; 2) предлог; 3) глагол. «Я звоню … (директор)»: кому? — директору. Видеть, любить, ждать — кого? Звонить, писать, помогать, давать — кому? Работать, быть — кем? Думать, говорить — о ком? о чём?","Uch qadam: 1) savol; 2) predlog; 3) fe'l. «Я звоню … (директор)»: кому? — директору. Видеть, любить, ждать — кого? Звонить, писать, помогать, давать — кому? Работать, быть — кем? Думать, говорить — о ком? о чём?","Three steps: 1) the question; 2) the preposition; 3) the verb. «Я звоню … (директор)»: кому? — директору. Видеть, любить, ждать — кого? Звонить, писать, помогать, давать — кому? Работать, быть — кем? Думать, говорить — о ком? о чём?")}
 ${HD("h3","","9. Ошибки, которых надо избегать","9. Qochish kerak boʻlgan xatolar","9. Mistakes to avoid")}
 ${P("✗ «Я звоню директор» (нужно: директору — кому?); ✗ «Я пишу студента» (нужно: студенту — кому?); ✗ «Мы говорим о зачёт» (нужно: о зачёте — о чём?); ✗ «Я иду в отделе» (нужно: в отдел — куда?); ✗ «Нет тетрадь» (нужно: тетради — чего?). Слово после предлога не стоит в именительном падеже.","✗ «Я звоню директор» (kerak: директору — кому?); ✗ «Я пишу студента» (kerak: студенту — кому?); ✗ «Мы говорим о зачёт» (kerak: о зачёте — о чём?); ✗ «Я иду в отделе» (kerak: в отдел — куда?); ✗ «Нет тетрадь» (kerak: тетради — чего?). Predlogdan keyin soʻz bosh kelishikda turmaydi.","✗ «Я звоню директор» (you need: директору — кому?); ✗ «Я пишу студента» (you need: студенту — кому?); ✗ «Мы говорим о зачёт» (you need: о зачёте — о чём?); ✗ «Я иду в отделе» (you need: в отдел — куда?); ✗ «Нет тетрадь» (you need: тетради — чего?). After a preposition the word is not in the nominative.")}
-${HD("h2","part","Часть 3. Образцы","3-qism. Namunalar","Part 3. Models")}
-${MODELS.map(m=>`<div class="card"><p class="ru">${fmt(m.ru)}</p>${trF(m.uz,m.en)}</div>`).join("")}
-${HD("h2","part","Часть 4. Проверьте себя","4-qism. Oʻzingizni tekshiring","Part 4. Check yourself")}
+${HD("h2","part","Часть 3. Проверьте себя","3-qism. Oʻzingizni tekshiring","Part 3. Check yourself")}
 <ul>
 <li>${NT("Я знаю шесть падежей и их вопросы: кто? кого? кому? кем? о ком?","Men oltita kelishikni va ularning savollarini bilaman: кто? кого? кому? кем? о ком?","I know the six cases and their questions: кто? кого? кому? кем? о ком?")}</li>
 <li>${NT("Я читаю таблицу окончаний: студент — студенту, женщина — женщине, окно — окну, тетрадь — тетради.","Men oxirlar jadvalini oʻqiyman: студент — студенту, женщина — женщине, окно — окну, тетрадь — тетради.","I read the table of endings: студент — студенту, женщина — женщине, окно — окну, тетрадь — тетради.")}</li>

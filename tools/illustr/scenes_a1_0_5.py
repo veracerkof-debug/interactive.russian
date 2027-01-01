@@ -19,7 +19,7 @@ def klass():
             ('ЭДИК', dict(skin=4, hair='h_black', style='short', top='green', bottom='navy'), 'teen')]
     for i, (nm, kw, age) in enumerate(kids):
         h = 255 if age == 'child' else 290
-        o += person(195 + i * 125, 510, h, age=age, arms=('down', 'wave') if i == 1 else ('down', 'down'), expr='smile', deco=badge(nm), **kw)
+        o += person(195 + i * 125, 510, h, age=age, arms=('down', 'wave') if i == 1 else ('down', 'down'), expr='smile', deco=badge(nm, age=age), **kw)
     o += person(738, 510, 335, skin=3, hair='h_black', style='short', top='orange', bottom='navy', arms=('wave', 'down'), expr='smile')
     return o
 

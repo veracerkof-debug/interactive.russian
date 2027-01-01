@@ -241,7 +241,7 @@ function vJournal(){
   head('Журнал',true);
   let h=`<div class="qsw" role="group" aria-label="Четверть">${['I','II','III','IV'].map((r,i)=>`<button data-jq="${i}" class="${ui.jq===i?'on':''}" aria-pressed="${ui.jq===i}" aria-label="${r} четверть">${r}</button>`).join('')}<span>четверть</span></div>`;
   const ds=qDates(g,ui.jq),gv=ui.jv==='g';
-  h=`<div class="jtop">${h}<div class="qsw jv" role="group" aria-label="Вид журнала"><button data-jv="t" class="${gv?'':'on'}" aria-pressed="${!gv}">Таблица</button><button data-jv="g" class="${gv?'on':''}" aria-pressed="${gv}">Графика</button></div></div>`;
+  h=`<div class="jtop">${h}<button class="jv" data-jv="${gv?'t':'g'}"><svg viewBox="0 0 24 24" aria-hidden="true">${gv?ICONS.journal:'<path d="M5 20v-8 M12 20V5 M19 20v-5" fill="none" stroke="currentColor" stroke-width="4"/>'}</svg>${gv?'Таблица':'Графика'}</button></div>`;
   if(ds.length&&gv)return h+jGraph(g,ds);
   if(!ds.length)h+='<p class="mut">В этой четверти уроков пока не было.</p>';
   else{

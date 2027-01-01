@@ -27,7 +27,7 @@ function rhythm(c,o){o=o||{};const big=o.big;let mon='';
 const months=c=>{let mon='';return `<div class="rh mo" aria-hidden="true">${c.map(x=>{const nm=x.mon!==mon?(mon=x.mon):'';return `<small>${nm}</small>`}).join('')}</div>`};
 // доля кольцом; mark — засечка для сравнения (среднее группы)
 function ring(o){const r=42,l=2*Math.PI*r,f=Math.max(0,Math.min(1,o.v||0)),a=o.mark!=null?o.mark*360:null;
-  return `<div class="ring${o.low?' low':''}"><div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}"/>${f?`<circle cx="50" cy="50" r="${r}" class="v" style="--l:${l.toFixed(1)};stroke-dasharray:${(l*f).toFixed(1)} ${l.toFixed(1)}"/>`:''}${a!=null?`<path d="M50 1V15" transform="rotate(${a.toFixed(1)} 50 50)" class="mk1"/>`:''}</svg><b>${esc(o.t)}</b></div><small>${esc(o.cap)}</small></div>`}
+  return `<div class="ring${o.low?' low':''}"><div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}"/>${f?`<circle cx="50" cy="50" r="${r}" class="v" style="--l:${l.toFixed(1)};stroke-dasharray:${(l*f).toFixed(1)} ${l.toFixed(1)}"/>`:''}${a!=null?`<path d="M50 1V15" transform="rotate(${a.toFixed(1)} 50 50)" class="mk1"/>`:''}</svg><b${String(o.t).length>4?' class="lg"':''}>${esc(o.t)}</b></div><small>${esc(o.cap)}</small></div>`}
 // полка: корешок — тема, ширина — сколько на неё уроков; пройденные тёмные, текущая выдвинута, впереди светлые
 const shelf=(a,label)=>`<div class="shelf" role="group" aria-label="${esc(label||'')}">${a.map((t,i)=>`<button type="button" class="${t.status}" style="--n:${t.n||1};--i:${i}" data-tip="${esc(t.tip)}" aria-label="${esc(t.tip)}"></button>`).join('')}</div>`;
 // подсказка: одно место на блок [data-graf]

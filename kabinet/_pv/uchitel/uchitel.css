@@ -101,7 +101,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .mpick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
 .mpick button{min-height:64px;padding:0;font-size:var(--t4)}.mpick button.sel{background:var(--ink);color:var(--bg)}
 /* графический вид журнала */
-.jtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin-bottom:12px}.jtop .qsw{margin:0;flex-wrap:nowrap}.jtop .jv button{padding:0 12px}
+.jtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.jtop .qsw{margin:0;flex-wrap:nowrap;gap:0}.jtop .qsw span{display:none}.jv{display:flex;align-items:center;gap:8px;padding:0 14px 0 10px;flex:none}.jv svg{width:20px;height:20px}
 .jg .c5{margin-bottom:24px}.jr{display:grid;grid-template-columns:112px minmax(0,1fr) 40px;gap:12px;align-items:center;width:100%;min-height:48px;padding:4px 0;background:none;border-radius:0;text-align:left;font-weight:500;line-height:1.15}
 .jr b{text-align:right;font-size:var(--t3)}.jr .jnm{overflow-wrap:anywhere}.jm{min-height:20px;padding:0}.jr .rh{justify-content:space-between}
 @media(min-width:960px){.jr{grid-template-columns:200px minmax(0,1fr) 48px}}

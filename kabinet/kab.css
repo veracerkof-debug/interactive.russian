@@ -1,6 +1,6 @@
 /* Кабинет: общая основа для учителя, ученика и окна согласия.
    Восемь принципов (слово владельца 01.01.2027): иерархия · сетка 12 колонок · шкала · один акцент · объёмный первый экран · каскад · движение по прокрутке · микроанимации.
-   Акцент один — бронза: главное действие экрана, «сейчас» и «сдал». Всё остальное нейтральное, красного и зелёного нет. Линий нет нигде, кроме журнала. */
+   Акцент один — бронза, и значит она «смотри сюда»: главное действие экрана, «сейчас», «не сдал». Всё остальное нейтральное, красного и зелёного нет. Линий нет нигде, кроме журнала. */
 @font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(fonts/golos-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(fonts/golos-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;
@@ -38,8 +38,8 @@ textarea{min-height:88px;resize:vertical;display:block}
 ::placeholder{color:var(--mut);opacity:1}
 :focus-visible{outline:2px solid var(--tint);outline-offset:2px}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:0;flex:none;padding:0;border-radius:8px;background:var(--soft2);display:grid;place-items:center;cursor:pointer;margin:0}
-input[type=checkbox]::after{content:"";width:12px;height:6px;margin-top:-3px;border:solid var(--on-pri);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(0)}
-input[type=checkbox]:checked{background:var(--pri)}input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
+input[type=checkbox]::after{content:"";width:12px;height:6px;margin-top:-3px;border:solid var(--bg);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(0)}
+input[type=checkbox]:checked{background:var(--ink)}input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
 /* объёмная сцена: блок — ученик или отметка, высота и цвет — данные (scene.js) */
 .scene{container-type:size;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .scene .pl{--c:min(calc(94cqw/var(--k)),calc(94cqh/(var(--k)*.53 + 1.25)),92px);position:absolute;left:50%;top:50%;width:calc(var(--cols)*var(--c));height:calc(var(--rows)*var(--c));margin:calc(var(--rows)*var(--c)/-2) 0 0 calc(var(--cols)*var(--c)/-2);
@@ -50,7 +50,7 @@ input[type=checkbox]:checked{background:var(--pri)}input[type=checkbox]:checked:
 .scene .b.on{--f1:color-mix(in srgb,var(--tint) 80%,#FFFFFF);--f2:var(--tint);--f3:color-mix(in srgb,var(--tint) 78%,#000000)}
 .scene .b.gone{opacity:.55}
 .scene .b i{position:absolute;display:block}
-.scene .b i:nth-child(1){inset:0;background:var(--f1);transform:translateZ(var(--h))}
+.scene .b i:nth-child(1){inset:0;background:var(--f1);box-shadow:0 0 0 .4px var(--f1);transform:translateZ(var(--h))}
 .scene .b i:nth-child(2){left:0;top:100%;width:100%;height:var(--h);background:var(--f2);transform-origin:top;transform:rotateX(90deg)}
 .scene .b i:nth-child(3){left:100%;top:0;width:var(--h);height:100%;background:var(--f3);transform-origin:left;transform:rotateY(-90deg)}
 /* движение: коротко, по делу, и не мешает нажимать */

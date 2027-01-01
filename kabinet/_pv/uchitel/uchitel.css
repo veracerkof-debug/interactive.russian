@@ -25,7 +25,8 @@ nav svg{width:24px;height:24px;display:block}nav svg *{stroke-width:1.75}
 nav button.on{color:var(--pri-text);font-weight:700}
 @media(prefers-reduced-motion:no-preference){nav::before{transition:transform .28s var(--e)}}
 /* Сегодня: один экран; время → тема → класс → действие */
-.today{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(140px,1fr) auto auto;min-height:calc(100dvh - 180px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+body[data-tab=today] header h1{font-size:var(--t3);font-weight:500;letter-spacing:-.01em;padding-bottom:10px;animation:none}
+.today{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(140px,1fr) auto auto;min-height:calc(100dvh - 192px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 .today .tl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .today .big{font-size:var(--t6);line-height:1;font-weight:700;letter-spacing:-.045em}
 .cdn{color:var(--mut)}.cdn small{font-size:inherit}
@@ -60,8 +61,8 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .tog{background:none;min-height:36px;padding:0;color:var(--mut);font-size:var(--t1);font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .tog i{width:32px;height:20px;border-radius:10px;background:var(--soft2);position:relative;flex:none}
 .tog i::after{content:"";position:absolute;top:4px;left:10px;width:12px;height:12px;border-radius:50%;background:var(--mut)}
-.tog.yes i{background:var(--tint)}.tog.yes i::after{left:16px;background:var(--on-pri)}
-.tog.no{color:var(--ink)}.tog.no i::after{left:4px;background:var(--ink)}
+.tog.yes i{background:var(--ink)}.tog.yes i::after{left:16px;background:var(--bg)}
+.tog.no{color:var(--pri-text);font-weight:600}.tog.no i{background:var(--tint)}.tog.no i::after{left:4px;background:var(--on-pri)}
 .fin{margin-top:32px}
 /* План: сначала «сейчас», пройденное свёрнуто */
 .pbar{display:flex;gap:3px;margin:12px 0 8px}.pbar i{flex:1;height:8px;background:var(--soft2)}.pbar i.done{background:var(--ink)}.pbar i.now{background:var(--tint)}
@@ -102,9 +103,9 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .sstat b.lo{justify-content:start;width:max-content;height:auto}
 .hist{display:flex;gap:16px;align-items:flex-end;height:112px}.hist span{display:flex;flex-direction:column;align-items:center;gap:4px;width:44px}.hist i{width:100%;background:var(--soft2)}.hist span:last-child i{background:var(--tint)}.hist b{font-weight:600}.hist em{font-style:normal;color:var(--mut)}
 .srow .sd{width:44px;color:var(--mut);flex:none}.srow .wt{width:28px;font-size:var(--t1);flex:none}.srow .stp{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow .sv{width:28px;text-align:center;font-weight:700;flex:none}.srow .sv.ab{color:var(--mut);font-weight:400}
-/* точки: сдал — бронза, не сдал — кольцо, не был — черта */
+/* точки: сдал — тёмная, не сдал — бронза, не был — черта */
 .dotrow{display:inline-flex;gap:5px;flex-wrap:wrap;vertical-align:middle}
-.d{width:12px;height:12px;border-radius:50%;display:block;background:var(--soft2)}.d.y{background:var(--tint)}.d.n{background:none;box-shadow:inset 0 0 0 2px var(--ink)}.d.a{height:2px;border-radius:0;margin:5px 0;background:var(--mut)}.d.p{background:var(--mut)}
+.d{width:12px;height:12px;border-radius:50%;display:block;background:var(--soft2)}.d.y{background:var(--ink)}.d.n{background:var(--tint)}.d.a{height:2px;border-radius:0;margin:5px 0;background:var(--mut)}.d.p{background:none;box-shadow:inset 0 0 0 2px var(--mut)}
 /* Задания */
 .ztop{display:flex;justify-content:space-between;gap:8px;margin-bottom:16px}
 .zcard{margin:12px 0}

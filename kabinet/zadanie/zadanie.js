@@ -190,8 +190,9 @@ function drawQuestion(){const t=run.test,B=t.qs[t.i],acc=!!A.rules.accessible;
  const tx=$('ttx'),left=Math.max(0,qDeadline-Date.now());tx.textContent=T('z.te.time',{s:Math.ceil(left/1000)});}
 function paintQ(){const t=run.test,B=t.qs[t.i],wrap=$('qw');if(!wrap)return;
  if(A.rules.accessible){wrap.innerHTML=domQ(B);wrap.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>pickHit(b.dataset.h));return}
- const cv=$('cv'),W=Math.max(240,Math.floor(wrap.clientWidth)),css=getComputedStyle(document.documentElement);
- const col={ink:css.getPropertyValue('--ink').trim()||'#222',card:css.getPropertyValue('--card').trim()||'#fff',sep:css.getPropertyValue('--sep').trim()||'#ddd',acc:css.getPropertyValue('--acc').trim()||'#b5532a',tint:css.getPropertyValue('--tint').trim()||'#eee',mut:css.getPropertyValue('--mut').trim()||'#777'};
+ const cv=$('cv'),W=Math.max(240,Math.floor(wrap.clientWidth)),css=getComputedStyle(wrap);
+ const rc=v=>{wrap.style.color='var('+v+')';const c=css.color;wrap.style.color='';return c};   // canvas не понимает light-dark(): берём уже вычисленный цвет
+ const col={ink:rc('--ink'),card:rc('--soft'),acc:rc('--acc'),sel:rc('--sel'),on:rc('--on-pri'),mut:rc('--mut')};
  const lay=layout(B,W,col),dpr=window.devicePixelRatio||1;cv.width=Math.floor(W*dpr);cv.height=Math.floor(lay.h*dpr);cv.style.height=lay.h+'px';
  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,lay.h);lay.ops.forEach(o=>o(c));
  [...wrap.querySelectorAll('.hit')].forEach(x=>x.remove());
@@ -203,7 +204,7 @@ function pickHit(id){const t=run.test,B=t.qs[t.i];
  paintQ()}
 // раскладка canvas: возвращает высоту, список рисующих функций и «горячие» прямоугольники для кнопок поверх
 function layout(B,W,col){const P=14,gapY=8,m=document.createElement('canvas').getContext('2d'),ops=[],hits=[];let y=P;
- const F=(sz,w)=>`${w||400} ${sz}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`;
+ const F=(sz,w)=>`${w||400} ${sz}px "Golos Text",system-ui,-apple-system,Segoe UI,Roboto,sans-serif`;
  const wrap=(s,font,maxW)=>{m.font=font;const out=[];String(s).split('\n').forEach(par=>{let ln='';par.split(/\s+/).forEach(w=>{const tr=ln?ln+' '+w:w;if(m.measureText(tr).width>maxW&&ln){out.push(ln);ln=w}else ln=tr});out.push(ln)});return out};
  const text=(s,font,lh,x,w,color)=>{const ls=wrap(s,font,w),y0=y;ops.push(c=>{c.font=font;c.fillStyle=color;c.textBaseline='top';ls.forEach((l,i)=>c.fillText(l,x,y0+i*lh+(lh-parseInt(font.split(' ')[1]))/2))});y+=ls.length*lh;return ls.length};
  const rr=(c,x,y,w,h,r)=>{c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)};
@@ -212,17 +213,17 @@ function layout(B,W,col){const P=14,gapY=8,m=document.createElement('canvas').ge
  if(B.w){text(gap(B.w),F(28,700),38,P,W-2*P,col.ink);y+=6}
  y+=4;
  if(B.k==='one'||B.k==='many'){B.opts.forEach((o,j)=>{const on=B.k==='one'?cur.sel===o:cur.sel.includes(o),bx=B.k==='many'?30:0,tw=W-2*P-24-bx,ls=wrap(gap(o),F(18),tw),h=Math.max(48,ls.length*25+22),y0=y;
-  ops.push(c=>{rr(c,P,y0,W-2*P,h,12);c.fillStyle=on?col.tint:col.card;c.fill();c.lineWidth=on?2.5:1;c.strokeStyle=on?col.acc:col.sep;c.stroke();
+  ops.push(c=>{rr(c,P,y0,W-2*P,h,12);c.fillStyle=on?col.sel:col.card;c.fill();if(on){c.lineWidth=2.5;c.strokeStyle=col.acc;c.stroke()}
    if(B.k==='many'){c.strokeStyle=on?col.acc:col.mut;c.lineWidth=2;c.strokeRect(P+12,y0+h/2-9,18,18);if(on){c.fillStyle=col.acc;c.fillRect(P+15,y0+h/2-6,12,12)}}
    c.font=F(18);c.fillStyle=col.ink;c.textBaseline='top';ls.forEach((l,i)=>c.fillText(l,P+12+bx,y0+11+i*25))});
   hits.push({id:'o'+j,x:P,y:y0,w:W-2*P,h});y+=h+gapY})}
  if(B.k==='sort'){B.items.forEach((it,i)=>{text(gap(it[0]),F(20,700),28,P,W-2*P,col.ink);let x=P,cy=y;const rowHits=[];
   B.cats.forEach((ct,j)=>{m.font=F(16);const w=Math.ceil(m.measureText(gap(ct)).width)+26;if(x+w>W-P&&x>P){x=P;cy+=48}rowHits.push({j,ct,x,y:cy,w});x+=w+8});
-  const rowTop=y;rowHits.forEach(r=>{const on=cur.sel[i]===r.ct;ops.push(c=>{rr(c,r.x,r.y,r.w,40,10);c.fillStyle=on?col.acc:col.card;c.fill();c.lineWidth=1;c.strokeStyle=on?col.acc:col.sep;c.stroke();c.font=F(16);c.fillStyle=on?'#fff':col.ink;c.textBaseline='top';c.fillText(gap(r.ct),r.x+13,r.y+11)});hits.push({id:'s'+i+'_'+r.j,x:r.x,y:r.y,w:r.w,h:40})});
+  const rowTop=y;rowHits.forEach(r=>{const on=cur.sel[i]===r.ct;ops.push(c=>{rr(c,r.x,r.y,r.w,40,10);c.fillStyle=on?col.acc:col.card;c.fill();c.font=F(16);c.fillStyle=on?col.on:col.ink;c.textBaseline='top';c.fillText(gap(r.ct),r.x+13,r.y+11)});hits.push({id:'s'+i+'_'+r.j,x:r.x,y:r.y,w:r.w,h:40})});
   y=cy+40+14;void rowTop})}
  return {h:Math.max(y+P-gapY,60),ops,hits}}
 function domQ(B){let h=`<div class="dom-q">${gapH(B.text)}</div>${B.w?`<div class="dom-w">${gapH(B.w)}</div>`:''}`;
- if(B.k==='one'||B.k==='many')h+=B.opts.map((o,j)=>{const on=B.k==='one'?cur.sel===o:cur.sel.includes(o);return `<button class="opt" data-h="o${j}" aria-pressed="${on}" style="${on?'border-color:var(--acc);background:var(--tint)':''}">${B.k==='many'?(on?'☑ ':'☐ '):''}${gapH(o)}</button>`}).join('');
+ if(B.k==='one'||B.k==='many')h+=B.opts.map((o,j)=>{const on=B.k==='one'?cur.sel===o:cur.sel.includes(o);return `<button class="opt" data-h="o${j}" aria-pressed="${on}" style="${on?'background:var(--sel)':''}">${B.k==='many'?(on?'☑ ':'☐ '):''}${gapH(o)}</button>`}).join('');
  if(B.k==='sort')h+=B.items.map((it,i)=>`<div class="sortrow"><b>${gapH(it[0])}</b><div class="chips">${B.cats.map((c,j)=>`<button data-h="s${i}_${j}" aria-pressed="${cur.sel[i]===c}">${gapH(c)}</button>`).join('')}</div></div>`).join('');
  return h}
 function commit(timeout){const t=run.test;if(!t||t.state!=='running')return;const B=t.qs[t.i];

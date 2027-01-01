@@ -138,8 +138,8 @@ function vToday(){
   let hwv=null,yes=0;
   if(P&&P.hw){hwv=g.students.map(s=>P.absent.includes(s.id)?'a':(P.done||{})[s.id]===true?'y':(P.done||{})[s.id]===false?'n':'');yes=hwv.filter(x=>x==='y').length}
   const hwTot=hwv?hwv.filter(x=>x!=='a').length:0;
-  // класс объёмом: блок — ученик; высокий бронзовый — сдал, низкий — не сдал, плоский — не был
-  const V={y:1,n:.22,a:.05,'':.45},sc=(hwv||g.students.map(()=>'')).map((v,i)=>({v:V[v],on:v==='y',gone:v==='a',t:(g.students[i]||{}).name+(hwv?': '+DOTW[v]:'')}));
+  // класс объёмом: блок — ученик; бронзовый столбик — не сдал (на него и смотреть), светлый — сдал, плоский — не был
+  const V={y:.5,n:1.05,a:.05,'':.5},sc=(hwv||g.students.map(()=>'')).map((v,i)=>({v:V[v],on:v==='n',gone:v==='a',t:(g.students[i]||{}).name+(hwv?': '+DOTW[v]:'')}));
   const no=hwv?g.students.filter((s,i)=>hwv[i]==='n').map(s=>s.name):[];
   h+=`<section class="today ca" aria-label="Ближайший урок">
   <div class="tl"><span class="big">${esc(g.time)}</span><span class="cdn" ${d===TODAY&&cdT?`data-cd="${esc(g.time)}"`:''}><span class="num">${esc(cd)}</span>${cdT?` <small>${cdT}</small>`:''}</span></div>

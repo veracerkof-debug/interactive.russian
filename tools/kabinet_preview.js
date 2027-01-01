@@ -2,7 +2,7 @@
 // node tools/kabinet_preview.js <папка> — папку можно открыть или опубликовать отдельно от сайта.
 const fs=require('fs'),path=require('path'),K=path.join(__dirname,'../kabinet'),out=process.argv[2];if(!out)throw 'папка?';
 fs.mkdirSync(out,{recursive:true});
-for(const f of ['kab.css','scene.js','fonts','uchitel/uchitel.css','uchitel/uchebnik.css','uchitel/agree.js','uchitel/sb.js','uchitel/index.html','uchenik/index.html','dokumenty'])fs.cpSync(path.join(K,f),path.join(out,f),{recursive:true});
+for(const f of ['kab.css','scene.js','fonts','uchitel/uchitel.css','uchitel/uchebnik.css','uchitel/agree.js','uchitel/sb.js','uchitel/index.html','uchenik/index.html','dokumenty','i18n.js','config.js','zadanie/index.html','zadanie/zadanie.css','zadanie/zadanie.js','zadanie/zstore.js','zadanie/data/prichastie.json'])fs.cpSync(path.join(K,f),path.join(out,f),{recursive:true});
 const stub=String(function(){
   const q=new URLSearchParams(location.search),J=JSON,Q=s=>J.parse(J.stringify(s));
   const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -20,15 +20,17 @@ const stub=String(function(){
   const AS=g=>[{code:'DEMO234',title:'Причастный оборот',chapter:'prichastie',lessons:[3,4],due:ymd(new Date(Date.now()+2*864e5)),attempts:DB[g].students.slice(0,Math.ceil(DB[g].students.length*.7)).map((s,i)=>({id:'a'+i,name:s.name,status:i===3?'started':'done',grade:i===3?null:[5,4,3,5,4][i%5],score:i===3?null:[8,7,5,8,7][i%5],max:8,violations:i===2?2:0}))},
     {code:'DEMO567',title:'Деепричастие: итог',chapter:'deeprich',lessons:[1,2,3],due:ymd(new Date(Date.now()-3*864e5)),attempts:DB[g].students.slice(1).map((s,i)=>({id:'b'+i,name:s.name,status:'done',grade:[4,5,5,3][i%4],score:[6,8,8,5][i%4],max:8,violations:0}))}];
   const view=()=>{const g=DB.B,s=g.students[1];return{name:s.name,group:g.name,agreed:true,lessons:Object.keys(g.lessons).sort().map(d=>{const L=g.lessons[d];return{d,wt:L.wt,m:L.marks[s.id]||null,ab:L.absent.includes(s.id),hw:L.hw,done:L.done[s.id]??null}}),tasks:[{code:'DEMO234',title:'Причастный оборот',due:ymd(new Date(Date.now()+2*864e5)),grade:null,done:false},{code:'DEMO567',title:'Деепричастие: итог',due:null,grade:5,done:true}]}};
-  window.fetch=async(u,o)=>{u=String(u);const b=o&&o.body?J.parse(o.body):{},f=u.split('/').pop().split('?')[0];let r=null;
+  const F=window.fetch.bind(window);window.fetch=async(u,o)=>{u=String(u);if(!/supabase/.test(u))return F(u,o);const b=o&&o.body?J.parse(o.body):{},f=u.split('/').pop().split('?')[0];let r=null;
     if(f==='token')r={access_token:'x',refresh_token:'x',expires_in:9e5,user:{email:b.email||'demo@example.com'}};
     if(f==='kab_claim')r={name:'Учитель (пример)',is_admin:true};if(f==='kab_agreed')r=window.KabAgree&&KabAgree.VER;
     if(f==='kab_load')r={order:['B','C'],groups:DB};if(f==='kab_assignments')r=AS(b.gkey);if(f==='kab_group_code')r='482 615'.replace(' ','');
     if(f==='kab_student_auth')r={};if(f==='kab_consents')r=Object.fromEntries(DB[b.gkey].students.slice(2).map(s=>[s.id,{version:KabAgree.VER,at:'2026-12-21'}]));
-    if(f==='student_roster')r=DB[b.gshort].students.map((s,i)=>({k:s.id,n:s.name,reg:i%3===1}));if(f==='student_login'||f==='student_register')r={code:'abcdefghjk23'};if(f==='student_view')r=view();
+    if(f==='student_open')r={list:DB[b.gshort].students.map((s,i)=>({k:s.id,n:s.name,reg:i%3===1}))};if(f==='student_login'||f==='student_register')r={code:'abcdefghjk23'};if(f==='student_view')r=view();if(f==='get_assignment')r={code:'DEMO234',title:'Причастный оборот',chapter:'prichastie',lessons:[1],due:'',group_name:'',students:[DB.B.students[1].name],steps:{theory:true,train:true,test:true},rules:{qSec:0,nTest:5,nTrain:4,cheat:'log'}};
     return{ok:true,status:200,json:async()=>Q(r),text:async()=>J.stringify(r)}};
-  try{['kab_v1','kab_dirty','kab_synced','kab_auth','kab_hello','kab_student'].forEach(k=>localStorage.removeItem(k));
+  try{['kab_v1','kab_dirty','kab_synced','kab_auth','kab_hello','kab_student','kab_last'].forEach(k=>localStorage.removeItem(k));
     if(q.get('in'))localStorage.setItem('kab_auth',J.stringify({at:'x',rt:'x',exp:Date.now()+9e9,email:'demo@example.com'}));
+    if(q.get('new'))Object.keys(localStorage).filter(k=>/^natija|kab_agree/.test(k)).forEach(k=>localStorage.removeItem(k));
+    if(q.get('stu'))localStorage.setItem('kab_student',J.stringify({code:'abcdefghjk23'}));
     if(q.get('theme'))document.documentElement.dataset.theme=q.get('theme')}catch(e){}
   window.PREVIEW=q;
 });
@@ -37,7 +39,7 @@ const tail=String(function(){const q=window.PREVIEW;   // для съёмки: ?
   if(q.get('tab'))setTimeout(()=>{const b=document.querySelector('nav [data-tab="'+q.get('tab')+'"]');b&&b.click();const c=q.get('click');if(c)setTimeout(()=>{const x=document.querySelector(c);x&&x.click()},200)},250);
   if(q.get('hide'))setTimeout(()=>['app','nav','sheet'].forEach(i=>{const x=document.getElementById(i);x&&x.setAttribute('aria-hidden','true')}),300);
   if(q.get('y'))setTimeout(()=>scrollTo(0,+q.get('y')),700)});
-for(const f of ['uchitel/index.html','uchenik/index.html']){const p=path.join(out,f);let s=fs.readFileSync(p,'utf8');s=s.replace('</title>','</title>\n<script>('+stub+')()</script>').replace('</body>','<script>('+tail+')()</script>\n</body>');fs.writeFileSync(p,s)}
+for(const f of ['uchitel/index.html','uchenik/index.html','zadanie/index.html']){const p=path.join(out,f);let s=fs.readFileSync(p,'utf8').replace('<link rel="manifest" href="../manifest.webmanifest">','').replace(/<link rel="(icon|apple-touch-icon)"[^>]*>\n?/g,'');s=s.replace('</title>','</title>\n<script>('+stub+')()</script>').replace('</body>','<script>('+tail+')()</script>\n</body>');fs.writeFileSync(p,s)}
 fs.writeFileSync(path.join(out,'index.html'),`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Кабинет: новый вид</title>
 <meta name="claude:search" content="Предпросмотр нового вида кабинета учителя с выдуманными учениками. Сверху переключатель: кабинет учителя и страница ученика. Внутри работают все вкладки: сегодня, урок, учебник, план, журнал, задания.">
 <style>:root{color-scheme:light dark}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:light-dark(#fff,#111112);color:light-dark(#18181A,#F1F0ED);font:500 13px/1.3 system-ui,sans-serif}div{display:flex;gap:4px;align-items:center;padding:4px 12px;background:light-dark(#F3F3F2,#1D1D1F)}span{flex:1;color:light-dark(#68686C,#9D9DA2)}button{font:inherit;border:0;background:none;color:inherit;min-height:40px;padding:0 10px;border-radius:10px;cursor:pointer}button[aria-pressed=true]{background:light-dark(#fff,#111112);font-weight:700}iframe{flex:1;border:0;width:100%;min-height:0}</style></head>

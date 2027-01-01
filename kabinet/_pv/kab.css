@@ -41,13 +41,14 @@ textarea{min-height:88px;resize:vertical;display:block}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:0;flex:none;padding:0;border-radius:8px;background:var(--soft2);display:grid;place-items:center;cursor:pointer;margin:0}
 input[type=checkbox]::after{content:"";width:12px;height:6px;margin-top:-3px;border:solid var(--bg);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(0)}
 input[type=checkbox]:checked{background:var(--ink)}input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
-/* рабочее место на входах (scene.js): холст рисуется на цвете страницы, поэтому краёв не видно */
-.scene{position:relative}kab-desk{display:block;position:absolute;inset:0;color:var(--bg);opacity:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}kab-desk.on{opacity:1}
+/* рабочее место на входах (scene.js). Фон картинок тот же, что у страницы; маска убирает границу совсем */
+.scene{position:relative;container-type:size}kab-desk{position:absolute;inset:0;margin:auto;width:min(100cqw,112cqh);height:min(100cqh,89.3cqw);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;opacity:0;-webkit-mask:linear-gradient(90deg,#0000,#000 3% 97%,#0000) intersect,linear-gradient(#0000,#000 2% 97%,#0000);mask:linear-gradient(90deg,#0000,#000 3% 97%,#0000) intersect,linear-gradient(#0000,#000 2% 97%,#0000)}
+kab-desk.in{opacity:1}kab-desk img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}kab-desk .on{opacity:0}kab-desk.lit .on{opacity:1}kab-desk .tu{visibility:hidden}kab-desk .now{visibility:visible}
 /* движение: коротко, по делу, и не мешает нажимать */
 @media(prefers-reduced-motion:no-preference){
  button{transition:transform .12s var(--e),background-color .16s,color .16s}button:active{transform:scale(.96)}
  input[type=checkbox]{transition:background-color .16s}input[type=checkbox]::after{transition:transform .2s var(--e)}
- kab-desk{transition:opacity .35s}
+ kab-desk{transition:opacity .35s}kab-desk .on{transition:opacity .45s}
  /* каскад: первые десять строк, вся волна короче полсекунды */
  .enter .ca>*,.enter.ca>*{animation:ca .3s var(--e) backwards}
  :is(.enter .ca,.enter.ca)>:nth-child(2){animation-delay:30ms}:is(.enter .ca,.enter.ca)>:nth-child(3){animation-delay:60ms}:is(.enter .ca,.enter.ca)>:nth-child(4){animation-delay:85ms}:is(.enter .ca,.enter.ca)>:nth-child(5){animation-delay:110ms}:is(.enter .ca,.enter.ca)>:nth-child(6){animation-delay:130ms}:is(.enter .ca,.enter.ca)>:nth-child(7){animation-delay:150ms}:is(.enter .ca,.enter.ca)>:nth-child(n+8){animation-delay:165ms}

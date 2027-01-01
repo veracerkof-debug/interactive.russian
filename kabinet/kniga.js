@@ -36,7 +36,7 @@ const mark=e=>e.querySelectorAll('[data-kpk]').forEach(b=>{const[l,k]=b.dataset.
 const slots=()=>[...E.querySelectorAll('.pg')];
 async function view(q){const L=await get(q.id);const k=two?q.k-q.k%2:q.k;return{L,k,f:()=>two?[page(L,k,'l'),page(L,k+1,'r')]:[page(L,k,'r')]}}
 async function step(d){const L=await get(pos.id),k=pos.k+d*(two?2:1);if(k>=0&&k<L.n)return{id:pos.id,k};const i=ord.indexOf(pos.id)+d;if(i<0||i>=ord.length)return null;const id=ord[i],N=await get(id);return{id,k:d>0?0:two?(N.n-1)-(N.n-1)%2:N.n-1}}
-function put(v){slots().forEach((s,i)=>s.replaceChildren(v[i]));E.dataset.sec=pos.id==='toc'?'toc':'';const t=E.querySelector('.ktn');if(t)t.disabled=false}
+function put(v){slots().forEach((s,i)=>s.replaceChildren(v[i]));E.dataset.sec=pos.id==='toc'&&!pos.k?'toc':'';const t=E.querySelector('.ktn');if(t)t.disabled=false}
 function rect(e){const a=e.getBoundingClientRect(),b=E.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}}
 // перевернуть: dir 1 вперёд, -1 назад; hand — лист ведёт палец
 function flip(to,dir,v,hand){const s=slots(),old=s.map(x=>x.firstChild),was=pos,L=window.KabLeaf,nu=v.f(),cl=e=>{const c=e.cloneNode(true);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return c};pos=to;

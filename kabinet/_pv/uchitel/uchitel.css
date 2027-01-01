@@ -147,3 +147,10 @@ body[data-obj] header{visibility:hidden}body[data-obj]{overflow:hidden;backgroun
 .msec{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.msec button{flex:1 1 30%}
 @media(min-width:960px) and (min-aspect-ratio:5/4){.obj[data-k=book] .otop,.obj[data-k=book] .oqs{max-width:1240px;padding-left:34px;padding-right:34px}}
 @media(max-width:480px){.one .mk{gap:2px}.one .mk button{width:32px}.one .ask{padding:0 4px}.one .pg.sc{scrollbar-width:none}.one .st .sm{gap:8px}}
+.pickbar .in2>div:first-child{padding-right:36px}.pickbar .row2{flex-wrap:nowrap}.pickbar .row2 button{white-space:nowrap;font-size:16px;padding:0 12px}.pickbar [data-pickclear]{position:absolute;right:2px;top:2px;color:#18181A}.pickbar [data-mktopic]{background:#e0d0a8;color:#18181A}.pickbar .pri{background:#2A2A2C;color:#F4F3F0}
+.one .bk.ty .pg.sc{padding-top:20px}
+/* окно — лист бумаги, положенный поверх стола */
+#sheet:not(.ent) .in{--bg:#F1F0EC;--soft:#E4E1D9;--soft2:#DDD9CF;--ink:#18181A;--mut:#5A564D;--pri-text:#73501F;--alarm:#8A6236;--on-pri:#F4F3F0;--tile:var(--soft2);color-scheme:light;color:var(--ink);background:linear-gradient(#f7f6f2,#F1F0EC 90px);border-radius:3px 3px 0 0;box-shadow:0 -14px 44px rgb(20 12 4/.5),0 -1px 0 #fff8}#sheet:not(.ent){background:rgb(24 15 7/.5)}
+@media(min-width:960px){#sheet:not(.ent) .in{border-radius:3px;box-shadow:0 24px 60px rgb(20 12 4/.55),0 2px 6px rgb(20 12 4/.3)}}
+:root[data-theme=dark] #sheet:not(.ent) .in{--bg:#CDB9A0;--soft:#BFA98D;--soft2:#B9A386;--mut:#41372A;--pri-text:#5B3A0E;--alarm:#6F4A1E;background:linear-gradient(#d8c5ac,#CDB9A0 90px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) #sheet:not(.ent) .in{--bg:#CDB9A0;--soft:#BFA98D;--soft2:#B9A386;--mut:#41372A;--pri-text:#5B3A0E;--alarm:#6F4A1E;background:linear-gradient(#d8c5ac,#CDB9A0 90px)}}

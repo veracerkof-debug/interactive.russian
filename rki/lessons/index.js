@@ -28,7 +28,8 @@ window.RKI_COURSE={
   "A2-13":{ru:"Всё вместе",uz:"Hammasi birga",en:"All together"},
   "B1-1":{ru:"Падежи: система",uz:"Kelishiklar tizimi",en:"The case system"},
   "B1-2":{ru:"Предлоги и значения падежей",uz:"Predloglar va kelishik maʼnolari",en:"Prepositions and case meanings"},
-  "B1-3":{ru:"Вид глагола в контексте",uz:"Fel turi kontekstda",en:"Verb aspect in context"}
+  "B1-3":{ru:"Вид глагола в контексте",uz:"Fel turi kontekstda",en:"Verb aspect in context"},
+  "B1-4":{ru:"Приставочные глаголы движения",uz:"Old qoʻshimchali harakat fellari",en:"Prefixed verbs of motion"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -312,7 +313,21 @@ window.RKI_COURSE={
   {id:"b1-3-5",n:"B1-3.5",module:"B1-3",title:{ru:"Вид в отрицании",uz:"Inkorda fel turi",en:"Aspect in negation"},
    sub:{ru:"не читал — не прочитал",uz:"не читал — не прочитал",en:"не читал — не прочитал"}},
   {id:"b1-3-6",n:"B1-3.6",module:"B1-3",title:{ru:"Образование пар: приставки и суффиксы; контроль",uz:"Juftliklar: old qoʻshimchalar va qoʻshimchalar",en:"Forming aspect pairs; review"},
-   sub:{ru:"делать — сделать, решать — решить",uz:"делать — сделать, решать — решить",en:"делать — сделать, решать — решить"}}
+   sub:{ru:"делать — сделать, решать — решить",uz:"делать — сделать, решать — решить",en:"делать — сделать, решать — решить"}},
+  {id:"b1-4-1",n:"B1-4.1",module:"B1-4",title:{ru:"Система: ход-, езд-, лет-, плыв-, нос-, вод-, вез-",uz:"Harakat fellari tizimi",en:"The system of motion verbs"},
+   sub:{ru:"идти — ходить, ехать — ездить",uz:"идти — ходить, ехать — ездить",en:"идти — ходить, ехать — ездить"}},
+  {id:"b1-4-2",n:"B1-4.2",module:"B1-4",title:{ru:"Приставки в-, вы-, при-, у-",uz:"в-, вы-, при-, у- old qoʻshimchalari",en:"Prefixes в-, вы-, при-, у-"},
+   sub:{ru:"входить, выходить, приходить, уходить",uz:"входить, выходить, приходить, уходить",en:"входить, выходить, приходить, уходить"}},
+  {id:"b1-4-3",n:"B1-4.3",module:"B1-4",title:{ru:"Приставки под-, от-, до-, за-",uz:"под-, от-, до-, за- old qoʻshimchalari",en:"Prefixes под-, от-, до-, за-"},
+   sub:{ru:"подойти, отойти, дойти, зайти",uz:"подойти, отойти, дойти, зайти",en:"подойти, отойти, дойти, зайти"}},
+  {id:"b1-4-4",n:"B1-4.4",module:"B1-4",title:{ru:"Приставки пере-, про-, об-, с-",uz:"пере-, про-, об-, с- old qoʻshimchalari",en:"Prefixes пере-, про-, об-, с-"},
+   sub:{ru:"перейти, пройти, обойти, сойти",uz:"перейти, пройти, обойти, сойти",en:"перейти, пройти, обойти, сойти"}},
+  {id:"b1-4-5",n:"B1-4.5",module:"B1-4",title:{ru:"Идти, ехать, ходить в переносных значениях",uz:"Koʻchma maʼnolardagi harakat fellari",en:"Go, ride, walk: figurative meanings"},
+   sub:{ru:"идёт дождь, время идёт, мне идёт",uz:"идёт дождь, время идёт, мне идёт",en:"идёт дождь, время идёт, мне идёт"}},
+  {id:"b1-4-6",n:"B1-4.6",module:"B1-4",title:{ru:"Нести, везти, вести с приставками",uz:"Olib kelmoq, olib bormoq, olib ketmoq",en:"Carry, transport, lead with prefixes"},
+   sub:{ru:"принести, отнести, привезти, отвести",uz:"принести, отнести, привезти, отвести",en:"принести, отнести, привезти, отвести"}},
+  {id:"b1-4-7",n:"B1-4.7",module:"B1-4",title:{ru:"Контроль: маршрут и рассказ о поездке",uz:"Nazorat: marshrut va safar haqida hikoya",en:"Review: a route and a trip story"},
+   sub:{ru:"маршрут, рассказ о поездке",uz:"маршрут, рассказ о поездке",en:"маршрут, рассказ о поездке"}}
 
  ]
 };

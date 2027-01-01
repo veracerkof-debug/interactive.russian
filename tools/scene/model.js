@@ -120,40 +120,13 @@ s(){   // школьная парта со скамьёй
   tube([[-6,29,0],[-5.4,33,0],[0,34.2,0],[5.4,33,0],[6,29,0]],.9,b,C.graph,1);
   return{az:-56,el:24,key:[-.9,1,.15]}}};
 
-/* --- предметы сверху, для стола «Сегодня»: 1 единица = 1 точка макета; кадр [ширина, высота] --- */
-const sc3=(x,y,z)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1],none={p:[0,-900,0]};
-const sheet=(w,d,t,m,c,k,g,q=14)=>box(w,t,d,min(.9,t/2),m,c,k,g,q);
-const TOPS={
-clock:[[150,196],()=>{const m=M(at(0,0,91),sc3(7.6,4.4,7.6),rx(-90),at(0,-.2+.0,0));clock(m,true)}],
-lamp:[[240,240],()=>{const m=at(0,0,0);tube([[-80,40,-80],[-50,62,-50],[-18,70,-18]],5,m,C.graph,1);
-  lathe([[66,26],[69,27,1],[69,30,1],[63,50,24],[30,70,14],[27,73,2],[26,80,3],[0,81]],m,C.graph,1,96);lathe([[0,81],[22,81,0],[22,82.5,1],[0,82.5]],m,C.ivory,1,64);lathe([[0,70],[56,50],[61,27],[62,26]],m,C.inner,0,48)}],
-calendar:[[112,120],()=>{box(104,10,112,8,at(0,5,0),C.graph,1);sheet(92,88,3,at(0,11.5,8),C.paper,0,p=>[p[0],p[1]+Math.max(0,p[2]-26)**2*.006,p[2]]);sheet(90,86,2,M(at(0,10,8),ry(1)),C.ivory,0);
-  box(92,7,13,3,at(0,13,-41),C.grey,1);for(const s of[-1,1])tube([[s*24,10,-50],[s*24,24,-46],[s*24,25,-37],[s*24,13,-30]],2.6,I(),C.dark,1)}],
-machine:[[224,194],()=>{const b=C.ivory;
-  box(206,20,76,13,at(0,12,52),b,1,p=>[p[0]*(1-Math.max(0,p[2])*.0012),p[1],p[2]]);box(206,30,30,11,at(0,18,13),b,1);
-  box(160,5,48,5,at(0,22,57),C.graph,0);
-  for(let j=0;j<3;j++)for(let i=0;i<10;i++){const x=(i-4.5)*15.2+(j-1)*4,z=42+j*14.6;lathe([[0,0],[5.9,0,1],[5.9,5,1.6],[0,4]],at(x,25,z),C.graph,1,24)}
-  box(70,5,6.5,2.5,at(0,25,84),C.graph,1);
-  sheet(184,118,1.2,at(0,26,-36),C.paper,0,p=>[p[0],p[1]-Math.max(0,-p[2]-10)**2*.006,p[2]],18);
-  box(214,12,15,5,at(0,22,-2),C.grey,1);lathe([[0,0],[9,0,2],[9,196,2],[0,196]],M(at(-98,31,6),rz(-90)),C.graph,1,36);
-  for(const s of[-1,1])lathe([[0,0],[8,0,2],[8,9,2],[0,9]],M(at(s*103.5-4.5,31,6),rz(-90)),C.dark,1,28);
-  leg([-76,39,-3],[76,39,-3],1.5,1.5,I(),C.grey,2);for(const s of[-1,1])lathe([[0,0],[4,0,1],[4,8,1],[0,8]],M(at(s*48-4,39,-3),rz(-90)),C.dark,1,20);
-  tube([[-98,30,-6],[-106,33,-22],[-104,36,-34]],2.6,I(),C.grey,2)}],
-journal:[[348,196],()=>{const w=165,d=180;box(2*w+10,5,d+10,2.2,at(0,2.5,0),C.graph,0);const H=5.5;
-  for(const s of[-1,1]){const g=p=>{const x=s*p[0]+w/2,t=(p[1]+H)/(2*H),e=Math.max(0,x)/15;return[p[0],-H+t*(9+9*e*Math.exp(1-e)-.02*x),p[2]]};
-    for(let i=0;i<3;i++)box(w-i*1.6,2*H-i*.01,d-i*1.4,.8,at(s*(w/2-.4-i*.2),5+H-i*.9+1.8,0),i?C.ivory:C.paper,0,g,26)}}],
-stack:[[112,96],()=>{const col=[C.grey,C.ivory,C.graph,C.ivory,C.mid,C.ivory,C.graph,C.ivory],a=[3,-6,2,7,-4,5,-2,1.5];for(let i=0;i<8;i++)box(92,5,72,1.6,M(at((i*7%3-1)*2,2.6+i*5.1,(i*5%3-1)*2),ry(a[i])),col[i],0)}],
-book:[[100,78],()=>{box(90,5,67,1.6,at(0,2.6,0),C.bronze,0);box(87,3.4,64,.8,at(1.6,2.4,1.4),C.paper,0);box(9,5.8,67.4,1.6,at(-40.6,2.7,0),C.graph,0);box(72,.7,38,.3,at(5,5.3,-4),C.paper,0)}],
-note:[[128,160],()=>{sheet(114,146,1,at(0,1,0),hex('#F3E8CF'),0,p=>{const u=Math.max(0,p[0]+p[2]-78);return[p[0]-u*u*.0016,p[1]+u*u*.009,p[2]-u*u*.0016]},26)}],
-pencil:[[132,18],()=>{lathe([[0,0],[3.6,0,.8],[3.6,7]],M(at(-62,3.6,0),rz(-90)),C.mid,0,16);lathe([[3.7,7],[3.7,12]],M(at(-62,3.6,0),rz(-90)),C.grey,2,16);lathe([[3.6,12],[3.6,104]],M(at(-62,3.6,0),rz(-90)),C.graph,1,6);lathe([[3.6,104],[1,119]],M(at(-62,3.6,0),rz(-90)),C.wood,0,16);lathe([[1,119],[0,124]],M(at(-62,3.6,0),rz(-90)),C.dark,0,12)}],
-desk:[[760,760],()=>{for(let i=-3;i<=3;i++){box(900,20,149.2,1,at(i*37%50,-6,i*150+40),hex(['#DACFBC','#D4C8B3','#DDD3C1','#D7CBB7'][(i+8)%4]),11)}}]};
 function build(v){V=[];F=[];L=null;const s=SC[v]();const n=F.length;if(L.ball){const [m,b]=L.ball;ball(2.9,mul(m,at(...b)),C.bulb,5,24)}
   let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let i=0;i<V.length;i+=13)for(let j=0;j<3;j++){lo[j]=min(lo[j],V[i+j]);hi[j]=max(hi[j],V[i+j])}
   const c=lo.map((x,i)=>(x+hi[i])/2);return{...s,L,v:new Float32Array(V),f:new Uint32Array(F),solid:n,c,R:hyp(...sub(hi,c)),lo,hi}}
 
+module.exports={C,hex,I,M,at,rx,ry,rz,pt,nz,sub,add,dot,X,box,lathe,cyl,ball,tube,leg,clock,reset(){V=[];F=[]},tag(a,k){for(let i=a;i<V.length;i+=13)V[i+9]=k},mesh:()=>({v:new Float32Array(V),f:new Uint32Array(F)})};
+if(require.main===module){
 const [,,v,turn,W,Hh,out]=process.argv;
-if(v.startsWith('top:')){const [[w,h],f]=TOPS[v.slice(4)];V=[];F=[];L=none;f();const D=3000,P=new Float32Array([0,D,0, 1,0,0, 0,0,-1, 0,-1,0, h/2/D,1,0,0,w/h, ...nz([-.62,1,-.5]), 0,-900,0, 60,2.6,1,0]);
-  fs.writeFileSync(out,Buffer.concat([new Uint32Array([V.length/13,F.length/3,+W,+Hh]),P,new Float32Array(V),new Uint32Array(F)].map(a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength))));process.exit()}
 const look=(e,c,u)=>{const z=nz(sub(e,c)),x=nz(X(u,z));return[x,X(z,x),z.map(v=>-v)]};
 // камера: сцена сама вписывается в кадр; подгонка — по прямому виду, при повороте кадр не прыгает
 const S=build(v),asp=W/Hh,tf=Math.tan(.18),d=S.R*6.5;
@@ -163,3 +136,4 @@ const k=min(1.86*asp/(B[0]-A[0]),1.8/(B[1]-A[1])),ox=-(A[0]+B[0])/2*k,oy=-(A[1]+
 const key=nz(S.key),P=new Float32Array([...e,...r,...u,...f,tf,k,ox,oy,asp,...key,...S.L.p,S.R,S.L.r||2.6,0,0]);
 const n=new Uint32Array([S.v.length/13,S.f.length/3,+W,+Hh]);
 fs.writeFileSync(out,Buffer.concat([n,P,S.v,S.f].map(a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength))));
+}

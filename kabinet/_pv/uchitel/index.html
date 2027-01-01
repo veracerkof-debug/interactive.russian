@@ -29,20 +29,20 @@
   if(q.get('who')==='one')Object.values(DB).forEach(g=>g.students.splice(1));
   if(q.get('who')==='long')Object.values(DB).forEach(g=>g.students.forEach((s,i)=>s.name=['Абдурахмонова-Константинопольская Мухлисахон','Каримова Мадина','Ким Максим','Курбанов Мирзохид','Кузнецова Мария','Ли Ян'][i]||s.name));
   if(q.get('empty'))Object.values(DB).forEach(g=>g.lessons={});   // так выглядит начало работы: отметок ещё нет
-  const AS=g=>[{code:'DEMO234',title:'Причастный оборот',chapter:'prichastie',lessons:[3,4],due:ymd(new Date(Date.now()+2*864e5)),attempts:DB[g].students.slice(0,Math.ceil(DB[g].students.length*.7)).map((s,i)=>({id:'a'+i,name:s.name,status:i===3?'started':'done',grade:i===3?null:[5,4,3,5,4][i%5],score:i===3?null:[8,7,5,8,7][i%5],max:8,violations:i===2?2:0}))},
+  const NEW=[];const AS=g=>[{code:'DEMO234',title:'Причастный оборот',chapter:'prichastie',lessons:[3,4],due:ymd(new Date(Date.now()+2*864e5)),attempts:DB[g].students.slice(0,Math.ceil(DB[g].students.length*.7)).map((s,i)=>({id:'a'+i,name:s.name,status:i===3?'started':'done',grade:i===3?null:[5,4,3,5,4][i%5],score:i===3?null:[8,7,5,8,7][i%5],max:8,violations:i===2?2:0}))},
     {code:'DEMO567',title:'Деепричастие: итог',chapter:'deeprich',lessons:[1,2,3],due:ymd(new Date(Date.now()-3*864e5)),attempts:DB[g].students.slice(1).map((s,i)=>({id:'b'+i,name:s.name,status:'done',grade:[4,5,5,3][i%4],score:[6,8,8,5][i%4],max:8,violations:0}))}];
   // вход учеников: трое «вошли сами», остальным выдаётся при нажатии; пароли здесь выдуманные
   const REG={B:{},C:{}},W=['gora','kompas','sosna','mart','reka','zvuk','port','vesna','tuman','kedr','okno','zamok','raduga','most'],own=q.get('own')===''?[]:[1,4,9];DB.B.students.forEach((s,i)=>{if(own.includes(i))REG.B[s.id]={at:'2026-12-24T10:00:00Z',last:'2026-12-30T10:00:00Z',login:null,locked:false}});
   const num=(i,n)=>[...Array(n)].map((_,k)=>2+(i*5+k*3+1)%8).join(''),issue=b=>{const o={};b.skeys.forEach(k=>{const R=REG[b.gkey],i=DB[b.gkey].students.findIndex(s=>s.id===k);if(R[k]&&!b.renew)return;const l=R[k]&&R[k].login||W[i%14]+num(i,3);R[k]={at:new Date().toISOString(),last:null,login:l,locked:false};o[k]={login:l,pw:W[(i+3)%14]+'-'+W[(i*3+5)%14]+'-'+num(i+(b.renew?3:0),4)}});return o};
-  const view=()=>{const g=DB.B,s=g.students[1];return{name:s.name,group:g.name,days:g.days,time:g.time,back:null,agreed:true,lessons:Object.keys(g.lessons).sort().map(d=>{const L=g.lessons[d];return{d,wt:L.wt,m:L.marks[s.id]||null,ab:L.absent.includes(s.id),hw:L.hw,done:L.done[s.id]??null}}),tasks:[{code:'DEMO234',title:'Причастный оборот',due:ymd(new Date(Date.now()+2*864e5)),grade:null,done:false},{code:'DEMO567',title:'Деепричастие: итог',due:null,grade:5,done:true}]}};
+  const view=()=>{const g=DB.B,s=g.students[1];return{name:s.name,group:g.name,days:g.days,time:g.time,back:null,agreed:true,topics:g.topics.filter(t=>t.status==='done').map(t=>({t:t.title,ch:null})),lessons:Object.keys(g.lessons).sort().map(d=>{const L=g.lessons[d];return{d,wt:L.wt,m:L.marks[s.id]||null,ab:L.absent.includes(s.id),hw:L.hw,done:L.done[s.id]??null}}),tasks:q.get('rep')?[]:[{code:'DEMO234',title:'Причастный оборот',due:ymd(new Date(Date.now()+2*864e5)),grade:null,done:false},{code:'DEMO567',title:'Деепричастие: итог',due:null,grade:5,done:true}]}};
   const F=window.fetch.bind(window);window.fetch=async(u,o)=>{u=String(u);const kn=/^(.*\/kniga\/)(\w+)\.json$/.exec(u);if(kn&&kn[2]!=='index'){const ix=await(await F(kn[1]+'index.json')).json(),ch=ix.parts.flatMap(p=>p.ch).find(c=>c.les.some(l=>l[0]===kn[2])),L=(await(await F(kn[1]+'ch-'+ch.id+'.json')).json()).find(l=>l.id===kn[2]);return{ok:true,status:200,json:async()=>L}}if(!/supabase/.test(u))return F(u,o);const b=o&&o.body?J.parse(o.body):{},f=u.split('/').pop().split('?')[0];let r=null;
     if(f==='token')r={access_token:'x',refresh_token:'x',expires_in:9e5,user:{email:b.email||'demo@example.com'}};
     if(f==='kab_claim')r={name:'Учитель (пример)',is_admin:true};if(f==='kab_agreed')r=window.KabAgree&&KabAgree.VER;
-    if(f==='kab_load')r={order:['B','C'],groups:DB};if(f==='kab_assignments')r=AS(b.gkey);if(f==='kab_group_code')r='482 615'.replace(' ','');
+    if(f==='kab_load')r={order:['B','C'],groups:DB};if(f==='kab_assignments')r=AS(b.gkey);if(f==='kab_assignments')r=NEW.concat(r);if(f==='kab_create_assignment'){NEW.unshift(Object.assign({code:'DEMO789',attempts:[],created_at:new Date().toISOString()},b.a));r='DEMO789'}if(f==='kab_group_code')r='482 615'.replace(' ','');
     if(f==='kab_student_auth')r=REG[b.gkey];if(f==='kab_issue')r=issue(b);if(f==='student_enter')r=/^gora/.test(b.login)&&b.pw.length>5?{code:'abcdefghjk23',login:b.login}:{err:'bad'};if(f==='kab_consents')r=Object.fromEntries(DB[b.gkey].students.slice(2).map(s=>[s.id,{version:KabAgree.VER,at:'2026-12-21'}]));
     if(f==='student_open')r={list:DB[b.gshort].students.filter((s,i)=>own.includes(i)).map(s=>({k:s.id,n:s.name,reg:true}))};if(f==='student_login')r={code:'abcdefghjk23'};if(f==='student_view')r=view();if(f==='get_assignment')r={code:'DEMO234',title:'Причастный оборот',chapter:'prichastie',lessons:[1],due:'',group_name:'',students:[DB.B.students[1].name],steps:{theory:!q.get('test'),train:!q.get('test'),test:true},rules:{qSec:+(q.get('sec')||45),nTest:5,nTrain:4,cheat:'log'}};
     return{ok:true,status:200,json:async()=>Q(r),text:async()=>J.stringify(r)}};
-  try{['kab_theme','kab_v1','kab_dirty','kab_synced','kab_auth','kab_hello','kab_jv','kab_student','kab_last','kab_kn','kab_kn_m','kab_nb'].forEach(k=>localStorage.removeItem(k));try{sessionStorage.removeItem('kab_iss')}catch(e){}if(q.get('last'))localStorage.setItem('kab_last',J.stringify({g:'B',k:DB.B.students[1].id,n:DB.B.students[1].name}));
+  try{['kab_theme','kab_v1','kab_dirty','kab_synced','kab_auth','kab_hello','kab_jv','kab_student','kab_last','kab_kn','kab_kn_m','kab_nb','kab_rep'].forEach(k=>localStorage.removeItem(k));try{sessionStorage.removeItem('kab_iss')}catch(e){}if(q.get('last'))localStorage.setItem('kab_last',J.stringify({g:'B',k:DB.B.students[1].id,n:DB.B.students[1].name}));
     if(q.get('jv'))localStorage.setItem('kab_jv',q.get('jv'));if(q.get('in'))localStorage.setItem('kab_auth',J.stringify({at:'x',rt:'x',exp:Date.now()+9e9,email:'demo@example.com'}));
     if(q.get('new'))Object.keys(localStorage).filter(k=>/^natija/.test(k)).forEach(k=>localStorage.removeItem(k));
     if(!q.get('consent'))localStorage.setItem('kab_agree','v1-2026-12-20');   // окно согласия в предпросмотре: ?consent=1
@@ -76,6 +76,7 @@
 <div id="sheet"><div class="in" id="sin" role="dialog" aria-modal="true" aria-label="Карточка"></div></div>
 <script src="agree.js"></script>
 <script src="../kalendar.js"></script>
+<script src="../povtor.js"></script>
 <script src="../graf.js"></script>
 <script src="../stol/geo.js"></script>
 <script src="../stol.js"></script>
@@ -141,7 +142,7 @@ function change(gid,fn,msg){
   dirty.add(gid);persistLocal();saveDirty();queueSave();if(!change.q){desk.keep=1;render();desk.keep=0}change.q=0;
   if(msg)toast(msg);else $('toast').style.display='none';   // «Отменить» всегда про последнее действие
 }
-function toast(m){$('tmsg').textContent=m;$('toast').style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',7000)}
+function toast(m){$('tmsg').textContent=m;$('tundo').style.display='';$('toast').style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',7000)}
 $('tundo').onclick=()=>{if(!undoStack)return;if(undoStack.all){S.groups=JSON.parse(undoStack.all);ORDER.forEach(k=>dirty.add(k))}else{S.groups[undoStack.gid]=JSON.parse(undoStack.prev);dirty.add(undoStack.gid)}if($('ai').style.display==='flex'){AI.msgs.forEach(m=>{if(m.applied)m.applied=null});aiRender()}undoStack=null;persistLocal();queueSave();render();$('toast').style.display='none'};
 function queueSave(){clearTimeout(saveT);saveT=setTimeout(flush,700)}
 
@@ -229,12 +230,13 @@ function vToday(){
   h+=big('book','tb','Учебник русского языка. Открыть')+`<div ${sf('tb','tbk')} aria-hidden="true"><b>Русский язык</b><span>учебник</span><small>${pg?'с. '+pg:''}</small></div>`
    +big('prog','plan','План: пройдено '+pn+' из '+pa+'. Открыть')+`<div ${sf('plan','pln')} aria-hidden="true"><b>План</b><span>${pn} из ${pa} тем</span><i style="--d:${pa?pn/pa:0}"></i></div>`
    +big('zad','zad','Задания. '+(zl?zl.title+': сдали '+zd+' из '+zr.length+'. ':'')+'Открыть')+`<div ${sf('zad','zdn')} aria-hidden="true"><b>Задания</b><span>${zl?`сдали ${zd} из ${zr.length}`:'по ссылке, с&nbsp;проверкой'}</span></div>`;
-  const ent=entOf(g,k),un1=ent?ent.log.filter(s=>{const c=issOf(k,s.id);return c&&!c.ok}).length:0,nw=ent&&ent.new.length?['Вход учеников','Выдать логины: '+ent.new.length]:un1?['Вход учеников','Разослать карточки: '+un1]:null;
+  const rp=repNow(g,Z),ent=entOf(g,k),un1=ent?ent.log.filter(s=>{const c=issOf(k,s.id);return c&&!c.ok}).length:0,nw=ent&&ent.new.length?['Вход учеников','Выдать логины: '+ent.new.length]:un1?['Вход учеников','Разослать карточки: '+un1]:null;
   const bn=i=>v==='p'&&!two?'solo'+i:'book'+i,slip=(at,a,b)=>thing('slip','slp',at,`<small>${a}</small><span>${b}</span>`);
   if(hv.length){const ck=yes+no.length;h+=thing('stack','stk',`data-lift="h" aria-label="Домашнее: ${ck?'сдано '+yes+' из '+hv.length+(un?', не проверено '+un:''):'не проверено'}. Открыть список"`,`<span>домашнее</span><b>${ck?yes:hv.length}</b><span>${ck?'сдали из '+hv.length:'проверить'}</span>`);
     h+=bk.map((x,i)=>thing(bn(i),'bok',`${two?'data-lift="h"':`data-hwy="${x.id}"`} aria-label="${esc(x.n)}: домашнее не сдано. ${two?'Открыть список':'Отметить, что сдано'}"`,`${esc(x.n)}<small>не сдано</small>`,`--fz:${fz(x.n,64,13.5)}px`)).join('')+(no.length>6?thing(bn(5),'bok','data-lift="h"','ещё '+(no.length-5)):'');
     if(!no.length)h+=slip('data-lift="h"',un?'Домашнее, ещё не проверено':'Домашнее сдали все',esc(P.hw));
   }else if(nw)h+=slip('data-cards',nw[0],nw[1]);
+  else if(rp)h+=rp.on?slip('data-tab="zad"','Повторение на каникулах',esc(rp.on.title)+', до '+dm(rp.on.due)):slip('data-rep','Повторение на каникулах','Задать: '+esc(rp.x.t));
   else h+=slip('','Домашнее',wait?'Появится после урока '+dm(mid):'К этому уроку не задавали');
   return KD.html(v,h+'<div class="dim"></div>','Рабочий стол');
 }
@@ -552,7 +554,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 function pastePrev(){const n=pasteNames();return n.length?`<p class="mut">Добавится ${n.length}: ${esc(n.join(', '))}</p><p><button data-pastego>Добавить ${n.length}</button></p>`:''}
 function pasteNames(){const have=new Set(G().students.map(s=>s.name.trim().toLowerCase()));const seen=new Set();
   return String(ui.paste||'').split(/\r?\n/).map(x=>x.replace(/^\s*\d+[.)]\s*/,'').replace(/\s+/g,' ').trim()).filter(x=>x&&x.length<=120&&!have.has(x.toLowerCase())&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase()))}
-function note(m){toast(m);$('tundo').style.display='none';clearTimeout(note.t);note.t=setTimeout(()=>{$('tundo').style.display=''},4100)}
+function note(m){toast(m);$('tundo').style.display='none'}
 async function copyText(t,msg){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){   // браузер без доступа к буферу: старый способ, потом окно с текстом
     const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove();if(!ok)ok=prompt('Скопируй:',t)!==null}
   if(ok)note(msg);return ok}
@@ -1032,6 +1034,7 @@ function vZad(){
   }
   ui.zad=ui.zad||{};const z=ui.zad[ui.gid];if(!z||(!z.list&&!z.loading))zLoad(ui.gid);
   h+=`<div class="ztop"><button class="pri" data-znew>Новое задание</button><button class="ghost" data-zref aria-label="Обновить результаты">↻</button></div>`;
+  {const R=repNow(g,z);if(R&&!R.on)h+=`<div class="card hol c6"><b>Повторение на каникулах</b><p class="mut">Пройденная тема: ${esc(R.x.t)}. Тренажёр и короткий тест.</p><p><button data-rep>Задать</button></p></div>`}
   if(z&&z.err)h+=`<p class="red">${esc(z.err)}</p>`;
   if(!z||!z.list)return h+'<p class="mut">Загружаю…</p>';
   if(!z.list.length)return h+'<p class="mut">Заданий для этой группы пока нет.</p>';
@@ -1082,6 +1085,22 @@ function zNewSheet(){
     catch(e){$('zgo').disabled=false;$('zmsg').textContent='Не получилось: '+e.message;logErr('zad create: '+e.message)}};
   $('sheet').classList.add('tw');$('sheet').style.display='flex';
 }
+// ───── повторение на каникулах: предложить группе пройденную тему обычным заданием ─────
+// on — уже задано и срок не вышел; x — что предложить; заданное за эти каникулы второй раз не предлагается
+function repNow(g,Z){const H=CAL.hol(TODAY);if(!H||!Z||!Z.list||!auth||!teacher)return null;if(!KB.has()){if(!repNow.w){repNow.w=1;KB.ready().then(()=>{if(ui.tab==='today'||ui.tab==='zad')render()}).catch(()=>{repNow.w=0})}return null}
+  const l=window.KabRep.list(g.topics.filter(t=>t.status==='done').map(t=>({t:t.title,ch:t.book&&t.book.ch})),KB.chap).filter(x=>BCH[x.ch]),was=Z.list.filter(a=>String(a.created_at||'').slice(0,10)>H.from),on=was.find(a=>a.due&&a.due>=TODAY&&l.some(x=>x.ch===a.chapter));
+  const x=l.find(x=>!was.some(a=>a.chapter===x.ch));return on||x?{on,x:x||l[0],l,H}:null}
+function repSheet(ch){const g=G(),R=repNow(g,(ui.zad||{})[ui.gid]);if(!R||!R.x)return;const c=R.l.find(x=>x.ch===ch)||R.x,plus=(d,n)=>{const x=pd(d);x.setDate(x.getDate()+n);return ymd(x)},end=plus(R.H.back,-1),d4=plus(TODAY,4),due=d4<end?d4:end<TODAY?TODAY:end;
+  $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2>Повторение на каникулах</h2><button data-close>Закрыть</button></div>
+  <p class="mut">${esc(g.name)}. Тренажёр: 10 вопросов, потом тест: 8 вопросов, по 45 секунд. Задание появится у учеников на столе, оценка придёт в «Задания», а в журнал попадёт, только если перенесёшь сам.</p>
+  <label class="lbl" for="rpc">Тема</label><select id="rpc">${R.l.map(x=>`<option value="${x.ch}"${x.ch===c.ch?' selected':''}>${esc(x.t)}</option>`).join('')}</select>
+  <label class="lbl" for="rpd">Сдать до</label><input type="date" id="rpd" value="${due}" min="${TODAY}"><p id="rpm" class="mut" role="status"></p>
+  <button class="pri" id="rpgo">Задать: ${esc(g.name)}</button>`;
+  $('rpgo').onclick=async()=>{const x=R.l.find(x=>x.ch===$('rpc').value),d=$('rpd').value,gid=ui.gid;if(!x)return;if(!/^\d{4}-\d\d-\d\d$/.test(d)||d<TODAY){$('rpm').textContent='Выбери день, начиная с сегодняшнего.';return}$('rpgo').disabled=true;$('rpm').textContent='Создаю…';
+    try{const code=await rpc('kab_create_assignment',{gkey:gid,a:{title:x.t,chapter:x.ch,lessons:BCH[x.ch][3].map((_,i)=>i+1),due:d,steps:{theory:false,train:true,test:true},rules:{qSec:45,nTest:8,cheat:'warn',maxWarn:2,nTrain:10}}});
+      ui.zad[gid]=null;zLoad(gid,true);zLinkSheet(code,x.t)}
+    catch(e){$('rpgo').disabled=false;$('rpm').textContent='Не получилось: '+e.message;logErr('rep create: '+e.message)}};
+  $('sheet').style.display='flex'}
 async function zCopy(text){try{await navigator.clipboard.writeText(text);toast('Ссылка скопирована')}catch(e){prompt('Скопируйте ссылку',text)}}
 function zLinkSheet(code,title){const u=ZLINK(code);$('sheet').classList.remove('tw');
   $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2>Задание готово</h2><button data-close>Готово</button></div>
@@ -1123,6 +1142,7 @@ document.addEventListener('click',e=>{
   if('znew' in D){zNewSheet();return}
   if('zref' in D){zLoad(ui.gid,true);toast('Обновляю…');return}
   if(D.zles){const f=ui.znew,n=+D.zles,i=f.les.indexOf(n);b.checked?(i<0&&f.les.push(n)):(i>=0&&f.les.splice(i,1));f.les.sort((x,y)=>x-y);return}
+  if('rep' in D){repSheet();return}
   if(D.zcopy){zCopy(ZLINK(D.zcopy));return}
   if(D.zopen){ui.zopen=ui.zopen===D.zopen?null:D.zopen;render();return}
   if(D.zjour){zJourSheet(D.zjour);return}

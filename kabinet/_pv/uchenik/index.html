@@ -147,7 +147,7 @@ function draw(){
   const left=t=>{const[y,m,d]=t.due.split('-');return Math.round((new Date(y,m-1,d)-new Date(new Date().setHours(0,0,0,0)))/864e5)};
   const days=n=>n+' '+(n%10===1&&n%100!==11?'день':n%10>1&&n%10<5&&(n%100<11||n%100>14)?'дня':'дней');
   if(D.tasks.length)h+=`<h2>Задания на сайте</h2><ul class="tk">${undone.concat(D.tasks.filter(t=>t.done)).map(t=>{const n=t.due&&!t.done?left(t):null;
-    return `<li><span class="tok ${t.done?'y':'n'}" aria-hidden="true">${t.done?(t.grade||'✓'):n==null?'!':n<0?'!':n}</span><span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a><small>${t.done?(t.grade?'оценка '+t.grade:'сделано'):'не сделано'+(n==null?'':n<0?', срок был '+nice(t.due):n===0?', срок сегодня':', осталось '+days(n))}</small></span></li>`}).join('')}</ul>`;
+    return `<li><span class="tok ${t.done?'y':'n'}" aria-hidden="true">${t.done?(t.grade||'✓'):n==null||n<0?'!':n+'<i>дн</i>'}</span><span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a><small>${t.done?(t.grade?'оценка '+t.grade:'сделано'):'не сделано'+(n==null?'':n<0?', срок был '+nice(t.due):n===0?', срок сегодня':', осталось '+days(n))}</small></span></li>`}).join('')}</ul>`;
   const nd=hw.filter(l=>l.done===false);
   if(nd.length)h+=`<h2>Не сдано</h2><ul>${nd.map(l=>`<li><span><span class="d">${nice(l.d)}</span>, ${esc(l.hw)}</span><span class="nw low">не сдал</span></li>`).join('')}</ul>`;
   if(ms.length)h+=`<details><summary>Отметки списком</summary><ul>${ms.slice().reverse().map(l=>`<li><span><span class="d">${nice(l.d)}</span>, ${WT[l.wt]||'урок'}</span><span class="m">${l.m}</span></li>`).join('')}</ul></details>`;

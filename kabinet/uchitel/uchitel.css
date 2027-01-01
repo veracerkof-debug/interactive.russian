@@ -106,7 +106,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .jr b{text-align:right;font-size:var(--t3)}.jr .jnm{overflow-wrap:anywhere}.jm{min-height:20px;padding:0}.jr .rh{justify-content:space-between}
 @media(min-width:960px){.jr{grid-template-columns:200px minmax(0,1fr) 48px}}
 /* Ученик */
-.ac{margin-top:12px}
+.ac{margin-top:12px}.clh{margin-bottom:12px}
 .srow .sd{width:44px;color:var(--mut);flex:none}.srow .wt{width:28px;font-size:var(--t1);flex:none}.srow .stp{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow .sv{width:28px;text-align:center;font-weight:700;flex:none}.srow .sv.ab{color:var(--mut);font-weight:400}
 /* точки: сдал — тёмная, не сдал — бронза, не был — черта */
 .dotrow{display:inline-flex;gap:5px;flex-wrap:wrap;vertical-align:middle}

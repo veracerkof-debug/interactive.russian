@@ -17,7 +17,7 @@ class Desk extends HTMLElement{
   draw(){const d=this.d=dark(),t=d?'dark':'light',off=this.img(t+'-off'),on=this.img(t);this.fr={0:on};this.at=0;on.className='on';
     Promise.all([off.decode(),on.decode()]).then(()=>{if(this.d!==d||!this.isConnected)return;this.replaceChildren(off,on);this.classList.add('in');setTimeout(()=>this.classList.add('lit'),250);
       (window.requestIdleCallback||(f=>setTimeout(f,900)))(()=>{if(this.d!==d||!this.isConnected||navigator.connection&&navigator.connection.saveData)return;
-        for(let k=1;k<=TOP;k++)for(const s of[1,-1]){const i=this.img(t+(s>0?'+':'-')+k*STEP);i.className='tu';i.decode().then(()=>{if(this.d===d&&this.isConnected){this.append(i);this.fr[s*k]=i}}).catch(()=>{})}})
+        for(let k=1;k<=TOP;k++)for(const s of[1,-1]){const i=this.img(t+(s>0?'-p':'-m')+k*STEP);i.className='tu';i.decode().then(()=>{if(this.d===d&&this.isConnected){this.append(i);this.fr[s*k]=i}}).catch(()=>{})}})
     }).catch(()=>{const s=this.closest('.scene');s&&s.remove()})}
   show(k){k=Math.max(-TOP,Math.min(TOP,k));while(k&&!this.fr[k])k-=Math.sign(k);if(k===this.at)return;if(k)this.classList.add('lit');for(const i in this.fr)if(+i)this.fr[i].classList.toggle('now',+i===k);this.at=k}
 }

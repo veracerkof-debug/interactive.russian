@@ -34,5 +34,5 @@ if __name__=='__main__':
             subprocess.check_call(['node',H+'/model.js',s,r,str(a.w),str(h),m]);subprocess.check_call([T+'/trace',m,str(a.n),o])
             for t in TH:
                 if r!='0' and 'off' in t:continue
-                im=comp(o,TH[t]);n=f'{a.out}/{s}-{t}'+('' if r=='0' else r if r[0]=='-' else '+'+r)
+                im=comp(o,TH[t]);n=f'{a.out}/{s}-{t}'+('' if r=='0' else '-m'+r[1:] if r[0]=='-' else '-p'+r)
                 im.save(n+'.png') if a.png else im.save(n+'.webp',quality=84 if r=='0' else 74,method=6)

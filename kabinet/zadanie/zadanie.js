@@ -181,7 +181,7 @@ function startTick(){clearInterval(tick);tick=setInterval(()=>{if(!run||!run.tes
 function drawQuestion(){const t=run.test,B=t.qs[t.i],acc=!!A.rules.accessible;
  app.innerHTML=`<div class="row sb"><span class="chip">${esc(T('z.te.q',{i:t.i+1,n:t.max}))}</span><span class="small mut" id="ttx"></span></div><div class="bar" id="tbar" style="margin:8px 0 12px"><i></i></div>
  <div id="ban">${cur.banner&&t.violations.length?`<div class="banner bad">${esc(cur.banner)}</div>`:''}</div>
- <div class="card" style="padding:10px"><div class="qwrap" id="qw">${acc?'':'<canvas id="cv" aria-label="" role="img"></canvas>'}</div>
+ <div class="card"><div class="qwrap" id="qw">${acc?'':'<canvas id="cv" aria-label="" role="img"></canvas>'}</div>
  ${B.k==='type'?`<form id="tf" autocomplete="off"><input type="text" id="ti" value="${esc(cur.txt||'')}" placeholder="${esc(T('z.te.type'))}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(T('z.te.type'))}"></form>`:''}</div>
  <button class="btn wide stick" id="nx">${esc(T('z.next'))}</button>`;
  $('nx').onclick=()=>commit(false);
@@ -203,7 +203,7 @@ function pickHit(id){const t=run.test,B=t.qs[t.i];
  else if(id[0]==='s'){const [i,j]=id.slice(1).split('_').map(Number);cur.sel[i]=B.cats[j]}
  paintQ()}
 // раскладка canvas: возвращает высоту, список рисующих функций и «горячие» прямоугольники для кнопок поверх
-function layout(B,W,col){const P=14,gapY=8,m=document.createElement('canvas').getContext('2d'),ops=[],hits=[];let y=P;
+function layout(B,W,col){const P=2,gapY=8,m=document.createElement('canvas').getContext('2d'),ops=[],hits=[];let y=P;
  const F=(sz,w)=>`${w||400} ${sz}px "Golos Text",system-ui,-apple-system,Segoe UI,Roboto,sans-serif`;
  const wrap=(s,font,maxW)=>{m.font=font;const out=[];String(s).split('\n').forEach(par=>{let ln='';par.split(/\s+/).forEach(w=>{const tr=ln?ln+' '+w:w;if(m.measureText(tr).width>maxW&&ln){out.push(ln);ln=w}else ln=tr});out.push(ln)});return out};
  const text=(s,font,lh,x,w,color)=>{const ls=wrap(s,font,w),y0=y;ops.push(c=>{c.font=font;c.fillStyle=color;c.textBaseline='top';ls.forEach((l,i)=>c.fillText(l,x,y0+i*lh+(lh-parseInt(font.split(' ')[1]))/2))});y+=ls.length*lh;return ls.length};
@@ -215,11 +215,11 @@ function layout(B,W,col){const P=14,gapY=8,m=document.createElement('canvas').ge
  if(B.k==='one'||B.k==='many'){B.opts.forEach((o,j)=>{const on=B.k==='one'?cur.sel===o:cur.sel.includes(o),bx=B.k==='many'?30:0,tw=W-2*P-24-bx,ls=wrap(gap(o),F(18),tw),h=Math.max(48,ls.length*25+22),y0=y;
   ops.push(c=>{rr(c,P,y0,W-2*P,h,12);c.fillStyle=on?col.sel:col.card;c.fill();if(on){c.lineWidth=2.5;c.strokeStyle=col.acc;c.stroke()}
    if(B.k==='many'){c.strokeStyle=on?col.acc:col.mut;c.lineWidth=2;c.strokeRect(P+12,y0+h/2-9,18,18);if(on){c.fillStyle=col.acc;c.fillRect(P+15,y0+h/2-6,12,12)}}
-   c.font=F(18);c.fillStyle=col.ink;c.textBaseline='top';ls.forEach((l,i)=>c.fillText(l,P+12+bx,y0+11+i*25))});
+   c.font=F(18);c.fillStyle=col.ink;c.textBaseline='middle';const mid=y0+(h-ls.length*25)/2+13;ls.forEach((l,i)=>c.fillText(l,P+14+bx,mid+i*25))});
   hits.push({id:'o'+j,x:P,y:y0,w:W-2*P,h});y+=h+gapY})}
  if(B.k==='sort'){B.items.forEach((it,i)=>{text(gap(it[0]),F(20,700),28,P,W-2*P,col.ink);let x=P,cy=y;const rowHits=[];
   B.cats.forEach((ct,j)=>{m.font=F(16);const w=Math.ceil(m.measureText(gap(ct)).width)+26;if(x+w>W-P&&x>P){x=P;cy+=48}rowHits.push({j,ct,x,y:cy,w});x+=w+8});
-  const rowTop=y;rowHits.forEach(r=>{const on=cur.sel[i]===r.ct;ops.push(c=>{rr(c,r.x,r.y,r.w,40,10);c.fillStyle=on?col.acc:col.card;c.fill();c.font=F(16);c.fillStyle=on?col.on:col.ink;c.textBaseline='top';c.fillText(gap(r.ct),r.x+13,r.y+11)});hits.push({id:'s'+i+'_'+r.j,x:r.x,y:r.y,w:r.w,h:40})});
+  const rowTop=y;rowHits.forEach(r=>{const on=cur.sel[i]===r.ct;ops.push(c=>{rr(c,r.x,r.y,r.w,40,10);c.fillStyle=on?col.acc:col.card;c.fill();c.font=F(16);c.fillStyle=on?col.on:col.ink;c.textBaseline='middle';c.fillText(gap(r.ct),r.x+13,r.y+21)});hits.push({id:'s'+i+'_'+r.j,x:r.x,y:r.y,w:r.w,h:40})});
   y=cy+40+14;void rowTop})}
  return {h:Math.max(y+P-gapY,60),ops,hits}}
 function domQ(B){let h=`<div class="dom-q">${gapH(B.text)}</div>${B.w?`<div class="dom-w">${gapH(B.w)}</div>`:''}`;

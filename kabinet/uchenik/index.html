@@ -54,6 +54,7 @@ main{padding:calc(20px + env(safe-area-inset-top)) var(--g) calc(40px + env(safe
 <script src="../stol.js"></script>
 <script src="../list.js"></script>
 <script src="../kniga.js"></script>
+<script src="../drag.js"></script>
 <script>
 (function(){
 const CFG=window.NATIJA_CFG||{},G=window.KabGraf,$=id=>document.getElementById(id),app=$('app'),KD=window.KabDesk;
@@ -142,9 +143,9 @@ const OB={q:{k:'jou',n:'Дневник',v(){const LL=lessons(),{ms,avg}=mean(LL)
    list='<div class="qt0">'+G.quarter(LL.map(l=>{const o={d:nice(l.d),mon:MON[+l.d.split('-')[1]-1],ab:l.ab,m:l.ab?0:l.m||0,w:WS[l.wt]||'',hw:l.hw&&!l.ab?(l.done===true?'y':l.done===false?'n':''):'',hwt:l.hw};o.tip=(l.ab?'Пропуск':l.m||'Без отметки')+', '+(WT[l.wt]||'на уроке')+' '+o.d;return o}))+'</div>';
    return `<div class="obk jbk">${W?`<div class="bk l"><div class="pg sc">${sum}</div></div><div class="bk r"><div class="pg sc">${list}</div></div>`:`<div class="bk r"><div class="pg sc">${sum}${list}</div></div>`}</div><div class="oqs" role="group" aria-label="Четверть">${Rm.map((x,i)=>`<button data-q="${i}" aria-pressed="${i===qi}" aria-label="${x} четверть">${x}</button>`).join('')}<span>четверть</span></div>`}},
  t:{k:'stack',n:'Задания',v(){const{todo,ready}=tasks();return `<div class="obk one"><div class="bk ty"><div class="pg sc"><h2>Задания</h2>${todo.length?todo.map(t=>`<div class="nx"><b>${esc(t.title)}</b><small>${dl(t)}</small><br><a class="pri" href="../zadanie/#${esc(t.code)}">Сделать</a></div>`).join(''):'<p class="mut">Пока всё сделано.</p>'}${ready.length?`<h3>Сделано</h3><ul class="tk">${ready.map(t=>`<li>${t.grade?`<b class="g${t.grade<=2?' lo':''}">${t.grade}</b>`:G.pen('y')}<span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a></span></li>`).join('')}</ul>`:''}</div></div></div>`}},
- b:{k:'tb',n:'Учебник',v:()=>`<div class="obk kbk">${KabBook.html()}</div><div class="oqs" role="group" aria-label="Как объяснять">${KabBook.modes()}</div>`}};
+ b:{k:'tb',n:'Учебник',v:()=>`<div class="obk kbk">${KabBook.html()}</div>${KabBook.parts()}`}};
 function openO(w,dir){const o=$('obj'),O=OB[w],e=app.querySelector('.dsk'),was=!o.hidden&&lift.w===w,old=was&&dir?KabLeaf.snap(o):null;lift.w=w;o.hidden=false;o.inert=false;app.inert=true;
-  o.innerHTML=`<div class="otop"><button class="obx" data-close>‹ Стол</button>${w==='b'?'<div class="otabs"><button data-kgo="toc"><b>Содержание</b></button><button class="krb" data-krib hidden></button></div>':''}</div>`+O.v();o.dataset.k=w==='b'?'book':w;
+  o.innerHTML=`<div class="otop"><button class="obx" data-close>‹ Стол</button>${w==='b'?'<div class="otabs ktb">'+KabBook.modes()+'<button data-kgo="toc"><b>Содержание</b></button></div>':''}</div>`+O.v();o.dataset.k=w==='b'?'book':w;
   if(was)KD.dive(e,o,O.k,false,true);if(old)KabLeaf.over(o,old,dir);if(!was){KD.dive(e,o,O.k);o.querySelector('.obx').focus({preventScroll:true});try{history.pushState({o:1},'',location.href)}catch(x){}}
   if(w==='b'){const r=KabBook.rib(),t=tasks().todo[0];KabBook.ready().catch(()=>{}).then(()=>{if(lift.w!=='b')return;KabBook.open(o.querySelector('.kbk'),{go:r?r.id+'~rib':t&&KabBook.match(t.title)||'toc'})})}}
 function closeO(){const o=$('obj'),w=lift.w,e=app.querySelector('.dsk');if(o.hidden||!OB[w])return;lift.w='';app.inert=false;o.inert=true;const end=()=>{if(!lift.w){o.hidden=true;o.innerHTML=''}},A=KD.dive(e,o,OB[w].k,true);if(A)A.onfinish=end;else end();const b=app.querySelector(`[data-lift="${w}"]`);if(b)b.focus({preventScroll:true})}

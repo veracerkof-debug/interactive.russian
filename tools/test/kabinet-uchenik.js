@@ -12,7 +12,7 @@ const VIEW={name:'Иванов Иван',group:'Группа B',agreed:false,les
 let srv;
 function run(hash){
   const calls=[];let asked=0;
-  global.window=global;global.document={getElementById:id=>id==='app'?app:el(id),addEventListener(){}};global.addEventListener=()=>{};for(const f of['graf.js','stol/geo.js','stol.js','list.js','kniga.js'])(0,eval)(fs.readFileSync(__dirname+'/../../kabinet/'+f,'utf8'));
+  global.window=global;global.document={getElementById:id=>id==='app'?app:el(id),addEventListener(){}};global.addEventListener=()=>{};for(const f of['graf.js','stol/geo.js','stol.js','list.js','kniga.js','drag.js'])(0,eval)(fs.readFileSync(__dirname+'/../../kabinet/'+f,'utf8'));
   global.location={hash,pathname:'/kabinet/uchenik/',reload(){}};global.history={replaceState(){}};
   global.localStorage={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}};
   global.addEventListener=()=>{};global.NATIJA_CFG={url:'https://x.supabase.co',anonKey:'k'};

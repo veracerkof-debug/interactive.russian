@@ -141,8 +141,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
  nav{inset:0 auto 0 0;width:176px;grid-template-columns:1fr;grid-auto-rows:52px;align-content:start;padding:88px 16px 0}
  nav::before{top:88px;left:0;width:3px;height:52px;background:linear-gradient(var(--ink),var(--ink)) center/3px 24px no-repeat;transform:translateY(calc(var(--n,0)*100%))}
  nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:var(--t2);padding:0 8px;min-height:52px}
- .today{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;grid-template-rows:1fr auto auto 1fr;row-gap:28px;min-height:min(640px,calc(100dvh - 140px))}
- .tm{font-size:168px}.today .dl{grid-column:1/span 5;grid-row:1/-1;align-self:center}.today>:not(.dl){grid-column:7/-1}.today .tt{grid-row:1;align-self:end}.today .hwc{grid-row:2}.today .pri{grid-row:3;justify-self:start;min-width:240px;width:auto}
+ body[data-tab=today]{--sw:176px;--bh:0px;padding-bottom:0}body[data-tab=today] header{left:176px}
  .les{grid-template-rows:auto 1fr}.les .c7{grid-column:6/-1;grid-row:1/span 2}.les .c7 h3{margin-top:0}
  .fin .pri{width:auto}.pickbar{inset:auto 0 0 176px}
 }

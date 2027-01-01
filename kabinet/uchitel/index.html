@@ -144,9 +144,9 @@ function whenText(g,d){const now=new Date(),left=tmin(g.time)-now.getHours()*60-
   if(!g.days.includes(pd(d).getDay())&&!L)return 'сегодня уроков нет';
   if(d===TODAY)return L&&L.fin?'урок завершён':left>0?'урок '+through(left):left>-90?'урок идёт':'урок был в '+hm(g.time);
   return n<0?'урок был '+dm(d):(n===1?'завтра':n<7?wdA[pd(d).getDay()]:dm(d))+' в '+hm(g.time)}
-// циферблат: стрелки, у обода тёмная метка начала урока и дуга — сколько до него осталось
+// циферблат: стрелки, у обода тёмная метка начала урока, серый сектор — сколько до него осталось
 function dial(g,d){const n=new Date(),m=n.getHours()*60+n.getMinutes(),t=tmin(g.time),R=47,pt=(a,r)=>[(75+r*Math.sin(a*Math.PI/360)).toFixed(1),(91-r*Math.cos(a*Math.PI/360)).toFixed(1)],left=t-m;let s='';
-  if(d===TODAY&&g.days.includes(n.getDay())){if(left>0&&left<720)s+=`<path d="M${pt(m,R)}A${R} ${R} 0 ${left>360?1:0} 1 ${pt(t,R)}" fill="none" stroke="#6E695F" stroke-width="6"/>`;const[x,y]=pt(t,R);s+=`<circle cx="${x}" cy="${y}" r="6.5" fill="#18181A" stroke="#F4F3F0" stroke-width="2"/>`}
+  if(d===TODAY&&g.days.includes(n.getDay())){if(left>0&&left<720)s+=`<path d="M75 91L${pt(m,52)}A52 52 0 ${left>360?1:0} 1 ${pt(t,52)}Z" fill="#18181A" opacity=".16"/>`;const[x,y]=pt(t,R);s+=`<circle cx="${x}" cy="${y}" r="6.5" fill="#18181A" stroke="#F4F3F0" stroke-width="2"/>`}
   return `${s}<g stroke="#18181A" stroke-linecap="round"><path d="M75 95V64" stroke-width="6" transform="rotate(${m/2} 75 91)"/><path d="M75 97V52" stroke-width="4" transform="rotate(${m%60*6} 75 91)"/></g><path class="sec" style="transform-origin:75px 91px;animation-delay:-${n.getSeconds()}s" d="M75 101V50" stroke="#8C877C" stroke-width="1.5"/><circle cx="75" cy="91" r="4.5" fill="#18181A"/>`}
 function vToday(){
   const K=desk(),{k,d}=K,g=S.groups[k],L=lesson(g,d),t=topicById(g,L.topicId),D=pd(d);ui.gid=k;ui.date=d;
@@ -156,7 +156,7 @@ function vToday(){
     return `<button data-lift="j|${x.id}" class="${ab?'ab_':m===2?'lo':''}" aria-label="${esc(x.name)}: ${ab?'нет на уроке':m?'отметка '+m:'без отметки'}"><span>${esc(sn[i])}</span><i aria-hidden="true">${last(g,x,2,d).join(' ')}</i><b>${ab?'н':m||''}</b></button>`};
   // домашнее к этому уроку
   const mid=pv?nextDate(g,pv):null,wait=mid&&mid<d&&mid>=TODAY,hv=P&&P.hw&&!wait?st.map((x,i)=>({id:x.id,n:sn[i],v:P.absent.includes(x.id)?'a':(P.done||{})[x.id]===true?'y':(P.done||{})[x.id]===false?'n':''})).filter(x=>x.v!=='a'):[],no=hv.filter(x=>x.v==='n'),yes=hv.filter(x=>x.v==='y').length,un=hv.length-yes-no.length,bk=no.slice(0,no.length>6?5:6);
-  const wide=typeof matchMedia==='function'&&matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches,two=bk.length+(no.length>6)>3,bx=i=>wide?`--x:${770+i%3*112};--y:${(two?420:446)+(i>2?78:0)}`:`--x:${110+i%3*83};--y:${(two?547:560)+(i>2?31:0)}`;
+  const wide=typeof matchMedia==='function'&&matchMedia('(min-width:960px) and (min-aspect-ratio:1/1)').matches,two=bk.length+(no.length>6)>3,bx=i=>wide?`--x:${770+i%3*112};--y:${(two?420:446)+(i>2?78:0)}`:`--x:${110+i%3*83};--y:${(two?547:560)+(i>2?31:0)}`;
   const fz=(n,w,mx)=>Math.min(mx,Math.round(w/Math.max(1,n.length)*17)/10),tl=t?t.title:'';
   const fl=vToday.d&&vToday.d!==d;vToday.d=d;
   let h=`<section class="dsk" aria-label="Рабочий стол"><div class="dkb"></div>

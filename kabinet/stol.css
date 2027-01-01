@@ -1,7 +1,7 @@
 /* Рабочий стол, вид сверху: предметы — картинки из kabinet/stol (делает tools/scene/stol.py), всё написанное на них — живой текст и кнопки.
    Размеры в единицах макета: --u точек на единицу, у каждого предмета --x --y и свой масштаб --sc; внутри предмета единица --v.
-   Телефон 360×640, широкий экран 1120×620; лишняя высота раздаётся между рядами (--rw — номер ряда). */
-.dsk{--W:360;--Y:640;--H:calc(100dvh - 68px - env(safe-area-inset-bottom));--u:min(100vw/var(--W),max(.84px,var(--H)/var(--Y)));--ex:max(0px,(var(--H) - var(--Y)*var(--u))/4);
+   Телефон 360×640, широкий экран 1160×620; лишняя высота раздаётся между рядами (--rw — номер ряда). */
+.dsk{--W:360;--Y:640;--H:calc(100dvh - var(--bh,68px) - env(safe-area-inset-bottom));--u:min((100vw - var(--sw,0px))/var(--W),max(.84px,var(--H)/var(--Y)));--ex:max(0px,(var(--H) - var(--Y)*var(--u))/4);
   position:relative;width:calc(var(--W)*var(--u));height:max(var(--H),calc(var(--Y)*var(--u)));margin:0 auto;color-scheme:light;color:var(--ink);--mut:#5F5B52;--pp:#F4F3F0;user-select:none;-webkit-user-select:none}
 .dsk textarea,.dsk select{user-select:text;-webkit-user-select:text}
 .dkb{position:fixed;inset:0;z-index:-1;background:#DCD1BE url(stol/desk-l.webp) center/cover;pointer-events:none}
@@ -62,11 +62,11 @@ button.tape{background:#2A2A2C;color:#F4F3F0}button.tape::after{content:"";posit
 @supports(-webkit-touch-callout:none){.dsk textarea{font-size:max(16px,calc(14*var(--v)))!important}}
 /* вечер: горит лампа, стол темнее, свет гаснет к дальнему углу */
 .dkb::after,.glow{content:"";position:fixed;inset:0;pointer-events:none}
-.glow{z-index:3;display:none;background:radial-gradient(circle at var(--lx,7vw) 24px,rgb(255 200 130/.30),transparent 46vmax),radial-gradient(circle at var(--lx,7vw) 24px,transparent 20vmax,rgb(12 8 4/.2) 105vmax)}
+.glow{z-index:3;display:none;--lx:calc(var(--sw,0px) + 7vw);background:radial-gradient(circle at var(--lx,7vw) 24px,rgb(255 200 130/.30),transparent 46vmax),radial-gradient(circle at var(--lx,7vw) 24px,transparent 20vmax,rgb(12 8 4/.2) 105vmax)}
 /* широкий экран: те же предметы, разложены вширь */
-@media(min-width:900px) and (min-aspect-ratio:1/1){
-.dsk{--W:1120;--Y:620;--ex:0px}
-.o-lamp{--sc:1.5;--x:-148;--y:-148}.o-clock{--sc:1.14;--x:166;--y:0}.o-cal{--sc:1.36;--x:368;--y:28}
+@media(min-width:960px) and (min-aspect-ratio:1/1){
+.dsk{--W:1160;--Y:620;--ex:max(0px,(var(--H) - var(--Y)*var(--u))/2);--rw:1}.dsk .ob,.dsk .tape{--rw:1}.dsk .slip{--rw:1;top:calc(var(--y)*var(--u) + var(--ex))}
+.dsk .o-lamp{--sc:1.5;--x:-148;--y:-148;--rw:0}.o-clock{--sc:1.14;--x:166;--y:0}.o-cal{--sc:1.36;--x:368;--y:28}
 .o-mach{--sc:1.72;--x:20;--y:268}.o-note{--sc:1.24;--x:424;--y:262}.o-pen{display:block;--sc:1.1;--x:432;--y:500;transform:rotate(-14deg)}
 .o-jour{--sc:1.5;--x:598;--y:62}.o-stack{--sc:1.35;--x:600;--y:424}.o-book{--sc:1.2}
 .tape{--sc:1.2}.slip{font-size:calc(16*var(--u))}.slip small{font-size:calc(14*var(--u))}}

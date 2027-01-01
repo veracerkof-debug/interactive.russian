@@ -149,3 +149,4 @@ body[data-obj] nav,body[data-obj] header{visibility:hidden}body[data-obj]{overfl
 .obj .jgrid .jn{width:var(--jn,132px);min-width:var(--jn,132px);max-width:var(--jn,132px)}
 @media(max-width:480px){.obj .jgrid .jn{width:var(--jn,112px);min-width:var(--jn,112px);max-width:var(--jn,112px)}}
 @media(min-width:960px){.obj{left:176px}body[data-obj] nav{visibility:visible}.obj .jgrid .jn{width:var(--jn,200px);min-width:var(--jn,200px);max-width:var(--jn,200px)}.obj .jgrid{scroll-padding-left:202px}.obj .pg.sc{padding-right:12px}}
+.obj .jgrid .jn span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}

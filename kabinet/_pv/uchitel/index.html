@@ -546,14 +546,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if('issall' in D){const o=entOf(g,gid);if(o&&o.new.length)issue(o.new.map(s=>s.id));return}
   if(D.econe){issue([D.econe]);return}
   if(D.ecnew){const own=!ui.ent[gid].reg[D.ecnew].login;if(confirm(own?nm_(D.ecnew)+' входит со своим паролем. Выдать вместо него логин и новый пароль? Прежний пароль и открытый вход перестанут работать.':'Новый пароль для '+nm_(D.ecnew)+'? Прежний перестанет работать, на телефоне ученика вход закроется.'))issue([D.ecnew],true);return}
-  if(D.eccopy){const c=issOf(gid,D.eccopy);if(c)copyText(entMsg(c),'Сообщение скопировано: '+nm_(D.eccopy)).then(()=>ecOk(D.eccopy));return}
+  if(D.eccopy){const c=issOf(gid,D.eccopy);if(c)copyText(entMsg(c),'Сообщение скопировано: '+nm_(D.eccopy)).then(ok=>ok&&ecOk(D.eccopy));return}
   if(D.ecshare){const c=issOf(gid,D.ecshare);if(c)navigator.share({text:entMsg(c)}).then(()=>ecOk(D.ecshare)).catch(()=>{});return}
   if('eclist' in D){copyText(g.name+'\n'+abc(g).filter(s=>issOf(gid,s.id)).map(s=>s.name+': '+issOf(gid,s.id).login+', '+issOf(gid,s.id).pw).join('\n'),'Список скопирован, он только для тебя')}});
 function pastePrev(){const n=pasteNames();return n.length?`<p class="mut">Добавится ${n.length}: ${esc(n.join(', '))}</p><p><button data-pastego>Добавить ${n.length}</button></p>`:''}
 function pasteNames(){const have=new Set(G().students.map(s=>s.name.trim().toLowerCase()));const seen=new Set();
   return String(ui.paste||'').split(/\r?\n/).map(x=>x.replace(/^\s*\d+[.)]\s*/,'').replace(/\s+/g,' ').trim()).filter(x=>x&&x.length<=120&&!have.has(x.toLowerCase())&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase()))}
 function note(m){toast(m);$('tundo').style.display='none';clearTimeout(note.t);note.t=setTimeout(()=>{$('tundo').style.display=''},4100)}
-async function copyText(t,msg){try{await navigator.clipboard.writeText(t);note(msg)}catch(e){prompt('Скопируйте:',t)}}
+async function copyText(t,msg){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){   // браузер без доступа к буферу: старый способ, потом окно с текстом
+    const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove();if(!ok)ok=prompt('Скопируй:',t)!==null}
+  if(ok)note(msg);return ok}
 function peopleSheet(){ui.lift='';$('sheet').classList.remove('lift');$('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2>Ученики и расписание</h2><button data-close>Готово</button></div>${vPeople(true)}`;$('sheet').style.display='flex'}
 function go(tab){ui.from=OBJ[ui.tab]&&OBJ[tab]&&ui.tab!==tab?ui.tab:null;if(tab==='book')ui.pick=ui.pick||null;ui.tab=tab;ui.cell=ui.jstu=null;render()}
 
@@ -1168,7 +1170,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 if(/access_token=|error_description=/.test(location.hash||""))authFromHash();else{loadServer();if(!auth&&!lsGet('kab_hello'))accountSheet()}paintSync();
 }
 </script>
-<script>(function(){const q=window.PREVIEW;if(q.get('slow'))window.LEAF_MS=+q.get('slow');if(q.get('at'))window.DIVE_AT=+q.get('at');   // для съёмки: ?in=1&tab=journal — сразу нужный экран
+<script>(function(){const q=window.PREVIEW;try{navigator.clipboard.writeText=()=>Promise.resolve()}catch(e){}window.prompt=()=>null;if(q.get('slow'))window.LEAF_MS=+q.get('slow');if(q.get('at'))window.DIVE_AT=+q.get('at');   // для съёмки: ?in=1&tab=journal — сразу нужный экран
   addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('acem'),p=document.getElementById('acpw');if(e){e.value='demo@example.com';p.value='demo-demo'}});
   const C=(q.get('tab')?['#app [data-tab="'+q.get('tab')+'"],#app .go[data-open]'].map(x=>q.get('tab')==='lesson'?'#app .go':q.get('tab')==='journal'?'#app .jp button':x.split(',')[0]):[]).concat((q.get('click')||'').split('~').filter(Boolean));C.forEach((c,i)=>setTimeout(()=>{if(c[0]==='@'){window.DIVE_AT=c==='@'?null:+c.slice(1);return}const x=document.querySelector(c);x&&x.click()},250+i*450));   // нажатия подряд через ~
   if(q.get('type'))setTimeout(()=>{const[i,v]=q.get('type').split(':'),x=document.getElementById(i);if(x){x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}));if(q.get('enter'))x.form.requestSubmit()}},3600);   // набрать текст в поле

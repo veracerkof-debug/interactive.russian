@@ -2,7 +2,7 @@
 // node tools/kabinet_preview.js <папка> — папку можно открыть или опубликовать отдельно от сайта.
 const fs=require('fs'),path=require('path'),K=path.join(__dirname,'../kabinet'),out=process.argv[2];if(!out)throw 'папка?';
 fs.mkdirSync(out,{recursive:true});
-for(const f of ['kab.css','graf.css','graf.js','scene.js','scene','fonts','uchitel/uchitel.css','uchitel/uchebnik.css','uchitel/agree.js','uchitel/sb.js','uchitel/index.html','uchenik/index.html','dokumenty','i18n.js','config.js','zadanie/index.html','zadanie/zadanie.css','zadanie/zadanie.js','zadanie/zstore.js','zadanie/data/prichastie.json'])fs.cpSync(path.join(K,f),path.join(out,f),{recursive:true});
+for(const f of ['kab.css','graf.css','graf.js','scene.js','scene','stol.css','stol','fonts','uchitel/uchitel.css','uchitel/uchebnik.css','uchitel/agree.js','uchitel/sb.js','uchitel/index.html','uchenik/index.html','dokumenty','i18n.js','config.js','zadanie/index.html','zadanie/zadanie.css','zadanie/zadanie.js','zadanie/zstore.js','zadanie/data/prichastie.json'])fs.cpSync(path.join(K,f),path.join(out,f),{recursive:true});
 const stub=String(function(){
   try{localStorage.setItem('kab_probe','1');localStorage.removeItem('kab_probe')}catch(e){   // страница может открыться там, где память браузера закрыта
     const M={};['getItem','setItem','removeItem','clear'].forEach((k,i)=>Object.defineProperty(M,k,{value:[x=>Object.prototype.hasOwnProperty.call(M,x)?M[x]:null,(x,v)=>{M[x]=String(v)},x=>{delete M[x]},()=>{Object.keys(M).forEach(x=>delete M[x])}][i]}));

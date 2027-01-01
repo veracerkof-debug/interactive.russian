@@ -49,6 +49,7 @@ typedef struct{v3 a;float gl,ro;int k;}mat;   // цвет, доля блеска
 static mat surf(v3 a,int k,v3 q,v3 n){if(k==10){q=V(q.y,q.x,q.z*1.3f);k=3;}mat m={a,0,1,k};v3 ink=V(.05,.05,.06),br=V(.38,.17,.05);
   if(k==1){m.gl=.045;m.ro=.22;}else if(k==2){m.gl=1;m.ro=.3;}
   else if(k==3){float g=ns(V(q.x*.03+a.x*9,q.y*.5,q.z*.3)),f=sinf((q.z+g*9)*1.15f+q.y*1.3f)*.5f+.5f,t=ns(V(q.x*.25f,q.y*6,q.z*7));m.a=sc(a,.86f+.16f*f*t+.06f*g);m.a.z*=.97f+.05f*f;m.gl=.04;m.ro=.35;}
+  else if(k==11){float g=ns(V(q.x*.006+a.x*40,q.z*.05,3)),t=ns(V(q.x*.02f,q.z*1.3f,7)),f=sinf((q.z+g*46)*.24f)*.5f+.5f;float w=ns(V(q.x*.035f+a.x*90,q.z*3.4f,11));w*=w;m.a=sc(a,.93f+.06f*f*f+.07f*t-.13f*w*w);m.a.z*=.97f+.04f*f;m.gl=.02;m.ro=.5;}
   else if(k==4){v3 s=nrm(q);float c=ns(add(sc(s,1.9f),V(5.2,5.2,5.2)))*.64f+ns(add(sc(s,4.4f),V(1.3,1.3,1.3)))*.25f+ns(sc(s,9.5f))*.11f;if(c>.53f&&fabsf(s.y)<.93f)m.a=V(.13,.13,.125);else{float la=asinf(cl(s.y,-1,1))*57.3f;if(lin(la,30,.5))m.a=sc(a,.72f);float lo=atan2f(s.z,s.x)*57.3f;if(lin(lo,30,.5/fmaxf(.2f,sqrtf(1-s.y*s.y))))m.a=sc(a,.72f);}m.gl=.045;m.ro=.16;}
   else if(k==6&&n.y>.35f){float x=q.x+7.3f,y=q.z+9.6f;if(x>0&&y>0&&x<14.6f&&y<19.2f){int r=y/1.6f,c=(int)floorf((x-4.6f)/1.25f);if(lin(y,1.6,.055)||(x>4.5f&&lin(x-4.6f,1.25,.055)))m.a=V(.42,.42,.42);
       float yy=md(y,1.6)-.8f,xx=md(x-4.6f,1.25)-.625f,e=h1(r+.3f,c+.7f,2.37f);if(c>=0&&c<7&&e>.55f&&fabsf(xx)<.34f&&fabsf(yy)<.42f)m.a=e>.95f?br:ink;
@@ -58,7 +59,7 @@ static mat surf(v3 a,int k,v3 q,v3 n){if(k==10){q=V(q.y,q.x,q.z*1.3f);k=3;}mat m
   else if(k==9&&n.z>.1f){float y=9.6f-q.y;int r=(int)floorf(y/1.5f);if(r>=0&&r<8){float s=r%4==0?-5.6f:-7.6f,e=r%4==3?1.5f*h1(r+.3f,2.2f,3.1f):7.6f;if(q.x>s&&q.x<e&&fabsf(md(y,1.5)-.75f)<.26f&&h1(floorf(q.x/.72f)+.31f,r+.4f,3.3f)>.17f)m.a=V(.11,.11,.11);}}
   else if(k==8){m.gl=.03;m.ro=.5;}
   return m;}
-static v3 D_,Lp;static float R_,LR;
+static v3 D_,Lp;static float R_,LR,WG;
 static v3 dirN(v3 n,float u,float v){float r=sqrtf(u),t=6.2831853f*v;v3 a=nrm(fabsf(n.y)<.9f?cross(n,V(0,1,0)):cross(n,V(1,0,0))),b=cross(n,a);return nrm(add(add(sc(a,r*cosf(t)),sc(b,r*sinf(t))),sc(n,sqrtf(fmaxf(0,1-u)))));}
 static v3 cone(v3 d,float s,float u,float v){float r=sqrtf(u)*s,t=6.2831853f*v;v3 a=nrm(cross(d,V(0,1,.01f))),b=cross(d,a);return nrm(add(d,add(sc(a,r*cosf(t)),sc(b,r*sinf(t)))));}
 #define KS .26f
@@ -71,7 +72,7 @@ static void path(v3 o,v3 d,v3 thr,int dep,int spec,rng*r,lay*L){
   for(;dep<6;dep++){hit h;int g=0;trace(o,d,1e6,0,&h);if(d.y<-1e-5f){float t=-o.y/d.y;if(t>1e-3f&&t<h.t){h.t=t;g=1;}}
     if(!g&&h.i<0){float s=spec?.35f+.65f*cl(d.y*1.6f,0,1)+(d.y>.25f&&d.y<.75f&&fr(atan2f(d.z,d.x)/6.2832f+.6f)<.16f?1.2f:0):1;if(d.y>-.02f)L->d=add(L->d,sc(thr,s));if(spec){float c=dot(d,D_);if(c>.955f)L->k=add(L->k,sc(thr,4));}return;}
     v3 p=add(o,sc(d,h.t)),n;mat m;
-    if(g){n=V(0,1,0);m.a=V(GA,GA,GA);m.gl=0;m.k=0;}
+    if(g){n=V(0,1,0);m.a=WG>0?V(.62f,.5f,.36f):V(GA,GA,GA);m.gl=0;m.k=0;}
     else{uint32_t*q=ix+h.i*3;float w=1-h.u-h.v;float b[13];for(int j=0;j<13;j++)b[j]=vb[q[0]*13+j]*w+vb[q[1]*13+j]*h.u+vb[q[2]*13+j]*h.v;n=nrm(V(b[3],b[4],b[5]));if(b[9]>4.5f&&b[9]<5.5f){if(spec)L->l=add(L->l,sc(thr,1.1f));return;}
       if(dot(n,d)>0){v3*e=(v3*)0;(void)e;n=sub(n,sc(d,1.02f*dot(n,d)));n=nrm(n);}m=surf(V(b[6],b[7],b[8]),(int)(b[9]+.5f),V(b[10],b[11],b[12]),n);}
     p=add(p,sc(n,.02f));
@@ -92,7 +93,7 @@ static void blur(float*c,int nc,float*w,float*nr,float*al,float*dp,int it,float 
   memcpy(c,o,S*nc*4);}free(o);}
 int main(int ac,char**av){FILE*f=fopen(av[1],"rb");uint32_t h[4];if(fread(h,4,4,f)!=4)return 1;nv=h[0];nf=h[1];W=h[2];H=h[3];float p[27];P=p;if(fread(p,4,27,f)!=27)return 1;vb=malloc(nv*52);ix=malloc(nf*12);if(fread(vb,52,nv,f)!=nv||fread(ix,12,nf,f)!=nf)return 1;fclose(f);int spp=atoi(av[2]);
   T=malloc(nf*sizeof(tri));for(uint32_t i=0;i<nf;i++){v3 q[3];for(int j=0;j<3;j++)q[j]=V(vb[ix[i*3+j]*13],vb[ix[i*3+j]*13+1],vb[ix[i*3+j]*13+2]);T[i].a=q[0];T[i].e1=sub(q[1],q[0]);T[i].e2=sub(q[2],q[0]);T[i].id=i;}N=malloc(nf*2*sizeof(node));nn=1;split(0,0,nf);
-  v3 E=V(p[0],p[1],p[2]),X=V(p[3],p[4],p[5]),Y=V(p[6],p[7],p[8]),Z=V(p[9],p[10],p[11]);float tf=p[12],k=p[13],ox=p[14],oy=p[15],as=p[16];D_=V(p[17],p[18],p[19]);Lp=V(p[20],p[21],p[22]);R_=p[23];LR=p[24];
+  v3 E=V(p[0],p[1],p[2]),X=V(p[3],p[4],p[5]),Y=V(p[6],p[7],p[8]),Z=V(p[9],p[10],p[11]);float tf=p[12],k=p[13],ox=p[14],oy=p[15],as=p[16];D_=V(p[17],p[18],p[19]);Lp=V(p[20],p[21],p[22]);R_=p[23];LR=p[24];WG=p[25];
   size_t S=(size_t)W*H;float*ob=calloc(S*9,4),*gd=calloc(S*9,4),*cv=calloc(S,4),*gw=calloc(S,4),*nr=calloc(S*3,4),*al=calloc(S*3,4),*dp=calloc(S,4),*em=calloc(S,4);
   #pragma omp parallel for schedule(dynamic,4)
   for(int y=0;y<(int)H;y++)for(int x=0;x<(int)W;x++){size_t i=(size_t)y*W+x;rng r={(uint32_t)(i*9781+y*6271+77)};int q=(int)sqrtf(spp);

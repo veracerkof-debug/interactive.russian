@@ -11,6 +11,7 @@
 <link rel="preload" href="../fonts/golos-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kab.css">
 <link rel="stylesheet" href="../graf.css">
+<link rel="stylesheet" href="../stol.css">
 <link rel="stylesheet" href="uchitel.css">
 <link rel="stylesheet" href="uchebnik.css">
 </head>
@@ -128,35 +129,81 @@ function beats(g,st,ds){return ds.filter(d=>g.lessons[d]&&d<=TODAY).map(d=>{cons
 const last=(g,st,n,before)=>Object.keys(g.lessons).sort().filter(d=>d<(before||'9')).map(d=>g.lessons[d].marks[st.id]).filter(Number).slice(-n);
 // список по алфавиту, как в бумажном журнале
 const abc=g=>g.students.slice().sort((a,b)=>a.name.localeCompare(b.name,'ru'));
-function whenHTML(g,d){const now=new Date(),[a,b]=String(g.time||'0:0').split(':').map(Number),left=a*60+(b||0)-now.getHours()*60-now.getMinutes(),w=pd(d).getDay(),t0=d===TODAY;
-  const day=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'][w];
-  return `<p class="wh">${esc(g.name)}, урок ${t0?'сегодня':day} в</p><p class="tm">${esc(String(g.time).replace(/^0/,''))}</p><p class="wh">${t0?(left>0?through(left):'урок идёт'):pd(d).getDate()+' '+MON[pd(d).getMonth()]}</p>`}
+// ───────── «Сегодня» — рабочий стол сверху: каждый предмет показывает своё и слушается касания (вид — ../stol.css) ─────────
+const tmin=s=>{const[a,b]=String(s||'0:0').split(':').map(Number);return a*60+(b||0)},hm=s=>String(s||'').replace(/^0(?=\d)/,''),wdA=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'];
+const isDark=()=>{const t=curTheme();return t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+// какой день лежит на столе: ближайший урок, пока календарь не перелистнули
+function desk(){
+  const now=new Date(),mins=now.getHours()*60+now.getMinutes(),on=(k,d)=>S.groups[k].days.includes(pd(d).getDay())||!!S.groups[k].lessons[d],all=new Set([TODAY]),next=[];
+  ORDER.forEach(k=>{const g=S.groups[k];Object.keys(g.lessons).forEach(d=>all.add(d));let d=g.days.includes(now.getDay())?TODAY:nextDate(g,TODAY);for(let i=0;d&&i<9;i++){all.add(d);const L=g.lessons[d];if(!(L&&L.fin)&&(d>TODAY||tmin(g.time)+90>mins))next.push([k,d]);d=nextDate(g,d)}});
+  const by=(a,b)=>a[1].localeCompare(b[1])||tmin(S.groups[a[0]].time)-tmin(S.groups[b[0]].time);next.sort(by);
+  const q=next[0]||[ui.gid,TODAY],d=ui.dday||q[1],ks=ORDER.filter(k=>on(k,d)).sort((a,b)=>tmin(S.groups[a].time)-tmin(S.groups[b].time));
+  const k=ks.includes(ui.dk)?ui.dk:d===q[1]?q[0]:ks[0]||ui.gid,days=[...all].sort();
+  return{d,k,ks,auto:q[1],prev:days.filter(x=>x<d).pop(),next:days.find(x=>x>d)}}
+function whenText(g,d){const now=new Date(),left=tmin(g.time)-now.getHours()*60-now.getMinutes(),L=g.lessons[d],n=Math.round((pd(d)-pd(TODAY))/864e5);
+  if(!g.days.includes(pd(d).getDay())&&!L)return 'сегодня уроков нет';
+  if(d===TODAY)return L&&L.fin?'урок завершён':left>0?'урок '+through(left):left>-90?'урок идёт':'урок был в '+hm(g.time);
+  return n<0?'урок был '+dm(d):'урок '+(n===1?'завтра':n<7?wdA[pd(d).getDay()]:dm(d))+' в '+hm(g.time)}
+// циферблат: стрелки, у обода тёмная метка начала урока и дуга — сколько до него осталось
+function dial(g,d){const n=new Date(),m=n.getHours()*60+n.getMinutes(),t=tmin(g.time),R=47,pt=(a,r)=>[(75+r*Math.sin(a*Math.PI/360)).toFixed(1),(91-r*Math.cos(a*Math.PI/360)).toFixed(1)],left=t-m;let s='';
+  if(d===TODAY&&g.days.includes(n.getDay())){if(left>0&&left<720)s+=`<path d="M${pt(m,R)}A${R} ${R} 0 ${left>360?1:0} 1 ${pt(t,R)}" fill="none" stroke="#8C877C" stroke-width="5"/>`;const[x,y]=pt(t,R);s+=`<circle cx="${x}" cy="${y}" r="6.5" fill="#18181A" stroke="#F4F3F0" stroke-width="2"/>`}
+  return `${s}<g stroke="#18181A" stroke-linecap="round"><path d="M75 95V64" stroke-width="6" transform="rotate(${m/2} 75 91)"/><path d="M75 97V52" stroke-width="4" transform="rotate(${m%60*6} 75 91)"/></g><path class="sec" style="transform-origin:75px 91px;animation-delay:-${n.getSeconds()}s" d="M75 101V50" stroke="#8C877C" stroke-width="1.5"/><circle cx="75" cy="91" r="4.5" fill="#18181A"/>`}
 function vToday(){
-  const now=new Date(),mins=now.getHours()*60+now.getMinutes(),wd=now.getDay();
-  const tm=s=>{const[a,b]=String(s||'0:0').split(':').map(Number);return a*60+(b||0)};
-  const hd=pd(TODAY);head(DAYF[hd.getDay()][0].toUpperCase()+DAYF[hd.getDay()].slice(1)+', '+hd.getDate()+' '+MON[hd.getMonth()]);
-  const up=[];
-  ORDER.forEach(k=>{const g=S.groups[k];if(g.days.includes(wd))up.push([k,TODAY]);let d=TODAY;for(let i=0;i<2;i++){d=nextDate(g,d);if(d)up.push([k,d])}});
-  up.sort((a,b)=>a[1].localeCompare(b[1])||tm(S.groups[a[0]].time)-tm(S.groups[b[0]].time));
-  const live=([k,d])=>{const L=S.groups[k].lessons[d];if(L&&L.fin)return false;return d>TODAY||tm(S.groups[k].time)+90>mins};
-  const q=up.filter(live);
-  let h='';
-  if(!q.length)return h+`<p class="mut">Ближайших уроков нет. Дни уроков — в «⋯» → «Ученики и расписание».</p>`;
-  const [k,d]=q[0],g=S.groups[k],L=lesson(g,d),t=topicById(g,L.topicId);
-  const pv=prevLessonDate(g,d),P=pv?g.lessons[pv]:null;
-  const hv=P&&P.hw?g.students.filter(x=>!P.absent.includes(x.id)).map(x=>{const v=(P.done||{})[x.id];return [x.id,v===true?'y':v===false?'n':'']}):null;
-  const sn=GR.short(g.students.map(x=>x.name)),no=hv?g.students.map((x,i)=>hv.some(y=>y[0]===x.id&&y[1]==='n')?sn[i]:'').filter(Boolean):[];
-  const yes=hv?hv.filter(x=>x[1]==='y').length:0,un=hv?hv.length-yes-no.length:0,ord={n:0,y:1,'':2};
-  const hw=!hv?'<p class="mut">К этому уроку домашнего не задавали.</p>'
-    :un===hv.length?`<h3>Домашнее ещё не проверено</h3><p class="mut">${esc(P.hw)}</p>`
-    :`<h3>Домашнее: сдано ${yes} из ${hv.length}</h3>${GR.tally(hv.map(x=>x[1]).sort((a,b)=>ord[a]-ord[b]),'Сдано '+yes+', не сдано '+no.length+(un?', не проверено '+un:''))}${no.length?`<p class="nos">Не сдали: <b>${esc(no.join(', '))}</b></p>`:''}${un?`<p class="mut">Не проверено: ${un}</p>`:''}${P.absent.length?`<p class="mut">В прошлый раз не было: ${esc(g.students.map((x,i)=>P.absent.includes(x.id)?sn[i]:'').filter(Boolean).join(', '))}</p>`:''}`;
-  h+=`<section class="today ca" aria-label="Ближайший урок">
-  <div class="dl"><div data-cd="${k}|${d}">${whenHTML(g,d)}</div>${q[1]&&q[1][1]===d?`<p class="mut">Потом ${esc(S.groups[q[1][0]].name.toLowerCase().replace(/ \S+$/,x=>x.toUpperCase()))} в ${esc(String(S.groups[q[1][0]].time).replace(/^0/,''))}</p>`:''}</div>
-  <h2 class="tt">${esc(t?t.title:'Тема не выбрана')}</h2>
-  <div class="hwc">${hw}</div>
-  <button class="pri wide" data-open="${k}|${d}">${d===TODAY&&!L.fin?'Начать урок':'Открыть урок'}</button></section>`;
-  return h;
+  const K=desk(),{k,d}=K,g=S.groups[k],L=lesson(g,d),t=topicById(g,L.topicId),D=pd(d);ui.gid=k;ui.date=d;
+  head('Сегодня');
+  const st=abc(g),sn=GR.short(st.map(x=>x.name)),pv=prevLessonDate(g,d),P=pv?g.lessons[pv]:null,rows=Math.max(7,Math.ceil(Math.min(st.length,18)/2)),shown=st.slice(0,rows*2),more=st.length-shown.length;
+  const row=(x,i)=>{const ab=L.absent.includes(x.id),m=L.marks[x.id];if(more&&i===shown.length-1)return `<button data-lift="j|${x.id}"><span>ещё ${more+1}</span></button>`;
+    return `<button data-lift="j|${x.id}" class="${ab?'ab_':m===2?'lo':''}" aria-label="${esc(x.name)}: ${ab?'нет на уроке':m?'отметка '+m:'без отметки'}"><span>${esc(sn[i])}</span><i aria-hidden="true">${last(g,x,2,d).join('')}</i><b>${ab?'н':m||''}</b></button>`};
+  // домашнее к этому уроку
+  const hv=P&&P.hw?st.map((x,i)=>({id:x.id,n:sn[i],v:P.absent.includes(x.id)?'a':(P.done||{})[x.id]===true?'y':(P.done||{})[x.id]===false?'n':''})).filter(x=>x.v!=='a'):[],no=hv.filter(x=>x.v==='n'),yes=hv.filter(x=>x.v==='y').length,un=hv.length-yes-no.length,bk=no.slice(0,no.length>6?5:6);
+  const wide=typeof matchMedia==='function'&&matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches,two=bk.length+(no.length>6)>3,bx=i=>wide?`--x:${770+i%3*112};--y:${(two?420:446)+(i>2?78:0)}`:`--x:${110+i%3*83};--y:${(two?547:560)+(i>2?31:0)}`;
+  const fz=(n,w,mx)=>Math.min(mx,Math.round(w/Math.max(1,n.length)*17)/10),tl=t?t.title:'',lw=Math.max(0,...tl.split(/\s+/).map(w=>w.length));
+  const fl=vToday.d&&vToday.d!==d;vToday.d=d;
+  let h=`<section class="dsk" aria-label="Рабочий стол"><div class="dkb"></div>
+  <button class="ob o-lamp" data-lamp aria-pressed="${isDark()}" aria-label="Лампа: ${isDark()?'включить светлую тему':'включить тёмную тему'}"><span class="im"></span><svg viewBox="0 0 24 24" aria-hidden="true">${isDark()?'<circle cx="12" cy="12" r="4.5" fill="#18181A"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="#18181A" stroke-width="2" stroke-linecap="round"/>':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#18181A"/>'}</svg></button>
+  <button class="ob o-clock" data-sched aria-label="Часы. ${esc(whenText(g,d))}. Открыть расписание"><span class="im"></span><svg viewBox="0 0 150 196" id="dial" aria-hidden="true">${dial(g,d)}</svg></button>
+  <p class="tape" id="dwhen" data-cd="${k}|${d}" style="--x:${wide?252:163};--y:${wide?228:138}">${esc(whenText(g,d))}</p>
+  <div class="ob o-cal" role="group" aria-label="Календарь: ${esc(nice(d))}"><span class="im"></span><div class="cpg${fl?' fl':''}"><span>${DAYF[D.getDay()]}</span><b>${D.getDate()}</b><span>${MON[D.getMonth()]}</span></div>
+  <button class="pv" data-dday="${K.prev||''}" aria-label="Предыдущий урок"${K.prev?'':' disabled'}></button><button class="nx" data-dday="${K.next||''}" aria-label="Следующий урок"${K.next?'':' disabled'}></button></div>
+  ${ui.dday&&d!==K.auto?`<button class="tape" data-dday="0" style="--x:${wide?444:281};--y:${wide?204:128}">${K.auto===TODAY?'к сегодня':'к ближайшему'}</button>`:''}
+  <div class="ob o-mach"><span class="im"></span><label class="cap ab" style="--a:28;--b:11;--c:80;--d:12" for="dtopic">тема урока</label>
+  <select id="ltopic" class="ab" style="--a:120;--b:-6;--c:90;--d:34" aria-label="Выбрать тему из плана">${t?'':'<option value="" selected>Выбери тему</option>'}${g.topics.map(x=>`<option value="${x.id}" ${t&&x.id===t.id?'selected':''}>${esc(x.title)}</option>`).join('')}</select><span class="plb ab" aria-hidden="true" style="--a:126;--b:11;--c:70;--d:14">из плана</span>
+  <textarea id="dtopic" class="ab" style="--a:28;--b:28;--c:170;--d:60;--fz:${Math.min(tl.length>48?14:tl.length>30?16:19,Math.floor(168/Math.max(8,lw)*16)/10)}" rows="3" placeholder="Впиши тему" spellcheck="false">${esc(tl)}</textarea><i class="key"></i></div>
+  <div class="ob o-note"><span class="im"></span><label class="cap ab" style="--a:16;--b:16;--c:96;--d:12" for="lnote">заметка</label><textarea id="lnote" class="ab" style="--a:16;--b:34;--c:98;--d:104" placeholder="Пиши прямо здесь">${esc(L.note)}</textarea></div><div class="ob o-pen"><span class="im"></span></div>
+  <div class="ob o-jour" role="group" aria-label="Журнал, ${esc(g.name)}"><div class="jtb">${(K.ks.length?K.ks:[k]).map(x=>`<button data-dk="${x}" class="${x===k?'on':''}" aria-pressed="${x===k}" aria-label="${esc(S.groups[x].name)}, урок в ${hm(S.groups[x].time)}"><b>${esc(S.groups[x].name.replace(/^группа\s+/i,''))}</b> ${hm(S.groups[x].time)}</button>`).join('')}<button class="go" data-open="${k}|${d}">${d===TODAY&&!L.fin?'Начать урок':'Открыть урок'}</button></div><span class="im"></span>
+  ${st.length?`<div class="jp a" style="--n:${rows}">${shown.slice(0,rows).map(row).join('')}</div><div class="jp b" style="--n:${rows}">${shown.slice(rows).map((x,i)=>row(x,i+rows)).join('')}</div>`:`<button class="ab" data-sched style="--a:16;--b:14;--c:145;--d:120">Учеников пока нет. Добавить список</button>`}</div>`;
+  if(hv.length){const ck=yes+no.length;h+=`<button class="ob o-stack" data-lift="h" aria-label="Домашнее: ${ck?'сдано '+yes+' из '+hv.length+(un?', не проверено '+un:''):'не проверено'}. Открыть список"><span class="im"></span><span class="num"><b>${ck?yes:hv.length}</b><span>${ck?'сдали из '+hv.length:'проверить'}</span></span></button>`;
+    h+=bk.map((x,i)=>`<button class="ob o-book" data-hwy="${x.id}" style="${bx(i)};--fz:${fz(x.n,82,13.5)}" aria-label="${esc(x.n)}: домашнее не сдано. Отметить, что сдано"><span class="im"></span><span>${esc(x.n)}</span></button>`).join('')+(no.length>6?`<button class="ob o-book" data-lift="h" style="${bx(5)}"><span class="im"></span><span>ещё ${no.length-5}</span></button>`:'');
+    if(!no.length)h+=`<button class="slip" data-lift="h" style="--x:${wide?780:122};--y:${wide?448:566};--w:${wide?300:222}"><small>${un?'Домашнее, ещё не проверено':'Домашнее сдали все'}</small>${esc(P.hw)}</button>`;
+  }else h+=`<p class="slip" style="--x:${wide?700:60};--y:${wide?448:566};--w:240"><small>Домашнее</small>К этому уроку не задавали</p>`;
+  return h+`</section><div class="glow"></div>`;
 }
+function deskTick(){const e=$('dwhen');if(!e||!e.dataset||!e.dataset.cd)return;const[k,d]=e.dataset.cd.split('|'),g=S.groups[k],n=new Date();if(d===TODAY&&tmin(g.time)+90===n.getHours()*60+n.getMinutes()&&!(document.activeElement&&document.activeElement.tagName==='TEXTAREA')){render();return}e.textContent=whenText(g,d);$('dial').innerHTML=dial(g,d)}
+// взять со стола: журнал или стопку тетрадей, строки в полный размер
+function liftHTML(){const[w,sid]=ui.lift.split('|'),g=G(),d=ui.date,L=lesson(g,d),pv=prevLessonDate(g,d),P=pv?g.lessons[pv]:null,top=(a,b)=>`<div class="lh"><div><h2>${a}</h2><p>${b}</p></div><button data-close>Готово</button></div>`;
+  if(w==='j')return top(esc(g.name),esc(nice(d)))+abc(g).map(s=>{const ab=L.absent.includes(s.id),m=L.marks[s.id];return `<div class="lr${ab?' ab_':''}${s.id===sid?' cur':''}" data-row="${s.id}"><div class="nm">${esc(s.name)}<small class="mut">${last(g,s,4,d).length?'было '+last(g,s,4,d).join(' '):''}</small></div><div class="mk"><button class="n ${ab?'sel':''}" data-abs="${s.id}" aria-pressed="${ab}" aria-label="Нет на уроке">н</button>${[2,3,4,5].map(n=>`<button class="${m===n?'sel':''}" data-mark="${s.id}|${n}" aria-pressed="${m===n}"${ab?' disabled':''}>${n}</button>`).join('')}</div></div>`}).join('');
+  if(!P)return '';const A=abc(g).map(s=>[s,P.absent.includes(s.id)?'a':(P.done||{})[s.id]]),un=A.filter(x=>x[1]===undefined).length;
+  return top('Домашнее',esc(P.hw)+', задано '+dm(pv))+A.map(([s,v])=>`<div class="lr${v==='a'?' ab_':''}"><div class="nm">${esc(s.name)}</div>${v==='a'?'<span class="mut">не было на уроке</span>':`<div class="hb"><button class="${v===true?'sel':''}" data-hws="${s.id}|1" aria-pressed="${v===true}">сдано</button><button class="${v===false?'sel no':''}" data-hws="${s.id}|0" aria-pressed="${v===false}">не сдано</button></div>`}</div>`).join('')+(un?`<p style="margin-top:16px"><button class="pri wide" data-hwall>${un===A.length?'Сдали все':'Остальные '+un+' сдали'}</button></p>`:'')}
+function lift(w){ui.lift=w;const s=$('sheet');$('sin').innerHTML=liftHTML();s.classList.add('lift');s.style.display='flex';$('sin').scrollTop=0;const r=w[0]==='j'&&$('sin').querySelector('.cur');if(r)r.scrollIntoView({block:'center'});const b=(r||$('sin')).querySelector('button');if(b)b.focus({preventScroll:true})}
+function relift(){const s=$('sin'),y=s.scrollTop,a=document.activeElement,f=a&&s.contains(a)?[...a.attributes].find(x=>x.name.startsWith('data-')):null;s.innerHTML=liftHTML();s.scrollTop=y;const e=f&&s.querySelector(`button[${f.name}="${f.value}"]`);if(e)e.focus({preventScroll:true})}
+// тетрадь перелетает в стопку
+function fly(b){const t=document.querySelector('.o-stack');if(!t||!b.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const a=b.getBoundingClientRect(),z=t.getBoundingClientRect(),c=document.createElement('div');c.style.cssText=`position:fixed;z-index:7;pointer-events:none;left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;background:${getComputedStyle(b.querySelector('.im')).backgroundImage} center/100% 100%`;document.body.appendChild(c);c.animate([{},{transform:`translate(${z.left+z.width/2-a.left-a.width/2}px,${z.top+z.height/2-a.top-a.height/2}px) rotate(-8deg) scale(.96)`,opacity:.9,offset:.9},{transform:`translate(${z.left+z.width/2-a.left-a.width/2}px,${z.top+z.height/2-a.top-a.height/2}px) rotate(-8deg) scale(.96)`,opacity:0}],{duration:340,easing:'cubic-bezier(.3,.7,.2,1)'}).onfinish=()=>c.remove()}
+// напечатанная тема: совпала с темой плана — берём её, новая — правим нынешнюю (и в плане тоже)
+function typeTopic(v){v=v.replace(/\s+/g,' ').trim();const g=G(),d=ui.date,t=topicById(g,lesson(g,d).topicId);if(!v||t&&t.title===v){$('dtopic').value=t?t.title:'';return}
+  const same=g.topics.find(x=>x.title.toLowerCase()===v.toLowerCase());change.q=1;
+  change(ui.gid,g=>{const L=lesson(g,d,true);if(same)L.topicId=same.id;else if(t)topicById(g,t.id).title=v;else{const n={id:uid(),title:v,n:1,status:g.topics.some(x=>x.status==='now')?'next':'now'};g.topics.push(n);L.topicId=n.id}},same?'Тема выбрана из плана':t?'Тема исправлена, в плане тоже':'Тема добавлена в план')}
+document.addEventListener('input',e=>{if(e.target.id!=='dtopic')return;const k=document.querySelector('.key');if(!k)return;const r=Math.floor(Math.random()*3),c=Math.floor(Math.random()*10);k.style.left=`calc(${49+r*4+c*15.2-7}*var(--v))`;k.style.top=`calc(${140+r*14.6-7}*var(--v))`;k.classList.remove('hit');void k.offsetWidth;k.classList.add('hit')});
+document.addEventListener('keydown',e=>{if(e.target.id==='dtopic'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if('lamp' in D){const f=()=>{setTheme(isDark()?'light':'dark',true);render()};document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches?document.startViewTransition(f):f();return}
+  if('sched' in D){peopleSheet();return}
+  if(D.dday!==undefined){ui.dday=D.dday==='0'?null:D.dday;ui.dk=null;render();return}
+  if(D.dk){ui.dk=D.dk;render();return}
+  if(D.lift){lift(D.lift);return}
+  const gid=ui.gid,pv=()=>prevLessonDate(G(),ui.date),set=(s,v)=>g=>{const P=g.lessons[pv()];P.done=P.done||{};P.done[s]=v};
+  if(D.hwy){fly(b);change(gid,set(D.hwy,true),G().students.find(x=>x.id===D.hwy).name.split(' ')[0]+': домашнее сдано');return}
+  if(D.hws){const[s,v]=D.hws.split('|'),P=G().lessons[pv()],was=(P.done||{})[s];change(gid,was===(v==='1')?g=>{delete g.lessons[pv()].done[s]}:set(s,v==='1'));return}
+  if('hwall' in D)change(gid,g=>{const P=g.lessons[pv()];P.done=P.done||{};g.students.forEach(s=>{if(!P.absent.includes(s.id)&&P.done[s.id]===undefined)P.done[s.id]=true})},'Остальные отмечены: сдано')});
 
 function vLesson(){
   const g=G(),d=ui.date,L=lesson(g,d),t=topicById(g,L.topicId);
@@ -295,10 +342,10 @@ function vPeople(inner){
   return h+sampleLine();
 }
 
-setInterval(()=>{if(ui.tab!=='today'||document.hidden)return;const e=document.querySelector('[data-cd]');if(!e)return;const [k,d]=e.dataset.cd.split('|'),g=S.groups[k],n=new Date(),[a,b]=String(g.time||'0:0').split(':').map(Number),dt=a*60+(b||0)-n.getHours()*60-n.getMinutes();if(d!==TODAY)return;if(dt===0){render();return}document.getElementById('app').classList.remove('enter');e.innerHTML=whenHTML(g,d)},20000);
+setInterval(()=>{if(ui.tab==='today'&&!document.hidden)deskTick()},10000);
 function render(){
   renderNav();if(document.body)document.body.dataset.tab=ui.tab;
-  const a=document.activeElement;if(a&&a.id&&/^(lhw|lnote|newstep|newtopic|newstu|gname|bookq|hwnote|pastestu)$/.test(a.id)&&render.skip){return}
+  const a=document.activeElement;if(a&&a.id&&/^(lhw|lnote|dtopic|newstep|newtopic|newstu|gname|bookq|hwnote|pastestu)$/.test(a.id)&&render.skip){return}
   const app=$('app'),key=[ui.tab,ui.tab==='today'?'':ui.gid,ui.jstu||'',ui.tab==='journal'?ui.jq+ui.jv:''].join(),fresh=key!==render.key;render.key=key;
   const q=s=>document.querySelector?document.querySelector(s):null,old=fresh?null:q('.jgrid'),jx=old?old.scrollLeft:null;
   const fk=!fresh&&a&&a.tagName==='BUTTON'&&app.contains&&app.contains(a)?[...a.attributes].find(x=>x.name.startsWith('data-')):null;
@@ -308,6 +355,7 @@ function render(){
   if(ui.tab==='journal'&&!ui.jstu){const jg=q('.jgrid');if(jg)jg.scrollLeft=jx==null?jg.scrollWidth:jx}   // журнал открывается на последних уроках; после отметки остаётся на месте
   if(render.fx){const el=q(render.fx);if(el)el.classList.add('fx');render.fx=null}
   const sin=$('sin');if($('sheet').style.display==='flex'&&String(sin.innerHTML).includes('id="gtime"')&&!(a&&sin.contains&&sin.contains(a)&&a.tagName==='INPUT'))peopleSheet();
+  if(ui.lift&&$('sheet').style.display==='flex')relift();
 }
 // ───────── вход учеников (общая страница ../uchenik/, код группы, сброс пароля) ─────────
 const STU_URL=new URL('../uchenik/',location.href).href;
@@ -353,7 +401,7 @@ function openTopic(tid){
   $('sin').innerHTML=`<h2>Тема</h2><label class="lbl" for="ttitle">Название</label><input id="ttitle" value="${esc(t.title)}"><label class="lbl" for="tn">Сколько уроков на тему</label><input type="number" id="tn" min="1" max="20" value="${t.n||1}"><div class="row2" style="margin-top:14px"><button class="pri" data-tsave>Сохранить</button><button data-close>Отмена</button><button class="red" data-tdel>Удалить тему</button></div>`;
   $('sheet').style.display='flex';$('sheet').dataset.tid=tid;
 }
-function closeSheet(){if($('acf')&&!auth)lsSet('kab_hello','1');$('sheet').style.display='none'}
+function closeSheet(){if($('acf')&&!auth)lsSet('kab_hello','1');$('sheet').style.display='none';if(ui.lift){const b=document.querySelector(`#app [data-lift="${ui.lift}"]`);ui.lift='';$('sheet').classList.remove('lift');if(b)b.focus({preventScroll:true})}}
 function finishDialog(){
   const g=G(),L=lesson(g,ui.date),left=L.steps.filter(s=>!s.done);
   $('sin').innerHTML=`<h2>Завершить урок</h2>${left.length?`<p>Из плана урока не сделано: ${left.length}. Это перейдёт на следующий урок.</p>`:'<p>Все шаги плана сделаны.</p>'}<p>Что с темой?</p><div class="row2"><button class="pri" data-fin="done">Тема пройдена</button><button data-fin="cont">Продолжим в следующий раз</button><button data-close>Отмена</button></div>`;
@@ -438,6 +486,7 @@ document.addEventListener('change',e=>{
   if(el.id==='ldate'&&el.value){ui.date=el.value;render();return}
   if(el.id==='ltopic'){change(gid,g=>{lesson(g,d,true).topicId=el.value});return}
   if(el.id==='lhw'){change.q=1;change(gid,g=>{lesson(g,d,true).hw=el.value});return}   // без перерисовки: иначе первое нажатие «Завершить урок» пропадало
+  if(el.id==='dtopic'){typeTopic(el.value);return}
   if(el.id==='lnote'){change.q=1;change(gid,g=>{lesson(g,d,true).note=el.value});return}
   if(el.id==='gtime'){change(gid,g=>{g.time=el.value});return}
   if(el.id==='gname'&&el.value.trim()){change(gid,g=>{g.name=el.value.trim()});return}
@@ -469,7 +518,7 @@ function viewSheet(){
   $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2>Тема</h2><button data-close>Готово</button></div><p class="mut">Выбор запоминается на этом телефоне.</p><div class="vw">${THEMES.map(([k,n,d])=>`<button data-theme="${k}" aria-pressed="${curTheme()===k}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
   $('sheet').style.display='flex';
 }
-function setTheme(k){if(!THEMES.some(v=>v[0]===k))return;const r=document.documentElement;if(k==='auto')delete r.dataset.theme;else r.dataset.theme=k;try{k==='auto'?localStorage.removeItem('kab_theme'):localStorage.setItem('kab_theme',k)}catch(e){}paintMeta();viewSheet()}
+function setTheme(k,quiet){if(!THEMES.some(v=>v[0]===k))return;const r=document.documentElement;if(k==='auto')delete r.dataset.theme;else r.dataset.theme=k;try{k==='auto'?localStorage.removeItem('kab_theme'):localStorage.setItem('kab_theme',k)}catch(e){}paintMeta();if(!quiet)viewSheet()}
 $('vwbtn').onclick=viewSheet;
 try{paintMeta()}catch(e){}
 // ===== Помощник: читает журнал, предлагает правки списком; применяет только учитель =====

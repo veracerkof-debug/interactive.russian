@@ -21,7 +21,7 @@
 .kn .clsub{margin-top:0}.kex{break-after:avoid}.kex h2{font-size:26px}
 .kn .bterm{all:unset}.kn .xref{all:unset;cursor:pointer;color:var(--tint-text);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.kn .clex.ff{border-top:0;padding-top:0}
 .kk{font-size:14px;color:var(--l2);margin-bottom:4px!important}.kh{break-after:avoid}
-.kn .kpk{min-height:40px;padding:0 14px;border-radius:20px;background:#ddd6c7;font:600 14.5px/1 var(--font);display:inline-flex;align-items:center}.kn .kh .kpk{margin-top:10px}.kn .clh .kpk{margin-left:auto}.kn .kpk[aria-pressed=true]{background:#2A2A2C;color:#F4F3F0}
+.kn .kpk{min-height:40px;padding:0 14px;border-radius:20px;background:#ddd6c7;font:600 14.5px/1 var(--font);display:inline-flex;align-items:center}.kn .kh .kpk{margin-top:10px}.kn .clh .kpk{margin-left:auto}.kn .kpk[aria-pressed=true]{background:transparent;box-shadow:inset 0 0 0 1.5px #2A2A2C}
 .kend a{display:inline-flex;min-height:44px;align-items:center;color:var(--tint-text);font-weight:600}
 /* содержание и титул главы: строка с отточием до номера страницы */
 .kpt{font-family:"Old Standard TT",Georgia,serif;font-size:19px;line-height:1.15;font-weight:700;margin:0!important;padding:14px 0 2px;break-after:avoid;color:#161514}
@@ -79,3 +79,4 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme]) .kbk{--k1:#b09a7e;--k2:#dcc9b0;--k3:#a58f74;--R:url(stol/r-tr-d.webp);--L:url(stol/r-tl-d.webp)}:root:not([data-theme]) .kn{--cell:rgb(255 248 232/.36);--l2:#4b4030;--tint-text:#5B3A0E;--fill:rgb(70 50 24/.13);--fill2:rgb(70 50 24/.2)}:root:not([data-theme]) .kres{--ppr:#CDB9A0}:root:not([data-theme]) .lfp.bl{background:linear-gradient(90deg,#c0ab90,#d2bfa6 30%,#c8b499)}:root:not([data-theme]) .ksr input{background:rgb(255 248 232/.4)}}
 :root[data-theme=dark] .kn.kqz{--pgb:#CDB9A0}@media(prefers-color-scheme:dark){:root:not([data-theme]) .kn.kqz{--pgb:#CDB9A0}}
 .ktn.ktn{margin:0;border:0;box-shadow:none}
+[data-sec=qz] .ktn{display:none}.kn .qgo:disabled{opacity:1;background:rgb(40 32 20/.12);color:#5A564D;box-shadow:none}[data-sec=qz] .kqz>.qbt{padding-left:0;padding-right:0}

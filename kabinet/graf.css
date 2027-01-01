@@ -1,5 +1,5 @@
 /* Графика данных (graf.js): одна семья знаков на одинаковых плашках. --c ширина клетки, --p высота плашки, --f цифра, --s ступень высоты.
-   Плашка есть — что-то есть; нет плашки — дыра (н, ✗). Тёмная — «сейчас» или выбрано, бронза — только «нужно внимание» */
+   Серая — обычное, бронзовая со светлым знаком — «нужно внимание» (2, ✗, средний ниже 3), тёмная — «сейчас» или выбрано, нет плашки — дыра (н) */
 :root{--tile:var(--soft2);--tr:4px;--tg:3px;--alarm:light-dark(#8A6338,#BC9361)}
 [data-tipout]{color:var(--mut);min-height:1.45em;margin-top:8px}[data-tipout].on{color:var(--ink);font-weight:500}[data-graf]{container:wv/inline-size}
 b.lo,.lo>b{color:var(--pri-text)}
@@ -19,10 +19,10 @@ b.lo,.lo>b{color:var(--pri-text)}
 .wv.big small{font-size:var(--t1);line-height:20px}.wv.big .mo{font-weight:400;line-height:18px}.wv.big .cur b{background:var(--ink);color:var(--bg)}
 .ln{color:var(--mut);font-size:var(--t1);white-space:nowrap}.ln b{font-size:var(--t2);font-weight:700;color:var(--ink);letter-spacing:0}.ln b.lo{color:var(--pri-text)}
 /* счёт */
-.tl{margin:12px 0;row-gap:var(--tg)}.tl i{height:var(--p);display:grid;place-items:center;border-radius:var(--tr)}.tl .y{background:var(--tile)}.tl .u{background:var(--soft)}.tl .pm{width:min(24px,72%);height:auto;aspect-ratio:1}
+.tl{margin:12px 0;row-gap:var(--tg)}.tl i{height:var(--p);display:grid;place-items:center;border-radius:var(--tr)}.tl i{font-style:normal;font-weight:800;font-size:20px}.tl .y{background:var(--tile)}.tl .n{background:var(--alarm);color:var(--bg)}.tl .n .pm{color:inherit}.tl .u{color:var(--mut)}.tl.big{row-gap:2px}.tl.big button{display:block;min-height:0;padding:0;background:none;border-radius:var(--tr)}.tl.big button:active{transform:none}.tl.big small{display:block;text-align:center;font-weight:400;line-height:18px;height:18px}.tl.big .cur i{background:var(--ink);color:var(--bg)}.tl .pm{width:min(24px,72%);height:auto;aspect-ratio:1}
 @container (max-width:420px){.wv.big{--p:30px;--f:22px;--s:11px}.wv.big small{font-size:11px;letter-spacing:-.04em}}
 @media(max-width:440px){.tl{--p:30px}}
-.ow{list-style:none;margin:8px 0 0;padding:0}.ow li{display:flex;gap:12px;align-items:flex-start;padding:6px 0;min-height:0;justify-content:flex-start}.ow small{display:block}.ow .pm{margin-top:2px}
+.ow{list-style:none;margin:8px 0 0;padding:0}.ow li{display:flex;gap:12px;align-items:flex-start;padding:6px 0;min-height:0;justify-content:flex-start}.ow small{display:block}.ow .pm{margin-top:2px;background:var(--alarm);color:var(--bg);border-radius:3px;padding:4px}
 /* каких отметок больше */
 .sz{display:grid;grid-template-columns:repeat(4,minmax(0,96px));gap:0 var(--tg);align-items:end;margin:16px 0 8px;text-align:center}.sz small{display:block;font-size:var(--t2);font-weight:600;color:var(--ink);margin-bottom:4px}.sz i{display:block;background:var(--tile);border-radius:var(--tr)}.sz b,.sd4 b{display:block;font-size:49px;line-height:.9;font-weight:800;letter-spacing:-.05em;margin-top:8px}
 .sz .lo i{background:var(--alarm)}.sz .no b,.sd4 .no{color:var(--soft2)}.sz .no small{visibility:hidden}

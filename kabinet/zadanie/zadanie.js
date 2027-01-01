@@ -71,7 +71,7 @@ function drawHub(){let own=false;try{own=!!localStorage.getItem('kab_student')}c
  const ks=['theory','train','test'].filter(k=>A.steps[k]);let prev=true;
  const rows=ks.map((k,i)=>{const dn=stepDone(k),open=prev||dn;prev=prev&&dn;if(k==='test'&&run.test.state!=='none')prev=true;
   const ch=k==='test'&&dn?`<span class="chip ${run.test.state==='done'?'ok':'w'}">${esc(run.test.state==='done'?T('z.res.pts',{s:fmtN(run.test.score),m:run.test.max}):T('z.te.used'))}</span>`:dn?`<span class="chip ok">${esc(T('z.done'))}</span>`:!open?`<span class="chip">${esc(T('z.locked'))}</span>`:'';
-  return `<div class="step ${dn?'ok':''}"><div class="n">${dn?PEN('y'):i+1}</div><div class="t"><b>${esc(T('z.s.'+k))}</b>${ch}</div><button class="btn ${dn?'sec':''}" data-go="${k}" ${open?'':'disabled'}>${esc(k==='test'&&dn?T('z.res.h'):T('z.open'))}</button></div>`}).join('');
+  return `<div class="step ${dn?'ok':''}"><div class="n">${dn?PEN('y'):open?PEN('go'):''}</div><div class="t"><b>${esc(T('z.s.'+k))}</b>${ch}</div><button class="btn ${dn?'sec':''}" data-go="${k}" ${open?'':'disabled'}>${esc(k==='test'&&dn?T('z.res.h'):T('z.open'))}</button></div>`}).join('');
  app.innerHTML=`<div class="card"><h1>${esc(A.title)}</h1><p class="small mut">${esc(run.name)}${A.due?' · '+esc(T('z.due',{d:A.due})):''}</p></div><h3>${esc(T('z.steps'))}</h3>${rows}${own?`<p style="margin-top:24px"><a href="../uchenik/">${esc(T('z.own'))}</a></p>`:''}`;
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='theory'){view='theory';cur={i:0}}else if(k==='train'){view='train';startTrain()}else if(run.test.state==='none'){view='intro'}else view='result';draw()})}
 const fmtN=x=>String(Math.round(x*100)/100).replace('.',',');

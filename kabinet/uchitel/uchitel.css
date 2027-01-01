@@ -51,11 +51,11 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .hwi{background:var(--soft);border-radius:var(--r);padding:12px 14px;margin:8px 0}
 .st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:10px 0;align-items:center}
 .st .nm{font-weight:600;font-size:17px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:break-word}.st.lg>.nm,.st.lg>.mk{grid-column:1/-1}.st.lg>.mk{justify-self:end}@media(min-width:960px){.st.lg>.nm{grid-column:1}.st.lg>.mk{grid-column:2}}.st .nm small{display:block;margin-top:2px}.st.abs .nm{color:var(--mut);font-weight:400}
-.mk{display:flex;flex:none;margin-right:-4px}
-.mk button{width:38px;min-height:44px;padding:0;background:none;color:var(--ink);font-size:var(--t3);font-weight:500;border-radius:var(--r)}.mk .n{color:var(--mut)}
-.mk button.sel{background:var(--ink);color:var(--bg);font-weight:800}.mk button:disabled,.ask:disabled{visibility:hidden}
+.mk{display:flex;flex:none;gap:3px}
+.mk button{width:36px;min-height:44px;padding:0;background:var(--soft);color:var(--ink);font-size:var(--t3);font-weight:700;border-radius:4px}.mk .n{color:var(--mut)}
+.mk button.sel{background:var(--ink);color:var(--bg);font-weight:800}.mk button.sel[data-mark$="|2"]{background:var(--alarm)}.mk button:disabled,.ask:disabled{visibility:hidden}
 .les details.more{margin:0}.st .sm{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:40px}.ask{margin-left:auto;background:none}
-.tog,.ask{min-height:36px;padding:0 12px 0 8px;font-size:var(--t1);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.tog{min-width:92px}.tog:not(.yes):not(.no),.ask{padding:0 12px;font-weight:500;color:var(--mut)}.tog.no{color:var(--pri-text)}.tog .pm{width:14px;height:14px;margin:0 2px}
+.tog,.ask{min-height:36px;padding:0 12px 0 8px;font-size:var(--t1);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.tog{min-width:92px}.tog:not(.yes):not(.no),.ask{padding:0 12px;font-weight:500;color:var(--mut)}.tog.no{background:var(--alarm);color:var(--bg)}.tog.no .pm{color:inherit}.tog .pm{width:14px;height:14px;margin:0 2px}
 .ask.sel{background:var(--ink);color:var(--bg);font-weight:600}
 .fin{margin-top:32px}
 .warn{color:var(--pri-text);font-weight:600}

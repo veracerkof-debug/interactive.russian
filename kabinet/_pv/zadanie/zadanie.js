@@ -265,6 +265,6 @@ async function showSend(){const el=$('snd');if(!el)return;
  else{thx(false,T('z.thx.errp'));$('snd').innerHTML=`${esc(T('z.res.nosend'))} <button class="btn sec" id="rt" style="padding:6px 12px;min-height:44px">${esc(T('z.res.retry'))}</button>`;$('rt').onclick=()=>{lastSync=ZS.sync(run);showSend()}}}
 
 window.addEventListener('hashchange',()=>location.reload());
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('../sw.js').catch(()=>{});
+
 init();
 })();

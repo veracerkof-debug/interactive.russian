@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Natija — задание</title>
 <script>(function(){
+  try{localStorage.setItem('kab_probe','1');localStorage.removeItem('kab_probe')}catch(e){   // страница может открыться там, где память браузера закрыта
+    const M={};['getItem','setItem','removeItem','clear'].forEach((k,i)=>Object.defineProperty(M,k,{value:[x=>Object.prototype.hasOwnProperty.call(M,x)?M[x]:null,(x,v)=>{M[x]=String(v)},x=>{delete M[x]},()=>{Object.keys(M).forEach(x=>delete M[x])}][i]}));
+    Object.defineProperty(window,'localStorage',{value:M,configurable:true})}
   const q=new URLSearchParams(location.search),J=JSON,Q=s=>J.parse(J.stringify(s));
   const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   const N=['Азизов Тимур','Каримова Мадина','Петров Артём','Юсупова Севара','Ким Даниил','Рахимов Бехзод','Смирнова Алина','Хасанова Нилуфар','Абдуллаев Сардор','Волкова Полина','Мирзаев Шахзод','Ли Виктория','Нурматова Дильноза','Соколов Максим'];

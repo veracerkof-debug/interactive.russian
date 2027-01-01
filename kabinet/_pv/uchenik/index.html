@@ -25,6 +25,9 @@
     return{name,color:'',days,time,topics:tp,students:st,lessons:L}}
   const now=new Date(Date.now()+84*6e4),tm=now.getDate()===new Date().getDate()?pad(now.getHours())+':'+pad(now.getMinutes()-now.getMinutes()%5):'23:50';
   const DB={B:group('Группа B',14,0,10,tm),C:group('Группа C',6,8,8,'18:00')};
+  // ?who=one — в группе один ученик; ?who=long — длинные имена и одинаковые инициалы
+  if(q.get('who')==='one')Object.values(DB).forEach(g=>g.students.splice(1));
+  if(q.get('who')==='long')Object.values(DB).forEach(g=>g.students.forEach((s,i)=>s.name=['Абдурахмонова-Константинопольская Мухлисахон','Каримова Мадина','Ким Максим','Курбанов Мирзохид','Кузнецова Мария','Ли Ян'][i]||s.name));
   if(q.get('empty'))Object.values(DB).forEach(g=>g.lessons={});   // так выглядит начало работы: отметок ещё нет
   const AS=g=>[{code:'DEMO234',title:'Причастный оборот',chapter:'prichastie',lessons:[3,4],due:ymd(new Date(Date.now()+2*864e5)),attempts:DB[g].students.slice(0,Math.ceil(DB[g].students.length*.7)).map((s,i)=>({id:'a'+i,name:s.name,status:i===3?'started':'done',grade:i===3?null:[5,4,3,5,4][i%5],score:i===3?null:[8,7,5,8,7][i%5],max:8,violations:i===2?2:0}))},
     {code:'DEMO567',title:'Деепричастие: итог',chapter:'deeprich',lessons:[1,2,3],due:ymd(new Date(Date.now()-3*864e5)),attempts:DB[g].students.slice(1).map((s,i)=>({id:'b'+i,name:s.name,status:'done',grade:[4,5,5,3][i%4],score:[6,8,8,5][i%4],max:8,violations:0}))}];

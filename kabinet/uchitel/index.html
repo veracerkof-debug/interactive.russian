@@ -209,7 +209,7 @@ if(window.KabDrag){
   const strip=t=>{let e=$('dzs');if(!e){e=document.createElement('div');e.id='dzs';$('obj').appendChild(e)}e.innerHTML=t;return[e]},gone=()=>{const e=$('dzs');if(e)e.remove()};
   KabDrag.add({from:'.kbk .clh',hold:230,can:el=>!!el.querySelector('[data-kpk]'),ghost:el=>{const[l,k]=el.querySelector('[data-kpk]').dataset.kpk.split('|');return `<b>${k==='th'?'Правило':'Упражнение '+k}</b>`},zones:()=>strip(`Сюда: задать ${esc(nmG())}, ${dm(lessonDates(G())[0])}`),end:gone,drop(el){const[l,k]=el.querySelector('[data-kpk]').dataset.kpk.split('|');setHw({ch:BLES[l]?BLES[l][0][0]:l.replace(/_r$/,''),lid:l,th:k==='th',ex:k==='th'?[]:[+k]},lessonDates(G())[0])}});
   // тема из плана: в машинку, темой ближайшего урока
-  KabDrag.add({from:'.tp:not([data-i])',hold:230,can:el=>!!el.querySelector('[data-tedit]'),ghost:el=>`<b>${esc(el.querySelector('.t').firstChild.textContent)}</b>`,zones:()=>strip('В машинку: тема урока, '+esc(nmG())+', '+dm(topicDay())),end:gone,drop(el){setTopic(el.querySelector('[data-tedit]').dataset.tedit)}});
+  KabDrag.add({from:'.tp:not([data-i])',hold:230,can:el=>!!el.querySelector('[data-tedit]'),ghost:el=>`<b>${esc(el.querySelector('.t').firstChild.textContent)}</b>`,zones:()=>strip('В машинку: тема урока '+dm(topicDay())),end:gone,drop(el){setTopic(el.querySelector('[data-tedit]').dataset.tedit)}});
 }
 // ближайший урок этой группы, который ещё не завершён
 const topicDay=()=>{const g=G(),a=lessonDates(g),L=g.lessons[a[0]];return L&&L.fin&&a[1]||a[0]};

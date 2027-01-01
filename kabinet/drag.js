@@ -15,7 +15,7 @@ function move(){const{g,X,Y,dx,dy}=c,v=Math.max(-7,Math.min(7,(X-(c.px??X))*.7))
   let b=null,m=1e9;c.z.forEach(z=>{const r=z.getBoundingClientRect(),p=18;if(X<r.left-p||X>r.right+p||Y+Math.min(0,dy/2)<r.top-p||Y+Math.min(0,dy/2)>r.bottom+p)return;const d=Math.hypot(X-r.left-r.width/2,Y-r.top-r.height/2);if(d<m){m=d;b=z}});
   if(b!==c.o){if(c.o)c.o.classList.remove('dzo');if(b){b.classList.add('dzo');buzz(6)}c.o=b}}
 // у края экрана список едет сам
-function edge(){if(!D.on||!c)return;const s=c.sc;if(s){const r=s.getBoundingClientRect(),d=c.Y<r.top+56?-1:c.Y>r.bottom-56?1:0;if(d){s.scrollTop+=d*7;move()}}requestAnimationFrame(edge)}
+function edge(){if(!D.on||!c)return;const s=c.sc;if(s&&c.z.some(z=>s.contains(z))){const r=s.getBoundingClientRect(),d=c.Y<r.top+56?-1:c.Y>r.bottom-56?1:0;if(d){s.scrollTop+=d*7;move()}}requestAnimationFrame(edge)}
 function put(z,ok){const k=c,{g,el,s}=k,tap=ok&&!z&&Math.hypot(k.X-k.x,k.Y-k.y)<9;off();D.on=false;quiet=Date.now()+350;setTimeout(()=>D.idle&&D.idle());k.z.forEach(x=>x.classList.remove('dz','dzo'));document.documentElement.classList.remove('dgg');const r=g.getBoundingClientRect(),done=()=>{g.remove();el.classList.remove('drg');if(s.end)s.end(el)};
   if(z){buzz(15);done();s.drop(el,z,r);return}
   if(tap){done();const b=k.tgt.closest('button,a');if(b)b.click();return}   // просто долго держали палец: это обычное нажатие

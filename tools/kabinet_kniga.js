@@ -23,9 +23,9 @@ function enhance(h,les,used,links){const st=[];let out='',k=0;
   for(const t of h.split(/(<[^>]+>)/)){if(!t)continue;if(t[0]==='<'){const m=/^<(\/?)(\w+)/.exec(t);if(m){if(m[1])st.pop();else if(!VOID.test(m[2])&&!/\/>$/.test(t))st.push(NO.test(m[2])||NC.test((/class="([^"]*)"/.exec(t)||[])[1]||''))}out+=t;continue}
     if(st.some(Boolean)){out+=t;continue}
     const hits=[];let m;
-    if(links){const re=/(урок[аеуи]?|уроках|уроками)\s(\d)(?:\s?[–-]\s?(\d))?|глав[аеуыой]{1,2}\s«([^»]+)»/g;while(m=re.exec(t)){const go=m[2]?les[+m[2]-1]&&les[+m[2]-1].id:byT[m[4]]&&byT[m[4]].ready?'@'+byT[m[4]].id:'';if(go)hits.push([m.index,m.index+m[0].length,`<button class="xref" data-kgo="${go}">`])}}
-    for(const g of GL){g.re.lastIndex=0;while(m=g.re.exec(t)){const a=m.index+m[1].length,b=a+m[2].length;if(!hits.some(x=>a<x[1]&&b>x[0]))hits.push([a,b,`<button class="bterm" data-kt="${g.id}">`]),used.add(g.id);if(g.re.lastIndex===m.index)g.re.lastIndex++}}
-    hits.sort((a,b)=>a[0]-b[0]);let l=0;for(const[a,b,o]of hits){out+=t.slice(l,a)+o+t.slice(a,b)+'</button>';l=b}out+=t.slice(l)}
+    if(links){const re=/(урок[аеуи]?|уроках|уроками)\s(\d)(?:\s?[–-]\s?(\d))?|глав[аеуыой]{1,2}\s«([^»]+)»/g;while(m=re.exec(t)){const go=m[2]?les[+m[2]-1]&&les[+m[2]-1].id:byT[m[4]]&&byT[m[4]].ready?'@'+byT[m[4]].id:'';if(go)hits.push([m.index,m.index+m[0].length,`<span class="xref" role="link" tabindex="0" data-kgo="${go}">`])}}
+    for(const g of GL){g.re.lastIndex=0;while(m=g.re.exec(t)){const a=m.index+m[1].length,b=a+m[2].length;if(!hits.some(x=>a<x[1]&&b>x[0]))hits.push([a,b,`<span class="bterm" data-kt="${g.id}">`]),used.add(g.id);if(g.re.lastIndex===m.index)g.re.lastIndex++}}
+    hits.sort((a,b)=>a[0]-b[0]);let l=0;for(const[a,b,o]of hits){out+=t.slice(l,a)+o+t.slice(a,b)+'</span>';l=b}out+=t.slice(l)}
   return out}
 const fm=s=>esc(String(s)).replace(/\{(m\d?|ex)\|([^}]*)\}/g,(x,k,w)=>k==='ex'?`<span class="ex">${w}</span>`:`<b class="${k}">${w}</b>`).replace(/\\(.)/g,'$1');
 // схема: таблица с вариантами или «выбери верное» по шагам; всё лежит в странице сразу, поэтому высота не меняется
@@ -39,7 +39,7 @@ const flat=h=>h.replace(/\{\{[^}]*\}\}/g,'').replace(/\s+on\w+="[^"]*"/g,'');
 const idx={parts:[]},G={};let keys=0;P=4;
 for(const pt of course.PARTS){const A=[];idx.parts.push({t:pt.t,n:pt.n,ch:A});
   for(const m of pt.ch){const dir=path.join(ROOT,'src/chapters',m.id,'lessons.js');if(!fs.existsSync(dir))continue;const{c,cl,adv}=load(m.id),num=course.CH[m.id].num,L=c.lessons,labs=x=>x.replace(/(?:<p>\s*)?\{\{lab:(\w+)\}\}(?:\s*<\/p>)?/g,(y,n)=>lab(n));
-    let used;const tp=++P,body=h=>enhance(labs(acc(h).replace('{{table}}',c.table?`<div class="tblw">${acc(c.table)}</div>`:'')).replace(/\[\[(\w+)\|([^\]]+)\]\]/g,(y,id,w)=>{used.add(id);return `<button class="bterm" data-kt="${id}">${w}</button>`}).replace(/<button class="linkbtn[\s\S]*?<\/button>/g,'').replace(/data-jump="(\w+)"/g,'data-kgo="$1"').replace(/data-ch="(\w+)"/g,'data-kgo="@$1"'),L,used,1);
+    let used;const tp=++P,body=h=>enhance(labs(acc(h).replace('{{table}}',c.table?`<div class="tblw">${acc(c.table)}</div>`:'')).replace(/\[\[(\w+)\|([^\]]+)\]\]/g,(y,id,w)=>{used.add(id);return `<span class="bterm" data-kt="${id}">${w}</span>`}).replace(/<button class="linkbtn[\s\S]*?<\/button>/g,'').replace(/<button([^>]*class="xref"[^>]*)>([\s\S]*?)<\/button>/g,'<span role="link" tabindex="0"$1>$2</span>').replace(/data-jump="(\w+)"/g,'data-kgo="$1"').replace(/data-ch="(\w+)"/g,'data-kgo="@$1"'),L,used,1);
     const pages=[];
     L.forEach((l,i)=>{used=new Set();const th=marks(flat(body(l.h))),p=+/data-p="(\d+)"/.exec(th)[1],o={id:l.id,c:m.id,i:i+1,t:l.t,p,h:th};
       if(l.lite)o.lite=flat(body(l.lite));o.easy=body(l.easy||'');o.fix=body(l.fix||'');if(l.deep)o.deep=flat(body(l.deep));const at=adv&&adv.theory&&adv.theory[l.id];if(at)o.adv=flat(body(at));

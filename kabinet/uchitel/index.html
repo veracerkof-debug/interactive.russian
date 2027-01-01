@@ -178,12 +178,12 @@ function vToday(){
   <div ${sf('note','pap nte')}><label for="lnote">заметка</label><textarea id="lnote" placeholder="Пиши прямо здесь, видно только тебе">${esc(L.note)}</textarea></div>
   <div class="jou" role="group" aria-label="Журнал, ${esc(g.name)}">${ks.map((x,i)=>{const on=x===k,m=many&&i===2;return thing('tab'+i+(on?'':'o'),'tab'+(on?' on':''),`data-dk="${x}" aria-pressed="${on}" aria-label="${m?'Следующая группа: ':''}${esc(S.groups[x].name)}, урок в ${hm(S.groups[x].time)}"`,m?'ещё':`<b>${esc(S.groups[x].name.replace(/^группа\s+/i,''))}</b>&nbsp;${hm(S.groups[x].time)}`)}).join('')}<button ${sf('go','go')} data-open="${k}|${d}">${d===TODAY&&!L.fin?'Начать урок':'Открыть урок'}</button>
   ${st.length?`<div ${sf('ja','jp')}><div style="--n:${rows}">${shown.slice(0,rows).map(row).join('')}</div></div><div ${sf('jb','jp')}><div style="--n:${rows}">${shown.slice(rows).map((x,i)=>row(x,i+rows)).join('')}</div></div>`:`<div ${sf('ja','jp')}><button class="non" data-sched>Учеников пока нет. Добавить список</button></div>`}</div>`;
-  const pn=g.topics.filter(x=>x.status==='done').length,pa=g.topics.length,Z=(ui.zad||{})[k],zl=Z&&Z.list&&Z.list[0],zr=zl?zRows(g,zl).filter(x=>x.s):[],zd=zr.filter(x=>x.t&&x.t.status==='done').length,pg=topicPage&&topicPage[0]===tl?topicPage[1]:'';
-  setTimeout(()=>{if(auth&&teacher&&!(ui.zad||{})[k])zLoad(k);loadEntry(k)},0);if(KB&&(!topicPage||topicPage[0]!==tl))KB.ready().then(()=>{const o=topicLes(),n=o&&KB.page(o);topicPage=[tl,n||''];const e=document.querySelector('.tbk small');if(e&&n)e.textContent='с. '+n}).catch(()=>{});
+  const xa=xList(k),pn=g.topics.filter(x=>x.status==='done').length,pa=g.topics.length,Z=(ui.zad||{})[k],zl=Z&&Z.list&&Z.list[0],zr=zl?zRows(g,zl).filter(x=>x.s):[],zd=zr.filter(x=>x.t&&x.t.status==='done').length,pg=topicPage&&topicPage[0]===tl?topicPage[1]:'';
+  setTimeout(()=>{if(auth&&teacher&&!(ui.zad||{})[k])zLoad(k);loadEntry(k);xLoad(k)},0);if(KB&&(!topicPage||topicPage[0]!==tl))KB.ready().then(()=>{const o=topicLes(),n=o&&KB.page(o);topicPage=[tl,n||''];const e=document.querySelector('.tbk small');if(e&&n)e.textContent='с. '+n}).catch(()=>{});
   const big=(tab,box,a)=>`<button class="big" data-tab="${tab}" style="${KD.hit(T.box[box])}" aria-label="${a}"></button>`;
   h+=big('book','tb','Учебник русского языка. Открыть')+`<div ${sf('tb','tbk')} aria-hidden="true"><b>Русский язык</b><span>учебник</span><small>${pg?'с. '+pg:''}</small></div>`
    +big('prog','plan','План: пройдено '+pn+' из '+pa+'. Открыть')+`<div ${sf('plan','pln')} aria-hidden="true"><b>План</b><span>${pn} из ${pa} тем</span><i style="--d:${pa?pn/pa:0}"></i></div>`
-   +big('zad','zad','Задания. '+(zl?zl.title+': сдали '+zd+' из '+zr.length+'. ':'')+'Открыть')+`<div ${sf('zad','zdn')} aria-hidden="true"><b>Задания</b><span>${zl?`сдали ${zd} из ${zr.length}`:'по ссылке, с&nbsp;проверкой'}</span></div>`;
+   +big('zad','zad','Задания. '+(zl?zl.title+': сдали '+zd+' из '+zr.length+'. ':'')+'Открыть')+`<div ${sf('zad','zdn')} aria-hidden="true"><b>Задания</b><span>${zl?`сдали ${zd} из ${zr.length}`:'по ссылке, с&nbsp;проверкой'}</span>${xa.length?`<span>личные: ${xa.filter(x=>x.done).length} из ${xa.length}</span>`:''}</div>`;
   const rp=repNow(g,Z),ent=entOf(g,k),un1=ent?ent.log.filter(s=>{const c=issOf(k,s.id);return c&&!c.ok}).length:0,nw=ent&&ent.new.length?['Вход учеников','Выдать логины: '+ent.new.length]:un1?['Вход учеников','Разослать карточки: '+un1]:null;
   const bn=i=>v==='p'&&!two?'solo'+i:'book'+i,slip=(at,a,b)=>thing('slip','slp',at,`<small>${a}</small><span>${b}</span>`);
   if(hv.length){const ck=yes+no.length;h+=thing('stack','stk',`data-lift="h" aria-label="Домашнее: ${ck?'сдано '+yes+' из '+hv.length+(un?', не проверено '+un:''):'не проверено'}. Открыть список"`,`<span>домашнее</span><b>${ck?yes:hv.length}</b><span>${ck?'сдали из '+hv.length:'проверить'}</span>`);
@@ -215,10 +215,10 @@ if(window.KabDrag){
   // тетрадь прямо на столе: в стопку сданных
   KabDrag.add({from:'.bok[data-hwy]',zones:()=>document.querySelectorAll('.stk'),ghost:el=>`<b>${esc(el.getAttribute('aria-label').split(':')[0])}</b>`,drop(el){const s=el.dataset.hwy;change(ui.gid,g=>{g.lessons[prevLessonDate(g,ui.date)].done[s]=true},G().students.find(x=>x.id===s).name.split(' ')[0]+': домашнее сдано')}});
   // упражнение из учебника: на листок «на дом»
-  const strip=t=>{let e=$('dzs');if(!e){e=document.createElement('div');e.id='dzs';$('obj').appendChild(e)}e.innerHTML=t;return[e]},gone=()=>{const e=$('dzs');if(e)e.remove()};
-  KabDrag.add({from:'.kbk .clh',hold:230,can:el=>!!el.querySelector('[data-kpk]'),ghost:el=>{const[l,k]=el.querySelector('[data-kpk]').dataset.kpk.split('|');return `<b>${k==='th'?'Правило':'Упражнение '+k}</b>`},zones:()=>strip('Сюда: задать на дом'),end:gone,drop(el){const[l,k]=el.querySelector('[data-kpk]').dataset.kpk.split('|');setHw({ch:BLES[l]?BLES[l][0][0]:l.replace(/_r$/,''),lid:l,th:k==='th',ex:k==='th'?[]:[+k]},lessonDates(G())[0])}});
+  const strip=t=>{gone();const e=document.createElement('div'),n=document.createElement('div'),g=G(),st=abc(g),sn=GR.short(st.map(x=>x.name));e.id='dzs';n.id='dzn';e.innerHTML=t;n.innerHTML=st.slice(0,20).map((s,i)=>`<b data-xs="${s.id}">${esc(sn[i])}</b>`).join('');$('obj').append(n,e);return[e,...n.children]},gone=()=>['dzs','dzn'].forEach(i=>{const e=$(i);if(e&&e.remove)e.remove()});
+  KabDrag.add({from:'.kbk .clh',hold:230,can:el=>!!el.querySelector('[data-kpk]'),ghost:el=>{const[l,k]=el.querySelector('[data-kpk]').dataset.kpk.split('|');return `<b>${k==='th'?'Правило':'Упражнение '+k}</b>`},zones:()=>strip('Сюда: задать всем на дом'),end:gone,drop(el,z){const[l,k]=el.querySelector('[data-kpk]').dataset.kpk.split('|');if(z&&z.dataset.xs){extraSheet({sid:z.dataset.xs,ch:BLES[l]?BLES[l][0][0]:l.replace(/_r$/,''),lid:l,what:k==='th'?'tr':'ex',ex:k==='th'?'':k});return}setHw({ch:BLES[l]?BLES[l][0][0]:l.replace(/_r$/,''),lid:l,th:k==='th',ex:k==='th'?[]:[+k]},lessonDates(G())[0])}});
   // тема из плана: в машинку, темой ближайшего урока
-  KabDrag.add({from:'.tp:not([data-i])',hold:230,can:el=>!!el.querySelector('[data-tedit]'),ghost:el=>`<b>${esc(el.querySelector('.t').firstChild.textContent)}</b>`,zones:()=>strip('Сюда: сделать темой урока '+dm(topicDay())),end:gone,drop(el){setTopic(el.querySelector('[data-tedit]').dataset.tedit)}});
+  KabDrag.add({from:'.tp:not([data-i])',hold:230,can:el=>!!el.querySelector('[data-tedit]'),ghost:el=>`<b>${esc(el.querySelector('.t').firstChild.textContent)}</b>`,zones:()=>strip('Сюда: сделать темой урока '+dm(topicDay())),end:gone,drop(el,z){const id=el.querySelector('[data-tedit]').dataset.tedit;if(z&&z.dataset.xs){const t=topicById(G(),id);KB.ready().catch(()=>{}).then(()=>extraSheet({sid:z.dataset.xs,ch:t.book&&t.book.ch||KB.chap(t.title)}));return}setTopic(id)}});
 }
 // ближайший урок этой группы, который ещё не завершён
 const topicDay=(g=G())=>{const a=lessonDates(g),L=g.lessons[a[0]];return L&&L.fin&&a[1]||a[0]};
@@ -293,7 +293,7 @@ function bookOpen(o){KB.ready().catch(()=>{}).then(()=>{if(ui.tab!=='book'||!o.q
     pick(l,k){const c=BLES[l]?BLES[l][0][0]:l.replace(/_r$/,'');if(!ui.pick||ui.pick.lid!==l)ui.pick={ch:c,lid:l,th:false,ex:[]};const p=ui.pick;if(k==='th')p.th=!p.th;else{const n=+k,i=p.ex.indexOf(n);i<0?p.ex.push(n):p.ex.splice(i,1);p.ex.sort((a,b)=>a-b)}$('kpick').innerHTML=pickBar()},
     assign(l){const r=BLES[l],c=r?r[0][0]:l.replace(/_r$/,''),i=r?BCH[c][3].indexOf(r[1]):-1;ui.znew=null;ui.zpre={ch:c,les:i<0?[]:[i+1]};zNewSheet()}});$('kpick').innerHTML=pickBar()})}
 function pickBar(){const p=ui.pick;if(!p||(!p.th&&!p.ex.length))return '';
-  return `<div class="pickbar"><div class="in2"><div style="margin-bottom:8px">${esc(hwText(p))}<small>${esc(nmG())}, ${hwWhen()}</small></div><div class="row2"><button class="pri" data-hwnow style="flex:1">Задать</button><button data-hwsheet>Изменить</button></div>${p.th&&!p.ex.length&&BLES[p.lid]?'<p><button class="ghost" data-mktopic>Добавить темой в план</button></p>':''}<button class="ghost" data-pickclear aria-label="Сбросить выбор">✕</button></div></div>`}
+  return `<div class="pickbar"><div class="in2"><div style="margin-bottom:8px">${esc(hwText(p))}<small>${esc(nmG())}, ${hwWhen()}</small></div><div class="row2"><button class="pri" data-hwnow style="flex:1">Задать</button><button data-hwsheet>Изменить</button></div><p><button class="ghost" data-xpick>Одному ученику</button></p>${p.th&&!p.ex.length&&BLES[p.lid]?'<p><button class="ghost" data-mktopic>Добавить темой в план</button></p>':''}<button class="ghost" data-pickclear aria-label="Сбросить выбор">✕</button></div></div>`}
 const hwWhen=()=>{const g=G(),d=lessonDates(g)[0],n=nextDate(g,d);return(d===TODAY?'сегодня':'на уроке '+dm(d))+(n?', сдать '+dm(n):'')};
 const nmG=()=>{const n=G().name;return /^группа/i.test(n)?n.replace(/^группа/i,'группе'):n};
 function setHw(p,d,note){const it={ch:p.ch,lid:p.lid,th:p.th,ex:p.ex.slice()};if(note)it.note=note;if(p===ui.pick)ui.pick=null;
@@ -403,7 +403,7 @@ function vStudent(g){
   const st=g.students.find(s=>s.id===ui.jstu),ds=qDates(g,ui.jq),q=qStat(g,st.id,ds);
   const qa=g.students.map(x=>qStat(g,x.id,ds).avg).filter(Boolean),ga=qa.length?qa.reduce((x,y)=>x+y,0)/qa.length:0,df=q.avg-ga;
   return `<div class="grid"><div class="c5 ca"><p class="jbk_"><button class="ghost" data-jback>‹ ${KD.wide()?'Вся группа':'Журнал'}</button></p><h2>${esc(st.name)}</h2>${q.avg?`<p>Средний за ${['I','II','III','IV'][ui.jq]} четверть</p><b class="bigv">${GR.avg(q.avg)}</b><p class="mut">${Math.abs(df)<.1?'Как в среднем по группе':df>0?'Выше среднего по группе':'Ниже среднего по группе'}: ${GR.num(ga)}</p>`:`<h2>За ${['I','II','III','IV'][ui.jq]} четверть отметок нет</h2>`}
-  <p style="margin-top:16px"><button data-stu="${st.id}">Заметки и имя</button></p></div><div class="c7 qt">${GR.quarter(beats(g,st,ds))}</div></div>`;
+  <p style="margin-top:16px"><button data-stu="${st.id}">Заметки и имя</button> ${auth&&teacher?`<button data-xnew="${st.id}">Задать отдельно</button>`:''}</p>${xRows(g,xList(ui.gid).filter(x=>x.s===st.id),true)}</div><div class="c7 qt">${GR.quarter(beats(g,st,ds))}</div></div>`;
 }
 // первый учебный день после зимних каникул: одна дата на все группы
 function vHol(){const q=quarters(),b=q[2][0],fd=ORDER.map(k=>CAL.first(S.groups[k].days,b)||b),sure=ORDER.some(k=>CAL.fits(S.groups[k].back,q));if(TODAY<=q[1][1]||TODAY>=b&&TODAY>=CAL.quarters(TODAY,true)[2][0])return '';   // пока зимние каникулы не кончились и по примерной дате тоже: дату можно поправить
@@ -998,6 +998,7 @@ function vZad(){
   ui.zad=ui.zad||{};const z=ui.zad[ui.gid];if(!z||(!z.list&&!z.loading))zLoad(ui.gid);
   h+=`<div class="ztop"><button class="pri" data-znew>Новое задание</button><button class="ghost" data-zref aria-label="Обновить результаты">↻</button></div>`;
   {const R=repNow(g,z);if(R&&!R.on)h+=`<div class="card hol c6"><b>Повторение на каникулах</b><p class="mut">Пройденная тема: ${esc(R.x.t)}. Тренажёр и короткий тест.</p><p><button data-rep>Задать</button></p></div>`}
+  h+=xCard(g);
   if(z&&z.err)h+=`<p class="red">${esc(z.err)}</p>`;
   if(!z||!z.list)return h+'<p class="mut">Загружаю…</p>';
   if(!z.list.length)return h+'<p class="mut">Заданий для этой группы пока нет.</p>';
@@ -1064,6 +1065,55 @@ function repSheet(ch){const g=G(),R=repNow(g,(ui.zad||{})[ui.gid]);if(!R||!R.x)r
       ui.zad[gid]=null;zLoad(gid,true);zLinkSheet(code,x.t)}
     catch(e){$('rpgo').disabled=false;$('rpm').textContent='Не получилось: '+e.message;logErr('rep create: '+e.message)}};
   $('sheet').style.display='flex'}
+// ───── личные задания одному ученику: за поведение (причина обязательна, ученик её видит) и по слабой теме ─────
+// Видят только учитель и этот ученик: в базе таблица закрыта, всё идёт через функции (supabase/15_lichnye.sql). На средний балл не влияет.
+const XR=['Разговоры на уроке','Телефон на уроке','Опоздание','Домашнее не сделано','Грубые слова'],XW=[['tr','Тренажёр'],['te','Тест'],['ex','Упражнения'],['txt','Своими словами']];
+function xList(gid){return ((ui.ext||{})[gid]||{}).list||[]}
+async function xLoad(gid,force){if(!auth||!teacher)return;ui.ext=ui.ext||{};const o=ui.ext[gid];if(o&&(o.loading||!force))return;const e=ui.ext[gid]={list:o&&o.list||[],loading:true};
+  try{e.list=await rpc('kab_extra',{gkey:gid})||[];e.ok=1}catch(er){e.err=er.message}e.loading=false;
+  if((e.list.length||force)&&$('sheet').style.display!=='flex'&&(ui.tab==='zad'||ui.tab==='journal'||ui.tab==='today'&&!KD.near.el)){render.skip=true;render();render.skip=false}}
+// где ученик чаще ошибается: тесты заданий ниже 70 % и темы уроков с тройками и двойками. Подсказка, решает учитель
+function weakOf(g,sid){const s=g.students.find(x=>x.id===sid),by={};if(!s)return[];const put=(c,w,k)=>{if(BCH[c]&&(!by[c]||by[c].k<k))by[c]={ch:c,w,k}};
+  (((ui.zad||{})[ui.gid]||{}).list||[]).forEach(a=>{const r=zRows(g,a).find(r=>r.s&&r.s.id===sid),t=r&&r.t;if(t&&+t.max&&t.score/t.max<.7)put(a.chapter,'тест '+(+t.score)+' из '+(+t.max),1-t.score/t.max)});
+  const T={};Object.values(g.lessons).forEach(L=>{const m=L.marks&&L.marks[sid];if(m&&L.topicId)(T[L.topicId]=T[L.topicId]||[]).push(m)});
+  for(const id in T){const t=topicById(g,id),a=T[id].reduce((x,y)=>x+y,0)/T[id].length;if(t&&a<3.5)put(t.book&&t.book.ch||(KB.has()?KB.chap(t.title):''),'отметки '+T[id].slice(-3).join(', '),(5-a)/5)}
+  return Object.values(by).sort((a,b)=>b.k-a.k).slice(0,3)}
+const xNums=v=>{const r=[];String(v||'').split(/[^\d–-]+/).forEach(p=>{const m=/^(\d{1,3})(?:[–-](\d{1,3}))?$/.exec(p);if(m)for(let i=+m[1];i<=Math.min(+(m[2]||m[1]),+m[1]+19);i++)r.push(i)});return [...new Set(r)].slice(0,20)};
+const xTitle=f=>f.what==='txt'?f.txt.trim():f.what==='ex'?hwText({ch:f.ch,lid:f.lid,ex:xNums(f.ex)}):chTitle(f.ch)+': '+(f.what==='tr'?'тренажёр':'тест');
+function extraSheet(pre){const g=G();if(!auth||!teacher){accountSheet();return}
+  const nd=nextDate(g,TODAY)||TODAY,f=pre?ui.x=Object.assign({sid:'',kind:'weak',reason:'',ch:'',lid:'',what:'tr',ex:'',txt:'',due:nd,note:''},pre):ui.x,W=f.sid?weakOf(g,f.sid):[];
+  const seg=(k,L,v)=>`<div class="chips xch" role="group">${L.map(([a,t])=>`<button data-x${k}="${esc(a)}" class="${a===v?'on':''}" aria-pressed="${a===v}">${esc(t)}</button>`).join('')}</div>`;
+  $('sin').innerHTML=`<div class="row2" style="justify-content:space-between" id="xsh"><h2>Задание одному ученику</h2><button data-close>Закрыть</button></div>
+  <label class="lbl" for="xs">Кому, ${esc(g.name)}</label><select id="xs"><option value="">Выбери ученика</option>${abc(g).map(s=>`<option value="${s.id}"${s.id===f.sid?' selected':''}>${esc(s.name)}</option>`).join('')}</select>
+  ${seg('k',[['weak','По слабой теме'],['behavior','За поведение']],f.kind)}
+  ${f.kind==='behavior'?`<label class="lbl" for="xr">Причина, ученик её увидит</label><input id="xr" maxlength="200" value="${esc(f.reason)}" placeholder="Что произошло">${seg('r',XR.map(x=>[x,x]),f.reason)}`:''}
+  <span class="lbl">Что сделать</span>${seg('w',XW,f.what)}
+  ${f.what==='txt'?`<textarea id="xt" rows="3" maxlength="200" aria-label="Задание своими словами" placeholder="Например: написать 8 предложений с причастным оборотом">${esc(f.txt)}</textarea>`
+    :`${W.length?`<p class="mut">Чаще ошибается:</p><div class="chips xch">${W.map(w=>`<button data-xc="${w.ch}" class="${w.ch===f.ch?'on':''}" aria-pressed="${w.ch===f.ch}">${esc(BCH[w.ch][1])}<small>${esc(w.w)}</small></button>`).join('')}</div>`:''}
+    <label class="lbl" for="xg">Тема</label><select id="xg"><option value="">Выбери тему</option>${BOOK.map(([pt,c])=>`<optgroup label="${esc(pt)}">${c.map(c=>`<option value="${c[0]}"${c[0]===f.ch?' selected':''}>${esc(c[1])}</option>`).join('')}</optgroup>`).join('')}</select>
+    ${f.what==='ex'?`<label class="lbl" for="xe">Номера упражнений${f.lid&&BLES[f.lid]?', урок «'+esc(BLES[f.lid][1][1])+'»':''}</label><input id="xe" value="${esc(f.ex)}" placeholder="12, 15–17" autocomplete="off">`:''}`}
+  <label class="lbl" for="xd">Сдать до</label><input type="date" id="xd" value="${esc(f.due)}" min="${TODAY}">
+  <details class="more"${f.note?' open':''}><summary>Заметка для себя</summary><input id="xn" maxlength="500" value="${esc(f.note)}" placeholder="Ученик её не увидит" aria-label="Заметка для себя"></details>
+  <p id="xm" class="mut" role="status"></p><button class="pri" id="xgo">Задать</button><p class="mut">Увидите только ты и этот ученик. На средний балл не влияет.</p>`;
+  const v=(i,k)=>{const e=$(i);if(e&&String($('sin').innerHTML).includes('id="'+i+'"'))f[k]=e.value},keep=extraSheet.keep=()=>{v('xs','sid');v('xr','reason');v('xt','txt');v('xe','ex');v('xd','due');v('xn','note')};
+  $('xs').onchange=()=>{keep();extraSheet()};if(f.what!=='txt')$('xg').onchange=()=>{keep();f.ch=$('xg').value;f.lid='';extraSheet()};
+  $('xgo').onclick=async()=>{keep();const say=t=>{$('xm').textContent=t},gid=ui.gid,st=g.students.find(s=>s.id===f.sid);
+    if(!st)return say('Выбери ученика.');if(f.kind==='behavior'&&!f.reason.trim())return say('Напиши причину: ученик должен понимать, за что задание.');
+    if(f.what==='txt'?!f.txt.trim():!f.ch)return say(f.what==='txt'?'Напиши задание.':'Выбери тему.');if(f.what==='ex'&&!xNums(f.ex).length)return say('Напиши номера упражнений.');
+    if(f.due&&f.due<TODAY)return say('Срок уже прошёл.');$('xgo').disabled=true;say('Задаю…');
+    try{if(dirty.size)await flush();await rpc('kab_extra_add',{gkey:gid,skey:f.sid,x:{kind:f.kind,reason:f.kind==='behavior'?f.reason.trim():null,title:xTitle(f).slice(0,200),what:f.what,ref:f.what==='txt'?{}:{ch:f.ch,lid:f.lid||undefined,ex:f.what==='ex'?xNums(f.ex):undefined},due:f.due||null,note:f.note}});
+      ui.x=null;closeSheet();note('Задано: '+st.name);xLoad(gid,true)}
+    catch(e){$('xgo').disabled=false;say('Не получилось: '+(e.status?e.message:'нет связи'));logErr('extra add: '+e.message)}};
+  $('sheet').classList.remove('lift');$('sheet').style.display='flex'}
+// строки: сначала не сделанные; имя, что задано, причина, срок
+function xRows(g,L,one){return L.length?`<div class="xrs">${L.slice().sort((a,b)=>!!a.done-!!b.done||(a.due||'9').localeCompare(b.due||'9')).map(x=>{const s=g.students.find(s=>s.id===x.s),late=!x.done&&x.due&&x.due<TODAY;if(!s)return '';
+  return `<div class="xrw${x.done?' dn':''}"><div>${one?'':`<b>${esc(s.name)}</b>`}<span>${esc(x.title)}</span><small class="mut">${[x.kind==='behavior'?'за поведение: '+esc(x.reason):'слабая тема',x.done?'сделано'+(x.res?', '+(+x.res.ok)+' из '+(+x.res.n):''):x.due?late?`<b class="warn">срок был ${dm(x.due)}</b>`:'до '+dm(x.due):'без срока'].join(', ')}${x.note?`<br>для себя: ${esc(x.note)}`:''}</small></div><span class="xb">${x.done?`<button class="ghost" data-xset="open|${x.id}">Вернуть</button>`:`<button data-xset="done|${x.id}">Сделано</button>`}<button class="ghost x" data-xset="del|${x.id}" aria-label="Убрать задание: ${esc(x.title)}">✕</button></span></div>`}).join('')}</div>`:''}
+function xCard(g){const e=(ui.ext||{})[ui.gid];if(!e||!e.ok)return '';const L=e.list;return `<div class="card c6 xcd"><div class="row2" style="justify-content:space-between"><b>Личные задания</b><button data-xnew>Одному ученику</button></div>${xRows(g,L)||'<p class="mut">За поведение или по слабой теме. Видит только этот ученик.</p>'}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset,f=ui.x;
+  if('xnew' in D){extraSheet({sid:D.xnew||''});return}
+  if('xpick' in D){const p=ui.pick;if(p)extraSheet({ch:p.ch,lid:p.lid,what:p.ex.length?'ex':'tr',ex:p.ex.join(', ')});return}
+  if(D.xset){const[op,id]=D.xset.split('|'),gid=ui.gid;if(op==='del'&&!confirm('Убрать это задание? У ученика оно исчезнет.'))return;b.disabled=true;rpc('kab_extra_set',{pid:id,op}).then(()=>{note(op==='del'?'Убрано':op==='done'?'Отмечено: сделано':'Возвращено');xLoad(gid,true)}).catch(er=>{b.disabled=false;note('Не получилось: '+er.message)});return}
+  if(!f||!(D.xk||D.xr||D.xw||D.xc))return;extraSheet.keep();if(D.xk)f.kind=D.xk;if(D.xr)f.reason=D.xr;if(D.xw)f.what=D.xw;if(D.xc){f.ch=D.xc;f.lid=''}const y=$('sin').scrollTop;extraSheet();$('sin').scrollTop=y;const k=Object.keys(D)[0],n=document.querySelector(`#sin [data-${k}="${CSS.escape(D[k])}"]`);if(n)n.focus({preventScroll:true})});
 async function zCopy(text){try{await navigator.clipboard.writeText(text);toast('Ссылка скопирована')}catch(e){prompt('Скопируйте ссылку',text)}}
 function zLinkSheet(code,title){const u=ZLINK(code);$('sheet').classList.remove('tw');
   $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2>Задание готово</h2><button data-close>Готово</button></div>

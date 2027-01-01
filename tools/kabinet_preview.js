@@ -2,7 +2,7 @@
 // node tools/kabinet_preview.js <папка> — папку можно открыть или опубликовать отдельно от сайта.
 const fs=require('fs'),path=require('path'),K=path.join(__dirname,'../kabinet'),out=process.argv[2];if(!out)throw 'папка?';
 fs.mkdirSync(out,{recursive:true});
-for(const f of ['kab.css','scene.js','fonts','uchitel/uchitel.css','uchitel/uchebnik.css','uchitel/agree.js','uchitel/sb.js','uchitel/index.html','uchenik/index.html','dokumenty','i18n.js','config.js','zadanie/index.html','zadanie/zadanie.css','zadanie/zadanie.js','zadanie/zstore.js','zadanie/data/prichastie.json'])fs.cpSync(path.join(K,f),path.join(out,f),{recursive:true});
+for(const f of ['kab.css','graf.css','graf.js','scene.js','fonts','uchitel/uchitel.css','uchitel/uchebnik.css','uchitel/agree.js','uchitel/sb.js','uchitel/index.html','uchenik/index.html','dokumenty','i18n.js','config.js','zadanie/index.html','zadanie/zadanie.css','zadanie/zadanie.js','zadanie/zstore.js','zadanie/data/prichastie.json'])fs.cpSync(path.join(K,f),path.join(out,f),{recursive:true});
 const stub=String(function(){
   try{localStorage.setItem('kab_probe','1');localStorage.removeItem('kab_probe')}catch(e){   // страница может открыться там, где память браузера закрыта
     const M={};['getItem','setItem','removeItem','clear'].forEach((k,i)=>Object.defineProperty(M,k,{value:[x=>Object.prototype.hasOwnProperty.call(M,x)?M[x]:null,(x,v)=>{M[x]=String(v)},x=>{delete M[x]},()=>{Object.keys(M).forEach(x=>delete M[x])}][i]}));
@@ -20,6 +20,7 @@ const stub=String(function(){
     return{name,color:'',days,time,topics:tp,students:st,lessons:L}}
   const now=new Date(Date.now()+84*6e4),tm=now.getDate()===new Date().getDate()?pad(now.getHours())+':'+pad(now.getMinutes()-now.getMinutes()%5):'23:50';
   const DB={B:group('Группа B',14,0,10,tm),C:group('Группа C',6,8,8,'18:00')};
+  if(q.get('empty'))Object.values(DB).forEach(g=>g.lessons={});   // так выглядит начало работы: отметок ещё нет
   const AS=g=>[{code:'DEMO234',title:'Причастный оборот',chapter:'prichastie',lessons:[3,4],due:ymd(new Date(Date.now()+2*864e5)),attempts:DB[g].students.slice(0,Math.ceil(DB[g].students.length*.7)).map((s,i)=>({id:'a'+i,name:s.name,status:i===3?'started':'done',grade:i===3?null:[5,4,3,5,4][i%5],score:i===3?null:[8,7,5,8,7][i%5],max:8,violations:i===2?2:0}))},
     {code:'DEMO567',title:'Деепричастие: итог',chapter:'deeprich',lessons:[1,2,3],due:ymd(new Date(Date.now()-3*864e5)),attempts:DB[g].students.slice(1).map((s,i)=>({id:'b'+i,name:s.name,status:'done',grade:[4,5,5,3][i%4],score:[6,8,8,5][i%4],max:8,violations:0}))}];
   const view=()=>{const g=DB.B,s=g.students[1];return{name:s.name,group:g.name,agreed:true,lessons:Object.keys(g.lessons).sort().map(d=>{const L=g.lessons[d];return{d,wt:L.wt,m:L.marks[s.id]||null,ab:L.absent.includes(s.id),hw:L.hw,done:L.done[s.id]??null}}),tasks:[{code:'DEMO234',title:'Причастный оборот',due:ymd(new Date(Date.now()+2*864e5)),grade:null,done:false},{code:'DEMO567',title:'Деепричастие: итог',due:null,grade:5,done:true}]}};
@@ -30,8 +31,8 @@ const stub=String(function(){
     if(f==='kab_student_auth')r={};if(f==='kab_consents')r=Object.fromEntries(DB[b.gkey].students.slice(2).map(s=>[s.id,{version:KabAgree.VER,at:'2026-12-21'}]));
     if(f==='student_open')r={list:DB[b.gshort].students.map((s,i)=>({k:s.id,n:s.name,reg:i%3===1}))};if(f==='student_login'||f==='student_register')r={code:'abcdefghjk23'};if(f==='student_view')r=view();if(f==='get_assignment')r={code:'DEMO234',title:'Причастный оборот',chapter:'prichastie',lessons:[1],due:'',group_name:'',students:[DB.B.students[1].name],steps:{theory:!q.get('test'),train:!q.get('test'),test:true},rules:{qSec:+(q.get('sec')||45),nTest:5,nTrain:4,cheat:'log'}};
     return{ok:true,status:200,json:async()=>Q(r),text:async()=>J.stringify(r)}};
-  try{['kab_v1','kab_dirty','kab_synced','kab_auth','kab_hello','kab_student','kab_last'].forEach(k=>localStorage.removeItem(k));
-    if(q.get('in'))localStorage.setItem('kab_auth',J.stringify({at:'x',rt:'x',exp:Date.now()+9e9,email:'demo@example.com'}));
+  try{['kab_v1','kab_dirty','kab_synced','kab_auth','kab_hello','kab_jv','kab_student','kab_last'].forEach(k=>localStorage.removeItem(k));
+    if(q.get('jv'))localStorage.setItem('kab_jv',q.get('jv'));if(q.get('in'))localStorage.setItem('kab_auth',J.stringify({at:'x',rt:'x',exp:Date.now()+9e9,email:'demo@example.com'}));
     if(q.get('new'))Object.keys(localStorage).filter(k=>/^natija/.test(k)).forEach(k=>localStorage.removeItem(k));
     if(!q.get('consent'))localStorage.setItem('kab_agree','v1-2026-12-20');   // окно согласия в предпросмотре: ?consent=1
     else localStorage.removeItem('kab_agree');

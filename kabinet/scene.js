@@ -1,21 +1,30 @@
-// Объёмная сцена кабинета без библиотек: блоки на плоскости (CSS 3D). Каждый блок — ученик или отметка.
-// KabScene.html([{v:0…1 высота, on:бронза, gone:не был, t:подпись}], {label, cols, rise}) — строка разметки.
-// Сцену можно слегка повернуть пальцем или мышью; после этого она возвращается.
+// Объёмный предмет на входах: раскрытая книга без библиотек (CSS 3D). Страница собрана из шести полос, поэтому изогнута;
+// на ней авторское предложение с настоящими школьными подчёркиваниями членов предложения.
+// KabScene.html({rise}) — строка разметки. Книгу можно слегка повернуть пальцем или мышью, потом она возвращается.
 (function(){
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function html(a,o){o=o||{};const n=a.length;if(!n)return '';
-  const cols=o.cols||Math.max(2,Math.ceil(Math.sqrt(n*1.35))),rows=Math.ceil(n/cols);
-  return `<div class="scene${o.rise?' rise':''}" role="img" aria-label="${esc(o.label||'')}"><div class="pl" style="--cols:${cols};--rows:${rows};--k:${((cols+rows)*.7071).toFixed(3)}">${a.map((b,i)=>`<div class="b${b.on?' on':''}${b.gone?' gone':''}" style="--x:${i%cols};--y:${Math.floor(i/cols)};--v:${Math.max(.05,b.v).toFixed(2)};--i:${i}"${b.t?` title="${esc(b.t)}"`:''}><i></i><i></i><i></i></div>`).join('')}</div></div>`}
-// поле отметок для входа: высота — отметка от 2 до 5, одна бронзовая
-const FIELD=[3,4,3,5,4,2,4,5,3,4,4,3,5,4,3,4,3,4,5,4].map((m,i)=>({v:(m-1)/3.6,on:i===12}));
+const N=6,W=150,H=204;
+const ln=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="5" rx="2.5" class="g"/>`;
+const wave=(x,y,w)=>{let d=`M${x} ${y}`;for(let i=0;i<w/8;i++)d+=`q2 -4 4 0t4 0`;return `<path d="${d}"/>`};
+// левая страница — крупная буква и строки; правая — разбор предложения
+const DEF=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="kbL"><text x="20" y="94" class="L">Ёё</text>${ln(20,118,104)}${ln(20,134,112)}${ln(20,150,92)}${ln(20,166,70)}</g>
+<g id="kbR"><text x="26" y="44">Тихий снег</text><text x="26" y="84">мягко падает</text><text x="26" y="124">на город.</text>
+<g class="u">${wave(26,52,43)}<path d="M78 51h42"/><path d="M26 91h9m4 0h2m4 0h9m4 0h2m4 0h7"/><path d="M84 90h52M84 94h52"/><path d="M26 131h8m4 0h8m4 0h8m4 0h8m4 0h8"/></g>${ln(26,152,100)}${ln(26,168,76)}</g></defs></svg>`;
+const ANG=[-46,26,15,9,6,4];
+function half(side,face,k){let s='';for(let i=N-1;i>=0;i--){const a=side==='R'?ANG[i]:-ANG[i],vx=side==='R'?i*W/N:(N-1-i)*W/N;
+  s=`<div class="sp" style="--a:${a}deg"><svg viewBox="${vx} 0 ${W/N} ${H}" preserveAspectRatio="none"><rect x="0" y="0" width="${W}" height="${H}" class="p${k}"/>${face?`<use href="#kb${side}"/>`:''}<rect x="0" y="0" width="${W}" height="${H}" class="sh" style="opacity:${[.2,.1,.04,0,.02,.05][i]}"/></svg>${s}</div>`}
+  return `<div class="hf ${side}${face?' top':''}" style="--k:${k}">${s}</div>`}
+function html(o){o=o||{};let h='';for(let k=3;k>=0;k--)h+=half('L',!k,k)+half('R',!k,k);
+  return `<div class="scene${o.rise?' rise':''}${o.small?' sm':''}" role="img" aria-label="Раскрытая книга">${DEF}<div class="pl"><div class="cv"></div>${h}<div class="hf R fl" style="--k:0">${half('R',false,0).replace(/^<div[^>]*>|<\/div>$/g,'')}</div></div></div>`}
 let d=null;
 document.addEventListener('pointerdown',e=>{const s=e.target.closest&&e.target.closest('.scene');if(s)d={s,x:e.clientX,y:e.clientY}});
+const turn=(s,x,y)=>{const p=s.querySelector('.pl');p.style.setProperty('--tx',x);p.style.setProperty('--ty',y)};
 document.addEventListener('pointermove',e=>{
   const s=d?d.s:e.pointerType==='mouse'&&e.target.closest&&e.target.closest('.scene');if(!s)return;
-  const r=s.getBoundingClientRect(),p=s.firstElementChild,k=d?60:16;
+  const r=s.getBoundingClientRect(),k=d?60:16;
   const x=d?(e.clientX-d.x)/r.width:(e.clientX-r.left)/r.width-.5,y=d?(e.clientY-d.y)/r.height:(e.clientY-r.top)/r.height-.5;
-  s.classList.toggle('drag',!!d);p.style.setProperty('--tx',(-x*k).toFixed(1));p.style.setProperty('--ty',(-y*k/3).toFixed(1))});
-const back=e=>{const s=d?d.s:null;d=null;if(s){s.classList.remove('drag');s.firstElementChild.style.setProperty('--tx',0);s.firstElementChild.style.setProperty('--ty',0)}};
+  s.classList.toggle('drag',!!d);turn(s,(-x*k).toFixed(1),(-y*k/3).toFixed(1))});
+const back=()=>{const s=d?d.s:null;d=null;if(s){s.classList.remove('drag');turn(s,0,0)}};
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,back));
-window.KabScene={html,FIELD};
+window.KabScene={html};
 })();

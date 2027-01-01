@@ -26,14 +26,12 @@ nav button.on{color:var(--pri-text);font-weight:700}
 @media(prefers-reduced-motion:no-preference){nav::before{transition:transform .28s var(--e)}}
 /* Сегодня: один экран; время → тема → класс → действие */
 body[data-tab=today] header h1{font-size:var(--t3);font-weight:500;letter-spacing:-.01em;padding-bottom:10px;animation:none}
-.today{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(140px,1fr) auto auto;min-height:calc(100dvh - 192px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-.today .tl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.today .big{font-size:var(--t6);line-height:1;font-weight:700;letter-spacing:-.045em}
-.cdn{color:var(--mut)}.cdn small{font-size:inherit}
-.today h2{margin-top:12px}.today .gname{font-weight:400;color:var(--mut);margin-top:4px}
-.today .scene{max-height:360px;height:100%;align-self:center;width:100%}
-.today .hwc{margin:0 0 20px}.hwn{font-size:var(--t3);font-weight:600;letter-spacing:-.01em}
-.hwc .mut{margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.today{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:calc(100dvh - 192px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.today .dl{width:min(74vw,36dvh,340px);aspect-ratio:1;margin:0 auto}
+.today .tt{text-align:center}.today .gname{color:var(--mut);margin-top:4px}
+.hwn{font-size:var(--t3);font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+.today [data-tipout]{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-height:700px){.today{gap:10px}.today .tok{width:34px;height:34px}.today h2{font-size:var(--t3)}}
 /* списки: строки без рамок, порядок держат отступы */
 .card,.prop{padding:0;margin:8px 0}
 .step,.st,.tp,.srow,.op,.zr{display:flex;align-items:center;gap:12px;min-height:48px}
@@ -64,9 +62,11 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .tog i::after{content:"";position:absolute;top:4px;left:10px;width:12px;height:12px;border-radius:50%;background:var(--mut)}
 .tog.yes i{background:var(--ink)}.tog.yes i::after{left:16px;background:var(--bg)}
 .tog.no{color:var(--pri-text);font-weight:600}.tog.no i{background:var(--tint)}.tog.no i::after{left:4px;background:var(--on-pri)}
+.st .sm{display:flex;align-items:center;gap:12px}@media(max-width:420px){.st .tog.yes span{display:none}}
 .fin{margin-top:32px}
 /* План: сначала «сейчас», пройденное свёрнуто */
 .pbar{display:flex;gap:3px;margin:12px 0 8px}.pbar i{flex:1;height:8px;background:var(--soft2)}.pbar i.done{background:var(--ink)}.pbar i.now{background:var(--tint)}
+.pn{color:var(--mut)}.pn b{font-size:var(--t5);line-height:1;color:var(--ink);letter-spacing:-.02em;margin-right:4px}
 .tp .tn{width:28px;flex:none;color:var(--mut)}
 .tp .t{flex:1}button.t{background:none;text-align:left;padding:8px 0;font-weight:500;border-radius:0}
 .tp .t small{display:block;font-weight:400}
@@ -100,10 +100,13 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 @media(min-width:960px){.jgrid .jn{width:200px;min-width:200px;max-width:200px}}
 .mpick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
 .mpick button{min-height:64px;padding:0;font-size:var(--t4)}.mpick button.sel{background:var(--ink);color:var(--bg)}
+/* графический вид журнала */
+.jtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin-bottom:12px}.jtop .qsw{margin:0;flex-wrap:nowrap}.jtop .jv button{padding:0 12px}
+.jg .c5{margin-bottom:24px}.jr{display:grid;grid-template-columns:112px minmax(0,1fr) 40px;gap:12px;align-items:center;width:100%;min-height:48px;padding:4px 0;background:none;border-radius:0;text-align:left;font-weight:500;line-height:1.15}
+.jr b{text-align:right;font-size:var(--t3)}.jr .jnm{overflow-wrap:anywhere}.jm{min-height:20px;padding:0}.jr .rh{justify-content:space-between}
+@media(min-width:960px){.jr{grid-template-columns:200px minmax(0,1fr) 48px}}
 /* Ученик */
-.sstat{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);margin-top:16px}.sstat b{display:block;font-size:var(--t5);line-height:1.1;font-weight:700;letter-spacing:-.02em}.sstat b i{font-style:normal;color:var(--mut);font-size:var(--t2);letter-spacing:0}
-.sstat b.lo{justify-content:start;width:max-content;height:auto}
-.hist{display:flex;gap:16px;align-items:flex-end;height:112px}.hist span{display:flex;flex-direction:column;align-items:center;gap:4px;width:44px}.hist i{width:100%;background:var(--ink)}.hist b{font-weight:600}.hist em{font-style:normal;color:var(--mut)}
+.ac{max-width:420px;text-align:center;margin-top:8px}
 .srow .sd{width:44px;color:var(--mut);flex:none}.srow .wt{width:28px;font-size:var(--t1);flex:none}.srow .stp{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow .sv{width:28px;text-align:center;font-weight:700;flex:none}.srow .sv.ab{color:var(--mut);font-weight:400}
 /* точки: сдал — тёмная, не сдал — бронза, не был — черта */
 .dotrow{display:inline-flex;gap:5px;flex-wrap:wrap;vertical-align:middle}
@@ -113,6 +116,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .zcard{margin:12px 0}
 .zhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;width:100%;text-align:left;background:none;padding:8px 0;border-radius:0;font-weight:400}
 .zhead b{font-size:var(--t3);font-weight:600;letter-spacing:-.01em}.zhead .num{font-size:var(--t4);font-weight:700}.zhead .num.red{color:var(--pri-text)}
+.zcard .piles{max-width:420px}.pa{display:flex;align-items:center;gap:12px}
 .zchk{display:flex;gap:12px;align-items:center;min-height:44px}.zr>span{flex:1}.zl{overflow-wrap:anywhere}
 .zres{margin:16px 0}.zr{min-height:52px;line-height:1.25}.zr .ghost,.ztop .ghost{min-width:44px;text-decoration:none;font-size:var(--t3)}.zr>b{font-size:var(--t3)}
 .zles{max-height:240px;overflow:auto}
@@ -151,9 +155,8 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
  nav{inset:0 auto 0 0;width:176px;grid-template-columns:1fr;grid-auto-rows:52px;align-content:start;padding:88px 16px 0}
  nav::before{top:88px;left:0;width:3px;height:52px;background:linear-gradient(var(--tint),var(--tint)) center/3px 24px no-repeat;transform:translateY(calc(var(--n,0)*100%))}
  nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:var(--t2);padding:0 8px;min-height:52px}
- .today{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;grid-template-rows:auto auto auto auto 1fr;min-height:560px}
- .today>*{grid-column:1/span 5}.today .scene{grid-column:6/-1;grid-row:1/-1;max-height:none;height:min(600px,calc(100dvh - 160px))}
- .today .tl{display:block}.today .cdn{display:block;margin-top:8px}.today h2{margin-top:28px}.today .hwc{margin-top:28px}.today .pri{align-self:start;justify-self:start;min-width:240px;width:auto}
+ .today{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;grid-template-rows:1fr auto auto 1fr;row-gap:28px;min-height:min(640px,calc(100dvh - 140px))}
+ .today .dl{grid-column:1/span 5;grid-row:1/-1;width:100%;max-width:400px;align-self:center}.today>:not(.dl){grid-column:7/-1}.today .tt{grid-row:1;align-self:end;text-align:left}.today .hwc{grid-row:2}.today .pri{grid-row:3;justify-self:start;min-width:240px;width:auto}
  .les{grid-template-rows:auto 1fr}.les .c7{grid-column:6/-1;grid-row:1/span 2}.les .c7 h3{margin-top:0}
  .fin .pri{width:auto}.pickbar{inset:auto 0 0 176px}
 }

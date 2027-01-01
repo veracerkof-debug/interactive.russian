@@ -30,6 +30,7 @@ global.fetch=async(url,o)=>{const b=JSON.parse(o.body||'{}');calls.push(url.spli
   if(url.endsWith('kab_assignments'))return ok([{code:'ABCD234',title:'Звуки и буквы',chapter:'zvuki',lessons:[1,2],due:'2026-12-25',attempts:[{id:'at1abcdefgh',name:server.groups.B.students[1].name,status:'done',grade:5,score:8,max:8,violations:2},{id:'at2abcdefgh',name:'Кто-то Чужой',status:'started'}]}]);
   throw new Error('unexpected '+url)};
 global.setInterval=()=>0;let asked=0;global.KabAgree={VER:'v1-test',need:()=>true,ask:async k=>{asked++;return 'v1-test'},docs:'../dokumenty/'};global.addEventListener=()=>{};
+(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/graf.js'),'utf8'));
 try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
 (async()=>{
   await new Promise(r=>setTimeout(r,50));

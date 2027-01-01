@@ -1,0 +1,69 @@
+/* Кабинет: общая основа для учителя, ученика и окна согласия.
+   Восемь принципов (слово владельца 01.01.2027): иерархия · сетка 12 колонок · шкала · один акцент · объёмный первый экран · каскад · движение по прокрутке · микроанимации.
+   Акцент один — бронза, и значит она «смотри сюда»: главное действие экрана, «сейчас», «не сдал». Всё остальное нейтральное, красного и зелёного нет. Линий нет нигде, кроме журнала. Графика данных — graf.css и graf.js. */
+@font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(fonts/golos-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(fonts/golos-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#111112);--soft:light-dark(#F3F3F2,#1D1D1F);--soft2:light-dark(#E6E5E3,#2B2B2E);
+--ink:light-dark(#18181A,#F1F0ED);--mut:light-dark(#68686C,#9D9DA2);--jl:light-dark(#DADAD8,#343437);
+--tint:light-dark(#9C7242,#BC9361);--pri:light-dark(#8F683C,#BC9361);--on-pri:light-dark(#FFFFFF,#1A0E00);--pri-text:light-dark(#765A38,#C9A273);
+/* шкала: шаг 1,25 от 16. Других размеров на экранах нет */
+--t1:13px;--t2:16px;--t3:20px;--t4:25px;--t5:31px;--t6:61px;
+/* отступы кратны 4; поле между колонками сетки */
+--g:16px;--r:12px;
+--e:cubic-bezier(.2,.8,.2,1);
+--font:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t2)/1.45 var(--font);font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+h1{font-size:var(--t5);line-height:1.1;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:var(--t4);line-height:1.15;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:var(--t3);line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:32px 0 8px}
+small,.mut{color:var(--mut)}small,.small{font-size:var(--t1)}
+a{color:inherit;font-weight:500;text-underline-offset:3px;text-decoration-color:var(--mut)}
+/* сетка: 12 колонок на широком экране, на телефоне те же колонки складываются в одну */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.grid>*{grid-column:1/-1}
+@media(min-width:960px){:root{--g:24px;--t5:39px}.grid>.c4{grid-column:span 4}.grid>.c5{grid-column:span 5}.grid>.c6{grid-column:span 6}.grid>.c7{grid-column:span 7}.grid>.c8{grid-column:span 8}}
+/* кнопки и поля */
+button{font:600 var(--t2)/1.2 var(--font);color:var(--ink);background:var(--soft);border:0;border-radius:var(--r);padding:0 16px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button.pri{background:var(--pri);color:var(--on-pri);min-height:52px;padding:0 24px}
+button.ghost{background:none;padding:0 4px;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mut)}
+button:disabled{opacity:.45;cursor:default}
+button.wide{width:100%}
+input,textarea,select{font:400 var(--t2)/1.4 var(--font);color:var(--ink);background:var(--soft);border:0;border-radius:var(--r);padding:10px 14px;width:100%;min-height:48px}
+textarea{min-height:88px;resize:vertical;display:block}
+::placeholder{color:var(--mut);opacity:1}
+:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:0;flex:none;padding:0;border-radius:8px;background:var(--soft2);display:grid;place-items:center;cursor:pointer;margin:0}
+input[type=checkbox]::after{content:"";width:12px;height:6px;margin-top:-3px;border:solid var(--bg);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(0)}
+input[type=checkbox]:checked{background:var(--ink)}input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
+/* объёмный предмет на входах: раскрытая книга (scene.js). Все размеры в --u, поэтому книга вписывается в любое поле */
+.scene{container-type:size;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scene .pl{--u:min(calc(100cqw/344),calc(100cqh/236));position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;
+ transform:perspective(calc(var(--u)*1000)) translateY(calc(var(--u)*2)) rotateX(calc(44deg + var(--ty,0)*1deg)) rotateZ(calc(-14deg + var(--tx,0)*1deg))}
+.scene .cv{position:absolute;left:calc(var(--u)*-156);top:calc(var(--u)*-108);width:calc(var(--u)*312);height:calc(var(--u)*216);border-radius:calc(var(--u)*5);background:light-dark(#2A2A2D,#3A3A3E);box-shadow:calc(var(--u)*-8) calc(var(--u)*16) calc(var(--u)*26) rgb(0 0 0/light-dark(.2,.5));transform:translateZ(calc(var(--u)*-13))}
+.scene .hf{position:absolute;left:0;top:calc(var(--u)*-102);width:0;height:calc(var(--u)*204);transform-style:preserve-3d;transform:translateZ(calc(var(--u)*-3*var(--k)))}
+.scene .sp{position:absolute;top:0;left:100%;width:calc(var(--u)*25);height:calc(var(--u)*204);transform-style:preserve-3d;transform-origin:left;transform:rotateY(var(--a))}
+.scene .hf>.sp{left:0}.scene .L .sp{left:auto;right:100%;transform-origin:right}.scene .L>.sp{right:0}
+.scene svg{position:absolute;inset:0;width:calc(100% + .6px);height:100%;display:block}
+.scene .p0{fill:light-dark(#F7F6F3,#E9E6E0)}.scene .p1,.scene .p3{fill:light-dark(#D9D7D2,#A9A69F)}.scene .p2{fill:light-dark(#EFEDE8,#CFCCC5)}.scene .sh{fill:#000}
+.scene .fl{opacity:0}
+.scene text{font:600 21px var(--font);fill:#18181A;letter-spacing:-.02em}.scene text.L{font-size:86px;font-weight:700;letter-spacing:-.05em}.scene .g{fill:#CFCCC6}.scene .u path{fill:none;stroke:#9C7242;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* движение: коротко, по делу, и не мешает нажимать */
+@media(prefers-reduced-motion:no-preference){
+ button{transition:transform .12s var(--e),background-color .16s,color .16s}button:active{transform:scale(.96)}
+ input[type=checkbox]{transition:background-color .16s}input[type=checkbox]::after{transition:transform .2s var(--e)}
+ .scene .pl{transition:transform .5s var(--e)}.scene.drag .pl{transition:none}
+ /* страница перелистывается один раз, при открытии */
+ .scene .fl{animation:flip 1.15s .15s cubic-bezier(.45,.05,.25,1) both}@keyframes flip{0%{transform:translateZ(1px) rotateY(0)}92%{opacity:1}100%{transform:translateZ(1px) rotateY(-176deg);opacity:0}}
+ /* каскад: первые десять строк, вся волна короче полсекунды */
+ .enter .ca>*,.enter.ca>*{animation:ca .3s var(--e) backwards}
+ :is(.enter .ca,.enter.ca)>:nth-child(2){animation-delay:30ms}:is(.enter .ca,.enter.ca)>:nth-child(3){animation-delay:60ms}:is(.enter .ca,.enter.ca)>:nth-child(4){animation-delay:85ms}:is(.enter .ca,.enter.ca)>:nth-child(5){animation-delay:110ms}:is(.enter .ca,.enter.ca)>:nth-child(6){animation-delay:130ms}:is(.enter .ca,.enter.ca)>:nth-child(7){animation-delay:150ms}:is(.enter .ca,.enter.ca)>:nth-child(n+8){animation-delay:165ms}
+ @keyframes ca{from{opacity:0;transform:translateY(12px)}}
+ .fx{animation:fx .32s var(--e)}@keyframes fx{0%{transform:scale(.7)}55%{transform:scale(1.14)}}
+ /* по прокрутке: строки длинных списков проявляются у нижнего края */
+ @supports(animation-timeline:view()){.sv>*{animation:sv linear both;animation-timeline:view();animation-range:entry 0% entry 90%}@keyframes sv{from{opacity:.15;transform:translateY(18px) scale(.97)}}}
+}

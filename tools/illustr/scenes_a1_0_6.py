@@ -45,7 +45,7 @@ def semya():
     o += P.put(P.frame, 340, 40, 120) + P.put(P.window, 560, 30, 150)
     o += P.put(P.chair, 40, 340, 140) + P.put(P.chair, 640, 340, 140)
     o += person(240, 510, 330, skin=2, hair='h_brown', style='bun', top='pink', bottom='navy', outfit='dress', arms=('down', 'hold'), expr='smile', deco=badge('МАМА'))
-    o += person(400, 510, 290, age='teen', skin=2, hair='h_chest', style='pony', top='teal', bottom='navy', arms=('down', 'wave'), expr='smile', deco=badge('СЕСТРА', 80))
+    o += person(400, 510, 290, age='teen', skin=2, hair='h_chest', style='pony', top='teal', bottom='navy', arms=('down', 'wave'), expr='smile', deco=badge('СЕСТРА', 80, age='teen'))
     o += person(560, 510, 300, skin=3, hair='h_black', style='short', top='orange', bottom='navy', arms=('wave', 'down'), expr='smile')
     return o
 

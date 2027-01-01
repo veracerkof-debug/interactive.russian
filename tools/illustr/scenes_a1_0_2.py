@@ -19,7 +19,7 @@ def bejdzhi2():
             ('НАТА', dict(skin=4, hair='h_black', style='bob', top='purple', bottom='navy', outfit='dress'), 'child')]
     for i, (nm, kw, age) in enumerate(kids):
         h = 250 if age == 'child' else 285
-        o += person(190 + i * 100, 510, h, age=age, arms=('down', 'wave') if i == 2 else ('down', 'down'), expr='smile', deco=badge(nm), **kw)
+        o += person(190 + i * 100, 510, h, age=age, arms=('down', 'wave') if i == 2 else ('down', 'down'), expr='smile', deco=badge(nm, age=age), **kw)
     o += person(715, 510, 330, skin=3, hair='h_black', style='short', mustache=True, top='orange', bottom='navy', arms=('down', 'down'), expr='question', deco=badge(''))
     return o
 

@@ -6,6 +6,12 @@
 .stg{position:absolute;left:0;top:0;transform-origin:0 0;font-size:13px;line-height:1.2}
 .stg>*,.jou>*{position:absolute}.jou{inset:0;pointer-events:none}.jou>*{pointer-events:auto}
 .bas{background:var(--bas,none) 0 0/100% 100%;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent) intersect,linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+/* широкий низкий экран: доски стола продолжаются за край картинки — крайняя полоса отражена и вытянута вдоль волокна */
+.dsk.w .bas,.dsk.sw .bas{-webkit-mask:linear-gradient(transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+.dsk.w .stg::before,.dsk.sw .stg::before,.dsk.w .stg::after,.dsk.sw .stg::after{content:"";position:absolute;top:-150px;width:84px;height:1060px;background:var(--bas,none) 0 0/1420px 100%;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+.dsk.sw .stg::before,.dsk.sw .stg::after{height:1000px}
+.dsk.w .stg::before,.dsk.sw .stg::before{left:-129.5px;transform:scaleX(-3);transform-origin:0 0}
+.dsk.w .stg::after,.dsk.sw .stg::after{left:1205.5px;background-position:100% 0;transform:scaleX(-3);transform-origin:100% 0}
 .im{position:absolute;background-image:var(--spr,none);background-repeat:no-repeat;pointer-events:none}
 .sf,.stg .on{position:absolute;left:0;top:0;transform-origin:0 0;margin:0}
 .dsk button:where(:not(.plt)){color:inherit}.dsk button{background:none;padding:0;min-height:0;border-radius:5px;font-size:inherit;font-weight:500;line-height:1.2}

@@ -11,7 +11,7 @@ lin=lambda c:np.where(np.array(c)/255<=.04045,np.array(c)/255/12.92,((np.array(c
 srgb=lambda x:np.where(x<=.0031308,x*12.92,1.055*np.maximum(x,1e-9)**(1/2.4)-.055)
 # свет: небо, окно, лампа; k — сила тени на полу, g — отсвет лампы на полу
 TH={'light':dict(bg=(255,255,255),d=(.60,.62,.65),k=(.66,.635,.59),l=(.42,.27,.13),s=.8,g=.0,e=(1,.95,.82)),
-    'dark':dict(bg=(17,17,18),d=(.105,.112,.13),k=(.07,.075,.09),l=(2.3,1.45,.76),s=.85,g=.16,e=(1,.95,.84))}
+    'dark':dict(bg=(17,17,18),d=(.105,.112,.13),k=(.07,.075,.09),l=(2.3,1.45,.76),s=.45,g=.16,e=(1,.95,.84))}
 for q in ('light','dark'):TH[q+'-off']=dict(TH[q],l=(0,0,0))   # лампа погашена
 def comp(f,t):
     b=open(f,'rb').read();W,Hh=np.frombuffer(b,'u4',2);ky=np.frombuffer(b,'f4',1,8)[0];x=np.frombuffer(b,'f4',offset=12);S=W*Hh

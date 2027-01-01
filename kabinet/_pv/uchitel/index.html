@@ -183,7 +183,7 @@ function vToday(){
 
 function vLesson(){
   const g=G(),d=ui.date,L=lesson(g,d),t=topicById(g,L.topicId);
-  const dd=pd(d);head((d===TODAY?'Сегодня':'Урок '+dd.getDate()+' '+MON[dd.getMonth()]),true);
+  head('Урок',true);
   const pv=prevLessonDate(g,d),P=pv?g.lessons[pv]:null;
   let h=`<div class="grid les"><div class="c5 ca"><div class="ldate"><button data-dshift="-1" aria-label="Предыдущий урок">‹</button><input type="date" id="ldate" value="${d}" aria-label="День урока"><button data-dshift="1" aria-label="Следующий урок">›</button></div>`;
   h+=`<div><h2>${esc(t?t.title:'Тема не выбрана')}</h2>${t&&t.book?`<p style="margin-top:8px"><a class="lnk" href="${urlTheory(t.book.ch,t.book.lid)}" target="_blank" rel="noopener">Открыть тему в учебнике</a></p>`:''}<details class="more"><summary>Сменить тему</summary><select id="ltopic" aria-label="Тема урока">${g.topics.map(x=>`<option value="${x.id}" ${x.id===L.topicId?'selected':''}>${esc(x.title)}</option>`).join('')}</select></details></div>`;
@@ -813,7 +813,7 @@ function vZad(){
 `;
     if(open){
       c+=`<div class="row2" style="flex-wrap:wrap;gap:8px"><button data-zcopy="${a.code}">Скопировать ссылку</button>${done?`<button class="ghost" data-zjour="${a.code}">В журнал</button>`:''}</div><div class="zres">${rows.map(r=>{const t=r.t,st=t?(ZST[t.status]||[t.status])[0]:'не открывал';
-        return `<div class="row2 zr" style="justify-content:space-between"><span>${esc(r.s?r.s.name:t.name)}${r.s?'':' <span class="mut">(нет в группе)</span>'}<br><small class="mut">${esc(st)}${t&&t.violations?` · нарушений: ${t.violations}`:''}${t&&t.score!=null&&t.max?` · ${+t.score}/${+t.max}`:''}</small></span>${t&&t.grade?`<b class="num sm">${t.grade}</b>`:''}${t?`<button class="ghost" data-zatt="${esc(t.id)}" aria-label="Подробно">›</button>`:''}</div>`}).join('')}</div>
+        return `<div class="row2 zr" style="justify-content:space-between"><span>${esc(r.s?r.s.name:t.name)}${r.s?'':' <span class="mut">(нет в группе)</span>'}<br><small class="mut">${esc(st)}${t&&t.violations?`, нарушений: ${t.violations}`:''}${t&&t.score!=null&&t.max?`, ${+t.score}/${+t.max}`:''}</small></span>${t&&t.grade?`<b class="num sm">${t.grade}</b>`:''}${t?`<button class="ghost" data-zatt="${esc(t.id)}" aria-label="Подробно">›</button>`:''}</div>`}).join('')}</div>
       <p class="mut" style="margin-top:8px">Ссылка: <span class="zl">${esc(ZLINK(a.code))}</span></p><button class="ghost red" data-zdel="${a.code}">Удалить задание</button>`;
     }
     return c+'</div>';

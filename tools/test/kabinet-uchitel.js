@@ -1,7 +1,7 @@
 // Проверка кабинета учителя (kabinet/uchitel/): вход, первая выгрузка в базу, загрузка из базы. Сеть подменена заглушкой.
 // Запуск: node tools/test/kabinet-uchitel.js
 const fs=require('fs'),path=require('path');const html=fs.readFileSync(path.join(__dirname,'../../kabinet/uchitel/index.html'),'utf8');
-let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={moveNb,setHw,setTopic,topicDay,prevLessonDate,lessonDates,openJournal,putMark,up,desk,typeTopic,lesson,peopleSheet,closeSheet,vZad,vPeople,pasteNames,loadEntry,zJourSheet,zNewSheet,consSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
+let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={tgLink,tgSend,repNow,repSheet,vToday,cardsSheet,issue,issOf,entMsg,setBack,planDates,whenText,nextDate,vProg,moveNb,setHw,setTopic,topicDay,prevLessonDate,lessonDates,openJournal,putMark,up,desk,typeTopic,lesson,peopleSheet,closeSheet,vZad,vPeople,pasteNames,loadEntry,zJourSheet,zNewSheet,consSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
 const els={};const mk=id=>({id,innerHTML:'',textContent:'',style:{},dataset:{},hidden:false,value:'',children:[],classList:{add(){},remove(){},toggle(){},contains(){return false}},setAttribute(){},getAttribute(){return null},addEventListener(){},removeEventListener(){},querySelector:()=>mk('q'),querySelectorAll:()=>[],contains:()=>false,focus(){},scrollIntoView(){},closest:()=>null,reportValidity:()=>true,getBoundingClientRect:()=>({top:0,left:0,width:100,height:100})});
 const store={};
 global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
@@ -21,8 +21,8 @@ global.fetch=async(url,o)=>{const b=JSON.parse(o.body||'{}');calls.push(url.spli
   if(url.endsWith('log_error'))return ok(null);
   if(url.endsWith('kab_consents'))return ok({s1:{version:'v1-test',at:'2026-12-20T10:00:00Z'},s2:{version:'v0',at:'2026-12-01T10:00:00Z'}});
   if(url.endsWith('kab_group_code')){server.renew=b.renew;return ok(b.renew?'654321':'123456')}
-  if(url.endsWith('kab_student_auth'))return ok({[server.groups.B.students[0].id]:{at:'x'}});
-  if(url.endsWith('kab_reset_password')){server.reset=b.skey;return ok(null)}
+  if(url.endsWith('kab_student_auth'))return ok(server.auth=server.auth||{[server.groups.B.students[0].id]:{at:'2026-12-24T10:00:00Z',last:null,login:null}});
+  if(url.endsWith('kab_issue')){const o={};b.skeys.forEach((k,i)=>{if(server.auth[k]&&!b.renew)return;const l=(server.auth[k]||{}).login||'gora'+(222+i);server.auth[k]={at:'2027-01-01T10:00:00Z',last:null,login:l};o[k]={login:l,pw:'reka-mart-'+(b.renew?'7777':4444+i)}});server.issued=b;return ok(o)}
   if(url.endsWith('kab_student_links')){server.linksFor=b.gkey;return ok(Object.fromEntries(server.groups[b.gkey].students.map((s,i)=>[s.id,'abcdefghjk'+(20+i)])))}
   if(url.endsWith('kab_agreed'))return ok(server.agreed||null);
   if(url.endsWith('kab_accept')){server.agreed=b.ver;return ok(null)}
@@ -30,9 +30,9 @@ global.fetch=async(url,o)=>{const b=JSON.parse(o.body||'{}');calls.push(url.spli
   if(url.endsWith('kab_assignments'))return ok([{code:'ABCD234',title:'Звуки и буквы',chapter:'zvuki',lessons:[1,2],due:'2026-12-25',attempts:[{id:'at1abcdefgh',name:server.groups.B.students[1].name,status:'done',grade:5,score:8,max:8,violations:2},{id:'at2abcdefgh',name:'Кто-то Чужой',status:'started'}]}]);
   throw new Error('unexpected '+url)};
 global.setInterval=()=>0;let asked=0;global.KabAgree={VER:'v1-test',need:()=>true,ask:async k=>{asked++;return 'v1-test'},docs:'../dokumenty/'};global.addEventListener=()=>{};
-(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/graf.js'),'utf8'));
+(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/graf.js'),'utf8'));(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/kalendar.js'),'utf8'));const ses={};global.sessionStorage={getItem:k=>ses[k]??null,setItem:(k,v)=>ses[k]=String(v),removeItem:k=>delete ses[k]};
 (0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/stol/geo.js'),'utf8'));
-for(const f of ['stol.js','list.js','kniga.js','drag.js'])(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/'+f),'utf8'));
+for(const f of ['stol.js','povtor.js','list.js','kniga.js','drag.js'])(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/'+f),'utf8'));
 try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
 (async()=>{
   await new Promise(r=>setTimeout(r,50));
@@ -83,8 +83,28 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   T.ui.paste='1. Новиков Пётр\n\n'+T.S.groups.B.students[0].name+'\nНовиков Пётр\n  Орлова   Мария ';
   check(JSON.stringify(T.pasteNames())===JSON.stringify(['Новиков Пётр','Орлова Мария']),'вставка списка: номера, пустые строки, повторы и уже записанные убраны');
   check(T.vPeople(true).includes('pastestu'),'в «Учениках» есть вставка списка');
-  T.vPeople(true);await new Promise(r=>setTimeout(r,60));const hp=T.vPeople(true);
-  check(hp.includes('123456')&&hp.includes('/kabinet/uchenik/')&&hp.includes('Вошли 1 из')&&hp.includes('data-pwreset')&&hp.includes('не входил'),'«Ученики»: общая ссылка, код группы, кто вошёл, сброс пароля');
+  T.vPeople(true);await new Promise(r=>setTimeout(r,60));const hp=T.vPeople(true),B=()=>T.S.groups.B.students;
+  check(/Выдать логины: 7/.test(hp)&&hp.includes('со своим паролем: 1')&&hp.includes('123456')&&!hp.includes('data-pwreset')&&hp.includes('нет входа'),'«Ученики»: кому выдать логин, кто вошёл сам, код группы для них');
+  T.ui.tab='today';T.ui.dk='B';T.ui.dkA=T.desk().ak;
+  await T.issue(B().map(x=>x.id));check(server.issued.renew===false&&!T.issOf('B',B()[0].id)&&B().slice(1).every(x=>T.issOf('B',x.id)),'выдача всем: вошедший сам не затронут, даже если его прислали');
+  T.cardsSheet(null);const cs=els.sin.innerHTML,c1=T.issOf('B',B()[1].id);check(cs.includes(c1.login)&&cs.includes(c1.pw)&&/Отправлено 0 из 7/.test(cs)&&cs.includes('Свой пароль с'),'карточки: логин, пароль, счёт отправленных');
+  check((m=>m.includes('/kabinet/uchenik/#l='+c1.login)&&m.includes('Пароль: '+c1.pw)&&!m.includes(B()[1].name))(T.entMsg(c1).join('\n')),'сообщение ученику: ссылка с логином, логин, пароль');
+  await T.issue([B()[1].id],true);check(T.issOf('B',B()[1].id).pw==='reka-mart-7777'&&T.issOf('B',B()[1].id).login===c1.login,'новый пароль одному, логин прежний');
+  check(!Object.values(store).some(v=>/reka-mart/.test(v))&&/reka-mart/.test(ses.kab_iss),'пароли только в памяти вкладки, в постоянную память и в журнал не попадают');
+  // Telegram: открывается приложение, а не сайт; пароль ни в один адрес сайта не попадает
+  {const u=T.tgLink(T.entMsg(c1)),q=new URLSearchParams(u.split('?')[1]),grp=T.entMsg();check(/^tg:\/\/msg_url\?url=https%3A/.test(u)&&q.get('url').endsWith('#l='+c1.login)&&q.get('text').includes('\n\nЛогин: '+c1.login+'\nПароль: '+c1.pw)&&!q.get('url').includes(c1.pw),'ссылка Telegram: адрес, русский текст и переносы строк целы');
+   check(grp[0].endsWith('/kabinet/uchenik/')&&!/Пароль:|reka|#l=/.test(grp.join()),'сообщение для группы: без логинов и паролей');
+   const ev={};global.addEventListener=(k,f)=>{ev[k]=f};global.removeEventListener=k=>{delete ev[k]};document.removeEventListener=()=>{};let sent=0,url='';global.KAB_TG=x=>{url=x};calls.length=0;T.tgSend(T.entMsg(c1),()=>sent++);check(!sent&&url===u,'до ухода в Telegram ничего не отмечено');ev.blur();check(sent===1&&!ev.blur&&!calls.length,'ушёл в Telegram: отмечено один раз, в базу и в сеть ничего не ушло');global.addEventListener=()=>{}}
+  // повторение на каникулах
+  {const g=T.S.groups.B,h0=KabCal.hol,KBm={};g.topics.forEach((t,i)=>{t.status=i<2?'done':'next'});KBm[g.topics[0].title]='glag';KBm[g.topics[1].title]='mest';Object.assign(KabBook,{has:()=>true,chap:t=>KBm[t]||'',title:c=>({glag:'Глагол',mest:'Местоимение'})[c]});KabCal.hol=()=>({from:'2026-12-20',back:'2099-01-18',sure:true});
+   let R=T.repNow(g,{list:[]});check(R&&R.x.ch==='glag'&&R.l.length===2&&!R.on,'учителю предложена пройденная тема');R=T.repNow(g,{list:[{chapter:'glag',title:'Глагол',due:'2098-01-01',created_at:'2026-12-30T10:00:00Z'}]});check(R.on&&R.x.ch==='mest','заданная тема второй раз не предлагается');check(T.repNow(g,{list:[]},0)&&T.repNow(g,null)===null,'пока задания не загружены, предложения нет');
+   T.ui.gid='B';T.ui.zad={B:{list:[]}};T.repSheet();$e=id=>document.getElementById(id);$e('rpc').value='mest';const dd=new Date(Date.now()+3*864e5).toISOString().slice(0,10);$e('rpd').value=dd;server.created=null;await $e('rpgo').onclick();const a=server.created&&server.created.a;check(a&&a.chapter==='mest'&&a.due===dd&&a.rules.qSec===45&&a.steps.train&&a.steps.test&&a.lessons.length>4,'повторение задаётся обычным заданием с временем на вопрос');
+   KabCal.hol=()=>null;check(T.repNow(g,{list:[]})===null,'каникулы кончились: предложения нет');KabCal.hol=h0}
+  // каникулы
+  {const g=T.S.groups.B,q=KabCal;check(T.nextDate({days:[1,3,5]},'2026-12-18')==='2027-01-18','после 18 декабря следующий урок 18 января');
+   const P=T.planDates(g),left=g.topics.filter(t=>t.status!=='done');check(left.length&&left.every(t=>P[t.id]&&!/дек/.test(P[t.id]))&&Object.keys(P).length===left.length,'у оставшихся тем есть даты');
+   const st=JSON.stringify(g.topics);T.setBack('2027-01-13');check(T.S.groups.B.back==='2027-01-13'&&T.S.groups.C.back==='2027-01-13'&&T.nextDate({days:[1,3,5]},'2026-12-18')==='2027-01-13'&&JSON.stringify(T.S.groups.B.topics)===st,'первый учебный день меняется одной датой у обеих групп, темы те же');
+   await new Promise(r=>setTimeout(r,800));check(server.groups.B.back==='2027-01-13','дата сохранена в базе');q.set('')}
   // первый вход на новом устройстве с несохранёнными правками: берётся версия из базы, а не телефона
   delete store.kab_synced;const loc=JSON.parse(store.kab_v1);loc.groups.B.students=[{id:'fake1',name:'Вымышленный',notes:[]}];store.kab_v1=JSON.stringify(loc);store.kab_dirty='["B"]';
   server.groups.B.students=[{id:'real1',name:'Настоящий Ученик',notes:[]}];calls.length=0;

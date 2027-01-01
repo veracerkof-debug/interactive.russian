@@ -48,7 +48,7 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   check(JSON.parse(store.kab_v1).groups.B.students[0].name==='Серверный Ученик'&&!calls.includes('kab_save_group'),'при запуске берётся версия из базы');
   check(store.kab_dirty==='[]','несохранённых правок нет');
   const T=global.__T;T.ui.tab='zad';T.ui.gid='B';T.render();await new Promise(r=>setTimeout(r,30));T.render();
-  const h=els.app.innerHTML;check(h.includes('Звуки и буквы')&&h.includes('1/8'),'вкладка «Задания»: задание и счёт сдавших');
+  const h=els.app.innerHTML;check(h.includes('Звуки и буквы')&&h.includes('сдали 1 из 8'),'вкладка «Задания»: задание и счёт сдавших');
   T.ui.zopen='ABCD234';T.render();check(els.app.innerHTML.includes('нет в группе')&&els.app.innerHTML.includes('нарушений: 2'),'результаты: чужое имя и нарушения видны');
   T.zJourSheet('ABCD234');document.getElementById('zjd').value='2026-12-18';calls.length=0;els.zjgo.onclick();
   const sid=T.S.groups.B.students[1].id;check(T.S.groups.B.lessons['2026-12-18'].marks[sid]===5&&T.S.groups.B.lessons['2026-12-18'].wt==='t','оценка из теста поставлена в журнал, вид работы «Тест»');

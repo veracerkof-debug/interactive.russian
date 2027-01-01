@@ -86,4 +86,4 @@ select,input[type=text],.opt,.sortrow .chips button,textarea.code,.seg{backgroun
 .chip{background:var(--soft)}.theory th,.theory td{border-bottom:1px solid var(--jl)}.theory :is(.bkey,.bnorm,.btip,.bins){border-left:0;background:var(--soft)}.theory .btip{background:var(--warn)}.theory .ex{background:none;font-weight:600;padding:0}
 .thanks .tick{background:var(--ink);color:var(--bg)}.thanks.bad .tick{background:var(--tint);color:var(--on-pri)}
 /* после ответа варианты не бледнеют: верный и выбранный видно сразу */
-.opt:disabled{opacity:1}.opt.good{background:var(--ink);color:var(--bg)}
+.opt:disabled{opacity:1}.opt.good{background:var(--ink);color:var(--bg)}.opt.good .pm path{stroke:var(--bg)}.opt .pm{margin-right:8px}

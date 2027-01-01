@@ -1,12 +1,13 @@
 /* Кабинет: общая основа для учителя, ученика и окна согласия.
    Восемь принципов (слово владельца 01.01.2027): иерархия · сетка 12 колонок · шкала · один акцент · объёмный первый экран · каскад · движение по прокрутке · микроанимации.
-   Акцент один — бронза, и значит она «смотри сюда»: главное действие экрана, «сейчас», «не сдал». Всё остальное нейтральное, красного и зелёного нет. Линий нет нигде, кроме журнала. Графика данных — graf.css и graf.js. */
+   Акцент один — бронза, и значит она одно: «нужно внимание» (двойка, не сдано, средний ниже 3). Кнопки, открытый раздел и «сейчас» тёмные. Красного и зелёного нет. Линий нет нигде, кроме журнала.
+   Данные говорят знаками школьного журнала: 5 4 3 2, н, ✓, ✗ (graf.js и graf.css). */
 @font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(fonts/golos-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(fonts/golos-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;
 --bg:light-dark(#FFFFFF,#111112);--soft:light-dark(#F3F3F2,#1D1D1F);--soft2:light-dark(#E6E5E3,#2B2B2E);
 --ink:light-dark(#18181A,#F1F0ED);--mut:light-dark(#68686C,#9D9DA2);--jl:light-dark(#DADAD8,#343437);
---tint:light-dark(#9C7242,#BC9361);--pri:light-dark(#8F683C,#BC9361);--on-pri:light-dark(#FFFFFF,#1A0E00);--pri-text:light-dark(#765A38,#C9A273);
+--tint:light-dark(#9C7242,#BC9361);--pri:var(--ink);--on-pri:var(--bg);--pri-text:light-dark(#765A38,#C9A273);
 /* шкала: шаг 1,25 от 16. Других размеров на экранах нет */
 --t1:13px;--t2:16px;--t3:20px;--t4:25px;--t5:31px;--t6:61px;
 /* отступы кратны 4; поле между колонками сетки */
@@ -36,7 +37,7 @@ button.wide{width:100%}
 input,textarea,select{font:400 var(--t2)/1.4 var(--font);color:var(--ink);background:var(--soft);border:0;border-radius:var(--r);padding:10px 14px;width:100%;min-height:48px}
 textarea{min-height:88px;resize:vertical;display:block}
 ::placeholder{color:var(--mut);opacity:1}
-:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:0;flex:none;padding:0;border-radius:8px;background:var(--soft2);display:grid;place-items:center;cursor:pointer;margin:0}
 input[type=checkbox]::after{content:"";width:12px;height:6px;margin-top:-3px;border:solid var(--bg);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(0)}
 input[type=checkbox]:checked{background:var(--ink)}input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
@@ -50,7 +51,7 @@ input[type=checkbox]:checked{background:var(--ink)}input[type=checkbox]:checked:
 .scene .hf>.sp{left:0}.scene .L .sp{left:auto;right:100%;transform-origin:right}.scene .L>.sp{right:0}
 /* полосы перекрываются на единицу с каждой стороны, иначе на сгибах видны волоски фона */
 .scene svg{position:absolute;inset:0 auto 0 -4%;width:108%;height:100%;display:block}
-.scene .p0{fill:light-dark(#F7F6F3,#E9E6E0)}.scene .p1,.scene .p3{fill:light-dark(#D9D7D2,#A9A69F)}.scene .p2{fill:light-dark(#EFEDE8,#CFCCC5)}.scene .sh{fill:#000}
+.scene .p0{fill:light-dark(#F7F6F3,#E9E6E0)}.scene .p1,.scene .p3{fill:light-dark(#D9D7D2,#A9A69F)}.scene .p2{fill:light-dark(#EFEDE8,#CFCCC5)}
 .scene .fl{opacity:0}
 /* содержимое страниц вставляется через <use>, поэтому селекторы — одиночные классы */
 .kbt{font:600 21px var(--font);fill:#18181A;letter-spacing:-.02em}.kbl{font-size:86px;font-weight:700;letter-spacing:-.05em}.kbg{fill:#CFCCC6}.kbu{fill:none;stroke:#9C7242;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}

@@ -21,16 +21,14 @@ main{max-width:1120px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)
 .in{max-width:420px;margin:0 auto}.in h1{margin-bottom:4px}.in .scene{height:min(40dvh,340px);margin-bottom:16px}.in .scene.sm{height:min(24dvh,200px)}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.btns button{min-height:64px;font-size:var(--t3)}.btns button[data-llast]{grid-column:1/-1;font-size:var(--t2);min-height:52px}
 .back{background:none;padding:0;color:var(--mut);font-weight:500}
-label{display:block;margin:16px 0 4px;color:var(--mut)}.pri{width:100%;margin-top:8px}
+label{display:block;margin:16px 0 4px;color:var(--mut)}
 .names{margin-top:8px}.names button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;padding:0;border-radius:0;min-height:52px}.names .mut{font-weight:400;font-size:var(--t1)}
 .err{font-weight:600;min-height:1.45em;margin-top:8px}
 .qs{display:flex;gap:4px;align-items:center;margin:16px 0}.qs button{background:none;color:var(--mut);min-width:44px;padding:0 12px;font-weight:500}.qs button.on{background:var(--soft);color:var(--ink);font-weight:700}.qs .mut{margin-left:8px}
-.pg h2{margin:32px 0 4px}
 ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:6px 0}
-li .d{color:var(--mut)}li .m{font-weight:700;font-size:var(--t3)}.low{color:var(--pri-text);font-weight:600}.nw{white-space:nowrap}
-.tk li{justify-content:flex-start}.tk .tok{font-size:var(--t3);font-weight:700}.tk small{display:block}
-details{margin-top:16px}summary{cursor:pointer;color:var(--mut);font-weight:500;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}details[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-@media(min-width:960px){.pg .c7>h2:first-child{margin-top:0}}
+.now1{background:var(--soft);border-radius:20px;padding:20px;margin:16px 0 8px}.now1 h2{margin:4px 0 2px}.now1 a.btn,.pri{width:100%;margin-top:16px}a.btn{display:grid;place-items:center;min-height:52px;border-radius:var(--r);background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}.warn{color:var(--pri-text);font-weight:600}
+.tk li{justify-content:flex-start}.tk small{display:block}.tk b.g{font-size:var(--t4);width:24px;text-align:center;font-weight:800}.qt h3{margin-top:28px}
+@media(min-width:960px){.qt section:first-child h3{margin-top:0}}
 </style>
 </head>
 <body>
@@ -43,7 +41,7 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--mut);font-weight:500;
 (function(){
 const CFG=window.NATIJA_CFG||{},G=window.KabGraf,$=id=>document.getElementById(id),app=$('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const WT={u:'урок',sr:'самостоятельная',kr:'контрольная',t:'тест',d:'диктант',s:'сочинение',z:'зачёт'};
+const WS={sr:'с/р',kr:'к/р',t:'тест',d:'дикт',s:'соч',z:'зач'},WT={u:'урок',sr:'самостоятельная',kr:'контрольная',t:'тест',d:'диктант',s:'сочинение',z:'зачёт'};
 const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),TODAY=ymd(new Date());
 const MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const nice=d=>{const[y,m,dd]=d.split('-');return +dd+' '+MON[+m-1]};
@@ -63,10 +61,10 @@ const ERR={code:'Неверный код группы. Спросите его �
   locked:'Слишком много неверных попыток. Подождите 15 минут.',nocode:'Учитель ещё не открыл вход для этой группы.',name:'Такого ученика нет в группе.',group:'Такой группы нет.'};
 function drawLogin(){
   const last=getLast(),step=!L.g?0:!L.list?1:!L.s?2:3,sc=step<2&&window.KabScene?KabScene.html({rise:!step}):'';   // объёмная сцена — на первых двух шагах
-  let h=`${step?sc.replace('class="scene','class="scene sm'):sc}<h1>${['Вход','Код группы','Своё имя','Пароль'][step]}</h1>`;
+  let h=`${step?sc.replace('class="scene','class="scene sm'):sc}<h1>${['Русский язык','Код группы','Своё имя','Пароль'][step]}</h1>`;
   if(!L.g){
     if(last&&last.g&&last.k&&last.n)h+=`<div class="btns"><button class="pri" data-llast>Войти как ${esc(last.n)}</button></div><p class="mut">или выберите группу</p>`;
-    else h+=`<p class="mut">Выберите свою группу.</p>`;
+    else h+=`<p class="mut">Отметки и задания. Выберите свою группу.</p>`;
     h+=`<div class="btns">${GROUPS.map(g=>`<button data-lg="${g}">Группа ${g}</button>`).join('')}</div>`}
   else if(!L.list){h+=`<button class="back" data-lback="g">‹ Группа ${esc(L.g)}</button><form id="lcf"><label for="lgc">Его говорит учитель на уроке</label><input id="lgc" inputmode="numeric" autocomplete="off" maxlength="6" required>
     <p class="err" id="lerr" role="alert"></p><button class="pri" type="submit">Дальше</button></form>`}
@@ -96,32 +94,26 @@ async function submit(){
   setS({code:r.code,g:L.g,k:st.k});setLast({g:L.g,k:st.k,n:st.n});code=r.code;L={};show();
 }
 function draw(){
-  const [a,b]=quarters()[qi],LL=D.lessons.filter(l=>l.d>=a&&l.d<=b);
-  const ms=LL.filter(l=>l.m),avg=ms.length?ms.reduce((x,l)=>x+l.m,0)/ms.length:0,ab=LL.filter(l=>l.ab).length;
-  const hw=LL.filter(l=>l.hw&&l.d<=TODAY).reverse(),hwDone=hw.filter(l=>l.done===true).length,hwNo=hw.filter(l=>l.done===false).length;
-  let h=`<div class="c5 ca"><div><h1>${esc(D.name)}</h1><p class="mut">${esc(D.group)}, русский язык</p></div>
-  <div class="qs" role="tablist">${['I','II','III','IV'].map((r,i)=>`<button role="tab" aria-selected="${i===qi}" class="${i===qi?'on':''}" data-q="${i}" aria-label="${r} четверть">${r}</button>`).join('')}<span class="mut">четверть</span></div>
-  <div class="rings">${G.ring({v:avg/5,t:avg?avg.toFixed(1):'–',cap:'средний балл',low:avg&&avg<3})}${G.ring({v:LL.length?(LL.length-ab)/LL.length:0,t:LL.length?Math.round((LL.length-ab)/LL.length*100)+'%':'–',cap:'посещение, пропусков: '+ab})}${G.ring({v:hwDone+hwNo?hwDone/(hwDone+hwNo):0,t:hwDone+hwNo?hwDone+'/'+(hwDone+hwNo):'–',cap:'ДЗ сдано',low:hwNo>hwDone})}</div></div><div class="c7">
-  <div data-graf><h2>Четверть по урокам</h2>${LL.length?G.rhythm(LL.map(l=>{const o={mon:MON[+l.d.split('-')[1]-1],ab:l.ab,m:l.m||0,w:l.wt&&l.wt!=='u',hw:l.hw&&l.d<=TODAY?(l.done===true?'y':l.done===false?'n':''):''};
-    o.tip=nice(l.d)+', '+(WT[l.wt]||'урок')+': '+(l.ab?'не был':l.m||'без отметки')+(o.hw?', домашнее '+(o.hw==='y'?'сдал':'не сдал')+' ('+l.hw+')':'');return o}),{big:true,label:'Отметки и домашнее по урокам'})
-    +`<p data-tipout>${ms.length?'Последняя отметка: '+ms[ms.length-1].m+', '+nice(ms[ms.length-1].d):'Отметок пока нет.'}</p><p class="key"><span><i class="tw"></i>контрольная, диктант, тест</span><span><i class="o"></i>не был</span><span><i class="r"></i>ДЗ сдано</span><span><i class="b"></i>ДЗ не сдано</span></p>`:`<p class="mut">В этой четверти отметок пока нет.</p>`}</div>`;
-  const undone=D.tasks.filter(t=>!t.done);
-  // задание: квадрат — ещё не сделано (внутри дни до срока), круг — сделано (внутри оценка)
+  document.title='Русский язык: '+D.name;
+  const Q=quarters(),LL=D.lessons.filter(l=>l.d>=(qi?Q[qi][0]:'')&&l.d<(qi<3?Q[qi+1][0]:'9')&&l.d<=TODAY);   // отметки между четвертями относятся к предыдущей четверти, как у учителя
+  const ms=LL.filter(l=>l.m).map(l=>l.m),avg=ms.length?ms.reduce((x,y)=>x+y,0)/ms.length:0;
   const left=t=>{const[y,m,d]=t.due.split('-');return Math.round((new Date(y,m-1,d)-new Date(new Date().setHours(0,0,0,0)))/864e5)};
-  const days=n=>n+' '+(n%10===1&&n%100!==11?'день':n%10>1&&n%10<5&&(n%100<11||n%100>14)?'дня':'дней');
-  if(D.tasks.length)h+=`<h2>Задания на сайте</h2><ul class="tk">${undone.concat(D.tasks.filter(t=>t.done)).map(t=>{const n=t.due&&!t.done?left(t):null;
-    return `<li><span class="tok ${t.done?'y':'n'}" aria-hidden="true">${t.done?(t.grade||'✓'):n==null||n<0?'!':n+'<i>дн</i>'}</span><span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a><small>${t.done?(t.grade?'оценка '+t.grade:'сделано'):'не сделано'+(n==null?'':n<0?', срок был '+nice(t.due):n===0?', срок сегодня':', осталось '+days(n))}</small></span></li>`}).join('')}</ul>`;
-  const nd=hw.filter(l=>l.done===false);
-  if(nd.length)h+=`<h2>Не сдано</h2><ul>${nd.map(l=>`<li><span><span class="d">${nice(l.d)}</span>, ${esc(l.hw)}</span><span class="nw low">не сдал</span></li>`).join('')}</ul>`;
-  if(ms.length)h+=`<details><summary>Отметки списком</summary><ul>${ms.slice().reverse().map(l=>`<li><span><span class="d">${nice(l.d)}</span>, ${WT[l.wt]||'урок'}</span><span class="m">${l.m}</span></li>`).join('')}</ul></details>`;
-  if(hw.length)h+=`<details><summary>Домашние задания списком</summary><ul>${hw.map(l=>`<li><span><span class="d">${nice(l.d)}</span>, ${esc(l.hw)}</span><span class="nw ${l.done===false?'low':'mut'}">${l.done===true?'сдал':l.done===false?'не сдал':''}</span></li>`).join('')}</ul></details>`;
+  const dl=t=>{if(!t.due)return '';const n=left(t);return n<0?`<span class="warn">Срок был ${nice(t.due)}</span>`:n===0?'Сдать сегодня':`Сдать до ${nice(t.due)}, осталось ${n} ${G.pl(n,'день','дня','дней')}`};
+  const todo=D.tasks.filter(t=>!t.done).sort((x,y)=>(x.due||'9').localeCompare(y.due||'9')),ready=D.tasks.filter(t=>t.done),t0=todo[0],r=['I','II','III','IV'];
+  // порядок: что сделать сейчас → какая выходит → отметки → долги
+  let h=`<div class="c5 ca"><div><h1>${esc(D.name)}</h1><p class="mut">${esc(D.group)}, русский язык</p></div>
+  ${t0?`<div class="now1"><p>Сделать задание</p><h2>${esc(t0.title)}</h2><p>${dl(t0)}</p><a class="btn" href="../zadanie/#${esc(t0.code)}">Сделать</a></div>${todo.length>1?`<ul class="tk">${todo.slice(1).map(t=>`<li><span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a><small>${dl(t)}</small></span></li>`).join('')}</ul>`:''}`:''}
+  <div class="qs" role="group" aria-label="Четверть">${r.map((x,i)=>`<button aria-pressed="${i===qi}" class="${i===qi?'on':''}" data-q="${i}" aria-label="${x} четверть">${x}</button>`).join('')}<span class="mut">четверть</span></div>
+  ${avg?`<div><p>Средний балл за ${r[qi]} четверть</p><b class="bigv">${G.avg(avg)}</b><p>${esc(G.up(ms))}</p></div>`:''}</div><div class="c7 qt">`;
+  h+=G.quarter(LL.map(l=>{const o={d:nice(l.d),mon:MON[+l.d.split('-')[1]-1],ab:l.ab,m:l.ab?0:l.m||0,w:WS[l.wt]||'',hw:l.hw&&!l.ab?(l.done===true?'y':l.done===false?'n':''):'',hwt:l.hw};o.tip=o.d+', '+(WT[l.wt]||'урок')+': '+(l.ab?'пропуск':l.m||'без отметки');return o}));
+  if(ready.length)h+=`<section><h3>Сделанные задания</h3><ul class="tk">${ready.map(t=>`<li>${t.grade?`<b class="g${t.grade<=2?' lo':''}">${t.grade}</b>`:G.pen('y')}<span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a></span></li>`).join('')}</ul></section>`;
   h+=`<p style="margin-top:32px"><button data-out>Выйти</button></p><p class="mut small" style="margin-top:16px">Не входите в чужой аккаунт и не сообщайте свой пароль. <a href="../dokumenty/polozhenie.html">Положение об обработке данных</a></p></div>`;
   app.innerHTML='<div class="grid pg enter">'+h+'</div>';
 }
 app.addEventListener('click',async e=>{
   const t=e.target.closest('[data-q],[data-lg],[data-ls],[data-lback],[data-out],[data-llast]');if(!t)return;const d=t.dataset;
   if(d.q!=null){qi=+d.q;draw();return}
-  if(d.out!=null){setS(null);code='';D=null;L={};try{history.replaceState(null,'',location.pathname)}catch(x){}drawLogin();return}
+  if(d.out!=null){setS(null);code='';D=null;L={};document.title='Вход для учеников';try{history.replaceState(null,'',location.pathname)}catch(x){}drawLogin();return}
   if(d.lback==='g'){L={};drawLogin();return}
   if(d.lback==='s'){L.s=null;drawLogin();return}
   if(d.lg){L={g:d.lg};drawLogin();return}

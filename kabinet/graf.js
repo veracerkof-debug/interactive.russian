@@ -1,39 +1,46 @@
-// Графика данных кабинета: один язык форм для учителя и ученика.
-//   столбик — отметка (высота = отметка), круг — человек или доля, корешок книги — тема.
-//   Квадрат и бронза всегда значат «обрати внимание» (не сдал, ниже 3); смысл держится и на форме, не только на цвете.
-// Точное значение — в data-tip: нажатие, наведение или фокус пишет его в ближайшую строку [data-tipout].
+// Графика данных кабинета говорит знаками школьного журнала, поэтому ей не нужна легенда:
+//   5 4 3 2 — отметки, н — пропуск, ✓ — сдано, ✗ — не сдано. Знаки ✓, ✗ и кружок нарисованы «от руки», как пометка учителя.
+//   Бронза значит одно: «нужно внимание» (двойка, не сдано, средний ниже 3). Больше нигде в кабинете её нет.
+// Подробность по нажатию — data-tip: нажатие, наведение или фокус пишет её в строку [data-tipout] ближайшего [data-graf].
 (function(){
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ini=n=>String(n||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
-const P=(a,r)=>{const t=(a-90)*Math.PI/180;return (120+r*Math.cos(t)).toFixed(2)+' '+(120+r*Math.sin(t)).toFixed(2)};
-const arc=(a,b,r)=>`M${P(a,r)}A${r} ${r} 0 ${b-a>180?1:0} 1 ${P(b,r)}`;
-// циферблат: бронзовая дуга — время, которое осталось до урока; точка — начало урока
-function dial(o){const[h,m]=String(o.t||'0:0').split(':').map(Number),st=(h*60+(m||0))%720*.5,left=o.left,on=left>0&&left<720,a=st-(on?left*.5:0);
-  let tk='';for(let i=0;i<60;i++)tk+=`<path d="M${P(i*6,i%5?93:91)}L${P(i*6,i%5?96:98)}" class="${i%5?'tm':'th'}"/>`;
-  return `<svg class="dial" viewBox="0 0 240 240" role="img" aria-label="${esc(o.label||o.t)}"><circle cx="120" cy="120" r="109" class="rg"/>${tk}${on?`<path d="${arc(a,st,109)}" class="wd" pathLength="1"/><circle cx="${P(a,109).replace(' ','" cy="')}" r="5" class="nw"/>`:''}<circle cx="${P(st,109).replace(' ','" cy="')}" r="11" class="sd"/><text x="120" y="126" class="dt">${esc(o.t)}</text><text x="120" y="154" class="dc">${esc(o.cap||'')}</text></svg>`}
-// люди: y сдал — тёмный круг, n не сдал — бронзовый квадрат, a не был — одни инициалы, p начал — кольцо, '' нет данных — светлый круг
-const tok=p=>`<button type="button" class="tok ${p.s||'z'}" data-tip="${esc(p.tip||p.n)}" aria-label="${esc(p.tip||p.n)}"${p.st?` style="${p.st}"`:''}>${esc(ini(p.n))}</button>`;
-const people=(a,label)=>`<div class="toks" role="group" aria-label="${esc(label||'')}">${a.map(tok).join('')}</div>`;
-// стопки людей над отметкой: видно и сколько, и кто
-const piles=(c,label)=>`<div class="piles" role="group" aria-label="${esc(label||'')}">${c.map(x=>`<div class="pile"><div class="pt">${x.a.map(tok).join('')}</div><b class="${x.w?'mut':''}">${esc(x.k)}</b></div>`).join('')}</div>`;
-// группа на шкале среднего балла от 2 до 5
-function swarm(a,label){const lv=[];const s=a.slice().sort((x,y)=>x.v-y.v).map(p=>{const x=(Math.max(2,Math.min(5,p.v))-2)/3*100;let l=0;while(lv[l]!=null&&x-lv[l]<10.5)l++;lv[l]=x;return Object.assign({},p,{st:`left:${x.toFixed(1)}%;bottom:${l*32}px`})});
-  return `<div class="swarm" role="group" aria-label="${esc(label||'')}" style="--l:${Math.max(1,lv.length)}"><div class="sw">${s.map(tok).join('')}</div><div class="ax" aria-hidden="true"><span>2</span><span>3</span><span>4</span><span>5</span></div></div>`}
-// ритм четверти: колонка — урок. m отметка, ab не был, hw 'y'/'n', w — контрольная, диктант и другая проверочная (столбик шире)
-function rhythm(c,o){o=o||{};const big=o.big;let mon='';
-  return `<div class="rh${big?' big':''}"${big?` role="group" aria-label="${esc(o.label||'')}"`:' aria-hidden="true"'}>${c.map((x,i)=>{const nm=x.mon!==mon&&x.mon?(mon=x.mon):'';
-    const bar=x.ab?'<i class="ab"></i>':x.m?`${big?`<em>${x.m}</em>`:''}<i class="br${x.m<=2?' lo':''}${x.w?' w':''}" style="--m:${(x.m-1)/4};--i:${i}"></i>`:'<i class="no"></i>';
-    return big?`<button type="button" data-tip="${esc(x.tip)}" aria-label="${esc(x.tip)}"><span class="ba">${bar}</span><span class="hw">${x.hw?`<i class="${x.hw}"></i>`:''}</span><small>${nm}</small></button>`:`<span class="ba">${bar}</span>`}).join('')}</div>`}
-const months=c=>{let mon='';return `<div class="rh mo" aria-hidden="true">${c.map(x=>{const nm=x.mon!==mon?(mon=x.mon):'';return `<small>${nm}</small>`}).join('')}</div>`};
-// доля кольцом; mark — засечка для сравнения (среднее группы)
-function ring(o){const r=42,l=2*Math.PI*r,f=Math.max(0,Math.min(1,o.v||0)),a=o.mark!=null?o.mark*360:null;
-  return `<div class="ring${o.low?' low':''}"><div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}"/>${f?`<circle cx="50" cy="50" r="${r}" class="v" style="--l:${l.toFixed(1)};stroke-dasharray:${(l*f).toFixed(1)} ${l.toFixed(1)}"/>`:''}${a!=null?`<path d="M50 1V15" transform="rotate(${a.toFixed(1)} 50 50)" class="mk1"/>`:''}</svg><b${String(o.t).length>4?' class="lg"':''}>${esc(o.t)}</b></div><small>${esc(o.cap)}</small></div>`}
-// полка: корешок — тема, ширина — сколько на неё уроков; пройденные тёмные, текущая выдвинута, впереди светлые
-const shelf=(a,label)=>`<div class="shelf" role="group" aria-label="${esc(label||'')}">${a.map((t,i)=>`<button type="button" class="${t.status}" style="--n:${t.n||1};--i:${i}" data-tip="${esc(t.tip)}" aria-label="${esc(t.tip)}"></button>`).join('')}</div>`;
-// подсказка: одно место на блок [data-graf]
+const num=v=>v.toFixed(1).replace('.',',');
+const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<11||n%100>14)?b:c;
+const pen=k=>`<svg class="pm ${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${k==='y'?'M3.5 13.4c2.3 1.4 4 3.4 5.2 6.1C11 13.2 15.2 7.6 21 3.8':'M5 5.2c4.7 3.9 9.3 8.4 14 13.8M18.6 4.6C13.8 9 9.3 14 5.6 19.4'}"/></svg>`;
+// обводка пером: число или имя, на которое стоит посмотреть
+const ringed=h=>`<span class="rgd">${h}<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M64 4C30-1 4 11 4 31c0 17 21 26 48 25 28-1 45-12 44-29C95 11 72 3 42 8"/></svg></span>`;
+const avg=v=>v?(v<3?ringed(num(v)):num(v)):'–';
+// отметки волной: каждая цифра стоит на высоте своего значения; под ней вид работы, если это не обычный урок
+function wave(c,o){o=o||{};const a=c.filter(x=>x.m||x.ab);let mon='';if(!a.length)return '';
+  return `<div class="wv${o.big?' big':''}"${o.big?` role="group" aria-label="${esc(o.label||'')}"`:' aria-hidden="true"'}>${a.map((x,i)=>{const nm=o.big&&x.mon&&x.mon!==mon?(mon=x.mon):'',
+    d=`<b class="${x.ab?'ab':x.m<=2?'lo':''}" style="--v:${x.ab?0:x.m-2};--i:${i}">${x.ab?'н':x.m}</b><small>${esc(x.w||'')}</small>${o.big?`<small class="mo">${nm}</small>`:''}`;
+    return o.big?`<button type="button" data-tip="${esc(x.tip)}" aria-label="${esc(x.tip)}">${d}</button>`:`<span>${d}</span>`}).join('')}</div>`}
+// прошлые отметки строкой у имени
+const line=(a,cap)=>a.length?`<span class="ln">${cap?esc(cap)+' ':''}${a.map(m=>`<b class="${m<=2?'lo':''}">${m}</b>`).join(' ')}</span>`:'';
+// счёт: по знаку на человека или на работу; '' — ещё не проверено
+const tally=(a,label)=>`<div class="tl" role="img" aria-label="${esc(label||'')}">${a.map(v=>v==='y'||v==='n'?pen(v):'<i></i>').join('')}</div>`;
+// каких отметок больше: размер цифры растёт с их числом, число подписано
+function sizes(c,label){const mx=Math.max(1,...c.map(x=>x.n));
+  return `<div class="sz" role="img" aria-label="${esc(label)}">${c.map(x=>`<div><b class="${x.n?(x.k===2?'lo':''):'no'}" style="--z:${(.3+.7*Math.sqrt(x.n/mx)).toFixed(3)}">${x.k}</b><small>${x.n}</small></div>`).join('')}</div>`}
+// кто на какой оценке: фамилии стоят над цифрой
+const stand=(c,label)=>`<div class="sd4" role="group" aria-label="${esc(label||'')}">${c.map(x=>`<div><ul>${x.a.map(p=>`<li><button type="button" data-tip="${esc(p.tip)}" aria-label="${esc(p.tip)}">${esc(p.n)}</button></li>`).join('')}</ul><b class="${x.a.length?(x.k===2?'lo':''):'no'}">${x.k}</b></div>`).join('')}</div>`;
+// путь по плану: номера тем подряд, нынешняя крупно
+const path=(a,label)=>`<div class="ph" role="img" aria-label="${esc(label)}">${a.map((s,i)=>`<b class="${s}">${i+1}</b>`).join(' ')}</div>`;
+// фамилии; у однофамильцев добавлена буква имени, у полных тёзок по букве — имя целиком
+function short(names){const p=names.map(n=>String(n).trim().split(/\s+/)),c=(f,t)=>p.filter(x=>f(x)===t).length,f0=x=>x[0],f1=x=>x[0]+' '+(x[1]||'')[0];
+  return p.map(x=>c(f0,x[0])<2||!x[1]?x[0]:c(f1,f1(x))<2?f1(x)+'.':x.join(' '))}
+// четверть ученика: c — уроки {d,mon,m,ab,w,wl,hw,hwt,tip}; одинаково у учителя и у самого ученика
+function quarter(c,o){o=o||{};const ms=c.filter(x=>x.m),hw=c.filter(x=>x.hw),no=hw.filter(x=>x.hw==='n'),ab=c.filter(x=>x.ab),last=ms[ms.length-1];
+  let h=`<section data-graf><h3>Отметки</h3>${ms.length||ab.length?wave(c,{big:true,label:'Отметки по урокам'})+`<p data-tipout>${last?'Последняя: '+esc(last.tip):''}</p>`:'<p class="mut">В этой четверти отметок пока нет.</p>'}</section>`;
+  if(hw.length)h+=`<section><h3>Домашнее: сдано ${hw.length-no.length} из ${hw.length}</h3>${tally(hw.map(x=>x.hw),'Сдано '+(hw.length-no.length)+', не сдано '+no.length)}${no.length?`<ul class="ow">${no.slice().reverse().map(x=>`<li>${pen('n')}<span>${esc(x.hwt||'Домашнее')}<small>${esc(x.d)}</small></span></li>`).join('')}</ul>`:''}</section>`;
+  if(c.length)h+=`<section><h3>${ab.length?'Пропусков: '+ab.length:'Без пропусков'}</h3>${ab.length?`<p class="mut">${ab.map(x=>esc(x.d)).join(', ')}</p>`:''}</section>`;
+  return h}
+// сколько пятёрок поднимут средний до ближайшей половины: чистый счёт, без обещаний
+function up(m){const n=m.length,s=m.reduce((a,b)=>a+b,0),v=n?s/n:0;if(!n||v>=4.5)return '';const t=v>=3.5?4.5:v>=2.5?3.5:2.5,k=Math.ceil((t*n-s)/(5-t)-1e-9);if(k<1||k>6)return '';
+  return `Ещё ${k===1?'одна пятёрка':k+' '+pl(k,'пятёрка','пятёрки','пятёрок')}, и средний станет ${num((s+5*k)/(n+k))}.`}
 function tip(e){const b=e.target.closest&&e.target.closest('[data-tip]');if(!b)return;const g=b.closest('[data-graf]'),o=g&&g.querySelector('[data-tipout]');if(!o)return;
   if(e.type==='pointerover'&&e.pointerType!=='mouse')return;
   g.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'));b.classList.add('cur');o.textContent=b.dataset.tip;o.classList.add('on')}
 ['click','focusin','pointerover'].forEach(t=>document.addEventListener(t,tip));
-window.KabGraf={dial,people,piles,swarm,rhythm,months,ring,shelf,ini};
+window.KabGraf={num,pl,pen,ringed,avg,wave,line,tally,sizes,stand,path,short,quarter,up};
 })();

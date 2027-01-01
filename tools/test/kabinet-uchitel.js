@@ -1,7 +1,7 @@
 // Проверка кабинета учителя (kabinet/uchitel/): вход, первая выгрузка в базу, загрузка из базы. Сеть подменена заглушкой.
 // Запуск: node tools/test/kabinet-uchitel.js
 const fs=require('fs'),path=require('path');const html=fs.readFileSync(path.join(__dirname,'../../kabinet/uchitel/index.html'),'utf8');
-let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={vZad,vPeople,pasteNames,loadEntry,zJourSheet,zNewSheet,consSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
+let code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));code=code.replace(/\}\s*$/,'global.__T={moveNb,setHw,setTopic,topicDay,prevLessonDate,lessonDates,openJournal,putMark,up,desk,typeTopic,lesson,peopleSheet,closeSheet,vZad,vPeople,pasteNames,loadEntry,zJourSheet,zNewSheet,consSheet,ui,S,render,get dirty(){return dirty}};\n}');let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
 const els={};const mk=id=>({id,innerHTML:'',textContent:'',style:{},dataset:{},hidden:false,value:'',children:[],classList:{add(){},remove(){},toggle(){},contains(){return false}},setAttribute(){},getAttribute(){return null},addEventListener(){},removeEventListener(){},querySelector:()=>mk('q'),querySelectorAll:()=>[],contains:()=>false,focus(){},scrollIntoView(){},closest:()=>null,reportValidity:()=>true,getBoundingClientRect:()=>({top:0,left:0,width:100,height:100})});
 const store={};
 global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
@@ -30,6 +30,9 @@ global.fetch=async(url,o)=>{const b=JSON.parse(o.body||'{}');calls.push(url.spli
   if(url.endsWith('kab_assignments'))return ok([{code:'ABCD234',title:'Звуки и буквы',chapter:'zvuki',lessons:[1,2],due:'2026-12-25',attempts:[{id:'at1abcdefgh',name:server.groups.B.students[1].name,status:'done',grade:5,score:8,max:8,violations:2},{id:'at2abcdefgh',name:'Кто-то Чужой',status:'started'}]}]);
   throw new Error('unexpected '+url)};
 global.setInterval=()=>0;let asked=0;global.KabAgree={VER:'v1-test',need:()=>true,ask:async k=>{asked++;return 'v1-test'},docs:'../dokumenty/'};global.addEventListener=()=>{};
+(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/graf.js'),'utf8'));
+(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/stol/geo.js'),'utf8'));
+for(const f of ['stol.js','list.js','kniga.js','drag.js'])(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/'+f),'utf8'));
 try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
 (async()=>{
   await new Promise(r=>setTimeout(r,50));
@@ -47,8 +50,8 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   check(JSON.parse(store.kab_v1).groups.B.students[0].name==='Серверный Ученик'&&!calls.includes('kab_save_group'),'при запуске берётся версия из базы');
   check(store.kab_dirty==='[]','несохранённых правок нет');
   const T=global.__T;T.ui.tab='zad';T.ui.gid='B';T.render();await new Promise(r=>setTimeout(r,30));T.render();
-  const h=els.app.innerHTML;check(h.includes('Звуки и буквы')&&h.includes('1/8'),'вкладка «Задания»: задание и счёт сдавших');
-  T.ui.zopen='ABCD234';T.render();check(els.app.innerHTML.includes('нет в группе')&&els.app.innerHTML.includes('нарушений: 2'),'результаты: чужое имя и нарушения видны');
+  const h=els.obj.innerHTML;check(h.includes('Звуки и буквы')&&h.includes('сдали 1 из 8'),'вкладка «Задания»: задание и счёт сдавших');
+  T.ui.zopen='ABCD234';T.render();check(els.obj.innerHTML.includes('нет в группе')&&els.obj.innerHTML.includes('нарушений: 2'),'результаты: чужое имя и нарушения видны');
   T.zJourSheet('ABCD234');document.getElementById('zjd').value='2026-12-18';calls.length=0;els.zjgo.onclick();
   const sid=T.S.groups.B.students[1].id;check(T.S.groups.B.lessons['2026-12-18'].marks[sid]===5&&T.S.groups.B.lessons['2026-12-18'].wt==='t','оценка из теста поставлена в журнал, вид работы «Тест»');
   await new Promise(r=>setTimeout(r,900));check(calls.includes('kab_save_group'),'и ушла в базу');
@@ -59,9 +62,22 @@ try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
   await T.consSheet();check(els.sin.innerHTML.includes('1/8')&&els.sin.innerHTML.includes('старая версия')&&els.sin.innerHTML.includes('ещё нет'),'согласия: счёт и состояние по ученикам');
   check(asked===1&&server.agreed==='v1-test','учитель видит окно согласия один раз, согласие записано в базу');
   global.navigator.clipboard={writeText:async t=>{server.copied=t}};
-  for(const tab of ['today','lesson','book','prog','journal','zad']){T.ui.tab=tab;let ok=true;try{T.render()}catch(e){ok=false;console.log(e.stack)}check(ok&&els.app.innerHTML.length>50,'вкладка '+tab+' рисуется');}
+  for(const tab of ['today','lesson','book','prog','journal','zad','hw']){T.ui.tab=tab;let ok=true;try{T.render()}catch(e){ok=false;console.log(e.stack)}check(ok&&(tab==='today'?els.app:els.obj).innerHTML.length>50,'вкладка '+tab+' рисуется');}
   T.ui.tab='today';T.render();check(!/Задать|band|tiles3/.test(els.app.innerHTML),'на «Сегодня» только главное');
-  T.ui.tab='journal';T.render();check(!/jfoot|lgd jl/.test(els.app.innerHTML),'в журнале нет подписей и нижних кнопок');
+  // стол: тема прошлых уроков не переписывается, открытое окно держит группу
+  {const g=T.S.groups.B,gid=T.ui.gid;T.ui.dk='B';T.ui.dkA=T.desk().ak;T.render();const k=T.ui.gid,G=T.S.groups[k],d=T.ui.date,L=T.lesson(G,d,true),t0=G.topics.find(x=>x.id===L.topicId),past=Object.keys(G.lessons).filter(x=>x<d).pop();
+    if(past&&t0){const was=G.lessons[past].topicId;G.lessons[past].topicId=t0.id;const name=t0.title,n=G.topics.length;els.dtopic=els.dtopic||{value:'',style:{setProperty(){}}};T.typeTopic('Контрольная работа');const H=T.S.groups[k];
+      check(H.topics.find(x=>x.id===t0.id).title===name&&H.topics.length===n+1&&H.topics.find(x=>x.id===H.lessons[d].topicId).title==='Контрольная работа','новая тема на листе не переписывает прошлый урок');H.lessons[past].topicId=was}
+    T.peopleSheet();const o=T.ORDER||['B','C'],other=o.find(x=>x!==k);T.ui.dk=other;T.ui.dkA=T.desk().ak;T.render();check(T.ui.gid===k,'пока открыто окно, стол не меняет группу');T.closeSheet();T.ui.dk=null;T.ui.gid=gid}
+  {const k=T.ui.gid,G=()=>T.S.groups[k],ds=Object.keys(G().lessons).sort(),d=ds[ds.length-1],pv=T.prevLessonDate(G(),d),keep=T.ui.date;if(pv){T.ui.date=d;T.ui.tab='hw';const P=G().lessons[pv];P.hw=P.hw||'Упр. 1';const a=G().students.find(x=>!(P.absent||[]).includes(x.id));T.render();
+    T.moveNb(a.id,'n');check(G().lessons[pv].done[a.id]===false&&/data-pile="n"[^]*data-nb="/.test(els.obj.innerHTML),'тетрадь переложена в «Не сдали»');T.moveNb(a.id,'y');check(G().lessons[pv].done[a.id]===true,'тетрадь переложена в «Сдали»');T.moveNb(a.id,'q');check(!(a.id in G().lessons[pv].done),'тетрадь снова не проверена')}
+    const day=T.lessonDates(G())[0];T.setHw({ch:'zvuki',lid:'zv1',th:false,ex:[3]},day);check(/3/.test(G().lessons[day].hw)&&G().lessons[day].hwItems.length>0,'упражнение из учебника задано на дом');const t=G().topics[G().topics.length-1];T.setTopic(t.id);check(G().lessons[T.topicDay()].topicId===t.id,'тема из плана стала темой урока этой группы');T.ui.date=keep;T.ui.tab='today'}
+  T.ui.tab='journal';T.render();check(/jgrid/.test(els.obj.innerHTML)&&/class="dsk/.test(els.app.innerHTML),'журнал раскрыт книгой, стол остаётся под ним');
+  {const g=T.S.groups[T.ui.gid],st=g.students.slice().sort((a,b)=>a.name.localeCompare(b.name,'ru')),d=Object.keys(g.lessons).filter(x=>x<=new Date().toISOString().slice(0,10)).sort().pop();T.openJournal(st[0].id,d);
+    check(/class="kpd"/.test(els.obj.innerHTML)&&T.ui.cell===st[0].id+'|'+d,'фамилия на столе открывает журнал на своей клетке');
+    T.putMark('4');check(g.lessons[d].marks[st[0].id]===4&&T.ui.cell===st[1].id+'|'+d,'отметка в клетке, рамка у следующего');
+    T.putMark('н');check(T.S.groups[T.ui.gid].lessons[d].absent.includes(st[1].id),'«н» в клетке');
+    T.up();T.up();check(T.ui.tab==='today','шаг назад: клетка, потом стол')}
   // ученики: личные ссылки и вставка списка
   T.ui.gid='B';T.ui.tab='today';const nB=T.S.groups.B.students.length;
   T.ui.paste='1. Новиков Пётр\n\n'+T.S.groups.B.students[0].name+'\nНовиков Пётр\n  Орлова   Мария ';

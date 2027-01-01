@@ -37,3 +37,4 @@ for(const id of fs.readdirSync(CH).sort()){
 fs.writeFileSync(path.join(OUT,'index.json'),JSON.stringify({v:1,chapters:idx}));
 const sz=fs.readdirSync(OUT).reduce((a,f)=>a+fs.statSync(path.join(OUT,f)).size,0);
 console.log('глав:',idx.length,'размер, КБ:',Math.round(sz/1024),skipped.length?'\nпропущено:\n'+skipped.join('\n'):'');
+require('./kabinet_kniga.js');   // и учебник-книга для кабинета (kabinet/kniga/)

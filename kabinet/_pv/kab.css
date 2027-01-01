@@ -51,8 +51,8 @@ input[type=checkbox]:checked{background:var(--ink)}input[type=checkbox]:checked:
 .scene .b.gone{opacity:.55}
 .scene .b i{position:absolute;display:block}
 .scene .b i:nth-child(1){inset:0;background:var(--f1);box-shadow:0 0 0 .4px var(--f1);transform:translateZ(var(--h))}
-.scene .b i:nth-child(2){left:0;top:100%;width:100%;height:var(--h);background:var(--f2);transform-origin:top;transform:rotateX(90deg)}
-.scene .b i:nth-child(3){left:100%;top:0;width:var(--h);height:100%;background:var(--f3);transform-origin:left;transform:rotateY(-90deg)}
+.scene .b i:nth-child(2){left:0;top:100%;width:100%;height:var(--h);background:var(--f2);box-shadow:0 0 0 .5px var(--f2);transform-origin:top;transform:rotateX(90deg)}
+.scene .b i:nth-child(3){left:100%;top:0;width:var(--h);height:100%;background:var(--f3);box-shadow:0 0 0 .5px var(--f3);transform-origin:left;transform:rotateY(-90deg)}
 /* движение: коротко, по делу, и не мешает нажимать */
 @media(prefers-reduced-motion:no-preference){
  button{transition:transform .12s var(--e),background-color .16s,color .16s}button:active{transform:scale(.96)}

@@ -57,7 +57,6 @@ function drawStart(){const st=A.students||[],last=ZS.lastName(A.code);
  const nameBox=st.length?`<label class="f" for="nm">${esc(T('z.name'))}</label><select id="nm"><option value="">${esc(T('z.pick'))}</option>${st.map(n=>`<option ${n===last?'selected':''}>${esc(n)}</option>`).join('')}<option value="__o">${esc(T('z.other'))}</option></select><input type="text" id="nm2" class="hidden" style="display:none;margin-top:8px" placeholder="${esc(T('z.nameph'))}" maxlength="80" autocomplete="off">`
   :`<label class="f" for="nm2">${esc(T('z.name'))}</label><input type="text" id="nm2" placeholder="${esc(T('z.nameph'))}" maxlength="80" autocomplete="name" value="${esc(last)}">`;
  app.innerHTML=`<div class="card"><p class="mut small">${esc(T('z.hello'))}</p><h1>${esc(A.title)}</h1>${A.due?`<p class="small mut">${esc(T('z.due',{d:A.due}))}</p>`:''}
- <details class="how" open><summary>${esc(T('z.how'))}</summary><ol><li>${esc(T('z.how1'))}</li><li>${esc(T('z.how2'))}</li><li>${esc(T('z.how3'))}</li></ol></details>
  <h3>${esc(T('z.rules'))}</h3>${rulesList()}${nameBox}<p id="err" class="small" style="color:var(--bad);min-height:1.4em"></p><button class="btn wide" id="go">${esc(T('z.start'))}</button></div>`;
  const sel=$('nm');if(sel)sel.addEventListener('change',()=>{$('nm2').style.display=sel.value==='__o'?'block':'none'});
  $('go').onclick=async()=>{let n=sel&&sel.value&&sel.value!=='__o'?sel.value:($('nm2').value||'');n=n.trim().replace(/\s+/g,' ');if(!n){$('err').textContent=T('z.needname');return}
@@ -72,7 +71,7 @@ function drawHub(){let own=false;try{own=!!localStorage.getItem('kab_student')}c
  const ks=['theory','train','test'].filter(k=>A.steps[k]);let prev=true;
  const rows=ks.map((k,i)=>{const dn=stepDone(k),open=prev||dn;prev=prev&&dn;if(k==='test'&&run.test.state!=='none')prev=true;
   const ch=k==='test'&&dn?`<span class="chip ${run.test.state==='done'?'ok':'w'}">${esc(run.test.state==='done'?T('z.res.pts',{s:fmtN(run.test.score),m:run.test.max}):T('z.te.used'))}</span>`:dn?`<span class="chip ok">${esc(T('z.done'))}</span>`:!open?`<span class="chip">${esc(T('z.locked'))}</span>`:'';
-  return `<div class="step ${dn?'ok':''}"><div class="n">${dn?'✓':i+1}</div><div class="t"><b>${esc(T('z.s.'+k))}</b>${ch}</div><button class="btn ${dn?'sec':''}" data-go="${k}" ${open?'':'disabled'}>${esc(k==='test'&&dn?T('z.res.h'):T('z.open'))}</button></div>`}).join('');
+  return `<div class="step ${dn?'ok':''}"><div class="n">${dn?PEN('y'):i+1}</div><div class="t"><b>${esc(T('z.s.'+k))}</b>${ch}</div><button class="btn ${dn?'sec':''}" data-go="${k}" ${open?'':'disabled'}>${esc(k==='test'&&dn?T('z.res.h'):T('z.open'))}</button></div>`}).join('');
  app.innerHTML=`<div class="card"><h1>${esc(A.title)}</h1><p class="small mut">${esc(run.name)}${A.due?' · '+esc(T('z.due',{d:A.due})):''}</p></div><h3>${esc(T('z.steps'))}</h3>${rows}${own?`<p style="margin-top:24px"><a href="../uchenik/">${esc(T('z.own'))}</a></p>`:''}`;
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='theory'){view='theory';cur={i:0}}else if(k==='train'){view='train';startTrain()}else if(run.test.state==='none'){view='intro'}else view='result';draw()})}
 const fmtN=x=>String(Math.round(x*100)/100).replace('.',',');

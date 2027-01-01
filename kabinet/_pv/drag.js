@@ -16,19 +16,20 @@ function move(){const{g,X,Y,dx,dy}=c,v=Math.max(-7,Math.min(7,(X-(c.px??X))*.7))
   if(b!==c.o){if(c.o)c.o.classList.remove('dzo');if(b){b.classList.add('dzo');buzz(6)}c.o=b}}
 // у края экрана список едет сам
 function edge(){if(!D.on||!c)return;const s=c.sc;if(s){const r=s.getBoundingClientRect(),d=c.Y<r.top+56?-1:c.Y>r.bottom-56?1:0;if(d){s.scrollTop+=d*7;move()}}requestAnimationFrame(edge)}
-function put(z){const k=c,{g,el,s}=k;off();D.on=false;quiet=Date.now()+350;k.z.forEach(x=>x.classList.remove('dz','dzo'));document.documentElement.classList.remove('dgg');const r=g.getBoundingClientRect(),done=()=>{g.remove();el.classList.remove('drg');if(s.end)s.end(el)};
+function put(z,ok){const k=c,{g,el,s}=k,tap=ok&&!z&&Math.hypot(k.X-k.x,k.Y-k.y)<9;off();D.on=false;quiet=Date.now()+350;setTimeout(()=>D.idle&&D.idle());k.z.forEach(x=>x.classList.remove('dz','dzo'));document.documentElement.classList.remove('dgg');const r=g.getBoundingClientRect(),done=()=>{g.remove();el.classList.remove('drg');if(s.end)s.end(el)};
   if(z){buzz(15);done();s.drop(el,z,r);return}
+  if(tap){done();const b=k.tgt.closest('button,a');if(b)b.click();return}   // просто долго держали палец: это обычное нажатие
   if(!g.animate||calm()){done();return}
   const a=g.animate([{transform:g.style.transform},{transform:`translate(${k.r.left+(k.r.width-k.w)/2}px,${k.r.top+(k.r.height-k.h)/2}px)`,opacity:g.classList.contains('slipg')?0:1}],{duration:260,easing:'cubic-bezier(.3,.8,.3,1)'});a.onfinish=a.oncancel=done}
 document.addEventListener('pointerdown',e=>{if(D.on||e.button||!e.isPrimary)return;off();for(const s of S){const el=e.target.closest&&e.target.closest(s.from);if(!el||s.can&&!s.can(el,e))continue;const touch=e.pointerType==='touch',sc=scr(el),hold=touch&&(s.hold||sc);
-  c={s,el,touch,sc,hold,id:e.pointerId,x:e.clientX,y:e.clientY,X:e.clientX,Y:e.clientY};if(hold)c.t=setTimeout(()=>{if(c){take();edge()}},s.hold||210);return}});
+  c={s,el,tgt:e.target,touch,sc,hold,id:e.pointerId,x:e.clientX,y:e.clientY,X:e.clientX,Y:e.clientY};if(hold)c.t=setTimeout(()=>{if(c){take();edge()}},s.hold||210);return}});
 document.addEventListener('pointermove',e=>{if(!c||e.pointerId!==c.id)return;c.X=e.clientX;c.Y=e.clientY;if(D.on){move();return}const d=Math.hypot(c.X-c.x,c.Y-c.y);if(c.hold){if(d>9)off()}else if(d>7){take();edge()}});
-document.addEventListener('pointerup',e=>{if(!c||e.pointerId!==c.id)return;D.on?put(c.o):off()});
+document.addEventListener('pointerup',e=>{if(!c||e.pointerId!==c.id)return;D.on?put(c.o,1):off()});
 document.addEventListener('pointercancel',e=>{if(c&&e.pointerId===c.id)D.on?put(null):off()});
 document.addEventListener('touchmove',e=>{if(D.on||c&&!c.hold)e.cancelable&&e.preventDefault()},{passive:false});
 document.addEventListener('contextmenu',e=>{if(c&&c.touch)e.preventDefault()});
 document.addEventListener('dragstart',e=>{if(c)e.preventDefault()});
-addEventListener('click',e=>{if(Date.now()<quiet){quiet=0;e.stopPropagation();e.preventDefault()}},true);
+addEventListener('click',e=>{if(e.isTrusted&&Date.now()<quiet){quiet=0;e.stopPropagation();e.preventDefault()}},true);
 addEventListener('keydown',e=>{if(D.on&&e.key==='Escape'){e.stopPropagation();e.preventDefault();put(null)}},true);
 // вещи переехали: каждая плавно едет со старого места на новое; from — откуда отпустили (по ключу)
 D.flip=(sel,key,act,from)=>{const at=()=>{const m={};document.querySelectorAll(sel).forEach(x=>m[x.dataset[key]]=x);return m},a=at(),r={};for(const k in a)r[k]=a[k].getBoundingClientRect();Object.assign(r,from);act();if(calm())return;const b=at();

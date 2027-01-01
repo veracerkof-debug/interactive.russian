@@ -229,7 +229,7 @@ function vToday(){
 const theDesk=()=>document.querySelector?document.querySelector('#app .dsk'):null;
 // тема всегда помещается на лист: крупно, если коротка
 function fitTopic(){const e=$('dtopic');if(!e||!e.scrollHeight)return;for(let z=21;z>=11;z-=1){e.style.setProperty('--fz',z+'px');if(e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1)break}}
-addEventListener('resize',()=>{if(OBJ[ui.tab]){const o=$('obj'),e=theDesk();if(!e)return;if((e.dataset.v==='w')!==KD.wide()){o.dataset.k='';o.hidden=true;render()}KD.fit(theDesk());KD.dive(theDesk(),o,OBJ[ui.tab].k,false,true);if(ui.tab==='book')KB.resize();return}if(ui.tab!=='today')return;const e=theDesk();if(e&&!KD.near.el&&(e.dataset.v==='w')!==KD.wide())render();else KD.fit(e)});   // поворот экрана: предметы раскладываются заново
+addEventListener('resize',()=>{if(OBJ[ui.tab]){const o=$('obj'),e=theDesk();if(!e)return;if((e.dataset.v==='w')!==KD.wide()){if(ui.tab==='book')ui.bgo=KB.place();o.dataset.k='';o.hidden=true;render()}KD.fit(theDesk());KD.dive(theDesk(),o,OBJ[ui.tab].k,false,true);if(ui.tab==='book')KB.resize();return}if(ui.tab!=='today')return;const e=theDesk();if(e&&!KD.near.el&&(e.dataset.v==='w')!==KD.wide())render();else KD.fit(e)});   // поворот экрана: предметы раскладываются заново
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTopic);
 function deskTick(){const e=$('dwhen'),busy=$('sheet').style.display==='flex'||document.activeElement&&/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName);
   if(!busy&&ymd(new Date())!==TODAY){location.reload();return}   // настал новый день: TODAY считается при загрузке
@@ -249,9 +249,11 @@ if(window.KabDrag){
   const strip=t=>{let e=$('dzs');if(!e){e=document.createElement('div');e.id='dzs';$('obj').appendChild(e)}e.innerHTML=t;return[e]},gone=()=>{const e=$('dzs');if(e)e.remove()};
   KabDrag.add({from:'.kbk .clh',hold:230,can:el=>!!el.querySelector('[data-kpk]'),ghost:el=>{const[l,k]=el.querySelector('[data-kpk]').dataset.kpk.split('|');return `<b>${k==='th'?'Правило':'Упражнение '+k}</b>`},zones:()=>strip(`Сюда: задать ${esc(nmG())}, ${dm(lessonDates(G())[0])}`),end:gone,drop(el){const[l,k]=el.querySelector('[data-kpk]').dataset.kpk.split('|');setHw({ch:BLES[l]?BLES[l][0][0]:l.replace(/_r$/,''),lid:l,th:k==='th',ex:k==='th'?[]:[+k]},lessonDates(G())[0])}});
   // тема из плана: в машинку, темой ближайшего урока
-  KabDrag.add({from:'.tp:not([data-i])',hold:230,can:el=>!!el.querySelector('[data-tedit]'),ghost:el=>`<b>${esc(el.querySelector('.t').firstChild.textContent)}</b>`,zones:()=>strip('В машинку: тема урока '+dm(desk().d)),end:gone,drop(el){setTopic(el.querySelector('[data-tedit]').dataset.tedit)}});
+  KabDrag.add({from:'.tp:not([data-i])',hold:230,can:el=>!!el.querySelector('[data-tedit]'),ghost:el=>`<b>${esc(el.querySelector('.t').firstChild.textContent)}</b>`,zones:()=>strip('В машинку: тема урока, '+esc(nmG())+', '+dm(topicDay())),end:gone,drop(el){setTopic(el.querySelector('[data-tedit]').dataset.tedit)}});
 }
-function setTopic(id){const d=desk().d;change(ui.gid,g=>{lesson(g,d,true).topicId=id},'Тема урока '+dm(d)+': '+topicById(G(),id).title)}
+// ближайший урок этой группы, который ещё не завершён
+const topicDay=()=>{const g=G(),a=lessonDates(g),L=g.lessons[a[0]];return L&&L.fin&&a[1]||a[0]};
+function setTopic(id){const d=topicDay();change(ui.gid,g=>{lesson(g,d,true).topicId=id},'Тема урока '+dm(d)+': '+topicById(G(),id).title)}
 // тетрадь перелетает в стопку
 function fly(b){const t=document.querySelector('.stk'),im=b.querySelector('.im');if(!t||!im||!im.animate||KD.calm())return;const a=b.getBoundingClientRect(),z=t.getBoundingClientRect(),c=im.cloneNode(),u=KD.v?KD.v[0]:1;c.style.cssText+=`;position:fixed;z-index:7;left:${a.left}px;top:${a.top}px;transform-origin:0 0`;document.body.appendChild(c);
   const to=`translate(${z.left-a.left+6*u}px,${z.top-a.top-8*u}px) scale(${u})`;c.animate([{transform:`scale(${u})`},{transform:`translate(${(z.left-a.left)*.45}px,${(z.top-a.top)*.45-46*u}px) scale(${u*1.08}) rotate(-5deg)`,offset:.45},{transform:to,offset:.9},{transform:to,opacity:0}],{duration:420,easing:'cubic-bezier(.3,.6,.3,1)'}).onfinish=()=>c.remove()}
@@ -444,6 +446,7 @@ function vPeople(inner){
 setInterval(()=>{if(!document.hidden)deskTick()},10000);
 function fxGo(){if(!render.fx)return;const el=document.querySelector(render.fx);if(el)el.classList.add('fx');render.fx=null}
 function render(){
+  if(window.KabDrag&&KabDrag.on){KabDrag.idle=()=>{KabDrag.idle=null;render()};return}   // вещь в руке: перерисуем, когда положат
   if(document.body)document.body.dataset.tab='today';
   const a=document.activeElement;if(a&&a.id&&/^(lhw|lnote|dtopic|newstep|newtopic|newstu|gname|bookq|hwnote|pastestu)$/.test(a.id)&&render.skip){return}
   if(OBJ[ui.tab]){render.key='';renderObj();fxGo();hist();return}
@@ -499,7 +502,7 @@ function openStudent(sid){
 }
 function openTopic(tid){
   const g=G(),t=topicById(g,tid);
-  $('sin').innerHTML=`<h2>Тема</h2><label class="lbl" for="ttitle">Название</label><input id="ttitle" value="${esc(t.title)}"><label class="lbl" for="tn">Сколько уроков на тему</label><input type="number" id="tn" min="1" max="20" value="${t.n||1}"><div class="row2" style="margin-top:14px"><button class="pri" data-tsave>Сохранить</button><button data-close>Отмена</button></div><p style="margin-top:10px"><button data-tset="${t.id}">Поставить темой урока ${dm(desk().d)}</button></p><div class="row2" style="margin-top:10px"><button class="red" data-tdel>Удалить тему</button></div>`;
+  $('sin').innerHTML=`<h2>Тема</h2><label class="lbl" for="ttitle">Название</label><input id="ttitle" value="${esc(t.title)}"><label class="lbl" for="tn">Сколько уроков на тему</label><input type="number" id="tn" min="1" max="20" value="${t.n||1}"><div class="row2" style="margin-top:14px"><button class="pri" data-tsave>Сохранить</button><button data-close>Отмена</button></div><p style="margin-top:10px"><button data-tset="${t.id}">Поставить темой урока ${dm(topicDay())}</button></p><div class="row2" style="margin-top:10px"><button class="red" data-tdel>Удалить тему</button></div>`;
   $('sheet').style.display='flex';$('sheet').dataset.tid=tid;
 }
 function closeSheet(){$('sheet').classList.remove('tw');if($('acf')&&!auth)lsSet('kab_hello','1');$('sheet').style.display='none';if($('sheet').classList.contains('ent')){$('sheet').classList.remove('ent');$('sin').innerHTML=''}if(ui.lift){const b=document.querySelector(`#app [data-lift="${ui.lift}"]`);ui.lift='';$('sheet').classList.remove('lift');if(ui.tab==='today')render();if(b){const e=document.querySelector(`#app [data-lift="${b.dataset.lift}"]`);if(e)e.focus({preventScroll:true})}}else if(ui.tab==='today')render()}
@@ -812,7 +815,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ai').style.displ
 })();
 
 // прямая ссылка на раздел: …/uchitel/#/journal
-function start(data){if(data&&data.tab)ui=Object.assign(ui,data);const m=/^#\/(\w+)(?:\/([\w@~]+))?$/.exec(location.hash||'');let t='';if(m){if(TABS.some(t=>t[0]===m[1]))t=m[1];if(m[2])ui.bgo=m[2];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function start(data){if(data&&data.tab)ui=Object.assign(ui,data);const m=/^#\/(\w+)(?:\/([\w@~]+))?$/.exec(location.hash||'');let t='';if(m){if(OBJ[m[1]]||TABS.some(t=>t[0]===m[1]))t=m[1];if(m[2])ui.bgo=m[2];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   render();if(t&&t!=='today')setTimeout(()=>{ui.tab=t;render()},0)}   // сначала стол, потом вещь на нём: вход в базу к этому времени уже известен
 const hot=window.claude?.hot;hot?.snapshot?.(()=>ui);
 hot?.ready?hot.ready(start):start(hot?.data??{});

@@ -31,7 +31,7 @@ show(e){if(!e||typeof Image==='undefined')return;const v=e.dataset.v,n=v+K.dark(
 // стол целиком на экране: единица макета = u точек
 fit(e){if(!e||!e.clientWidth||K.near.el)return;const T=K.T(e.dataset.v),w=e.clientWidth;e.style.height='';
   const h=e.clientHeight;let u=Math.min(w/T.w,Math.max(.84,h/T.h));e.style.height=Math.max(h,T.h*u)+'px';
-  if(T.w<T.h&&T.img[2]>1000)u=Math.max(u,Math.min(w/(T.img[2]*.97),h/570));   // вход на широком экране: картинка до краёв, низ стола можно срезать
+  if(T.w<T.h&&T.img[2]>1000)u=Math.max(u,Math.min(w/(T.img[2]*.88),h/570));   // вход на широком экране: картинка до краёв, низ стола можно срезать
   const oy=Math.max(0,(h-T.h*u)*.45);K.v=[u,(w-T.w*u)/2,oy];e.firstElementChild.style.transform=`translate(${K.v[1]}px,${oy}px) scale(${u})`},
 // свет меняется, когда картинка для него уже пришла
 light(v,f){let n=0;const go=()=>{if(!n++)document.startViewTransition&&!K.calm()?document.startViewTransition(f):f()};setTimeout(go,2000);K.pic(v,!K.dark()).then(go,go)},

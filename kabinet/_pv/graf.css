@@ -10,7 +10,7 @@ b.lo,.lo>b{color:var(--pri-text)}
 .wv small{font-size:11px;line-height:14px;font-weight:600;white-space:nowrap;letter-spacing:-.02em}
 .wv.big{--s:22px;--f:39px;margin-top:8px}.wv.big>*{flex:1 1 0;max-width:56px;grid-template-rows:calc(var(--s)*3 + var(--f)*1.05) 18px 20px}
 .wv.big button{min-height:0;padding:0;background:none;border-radius:8px}.wv.big small{font-size:var(--t1);line-height:18px}.wv.big .mo{font-weight:400;justify-self:start;width:0;margin-left:25%}.wv.big .cur{background:var(--soft)}
-@container wv (max-width:420px){.wv.big{--f:31px;--s:18px}}[data-graf]{container:wv/inline-size}
+@container wv (max-width:420px){.wv.big{--f:31px;--s:18px}.wv.big small{font-size:11px;letter-spacing:-.04em}}[data-graf]{container:wv/inline-size}
 .ln{color:var(--mut);font-size:var(--t1);white-space:nowrap}.ln b{font-size:var(--t2);font-weight:700;color:var(--ink);letter-spacing:0}.ln b.lo{color:var(--pri-text)}
 /* счёт галочками */
 .tl{display:flex;flex-wrap:wrap;gap:6px 2px;margin:8px 0}.tl .pm,.tl i{width:clamp(20px,7%,30px);height:auto;aspect-ratio:1}.tl i{display:grid;place-items:center}.tl i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.5}

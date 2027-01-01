@@ -124,7 +124,7 @@ const WS={sr:'с/р',kr:'к/р',t:'тест',d:'дикт',s:'соч',z:'зач'}
 function beats(g,st,ds){return ds.filter(d=>g.lessons[d]&&d<=TODAY).map(d=>{const L=g.lessons[d],w=wtOf(L),o={d:dm(d),mon:MON[pd(d).getMonth()].slice(0,3)};
   o.ab=L.absent.includes(st.id);o.m=o.ab?0:L.marks[st.id]||0;o.w=WS[w[0]]||'';
   const v=L.hw&&d<TODAY&&!o.ab?(L.done||{})[st.id]:undefined;o.hw=v===true?'y':v===false?'n':'';o.hwt=L.hw;
-  o.tip=o.d+', '+w[1].toLowerCase()+': '+(o.ab?'пропуск':o.m?o.m:'без отметки');return o})}
+  o.tip=o.d+', '+(w[0]==='u'?'на уроке':w[1].toLowerCase())+': '+(o.ab?'пропуск':o.m?o.m:'без отметки');return o})}
 const last=(g,st,n)=>Object.keys(g.lessons).sort().filter(d=>d<TODAY).map(d=>g.lessons[d].marks[st.id]).filter(Number).slice(-(n||5));
 function whenHTML(g,d){const now=new Date(),[a,b]=String(g.time||'0:0').split(':').map(Number),left=a*60+(b||0)-now.getHours()*60-now.getMinutes(),w=pd(d).getDay(),t0=d===TODAY;
   const day=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'][w];
@@ -264,7 +264,7 @@ function jGraph(g,ds){
     x.why=[two?two+' '+pl(two,'двойка','двойки','двоек')+' из '+n+' '+pl(n,'отметки','отметок','отметок'):'',no>1&&no*2>hw.length?'не сдано домашних: '+no+' из '+hw.length:'',x.q.ab>2?'пропусков: '+x.q.ab:''].filter(Boolean).join(', ')});
   const row=x=>`<button class="jr" data-jstu="${x.s.id}" aria-label="${esc(x.s.name)}: средний ${x.q.avg?GR.num(x.q.avg):'нет отметок'}${x.bad?', '+x.why:''}"><span class="jnm">${esc(x.s.name)}${x.bad&&x.why?`<small>${esc(x.why)}</small>`:''}</span><b>${GR.avg(x.q.avg)}</b>${GR.wave(x.b.filter(y=>y.m||y.ab).slice(-12))}</button>`;
   const bad=a.filter(x=>x.bad).sort((x,y)=>x.q.avg-y.q.avg),ok=w.filter(x=>!x.bad),no=a.filter(x=>!x.q.avg&&!x.bad);
-  return `<div class="grid jg"><div class="c5"><h2>Средний по группе ${GR.num(all)}</h2>${GR.sizes([5,4,3,2].map(k=>({k,n:w.reduce((t,x)=>t+x.q.m.filter(m=>m===k).length,0)})),'Сколько каких отметок')}<p class="mut">Под цифрой: сколько таких отметок за четверть</p></div>
+  return `<div class="grid jg"><div class="c5"><h2>Средний по группе ${GR.num(all)}</h2>${GR.sizes([5,4,3,2].map(k=>({k,n:w.reduce((t,x)=>t+x.q.m.filter(m=>m===k).length,0)})),'Сколько каких отметок')}</div>
   <div class="c7">${bad.length?`<h3>Нужно внимание</h3><div>${bad.map(row).join('')}</div>`:''}${ok.length?`<h3>${bad.length?'Остальные':'Вся группа'}</h3><div class="sv">${ok.map(row).join('')}</div>`:''}${no.length?`<h3>Без отметок</h3><p>${no.map(x=>`<button class="ghost" data-jstu="${x.s.id}">${esc(x.s.name)}</button>`).join(' ')}</p>`:''}</div></div>`;
 }
 function vStudent(g){
@@ -790,9 +790,9 @@ function zPiles(a,mine,done){
   const sn=GR.short(mine.map(r=>r.s.name)),c=[5,4,3,2].map(k=>({k,a:[]})),no=[],go=[],ng=[];
   mine.forEach((r,i)=>{const t=r.t,n=sn[i],sc=t&&t.score!=null&&t.max?', '+String(+t.score).replace('.',',')+' из '+(+t.max):'',vi=t&&t.violations?', нарушений: '+t.violations:'';
     if(t&&t.grade)c[5-Math.max(2,Math.min(5,Math.round(t.grade)))].a.push({n,tip:r.s.name+': оценка '+t.grade+sc+vi});
-    else if(t&&t.status==='done')ng.push(n);else if(t)go.push(n+' ('+(ZST[t.status]||[t.status])[0]+')');else no.push(n)});
+    else if(t&&t.status==='done')ng.push(n);else if(t)go.push(n+(t.status==='started'?'':' ('+(ZST[t.status]||[t.status])[0]+')'));else no.push(n)});
   const l=(x,w,b)=>x.length?`<p class="${b?'nos':'mut'}">${w}: ${b?'<b>':''}${esc(x.join(', '))}${b?'</b>':''}</p>`:'';
-  return `<div data-graf>${done>ng.length?GR.stand(c,'Оценки за задание')+'<p class="mut small" data-tipout></p>':''}${l(ng,'Сдали без оценки')}${l(go,'Начали')}${l(no,'Не открывали',1)}</div>`}
+  return `<div data-graf>${done>ng.length?GR.stand(c,'Оценки за задание')+'<p class="mut small" data-tipout></p>':''}${l(ng,'Сдали без оценки')}${l(go,'Начали, но не сдали')}${l(no,'Не открывали',1)}</div>`}
 function vZad(){
   const g=G();head('Задания',true);
   let h='';
@@ -808,7 +808,7 @@ function vZad(){
     const rows=zRows(g,a),mine=rows.filter(r=>r.s),done=mine.filter(r=>r.t&&r.t.status==='done').length;
     const late=a.due&&a.due<TODAY&&done<mine.length;
     const open=ui.zopen===a.code;
-    let c=`<div class="card zcard c6"><button class="zhead" data-zopen="${a.code}" aria-expanded="${open}"><div><b>${esc(a.title)}</b><br><span class="mut">${esc(chTitle(a.chapter))}${a.lessons&&a.lessons.length?', уроки '+a.lessons.join(', '):''}${a.due?'<br>до '+short(a.due):''}</span></div><span class="num${late?' red':''}">сдали ${done} из ${mine.length}</span></button>
+    let c=`<div class="card zcard c6"><button class="zhead" data-zopen="${a.code}" aria-expanded="${open}"><div><b>${esc(a.title)}</b><br><span class="mut">${esc(chTitle(a.chapter))}${a.lessons&&a.lessons.length?', уроки '+a.lessons.join(', '):''}${a.due?'<br>до '+dm(a.due):''}</span></div><span class="num${late?' red':''}">сдали ${done} из ${mine.length}</span></button>
     ${zPiles(a,mine,done)}
 `;
     if(open){

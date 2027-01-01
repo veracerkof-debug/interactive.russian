@@ -21,7 +21,7 @@ const line=(a,cap)=>a.length?`<span class="ln">${cap?esc(cap)+' ':''}${a.map(m=>
 const tally=(a,label)=>`<div class="tl" role="img" aria-label="${esc(label||'')}">${a.map(v=>v==='y'||v==='n'?pen(v):'<i></i>').join('')}</div>`;
 // каких отметок больше: размер цифры растёт с их числом, число подписано
 function sizes(c,label){const mx=Math.max(1,...c.map(x=>x.n));
-  return `<div class="sz" role="img" aria-label="${esc(label)}">${c.map(x=>`<div><b class="${x.n?(x.k===2?'lo':''):'no'}" style="--z:${(.3+.7*Math.sqrt(x.n/mx)).toFixed(3)}">${x.k}</b><small>${x.n}</small></div>`).join('')}</div>`}
+  return `<div class="sz" role="img" aria-label="${esc(label)}">${c.map(x=>`<div><b class="${x.n?(x.k===2?'lo':''):'no'}" style="--z:${(.3+.7*Math.sqrt(x.n/mx)).toFixed(3)}">${x.k}</b><small>${x.n} ${pl(x.n,'раз','раза','раз')}</small></div>`).join('')}</div>`}
 // кто на какой оценке: фамилии стоят над цифрой
 const stand=(c,label)=>`<div class="sd4" role="group" aria-label="${esc(label||'')}">${c.map(x=>`<div><ul>${x.a.map(p=>`<li><button type="button" data-tip="${esc(p.tip)}" aria-label="${esc(p.tip)}">${esc(p.n)}</button></li>`).join('')}</ul><b class="${x.a.length?(x.k===2?'lo':''):'no'}">${x.k}</b></div>`).join('')}</div>`;
 // путь по плану: номера тем подряд, нынешняя крупно

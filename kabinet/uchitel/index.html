@@ -181,7 +181,8 @@ function vToday(){
 }
 // тема всегда помещается на лист: крупно, если коротка
 function fitTopic(){const e=$('dtopic');if(!e||!e.scrollHeight)return;for(let z=20;z>=11;z-=1){e.style.setProperty('--fz',z);if(e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1)break}}
-addEventListener('resize',fitTopic);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTopic);
+addEventListener('resize',fitTopic);try{matchMedia('(min-width:960px) and (min-aspect-ratio:1/1)').addEventListener('change',()=>{if(ui.tab==='today')render()})}catch(e){}   // поворот экрана: предметы раскладываются заново
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTopic);
 function deskTick(){const e=$('dwhen'),busy=$('sheet').style.display==='flex'||document.activeElement&&/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName);
   if(!busy&&ymd(new Date())!==TODAY){location.reload();return}   // настал новый день: TODAY считается при загрузке
   if(ui.tab!=='today'||!e||!e.dataset||!e.dataset.cd)return;const[k,d]=e.dataset.cd.split('|'),g=S.groups[k],K=desk();if(!busy&&(K.k!==k||K.d!==d)){render();return}e.textContent=whenText(g,d);$('dial').innerHTML=dial(g,d)}

@@ -17,13 +17,16 @@ def go(v,w,k):
     return x[:S*9].reshape(Hh,W,3,3),x[S*9:S*18].reshape(Hh,W,3,3),x[S*18:S*19].reshape(Hh,W,1),ky
 def tone(c):return np.where(c>.62,.62+.38*(1-np.exp(-(c-.62)/.38)),c)
 mixl=lambda b,q:sum(b[...,i,:]*np.array(q[t]) for i,t in enumerate('dkl'))
+def calm(c):   # одиночные точки на рёбрах: не ярче и не темнее второго по силе соседа
+    p=np.pad(c,((1,1),(1,1),(0,0)),'edge');h,w=c.shape[:2];n=np.sort(np.stack([p[1+y:h+1+y,1+x:w+1+x] for y in(-1,0,1) for x in(-1,0,1) if x or y]),0)
+    return np.clip(c,n[1],n[6])
 dith=lambda s:np.random.default_rng(1).random(s+(1,))-.5
 for v in a.v.split(','):
     k=a.k or (2.5 if v=='p' else 1.5)
     if a.only in('','base'):
         ob,gd,cv,ky=go(v,'base',k)
         for t,q in TH.items():
-            im=srgb(np.clip(tone(mixl(ob,q)),0,1))*255+dith(ob.shape[:2])*.9
+            im=calm(calm(srgb(np.clip(tone(mixl(ob,q)),0,1))))*255+dith(ob.shape[:2])*.9
             Image.fromarray((im.clip(0,255)+.5).clip(0,255).astype('u1')).save(f'{a.out}/{v}-{t}.webp',quality=82,method=6)
     if a.only in('','spr'):
         fr=[go(v,'glass',k)]+[go(v,w,k) for w in SPR];
@@ -33,7 +36,7 @@ for v in a.v.split(','):
                 hw=ob.shape[:2]
                 if i==0:   # блик: белый с прозрачностью по яркости
                     g=srgb(np.clip(mixl(ob,q)*1.5,0,1)).mean(-1,keepdims=True)*.8;ims.append(np.concatenate([np.full(hw+(3,),255.),g*255],-1));continue
-                c=srgb(np.clip(tone(mixl(ob,q)),0,1));L=np.array([.3,.5,.2]);g=mixl(gd,q)@L;free=g[cv[...,0]<.01]
+                c=calm(srgb(np.clip(tone(mixl(ob,q)),0,1)));L=np.array([.3,.5,.2]);g=mixl(gd,q)@L;free=g[cv[...,0]<.01]
                 # сколько света дошло бы без предмета: по краю кадра, плоскостью
                 yy,xx=np.mgrid[0:hw[0],0:hw[1]];e=np.zeros(hw,bool);b=max(3,int(2*k));e[:b]=e[:,:b]=True;e&=(cv[...,0]<.01)&(g>=0)
                 M=np.stack([np.ones(e.sum()),xx[e],yy[e]],1);cf=np.linalg.lstsq(M,g[e],rcond=None)[0];ref=np.maximum(cf[0]+cf[1]*xx+cf[2]*yy,1e-4)

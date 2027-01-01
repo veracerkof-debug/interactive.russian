@@ -183,7 +183,7 @@ function vToday(){
   const big=(tab,box,a)=>`<button class="big" data-tab="${tab}" style="${KD.hit(T.box[box])}" aria-label="${a}"></button>`;
   h+=big('book','tb','Учебник русского языка. Открыть')+`<div ${sf('tb','tbk')} aria-hidden="true"><b>Русский язык</b><span>учебник</span><small>${pg?'с. '+pg:''}</small></div>`
    +big('prog','plan','План: пройдено '+pn+' из '+pa+'. Открыть')+`<div ${sf('plan','pln')} aria-hidden="true"><b>План</b><span>${pn} из ${pa} тем</span><i style="--d:${pa?pn/pa:0}"></i></div>`
-   +big('zad','zad','Задания. '+(zl?zl.title+': сдали '+zd+' из '+zr.length+'. ':'')+'Открыть')+`<div ${sf('zad','zdn')} aria-hidden="true"><b>Задания</b><span>${zl?`сдали ${zd} из ${zr.length}`:'по ссылке, с&nbsp;проверкой'}</span>${xa.length?`<span>личные: ${xa.filter(x=>x.done).length} из ${xa.length}</span>`:''}</div>`;
+   +big('zad','zad','Задания. '+(zl?zl.title+': сдали '+zd+' из '+zr.length+'. ':'')+'Открыть')+`<div ${sf('zad','zdn')} aria-hidden="true"><b>Задания</b><span>${zl?`сдали ${zd} из ${zr.length}`:'по ссылке, с&nbsp;проверкой'}</span>${xa.length?`<span>личные: ${xa.filter(x=>x.done).length}/${xa.length}</span>`:''}</div>`;
   const rp=repNow(g,Z),ent=entOf(g,k),un1=ent?ent.log.filter(s=>{const c=issOf(k,s.id);return c&&!c.ok}).length:0,nw=ent&&ent.new.length?['Вход учеников','Выдать логины: '+ent.new.length]:un1?['Вход учеников','Разослать карточки: '+un1]:null;
   const bn=i=>v==='p'&&!two?'solo'+i:'book'+i,slip=(at,a,b)=>thing('slip','slp',at,`<small>${a}</small><span>${b}</span>`);
   if(hv.length){const ck=yes+no.length;h+=thing('stack','stk',`data-lift="h" aria-label="Домашнее: ${ck?'сдано '+yes+' из '+hv.length+(un?', не проверено '+un:''):'не проверено'}. Открыть список"`,`<span>домашнее</span><b>${ck?yes:hv.length}</b><span>${ck?'сдали из '+hv.length:'проверить'}</span>`);
@@ -1074,7 +1074,7 @@ async function xLoad(gid,force){if(!auth||!teacher)return;ui.ext=ui.ext||{};cons
   if((e.list.length||force)&&$('sheet').style.display!=='flex'&&(ui.tab==='zad'||ui.tab==='journal'||ui.tab==='today'&&!KD.near.el)){render.skip=true;render();render.skip=false}}
 // где ученик чаще ошибается: тесты заданий ниже 70 % и темы уроков с тройками и двойками. Подсказка, решает учитель
 function weakOf(g,sid){const s=g.students.find(x=>x.id===sid),by={};if(!s)return[];const put=(c,w,k)=>{if(BCH[c]&&(!by[c]||by[c].k<k))by[c]={ch:c,w,k}};
-  (((ui.zad||{})[ui.gid]||{}).list||[]).forEach(a=>{const r=zRows(g,a).find(r=>r.s&&r.s.id===sid),t=r&&r.t;if(t&&+t.max&&t.score/t.max<.7)put(a.chapter,'тест '+(+t.score)+' из '+(+t.max),1-t.score/t.max)});
+  (((ui.zad||{})[ui.gid]||{}).list||[]).forEach(a=>{const r=zRows(g,a).find(r=>r.s&&r.s.id===sid),t=r&&r.t;if(t&&t.status==='done'&&t.score!=null&&+t.max&&t.score/t.max<.7)put(a.chapter,'тест '+(+t.score)+' из '+(+t.max),1-t.score/t.max)});
   const T={};Object.values(g.lessons).forEach(L=>{const m=L.marks&&L.marks[sid];if(m&&L.topicId)(T[L.topicId]=T[L.topicId]||[]).push(m)});
   for(const id in T){const t=topicById(g,id),a=T[id].reduce((x,y)=>x+y,0)/T[id].length;if(t&&a<3.5)put(t.book&&t.book.ch||(KB.has()?KB.chap(t.title):''),'отметки '+T[id].slice(-3).join(', '),(5-a)/5)}
   return Object.values(by).sort((a,b)=>b.k-a.k).slice(0,3)}

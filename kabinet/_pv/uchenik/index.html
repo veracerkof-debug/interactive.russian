@@ -142,10 +142,10 @@ function draw(){
   const todo=D.tasks.filter(t=>!t.done).sort((x,y)=>(x.due||'9').localeCompare(y.due||'9')),ready=D.tasks.filter(t=>t.done),t0=todo[0],r=['I','II','III','IV'];
   // порядок: что сделать сейчас → какая выходит → отметки → долги
   let h=`<div class="c5 ca"><div><h1>${esc(D.name)}</h1><p class="mut">${esc(D.group)}, русский язык</p></div>
-  ${t0?`<div class="now1"><p>Сделать задание</p><h2>${esc(t0.title)}</h2><p>${dl(t0)}</p><a class="btn" href="../zadanie/#${esc(t0.code)}">Сделать</a></div>${todo.length>1?`<ul class="tk">${todo.slice(1).map(t=>`<li><span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a><small>${dl(t)}</small></span></li>`).join('')}</ul>`:''}`:''}
+  ${t0?`<div class="now1"><p>Задание на сайте</p><h2>${esc(t0.title)}</h2><p>${dl(t0)}</p><a class="btn" href="../zadanie/#${esc(t0.code)}">Сделать</a></div>${todo.length>1?`<ul class="tk">${todo.slice(1).map(t=>`<li><span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a><small>${dl(t)}</small></span></li>`).join('')}</ul>`:''}`:''}
   <div class="qs" role="group" aria-label="Четверть">${r.map((x,i)=>`<button aria-pressed="${i===qi}" class="${i===qi?'on':''}" data-q="${i}" aria-label="${x} четверть">${x}</button>`).join('')}<span class="mut">четверть</span></div>
   ${avg?`<div><p>Средний балл за ${r[qi]} четверть</p><b class="bigv">${G.avg(avg)}</b><p>${esc(G.up(ms))}</p></div>`:''}</div><div class="c7 qt">`;
-  h+=G.quarter(LL.map(l=>{const o={d:nice(l.d),mon:MON[+l.d.split('-')[1]-1],ab:l.ab,m:l.ab?0:l.m||0,w:WS[l.wt]||'',hw:l.hw&&!l.ab?(l.done===true?'y':l.done===false?'n':''):'',hwt:l.hw};o.tip=o.d+', '+(WT[l.wt]||'на уроке')+': '+(l.ab?'пропуск':l.m||'без отметки');return o}));
+  h+=G.quarter(LL.map(l=>{const o={d:nice(l.d),mon:MON[+l.d.split('-')[1]-1],ab:l.ab,m:l.ab?0:l.m||0,w:WS[l.wt]||'',hw:l.hw&&!l.ab?(l.done===true?'y':l.done===false?'n':''):'',hwt:l.hw};o.tip=(l.ab?'Пропуск':l.m||'Без отметки')+', '+(WT[l.wt]||'на уроке')+' '+o.d;return o}));
   if(ready.length)h+=`<section><h3>Сделанные задания</h3><ul class="tk">${ready.map(t=>`<li>${t.grade?`<b class="g${t.grade<=2?' lo':''}">${t.grade}</b>`:G.pen('y')}<span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a></span></li>`).join('')}</ul></section>`;
   h+=`<p style="margin-top:32px"><button data-out>Выйти</button></p><p class="mut small" style="margin-top:16px">Не входите в чужой аккаунт и не сообщайте свой пароль. <a href="../dokumenty/polozhenie.html">Положение об обработке данных</a></p></div>`;
   app.innerHTML='<div class="grid pg enter">'+h+'</div>';

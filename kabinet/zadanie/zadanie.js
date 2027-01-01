@@ -95,7 +95,7 @@ function drawTrain(){
  const q=cur.q,tr=run.steps.train,need=Math.min(A.rules.nTrain,cur.pool.length),answered=cur.ans!=null;
  app.innerHTML=`<div class="row sb"><button class="btn sec" id="bk">${esc(T('z.back'))}</button>${tr.tot?`<span class="chip">${esc(T('z.tr.score',{k:tr.ok,n:tr.tot}))}</span>`:''}</div>
  <div class="card" style="margin-top:12px"><p class="small mut">${esc(T('z.tr.of',{i:Math.min(tr.tot+(answered?0:1),Math.max(need,tr.tot+1)),n:Math.max(need,tr.tot+(answered?0:1))}))}${q.q?'. '+esc(q.q)+':':''}</p>
- <div class="dom-q">${gapH(q.w)}</div>${q.o.map((o,j)=>`<button class="opt ${answered?(o===q.a?'good':o===cur.ans?'wrong':''):''}" data-o="${j}" ${answered?'disabled':''}>${answered?(o===q.a?PEN('y'):o===cur.ans?PEN('n'):''):''}${gapH(o)}</button>`).join('')}
+ <div class="dom-q">${gapH(q.w)}</div>${q.o.map((o,j)=>`<button class="opt ${answered?(o===q.a?'good':o===cur.ans?'wrong':''):''}" data-o="${j}" ${answered?'disabled':''}>${answered?(o===q.a?PEN('y'):o===cur.ans?PEN('n'):''):''}${gapH(o)}${answered&&o===cur.ans?`<small class="mine">${esc(T('z.tr.mine'))}</small>`:''}</button>`).join('')}
  ${answered?`<div class="fb ${cur.ans===q.a?'ok':'bad'}"><b>${esc(cur.ans===q.a?T('z.tr.ok'):T('z.tr.bad',{a:q.a}))}</b>${q.why?'<br>'+esc(q.why):''}</div>`:''}</div>
  ${answered?`<div class="row">${tr.tot>=need?`<button class="btn" id="fn">${esc(T('z.tr.finish'))}</button>`:''}<button class="btn${tr.tot>=need?' sec':''}" id="nx">${esc(T(tr.tot>=need?'z.tr.more':'z.next'))}</button></div>`:''}`;
  $('bk').onclick=()=>{view='hub';draw()};

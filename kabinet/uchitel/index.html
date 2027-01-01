@@ -86,7 +86,7 @@ function change(gid,fn,msg){
   dirty.add(gid);persistLocal();saveDirty();queueSave();if(!change.q)render();change.q=0;
   if(msg)toast(msg);
 }
-function toast(m){$('tmsg').textContent=m;$('toast').style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',4000)}
+function toast(m){$('tmsg').textContent=m;$('toast').style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',7000)}
 $('tundo').onclick=()=>{if(!undoStack)return;if(undoStack.all){S.groups=JSON.parse(undoStack.all);ORDER.forEach(k=>dirty.add(k))}else{S.groups[undoStack.gid]=JSON.parse(undoStack.prev);dirty.add(undoStack.gid)}if($('ai').style.display==='flex'){AI.msgs.forEach(m=>{if(m.applied)m.applied=null});aiRender()}undoStack=null;persistLocal();queueSave();render();$('toast').style.display='none'};
 function queueSave(){clearTimeout(saveT);saveT=setTimeout(flush,700)}
 
@@ -124,8 +124,10 @@ const WS={sr:'с/р',kr:'к/р',t:'тест',d:'дикт',s:'соч',z:'зач'}
 function beats(g,st,ds){return ds.filter(d=>g.lessons[d]&&d<=TODAY).map(d=>{const L=g.lessons[d],w=wtOf(L),o={d:dm(d),mon:MON[pd(d).getMonth()].slice(0,3)};
   o.ab=L.absent.includes(st.id);o.m=o.ab?0:L.marks[st.id]||0;o.w=WS[w[0]]||'';
   const v=L.hw&&d<TODAY&&!o.ab?(L.done||{})[st.id]:undefined;o.hw=v===true?'y':v===false?'n':'';o.hwt=L.hw;
-  o.tip=o.d+', '+(w[0]==='u'?'на уроке':w[1].toLowerCase())+': '+(o.ab?'пропуск':o.m?o.m:'без отметки');return o})}
-const last=(g,st,n)=>Object.keys(g.lessons).sort().filter(d=>d<TODAY).map(d=>g.lessons[d].marks[st.id]).filter(Number).slice(-(n||5));
+  o.tip=(o.ab?'Пропуск':o.m||'Без отметки')+', '+(w[0]==='u'?'на уроке':w[1].toLowerCase())+' '+o.d;return o})}
+const last=(g,st,n,before)=>Object.keys(g.lessons).sort().filter(d=>d<(before||'9')).map(d=>g.lessons[d].marks[st.id]).filter(Number).slice(-n);
+// список по алфавиту, как в бумажном журнале
+const abc=g=>g.students.slice().sort((a,b)=>a.name.localeCompare(b.name,'ru'));
 function whenHTML(g,d){const now=new Date(),[a,b]=String(g.time||'0:0').split(':').map(Number),left=a*60+(b||0)-now.getHours()*60-now.getMinutes(),w=pd(d).getDay(),t0=d===TODAY;
   const day=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'][w];
   return `<p class="wh">${esc(g.name)}, урок ${t0?'сегодня':day} в</p><p class="tm">${esc(String(g.time).replace(/^0/,''))}</p><p class="wh">${t0?(left>0?through(left):'урок идёт'):pd(d).getDate()+' '+MON[pd(d).getMonth()]}</p>`}
@@ -147,9 +149,9 @@ function vToday(){
   const yes=hv?hv.filter(x=>x[1]==='y').length:0,un=hv?hv.length-yes-no.length:0,ord={n:0,y:1,'':2};
   const hw=!hv?'<p class="mut">К этому уроку домашнего не задавали.</p>'
     :un===hv.length?`<h3>Домашнее ещё не проверено</h3><p class="mut">${esc(P.hw)}</p>`
-    :`<h3>Домашнее: сдано ${yes} из ${hv.length}</h3>${GR.tally(hv.map(x=>x[1]).sort((a,b)=>ord[a]-ord[b]),'Сдано '+yes+', не сдано '+no.length+(un?', не проверено '+un:''))}${no.length?`<p class="nos">Не сдали: <b>${esc(no.join(', '))}</b></p>`:''}${un?`<p class="mut">Не проверено: ${un}</p>`:''}`;
+    :`<h3>Домашнее: сдано ${yes} из ${hv.length}</h3>${GR.tally(hv.map(x=>x[1]).sort((a,b)=>ord[a]-ord[b]),'Сдано '+yes+', не сдано '+no.length+(un?', не проверено '+un:''))}${no.length?`<p class="nos">Не сдали: <b>${esc(no.join(', '))}</b></p>`:''}${un?`<p class="mut">Не проверено: ${un}</p>`:''}${P.absent.length?`<p class="mut">В прошлый раз не было: ${esc(g.students.map((x,i)=>P.absent.includes(x.id)?sn[i]:'').filter(Boolean).join(', '))}</p>`:''}`;
   h+=`<section class="today ca" aria-label="Ближайший урок">
-  <div class="dl" data-cd="${k}|${d}">${whenHTML(g,d)}</div>
+  <div class="dl"><div data-cd="${k}|${d}">${whenHTML(g,d)}</div>${q[1]&&q[1][1]===d?`<p class="mut">Потом ${esc(S.groups[q[1][0]].name.toLowerCase().replace(/ \S+$/,x=>x.toUpperCase()))} в ${esc(String(S.groups[q[1][0]].time).replace(/^0/,''))}</p>`:''}</div>
   <h2 class="tt">${esc(t?t.title:'Тема не выбрана')}</h2>
   <div class="hwc">${hw}</div>
   <button class="pri wide" data-open="${k}|${d}">${d===TODAY&&!L.fin?'Начать урок':'Открыть урок'}</button></section>`;
@@ -160,15 +162,15 @@ function vLesson(){
   const g=G(),d=ui.date,L=lesson(g,d),t=topicById(g,L.topicId);
   head('Урок',true);
   const pv=prevLessonDate(g,d),P=pv?g.lessons[pv]:null;
-  let h=`<div class="grid les"><div class="c5 ca"><div class="ldate"><button data-dshift="-1" aria-label="Предыдущий урок">‹</button><input type="date" id="ldate" value="${d}" aria-label="День урока"><button data-dshift="1" aria-label="Следующий урок">›</button></div>`;
+  let h=`<div class="grid les"><div class="c5 ca"><div class="ldate"><button data-dshift="-1" aria-label="Предыдущий урок">‹</button><label class="dt">${DAYF[pd(d).getDay()][0].toUpperCase()+DAYF[pd(d).getDay()].slice(1)}, ${pd(d).getDate()} ${MON[pd(d).getMonth()]}<input type="date" id="ldate" value="${d}" aria-label="День урока" onclick="try{this.showPicker()}catch(e){}"></label><button data-dshift="1" aria-label="Следующий урок">›</button></div>`;
   h+=`<div><h2>${esc(t?t.title:'Тема не выбрана')}</h2>${t&&t.book?`<p style="margin-top:8px"><a class="lnk" href="${urlTheory(t.book.ch,t.book.lid)}" target="_blank" rel="noopener">Открыть тему в учебнике</a></p>`:''}<details class="more"><summary>Сменить тему</summary><select id="ltopic" aria-label="Тема урока">${g.topics.map(x=>`<option value="${x.id}" ${x.id===L.topicId?'selected':''}>${esc(x.title)}</option>`).join('')}</select></details></div>`;
   const sd=L.steps.filter(x=>x.done).length;
   h+=`<details class="more"${ui.stepEd?' open':''} data-keep="stepEd"><summary>План урока: ${sd} из ${L.steps.length}</summary><div class="card">${L.steps.map((s,i)=>`<div class="step ${s.done?'done':''}"><label><input type="checkbox" data-step="${i}" ${s.done?'checked':''}><span>${esc(s.t)}</span></label><button class="ghost del" data-delstep="${i}" aria-label="Удалить шаг">✕</button></div>`).join('')}</div>
   <div class="row2"><input id="newstep" placeholder="Новый шаг" aria-label="Новый шаг"><button data-addstep>Добавить</button></div></details></div>`;
-  h+=`<div class="c7">${P&&P.hw?`<p class="mut clh">Проверить домашнее: ${esc(P.hw)}</p>${(P.hwItems||[]).map(it=>`<p>${hwLinks(it)}</p>`).join('')}`:''}<div class="ca">${g.students.map(s=>{const ab=L.absent.includes(s.id),m=L.marks[s.id],dot=L.dots.includes(s.id);const hv=P&&P.hw?(P.done||{})[s.id]:undefined;
-    return `<div class="st ${ab?'abs':''}${s.name.split(/[\s-]+/).some(w=>w.length>13)?' lg':''}"><div class="nm">${esc(s.name)}</div>
+  h+=`<div class="c7">${P&&P.hw?`<p class="mut clh">Проверить домашнее: ${esc(P.hw)}</p>${(P.hwItems||[]).map(it=>`<p>${hwLinks(it)}</p>`).join('')}`:''}<div class="ca">${abc(g).map(s=>{const ab=L.absent.includes(s.id),m=L.marks[s.id],dot=L.dots.includes(s.id);const hv=P&&P.hw?(P.done||{})[s.id]:undefined;
+    return `<div class="st ${ab?'abs':''}${s.name.split(/[\s-]+/).some(w=>w.length>13)?' lg':''}"><div class="nm">${esc(s.name)}${P&&P.dots.includes(s.id)&&!m&&!ab?'<small class="warn">спросить сегодня</small>':''}</div>
     <div class="mk"><button class="n ${ab?'sel':''}" data-abs="${s.id}" aria-pressed="${ab}" aria-label="Нет на уроке">н</button>${[2,3,4,5].map(n=>`<button class="${m===n?'sel':''}" data-mark="${s.id}|${n}" aria-pressed="${m===n}"${ab?' disabled':''}>${n}</button>`).join('')}</div>
-    <div class="sm">${P&&P.hw?(P.absent.includes(s.id)&&hv===undefined?'<span class="tog na">в прошлый раз н</span>':`<button class="tog ${hv===true?'yes':hv===false?'no':''}" data-hwd="${s.id}" aria-label="Домашнее: ${hv===true?'сдано':hv===false?'не сдано':'не проверено'}">${hv===true?GR.pen('y')+'сдано':hv===false?GR.pen('n')+'не сдано':'домашнее?'}</button>`):''}${GR.line(last(g,s),'было')}<button class="ask ${dot?'sel':''}" data-dot="${s.id}" aria-pressed="${dot}"${ab?' disabled':''}>спросить</button></div></div>`}).join('')}</div></div>`;
+    <div class="sm">${P&&P.hw?`<button class="tog ${hv===true?'yes':hv===false?'no':''}" data-hwd="${s.id}" aria-label="Домашнее: ${hv===true?'сдано':hv===false?'не сдано':'не проверено'}">${hv===true?GR.pen('y')+'сдано':hv===false?GR.pen('n')+'не сдано':'домашнее?'}</button>`:''}${GR.line(last(g,s,4,d),'было')}<button class="ask ${dot?'sel':''}" data-dot="${s.id}" aria-pressed="${dot}"${ab?' disabled':''}>${dot?'спрошу потом':'спросить потом'}</button></div></div>`}).join('')}</div></div>`;
   h+=`<div class="c5"><h3>Домашнее задание</h3>${(L.hwItems||[]).map((it,i)=>`<div class="hwi row2"><span style="flex:1">${esc(hwText(it))}<br>${hwLinks(it)}</span><button class="ghost x" data-delhw="${i}" aria-label="Убрать из домашки">✕</button></div>`).join('')}<textarea id="lhw" placeholder="Что задать к следующему уроку" aria-label="Домашнее задание">${esc(L.hw)}</textarea><p style="margin-top:8px"><button data-tab="book">Выбрать из учебника</button></p>`;
   h+=`<details class="more"${L.note?' open':''}><summary>Заметка к уроку</summary><textarea id="lnote" placeholder="Что не успели, что плохо поняли" aria-label="Заметка к уроку">${esc(L.note)}</textarea></details>`;
   h+=`<div class="fin">${L.fin?`<p class="mut">Урок завершён.</p><p style="margin-top:8px"><button data-reopen>Открыть урок снова</button></p>`:`<button class="pri wide" data-finish>Завершить урок</button>`}</div></div></div>`;
@@ -184,7 +186,7 @@ function vProg(){
   const nowT=curTopic(g);
   const left=g.topics.filter(t=>t.status!=='done'),need=left.reduce((a,t)=>a+(t.n||1),0),have=quarters().reduce((a,[x,y])=>{let n=0;for(let d=pd(x>TODAY?x:TODAY);ymd(d)<=y;d.setDate(d.getDate()+1))if(g.days.includes(d.getDay()))n++;return a+n},0);
   let h=`<div class="c8">${g.topics.length?GR.path(g.topics.map(t=>t===nowT?'now':t.status==='done'?'done':''),nowT?'Сейчас тема '+(g.topics.indexOf(nowT)+1)+' из '+st.total:'Пройдены все темы: '+st.total):''}
-  <h2>${left.length?'Осталось '+left.length+' '+pl(left.length,'тема','темы','тем')+' на '+need+' '+pl(need,'урок','урока','уроков'):g.topics.length?'Все темы пройдены':'Тем пока нет'}</h2><p class="${need>have?'warn':'mut'}">${left.length?(need>have?'Не хватает '+(need-have)+' '+pl(need-have,'урока','уроков','уроков')+': ':'')+'до 25 мая по расписанию '+have+' '+pl(have,'урок','урока','уроков'):''}</p>`;
+  <h2>${left.length?'Осталось '+left.length+' '+pl(left.length,'тема','темы','тем')+', это '+need+' '+pl(need,'урок','урока','уроков'):g.topics.length?'Все темы пройдены':'Тем пока нет'}</h2><p class="${need>have?'warn':'mut'}">${left.length?(need>have?'Не успеваем: ':'Успеваем: ')+'до 25 мая по расписанию ещё '+have+' '+pl(have,'урок','урока','уроков'):''}</p>`;
   h+=ui.edit?`<div id="tlist" class="tlist editing">${g.topics.map(row).join('')}</div>`
     :`<div id="tlist" class="tlist">${by('now')}<div class="sv">${by('next')}</div>${st.done?`<details class="more"${ui.planDone?' open':''} data-keep="planDone"><summary>Пройдено: ${st.done}</summary>${by('done')}</details>`:''}</div>`;
   h+=`</div><div class="c4"><p class="row2"><button class="${ui.edit?'pri':''}" data-editmode>${ui.edit?'Готово':'Изменить порядок'}</button></p>${ui.edit?'':`<details class="more"${ui.planAdd?' open':''} data-keep="planAdd"><summary>Добавить тему</summary><div class="row2"><input id="newtopic" placeholder="Новая тема" aria-label="Новая тема"><button data-addtopic>Добавить</button></div><p style="margin-top:8px"><button data-tab="book">Взять из учебника</button></p></details>`}</div>`;
@@ -250,7 +252,7 @@ function vJournal(){
   else{
     h+=`<div class="jgrid"><table><thead><tr><th class="jn jtl">Вид работы</th>${ds.map(d=>{const w=wtOf(g.lessons[d]);return `<th class="jt${d===TODAY?' now':''}"><button class="wt wt-${w[0]}" data-ltype="${d}" title="${w[1]}: нажми, чтобы сменить вид работы" aria-label="${short(d)}: ${w[1]}">${w[2]||'·'}</button></th>`}).join('')}<th class="js" rowspan="2">Ср.</th><th class="js" rowspan="2">Н</th></tr>
     <tr><th class="jn">Ученик</th>${ds.map(d=>`<th class="jh${d===TODAY?' now':''}"><button class="jd" data-open="${ui.gid}|${d}" aria-label="Открыть урок ${short(d)}">${pd(d).getDate()}<small>${MON[pd(d).getMonth()].slice(0,3)}</small></button></th>`).join('')}</tr></thead><tbody>
-    ${g.students.map(st=>{const q=qStat(g,st.id,ds);return `<tr><th class="jn"><button data-jstu="${st.id}">${esc(st.name)}</button></th>${ds.map(d=>{const L=g.lessons[d];const v=L?(L.absent.includes(st.id)?'н':L.marks[st.id]||(L.dots.includes(st.id)?'•':'')):'';return `<td class="${d===TODAY?'now':''}"><button class="jc ${v==='н'?'ab':v>=4?'hi':v&&v<=2?'lo':''}" data-jc="${st.id}|${d}" aria-label="${esc(st.name)}, ${short(d)}: ${v||'пусто'}"><span>${v}</span></button></td>`}).join('')}<td class="js"><b class="${q.avg&&q.avg<3?'lo':''}">${q.avg?GR.num(q.avg):'–'}</b></td><td class="js">${q.ab||''}</td></tr>`}).join('')}
+    ${abc(g).map(st=>{const q=qStat(g,st.id,ds);return `<tr><th class="jn"><button data-jstu="${st.id}">${esc(st.name)}</button></th>${ds.map(d=>{const L=g.lessons[d];const v=L?(L.absent.includes(st.id)?'н':L.marks[st.id]||(L.dots.includes(st.id)?'•':'')):'';return `<td class="${d===TODAY?'now':''}"><button class="jc ${v==='н'?'ab':v>=4?'hi':v&&v<=2?'lo':''}" data-jc="${st.id}|${d}" aria-label="${esc(st.name)}, ${short(d)}: ${v||'пусто'}"><span>${v}</span></button></td>`}).join('')}<td class="js"><b class="${q.avg&&q.avg<3?'lo':''}">${q.avg?GR.num(q.avg):'–'}</b></td><td class="js">${q.ab||''}</td></tr>`}).join('')}
     </tbody></table></div>`;
   }
   return h;
@@ -278,14 +280,14 @@ function cellSheet(sid,d){
   const g=G(),st=g.students.find(s=>s.id===sid),L=g.lessons[d],cur=L?(L.absent.includes(sid)?'н':L.marks[sid]||''):'';
   $('sin').innerHTML=`<div class="row2" ><div class="cname" style="flex:1"><h2>${esc(st.name)}</h2><span class="mut">${esc(nice(d))}, ${wtOf(L)[1].toLowerCase()}</span></div><button data-close>Готово</button></div>
   <div class="mpick">${[5,4,3,2].map(m=>`<button data-cm="${m}" class="${cur==m?'sel':''}">${m}</button>`).join('')}<button data-cm="н" class="${cur==='н'?'sel':''}">н</button><button data-cm="x" aria-label="Очистить">✕</button></div>
-  ${g.students.indexOf(st)<g.students.length-1?'<p class="mut note">После выбора откроется следующий ученик.</p>':''}`;
+  ${abc(g).pop()!==st?'<p class="mut note">После выбора откроется следующий ученик.</p>':''}`;
   $('sheet').style.display='flex';$('sheet').dataset.cell=sid+'|'+d;
 }
 function vPeople(inner){
   const g=G(),db_=debts(g);if(!inner)head('Ученики',true);
   let h=vEntry(g);
   const pq=qDates(g,ui.jq==null?curQ():ui.jq);
-  h+=g.students.map(s=>{const a=qStat(g,s.id,pq).avg;return `<div class="stline"><button class="card" data-stu="${s.id}"><div class="row2" style="justify-content:space-between"><strong>${esc(s.name)}</strong><span class="pa">${GR.line(last(g,s))}${a?'<b>'+GR.num(a)+'</b>':'<span class="mut">нет отметок</span>'}</span></div><div class="mut">Пропусков: ${absCount(g,s.id)}, долгов: ${(db_[s.id]||[]).length}, заметок: ${s.notes.length}</div></button>${stAuthBtn(g,s)}</div>`}).join('');
+  h+=g.students.map(s=>{const a=qStat(g,s.id,pq).avg;return `<div class="stline"><button class="card" data-stu="${s.id}"><div class="row2" style="justify-content:space-between"><strong>${esc(s.name)}</strong><span class="pa">${GR.line(last(g,s,6))}${a?'<b>'+GR.num(a)+'</b>':'<span class="mut">нет отметок</span>'}</span></div><div class="mut">Пропусков: ${absCount(g,s.id)}, долгов: ${(db_[s.id]||[]).length}, заметок: ${s.notes.length}</div></button>${stAuthBtn(g,s)}</div>`}).join('');
   h+=`<div class="row2" style="margin-top:10px"><input id="newstu" placeholder="Имя нового ученика" style="flex:1"><button data-addstu>Добавить</button></div>`;
   h+=`<details class="more"${ui.paste?' open':''}><summary>Вставить список учеников</summary><p class="mut note">По одному имени в строке, например «Иванов Иван».</p><textarea id="pastestu" rows="6" style="width:100%" placeholder="Иванов Иван&#10;Петрова Анна">${esc(ui.paste||'')}</textarea><div id="pasteprev">${pastePrev()}</div></details>`;
   h+=`<h3>Расписание группы</h3><div class="card"><div class="chips">${[1,2,3,4,5,6].map(n=>`<button class="${g.days.includes(n)?'on':''}" data-day="${n}">${DAYS[n]}</button>`).join('')}</div><label class="lbl" for="gtime">Время урока</label><input type="time" id="gtime" value="${esc(g.time)}"><label class="lbl" for="gname">Название группы</label><input id="gname" value="${esc(g.name)}"></div>`;
@@ -354,7 +356,7 @@ function openTopic(tid){
 function closeSheet(){if($('acf')&&!auth)lsSet('kab_hello','1');$('sheet').style.display='none'}
 function finishDialog(){
   const g=G(),L=lesson(g,ui.date),left=L.steps.filter(s=>!s.done);
-  $('sin').innerHTML=`<h2>Завершить урок</h2>${left.length?`<p>Не сделано шагов: ${left.length}. Они перейдут в план следующего урока.</p>`:'<p>Все шаги плана сделаны.</p>'}<p>Тема пройдена или продолжите в следующий раз?</p><div class="row2"><button class="pri" data-fin="done">Тема пройдена</button><button data-fin="cont">Продолжим</button><button data-close>Отмена</button></div>`;
+  $('sin').innerHTML=`<h2>Завершить урок</h2>${left.length?`<p>Из плана урока не сделано: ${left.length}. Это перейдёт на следующий урок.</p>`:'<p>Все шаги плана сделаны.</p>'}<p>Что с темой?</p><div class="row2"><button class="pri" data-fin="done">Тема пройдена</button><button data-fin="cont">Продолжим в следующий раз</button><button data-close>Отмена</button></div>`;
   $('sheet').style.display='flex';
 }
 
@@ -415,7 +417,7 @@ document.addEventListener('click',e=>{
   if(D.ltype){const d=D.ltype;change(gid,g=>{const L=lesson(g,d,true),i=WT.findIndex(w=>w[0]===(L.wt||'u'));L.wt=WT[(i+1)%WT.length][0]},null);return}
   if(D.jc){const[sid,d]=D.jc.split('|');cellSheet(sid,d);return}
   if(D.cm){const[sid,d]=$('sheet').dataset.cell.split('|'),v=D.cm;change(gid,g=>{const L=lesson(g,d,true);L.absent=L.absent.filter(x=>x!==sid);delete L.marks[sid];if(v==='н')L.absent.push(sid);else if(v!=='x')L.marks[sid]=+v});
-    const st=G().students,i=st.findIndex(x=>x.id===sid);if(v!=='x'&&i<st.length-1)cellSheet(st[i+1].id,d);else closeSheet();return}
+    const st=abc(G()),i=st.findIndex(x=>x.id===sid);if(v!=='x'&&i<st.length-1)cellSheet(st[i+1].id,d);else closeSheet();return}
   if('entre' in D){loadEntry(ui.gid,true);return}
   if('entcopy' in D){copyText(STU_URL,'Ссылка для учеников скопирована');return}
   if('entnew' in D){if(!confirm('Сделать новый код группы? Старый перестанет работать для первого входа.'))return;rpc('kab_group_code',{gkey:ui.gid,renew:true}).then(c=>{ui.ent[ui.gid].code=c;render();note('Новый код: '+c)}).catch(e=>note('Не получилось: '+e.message));return}
@@ -808,7 +810,7 @@ function vZad(){
     const rows=zRows(g,a),mine=rows.filter(r=>r.s),done=mine.filter(r=>r.t&&r.t.status==='done').length;
     const late=a.due&&a.due<TODAY&&done<mine.length;
     const open=ui.zopen===a.code;
-    let c=`<div class="card zcard c6"><button class="zhead" data-zopen="${a.code}" aria-expanded="${open}"><div><b>${esc(a.title)}</b><br><span class="mut">${esc(chTitle(a.chapter))}${a.lessons&&a.lessons.length?', уроки '+a.lessons.join(', '):''}${a.due?'<br>до '+dm(a.due):''}</span></div><span class="num${late?' red':''}">сдали ${done} из ${mine.length}</span></button>
+    let c=`<div class="card zcard c6"><button class="zhead" data-zopen="${a.code}" aria-expanded="${open}"><div><b>${esc(a.title)}</b><br><span class="mut">${esc(chTitle(a.chapter))}${a.lessons&&a.lessons.length?', уроки '+a.lessons.join(', '):''}${a.due?(late?'<br><b class="warn">срок вышел '+dm(a.due)+'</b>':'<br>до '+dm(a.due)):''}</span></div><span class="num">сдали ${done} из ${mine.length}</span></button>
     ${zPiles(a,mine,done)}
 `;
     if(open){

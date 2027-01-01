@@ -13,7 +13,7 @@ const avg=v=>v?(v<3?ringed(num(v)):num(v)):'–';
 // отметки волной: каждая цифра стоит на высоте своего значения; под ней вид работы, если это не обычный урок
 function wave(c,o){o=o||{};const a=c.filter(x=>x.m||x.ab);let mon='';if(!a.length)return '';
   return `<div class="wv${o.big?' big':''}"${o.big?` role="group" aria-label="${esc(o.label||'')}"`:' aria-hidden="true"'}>${a.map((x,i)=>{const nm=o.big&&x.mon&&x.mon!==mon?(mon=x.mon):'',
-    d=`<b class="${x.ab?'ab':x.m<=2?'lo':''}" style="--v:${x.ab?0:x.m-2};--i:${i}">${x.ab?'н':x.m}</b><small>${esc(x.w||'')}</small>${o.big?`<small class="mo">${nm}</small>`:''}`;
+    d=`<b class="${x.ab?'ab':x.m<=2?'lo':''}" style="--v:${x.ab?1:x.m-2};--i:${i}">${x.ab?'н':x.m}</b><small>${esc(x.w||'')}</small>${o.big?`<small class="mo">${nm}</small>`:''}`;
     return o.big?`<button type="button" data-tip="${esc(x.tip)}" aria-label="${esc(x.tip)}">${d}</button>`:`<span>${d}</span>`}).join('')}</div>`}
 // прошлые отметки строкой у имени
 const line=(a,cap)=>a.length?`<span class="ln">${cap?esc(cap)+' ':''}${a.map(m=>`<b class="${m<=2?'lo':''}">${m}</b>`).join(' ')}</span>`:'';
@@ -31,13 +31,13 @@ function short(names){const p=names.map(n=>String(n).trim().split(/\s+/)),c=(f,t
   return p.map(x=>c(f0,x[0])<2||!x[1]?x[0]:c(f1,f1(x))<2?f1(x)+'.':x.join(' '))}
 // четверть ученика: c — уроки {d,mon,m,ab,w,wl,hw,hwt,tip}; одинаково у учителя и у самого ученика
 function quarter(c,o){o=o||{};const ms=c.filter(x=>x.m),hw=c.filter(x=>x.hw),no=hw.filter(x=>x.hw==='n'),ab=c.filter(x=>x.ab),last=ms[ms.length-1];
-  let h=`<section data-graf><h3>Отметки</h3>${ms.length||ab.length?wave(c,{big:true,label:'Отметки по урокам'})+`<p data-tipout>${last?'Последняя: '+esc(last.tip):''}</p>`:'<p class="mut">В этой четверти отметок пока нет.</p>'}</section>`;
-  if(hw.length)h+=`<section><h3>Домашнее: сдано ${hw.length-no.length} из ${hw.length}</h3>${tally(hw.map(x=>x.hw),'Сдано '+(hw.length-no.length)+', не сдано '+no.length)}${no.length?`<ul class="ow">${no.slice().reverse().map(x=>`<li>${pen('n')}<span>${esc(x.hwt||'Домашнее')}<small>${esc(x.d)}</small></span></li>`).join('')}</ul>`:''}</section>`;
+  let h=`<section data-graf><h3>Отметки</h3>${ms.length||ab.length?wave(c,{big:true,label:'Отметки по урокам'})+`<p data-tipout>${last?'Последняя отметка: '+esc(last.tip):''}</p>`:'<p class="mut">В этой четверти отметок пока нет.</p>'}</section>`;
+  if(hw.length)h+=`<section><h3>Домашнее: сдано ${hw.length-no.length} из ${hw.length}</h3>${tally(hw.map(x=>x.hw),'Сдано '+(hw.length-no.length)+', не сдано '+no.length)}${no.length?`<p>Не сдано:</p><ul class="ow">${no.slice().reverse().map(x=>`<li>${pen('n')}<span>${esc(x.hwt||'Домашнее')}<small>задано ${esc(x.d)}</small></span></li>`).join('')}</ul>`:''}</section>`;
   if(c.length)h+=`<section><h3>${ab.length?'Пропусков: '+ab.length:'Без пропусков'}</h3>${ab.length?`<p class="mut">${ab.map(x=>esc(x.d)).join(', ')}</p>`:''}</section>`;
   return h}
-// сколько пятёрок поднимут средний до ближайшей половины: чистый счёт, без обещаний
-function up(m){const n=m.length,s=m.reduce((a,b)=>a+b,0),v=n?s/n:0;if(!n||v>=4.5)return '';const t=v>=3.5?4.5:v>=2.5?3.5:2.5,k=Math.ceil((t*n-s)/(5-t)-1e-9);if(k<1||k>9)return '';
-  return `Ещё ${k===1?'одна пятёрка':k+' '+pl(k,'пятёрка','пятёрки','пятёрок')}, и средний станет ${num((s+5*k)/(n+k))}.`}
+// округлённый балл и сколько пятёрок до следующего: чистый счёт, без обещаний
+function up(m){const n=m.length,s=m.reduce((a,b)=>a+b,0),v=n?s/n:0;if(!n)return '';if(v>=4.5)return 'Округлённо это 5.';const r='Округлённо это '+Math.round(v+1e-9)+'.',t=v>=3.5?4.5:v>=2.5?3.5:2.5,k=Math.ceil((t*n-s)/(5-t)-1e-9);if(k<1||k>9)return r;
+  return `${r} Ещё ${k===1?'одна пятёрка':k+' '+pl(k,'пятёрка','пятёрки','пятёрок')}, и будет ${t+.5}.`}
 function tip(e){const b=e.target.closest&&e.target.closest('[data-tip]');if(!b)return;const g=b.closest('[data-graf]'),o=g&&g.querySelector('[data-tipout]');if(!o)return;
   if(e.type==='pointerover'&&e.pointerType!=='mouse')return;
   g.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'));b.classList.add('cur');o.textContent=b.dataset.tip;o.classList.add('on')}

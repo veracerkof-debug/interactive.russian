@@ -140,3 +140,11 @@ body[data-obj] header{visibility:hidden}body[data-obj]{overflow:hidden;backgroun
 @media(max-width:480px){.one .mk{gap:2px}.one .mk button{width:32px}.one .ask{padding:0 4px}.one .pg.sc{scrollbar-width:none}.one .st .sm{gap:8px}}
 .pickbar .in2>div:first-child{padding-right:36px}.pickbar .row2{flex-wrap:nowrap}.pickbar .row2 button{white-space:nowrap;font-size:16px;padding:0 12px}.pickbar [data-pickclear]{position:absolute;right:2px;top:2px;color:#18181A}.pickbar [data-mktopic]{background:#e0d0a8;color:#18181A}.pickbar .pri{background:#2A2A2C;color:#F4F3F0}
 .pickbar small{display:block;font-size:15px;font-weight:400;color:#4A4232}.pickbar p .ghost{min-height:44px}
+/* карточки входа: картонные карточки из ящика, логин и пароль отпечатаны крупно */
+.xch{margin-top:8px}.xch button{background:var(--soft);color:var(--ink);font-weight:600;min-height:44px}.xch button.on{background:var(--pri);color:var(--on-pri)}.xch small{display:block;font-weight:500;opacity:.75}.xcd{margin-bottom:12px}
+.xrw{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0}.xrw>div{flex:1;min-width:0}.xrw b,.xrw div>span{display:block;overflow-wrap:anywhere}.xrw small b{display:inline}.xb{display:flex;gap:2px;flex:none;align-items:center}.xrw.dn div{opacity:.62}
+.ecs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}@media(min-width:720px){.ecs{grid-template-columns:1fr 1fr}}
+.ecd{background:rgb(255 255 255/.42);border-radius:4px;padding:12px 14px 14px;box-shadow:0 1px 3px rgb(20 12 4/.28),0 0 0 1px rgb(40 36 30/.08)}.ecd .en{display:block;font-size:17px;line-height:1.2}
+.ecd dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;margin:8px 0 0}.ecd dt{font-size:var(--t1);color:var(--mut)}.ecd dd{margin:0;font-size:20px;font-weight:700;letter-spacing:.01em;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.ecg{margin-top:14px}.ecg p{margin-top:4px}.ecg .row2{margin-top:8px}.ecd .en{padding-right:4px}.ecd p{margin-top:8px}.ecd .row2,.ecg .row2{flex-wrap:wrap;gap:8px}.ecd .row2 button,.ecg .row2 button{flex:1 1 auto;padding:0 10px;white-space:nowrap}
+.card.hol{margin:8px 0 24px}.card.hol p{margin-top:6px}.card.hol+.card{margin-bottom:20px}.card.hol+.card .row2{margin-top:8px}

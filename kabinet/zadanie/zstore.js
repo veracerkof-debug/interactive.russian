@@ -41,7 +41,8 @@ function parseHash(h){h=String(h||'').replace(/^#/,'');if(!h)return null;if(h[0]
 async function getAssignment(p){ // p — результат parseHash
  if(p.inline)return p.inline;
  const loc=db().asg[p.code];if(loc&&!remoteOn())return normAsg(loc);
- if(remoteOn()){const a=await rpc('get_assignment',{c:p.code});if(a){a.students=a.students||[];if(a.group_name&&!a.students.length){try{a.students=await rpc('group_students',{gname:a.group_name})||[]}catch(e){}}
+ if(remoteOn()){let sc=null;try{sc=(JSON.parse(localStorage.getItem('kab_student')||'null')||{}).code||null}catch(e){}   // вошедший ученик: база отдаёт только его имя
+  let a;try{a=await rpc('get_assignment',sc?{c:p.code,s:sc}:{c:p.code})}catch(e){if(!sc)throw e;a=await rpc('get_assignment',{c:p.code})}if(a){a.students=a.students||[];if(a.group_name&&!a.students.length){try{a.students=await rpc('group_students',{gname:a.group_name})||[]}catch(e){}}
    return normAsg(a)}}
  if(loc)return normAsg(loc);return null}
 

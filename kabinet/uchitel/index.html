@@ -85,7 +85,7 @@ function change(gid,fn,msg){
   fn(S.groups[gid]);
   S.groups[gid].sample=false;
   dirty.add(gid);persistLocal();saveDirty();queueSave();if(!change.q)render();change.q=0;
-  if(msg)toast(msg);
+  if(msg)toast(msg);else $('toast').style.display='none';   // «Отменить» всегда про последнее действие
 }
 function toast(m){$('tmsg').textContent=m;$('toast').style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',7000)}
 $('tundo').onclick=()=>{if(!undoStack)return;if(undoStack.all){S.groups=JSON.parse(undoStack.all);ORDER.forEach(k=>dirty.add(k))}else{S.groups[undoStack.gid]=JSON.parse(undoStack.prev);dirty.add(undoStack.gid)}if($('ai').style.display==='flex'){AI.msgs.forEach(m=>{if(m.applied)m.applied=null});aiRender()}undoStack=null;persistLocal();queueSave();render();$('toast').style.display='none'};

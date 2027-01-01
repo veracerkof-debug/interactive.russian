@@ -1,7 +1,7 @@
 // Словарь урока B1-4.3 «Приставки под-, от-, до-, за-» (модуль B1-4 «Приставочные глаголы движения», ступень Л2): [русское слово, uz (латиница 1995), en, 0, ситуация]
 // Ситуации: 0 — «Слова урока» (новые), 1 — «Повторите» (слова A1–B1-3: зайти — заходить, пришёл — ушёл, вокзал, касса, окно, мост, магазин, аптека; сигналы; предлоги).
-// Новые (10): подходить — подойти, отходить — отойти, доходить — дойти, подъезжать — подъехать, отъезжать — отъехать, доезжать — доехать, заезжать — заехать, памятник, километр, квартал. Сверены по data-vocab.js всех уроков A1-0…B1-3.6 и параллельных B1-4.1, 4.2, 4.4.
-// Из модуля (ситуация 1, тег «из модуля»): светофор (новое в B1-4.1 и 4.4), перрон (новое в B1-4.2) — в этом уроке только дан перевод; сам урок их не вводит.
+// Новые (11): подходить — подойти, отходить — отойти, доходить — дойти, подъезжать — подъехать, отъезжать — отъехать, доезжать — доехать, заезжать — заехать, памятник, километр, квартал, готовая фраза «вы дойдёте; поезд отходит от перрона». Сверены по data-vocab.js всех уроков A1-0…B1-3.6 и параллельных B1-4.1, 4.2, 4.4.
+// Из модуля (ситуация 1, тег «из модуля»): перрон (новое в B1-4.2) — в этом уроке только дан перевод; сам урок его не вводит. Светофор в уроке не используется (новое слово B1-4.1).
 // Повторите: зайти — заходить (B1-3.4), пары A2-9, места города, транспорт, сигналы, предлоги к, от, до, в, на, за.
 // Вложенных скобок нет (движок обрезает перевод по первой «)»).
 LESSON.vocab=LESSON.vocab||{};
@@ -15,11 +15,11 @@ LESSON.vocab.words=[
  ["отъезжа'ть / отъе'хать","transportda uzoqlashmoq, joʻnamoq (Авто'бус отъе'хал от остано'вки. — Avtobus bekatdan joʻnadi)","to drive away from, to pull away (Авто'бус отъе'хал от остано'вки. — The bus pulled away from the stop)",0,0],
  ["доезжа'ть / дое'хать","transportda yetib bormoq (Мы дое'хали до вокза'ла. — Biz vokzalgacha yetib bordik)","to reach by vehicle (Мы дое'хали до вокза'ла. — We reached the station)",0,0],
  ["заезжа'ть / зае'хать","yoʻlda kirib oʻtmoq (transportda) (Друг зае'хал ко мне. — Doʻstim oldimga kirib oʻtdi)","to drop in by vehicle (Друг зае'хал ко мне. — A friend dropped in on me)",0,0],
- ["светофо'р","svetofor (Авто'бус стои'т у светофо'ра. — Avtobus svetofor oldida turibdi)","traffic lights (Авто'бус стои'т у светофо'ра. — The bus is standing at the traffic lights)",0,1],
  ["перро'н","perron (По'езд стои'т у перро'на. — Poyezd perron yonida turibdi)","a platform (По'езд стои'т у перро'на. — The train is standing at the platform)",0,1],
  ["па'мятник","yodgorlik, haykal (Кейт подошла' к па'мятнику. — Keyt yodgorlikka yaqinlashdi)","a monument (Кейт подошла' к па'мятнику. — Kate walked up to the monument)",0,0],
  ["киломе'тр","kilometr (До вокза'ла пять киломе'тров. — Vokzalgacha besh kilometr)","a kilometre (До вокза'ла пять киломе'тров. — It is five kilometres to the station)",0,0],
- ["кварта'л","kvartal, uylar bloki (Апте'ка за кварта'лом. — Dorixona kvartal orqasida)","a block of houses (Апте'ка за кварта'лом. — The pharmacy is beyond the block)",0,0],
+ ["кварта'л","kvartal, uylar bloki (Мы дошли' до кварта'ла. — Biz kvartalgacha yetib bordik)","a block of houses (Мы дошли' до кварта'ла. — We got as far as the block)",0,0],
+ ["вы дойдёте; по'езд отхо'дит от перро'на","siz yetib borasiz; poyezd perrondan joʻnaydi (Вы дойдёте до перро'на за пять мину'т. — Besh daqiqada perronga yetib borasiz)","you will get as far as; the train leaves the platform (Вы дойдёте до перро'на за пять мину'т. — You will get to the platform in five minutes)",0,0],
  ["заходи'ть / зайти'; зашёл, зашла', зашли'","kirib oʻtmoq (Я зашёл в магази'н. — Men doʻkonga kirib oʻtdim)","to drop in, to stop by (Я зашёл в магази'н. — I dropped into a shop)",0,1],
  ["пришёл — ушёл, вошёл — вы'шел, прие'хал — уе'хал","keldi — ketdi, kirdi — chiqdi, (transportda) keldi — ketdi (Он пришёл. Он ушёл. — U keldi. U ketdi)","came — left, went in — went out, arrived — left by vehicle (Он пришёл. Он ушёл. — He came. He left)",0,1],
  ["идти' — ходи'ть, е'хать — е'здить","bormoq (bir yoʻnalishda), qatnamoq (Я иду'. Я хожу'. — Men ketyapman. Men qatnayman)","to go on foot, to go by vehicle (Я иду'. Я хожу'. — I am going. I go regularly)",0,1],

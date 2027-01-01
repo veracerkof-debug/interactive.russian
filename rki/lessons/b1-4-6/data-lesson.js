@@ -1,7 +1,7 @@
 // Данные урока B1-4.6 «Нести, везти, вести с приставками» (модуль B1-4 «Приставочные глаголы движения»): диалоги, ситуации, текст «Праздник у бабушки», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — со знаками ударения (апостроф после гласной; показывается через ac()). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ; тутук ʼ); -mi слитно.
 // Граница знаний: слова A1-0 … B1-3.6 и слова этого урока; пары НСВ — СВ даны готовыми (приносить — принести …), правила образования не объясняются.
-// Опоры выбора: корень — способ и объект (в руках — нёс; на машине, на такси — вёз; за руку, пешком (человек) — вёл); приставка — направление (при- — к нам, ко мне; от- — от нас, в место; у- — с собой, с места; за- — по дороге).
+// Опоры выбора: корень — способ и объект (в руках — нёс; на машине, на такси — вёз; за руку, пешком (человек) — вёл); приставка — направление (при- — к нам, ко мне, сюда; от- — от нас, в место; у- — прочь, насовсем: только в теории, таблице и текстах, в выбор не берётся; за- — по дороге, в этом уроке только нести). «С собой» — не сигнал приставки.
 // Единая формула модуля (дословно в теории): «Приста́вка ме́няет путь: прихо́дишь — ухо́дишь, вхо́дишь — выхо́дишь. Пришёл, ушёл, вошёл, вы́шел.»
 // Герои (канон docs/rki-geroi): Нодира 21 и Ахмад 22 (Самарканд; студенты — друзья; учатся в разных вузах), Алишер 12 (школьник, брат Нодиры), Рустам 48 (отец, учитель математики), Кейт 24 (Ташкент, учительница английского), Реза 34 (Ташкент, переводчик), Мария 23 и Арам 47 (Ташкент), Сергей 46 и Саша 5, Лариса 38 и Данил 6 (Ташкент). Безымянные: курьер, гид, сосед, водитель.
 {const AL=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
@@ -10,34 +10,34 @@ LESSON.dlg=[
   "t": "Диало'г 1. Пра'здник у ба'бушки",
   "l": [
    [
-    "Ноди'ра: ",
-    "Приве'т, Ахма'д! За'втра у ба'бушки пра'здник. Ты бу'дешь?",
-    "Salom, Ahmad! Ertaga buvimnikida bayram. Sen boʻlasanmi?",
-    "Hi, Ahmad! Tomorrow there is a party at Grandma's. Will you be there?"
+    "Мари'я: ",
+    "Приве'т, Кейт! За'втра у ба'бушки пра'здник. Ты бу'дешь?",
+    "Salom, Keyt! Ertaga buvimnikida bayram. Sen boʻlasanmi?",
+    "Hi, Kate! Tomorrow there is a party at Grandma's. Will you be there?"
    ],
    [
-    "Ахма'д: ",
+    "Кейт: ",
     "Приве'т! Да, я бу'ду. Что мне принести'?",
     "Salom! Ha, boʻlaman. Nima olib kelay?",
     "Hi! Yes, I will. What should I bring?"
    ],
    [
-    "Ноди'ра: ",
-    "Принеси' цветы'. А я принесу' пиро'г. И приведи' дру'га!",
-    "Gul olib kel. Men esa pirog olib kelaman. Doʻstingni ham yetaklab kel!",
+    "Мари'я: ",
+    "Принеси' цветы'. А я принесу' пиро'г. И приведи' подру'гу!",
+    "Gul olib kel. Men esa pirog olib kelaman. Doʻstingni ham boshlab kel!",
     "Bring flowers. And I will bring a pie. And bring a friend along!"
    ],
    [
-    "Ахма'д: ",
-    "Хорошо'! Я принесу' цветы' и приведу' дру'га.",
-    "Xoʻp! Men gul olib kelaman va doʻstimni yetaklab kelaman.",
+    "Кейт: ",
+    "Хорошо'! Я принесу' цветы' и приведу' подру'гу.",
+    "Xoʻp! Men gul olib kelaman va doʻstimni boshlab kelaman.",
     "OK! I will bring the flowers and bring my friend along."
    ],
    [
-    "Ноди'ра: ",
-    "Спаси'бо! У'тром я отведу' Алише'ра к ба'бушке. До за'втра!",
-    "Rahmat! Ertalab Alisherni buvimnikiga yetaklab boraman. Ertagacha!",
-    "Thanks! In the morning I will take Alisher to Grandma. See you tomorrow!"
+    "Мари'я: ",
+    "Спаси'бо! Вече'ром я отведу' ба'бушку домо'й. До за'втра!",
+    "Rahmat! Kechqurun buvimni uyga boshlab boraman. Ertagacha!",
+    "Thanks! In the evening I will take Grandma home. See you tomorrow!"
    ]
   ]
  },
@@ -58,15 +58,15 @@ LESSON.dlg=[
    ],
    [
     "Курье'р: ",
-    "Куда' принести' коро'бки — на ку'хню и'ли в ко'мнату?",
-    "Qutilarni qayerga olib kiray — oshxonagami yoki xonagami?",
-    "Where should I take the boxes — to the kitchen or to the room?"
+    "Куда' принести' паке'ты — на ку'хню и'ли в ко'мнату?",
+    "Paketlarni qayerga olib kiray — oshxonagami yoki xonagami?",
+    "Where should I take the bags — to the kitchen or to the room?"
    ],
    [
     "Мари'я: ",
-    "На ку'хню, пожа'луйста. А паке'т я отнесу' в ко'мнату сама'.",
-    "Oshxonaga, marhamat. Paketni esa xonaga oʻzim olib boraman.",
-    "To the kitchen, please. And I will take the bag to the room myself."
+    "На ку'хню, пожа'луйста. А су'мку я отнесу' в ко'мнату сама'.",
+    "Oshxonaga, marhamat. Sumkani esa xonaga oʻzim olib boraman.",
+    "To the kitchen, please. And I will take the handbag to the room myself."
    ],
    [
     "Курье'р: ",
@@ -136,9 +136,9 @@ LESSON.sit=[
     "Ahmad brought flowers. Kate brought us books."
    ],
    [
-    "Алише'р отнёс письмо' на по'чту. Го'сти унесли' с собо'й торт.",
-    "Alisher xatni pochtaga olib bordi. Mehmonlar tortni oʻzlari bilan olib ketishdi.",
-    "Alisher took the letter to the post office. The guests took the cake away with them."
+    "Алише'р отнёс письмо' на по'чту. Кейт унесла' чемода'н из ко'мнаты.",
+    "Alisher xatni pochtaga olib bordi. Keyt chamadonni xonadan olib chiqib ketdi.",
+    "Alisher took the letter to the post office. Kate took the suitcase out of the room."
    ]
   ]
  },
@@ -151,9 +151,9 @@ LESSON.sit=[
     "The courier brought us an order. Rustam drove Alisher to school in the car."
    ],
    [
-    "Ре'за отвёз госте'й на вокза'л на такси'. Ахма'д увёз с собо'й бага'ж.",
-    "Reza mehmonlarni vokzalga taksida olib bordi. Ahmad yukni oʻzi bilan olib ketdi.",
-    "Reza took the guests to the station by taxi. Ahmad took the luggage away with him."
+    "Ре'за отвёз госте'й на вокза'л на такси'. Ахма'д увёз бага'ж со двора' на такси'.",
+    "Reza mehmonlarni vokzalga taksida olib bordi. Ahmad yukni hovlidan taksida olib ketdi.",
+    "Reza took the guests to the station by taxi. Ahmad took the luggage away from the yard by taxi."
    ]
   ]
  },
@@ -162,13 +162,13 @@ LESSON.sit=[
   "l": [
    [
     "Ноди'ра привела' Алише'ра к ба'бушке. Серге'й отвёл Са'шу к врачу' за ру'ку.",
-    "Nodira Alisherni buvisinikiga yetaklab keldi. Sergey Sashani shifokorga qoʻlidan ushlab olib bordi.",
+    "Nodira Alisherni buvisinikiga boshlab keldi. Sergey Sashani shifokorga qoʻlidan ushlab olib bordi.",
     "Nodira brought Alisher to Grandma. Sergei led Sasha to the doctor by the hand."
    ],
    [
-    "Лари'са увела' Дани'ла с пло'щади. Гид отвёл тури'стов в музе'й.",
-    "Larisa Danilni maydondan yetaklab ketdi. Gid turistlarni muzeyga olib bordi.",
-    "Larisa led Danil away from the square. The guide took the tourists to the museum."
+    "Лари'са отвела' Дани'ла домо'й. Гид отвёл тури'стов в музе'й.",
+    "Larisa Danilni uyga yetaklab bordi. Gid turistlarni muzeyga boshlab bordi.",
+    "Larisa took Danil home by the hand. The guide took the tourists to the museum."
    ]
   ]
  }
@@ -180,25 +180,25 @@ LESSON.text={
   "У'тром Ноди'ра отвела' Алише'ра к ба'бушке.",
   "Ахма'д принёс краси'вые цветы' и привёл дру'га.",
   "Друг принёс торт.",
-  "Курье'р привёз зака'з — фру'кты и хлеб.",
+  "Курье'р привёз зака'з — я'блоки и хлеб.",
   "Ноди'ра отнесла' паке'ты на ку'хню.",
   "Сосе'д занёс ба'бушке письмо' по доро'ге.",
   "Все бы'ли ра'ды.",
   "Ве'чером Ахма'д увёз дру'га на такси'.",
-  "Ноди'ра увела' Алише'ра домо'й.",
+  "Ноди'ра отвела' Алише'ра домо'й.",
   "Ба'бушка сказа'ла: «Спаси'бо! Приходи'те ещё!»"
  ],
  "u": [
   "Shanba kuni buvimnikida bayram boʻldi.",
-  "Ertalab Nodira Alisherni buvisinikiga yetaklab bordi.",
-  "Ahmad chiroyli gullar olib keldi va doʻstini yetaklab keldi.",
+  "Ertalab Nodira Alisherni buvisinikiga boshlab bordi.",
+  "Ahmad chiroyli gullar olib keldi va doʻstini boshlab keldi.",
   "Doʻsti tort olib keldi.",
-  "Kuryer buyurtma — meva va non olib keldi.",
+  "Kuryer buyurtma — olma va non olib keldi.",
   "Nodira paketlarni oshxonaga olib bordi.",
   "Qoʻshni yoʻlida buvisiga xat olib kirdi.",
   "Hamma xursand edi.",
   "Kechqurun Ahmad doʻstini taksida olib ketdi.",
-  "Nodira Alisherni uyga yetaklab ketdi.",
+  "Nodira Alisherni uyga boshlab bordi.",
   "Buvi dedi: «Rahmat! Yana keling!»"
  ],
  "e": [
@@ -206,24 +206,24 @@ LESSON.text={
   "In the morning Nodira took Alisher to Grandma's.",
   "Ahmad brought beautiful flowers and brought his friend along.",
   "The friend brought a cake.",
-  "The courier brought an order: fruit and bread.",
+  "The courier brought an order: apples and bread.",
   "Nodira took the bags to the kitchen.",
   "A neighbour dropped a letter off at Grandma's on his way.",
   "Everyone was glad.",
   "In the evening Ahmad took his friend away by taxi.",
-  "Nodira led Alisher home.",
+  "Nodira took Alisher home.",
   "Grandma said: «Thank you! Come again!»"
  ]
 };
 LESSON.models=[
  {
   "ru": "Ахма'д принёс цветы'. Курье'р привёз зака'з на маши'не. Ноди'ра привела' Алише'ра к ба'бушке.",
-  "uz": "Ahmad gul olib keldi. Kuryer buyurtmani mashinada olib keldi. Nodira Alisherni buvisinikiga yetaklab keldi.",
+  "uz": "Ahmad gul olib keldi. Kuryer buyurtmani mashinada olib keldi. Nodira Alisherni buvisinikiga boshlab keldi.",
   "en": "Ahmad brought flowers. The courier brought the order in a car. Nodira brought Alisher to Grandma."
  },
  {
   "ru": "— Куда' вы отвезли' госте'й? — На вокза'л. — Отку'да вы привезли' зака'з? — Из магази'на. — Кого' ты привёл? — Дру'га.",
-  "uz": "— Mehmonlarni qayerga olib bordingiz? — Vokzalga. — Buyurtmani qayerdan olib keldingiz? — Doʻkondan. — Kimni yetaklab kelding? — Doʻstimni.",
+  "uz": "— Mehmonlarni qayerga olib bordingiz? — Vokzalga. — Buyurtmani qayerdan olib keldingiz? — Doʻkondan. — Kimni boshlab kelding? — Doʻstimni.",
   "en": "— Where did you take the guests? — To the station. — Where did you bring the order from? — From the shop. — Whom did you bring along? — A friend."
  }
 ];

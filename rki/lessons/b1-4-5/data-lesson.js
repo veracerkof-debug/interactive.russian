@@ -1,6 +1,6 @@
 // Данные урока B1-4.5 «Идти, ехать, ходить в переносных значениях и идиомах» (модуль B1-4 «Приставочные глаголы движения»): диалоги, ситуации, текст «Суббота в Ташкенте», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — со знаками ударения (U+0301), недостающие ставятся при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ; тутук ʼ); -mi слитно.
-// Граница знаний: слова A1-0 … B1-3.6 и слова этого урока; идёт, шёл, пошёл, ходит, ездит, езжай — только готовыми сочетаниями; происхождение оборотов не объясняется; приставочные глаголы в уроке не вводятся (они — в уроках 4.1–4.4 и 4.6).
+// Граница знаний: слова A1-0 … B1-3.6 и слова этого урока; идёт, шёл, пошёл, ходит, ездит, поезжай — только готовыми сочетаниями; происхождение оборотов не объясняется; приставочные глаголы в уроке не вводятся (они — в уроках 4.1–4.4 и 4.6).
 // Единая формула модуля (дословно в теории): «Приставка меняет путь: приходишь — уходишь, входишь — выходишь. Пришёл, ушёл, вошёл, вышел.»
 // Герои (канон docs/rki-geroi): Нодира 21 и Ахмад 22 (Самарканд; студенты, учатся в разных вузах), Кейт 24 (Ташкент, учительница английского), Реза 34 (Тегеран → Ташкент, переводчик), Алишер 12 (школьник, Самарканд), Мария 23 (Ташкент, студентка). Безымянный: начальник Резы.
 {const AL=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
@@ -9,7 +9,7 @@ LESSON.dlg=[
   "t": "Диало́г 1. В о́фисе",
   "l": [
    ["Нача́льник: ","До́брый день, Ре́за! Как иду́т дела́?","Xayrli kun, Reza! Ishlar qalay?","Good afternoon, Reza! How are things going?"],
-   ["Ре́за: ","До́брый день! Дела́ иду́т хорошо́. Сейча́с иду́т перегово́ры, и я перевожу́.","Xayrli kun! Ishlar yaxshi. Hozir muzokaralar boryapti, men tarjima qilyapman.","Good afternoon! Things are going well. Negotiations are going on now, and I am interpreting."],
+   ["Ре́за: ","До́брый день! Дела́ иду́т хорошо́. Сейча́с иду́т перегово́ры, и я рабо́таю.","Xayrli kun! Ishlar yaxshi. Hozir muzokaralar boryapti, men ishlayapman.","Good afternoon! Things are going well. Negotiations are going on now, and I am working."],
    ["Нача́льник: ","А как идёт подгото́вка к встре́че?","Uchrashuvga tayyorgarlik qanday ketyapti?","And how is the preparation for the meeting going?"],
    ["Ре́за: ","Подгото́вка идёт хорошо́. Докуме́нты уже́ гото́вы.","Tayyorgarlik yaxshi ketyapti. Hujjatlar allaqachon tayyor.","The preparation is going well. The documents are ready already."],
    ["Нача́льник: ","О́чень хорошо́! Вре́мя идёт бы́стро, а встре́ча за́втра в де́сять часо́в.","Juda yaxshi! Vaqt tez oʻtyapti, uchrashuv esa ertaga soat oʻnda.","Very good! Time is passing fast, and the meeting is tomorrow at ten."],
@@ -45,7 +45,7 @@ LESSON.sit=[
  {
   "t": "Идёт дождь, идёт уро́к, идёт фильм",
   "l": [
-   ["В Ташке́нте идёт дождь. В шко́ле идёт уро́к. В кино́ идёт но́вый фильм.","Toshkentda yomgʻir yogʻyapti. Maktabda dars boryapti. Kinoda yangi film qoʻyilyapti.","It is raining in Tashkent. A lesson is going on at school. A new film is on at the cinema."],
+   ["В Ташке́нте идёт дождь. В шко́ле идёт уро́к. В кино́ идёт но́вый фильм.","Toshkentda yomgʻir yogʻyapti. Maktabda dars ketyapti. Kinoda yangi film qoʻyilyapti.","It is raining in Tashkent. A lesson is going on at school. A new film is on at the cinema."],
    ["В теа́тре идёт спекта́кль. В па́рке идёт конце́рт. О́коло до́ма идёт стро́йка.","Teatrda spektakl qoʻyilyapti. Parkda konsert boryapti. Uy yonida qurilish ketyapti.","A play is on at the theatre. A concert is going on in the park. Building work is going on near the house."]
   ]
  },
@@ -60,7 +60,7 @@ LESSON.sit=[
   "t": "Ходи́ть и е́здить: ка́ждый день, в го́сти, по магази́нам",
   "l": [
    ["Алише́р хо́дит в шко́лу ка́ждый день. Ахма́д ча́сто хо́дит в го́сти к дру́гу.","Alisher har kuni maktabga boradi. Ahmad doʻstinikiga tez-tez mehmonga boradi.","Alisher goes to school every day. Ahmad often goes to visit a friend."],
-   ["Ре́за е́здит на рабо́ту в метро́. Авто́бус хо́дит ча́сто. По́езд идёт по расписа́нию.","Reza ishga metroda qatnaydi. Avtobus tez-tez qatnaydi. Poyezd jadval boʻyicha yuradi.","Reza goes to work by metro. The bus runs often. The train runs on schedule."]
+   ["Ре́за е́здит на рабо́ту на метро́. Авто́бус хо́дит ча́сто. По́езд идёт по расписа́нию.","Reza ishga metroda qatnaydi. Avtobus tez-tez qatnaydi. Poyezd jadval boʻyicha yuradi.","Reza goes to work by metro. The bus runs often. The train runs on schedule."]
   ]
  }
 ];

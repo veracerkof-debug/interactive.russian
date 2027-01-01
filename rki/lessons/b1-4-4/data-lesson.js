@@ -1,8 +1,8 @@
 // Данные урока B1-4.4 «Приставки пере-, про-, об-, с-» (модуль B1-4 «Приставочные глаголы движения»): диалоги, ситуации, текст «Дорога Кейт», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения (кроме подписей реплик): знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ; тутук ʼ); -mi слитно.
 // Граница знаний: слова A1-0 … B1-3.6 и слова этого урока; пары НСВ — СВ только готовые (переходить — перейти, проходить — пройти, обходить — обойти, сходить — сойти, переезжать — переехать, проезжать — проехать, объезжать — объехать; сходить и съездить — только СВ «туда и обратно»). Правила образования пар не объясняются.
-// Предлоги: пере- — через + В.п.; про- — мимо + Р.п., по + Д.п., через + В.п.; об- — вокруг + Р.п.; с- — с + Р.п. (сойти с автобуса); сходить / съездить — в, на + В.п.
-// Единая формула модуля (дословно в теории): «Приста́вка ме́няет путь: прихо́дишь — ухо́дишь, вхо́дишь — выхо́дишь. Пришёл, ушёл, вошёл, вы́шел.»
+// Предлоги: пере- — через + В.п.; про- — мимо + Р.п., по + Д.п.; об- — вокруг + Р.п.; с- — с + Р.п. (сойти с автобуса); сходить / съездить — в, на + В.п.
+// Единая формула модуля (дословно в теории): «Приста́вка меня́ет путь: прихо́дишь — ухо́дишь, вхо́дишь — выхо́дишь. Пришёл, ушёл, вошёл, вы́шел.»
 // Герои (канон docs/rki-geroi): Нодира 21 и Ахмад 22 (Самарканд; студенты — друзья; учатся в разных вузах), Алишер 12 (Самарканд; школьник, брат Нодиры), Кейт 24 (Ташкент, учительница английского), Реза 34 (Тегеран → Ташкент, переводчик). Безымянный: прохожий (на «вы»).
 {const AL=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
 LESSON.dlg=[
@@ -11,9 +11,9 @@ LESSON.dlg=[
   "l": [
    ["Ахма'д: ","Привет, Нодира! Где ты сейчас?","Salom, Nodira! Hozir qayerdasan?","Hi, Nodira! Where are you now?"],
    ["Ноди'ра: ","Привет! Я иду домой. Сейчас я перехожу через мост. А ты?","Salom! Uyga ketyapman. Hozir koʻprikdan oʻtyapman. Sen-chi?","Hi! I am going home. Now I am crossing the bridge. And you?"],
-   ["Ахма'д: ","Я ехал на автобусе и сошёл с автобуса у парка. Теперь я иду пешком.","Men avtobusda ketdim va bogʻ yonida avtobusdan tushdim. Endi piyoda ketyapman.","I was on the bus and got off the bus by the park. Now I am walking."],
+   ["Ахма'д: ","Я ехал на автобусе и сошёл с автобуса у парка. Теперь я иду пешком.","Men avtobusda ketdim va park yonida avtobusdan tushdim. Endi piyoda ketyapman.","I was on the bus and got off the bus by the park. Now I am walking."],
    ["Ноди'ра: ","Ты идёшь по улице?","Koʻcha boʻylab ketyapsanmi?","Are you walking along the street?"],
-   ["Ахма'д: ","Нет, по парку. Я уже прошёл мимо школы. Сейчас я обхожу вокруг озера.","Yoʻq, bogʻ boʻylab. Maktabning yonidan oʻtib boʻldim. Hozir koʻlni aylanib oʻtyapman.","No, through the park. I have already walked past the school. Now I am walking around the lake."],
+   ["Ахма'д: ","Нет, по парку. Я уже прошёл мимо школы. Сейчас я обхожу вокруг озера.","Yoʻq, park boʻylab. Maktabning yonidan oʻtib boʻldim. Hozir koʻlni aylanib oʻtyapman.","No, through the park. I have already walked past the school. Now I am walking around the lake."],
    ["Ноди'ра: ","Хорошо! Завтра я схожу в магазин, а в субботу съезжу в Бухару. Поедешь со мной?","Yaxshi! Ertaga doʻkonga borib kelaman, shanba kuni esa Buxoroga borib kelaman. Men bilan boramisan?","Good! Tomorrow I will go to the shop and back, and on Saturday I will go to Bukhara and back. Will you come with me?"],
    ["Ахма'д: ","Да, поеду!","Ha, boraman!","Yes, I will come!"]
   ]
@@ -56,7 +56,7 @@ LESSON.sit=[
  {
   "t": "Про-: мимо школы, по парку",
   "l": [
-   ["Нодира прошла мимо школы. Ахмад прошёл по парку.","Nodira maktabning yonidan oʻtdi. Ahmad bogʻ boʻylab oʻtdi.","Nodira walked past the school. Ahmad walked through the park."],
+   ["Нодира прошла мимо школы. Ахмад прошёл по парку.","Nodira maktabning yonidan oʻtdi. Ahmad park boʻylab oʻtdi.","Nodira walked past the school. Ahmad walked through the park."],
    ["Автобус проехал мимо вокзала. Реза проехал мимо остановки.","Avtobus vokzalning yonidan oʻtib ketdi. Reza bekatning yonidan oʻtib ketdi.","The bus drove past the station. Reza rode past his stop."]
   ]
  },
@@ -72,7 +72,7 @@ LESSON.text={
  "t": "Читаем: «Дорога Кейт»",
  "s": [
   "Кейт — учительница. Она работает в Ташкенте.",
-  "Каждый день она идёт на работу пешком.",
+  "Каждый день она ходит на работу пешком.",
   "Сначала она переходит через дорогу: там есть светофор.",
   "Потом она проходит мимо аптеки и идёт по парку.",
   "В парке есть озеро и фонтан.",
@@ -85,20 +85,20 @@ LESSON.text={
  ],
  "u": [
   "Keyt — oʻqituvchi. U Toshkentda ishlaydi.",
-  "Har kuni u ishga piyoda boradi.",
+  "Har kuni u ishga piyoda qatnaydi.",
   "Avval u yoʻldan oʻtadi: u yerda svetofor bor.",
-  "Keyin u dorixonaning yonidan oʻtadi va bogʻ boʻylab ketadi.",
-  "Bogʻda koʻl va favvora bor.",
+  "Keyin u dorixonaning yonidan oʻtadi va park boʻylab ketadi.",
+  "Parkda koʻl va favvora bor.",
   "Keyt koʻlni aylanib oʻtadi.",
   "Keyin u koʻprikdan oʻtadi va maktabga keladi.",
   "Kecha ishdan keyin u uyiga avtobusda ketdi.",
-  "U bogʻ yonida avtobusdan tushdi.",
+  "U park yonida avtobusdan tushdi.",
   "Keyin u doʻkonga borib keldi va suv sotib oldi.",
   "Uyda u dedi: «Qanday yaxshi kun!»"
  ],
  "e": [
   "Kate is a teacher. She works in Tashkent.",
-  "Every day she walks to work.",
+  "Every day she walks to work (on foot, regularly).",
   "First she crosses the road: there are traffic lights there.",
   "Then she walks past the pharmacy and goes through the park.",
   "There is a lake and a fountain in the park.",

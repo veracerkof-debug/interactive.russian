@@ -186,3 +186,4 @@
 .obj[data-k=hw]{isolation:isolate}
 .gap{position:absolute;background-size:100% 100%;pointer-events:none}
 .one .bk.fo .pg.sc{margin-top:7px;padding-top:3px}
+.obj .obx{background:rgb(28 18 10/.7);border-radius:8px;min-height:44px;padding:0 14px 0 10px;margin-bottom:12px}

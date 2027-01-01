@@ -27,7 +27,8 @@ window.RKI_COURSE={
   "A2-12":{ru:"Кто-то и никто",uz:"Kimdir va hech kim",en:"Someone and no one"},
   "A2-13":{ru:"Всё вместе",uz:"Hammasi birga",en:"All together"},
   "B1-1":{ru:"Падежи: система",uz:"Kelishiklar tizimi",en:"The case system"},
-  "B1-2":{ru:"Предлоги и значения падежей",uz:"Predloglar va kelishik maʼnolari",en:"Prepositions and case meanings"}
+  "B1-2":{ru:"Предлоги и значения падежей",uz:"Predloglar va kelishik maʼnolari",en:"Prepositions and case meanings"},
+  "B1-3":{ru:"Вид глагола в контексте",uz:"Fel turi kontekstda",en:"Verb aspect in context"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -299,7 +300,19 @@ window.RKI_COURSE={
   {id:"b1-2-4",n:"B1-2.4",module:"B1-2",title:{ru:"Управление глагола",uz:"Fel boshqaruvi",en:"Verb government"},
    sub:{ru:"интересоваться чем, бояться чего",uz:"интересоваться чем, бояться чего",en:"интересоваться чем, бояться чего"}},
   {id:"b1-2-5",n:"B1-2.5",module:"B1-2",title:{ru:"Предлоги о/про, за, над, под; контроль",uz:"Predloglar о/про, за, над, под; nazorat",en:"Prepositions о/про, за, над, под; review"},
-   sub:{ru:"о/про, за, над, под",uz:"о/про, за, над, под",en:"о/про, за, над, под"}}
+   sub:{ru:"о/про, за, над, под",uz:"о/про, за, над, под",en:"о/про, за, над, под"}},
+  {id:"b1-3-1",n:"B1-3.1",module:"B1-3",title:{ru:"Вид в прошедшем: процесс, результат, повторяемость",uz:"Oʻtgan zamonda fel turi",en:"Aspect in the past"},
+   sub:{ru:"читал — прочитал, писал — написал",uz:"читал — прочитал, писал — написал",en:"читал — прочитал, писал — написал"}},
+  {id:"b1-3-2",n:"B1-3.2",module:"B1-3",title:{ru:"Вид в будущем: обещания и планы",uz:"Kelasi zamonda fel turi",en:"Aspect in the future"},
+   sub:{ru:"буду читать — прочитаю",uz:"буду читать — прочитаю",en:"буду читать — прочитаю"}},
+  {id:"b1-3-3",n:"B1-3.3",module:"B1-3",title:{ru:"Вид с начать/закончить/продолжать и модальными",uz:"Boshlamoq, tugatmoq, davom etmoq bilan",en:"Aspect with begin/finish/continue"},
+   sub:{ru:"начал читать, надо прочитать",uz:"начал читать, надо прочитать",en:"начал читать, надо прочитать"}},
+  {id:"b1-3-4",n:"B1-3.4",module:"B1-3",title:{ru:"Императив: вид и вежливость",uz:"Buyruq shakli: fel turi va odob",en:"Imperative: aspect and politeness"},
+   sub:{ru:"позвоните — звоните",uz:"позвоните — звоните",en:"позвоните — звоните"}},
+  {id:"b1-3-5",n:"B1-3.5",module:"B1-3",title:{ru:"Вид в отрицании",uz:"Inkorda fel turi",en:"Aspect in negation"},
+   sub:{ru:"не читал — не прочитал",uz:"не читал — не прочитал",en:"не читал — не прочитал"}},
+  {id:"b1-3-6",n:"B1-3.6",module:"B1-3",title:{ru:"Образование пар: приставки и суффиксы; контроль",uz:"Juftliklar: old qoʻshimchalar va qoʻshimchalar",en:"Forming aspect pairs; review"},
+   sub:{ru:"делать — сделать, решать — решить",uz:"делать — сделать, решать — решить",en:"делать — сделать, решать — решить"}}
 
  ]
 };

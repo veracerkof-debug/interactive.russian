@@ -6,7 +6,7 @@ b.lo,.lo>b{color:var(--pri-text)}
 /* ✓ и ✗: прямые срезы и толщина штриха как у цифр */
 .pm{display:inline-block;width:20px;height:20px;flex:none;vertical-align:-4px}.pm path{fill:none;stroke:currentColor;stroke-width:4.4}.pm.n{color:var(--alarm)}
 /* средний ниже 3 */
-.att{display:inline-block;background:var(--alarm);color:var(--bg);border-radius:max(var(--tr),.1em);padding:.1em .2em .12em .16em}
+.att{display:inline-block;background:var(--alarm);color:var(--bg);border-radius:max(var(--tr),.1em);padding:.11em .2em .17em .16em}
 /* общий ряд клеток */
 .wv,.tl{display:grid;grid-template-columns:repeat(var(--n,12),minmax(0,var(--c)));gap:0 var(--tg);--c:40px;--p:36px;--f:28px;--s:14px}
 /* отметки */

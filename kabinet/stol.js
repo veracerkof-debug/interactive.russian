@@ -7,14 +7,13 @@ T:v=>window.STOL[v],
 wide:()=>mm('(min-width:960px) and (min-aspect-ratio:5/4)'),
 calm:()=>mm('(prefers-reduced-motion: reduce)'),
 dark:()=>{const t=R&&R.dataset&&R.dataset.theme;return t?t==='dark':mm('(prefers-color-scheme: dark)')},
-SZ:{dial:[150,150],plate:[158,46],cal:[98,98],topic:[184,80],note:[118,150],go:[112,38],task:[236,140],bar:[150,38]},
 on3:(m,w,h)=>`width:${w}px;height:${h}px;transform:matrix3d(${m})`,
 hit:b=>`left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px`,
 // поверхность предмета: класс и место
-sf:(T,k,c='',z)=>`class="sf ${c}" style="${K.on3(T.s[k],...(z||K.SZ[k]||[147,T.jh]))}"`,
+sf:(T,k,c='')=>`class="sf ${c}" style="${K.on3(T.s[k],...T.z[k])}"`,
 spr:(T,q,x=0,y=0)=>`<span class="im" style="left:${q.f[0]-x}px;top:${q.f[1]-y}px;width:${q.f[2]}px;height:${q.f[3]}px;background-size:${T.a[0]}px ${T.a[1]}px;background-position:0 ${-q.y}px"></span>`,
 // подвижная вещь: кнопка по рамке картинки, подпись лежит на самой вещи
-thing(T,k,cls,at,w,h,txt,fs=''){const q=T.q[k],c=at?'button':'div';return `<${c} class="${cls}" ${at} style="${K.hit(q.f)}">${K.spr(T,q,q.f[0],q.f[1])}<span class="on" style="${K.on3(q.m,w,h)};left:${-q.f[0]}px;top:${-q.f[1]}px;${fs}">${txt}</span></${c}>`},
+thing(T,k,cls,at,txt,fs=''){const q=T.q[k],c=at?'button':'div';return `<${c} class="${cls}" ${at} style="${K.hit(q.f)}">${K.spr(T,q,q.f[0],q.f[1])}<span class="on" style="${K.on3(q.m,...q.z)};left:${-q.f[0]}px;top:${-q.f[1]}px;${fs}">${txt}</span></${c}>`},
 lamp(T){const d=K.dark();return `<button class="lmp" data-lamp aria-pressed="${d}" aria-label="Лампа: ${d?'включить светлую тему':'включить тёмную тему'}" style="${K.hit(T.box.lamp)}"><svg viewBox="0 0 24 24" aria-hidden="true">${d?'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/>'}</svg></button>`},
 // циферблат; t — минута суток, к которой идёт отсчёт: тёмная метка у обода и серый сектор
 dial(t){const n=new Date(),m=n.getHours()*60+n.getMinutes(),pt=(a,r)=>[(75+r*Math.sin(a*Math.PI/360)).toFixed(1),(75-r*Math.cos(a*Math.PI/360)).toFixed(1)],left=t-m;let s='';

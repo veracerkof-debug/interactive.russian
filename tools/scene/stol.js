@@ -107,9 +107,9 @@ function homo(q,w,h){const[a,b,c,d]=q,dx1=b[0]-c[0],dy1=b[1]-c[1],dx2=d[0]-c[0],
   const A=b[0]-a[0]+g*b[0],B=d[0]-a[0]+k*d[0],E=b[1]-a[1]+g*b[1],F=d[1]-a[1]+k*d[1],r=x=>+x.toPrecision(7);return[A/w,E/w,0,g/w,B/h,F/h,0,k/h,0,0,1,0,a[0],a[1],0,1].map(r)}
 module.exports={LAY,SPR,frame};
 if(require.main===module){const[,,v,what,K,out]=process.argv;
-  if(v==='geo'){const o={};for(const l in LAY){const L=LAY[l],c=cam(l),jh=L.jd-12,sz={form:L.board?[300,404]:[300,318],task:[236,140],bar:[150,38],dial:[150,150],plate:[158,46],cal:[98,98],topic:[184,80],note:[118,150],ja:[147,jh],jb:[147,jh],go:[112,38]},S=scene(l,'base').S,r={w:L.w,h:L.h,img:L.img,s:{},q:{},box:S.box,keys:S.keys,jh};delete S.box;delete S.keys;
-      for(const k in S)r.s[k]=homo(S[k].map(p=>proj(c,p)),...sz[k]);r.glass={f:frame(l,'glass')};
-      for(const k of SPR(l)){const s=scene(l,k).S.sf,z=/book|solo/.test(k)?[68,37]:k==='stack'?[78,66]:k==='slip'?[210,64]:/^qt/.test(k)?[38,/o$/.test(k)?32:35]:/o$/.test(k)?[68,32]:[68,35];r.q[k]={f:frame(l,k),m:homo(s.map(p=>proj(c,p)),...z)}}
+  if(v==='geo'){const o={};for(const l in LAY){const L=LAY[l],c=cam(l),jh=Math.round((L.jd-12)*.86),sz={form:L.board?[300,404]:[300,318],task:[236,120],bar:[150,33],dial:[150,150],plate:[158,46],cal:[98,98],topic:[184,80],note:[118,129],ja:[147,jh],jb:[147,jh],go:[112,33]}   /* лежащие листы сжаты по высоте: в перспективе буквы выходят обычных пропорций */,S=scene(l,'base').S,r={w:L.w,h:L.h,img:L.img,s:{},q:{},box:S.box,keys:S.keys,z:{}};delete S.box;delete S.keys;
+      for(const k in S){r.z[k]=sz[k];r.s[k]=homo(S[k].map(p=>proj(c,p)),...sz[k])}r.glass={f:frame(l,'glass')};
+      for(const k of SPR(l)){const s=scene(l,k).S.sf,z=/book|solo/.test(k)?[68,32]:k==='stack'?[78,57]:k==='slip'?[210,55]:[/^qt/.test(k)?38:68,/o$/.test(k)?28:30];r.q[k]={f:frame(l,k),z,m:homo(s.map(p=>proj(c,p)),...z)}}
       // место куска на общем листе: столбиком, зазор 2 точки (как в stol.py)
       let y=0,ww=0;for(const q of[r.glass,...Object.values(r.q)]){q.y=+(y/L.k).toFixed(3);y+=Math.round(q.f[3]*L.k)+2;ww=max(ww,Math.round(q.f[2]*L.k))}r.a=[+(ww/L.k).toFixed(3),+(y/L.k).toFixed(3)];o[l]=r}
     fs.writeFileSync(path.join(__dirname,'../../kabinet/stol/geo.js'),'// делает tools/scene/stol.js: кадры картинок и матрицы поверхностей стола\nwindow.STOL='+JSON.stringify(o)+';\n');process.exit()}

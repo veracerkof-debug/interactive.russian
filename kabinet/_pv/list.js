@@ -10,15 +10,18 @@ function turn(o){
   if(cur)cur.fin();if(calm()||!o.host||!o.r.w||typeof requestAnimationFrame!=='function'){if(o.done)o.done();return null}
   const{x,y,w,h}=o.r,back=o.single&&o.dir<0,s=o.single?1:o.dir,sp=s>0?0:w,box=el('lf',0,0,o.host.offsetWidth,o.host.offsetHeight,o.host);box.setAttribute('aria-hidden','true');box.inert=true;
   if(o.stat){const q=o.sr||o.r,e=el('lfp',q.x,q.y,q.w,q.h,box);e.appendChild(o.stat)}
-  const un=el('lfc',x,y,w,h,box),us=el('lfs u',0,0,90,h*3,un),A=el('lfp',x,y,w,h,box),cs=el('lfc',o.single?x-8:Math.min(x,o.sr?o.sr.x:x),y,o.single?w+8:w+(o.sr?o.sr.w:0)+2,h,box),ts=el('lfs t',0,0,46,h*3,cs),B=el('lfp bk_',x,y,w,h,box);A.appendChild(o.A);if(o.B)B.appendChild(o.B);else B.classList.add('bl');const bs=el('lfs b',0,0,130,h*3,B);
+  const un=el('lfc',x,y,w,h,box),us=el('lfs u',0,0,90,h*3,un),A=el('lfp',x,y,w,h,box),cs=el('lfc',o.single?x-8:Math.min(x,o.sr?o.sr.x:x),y,o.single?w+8:w+(o.sr?o.sr.w:0)+2,h,box),t1=el('lfs t',0,0,26,10,cs),t2=el('lfs t',0,0,26,10,cs),B=el('lfp bk_',x,y,w,h,box);A.appendChild(o.A);if(o.B)B.appendChild(o.B);else B.classList.add('bl');const bs=el('lfs b',0,0,130,h*3,B);
   const R=[[0,0],[w,0],[w,h],[0,h]],C=[s>0?w:0,h];let P=C.slice(),raf=0,over=0;
   // P — куда ушёл угол. Бумага не рвётся: до корешка не дальше ширины листа
   function put(px,py){let dx=px-sp,dy=py-h,d=Math.hypot(dx,dy);if(d>w){dx*=w/d;dy*=w/d}const D=Math.hypot(w,h);let ex=sp+dx,ey=h+dy;const q=Math.hypot(ex-sp,ey);if(q>D){ex=sp+(ex-sp)*D/q;ey*=D/q}P=[ex,ey];
-    const L=Math.hypot(C[0]-ex,C[1]-ey);if(L<1.5){A.style.clipPath='none';B.style.visibility=us.style.visibility=ts.style.visibility='hidden';return}B.style.visibility=us.style.visibility=ts.style.visibility='';
+    const L=Math.hypot(C[0]-ex,C[1]-ey);if(L<1.5){A.style.clipPath='none';B.style.visibility=us.style.visibility=cs.style.visibility='hidden';return}B.style.visibility=us.style.visibility=cs.style.visibility='';
     const n=[(C[0]-ex)/L,(C[1]-ey)/L],M=[(C[0]+ex)/2,(C[1]+ey)/2],k=2*(M[0]*n[0]+M[1]*n[1]),a=1-2*n[0]*n[0],b=-2*n[0]*n[1],e=1-2*n[1]*n[1];
     A.style.clipPath=poly(cutp(R,M,n,1));B.style.transform=`matrix(${F(-a)},${F(-b)},${F(b)},${F(e)},${F(a*w+k*n[0])},${F(b*w+k*n[1])})`;B.style.clipPath=poly(cutp(R,M,n,-1).map(p=>[w-p[0],p[1]]));
     const at=(z,m,v,ox,oy)=>{z.style.transform=`translate(${F(m[0]-ox)}px,${F(m[1]-oy)}px) rotate(${F(Math.atan2(v[1],v[0]))}rad) translate(0,${-h*1.5}px)`},up=Math.min(1,L/(w*.5),(2*w-Math.abs(C[0]-ex))/(w*.35)+.15);
-    at(bs,[w-M[0],M[1]],[-n[0],n[1]],0,0);at(us,M,n,0,0);us.style.opacity=up;at(ts,[ex,ey],[-n[0],-n[1]],(o.single?x-8:Math.min(x,o.sr?o.sr.x:x))-x,0);ts.style.opacity=up*.8}
+    at(bs,[w-M[0],M[1]],[-n[0],n[1]],0,0);at(us,M,n,0,0);us.style.opacity=up;cs.style.opacity=up;
+    // тень падает от двух свободных краёв листа
+    const gone=cutp(R,M,n,-1),q0=gone.map(p=>{const z=2*((p[0]-M[0])*n[0]+(p[1]-M[1])*n[1]);return[p[0]-z*n[0],p[1]-z*n[1]]}),i=q0.reduce((m,p,j)=>Math.hypot(p[0]-ex,p[1]-ey)<Math.hypot(q0[m][0]-ex,q0[m][1]-ey)?j:m,0),ox=(o.single?x-8:Math.min(x,o.sr?o.sr.x:x))-x;
+    [[t1,q0[(i+1)%q0.length]],[t2,q0[(i+q0.length-1)%q0.length]]].forEach(([z,e])=>{let d=[e[0]-ex,e[1]-ey],l=Math.hypot(...d)||1,g=[d[1]/l,-d[0]/l],p=[ex,ey];if((M[0]-ex)*g[0]+(M[1]-ey)*g[1]>0){g=[-g[0],-g[1]];p=e}z.style.height=l+'px';const a=Math.atan2(g[1],g[0]),v=[-Math.sin(a),Math.cos(a)],w0=(d[0]*v[0]+d[1]*v[1])>0?[ex,ey]:e;z.style.transform=`translate(${F(w0[0]-ox)}px,${F(w0[1])}px) rotate(${F(a)}rad)`})}
   const arc=t=>[sp+s*w*Math.cos(Math.PI*t),h-Math.sin(Math.PI*t)*Math.min(w*.3,h*.24)];
   const T={fin(){if(over)return;over=1;cancelAnimationFrame(raf);box.remove();if(cur===T)cur=null;if(o.done)o.done(T.ok!==false)},
     to(px,py){if(over)return;cancelAnimationFrame(raf);put(px-x,Math.min(h,py-y))},

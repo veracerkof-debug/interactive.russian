@@ -447,7 +447,7 @@ function openTopic(tid){
   $('sin').innerHTML=`<h2>Тема</h2><label class="lbl" for="ttitle">Название</label><input id="ttitle" value="${esc(t.title)}"><label class="lbl" for="tn">Сколько уроков на тему</label><input type="number" id="tn" min="1" max="20" value="${t.n||1}"><div class="row2" style="margin-top:14px"><button class="pri" data-tsave>Сохранить</button><button data-close>Отмена</button><button class="red" data-tdel>Удалить тему</button></div>`;
   $('sheet').style.display='flex';$('sheet').dataset.tid=tid;
 }
-function closeSheet(){if($('acf')&&!auth)lsSet('kab_hello','1');$('sheet').style.display='none';if($('sheet').classList.contains('ent')){$('sheet').classList.remove('ent');$('sin').innerHTML=''}if(ui.lift){const b=document.querySelector(`#app [data-lift="${ui.lift}"]`);ui.lift='';$('sheet').classList.remove('lift');if(ui.tab==='today')render();if(b){const e=document.querySelector(`#app [data-lift="${b.dataset.lift}"]`);if(e)e.focus({preventScroll:true})}}else if(ui.tab==='today')render()}
+function closeSheet(){$('sheet').classList.remove('tw');if($('acf')&&!auth)lsSet('kab_hello','1');$('sheet').style.display='none';if($('sheet').classList.contains('ent')){$('sheet').classList.remove('ent');$('sin').innerHTML=''}if(ui.lift){const b=document.querySelector(`#app [data-lift="${ui.lift}"]`);ui.lift='';$('sheet').classList.remove('lift');if(ui.tab==='today')render();if(b){const e=document.querySelector(`#app [data-lift="${b.dataset.lift}"]`);if(e)e.focus({preventScroll:true})}}else if(ui.tab==='today')render()}
 function finishDialog(){
   const g=G(),L=lesson(g,ui.date),left=L.steps.filter(s=>!s.done);
   $('sin').innerHTML=`<h2>Завершить урок</h2>${left.length?`<p>Из плана урока не сделано: ${left.length}. Это перейдёт на следующий урок.</p>`:'<p>Все шаги плана сделаны.</p>'}<p>Что с темой?</p><div class="row2"><button class="pri" data-fin="done">Тема пройдена</button><button data-fin="cont">Продолжим в следующий раз</button><button data-close>Отмена</button></div>`;
@@ -952,12 +952,12 @@ function zNewSheet(){
     try{const code=await rpc('kab_create_assignment',{gkey:ui.gid,a:{title,chapter:f.ch,lessons:f.les,due:f.due||null,steps:{theory:f.theory,train:f.train,test:f.test},rules:{qSec:f.qSec,nTest:f.nTest,cheat:f.cheat,maxWarn:2,nTrain:10}}});
       ui.znew=null;ui.zad[ui.gid]=null;zLoad(ui.gid,true);zLinkSheet(code,title)}
     catch(e){$('zgo').disabled=false;$('zmsg').textContent='Не получилось: '+e.message;logErr('zad create: '+e.message)}};
-  $('sheet').style.display='flex';
+  $('sheet').classList.add('tw');$('sheet').style.display='flex';
 }
 async function zCopy(text){try{await navigator.clipboard.writeText(text);toast('Ссылка скопирована')}catch(e){prompt('Скопируйте ссылку',text)}}
-function zLinkSheet(code,title){const u=ZLINK(code);
+function zLinkSheet(code,title){const u=ZLINK(code);$('sheet').classList.remove('tw');
   $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2>Задание готово</h2><button data-close>Готово</button></div>
-  <p>${esc(title)}</p><p class="zl">${esc(u)}</p><p class="mut">Отправьте ссылку в чат группы. Ученик выбирает себя в списке и проходит всё сам, результат придёт во вкладку «Задания».</p>
+  <p>${esc(title)}</p><p class="zl">${esc(u)}</p><p class="mut">Отправьте ссылку в чат группы. Ученик выбирает себя в списке и проходит всё сам, результат придёт в лоток «Задания».</p>
   <button class="pri" id="zcp">Скопировать ссылку</button>${navigator.share?' <button class="ghost" id="zsh">Поделиться</button>':''}`;
   $('zcp').onclick=()=>zCopy(u);if($('zsh'))$('zsh').onclick=()=>navigator.share({title,url:u}).catch(()=>{});
   $('sheet').style.display='flex';

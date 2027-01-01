@@ -25,7 +25,7 @@ const tally=(a,label)=>`<div class="tl" style="--n:${a.length>12&&a.length<16?a.
 function sizes(c,label){const mx=Math.max(1,...c.map(x=>x.n));
   return `<div class="sz" role="img" aria-label="${esc(label)}">${c.map(x=>`<div class="${x.n?(x.k===2?'lo':''):'no'}"><small>${x.n} ${pl(x.n,'раз','раза','раз')}</small><i style="height:${Math.round(x.n/mx*120)}px"></i><b>${x.k}</b></div>`).join('')}</div>`}
 // кто на какой оценке: плашки с фамилиями стоят стопкой над цифрой
-const stand=(c,label)=>`<div class="sd4" role="group" aria-label="${esc(label||'')}">${c.map(x=>`<div><ul>${x.a.map(p=>`<li><button type="button" data-tip="${esc(p.tip)}" aria-label="${esc(p.tip)}">${esc(p.n)}</button></li>`).join('')}</ul><b class="${x.a.length?(x.k===2?'lo':''):'no'}">${x.k}</b></div>`).join('')}</div>`;
+const stand=(c,label)=>`<div class="sd4" role="group" aria-label="${esc(label||'')}">${c.map(x=>`<div><ul>${x.a.map(p=>`<li><button type="button"${p.n.length>8?' class="ln"':''} data-tip="${esc(p.tip)}" aria-label="${esc(p.tip)}">${esc(p.n)}</button></li>`).join('')}</ul><b class="${x.a.length?(x.k===2?'lo':''):'no'}">${x.k}</b></div>`).join('')}</div>`;
 // путь по плану: пройденные темы на плашках, нынешняя на высокой тёмной, впереди — одни номера
 const path=(a,label)=>`<div class="ph${a.length>18?' w':''}" role="img" aria-label="${esc(label)}">${a.map((s,i)=>`<b class="${s}">${i+1}</b>`).join(' ')}</div>`;
 // фамилии; у однофамильцев добавлена буква имени, у полных тёзок по букве — имя целиком

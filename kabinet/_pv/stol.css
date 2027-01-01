@@ -8,13 +8,13 @@
 .stg>*,.jou>*{position:absolute}.jou{inset:0;pointer-events:none}.jou>*{pointer-events:auto}
 .bas{background:var(--bas) 0 0/100% 100%;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent) intersect,linear-gradient(transparent,#000 5%,#000 95%,transparent)}
 .im{position:absolute;background-image:var(--spr);background-repeat:no-repeat;pointer-events:none}
-.sf,.on{position:absolute;left:0;top:0;transform-origin:0 0;margin:0}
+.sf,.stg .on{position:absolute;left:0;top:0;transform-origin:0 0;margin:0}
 .dsk button{background:none;padding:0;min-height:0;border-radius:5px;font-size:inherit;font-weight:500;color:inherit;line-height:1.2}
 .dsk :focus-visible{outline:2px solid #18181A;outline-offset:1px;box-shadow:0 0 0 4px #F4F3F0}
-.lmp svg{position:absolute;left:36%;top:25%;width:20px;height:20px;color:#CFC8BA;pointer-events:none}
+.lmp svg{position:absolute;left:28%;top:44%;width:20px;height:20px;color:#CFC8BA;pointer-events:none}
 .w .lmp svg{left:33%;top:56%;width:26px;height:26px}
 .dl{pointer-events:none}.dl svg{width:100%;height:100%}
-.plt{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:#F4F3F0;white-space:nowrap;letter-spacing:.01em}
+.plt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#F4F3F0;white-space:nowrap;line-height:1}.plt small{font-size:13px;color:#CFC8BA}.plt b{font-size:var(--fz,20px);font-weight:700}
 /* календарь */
 .cpg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 0;pointer-events:none}
 .cpg b{font-size:50px;line-height:.92;font-weight:800;letter-spacing:-.05em}.cpg span{font-size:14px}
@@ -42,7 +42,7 @@
 .tab .on{display:flex;align-items:center;justify-content:center;font-size:14px;white-space:nowrap}.tab b{font-weight:800}.dsk .tab{z-index:1}
 .dsk .go{display:flex;align-items:center;justify-content:center;color:#F4F3F0;font-weight:700;font-size:15.5px;white-space:nowrap}.go::after{content:"";position:absolute;inset:-12px 0 -2px}
 .jp>div{display:grid;height:100%;grid-template-rows:repeat(var(--n),minmax(0,1fr))}
-.dsk .jp button{display:grid;grid-template-columns:minmax(0,1fr) auto 23px;gap:5px;align-items:center;text-align:left;font-size:14.5px;border-radius:3px;border-bottom:1px solid rgb(40 40 44/.16);width:100%}
+.dsk .jp button{display:grid;grid-template-columns:minmax(0,1fr) auto 23px;gap:5px;align-items:center;text-align:left;font-size:var(--fz,14.5px);border-radius:3px;border-bottom:1px solid rgb(40 40 44/.16);width:100%}
 .jp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jp i{font-style:normal;color:var(--mut);font-size:12px;word-spacing:.1em}
 .jp b{justify-self:stretch;text-align:center;font-weight:800;font-size:18px;line-height:21px;border-radius:3px;min-height:20px}
 .jp b:empty{box-shadow:inset 0 0 0 1.5px rgb(40 40 44/.3)}.jp .lo b{background:#8A6236;color:#fff}.jp .ab_ span,.jp .ab_ b{color:var(--mut);font-weight:500}
@@ -51,7 +51,7 @@
 .stk .on,.bok .on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
 .stk b{font-size:35px;line-height:.9;font-weight:800;letter-spacing:-.04em}.stk .on span{font-size:13px;color:var(--mut)}
 .bok .on{font-weight:700;font-size:var(--fz,13.5px);line-height:1.15}.bok small{font-weight:500;font-size:12.5px;color:var(--mut)}
-.slp .on{padding:10px 30px 0 14px;font-size:15px;line-height:1.2;font-weight:600;text-align:left;box-sizing:border-box;overflow:hidden}.slp .on span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.slp small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.slp .on{padding:7px 30px 0 14px;font-size:14.5px;line-height:1.2;font-weight:600;text-align:left;box-sizing:border-box;overflow:hidden}.slp .on span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.slp small{display:block;font-weight:500;color:var(--mut);font-size:13px}
 @supports(-webkit-touch-callout:none){#lnote,#dtopic{font-size:max(16px,var(--fz,16px))}}
 /* живость: короткий ответ на касание */
 @media(prefers-reduced-motion:no-preference){

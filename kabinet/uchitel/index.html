@@ -146,6 +146,8 @@ function whenText(g,d){const now=new Date(),left=tmin(g.time)-now.getHours()*60-
   if(!g.days.includes(pd(d).getDay())&&!L)return 'сегодня уроков нет';
   if(d===TODAY)return L&&L.fin?'урок завершён':left>0?'урок '+through(left):left>-90?'урок идёт':'урок был в '+hm(g.time);
   return n<0?'урок был '+dm(d):(n===1?'завтра':n<7?wdA[pd(d).getDay()]:dm(d))+' в '+hm(g.time)}
+// табличка: мелко «урок через», крупно сколько
+const plateHTML=(g,d)=>{const t=whenText(g,d),m=/^(урок (?:через|был)|урок|сегодня|.+(?= в \d)) (.+)$/.exec(t)||['','',t];return `<small>${esc(m[1])}</small><b style="--fz:${Math.min(20,Math.round(2400/Math.max(1,m[2].length))/10)}px">${esc(m[2])}</b>`};
 // циферблат: стрелки, у обода тёмная метка начала урока, серый сектор — сколько до него осталось
 function dial(g,d){const n=new Date(),m=n.getHours()*60+n.getMinutes(),t=tmin(g.time),pt=(a,r)=>[(75+r*Math.sin(a*Math.PI/360)).toFixed(1),(75-r*Math.cos(a*Math.PI/360)).toFixed(1)],left=t-m;let s='';
   if(d===TODAY&&g.days.includes(n.getDay())){if(left>0&&left<720)s+=`<path d="M75 75L${pt(m,48)}A48 48 0 ${left>360?1:0} 1 ${pt(t,48)}Z" fill="#18181A" opacity=".16"/>`;const[x,y]=pt(t,42);s+=`<circle cx="${x}" cy="${y}" r="6.5" fill="#18181A" stroke="#F4F3F0" stroke-width="2"/>`}
@@ -153,7 +155,7 @@ function dial(g,d){const n=new Date(),m=n.getHours()*60+n.getMinutes(),t=tmin(g.
   return `${s}<g stroke="#18181A" stroke-linecap="round"><g opacity=".2" transform="translate(2.5 4)">${H(A,hh,6.5)}${H(B,mm,4.5)}</g>${H(A,hh,6.5)}${H(B,mm,4.5)}</g><path class="sec" style="transform-origin:75px 75px;animation-delay:-${n.getSeconds()}s" d="M75 88V28" stroke="#8C877C" stroke-width="1.6"/><circle cx="75" cy="75" r="5" fill="#18181A"/>`}
 // куда на экране ложится поверхность предмета и какой кусок листа с картинками показать (считает tools/scene/stol.js)
 const isWide=()=>typeof matchMedia==='function'&&matchMedia('(min-width:960px) and (min-aspect-ratio:5/4)').matches;
-const SZ={dial:[150,150],plate:[158,30],cal:[98,98],topic:[184,80],note:[118,150],go:[112,38],stack:[78,66],slip:[210,64]};
+const SZ={dial:[150,150],plate:[158,46],cal:[98,98],topic:[184,80],note:[118,150],go:[112,38],stack:[78,66],slip:[210,64]};
 const on3=(m,w,h)=>`width:${w}px;height:${h}px;transform:matrix3d(${m})`;
 const spr=(T,q,x=0,y=0)=>`<span class="im" style="left:${q.f[0]-x}px;top:${q.f[1]-y}px;width:${q.f[2]}px;height:${q.f[3]}px;background-size:${T.a[0]}px ${T.a[1]}px;background-position:0 ${-q.y}px"></span>`;
 function vToday(){
@@ -161,7 +163,7 @@ function vToday(){
   head('Сегодня');
   const st=abc(g),sn=GR.short(st.map(x=>x.name)),pv=prevLessonDate(g,d),P=pv?g.lessons[pv]:null,rows=Math.max(7,Math.ceil(Math.min(st.length,18)/2)),shown=st.slice(0,rows*2),more=st.length-shown.length;
   const row=(x,i)=>{const ab=L.absent.includes(x.id),m=L.marks[x.id];if(more&&i===shown.length-1)return `<button data-lift="j|${x.id}"><span>ещё ${more+1}</span></button>`;
-    return `<button data-lift="j|${x.id}" class="${ab?'ab_':m===2?'lo':''}" aria-label="${esc(x.name)}: ${ab?'нет на уроке':m?'отметка '+m:'без отметки'}"><span>${esc(sn[i])}</span><i aria-hidden="true">${last(g,x,2,d).join(' ')}</i><b>${ab?'н':m||''}</b></button>`};
+    return `<button data-lift="j|${x.id}" class="${ab?'ab_':m===2?'lo':''}" style="--fz:${Math.max(11.5,Math.min(14.5,Math.round(1600/Math.max(1,sn[i].length))/10))}px" aria-label="${esc(x.name)}: ${ab?'нет на уроке':m?'отметка '+m:'без отметки'}"><span>${esc(sn[i])}</span><i aria-hidden="true">${last(g,x,2,d).join(' ')}</i><b>${ab?'н':m||''}</b></button>`};
   // домашнее к этому уроку
   const mid=pv?nextDate(g,pv):null,wait=mid&&mid<d&&mid>=TODAY,hv=P&&P.hw&&!wait?st.map((x,i)=>({id:x.id,n:sn[i],v:P.absent.includes(x.id)?'a':(P.done||{})[x.id]===true?'y':(P.done||{})[x.id]===false?'n':''})).filter(x=>x.v!=='a'):[],no=hv.filter(x=>x.v==='n'),yes=hv.filter(x=>x.v==='y').length,un=hv.length-yes-no.length,bk=no.slice(0,no.length>6?5:6);
   const v=isWide()?'w':'p',T=window.STOL[v],two=bk.length+(no.length>6)>3,fz=(n,w,mx)=>Math.min(mx,Math.round(w/Math.max(1,n.length)*17)/10),tl=t?t.title:'',wt=whenText(g,d);
@@ -174,7 +176,7 @@ function vToday(){
   <button class="lmp" data-lamp aria-pressed="${isDark()}" aria-label="Лампа: ${isDark()?'включить светлую тему':'включить тёмную тему'}" style="${hit(T.box.lamp)}"><svg viewBox="0 0 24 24" aria-hidden="true">${isDark()?'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/>'}</svg></button>
   <div ${sf('dial','dl')}><svg viewBox="0 0 150 150" id="dial" aria-hidden="true">${dial(g,d)}</svg></div>${spr(T,T.glass)}
   <button class="clk" data-sched aria-label="Часы. ${esc(wt)}. Открыть расписание" style="${hit(T.box.clock)}"></button>
-  <p ${sf('plate','plt')} id="dwhen" data-cd="${k}|${d}">${esc(wt)}</p>
+  <p ${sf('plate','plt')} id="dwhen" data-cd="${k}|${d}">${plateHTML(g,d)}</p>
   <div ${sf('cal','cal'+(back?' bk':''))} role="group" aria-label="Календарь: ${esc(nice(d))}"><div class="cpg${fl?' fl':''}"><span>${DAYF[D.getDay()]}</span><b>${D.getDate()}</b><span>${MON[D.getMonth()]}</span></div>
   <button class="pv" data-dday="${K.prev||''}" aria-label="Предыдущий урок"${K.prev?'':' disabled'}></button><button class="nx" data-dday="${K.next||''}" aria-label="Следующий урок"${K.next?'':' disabled'}></button>${back?`<button class="bck" data-dday="0">${K.auto===TODAY?'сегодня':'ближайший'}</button>`:''}</div>
   <div ${sf('topic','pap tpc')}><label for="dtopic">тема урока</label>
@@ -211,7 +213,7 @@ addEventListener('resize',()=>{if(ui.tab!=='today')return;const e=document.query
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTopic);
 function deskTick(){const e=$('dwhen'),busy=$('sheet').style.display==='flex'||document.activeElement&&/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName);
   if(!busy&&ymd(new Date())!==TODAY){location.reload();return}   // настал новый день: TODAY считается при загрузке
-  if(ui.tab!=='today'||!e||!e.dataset||!e.dataset.cd)return;const[k,d]=e.dataset.cd.split('|'),g=S.groups[k],K=desk();if(!busy&&(K.k!==k||K.d!==d)){render();return}e.textContent=whenText(g,d);$('dial').innerHTML=dial(g,d)}
+  if(ui.tab!=='today'||!e||!e.dataset||!e.dataset.cd)return;const[k,d]=e.dataset.cd.split('|'),g=S.groups[k],K=desk();if(!busy&&(K.k!==k||K.d!==d)){render();return}e.innerHTML=plateHTML(g,d);$('dial').innerHTML=dial(g,d)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)deskTick()});
 // взять со стола: журнал или стопку тетрадей, строки в полный размер
 function liftHTML(){const[w,sid]=ui.lift.split('|'),g=G(),d=ui.date,L=lesson(g,d),pv=prevLessonDate(g,d),P=pv?g.lessons[pv]:null,top=(a,b)=>`<div class="lh"><div><h2>${a}</h2><p>${b}</p></div><button data-close>Готово</button></div>`;

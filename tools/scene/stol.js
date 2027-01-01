@@ -11,8 +11,8 @@ const sheet=(w,d,t,m,c,k,g,q=16)=>box(w,t,d,min(.9,t/2),m,c,k,g,q);
 /* --- раскладка: x вправо, z к сидящему, y вверх; стол — плоскость y=0 --- */
 const LAY={
 p:{k:2.5,w:360,h:650,img:[-84,-110,528,820],cam:{el:54,az:7,d:1150,at:[2,0,20],f:1060},
-  lamp:[-134,-330,0],head:[4,330,250],hl:[20,-20],clock:[-34,-330,9],cs:.96,plate:[112,-214,-4],ps:.84,cal:[108,-318,-6],mach:[-57,-64,4],ms:.96,note:[127,-66,-3],ns:.92,pen:[120,-157,-7],jour:[14,156,0],js:.93,jd:208,stack:[-98,312,3],slip:[46,312],
-  book:i=>[-14+i%3*77,i>2?324:292],book1:i=>[-14+i%3*77,310],bs:.76},
+  lamp:[-134,-330,0],head:[4,330,250],hl:[20,-20],clock:[-34,-330,9],cs:.96,plate:[109,-206,-4],ps:.9,cal:[108,-318,-6],mach:[-57,-64,4],ms:.96,note:[127,-66,-3],ns:.92,pen:[120,-157,-7],jour:[14,156,0],js:.93,jd:208,stack:[-85,312,3],slip:[46,312],
+  book:i=>[-6+i%3*77,i>2?324:292],book1:i=>[-6+i%3*77,310],bs:.76},
 w:{k:1.5,w:1160,h:640,img:[-130,-150,1420,1000],cam:{el:52,az:7,d:1900,at:[0,0,0],f:1900},
   lamp:[-236,-420,0],head:[60,350,400],hl:[6,-16],ls:1.1,clock:[16,-222,6],cs:1.25,plate:[196,-206,-2],ps:1.1,cal:[378,-218,-7],ks:1.25,mach:[-392,40,5],ms:1.42,note:[-122,60,-4],ns:1.15,pen:[-112,176,-16],jour:[304,24,-2],js:1.42,jd:194,stack:[-442,262,4],slip:[-190,268],
   book:i=>[-318+i*113,268],book1:i=>[-318+i*113,268],bs:1.12}};
@@ -51,7 +51,7 @@ function journal(m,d){const w=166,Z=d/2;box(2*w+12,4,d+12,1.8,M(m,at(0,2,0)),C.g
   const q=(s,x,z)=>pt(m,[s*x,4+H+(-H+(2*H-2+7*(x/17)*Math.exp(1-x/17)-.022*x))+.3,z]);
   const e=Z-6;return{a:[q(-1,160,-e),q(-1,13,-e),q(-1,13,e),q(-1,160,e)],b:[q(1,13,-e),q(1,160,-e),q(1,160,e),q(1,13,e)]}}
 function tab(m,w,h,c,k,Z){box(w,1.6,h+10,.7,M(m,at(w/2,9.5,-Z-5-h/2)),c,k,p=>{const u=max(0,Math.abs(p[0])-w/2+7),v=max(0,-p[2]-h/2-5+9);return[p[0],p[1],p[2]+(v>0?u*u*.05*v/9:0)]},14);return M(m,at(0,10.6,-Z-5-h))}
-function plate(m){const t=M(m,rx(-38));box(158,30,7,3,M(t,at(0,16,0)),C.graph,13);box(150,5,24,2,M(m,at(0,2.5,-8)),C.graph,13);box(152,24,1,.4,M(t,at(0,16,3.6)),C.dark,14);return M(t,at(-79,31,4.4))}
+function plate(m){const t=M(m,rx(-38));box(158,46,7,3,M(t,at(0,24,0)),C.graph,13);box(150,5,34,2,M(m,at(0,2.5,-14)),C.graph,13);box(152,40,1,.4,M(t,at(0,24,3.6)),C.dark,14);return M(t,at(-79,47,4.4))}
 function book(m,c=C.bronze){box(92,1.5,68,.7,M(m,at(0,.8,0)),c,14);for(let i=0;i<4;i++)box(88-i*.3,1.1,65,.4,M(m,at(1.2,2.1+i*1.1,0)),i%2?C.ivory:C.paper,0);box(92,1.5,68,.7,M(m,at(0,7,0)),c,14,p=>[p[0],p[1]+max(0,p[0]-6)**2*.0016,p[2]],10);box(11,8,68.6,2.4,M(m,at(-41.5,4,0)),C.graph,14);box(68,.5,37,.2,M(m,at(5,8.1,-4)),C.paper,0,p=>[p[0],p[1]+max(0,p[0]+5-6)**2*.0016,p[2]],10);return M(m,at(-29,8.9,-22.5))}
 function stack(m){const c=[C.grey,C.ivory,C.graph,C.ivory,C.mid,C.ivory,C.graph],a=[4,-7,3,8,-5,4,-1.5];for(let i=0;i<7;i++){const q=M(m,at((i*7%3-1)*2.4,i*7,(i*5%3-1)*2.4),ry(a[i]));box(94,1.5,72,.7,M(q,at(0,.8,0)),c[i],14);for(let j=0;j<4;j++)box(90,1.1,69,.4,M(q,at(1.2,2.1+j*1.1,0)),j%2?C.ivory:C.paper,0);box(94,1.5,72,.7,M(q,at(0,7-.3,0)),i===6?C.paper:c[i],i===6?0:14);box(7,6.8,72.4,2.4,M(q,at(-44,3.9,0)),i===6?C.graph:c[i],14)}return M(m,at(2.4,42,0),ry(-1.5),at(-37,7.9,-33))}
 /* --- сборка --- */
@@ -65,7 +65,7 @@ function scene(v,what){const L=LAY[v],S={};G.reset();let bulb;const B=S.box={},b
   if(what==='base'||what==='glass'){desk();
     {const m=M(P0(L,'clock',L.cs||1),at(0,0,0),rx(-17),sc(5.7));bx('clock',()=>clock(m,true));
       const f=M(m,at(0,10.4,0),rx(90));lathe([[7.1,3.2],[6.2,3.75,6],[3.6,4.15,6],[0,4.25]],f,C.paper,12,56);S.dial=[[-7.9,18.3],[7.9,18.3],[7.9,2.5],[-7.9,2.5]].map(([x,y])=>pt(m,[x,y,3.05]))}
-    S.plate=sfc(plate(P0(L,'plate',L.ps||1)),158,30);
+    S.plate=sfc(plate(P0(L,'plate',L.ps||1)),158,46);
     S.cal=sfc(calendar(P0(L,'cal',(L.ks||1)*.94)),98,98);
     S.topic=sfc(bx('mach',()=>machine(P0(L,'mach',L.ms||1))),184,80);{const c=cam(v),kb=M(P0(L,'mach',L.ms||1),at(0,24,66),rx(9));S.keys=[];for(let j=0;j<3;j++)for(let i=0;i<10;i++)S.keys.push(proj(c,pt(kb,[(i-4.5)*15.8+(j-1)*4,9.6,-18+j*17])).map(x=>+x.toFixed(1)))};
     S.note=sfc(paper(P0(L,'note',L.ns||1)),118,150,1);pencil(P0(L,'pen',L.ns||1));
@@ -88,7 +88,7 @@ function homo(q,w,h){const[a,b,c,d]=q,dx1=b[0]-c[0],dy1=b[1]-c[1],dx2=d[0]-c[0],
   const A=b[0]-a[0]+g*b[0],B=d[0]-a[0]+k*d[0],E=b[1]-a[1]+g*b[1],F=d[1]-a[1]+k*d[1],r=x=>+x.toPrecision(7);return[A/w,E/w,0,g/w,B/h,F/h,0,k/h,0,0,1,0,a[0],a[1],0,1].map(r)}
 module.exports={LAY,SPR,frame};
 if(require.main===module){const[,,v,what,K,out]=process.argv;
-  if(v==='geo'){const o={};for(const l in LAY){const L=LAY[l],c=cam(l),jh=L.jd-12,sz={dial:[150,150],plate:[158,30],cal:[98,98],topic:[184,80],note:[118,150],ja:[147,jh],jb:[147,jh],go:[112,38]},S=scene(l,'base').S,r={w:L.w,h:L.h,img:L.img,s:{},q:{},box:S.box,keys:S.keys,jh};delete S.box;delete S.keys;
+  if(v==='geo'){const o={};for(const l in LAY){const L=LAY[l],c=cam(l),jh=L.jd-12,sz={dial:[150,150],plate:[158,46],cal:[98,98],topic:[184,80],note:[118,150],ja:[147,jh],jb:[147,jh],go:[112,38]},S=scene(l,'base').S,r={w:L.w,h:L.h,img:L.img,s:{},q:{},box:S.box,keys:S.keys,jh};delete S.box;delete S.keys;
       for(const k in S)r.s[k]=homo(S[k].map(p=>proj(c,p)),...sz[k]);r.glass={f:frame(l,'glass')};
       for(const k of SPR){const s=scene(l,k).S.sf,z=/book|solo/.test(k)?[68,37]:k==='stack'?[78,66]:k==='slip'?[210,64]:/o$/.test(k)?[68,32]:[68,35];r.q[k]={f:frame(l,k),m:homo(s.map(p=>proj(c,p)),...z)}}
       // место куска на общем листе: столбиком, зазор 2 точки (как в stol.py)

@@ -53,7 +53,7 @@ const stub=String(function(){
   window.confirm=()=>true;try{Object.defineProperty(navigator,'share',{value:undefined,configurable:true})}catch(e){}   // в рамке предпросмотра окон и «поделиться» нет
   window.PREVIEW=q;
 });
-const tail=String(function(){const q=window.PREVIEW;if(q.get('slow'))window.LEAF_MS=+q.get('slow');if(q.get('at'))window.DIVE_AT=+q.get('at');   // для съёмки: ?in=1&tab=journal — сразу нужный экран
+const tail=String(function(){const q=window.PREVIEW;try{navigator.clipboard.writeText=()=>Promise.resolve()}catch(e){}window.prompt=()=>null;if(q.get('slow'))window.LEAF_MS=+q.get('slow');if(q.get('at'))window.DIVE_AT=+q.get('at');   // для съёмки: ?in=1&tab=journal — сразу нужный экран
   addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('acem'),p=document.getElementById('acpw');if(e){e.value='demo@example.com';p.value='demo-demo'}});
   const C=(q.get('tab')?['#app [data-tab="'+q.get('tab')+'"],#app .go[data-open]'].map(x=>q.get('tab')==='lesson'?'#app .go':q.get('tab')==='journal'?'#app .jp button':x.split(',')[0]):[]).concat((q.get('click')||'').split('~').filter(Boolean));C.forEach((c,i)=>setTimeout(()=>{if(c[0]==='@'){window.DIVE_AT=c==='@'?null:+c.slice(1);return}const x=document.querySelector(c);x&&x.click()},250+i*450));   // нажатия подряд через ~
   if(q.get('type'))setTimeout(()=>{const[i,v]=q.get('type').split(':'),x=document.getElementById(i);if(x){x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}));if(q.get('enter'))x.form.requestSubmit()}},3600);   // набрать текст в поле

@@ -10,8 +10,8 @@
 .dsk.w .bas,.dsk.sw .bas{-webkit-mask:linear-gradient(transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
 .dsk.w .stg::before,.dsk.sw .stg::before,.dsk.w .stg::after,.dsk.sw .stg::after{content:"";position:absolute;top:-150px;width:84px;height:1060px;background:var(--bas,none) 0 0/1420px 100%;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
 .dsk.sw .stg::before,.dsk.sw .stg::after{height:1000px}
-.dsk.w .stg::before,.dsk.sw .stg::before{left:-129.5px;transform:scaleX(-3);transform-origin:0 0}
-.dsk.w .stg::after,.dsk.sw .stg::after{left:1205.5px;background-position:100% 0;transform:scaleX(-3);transform-origin:100% 0}
+.dsk.w .stg::before,.dsk.sw .stg::before{left:-128.5px;background-position:-1.5px 0;transform:skewY(7.7deg) scaleX(-3);transform-origin:0 0}
+.dsk.w .stg::after,.dsk.sw .stg::after{left:1204.5px;background-position:-1334.5px 0;transform:skewY(7.3deg) scaleX(-3);transform-origin:100% 0}
 .im{position:absolute;background-image:var(--spr,none);background-repeat:no-repeat;pointer-events:none}
 .sf,.stg .on{position:absolute;left:0;top:0;transform-origin:0 0;margin:0}
 .dsk button:where(:not(.plt)){color:inherit}.dsk button{background:none;padding:0;min-height:0;border-radius:5px;font-size:inherit;font-weight:500;line-height:1.2}

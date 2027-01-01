@@ -41,27 +41,13 @@ textarea{min-height:88px;resize:vertical;display:block}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:0;flex:none;padding:0;border-radius:8px;background:var(--soft2);display:grid;place-items:center;cursor:pointer;margin:0}
 input[type=checkbox]::after{content:"";width:12px;height:6px;margin-top:-3px;border:solid var(--bg);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(0)}
 input[type=checkbox]:checked{background:var(--ink)}input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
-/* объёмный предмет на входах: раскрытая книга (scene.js). Все размеры в --u, поэтому книга вписывается в любое поле */
-.scene{container-type:size;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.scene .pl{--u:min(calc(100cqw/368),calc(100cqh/248));position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;
- transform:perspective(calc(var(--u)*1000)) translateY(calc(var(--u)*2)) rotateX(calc(44deg + var(--ty,0)*1deg)) rotateZ(calc(-14deg + var(--tx,0)*1deg))}
-.scene .cv{position:absolute;left:calc(var(--u)*-156);top:calc(var(--u)*-108);width:calc(var(--u)*312);height:calc(var(--u)*216);border-radius:calc(var(--u)*5);background:light-dark(#2A2A2D,#3A3A3E);box-shadow:calc(var(--u)*-8) calc(var(--u)*16) calc(var(--u)*26) rgb(0 0 0/light-dark(.2,.5));transform:translateZ(calc(var(--u)*-13))}
-.scene .hf{position:absolute;left:0;top:calc(var(--u)*-102);width:0;height:calc(var(--u)*204);transform-style:preserve-3d;transform:translateZ(calc(var(--u)*-3*var(--k)))}
-.scene .sp{position:absolute;top:0;left:100%;width:calc(var(--u)*25);height:calc(var(--u)*204);transform-style:preserve-3d;transform-origin:left;transform:rotateY(var(--a))}
-.scene .hf>.sp{left:0}.scene .L .sp{left:auto;right:100%;transform-origin:right}.scene .L>.sp{right:0}
-/* полосы перекрываются на единицу с каждой стороны, иначе на сгибах видны волоски фона */
-.scene svg{position:absolute;inset:0 auto 0 -4%;width:108%;height:100%;display:block}
-.scene .p0{fill:light-dark(#F7F6F3,#E9E6E0)}.scene .p1,.scene .p3{fill:light-dark(#D9D7D2,#A9A69F)}.scene .p2{fill:light-dark(#EFEDE8,#CFCCC5)}
-.scene .fl{opacity:0}
-/* содержимое страниц вставляется через <use>, поэтому селекторы — одиночные классы */
-.kbt{font:600 21px var(--font);fill:#18181A;letter-spacing:-.02em}.kbl{font-size:86px;font-weight:700;letter-spacing:-.05em}.kbg{fill:#CFCCC6}.kbu{fill:none;stroke:#9C7242;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* рабочее место на входах (scene.js): холст рисуется на цвете страницы, поэтому краёв не видно */
+.scene{position:relative}kab-desk{display:block;position:absolute;inset:0;color:var(--bg);opacity:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}kab-desk.on{opacity:1}
 /* движение: коротко, по делу, и не мешает нажимать */
 @media(prefers-reduced-motion:no-preference){
  button{transition:transform .12s var(--e),background-color .16s,color .16s}button:active{transform:scale(.96)}
  input[type=checkbox]{transition:background-color .16s}input[type=checkbox]::after{transition:transform .2s var(--e)}
- .scene .pl{transition:transform .5s var(--e)}.scene.drag .pl{transition:none}
- /* страница перелистывается один раз, при открытии */
- .scene .fl{animation:flip 1.15s .15s cubic-bezier(.45,.05,.25,1) both}@keyframes flip{0%{transform:translateZ(1px) rotateY(0)}92%{opacity:1}100%{transform:translateZ(1px) rotateY(-176deg);opacity:0}}
+ kab-desk{transition:opacity .35s}
  /* каскад: первые десять строк, вся волна короче полсекунды */
  .enter .ca>*,.enter.ca>*{animation:ca .3s var(--e) backwards}
  :is(.enter .ca,.enter.ca)>:nth-child(2){animation-delay:30ms}:is(.enter .ca,.enter.ca)>:nth-child(3){animation-delay:60ms}:is(.enter .ca,.enter.ca)>:nth-child(4){animation-delay:85ms}:is(.enter .ca,.enter.ca)>:nth-child(5){animation-delay:110ms}:is(.enter .ca,.enter.ca)>:nth-child(6){animation-delay:130ms}:is(.enter .ca,.enter.ca)>:nth-child(7){animation-delay:150ms}:is(.enter .ca,.enter.ca)>:nth-child(n+8){animation-delay:165ms}

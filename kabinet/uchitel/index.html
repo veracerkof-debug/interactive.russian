@@ -747,7 +747,7 @@ function accountSheet(msg){
     $('acsync').onclick=async()=>{await loadServer();accountSheet()};
     $('acout').onclick=()=>{if(dirty.size&&!confirm('Есть несохранённые в базу изменения. Выйти всё равно? На телефоне они останутся.'))return;setAuth(null);teacher=null;paintSync();accountSheet()};
   }else{
-    s.innerHTML=`${window.KabScene?KabScene.html({rise:true}):'<i></i>'}<div class="hello"><h1>Кабинет учителя</h1><p class="mut">Журнал, уроки и задания в одном месте</p>
+    s.innerHTML=`${window.KabScene?KabScene.html({v:'a'}):'<i></i>'}<div class="hello"><h1>Кабинет учителя</h1><p class="mut">Журнал, уроки и задания в одном месте</p>
     <form id="acf" autocomplete="on"><label class="lbl" for="acem">E-mail</label><input id="acem" type="email" autocomplete="username" required value="${esc(auth&&auth.email||'')}">
     <label class="lbl" for="acpw">Пароль</label><input id="acpw" type="password" autocomplete="current-password" minlength="8" required>
     <p id="acmsg" class="mut" role="status">${esc(msg||'')}</p>

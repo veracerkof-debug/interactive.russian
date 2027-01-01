@@ -60,7 +60,7 @@ async function rpc(fn,args){
 const ERR={code:'Неверный код группы. Спросите его у учителя.',pw:'Неверный пароль.',taken:'Это имя уже занято. Если это вы, попросите учителя сбросить пароль.',noreg:'Вы ещё не входили. Нужен первый вход с кодом группы.',
   locked:'Слишком много неверных попыток. Подождите 15 минут.',nocode:'Учитель ещё не открыл вход для этой группы.',name:'Такого ученика нет в группе.',group:'Такой группы нет.'};
 function drawLogin(){
-  const last=getLast(),step=!L.g?0:!L.list?1:!L.s?2:3,sc=step<2&&window.KabScene?KabScene.html({rise:!step}):'';   // объёмная сцена — на первых двух шагах
+  const last=getLast(),step=!L.g?0:!L.list?1:!L.s?2:3,sc=step<2&&window.KabScene?KabScene.html({v:'s'}):'';   // объёмная сцена — на первых двух шагах
   let h=`${step?sc.replace('class="scene','class="scene sm'):sc}<h1>${['Русский язык','Код группы','Своё имя','Пароль'][step]}</h1>`;
   if(!L.g){
     if(last&&last.g&&last.k&&last.n)h+=`<div class="btns"><button class="pri" data-llast>Войти как ${esc(last.n)}</button></div><p class="mut">или выберите группу</p>`;

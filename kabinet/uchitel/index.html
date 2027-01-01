@@ -759,7 +759,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ai').style.displ
 })();
 
 // прямая ссылка на раздел: …/uchitel/#/journal
-function start(data){if(data&&data.tab)ui=Object.assign(ui,data);const m=/^#\/(\w+)(?:\/([\w@~]+))?$/.exec(location.hash||'');if(m){if(TABS.some(t=>t[0]===m[1]))ui.tab=m[1];if(m[2])ui.bgo=m[2];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}render()}
+function start(data){if(data&&data.tab)ui=Object.assign(ui,data);const m=/^#\/(\w+)(?:\/([\w@~]+))?$/.exec(location.hash||'');let t='';if(m){if(TABS.some(t=>t[0]===m[1]))t=m[1];if(m[2])ui.bgo=m[2];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  render();if(t&&t!=='today')setTimeout(()=>{ui.tab=t;render()},0)}   // сначала стол, потом вещь на нём: вход в базу к этому времени уже известен
 const hot=window.claude?.hot;hot?.snapshot?.(()=>ui);
 hot?.ready?hot.ready(start):start(hot?.data??{});
 

@@ -30,7 +30,7 @@ LESSON.dlg=[
    ["Кейт: ","Добрый день! Мне нужен билет в Самарканд. Я еду на два дня.","Xayrli kun! Menga Samarqandga bilet kerak. Men ikki kunga ketyapman.","Good afternoon! I need a ticket to Samarkand. I am going for two days."],
    ["Касси'р: ","Добрый день! Когда вы едете?","Xayrli kun! Qachon ketasiz?","Good afternoon! When are you going?"],
    ["Кейт: ","В субботу. Когда отправляется поезд?","Shanba kuni. Poyezd qachon joʻnaydi?","On Saturday. When does the train leave?"],
-   ["Касси'р: ","В семь часов. Он прибывает в Самарканд через два часа.","Soat yettida. U Samarqandga ikki soatdan keyin yetib keladi.","At seven o'clock. It arrives in Samarkand in two hours."],
+   ["Касси'р: ","В семь часов. Он прибывает в Самарканд в девять.","Soat yettida. U Samarqandga soat toʻqqizda yetib keladi.","At seven o'clock. It arrives in Samarkand at nine."],
    ["Кейт: ","Спасибо. Я возвращаюсь в воскресенье вечером.","Rahmat. Men yakshanba kuni kechqurun qaytaman.","Thank you. I come back on Sunday evening."]
   ]
  }
@@ -105,7 +105,7 @@ LESSON.text={
 LESSON.models=[
  {
   "ru": "Когда? В понедельник. В два часа. В январе. В этом году. — На сколько? На неделю. — За сколько? За два дня. — Через сколько? Через час.",
-  "uz": "Qachon? Dushanba kuni. Soat ikkida. Yanvarda. Shu yili. — Qancha muddatga? Bir haftaga. — Qancha vaqtda? Ikki kunda. — Qancha vaqtdan keyin? Bir soatdan keyin.",
+  "uz": "Qachon? Dushanba kuni. Soat ikkida. Yanvarda. Bu yil. — Qancha muddatga? Bir haftaga. — Qancha vaqtda? Ikki kunda. — Qancha vaqtdan keyin? Bir soatdan keyin.",
   "en": "When? On Monday. At two o'clock. In January. This year. — For how long? For a week. — How long does it take? In two days. — After how long? In an hour."
  },
  {

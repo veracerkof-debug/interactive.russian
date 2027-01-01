@@ -11,7 +11,7 @@ const IN=(ru,uz,en)=>I(A(ru)+" — "+uz,A(ru)+" — "+en,A(ru));
 const INW=IN("Вы'берите предло'г. Смотри'те на вопро'с.","Predlogni tanlang. Savolga qarang.","Choose the preposition. Look at the question.");
 const INF=IN("Вы'берите сло'во. Смотри'те на вопро'с и предло'г.","Soʻzni tanlang. Savolga va predlogga qarang.","Choose the word. Look at the question and the preposition.");
 const INN=IN("Вы'берите сло'во. Смотри'те на число'.","Soʻzni tanlang. Songa qarang.","Choose the word. Look at the number.");
-const IND=IN("Вы'берите сло'во: до и'ли по'сле. Смотри'те на поря'док.","Soʻzni tanlang: до yoki после. Tartibga qarang.","Choose the word: до or после. Look at the order.");
+const IND=IN("Вы'берите сло'во: до и'ли по'сле. Смотри'те на поря'док.","Soʻzni tanlang: до yoki по\u0301сле. Tartibga qarang.","Choose the word: до or по\u0301сле. Look at the order.");
 const INP=IN("Вы'берите сло'во: по и'ли до. Смотри'те на сло'во по'сле про'пуска.","Soʻzni tanlang: по yoki до. Boʻshliqdan keyingi soʻzga qarang.","Choose the word: по or до. Look at the word after the gap.");
 const INK=IN("Вы'берите вопро'с к фра'зе.","Iboraga savolni tanlang.","Choose the question to the phrase.");
 const INO=IN("Соста'вьте предложе'ние.","Soʻzlardan gap tuzing. Bir nechta tartib toʻgʻri; asosiylari qabul qilinadi.","Make a sentence. Several orders are right; the main ones are accepted.");
@@ -83,18 +83,18 @@ function bank(sh,pk){
  };
  // --- месяцы и годы: когда? в + предложный
  const MFR=["Сессия начинается в … .","Сессия заканчивается в … .","Экзамен в … .","Отпуск в … .","Кейт едет в Самарканд в … .","Реза приезжает в Самарканд в … .","Нодира едет в Бухару в … ."];
- const YFR=[["В этом … Реза живёт в Ташкенте.","этом"],["В прошлом … Ахмад был в Бухаре.","прошлом"],["В следующем … Нодира едет в Ташкент.","следующем"],["В этом … сессия в январе.","этом"]];
+ const YFR=[["В этом … Реза живёт в Ташкенте.","этом"],["В прошлом … Ахмад был в Бухаре.","прошлом"],["В прошлом … Нодира была в Бухаре.","прошлом"],["В этом … сессия в январе.","этом"]];
  B.mo=()=>{
   if(pk([0,1,1])===0){const x=pk(YFR);const m=mk(["году","год","года"],"году");
-   return {t:"choice",q:[INF,`(когда?) ${x[0]} (год)`],o:m.o,a:m.a,why:Y("Когда? Год: в … году — в этом, в прошлом, в следующем году.","Qachon? Yil: в … году — в этом, в прошлом, в следующем году.","When? A year: в … году — в этом, в прошлом, в следующем году.")};}
+   return {t:"choice",q:[INF,`(когда?) ${x[0]} (год)`],o:m.o,a:m.a,why:Y("Когда? Год: в … году — в этом, в прошлом году.","Qachon? Yil: в … году — в этом, в прошлом году.","When? A year: в … году — в этом, в прошлом году.")};}
   const mo=pk(MON);const fr=pk(MFR);
   const bad=sh([mo[0],mo[2]]);
   const m=mk([mo[1],...bad],mo[1]);
   return {t:"choice",q:[INF,`(когда?) ${fr} (${mo[0]})`],o:m.o,a:m.a,why:Y(`Когда? Месяц: в + предложный — в ${mo[1]}.`,`Qachon? Oy: в + предложный — в ${mo[1]}.`,`When? A month: в + the prepositional — в ${mo[1]}.`)};
  };
  // --- часы: когда? в … часа / часов
- const HFR=["Урок в … {h}.","Поезд отправляется в … {h}.","Завтрак в … {h}.","Встреча в … {h}.","Магазин открывается в … {h}.","Занятие в … {h}.","Экзамен в … {h}."];
- B.hr=()=>{const n=pk(HN);const fr=pk(HFR);const ok=n[0]<5?"часа":"часов";
+ const HFR=[["Урок в … {h}."],["Поезд отправляется в … {h}."],["Завтрак в … {h}.",[7,8,9,10]],["Встреча в … {h}."],["Магазин открывается в … {h}.",[8,9,10]],["Занятие в … {h}."],["Экзамен в … {h}.",[9,10,11,12,2,3]]];
+ B.hr=()=>{const hf=pk(HFR);const n=pk(hf[1]?HN.filter(x=>hf[1].indexOf(x[0])>=0):HN);const fr=hf[0];const ok=n[0]<5?"часа":"часов";
   const m=mk(["час","часа","часов"],ok);
   return {t:"choice",q:[INN,`(когда?) ${fr.replace("{h}","(час)").replace("…",n[1]+" …")}`],o:m.o,a:m.a,why:Y(`В ${n[1]} ${ok}: 2, 3, 4 — часа; 5 и больше — часов.`,`В ${n[1]} ${ok}: 2, 3, 4 — часа; 5 va undan koʻp — часов.`,`В ${n[1]} ${ok}: 2, 3, 4 — часа; 5 and more — часов.`)};
  };
@@ -108,7 +108,9 @@ function bank(sh,pk){
   ["через","Поезд отправляется через … .",["час"],[2,3,4,5]],
   ["через","Сессия начинается через … .",["неделя","месяц"],[2,3,4,5,6]],
   ["через","Реза возвращается домой через … .",["день","неделя"],[2,3,4,5]],
-  ["через","Каникулы начинаются через … .",["неделя","месяц"],[2,3,4,5]]
+  ["через","Каникулы начинаются через … .",["неделя","месяц"],[2,3,4,5]],
+  ["на","Нодира едет в Ташкент на … .",["год","месяц"],[2,3,4,5]],
+  ["через","Нодира едет в Бухару через … .",["год","месяц"],[2,3,4,5]]
  ];
  B.nm=()=>{const x=pk(NM);const k=pk(x[2]);const n=pk(x[3]);const f=CN[k];
   const w=NUMW[n][f[3]==="f"?1:0];const ok=n<5?f[1]:f[2];
@@ -176,7 +178,7 @@ function bank(sh,pk){
   [["Сессия","начинается","в","январе"],["Сессия начинается в январе"]]
  ];
  B.ord=()=>{const x=pk(OR);
-  return {t:"order",q:INO,w:sh(x[0]),a:x[1],end:".",why:Y("Кто? + глагол + когда? на сколько? Слово после предлога — в нужной форме.","Kim? + fe'l + qachon? qancha muddatga? Predlogdan keyingi soʻz — kerakli shaklda.","Who? + a verb + when? for how long? A word after a preposition is in the right form.")};
+  return {t:"order",q:INO,w:sh(x[0]),a:x[1],end:".",why:Y("Кто? + глагол + когда? на сколько? Слово после предлога — в нужной форме.","Kim? + feʼl + qachon? qancha muddatga? Predlogdan keyingi soʻz — kerakli shaklda.","Who? + a verb + when? for how long? A word after a preposition is in the right form.")};
  };
  // --- ударение
  B.st=(x)=>{x=x||pk(STRS);const raw=x.replace("'","");const at=x.indexOf("'")-1;

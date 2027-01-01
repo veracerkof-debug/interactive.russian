@@ -10,16 +10,16 @@ LESSON.dlg=[
   "l": [
    ["Ахма'д: ","Нодира, привет! Ты где?","Nodira, salom! Sen qayerdasan?","Hi, Nodira! Where are you?"],
    ["Ноди'ра: ","Привет! Я на вокзале. Я еду в Бухару на конференцию.","Salom! Men vokzaldaman. Men Buxoroga konferensiyaga ketyapman.","Hi! I am at the station. I am going to Bukhara for a conference."],
-   ["Ахма'д: ","А я ещё на факультете. Потом я иду на почту, а потом домой.","Men esa hali fakultetdaman. Keyin pochtaga, keyin uyga boraman.","And I am still at the faculty. Then I go to the post office, and then home."],
-   ["Ноди'ра: ","Хорошо. Позвони мне вечером из дома. Пока!","Yaxshi. Kechqurun uydan menga qoʻngʻiroq qil. Hozircha!","OK. Call me in the evening from home. Bye!"]
+   ["Ахма'д: ","А я ещё на факультете. Потом я иду на почту, а потом на вокзал. Я тоже еду в Бухару!","Men esa hali fakultetdaman. Keyin pochtaga, keyin vokzalga boraman. Men ham Buxoroga ketyapman!","And I am still at the faculty. Then I go to the post office, and then to the station. I am going to Bukhara too!"],
+   ["Ноди'ра: ","Хорошо. Я жду тебя на вокзале. Позвони мне вечером из гостиницы. Пока!","Yaxshi. Men seni vokzalda kutaman. Kechqurun mehmonxonadan menga qoʻngʻiroq qil. Hozircha!","OK. I am waiting for you at the station. Call me in the evening from the hotel. Bye!"]
   ]
  },
  {
   "t": "Диалог 2. В поликлинике",
   "l": [
    ["Кейт: ","Здравствуйте! Я пришла к врачу на приём.","Assalomu alaykum! Men shifokor qabuliga keldim.","Hello! I have come to the doctor for an appointment."],
-   ["Сотру'дник: ","Здравствуйте! Сейчас врач в лаборатории. Через десять минут он придёт из лаборатории. Можно ждать у кабинета врача.","Assalomu alaykum! Hozir shifokor laboratoriyada. Oʻn daqiqadan keyin u laboratoriyadan keladi. Shifokor xonasi oldida kutish mumkin.","Hello! The doctor is in the laboratory now. In ten minutes he will come from the laboratory. You can wait by the doctor's office."],
-   ["Кейт: ","Спасибо! Я подожду в коридоре. После приёма я иду с Нодирой на рынок.","Rahmat! Men koridorda kutaman. Qabuldan keyin Nodira bilan bozorga boraman.","Thank you! I will wait in the corridor. After the appointment I am going to the market with Nodira."]
+   ["Сотру'дник: ","Здравствуйте! Сейчас врач в лаборатории. Через десять минут он придёт из лаборатории. Можно ждать в коридоре.","Assalomu alaykum! Hozir shifokor laboratoriyada. Oʻn daqiqadan keyin u laboratoriyadan keladi. Koridorda kutish mumkin.","Hello! The doctor is in the laboratory now. In ten minutes he will come from the laboratory. You can wait in the corridor."],
+   ["Кейт: ","Спасибо! Я подожду. После приёма я иду с Нодирой на рынок.","Rahmat! Men kutaman. Qabuldan keyin Nodira bilan bozorga boraman.","Thank you! I will wait. After the appointment I am going to the market with Nodira."]
   ]
  },
  {
@@ -28,7 +28,7 @@ LESSON.dlg=[
    ["Кейт: ","Ахмад, ты можешь мне помочь? Как правильно: «в работе» или «на работе»?","Ahmad, menga yordam bera olasanmi? Qaysi biri toʻgʻri: «в работе» yoki «на работе»?","Ahmad, can you help me? Which is right: «в работе» or «на работе»?"],
    ["Ахма'д: ","«На работе». Я на работе, иду на работу, иду с работы. А школа: я в школе, иду в школу, иду из школы.","«На работе». Men ishdaman, ishga ketyapman, ishdan kelyapman. Maktab esa: men maktabdaman, maktabga ketyapman, maktabdan kelyapman.","«На работе». I am at work, I go to work, I come from work. And school: I am at school, I go to school, I come from school."],
    ["Кейт: ","Значит, «в» — «из», а «на» — «с»?","Demak, «в» — «из», «на» esa — «с»?","So «в» goes with «из», and «на» goes with «с»?"],
-   ["Ахма'д: ","Да! И ещё люди: я у врача, иду к врачу, иду от врача.","Ha! Yana odamlar: men shifokordaman, shifokorning oldiga ketyapman, shifokordan kelyapman.","Yes! And people too: I am at the doctor's, I go to the doctor, I come from the doctor."],
+   ["Ахма'д: ","Да! И ещё люди: я у врача, иду к врачу, иду от врача.","Ha! Yana odamlar: men shifokorning oldidaman, shifokorning oldiga ketyapman, shifokorning oldidan kelyapman.","Yes! And people too: I am at the doctor's, I go to the doctor, I come from the doctor."],
    ["Кейт: ","Теперь понятно! Я смотрю на вопрос: где? куда? откуда?","Endi tushunarli! Men savolga qarayman: qayerda? qayerga? qayerdan?","Now it is clear! I look at the question: where? where to? where from?"]
   ]
  }
@@ -40,7 +40,7 @@ LESSON.sit=[
   "t": "Где? В школе, на работе, у врача",
   "l": [
    ["Алишер в школе. Он идёт из школы домой. Его мама на работе. Она идёт с работы домой.","Alisher maktabda. U maktabdan uyga ketyapti. Uning onasi ishda. U ishdan uyga ketyapti.","Alisher is at school. He goes home from school. His mother is at work. She goes home from work."],
-   ["Кейт у врача. Потом она идёт от врача на рынок.","Keyt shifokorda. Keyin u shifokordan bozorga ketadi.","Kate is at the doctor's. Then she goes from the doctor to the market."]
+   ["Кейт у врача. Потом она идёт от врача на рынок.","Keyt shifokorning oldida. Keyin u shifokorning oldidan bozorga ketadi.","Kate is at the doctor's. Then she goes from the doctor to the market."]
   ]
  },
  {
@@ -67,12 +67,12 @@ LESSON.text={
   "С почты она идёт на рынок и в магазин.",
   "Потом она идёт на вокзал.",
   "На вокзале она ждёт Ахмада: Ахмад тоже едет в Бухару.",
-  "Ахмад идёт из университета на вокзал пешком.",
+  "Ахмад идёт с факультета на вокзал пешком.",
   "Поезд идёт из Самарканда в Бухару.",
   "В Бухаре студенты идут в гостиницу, а потом на конференцию.",
   "Вечером они идут с конференции в кафе.",
   "Из Бухары они возвращаются домой в воскресенье.",
-  "С вокзала Нодира идёт к бабушке."
+  "С вокзала Нодира идёт домой."
  ],
  "u": [
   "Nodira — talaba. U Samarqandda yashaydi.",
@@ -81,12 +81,12 @@ LESSON.text={
   "Pochtadan u bozorga va doʻkonga boradi.",
   "Keyin u vokzalga boradi.",
   "Vokzalda u Ahmadni kutadi: Ahmad ham Buxoroga ketadi.",
-  "Ahmad universitetdan vokzalga piyoda boradi.",
+  "Ahmad fakultetdan vokzalga piyoda boradi.",
   "Poyezd Samarqanddan Buxoroga ketadi.",
   "Buxoroda talabalar mehmonxonaga, keyin konferensiyaga boradi.",
   "Kechqurun ular konferensiyadan kafega boradi.",
   "Buxorodan ular yakshanba kuni uyga qaytadi.",
-  "Vokzaldan Nodira buvisinikiga boradi."
+  "Vokzaldan Nodira uyga boradi."
  ],
  "e": [
   "Nodira is a student. She lives in Samarkand.",
@@ -95,18 +95,18 @@ LESSON.text={
   "From the post office she goes to the market and to a shop.",
   "Then she goes to the station.",
   "At the station she waits for Ahmad: Ahmad is also going to Bukhara.",
-  "Ahmad walks from the university to the station.",
+  "Ahmad walks from the faculty to the station.",
   "The train goes from Samarkand to Bukhara.",
   "In Bukhara the students go to a hotel, and then to the conference.",
   "In the evening they go from the conference to a cafe.",
   "On Sunday they come back home from Bukhara.",
-  "From the station Nodira goes to her grandmother."
+  "From the station Nodira goes home."
  ]
 };
 LESSON.models=[
  {
   "ru": "Я в школе. Я иду в школу. Я иду из школы. Я на работе. Я иду на работу. Я иду с работы. Я у врача. Я иду к врачу. Я иду от врача.",
-  "uz": "Men maktabdaman. Men maktabga ketyapman. Men maktabdan kelyapman. Men ishdaman. Men ishga ketyapman. Men ishdan kelyapman. Men shifokordaman. Men shifokorga ketyapman. Men shifokordan kelyapman.",
+  "uz": "Men maktabdaman. Men maktabga ketyapman. Men maktabdan kelyapman. Men ishdaman. Men ishga ketyapman. Men ishdan kelyapman. Men shifokorning oldidaman. Men shifokorning oldiga ketyapman. Men shifokorning oldidan kelyapman.",
   "en": "I am at school. I am going to school. I am coming from school. I am at work. I am going to work. I am coming from work. I am at the doctor's. I am going to the doctor. I am coming from the doctor."
  },
  {

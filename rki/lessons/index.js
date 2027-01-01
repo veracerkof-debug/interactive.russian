@@ -26,7 +26,8 @@ window.RKI_COURSE={
   "A2-11":{ru:"Потому что, чтобы, если",uz:"Chunki, uchun, agar",en:"Because, in order to, if"},
   "A2-12":{ru:"Кто-то и никто",uz:"Kimdir va hech kim",en:"Someone and no one"},
   "A2-13":{ru:"Всё вместе",uz:"Hammasi birga",en:"All together"},
-  "B1-1":{ru:"Падежи: система",uz:"Kelishiklar tizimi",en:"The case system"}
+  "B1-1":{ru:"Падежи: система",uz:"Kelishiklar tizimi",en:"The case system"},
+  "B1-2":{ru:"Предлоги и значения падежей",uz:"Predloglar va kelishik maʼnolari",en:"Prepositions and case meanings"}
  },
  lessons:[
   {id:"a1-0-1",n:"A1-0.1",module:"A1-0",title:{ru:"Знакомые буквы",uz:"Tanish harflar",en:"Familiar letters"},
@@ -288,7 +289,17 @@ window.RKI_COURSE={
   {id:"b1-1-4",n:"B1-1.4",module:"B1-1",title:{ru:"Числительные в падежах",uz:"Sonlar kelishiklarda",en:"Numerals in cases"},
    sub:{ru:"два, пять, двадцать, сто",uz:"два, пять, двадцать, сто",en:"два, пять, двадцать, сто"}},
   {id:"b1-1-5",n:"B1-1.5",module:"B1-1",title:{ru:"Контроль: все падежи в одном тексте",uz:"Nazorat: hamma kelishiklar bir matnda",en:"Review: all cases in one text"},
-   sub:{ru:"все падежи в одном тексте",uz:"все падежи в одном тексте",en:"все падежи в одном тексте"}}
+   sub:{ru:"все падежи в одном тексте",uz:"все падежи в одном тексте",en:"все падежи в одном тексте"}},
+  {id:"b1-2-1",n:"B1-2.1",module:"B1-2",title:{ru:"Где? Куда? Откуда?",uz:"Qayerda? Qayerga? Qayerdan?",en:"Where? Where to? From where?"},
+   sub:{ru:"в, на, из, с, у, к, от",uz:"в, на, из, с, у, к, от",en:"в, на, из, с, у, к, от"}},
+  {id:"b1-2-2",n:"B1-2.2",module:"B1-2",title:{ru:"Время: в, на, за, через, до, после, с … по",uz:"Vaqt: в, на, за, через, до, после",en:"Time: в, на, за, через, до, после"},
+   sub:{ru:"в, на, за, через, до, после",uz:"в, на, за, через, до, после",en:"в, на, за, через, до, после"}},
+  {id:"b1-2-3",n:"B1-2.3",module:"B1-2",title:{ru:"Причина и цель: из-за, благодаря, для, ради, по",uz:"Sabab va maqsad",en:"Reason and purpose"},
+   sub:{ru:"из-за, благодаря, для, ради, по",uz:"из-за, благодаря, для, ради, по",en:"из-за, благодаря, для, ради, по"}},
+  {id:"b1-2-4",n:"B1-2.4",module:"B1-2",title:{ru:"Управление глагола",uz:"Fel boshqaruvi",en:"Verb government"},
+   sub:{ru:"интересоваться чем, бояться чего",uz:"интересоваться чем, бояться чего",en:"интересоваться чем, бояться чего"}},
+  {id:"b1-2-5",n:"B1-2.5",module:"B1-2",title:{ru:"Предлоги о/про, за, над, под; контроль",uz:"Predloglar о/про, за, над, под; nazorat",en:"Prepositions о/про, за, над, под; review"},
+   sub:{ru:"о/про, за, над, под",uz:"о/про, за, над, под",en:"о/про, за, над, под"}}
 
  ]
 };

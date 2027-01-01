@@ -11,12 +11,12 @@ const A=s=>s.replace(/'/g,"\u0301");
 const PRE=(p,w)=>{w=w.toLowerCase();return p==="о"?(/^[аоуэи]/.test(w)?"об":"о"):p};
 const FP=(fr,lem)=>fr.replace(/(^|\s)о(?= …)/,(m,a)=>a+PRE("о",lem));
 const IN=(ru,uz,en)=>I(A(ru)+" — "+uz,A(ru)+" — "+en,A(ru));
-const INV=IN("Выберите глагол. Смотрите на вопрос и слово.","Feʻlni tanlang. Savolga va soʻzga qarang.","Choose the verb. Look at the question and the word.");
+const INV=IN("Выберите глагол. Смотрите на вопрос и слово.","Feʼlni tanlang. Savolga va soʻzga qarang.","Choose the verb. Look at the question and the word.");
 const INQ=IN("Выберите слово. Смотрите на вопрос.","Soʻzni tanlang. Savolga qarang.","Choose the word. Look at the question.");
 const INP=IN("Нужен предлог? Выберите.","Predlog kerakmi? Tanlang.","Is a preposition needed? Choose.");
 const INE=IN("Выберите окончание. Смотрите на вопрос.","Oxirini (qoʻshimchani) tanlang. Savolga qarang.","Choose the ending. Look at the question.");
 const INK=IN("Выберите вопрос к слову.","Soʻzga savolni tanlang.","Choose the question to the word.");
-const INQV=IN("Выберите вопрос к глаголу.","Feʻlga savolni tanlang.","Choose the question for the verb.");
+const INQV=IN("Выберите вопрос к глаголу.","Feʼlga savolni tanlang.","Choose the question for the verb.");
 const INR=IN("Выберите верное предложение.","Toʻgʻri gapni tanlang.","Choose the right sentence.");
 const INO=IN("Составьте предложение.","Soʻzlardan gap tuzing. Bir nechta tartib toʻgʻri; asosiylari qabul qilinadi.","Make a sentence. Several orders are right; the main ones are accepted.");
 /* ---------- данные ---------- */
@@ -175,10 +175,12 @@ function bank(sh,pk){
   return {t:"choice",q:[INV,`(${QW(c,f[6],p)}) ${x[1]} … ${pre}${form}.`],o:m.o,a:m.a,why:WHYC[c]};
  };
  // --- глагол → вопрос
- const VQ=[["интересоваться","чем?"],["заниматься","чем?"],["увлекаться","чем?"],["гордиться","кем? чем?"],["зависеть","от чего?"],["бояться","чего?"],["помогать","кому?"],["нуждаться","в чём?"],["думать","о ком? о чём?"],["звонить","кому?"],["ждать","кого?"],["любить","кого?"],["писать","кому?"]];
+ const VQ=[["интересоваться","чем?"],["заниматься","чем?"],["увлекаться","чем?"],["гордиться","кем? чем?"],["зависеть","от чего?"],["бояться","чего?"],["помогать","кому?"],["нуждаться","в чём?"],["думать","о ком? о чём?"],["звонить","кому?"],["любить","кого?"]];
+ // вопросы, которые у глагола тоже возможны (в другом значении или с другим словом), в неверные варианты не берутся
+ const VXC={"бояться":["кого?"],"помогать":["чем?","кем? чем?","в чём?","от чего?"],"думать":["чем?","кем? чем?"],"заниматься":["в чём?"],"звонить":["в чём?","о ком? о чём?"],"любить":["чем?","кем? чем?"]};
  const QPOOL=["чем?","кем? чем?","от чего?","чего?","кому?","в чём?","о ком? о чём?","кого?"];
  const toks=s=>s.split(" ");
- B.vq=()=>{const x=pk(VQ);const bad=sh(QPOOL.filter(q=>q!==x[1]&&!toks(q).some(t=>toks(x[1]).indexOf(t)>=0))).slice(0,2);
+ B.vq=()=>{const x=pk(VQ);const xc=VXC[x[0]]||[];const bad=sh(QPOOL.filter(q=>q!==x[1]&&xc.indexOf(q)<0&&!toks(q).some(t=>toks(x[1]).indexOf(t)>=0))).slice(0,2);
   const m=mk([x[1],...bad],x[1]);
   return {t:"choice",q:[INQV,`«${x[0]}»`],o:m.o,a:m.a,why:Y(`${x[0]} + ${x[1]}`,`${x[0]} + ${x[1]}`,`${x[0]} + ${x[1]}`)};
  };
@@ -220,7 +222,7 @@ function bank(sh,pk){
   [["Алишер","занимается","футболом"],["Алишер занимается футболом"]]
  ];
  B.ord=()=>{const x=pk(OR);
-  return {t:"order",q:INO,w:sh(x[0]),a:x[1],end:".",why:Y("Кто? + глагол + чем? кого? кому? в чём? Слово после глагола — в нужном падеже.","Kim? + feʻl + чем? кого? кому? в чём? Feʻldan keyingi soʻz — kerakli kelishikda.","Who? + a verb + чем? кого? кому? в чём? The word after the verb is in the right case.")};
+  return {t:"order",q:INO,w:sh(x[0]),a:x[1],end:".",why:Y("Кто? + глагол + чем? кого? кому? в чём? Слово после глагола — в нужном падеже.","Kim? + feʼl + чем? кого? кому? в чём? Feʼldan keyingi soʻz — kerakli kelishikda.","Who? + a verb + чем? кого? кому? в чём? The word after the verb is in the right case.")};
  };
  // --- ударение
  B.st=(x)=>{x=x||pk(STRS);const raw=x.replace("'","");const at=x.indexOf("'")-1;
@@ -236,7 +238,7 @@ const STRS=["интересова'ться","занима'ться","увлек�
 const RN=E.rng(742);
 const shT=a=>E.shR(RN,a),pkT=a=>E.pkR(RN,a);
 const BT_=bank(shT,pkT);
-const MODES=[["mix","Микс — 20 заданий","Aralash — 20 ta topshiriq","Mix — 20 tasks"],["tr","Слова и перевод","Soʻzlar va tarjima","Words and translation"],["vq","Глагол → вопрос","Feʻl → savol","Verb → question"],["gv","Глагол и падеж","Feʻl va kelishik","Verb and case"],["vf","Вопрос → форма","Savol → shakl","Question → form"],["pr","Предлог или нет","Predlog yoki predlogsiz","A preposition or none"],["ok","Окончание","Oxiri (qoʻshimcha)","Ending"],["rd","Верное предложение","Toʻgʻri gap","The right sentence"],["qq","Вопрос к слову","Soʻzga savol","Question to the word"],["ord","Порядок слов","Soʻzlar tartibi","Word order"],["st","Ударение","Urgʻu","Stress"]];
+const MODES=[["mix","Микс — 20 заданий","Aralash — 20 ta topshiriq","Mix — 20 tasks"],["tr","Слова и перевод","Soʻzlar va tarjima","Words and translation"],["vq","Глагол → вопрос","Feʼl → savol","Verb → question"],["gv","Глагол и падеж","Feʼl va kelishik","Verb and case"],["vf","Вопрос → форма","Savol → shakl","Question → form"],["pr","Предлог или нет","Predlog yoki predlogsiz","A preposition or none"],["ok","Окончание","Oxiri (qoʻshimcha)","Ending"],["rd","Верное предложение","Toʻgʻri gap","The right sentence"],["qq","Вопрос к слову","Soʻzga savol","Question to the word"],["ord","Порядок слов","Soʻzlar tartibi","Word order"],["st","Ударение","Urgʻu","Stress"]];
 MODES.forEach(m=>{for(let k=1;k<m.length;k++)m[k]=E.stressify(m[k])});
 const sig=q=>JSON.stringify([q.q,q.w?q.w.slice().sort():"",q.items||"",q.s||"",q.o?q.o.slice().sort():""]);
 const TRW=WORDS.filter(w=>w[4]===0);   // «повторите» в задания «слова и перевод» не берутся
@@ -275,7 +277,7 @@ function buildTRKI(){
  const tf=(s,a,r,u,e)=>T.push({t:"choice",p:P1,q:[`«${s}»`,I("Так? — Matnda shundaymi?","Так? — Is it so in the text?","Так?")],o:["Да, так","Нет, не так"],a,why:Y(r,u,e)});
  // порядок ответов намеренно непредсказуем: 0, 1, 1, 0, 1, 0
  tf("Нодира, Ахмад и Кейт — друзья.",0,"В тексте: «Нодира, Ахмад и Кейт — друзья».","Matnda: «Нодира, Ахмад и Кейт — друзья».","In the text: «Нодира, Ахмад и Кейт — друзья».");
- tf("Кейт занимается фотографией.",1,"В тексте: «Кейт … вечером занимается музыкой».","Matnda: «Кейт … вечером занимается музыкой».","In the text: «Кейт … вечером занимается музыкой».");
+ tf("Кейт увлекается музыкой.",1,"В тексте: «Кейт … увлекается фотографией».","Matnda: «Кейт … увлекается фотографией».","In the text: «Кейт … увлекается фотографией».");
  tf("Нодира нуждается в поддержке.",1,"В тексте: «Ахмад нуждается в поддержке».","Matnda: «Ахмад нуждается в поддержке».","In the text: «Ахмад нуждается в поддержке».");
  tf("Результат зависит от работы Ахмада.",0,"В тексте: «Результат зависит от его работы».","Matnda: «Результат зависит от его работы».","In the text: «Результат зависит от его работы».");
  tf("Кейт даёт Ахмаду книгу.",1,"В тексте: «… она даёт ему совет».","Matnda: «… она даёт ему совет».","In the text: «… она даёт ему совет».");
@@ -283,7 +285,7 @@ function buildTRKI(){
  const c=(q,o,a,r,u,e)=>T.push({t:"choice",p:P1,q:[q],o,a,why:Y(r,u,e)});
  c("Чем увлекается Нодира?",["Музыкой.","Литературой.","Фотографией."],1,"В тексте: «Нодира увлекается литературой».","Matnda: «Нодира увлекается литературой».","In the text: «Нодира увлекается литературой».");
  c("Чем интересуется Ахмад?",["Фотографией.","Музыкой.","Литературой."],0,"В тексте: «Ахмад интересуется фотографией».","Matnda: «Ахмад интересуется фотографией».","In the text: «Ахмад интересуется фотографией».");
- c("Чем Кейт занимается вечером?",["Литературой.","Музыкой.","Шахматами."],1,"В тексте: «Кейт … вечером занимается музыкой».","Matnda: «Кейт … вечером занимается музыкой».","In the text: «Кейт … вечером занимается музыкой».");
+ c("Чем увлекается Кейт?",["Литературой.","Шахматами.","Фотографией."],2,"В тексте: «Кейт … увлекается фотографией».","Matnda: «Кейт … увлекается фотографией».","In the text: «Кейт … увлекается фотографией».");
  c("Чего боится Ахмад?",["Собаки.","Темноты.","Экзамена."],2,"В тексте: «… и он боится экзамена».","Matnda: «… и он боится экзамена».","In the text: «… и он боится экзамена».");
  c("В чём нуждается Ахмад?",["В поддержке.","В работе.","В книге."],0,"В тексте: «Ахмад нуждается в поддержке».","Matnda: «Ахмад нуждается в поддержке».","In the text: «Ахмад нуждается в поддержке».");
  c("Кому помогает Нодира?",["Кейт.","Ахмаду.","Алишеру."],1,"В тексте: «Нодира помогает ему».","Matnda: «Нодира помогает ему».","In the text: «Нодира помогает ему».");

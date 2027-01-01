@@ -7,8 +7,8 @@ LESSON.dlg=[
  {"t":"Диалог 1. Поездка","l":[
   ["Ахма'д: ","Нодира, о чём ты думаешь?","Nodira, nima haqida oʻylayapsan?","Nodira, what are you thinking about?"],
   ["Ноди'ра: ","Про поездку в Бухару. Друзья голосуют за субботу.","Buxoroga sayohat haqida. Doʻstlar shanba kuniga ovoz berishyapti.","About the trip to Bukhara. Our friends are voting for Saturday."],
-  ["Ахма'д: ","А ты за какой день?","Sen-chi, qaysi kun uchunsan?","And which day are you for?"],
-  ["Ноди'ра: ","Я за субботу. В пятницу я работаю над докладом.","Men shanba uchunman. Juma kuni doklad ustida ishlayman.","I am for Saturday. On Friday I am working on a report."],
+  ["Ахма'д: ","А ты за какой день?","Sen-chi, qaysi kunni yoqlaysan?","And which day are you for?"],
+  ["Ноди'ра: ","Я за субботу. В пятницу я работаю над докладом.","Men shanba kunini yoqlayman. Juma kuni doklad ustida ishlayman.","I am for Saturday. On Friday I am working on a report."],
   ["Ахма'д: ","Над докладом? О чём он?","Doklad ustidami? U nima haqida?","On a report? What is it about?"],
   ["Ноди'ра: ","О городах Узбекистана. Ты смеёшься над моим докладом?","Oʻzbekiston shaharlari haqida. Sen mening dokladimga kulyapsanmi?","About the cities of Uzbekistan. Are you laughing at my report?"],
   ["Ахма'д: ","Нет, я не смеюсь. Это интересная тема.","Yoʻq, men kulmayapman. Bu qiziq mavzu.","No, I am not laughing. It is an interesting topic."]
@@ -24,7 +24,7 @@ LESSON.dlg=[
  ]},
  {"t":"Диалог 3. Перевод договора","l":[
   ["Ержа'н: ","Реза, вы работаете над переводом договора?","Reza, siz shartnoma tarjimasi ustida ishlayapsizmi?","Reza, are you working on the translation of the contract?"],
-  ["Ре'за: ","Да, с понедельника. Из-за ремонта офиса я работаю дома.","Ha, dushanbadan beri. Ofis taʼmiri tufayli uyda ishlayapman.","Yes, since Monday. Because of the repair of the office I work at home."],
+  ["Ре'за: ","Да, с понедельника. Из-за́ ремонта офиса я работаю дома.","Ha, dushanbadan beri. Ofis taʼmiri sababli uyda ishlayapman.","Yes, since Monday. Because of the repair of the office I work at home."],
   ["Ержа'н: ","Когда перевод будет готов?","Tarjima qachon tayyor boʻladi?","When will the translation be ready?"],
   ["Ре'за: ","Через неделю. Благодаря вашим вопросам я всё понимаю.","Bir haftadan keyin. Savollaringiz tufayli men hammasini tushunaman.","In a week. Thanks to your questions I understand everything."],
   ["Ержа'н: ","В пятницу мы обсуждаем договор с директором. Вы придёте?","Juma kuni biz shartnomani direktor bilan muhokama qilamiz. Kelasizmi?","On Friday we discuss the contract with the director. Will you come?"],
@@ -36,7 +36,7 @@ LESSON.dlg.forEach(d=>d.l.forEach(r=>{r[0]=AL(r[0])}));
 LESSON.sit=[
  {"t":"Друзья голосуют","l":[
   ["Нодира и Ахмад — друзья. Друзья хотят поехать в Бухару. Они голосуют за субботу или за пятницу.","Nodira va Ahmad — doʻstlar. Doʻstlar Buxoroga bormoqchi. Ular shanba yoki juma kuniga ovoz berishyapti.","Nodira and Ahmad are friends. The friends want to go to Bukhara. They vote for Saturday or Friday."],
-  ["Нодира за субботу. В пятницу она работает над докладом. Ахмад не смеётся над её докладом.","Nodira shanba kuni uchun. Juma kuni u doklad ustida ishlaydi. Ahmad uning dokladiga kulmaydi.","Nodira is for Saturday. On Friday she works on a report. Ahmad does not laugh at her report."]
+  ["Нодира за субботу. В пятницу она работает над докладом. Ахмад не смеётся над её докладом.","Nodira shanba kunini yoqlaydi. Juma kuni u doklad ustida ishlaydi. Ahmad uning dokladiga kulmaydi.","Nodira is for Saturday. On Friday she works on a report. Ahmad does not laugh at her report."]
  ]},
  {"t":"В гостинице","l":[
   ["Кейт приехала из Ташкента в Самарканд на поезде. Она идёт в гостиницу.","Keyt Toshkentdan Samarqandga poyezdda keldi. U mehmonxonaga boryapti.","Kate came from Tashkent to Samarkand by train. She goes to the hotel."],
@@ -58,7 +58,7 @@ LESSON.text={
   "Мне нужен тихий номер на неделю: я работаю над докладом.",
   "В среду я выступаю с докладом.",
   "Я приеду на поезде в два часа дня.",
-  "Из-за работы я не могу приехать раньше.",
+  "Из-за́ работы я не могу приехать раньше.",
   "Я уже думаю про эту поездку.",
   "Пожалуйста, напишите мне о цене номера.",
   "Спасибо за помощь!",
@@ -73,7 +73,7 @@ LESSON.text={
   "Menga bir haftalik tinch xona kerak: men doklad ustida ishlayapman.",
   "Chorshanba kuni men doklad bilan chiqish qilaman.",
   "Men poyezdda soat ikkida kelaman.",
-  "Ish tufayli men oldinroq kela olmayman.",
+  "Ish sababli men oldinroq kela olmayman.",
   "Men bu sayohat haqida allaqachon oʻylayapman.",
   "Iltimos, menga xona narxi haqida yozing.",
   "Yordamingiz uchun rahmat!",

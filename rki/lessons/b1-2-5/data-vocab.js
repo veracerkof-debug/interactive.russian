@@ -18,7 +18,7 @@ LESSON.vocab.words=[
  ["где? куда'? отку'да?","qayerda? qayerga? qayerdan? (Где ты? — Sen qayerdasan?)","where? where to? from where? (Где ты? — Where are you?)",0,1],
  ["в, на, из, с, у, к, от","oʻrin va yoʻnalish predloglari (Я иду' к врачу'. — Men shifokor oldiga boraman.)","prepositions of place and direction (Я иду' к врачу'. — I am going to the doctor.)",0,1],
  ["когда'? че'рез, за, до, по'сле, с … по","qachon? keyin, ichida, gacha, keyin, dan … gacha (Че'рез неде'лю. — Bir haftadan keyin.)","when? in, within, until, after, from … to (Че'рез неде'лю. — In a week.)",0,1],
- ["почему'? из-за', благодаря', для, ра'ди, по","nega? tufayli, uchun, sababli (Благодаря' по'мощи. — Yordam tufayli.)","why? because of, thanks to, for, for the sake of, on (Благодаря' по'мощи. — Thanks to the help.)",0,1],
+ ["почему'? из-за', благодаря', для, ра'ди, по","nega? sababli, tufayli, uchun, yoʻlida, -ga koʻra (Благодаря' по'мощи. — Yordam tufayli.)","why? because of, thanks to, for, for the sake of, on (Благодаря' по'мощи. — Thanks to the help.)",0,1],
  ["интересова'ться, занима'ться, увлека'ться","qiziqmoq, shugʻullanmoq, berilmoq (Я интересу'юсь му'зыкой. — Men musiqaga qiziqaman.)","to be interested in, to do, to be keen on (Я интересу'юсь му'зыкой. — I am interested in music.)",0,1],
  ["горди'ться: горжу'сь, горди'шься, горди'мся, горди'тесь","faxrlanmoq (Мы горди'мся дру'гом. — Biz doʻstimizdan faxrlanamiz.)","to be proud of (Мы горди'мся дру'гом. — We are proud of our friend.)",0,1],
  ["боя'ться, помога'ть, зави'сеть, нужда'ться","qoʻrqmoq, yordam bermoq, bogʻliq boʻlmoq, muhtoj boʻlmoq (Я помога'ю дру'гу. — Men doʻstimga yordam beraman.)","to be afraid of, to help, to depend on, to need (Я помога'ю дру'гу. — I help my friend.)",0,1],

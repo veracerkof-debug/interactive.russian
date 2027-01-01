@@ -5,7 +5,7 @@
 // Вложенных скобок нет (движок обрезает перевод по первой «)»).
 LESSON.vocab=LESSON.vocab||{};
 const AV=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
-LESSON.vocab.sits=["Слова' уро'ка: места' и дорога'","Повтори'те"].map(AV);
+LESSON.vocab.sits=["Слова' уро'ка: места' и доро'га","Повтори'те"].map(AV);
 LESSON.vocab.words=[
  ["командиро'вка","xizmat safari (Па'па в командиро'вке. — Dadam xizmat safarida)","a business trip (Па'па в командиро'вке. — Dad is on a business trip)",0,0],
  ["конфере'нция","konferensiya (Конфере'нция в Бухаре'. — Konferensiya Buxoroda)","a conference (Конфере'нция в Бухаре'. — The conference is in Bukhara)",0,0],
@@ -27,7 +27,7 @@ LESSON.vocab.words=[
  ["уро'к, конце'рт, собра'ние, остано'вка, ле'кция","dars, konsert, yigʻilish, bekat, leksiya (Я на уро'ке. — Men darsdaman)","a lesson, a concert, a meeting, a stop, a lecture (Я на уро'ке. — I am at a lesson)",0,1],
  ["Ташке'нт, Самарка'нд, Бухара', Москва', Росси'я, Узбекиста'н","Toshkent, Samarqand, Buxoro, Moskva, Rossiya, Oʻzbekiston (Я в Ташке'нте. — Men Toshkentdaman)","Tashkent, Samarkand, Bukhara, Moscow, Russia, Uzbekistan (Я в Ташке'нте. — I am in Tashkent)",0,1],
  ["до'ма, домо'й, из до'ма","uyda, uyga, uydan (Я до'ма. — Men uydaman)","at home, home, from home (Я до'ма. — I am at home)",0,1],
- ["врач, друг, подру'га, ма'ма, ба'бушка, колле'га","shifokor, doʻst, dugona, ona, buvi, hamkasb (Я у врача'. — Men shifokordaman)","a doctor, a friend, a friend, a mother, a grandmother, a colleague (Я у врача'. — I am at the doctor's)",0,1],
+ ["врач, друг, подру'га, ма'ма, ба'бушка, колле'га","shifokor, doʻst, dugona, ona, buvi, hamkasb (Я у врача'. — Men shifokorning oldidaman)","a doctor, a friend, a friend, a mother, a grandmother, a colleague (Я у врача'. — I am at the doctor's)",0,1],
  ["идти', е'хать, приходи'ть, приезжа'ть","bormoq (piyoda), bormoq (transportda), kelmoq (piyoda), kelmoq (transportda) (Я иду' домо'й. — Men uyga ketyapman)","to go on foot, to go by transport, to come on foot, to come by transport (Я иду' домо'й. — I am going home)",0,1]
 ].map(w=>[w[0],AV(w[1]),AV(w[2]),w[3],w[4]]);
 // основные слова (показываются первыми)

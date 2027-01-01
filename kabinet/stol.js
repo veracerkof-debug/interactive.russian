@@ -10,10 +10,10 @@ dark:()=>{const t=R&&R.dataset&&R.dataset.theme;return t?t==='dark':mm('(prefers
 on3:(m,w,h)=>`width:${w}px;height:${h}px;transform:matrix3d(${m})`,
 hit:b=>`left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px`,
 // поверхность предмета: класс и место
-sf:(T,k,c='')=>`class="sf ${c}" style="${K.on3(T.s[k],...T.z[k])}"`,
+sf:(T,k,c='')=>`class="sf ${c}" data-s="${k}" style="${K.on3(T.s[k],...T.z[k])}"`,
 spr:(T,q,x=0,y=0)=>`<span class="im" style="left:${q.f[0]-x}px;top:${q.f[1]-y}px;width:${q.f[2]}px;height:${q.f[3]}px;background-size:${T.a[0]}px ${T.a[1]}px;background-position:0 ${-q.y}px"></span>`,
 // подвижная вещь: кнопка по рамке картинки, подпись лежит на самой вещи
-thing(T,k,cls,at,txt,fs=''){const q=T.q[k],c=at?'button':'div';return `<${c} class="${cls}" ${at} style="${K.hit(q.f)}">${K.spr(T,q,q.f[0],q.f[1])}<span class="on" style="${K.on3(q.m,...q.z)};left:${-q.f[0]}px;top:${-q.f[1]}px;${fs}">${txt}</span></${c}>`},
+thing(T,k,cls,at,txt,fs=''){const q=T.q[k],c=at?'button':'div';return `<${c} class="${cls}" data-s="${k}" ${at} style="${K.hit(q.f)}">${K.spr(T,q,q.f[0],q.f[1])}<span class="on" style="${K.on3(q.m,...q.z)};left:${-q.f[0]}px;top:${-q.f[1]}px;${fs}">${txt}</span></${c}>`},
 lamp(T){const d=K.dark();return `<button class="lmp" data-lamp aria-pressed="${d}" aria-label="Лампа: ${d?'включить светлую тему':'включить тёмную тему'}" style="${K.hit(T.box.lamp)}"><svg viewBox="0 0 24 24" aria-hidden="true">${d?'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/>'}</svg></button>`},
 // циферблат; t — минута суток, к которой идёт отсчёт: тёмная метка у обода и серый сектор
 dial(t){const n=new Date(),m=n.getHours()*60+n.getMinutes(),pt=(a,r)=>[(75+r*Math.sin(a*Math.PI/360)).toFixed(1),(75-r*Math.cos(a*Math.PI/360)).toFixed(1)],left=t-m;let s='';
@@ -43,8 +43,19 @@ mul:(a,b)=>{const o=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)o.push(a[i*3]*b[j
 inv(m){const[a,b,c,d,e,f,g,h,i]=m,A=e*i-f*h,B=f*g-d*i,C=d*h-e*g,D=a*A+b*B+c*C;return[A,c*h-b*i,b*f-c*e,B,a*i-c*g,c*d-a*f,C,b*g-a*h,a*e-b*d].map(x=>x/D)},
 m4:h=>{const n=h.map(x=>(x/h[8]).toPrecision(9));return`matrix3d(${n[0]},${n[3]},0,${n[6]},${n[1]},${n[4]},0,${n[7]},0,0,1,0,${n[2]},${n[5]},0,1)`},
 // где вещь лежит на столе: углы в единицах макета
-quad:(T,k)=>{if(!T.s[k]){const q=T.q[k],[w,h]=q.z;return[[0,0],[w,0],[w,h],[0,h]].map(p=>K.ap(q.m,...p))}const[w,h]=T.z[k];return[[0,0],[w,0],[w,h],[0,h]].map(p=>K.ap(T.s[k],...p))},
-spot:{jou:T=>{const a=T.w>T.h?'ja':'jb',b='jb',[w,h]=T.z.jb;return[K.ap(T.s[a],0,0),K.ap(T.s[b],w,0),K.ap(T.s[b],w,h),K.ap(T.s[a],0,h)]}},
+quad:(T,k)=>{if(k[0]==='@'){const[x,y,w,h]=T.box[k.slice(1)];return[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]}if(!T.s[k]){const q=T.q[k],[w,h]=q.z;return[[0,0],[w,0],[w,h],[0,h]].map(p=>K.ap(q.m,...p))}const[w,h]=T.z[k];return[[0,0],[w,0],[w,h],[0,h]].map(p=>K.ap(T.s[k],...p))},
+// Правило входа: камера едет туда, где коснулись, и вещь поднимается оттуда же; обратно — на то же место.
+// tap — последнее касание стола: k — тронутая поверхность (@имя — рамка из T.box), at — что на ней было (data-at). Пока вещь раскрыта, не меняется
+tap:null,
+touch(e){const t=e.target,D=t&&t.closest&&t.closest('.dsk'),el=D&&t.closest('button,a');if(document.querySelector('.dsk.op'))return;K.tap=null;if(!el)return;
+  const s=el.closest('[data-s]'),B=K.T(D.dataset.v).box,x=el.offsetLeft+el.offsetWidth/2,y=el.offsetTop+el.offsetHeight/2,b=!s&&Object.keys(B).find(k=>Math.hypot(B[k][0]+B[k][2]/2-x,B[k][1]+B[k][3]/2-y)<4);
+  if(s||b)K.tap={k:s?s.dataset.s:'@'+b,at:el.dataset.at||''}},
+// какая страница раскрыта на телефоне: та, которой коснулись
+side:()=>!K.wide()&&K.tap&&K.tap.k==='ja'?'l':'r',
+// откуда поднимается вещь k: тронутая поверхность, если она есть на столе; вещи с крышкой — всегда сами
+org(e,k){const T=K.T(e.dataset.v),t=K.tap&&K.tap.k,has=q=>!!e.querySelector(`[data-s="${q}"]`);if(!K.LIFT[k]&&t&&(t[0]==='@'?T.box[t.slice(1)]:(T.s[t]||T.q[t])&&has(t)))return t;return k==='stack'?has('stack')?k:'slip':k==='les'?'go':k},
+// четыре угла этого места. Журнал: на широком экране разворот, на телефоне одна страница
+aim(e,k){const T=K.T(e.dataset.v),t=K.org(e,k);if(k==='jou'&&/^j/.test(t)){const W=T.w>T.h,a=W?'ja':K.side()==='l'?'ja':'jb',b=W?'jb':a,[w,h]=T.z[a],z=T.z[b];return[K.ap(T.s[a],0,0),K.ap(T.s[b],z[0],0),K.ap(T.s[b],...z),K.ap(T.s[a],0,h)]}return K.quad(T,K.LIFT[k]?K.LIFT[k].c:T.s[t]||T.q[t]||t[0]==='@'?t:'jb')},
 // Переход стол ⇄ вещь — одно движение. Со стола поднимается сама вещь: её верх вырезан из той же картинки (крышка .cv), поэтому в первом кадре она лежит точно там, где лежала;
 // камера подъезжает, крышка откидывается на корешке, под ней уже настоящие страницы. Обратно — тот же путь. Любой миг можно повернуть назад, касание доигрывает сразу.
 LIFT:{tb:{c:'tbc',t:'.tbk'},plan:{c:'plc',t:'.pln'},zad:{c:'zad',t:'.zdn',in:1}},
@@ -56,9 +67,9 @@ gap(e,k,on){const T=K.T(e.dataset.v),Q=K.LIFT[k],f=(T.no||{})[k],t=Q&&e.querySel
 // o — раскрытая вещь, её страница (.obk) встаёт на место вещи k; back — обратный путь; возвращает пульт с onfinish
 dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstElementChild,T=K.T(e.dataset.v),b=o.querySelector('.obk'),D=e.getBoundingClientRect(),[u,ox,oy]=K.v,own=`translate(${ox}px,${oy}px) scale(${u})`;if(b.classList.contains('pls'))return K.deal(e,o,back,quick);
   let p0=null;if(K.run){const R=K.run;if(R.o===o&&R.k===k&&R.back!==!!back)p0=1-R.at();R.stop()}
-  const Q=T.s[(K.LIFT[k]||{}).c]&&K.LIFT[k],jou=k==='jou',far=jou?1:.34,ow=o.offsetWidth,bx=[b.offsetLeft,b.offsetTop],m=b.querySelector('.bk:not(.l)'),s=Q?K.quad(T,Q.c):K.spot[k]?K.spot[k](T):K.quad(T,T.s[k]||T.q[k]?k:'jb');
+  const Q=T.s[(K.LIFT[k]||{}).c]&&K.LIFT[k],J=k==='jou',jou=J&&/^j/.test(K.org(e,k)),far=jou?1:.34,ow=o.offsetWidth,bx=[b.offsetLeft,b.offsetTop],m=b.querySelector('.bk:not(.l)'),s=K.aim(e,k);
   // куда встаёт вещь, в точках экрана: крышка ложится на правую (или единственную) страницу вместе с её краем
-  const p=jou?T.w>T.h?[54,24,54,46]:[0,12,36,32]:[14,14,14,14],r=Q?[bx[0]+m.offsetLeft+(Q.in?10:m.classList.contains('r')?0:10),bx[1]+m.offsetTop+(Q.in?16:m.classList.contains('r')?2:12),m.offsetWidth-(Q.in?24:m.classList.contains('r')?17:20),m.offsetHeight-(Q.in?28:m.classList.contains('r')?16:24)]:[bx[0]+p[0],bx[1]+p[1],b.offsetWidth-p[0]-p[2],b.offsetHeight-p[1]-p[3]],
+  const p=J?T.w>T.h?[54,24,54,46]:K.side()==='l'?[36,12,0,32]:[0,12,36,32]:[14,14,14,14],r=Q?[bx[0]+m.offsetLeft+(Q.in?10:m.classList.contains('r')?0:10),bx[1]+m.offsetTop+(Q.in?16:m.classList.contains('r')?2:12),m.offsetWidth-(Q.in?24:m.classList.contains('r')?17:20),m.offsetHeight-(Q.in?28:m.classList.contains('r')?16:24)]:[bx[0]+p[0],bx[1]+p[1],b.offsetWidth-p[0]-p[2],b.offsetHeight-p[1]-p[3]],
     R4=([x,y,w,h])=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],q1=R4(r),q0=s.map(a=>[a[0]*u+ox+D.left,a[1]*u+oy+D.top]),si=K.inv(K.h3(s)),oi=K.inv(K.h3(q1)),
     lerp=(t,dx,dy)=>K.h3(q0.map((a,i)=>[a[0]+(q1[i][0]-a[0])*t-dx,a[1]+(q1[i][1]-a[1])*t-dy])),desk=t=>K.m4(K.mul(lerp(t,D.left,D.top),si)),item=t=>K.m4(K.mul(lerp(t,0,0),oi));
   e.classList.toggle('op',!back);st.style.transform=back?own:desk(far);
@@ -78,7 +89,7 @@ dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstE
 play(o,k,back,A,main,ms,p0,clean){const h={onfinish:null};let over=0;const R=K.run={o,k,back:!!back,at:()=>(main.currentTime||0)/ms,stop(){if(over)return;over=1;A.forEach(a=>{a.onfinish=null;a.cancel()});clean();if(K.run===R)K.run=null},end(){A.forEach(a=>a.finish())}};
   main.onfinish=()=>{R.stop();if(h.onfinish)h.onfinish()};if(p0)A.forEach(a=>{a.currentTime=p0*ms});if(window.DIVE_AT!=null)A.forEach(a=>{a.pause();a.currentTime=window.DIVE_AT*ms});return h},
 // стопка тетрадей раскладывается по столу: камера опускается к ней, тетради разлетаются по своим местам
-deal(e,o,back,quick){const st=e.firstElementChild,T=K.T(e.dataset.v),[u,ox,oy]=K.v,own=`translate(${ox}px,${oy}px) scale(${u})`,f=(T.q.stack||T.q.slip).f,D=e.getBoundingClientRect(),c=[(f[0]+f[2]/2)*u+ox,(f[1]+f[3]*.4)*u+oy],W=e.clientWidth,H=innerHeight;let p0=null;if(K.run){if(K.run.o===o&&K.run.back!==!!back)p0=1-K.run.at();K.run.stop()}
+deal(e,o,back,quick){const st=e.firstElementChild,T=K.T(e.dataset.v),[u,ox,oy]=K.v,own=`translate(${ox}px,${oy}px) scale(${u})`,s4=K.quad(T,K.org(e,'stack')),D=e.getBoundingClientRect(),c=[s4.reduce((a,p)=>a+p[0]/4,0)*u+ox,s4.reduce((a,p)=>a+p[1]/4,0)*u+oy],W=e.clientWidth,H=innerHeight;let p0=null;if(K.run){if(K.run.o===o&&K.run.back!==!!back)p0=1-K.run.at();K.run.stop()}
   const zm=z=>{const v=K.ease(z),k=1+.9*v;return`translate(${ox*k+(1-k)*c[0]+(W/2-c[0])*.55*v}px,${oy*k+(1-k)*c[1]+(H/2-c[1])*.55*v}px) scale(${u*k})`};e.classList.toggle('op',!back);st.style.transform=back?own:zm(1);if(quick||K.calm()||!st.animate)return null;
   const ms=back?460:620,N=18,zs=[...Array(N+1)].map((_,i)=>i/N),A=[],add=(x,g)=>{const a=x.animate((back?zs.slice().reverse():zs).map(g),{duration:ms,easing:'linear',fill:'both'});A.push(a);return a},cl=x=>Math.min(1,Math.max(0,x)),main=add(st,z=>({transform:zm(z)})),n=[...o.querySelectorAll('[data-nb]')];
   n.forEach((x,i)=>{const r=x.getBoundingClientRect(),dx=c[0]+D.left-r.left-r.width/2,dy=c[1]+D.top-r.top-r.height/2,d=i/Math.max(1,n.length)*.34,a=(i*37%17-8);add(x,z=>{const v=K.ease(cl((z-d)/.66)),w=1-v;return{transform:`translate(${(dx*w).toFixed(1)}px,${(dy*w-Math.sin(Math.PI*v)*26).toFixed(1)}px) rotate(${(a*w).toFixed(1)}deg) scale(${(1-.25*w).toFixed(3)})`,opacity:cl((z-d)*9)}})});
@@ -93,6 +104,7 @@ gone(){const N=K.near,el=N.el;if(!el)return;el.style.transform=N.own;el.classLis
 // стол перерисовали, пока лист ехал обратно, — доезжает уже новый
 land(){const N=K.near,a=Date.now()-N.t,e=a<300&&document.getElementById(N.id),p=e&&e.parentNode;if(p&&p.animate&&!K.calm()){const k=p.animate([{transform:N.m,background:'var(--pp)'},{transform:p.style.transform,background:'transparent'}],{duration:320,easing:'cubic-bezier(.3,.7,.2,1)'});k.currentTime=a}}};
 const N=K.near;
+document.addEventListener('click',K.touch,true);
 document.addEventListener('pointerdown',()=>{N.dn=1});for(const k of['pointerup','pointercancel'])document.addEventListener(k,()=>{N.dn=0;if(N.w){const t=N.w;N.w=null;if(document.activeElement===t)K.come(t)}});
 document.addEventListener('focusin',e=>{const t=e.target;if(!t.closest||!t.closest('.pap')||t.tagName!=='TEXTAREA')return;N.dn?N.w=t:K.come(t)});
 document.addEventListener('focusout',e=>{if(N.el&&N.el.contains(e.target))K.gone()});

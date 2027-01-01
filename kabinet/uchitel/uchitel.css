@@ -11,11 +11,10 @@ main{max-width:1120px;margin:0 auto;padding:8px var(--g) 24px;box-sizing:content
 main{width:auto}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){header h1{animation:hsm linear both;animation-timeline:scroll(root block);animation-range:0 72px}@keyframes hsm{to{transform:scale(.68)}}}}
 /* переключатели: группы, четверти, дни недели */
-.chips,.qsw{display:flex;gap:4px;flex-wrap:wrap}
-.chips button,.qsw button{background:none;color:var(--mut);min-width:44px;padding:0 12px;font-weight:500}
-.chips button.on,.qsw button.on{background:var(--soft);color:var(--ink);font-weight:700}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips button{background:none;color:var(--mut);min-width:44px;padding:0 12px;font-weight:500}
+.chips button.on{background:var(--soft);color:var(--ink);font-weight:700}
 .hrt .chips{flex-wrap:nowrap;gap:0}.hrt .chips button{padding:0}
-.qsw{align-items:center;margin-bottom:12px}.qsw span{color:var(--mut);margin-left:8px}
 /* нижняя панель; метка переезжает к открытому разделу */
 nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--bg);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 nav::before{content:"";position:absolute;top:0;left:4px;width:calc((100% - 8px)/6);height:3px;background:linear-gradient(var(--ink),var(--ink)) center/28px 3px no-repeat;transform:translateX(calc(var(--n,0)*100%))}
@@ -68,7 +67,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .editing .tp{user-select:none;-webkit-user-select:none}
 .tp.drag{position:relative;z-index:3;background:var(--bg);box-shadow:0 12px 32px rgb(0 0 0/.18);border-radius:var(--r)}.tp.moving{transition:transform .15s}
 /* Журнал: настоящая таблица, единственное место с линиями */
-.jgrid{overflow-x:auto;overscroll-behavior-x:contain;max-width:100%;width:fit-content;border:1px solid var(--jl)}
+.jgrid{overflow:auto;overscroll-behavior:contain;max-width:100%;width:fit-content;border:1px solid var(--jl)}
 .jgrid table{border-collapse:separate;border-spacing:0}
 .jgrid th,.jgrid td{padding:0;height:44px;border:solid var(--jl);border-width:0 1px 1px 0;text-align:center;background:var(--bg);font-weight:500}
 .jgrid tr>:last-child{border-right:0}.jgrid tbody tr:last-child>*{border-bottom:0}
@@ -83,13 +82,11 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .jgrid .now{background:var(--soft)}
 .jc.ab{color:var(--mut)!important;font-weight:400!important}
 .jc.lo span{color:var(--pri-text);font-weight:800}.jgrid .js b.lo,.jgrid .js .att{font-size:inherit}
-@media(hover:hover){.jgrid button:hover{background:var(--soft)}nav button:hover,.chips button:hover,.qsw button:hover{color:var(--ink)}}
+@media(hover:hover){.jgrid button:hover{background:var(--soft)}nav button:hover,.chips button:hover{color:var(--ink)}}
 @media(max-width:480px){.jgrid .jn{width:112px;min-width:112px;max-width:112px}.jgrid .jn button{padding:0 6px 0 8px}.jgrid button{width:40px}.jgrid .jn button{width:100%}.jgrid .js{min-width:40px;padding:0 4px}}
 @media(min-width:960px){.jgrid .jn{width:200px;min-width:200px;max-width:200px}}
-.mpick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
-.mpick button{min-height:64px;padding:0;font-size:var(--t4)}.mpick button.sel{background:var(--ink);color:var(--bg)}
 /* графический вид журнала */
-.jtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.jtop .qsw{margin:0;flex-wrap:nowrap;gap:0}.jtop .qsw span{display:none}.jv{display:flex;align-items:center;gap:8px;padding:0 14px 0 10px;flex:none}.jv svg{width:20px;height:20px}
+.jv{display:flex;align-items:center;gap:8px;padding:0 14px 0 10px;flex:none}.jv svg{width:20px;height:20px}
 .jg h3{margin:28px 0 4px}.jg .c7>h3:first-child{margin-top:12px}.jg .ghost{margin-right:12px}
 .jr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:start;width:100%;padding:10px 0 18px;background:none;border-radius:0;text-align:left;font-weight:600;font-size:17px;line-height:1.2}
 .jr small{display:block;margin-top:2px;font-weight:500;color:var(--ink)}.jr>b{font-size:var(--t4);line-height:1;letter-spacing:-.03em}.jr .wv{grid-column:1/-1}
@@ -112,7 +109,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 #sheet h2{font-size:var(--t4)}#sheet .in>p{margin-top:12px}#sheet .in>p+.row2,#sheet .in>.pri{margin-top:20px}#sheet .row2>label{flex:1 1 140px}#sheet .row2>h2{flex:1}
 @media(min-width:960px){#sheet{align-items:center}#sheet .in{border-radius:20px;padding:24px}}
 #sheet.ent{background:#4A3A2C;align-items:stretch}#sheet.ent .in{max-width:none;max-height:none;border-radius:0;padding:0}
-@media(prefers-reduced-motion:no-preference){#sheet .in{animation:up .28s var(--e)}@keyframes up{from{transform:translateY(40px)}}#sheet.ent .in{animation:none}.mpick+.note,.cname{animation:ca .2s var(--e)}#toast{animation:up .24s var(--e)}}
+@media(prefers-reduced-motion:no-preference){#sheet .in{animation:up .28s var(--e)}@keyframes up{from{transform:translateY(40px)}}#sheet.ent .in{animation:none}#toast{animation:up .24s var(--e)}}
 #toast{width:max-content;position:fixed;left:50%;translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:12;display:none;gap:12px;align-items:center;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:var(--r);padding:4px 8px 4px 16px;min-height:48px}
 #toast button{background:none;color:inherit;padding:0 8px;text-decoration:underline;text-underline-offset:3px}
 .mlist{display:grid;margin-top:8px}.mlist button{background:none;padding:8px 0;min-height:56px;text-align:left;border-radius:0;display:grid;align-content:center;gap:2px}.mlist b{font-weight:600}.mlist small{font-weight:400}
@@ -142,3 +139,11 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
  .les{grid-template-rows:auto 1fr}.les .c7{grid-column:6/-1;grid-row:1/span 2}.les .c7 h3{margin-top:0}
  .fin .pri{width:auto}.pickbar{inset:auto 0 0 176px}
 }
+/* журнал книгой: таблица листается в обе стороны, имена и числа остаются на виду */
+body[data-obj] nav{visibility:hidden}body[data-obj]{overflow:hidden;background:#3A2C1F}body[data-obj] #toast{z-index:12;bottom:calc(140px + env(safe-area-inset-bottom))}
+.jhd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding-left:8px;flex:none}.jhd h2{font-size:var(--t3)}.jhd small{display:inline-block;margin-left:10px;font-size:15px;font-weight:500;letter-spacing:0}.pg.sc .jhd{padding-left:0}
+.obj .jgrid{min-height:0;border-width:1px 0 0;scroll-padding:81px 90px 4px 114px;scrollbar-width:none}.obj .jgrid::-webkit-scrollbar{display:none}
+.obj .jgrid thead{position:sticky;top:0;z-index:3}.obj .jgrid tbody tr:last-child>*{border-bottom-width:1px}.obj .jgrid tr>:last-child{border-right-width:1px}
+.obj .jgrid .jc span{font-size:19px}.obj .jgrid .cur>.jn button{font-weight:800}.obj .jc.cur{box-shadow:inset 0 0 0 3px var(--ink);background:#fff8}
+.obj .grid{display:block}.obj .jr{grid-template-columns:minmax(0,1fr) auto}.obj .jr>b{order:0}.obj .jr .wv{grid-column:1/-1}.jbk_ button{margin-left:-4px}.obj .jg .c7>h3:first-child{margin-top:28px}
+@media(min-width:960px){.obj{left:176px}body[data-obj] nav{visibility:visible}.obj .jgrid{scroll-padding-left:202px}.obj .pg.sc{padding-right:12px}}

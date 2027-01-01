@@ -9,8 +9,9 @@
 <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 <title>Вход для учеников</title>
 <!-- Страница ученика (решения владельца 23.12.2026). Одна общая ссылка …/kabinet/uchenik/ для всех.
-     Первый вход: группа → своё имя → код группы (учитель говорит на уроке) → пароль дважды → окно согласия.
-     Дальше: группа → имя → пароль. После входа база отдаёт только этого ученика: отметки, пропуски, домашку, задания группы.
+     Первый вход: группа → код группы (учитель говорит на уроке) → своё имя → пароль дважды → окно согласия.
+     Дальше: группа → код группы → имя → пароль; на своём устройстве — сразу «Войти как …» и пароль.
+     Имена группы база отдаёт только при верном коде группы (слово владельца 01.01.2027: «закрой имена»). После входа база отдаёт только этого ученика: отметки, пропуски, домашку, задания группы.
      Без почты, телефона и Google; на устройстве хранится только код входа (localStorage kab_student). -->
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#111111);--ink:light-dark(#18181A,#F2F1EE);--mut:light-dark(#6B6B70,#9A9A9F);--red:light-dark(#B3261E,#F2B8B5);--soft:light-dark(#F4F4F2,#1C1C1E)}
@@ -47,7 +48,8 @@ function quarters(){const t=new Date(),y0=t.getMonth()>=7?t.getFullYear():t.getF
   return [[y0+'-09-02',y0+'-10-31'],[y0+'-11-10',y0+'-12-27'],[y1+'-01-12',y1+'-03-20'],[y1+'-03-30',y1+'-05-25']]}
 function curQ(){const q=quarters();let i=q.findIndex(([a,b])=>TODAY>=a&&TODAY<=b);if(i<0){i=q.findIndex(([a])=>TODAY<a);if(i<0)i=3;else if(i>0)i--}return i}
 let D=null,qi=curQ();
-const GROUPS=['B','C'],SK='kab_student';
+const GROUPS=['B','C'],SK='kab_student',LK='kab_last';
+const getLast=()=>{try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}},setLast=v=>{try{localStorage.setItem(LK,JSON.stringify(v))}catch(e){}};
 const getS=()=>{try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}},setS=v=>{try{v?localStorage.setItem(SK,JSON.stringify(v)):localStorage.removeItem(SK)}catch(e){}};
 let code=(location.hash||'').replace(/^#/,'').trim().toLowerCase(),L={};   // L — шаги входа: группа, список, выбранный ученик
 function msg(t){app.innerHTML=`<h1>Мои отметки</h1><p class="mut">${t}</p>`}
@@ -57,26 +59,37 @@ async function rpc(fn,args){
 const ERR={code:'Неверный код группы. Спросите его у учителя.',pw:'Неверный пароль.',taken:'Это имя уже занято. Если это вы, попросите учителя сбросить пароль.',noreg:'Вы ещё не входили. Нужен первый вход с кодом группы.',
   locked:'Слишком много неверных попыток. Подождите 15 минут.',nocode:'Учитель ещё не открыл вход для этой группы.',name:'Такого ученика нет в группе.',group:'Такой группы нет.'};
 function drawLogin(){
-  let h=`<h1>Вход</h1>`;
-  if(!L.g){h+=`<p class="mut">Выберите свою группу.</p><div class="btns">${GROUPS.map(g=>`<button data-lg="${g}">Группа ${g}</button>`).join('')}</div>`}
-  else if(!L.s){h+=`<button class="back" data-lback="g">‹ Группа ${esc(L.g)}</button><p class="mut">Найдите своё имя.</p><div class="names">${(L.list||[]).map(x=>`<button data-ls="${esc(x.k)}"><span>${esc(x.n)}</span><span class="mut">${x.reg?'':'первый вход'}</span></button>`).join('')||'<p class="mut">Список пуст.</p>'}</div>`}
+  let h=`<h1>Вход</h1>`;const last=getLast();
+  if(!L.g){
+    if(last&&last.g&&last.k&&last.n)h+=`<div class="btns"><button data-llast>Войти как ${esc(last.n)}</button></div><p class="mut">или выберите группу</p>`;
+    else h+=`<p class="mut">Выберите свою группу.</p>`;
+    h+=`<div class="btns">${GROUPS.map(g=>`<button data-lg="${g}">Группа ${g}</button>`).join('')}</div>`}
+  else if(!L.list){h+=`<button class="back" data-lback="g">‹ Группа ${esc(L.g)}</button><form id="lcf"><label for="lgc">Код группы (его говорит учитель)</label><input id="lgc" inputmode="numeric" autocomplete="off" maxlength="6" required>
+    <p class="err" id="lerr" role="alert"></p><button class="pri" type="submit">Дальше</button></form>`}
+  else if(!L.s){h+=`<button class="back" data-lback="g">‹ Группа ${esc(L.g)}</button><p class="mut">Найдите своё имя.</p><div class="names">${L.list.map(x=>`<button data-ls="${esc(x.k)}"><span>${esc(x.n)}</span><span class="mut">${x.reg?'':'первый вход'}</span></button>`).join('')||'<p class="mut">Список пуст.</p>'}</div>`}
   else{const st=L.list.find(x=>x.k===L.s);
-    h+=`<button class="back" data-lback="s">‹ Другое имя</button><h2 style="margin-top:8px">${esc(st.n)}</h2><form id="lf">`+(st.reg
+    h+=`<button class="back" data-lback="${L.quick?'g':'s'}">‹ ${L.quick?'Назад':'Другое имя'}</button><h2 style="margin-top:8px">${esc(st.n)}</h2><form id="lf">`+(st.reg
       ?`<label for="lpw">Пароль</label><input id="lpw" type="password" autocomplete="current-password" required>`
-      :`<p class="mut">Первый вход. Код группы скажет учитель на уроке.</p><label for="lcode">Код группы</label><input id="lcode" inputmode="numeric" autocomplete="off" maxlength="6" required>
-        <label for="lpw">Придумайте пароль (не короче 6 знаков)</label><input id="lpw" type="password" autocomplete="new-password" minlength="6" required>
+      :`<p class="mut">Первый вход: придумайте пароль.</p><label for="lpw">Пароль (не короче 6 знаков)</label><input id="lpw" type="password" autocomplete="new-password" minlength="6" required>
         <label for="lpw2">Пароль ещё раз</label><input id="lpw2" type="password" autocomplete="new-password" minlength="6" required>`)
       +`<p class="err" id="lerr" role="alert"></p><button class="pri" type="submit">${st.reg?'Войти':'Создать пароль и войти'}</button></form>`+(st.reg?`<p class="mut" style="font-size:14px">Забыли пароль? Попросите учителя сбросить его.</p>`:'')}
   app.innerHTML=h;
-  const f=$('lf');if(f){const p=$('lcode')||$('lpw');p&&p.focus&&p.focus();f.onsubmit=e=>{e.preventDefault();submit()}}
+  const cf=$('lcf');if(cf&&L.g&&!L.list){$('lgc').focus&&$('lgc').focus();cf.onsubmit=e=>{e.preventDefault();openGroup()}}
+  const f=$('lf');if(f&&L.s){$('lpw').focus&&$('lpw').focus();f.onsubmit=e=>{e.preventDefault();submit()}}
+}
+async function openGroup(){
+  const e=$('lerr'),c=$('lgc').value.trim();e.textContent='…';let r;
+  try{r=await rpc('student_open',{gshort:L.g,gcode:c})}catch(x){e.textContent='Нет связи. Проверьте интернет.';return}
+  if(!r||!r.list){e.textContent=ERR[r&&r.err]||'Не получилось.';return}
+  L.code=c;L.list=r.list;drawLogin();
 }
 async function submit(){
   const st=L.list.find(x=>x.k===L.s),e=$('lerr'),pw=$('lpw').value;
   if(!st.reg&&pw!==$('lpw2').value){e.textContent='Пароли не совпадают.';return}
   e.textContent='…';let r;
-  try{r=st.reg?await rpc('student_login',{gshort:L.g,skey:st.k,pw}):await rpc('student_register',{gshort:L.g,skey:st.k,gcode:$('lcode').value,pw})}catch(x){e.textContent='Нет связи. Проверьте интернет.';return}
-  if(!r||!r.code){e.textContent=(ERR[r&&r.err]||'Не получилось.')+(r&&r.err==='pw'&&st.reg&&r.left!=null?' Осталось попыток: '+r.left+'.':'');return}
-  setS({code:r.code,g:L.g,k:st.k});code=r.code;L={};show();
+  try{r=st.reg?await rpc('student_login',{gshort:L.g,skey:st.k,pw}):await rpc('student_register',{gshort:L.g,skey:st.k,gcode:L.code,pw})}catch(x){e.textContent='Нет связи. Проверьте интернет.';return}
+  if(!r||!r.code){if(r&&r.err==='noreg'&&L.quick){L={};drawLogin();return}e.textContent=(ERR[r&&r.err]||'Не получилось.')+(r&&r.err==='pw'&&st.reg&&r.left!=null?' Осталось попыток: '+r.left+'.':'');return}
+  setS({code:r.code,g:L.g,k:st.k});setLast({g:L.g,k:st.k,n:st.n});code=r.code;L={};show();
 }
 function draw(){
   const [a,b]=quarters()[qi],LL=D.lessons.filter(l=>l.d>=a&&l.d<=b);
@@ -92,12 +105,13 @@ function draw(){
   app.innerHTML=h;
 }
 app.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-q],[data-lg],[data-ls],[data-lback],[data-out]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-q],[data-lg],[data-ls],[data-lback],[data-out],[data-llast]');if(!t)return;const d=t.dataset;
   if(d.q!=null){qi=+d.q;draw();return}
   if(d.out!=null){setS(null);code='';D=null;L={};try{history.replaceState(null,'',location.pathname)}catch(x){}drawLogin();return}
   if(d.lback==='g'){L={};drawLogin();return}
   if(d.lback==='s'){L.s=null;drawLogin();return}
-  if(d.lg){L={g:d.lg};app.innerHTML='<p class="mut">Загрузка…</p>';try{L.list=await rpc('student_roster',{gshort:d.lg})||[]}catch(x){L={};msg('Нет связи. Проверьте интернет и обновите страницу.');return}drawLogin();return}
+  if(d.lg){L={g:d.lg};drawLogin();return}
+  if(d.llast!=null){const l=getLast();L={g:l.g,s:l.k,quick:true,list:[{k:l.k,n:l.n,reg:true}]};drawLogin();return}
   if(d.ls){L.s=d.ls;drawLogin();return}
 });
 async function show(){

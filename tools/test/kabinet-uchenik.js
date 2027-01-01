@@ -9,7 +9,7 @@ const y=new Date().getFullYear(),m=new Date().getMonth(),y0=m>=7?y:y-1;
 const VIEW={name:'Иванов Иван',group:'Группа B',agreed:false,lessons:[
   {d:y0+'-11-12',wt:'u',m:5,ab:false,hw:'упр. 1',done:true},{d:y0+'-11-14',wt:'kr',m:2,ab:false,hw:'упр. 2',done:false},{d:y0+'-11-17',wt:'u',m:null,ab:true,hw:null,done:null}],
   tasks:[{code:'ABCD234',title:'Звуки',due:null,grade:4,done:true}]};
-let srv;
+let srv,XT=[];
 function run(hash,hook){
   const calls=[];let asked=0;
   global.window=global;global.document={getElementById:id=>id==='app'?app:el(id),addEventListener(){}};global.addEventListener=()=>{};for(const f of['povtor.js','kalendar.js','graf.js','stol/geo.js','stol.js','list.js','kniga.js','drag.js'])(0,eval)(fs.readFileSync(__dirname+'/../../kabinet/'+f,'utf8'));
@@ -28,6 +28,7 @@ const form=(vals)=>{for(const[k,v] of Object.entries(vals)){el(k).value=v;el(k).
     if(fn==='student_enter')return b.login==='gora482'&&b.pw==='reka-mart-4827'?{code:'abcdefghjk23',login:'gora482'}:b.login==='zakryt'?{err:'locked'}:{err:'bad'};
     if(fn==='student_open')return b.gcode==='123456'?{list:[{k:'s2',n:'Петрова Анна',reg:true}]}:{err:'code'};
     if(fn==='student_login')return b.pw==='secret1'?{code:'abcdefghjk24'}:b.pw==='vydan'?{err:'noreg'}:{err:'pw',left:3};
+    if(fn==='student_extra')return XT;if(fn==='student_extra_done')return true;
     if(fn==='student_view')return b.c==='abcdefghjk23'||b.c==='abcdefghjk24'?JSON.parse(JSON.stringify(VIEW)):null;return null};
   const sub=async v=>{form(v);await els.lf.onsubmit({preventDefault(){}});await wait()},isDesk=()=>app.innerHTML.includes('data-lift="q"')&&!app.innerHTML.includes('id="lf"');
   let r=run('');await wait();check(app.innerHTML.includes('id="lgn"')&&app.innerHTML.includes('id="lpw"')&&!app.innerHTML.includes('data-lg=')&&!r.calls.length,'без входа — логин и пароль, в сеть не ходит');
@@ -67,5 +68,12 @@ const form=(vals)=>{for(const[k,v] of Object.entries(vals)){el(k).value=v;el(k).
   opt.done(m[1]+'_r:tr',7,10);check(/тренажёр 7 из 10/.test(app.innerHTML)&&app.innerHTML.includes(m[1]+'_r:te')&&!r.calls.some(c=>/log|save|attempt/.test(c[0])),'после тренажёра стол ведёт к тесту, в базу ничего не ушло');
   opt.done(m[1]+'_r:te',6,8);check(/тест 6 из 8, на сегодня всё/.test(app.innerHTML)&&/Другая тема/.test(app.innerHTML),'после теста — «на сегодня всё»');opt.done('gl1:tr',1,10);check(!/1 из 10/.test(app.innerHTML),'обычный тренажёр урока в повторение не попадает');
   r=run('',hk(null));await wait();check(!/data-rep|повторение, по желанию/.test(app.innerHTML),'каникулы кончились: повторение исчезло само');
+  // личные задания
+  XT=[{id:'x1',kind:'behavior',reason:'Телефон на уроке',title:'Глагол: упр. 12',what:'ex',ref:{ch:'glag',lid:'gl1',ex:[12]},due:'2027-01-02',res:null,done:false},{id:'x2',kind:'weak',reason:null,title:'Глагол: тренажёр',what:'tr',ref:{ch:'glag'},due:'2027-01-03',res:null,done:false}];
+  r=run('',hk(null));await wait();check(/за поведение: телефон на уроке/.test(app.innerHTML)&&/data-xo="x1"/.test(app.innerHTML),'личное задание на столе ученика, причина видна');
+  await click({lift:'t'});check(/Причина: Телефон на уроке/.test(els.obj.innerHTML)&&/Потренируйтесь в этой теме/.test(els.obj.innerHTML)&&/покажите учителю/.test(els.obj.innerHTML),'в списке: причина, тренировка, что делать с тетрадью');
+  await click({xo:'x1'});check(opt.go==='gl1~n12','упражнение открывается в учебнике');
+  r.calls.length=0;await click({xo:'x2'});check(opt.go==='glag_r:tr'&&/Готово/.test(opt.after('glag_r:tr')),'тренажёр по слабой теме');opt.done('glag_r:tr',8,10);await wait();const dn=r.calls.find(c=>c[0]==='student_extra_done');check(dn&&dn[1].pid==='x2'&&dn[1].ok===8&&dn[1].n===10&&!/data-xo="x2"/.test(app.innerHTML),'результат ушёл учителю, задание сделано');
+  srv=(f=>(fn,b)=>{if(fn==='student_extra')throw new Error('404');return f(fn,b)})(srv);r=run('',hk(null));await wait();check(isDesk(),'база ещё без личных заданий: страница работает');
   process.exit(fail?1:0);
 })();

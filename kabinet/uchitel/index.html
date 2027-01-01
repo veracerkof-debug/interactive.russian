@@ -342,13 +342,15 @@ addEventListener('keydown',e=>{if(!OBJ[ui.tab]||e.ctrlKey||e.metaKey||e.altKey||
   if(m){e.preventDefault();putMark(m);return}
   const a={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!a)return;e.preventDefault();
   const st=abc(G()),ds=jDates(G()),y=st.findIndex(x=>x.id===C.sid)+a[1],x=ds.indexOf(C.d)+a[0];if(st[y]&&ds[x]){ui.cell=st[y].id+'|'+ds[x];render()}});
+// ширина колонки имён подбирается так, чтобы справа стояли целые клетки
+function fitCols(g){const w=g.clientWidth,n=g.querySelector('.jn'),c=g.querySelector('.jh');if(!w||!n||!c)return;const js=[...g.querySelectorAll('thead .js')].reduce((a,x)=>a+x.offsetWidth,0),cw=c.offsetWidth,nw=n.offsetWidth,all=g.querySelectorAll('.jh').length,k=Math.floor((w-js-nw)/cw);if(k>0&&k<all)g.style.setProperty('--jn',w-js-k*cw+'px')}
 // предмет рисуется поверх стола; стол под ним остаётся на месте и ждёт
 function renderObj(){const o=$('obj'),O=OBJ[ui.tab],app=$('app'),q=x=>o.querySelector(x),was=!o.hidden&&o.dataset.k===ui.tab;let e=was&&theDesk();
   if(!e){const k=[ui.gid,ui.date];app.innerHTML=vToday();[ui.gid,ui.date]=k;e=theDesk();KD.show(e);KD.fit(e)}
   const id=ui.gid+ui.jq,g0=was&&o.dataset.id===id&&q('.jgrid'),pos=g0?[g0.scrollLeft,g0.scrollTop]:null,pid=ui.gid+ui.jq+(ui.jstu||''),p0=was&&o.dataset.pid===pid&&q('.sc'),py=p0?p0.scrollTop:0;
   const a=document.activeElement,f=was&&a&&o.contains(a)?[...a.attributes].find(x=>x.name.startsWith('data-')):null;
   o.hidden=false;o.dataset.k=ui.tab;o.dataset.id=id;o.dataset.pid=pid;o.inert=false;o.innerHTML=O.view();o.classList.toggle('kp',!!ui.cell);
-  const g=q('.jgrid'),c=q('.jc.cur'),s=q('.sc');if(g){if(pos)[g.scrollLeft,g.scrollTop]=pos;else g.scrollLeft=g.scrollWidth}if(s)s.scrollTop=py;
+  const g=q('.jgrid'),c=q('.jc.cur'),s=q('.sc');if(g){fitCols(g);if(pos)[g.scrollLeft,g.scrollTop]=pos;else g.scrollLeft=g.scrollWidth}if(s)s.scrollTop=py;
   if(c&&c.scrollIntoView){c.scrollIntoView({block:'nearest',inline:'nearest'});c.focus({preventScroll:true})}else if(f){const b=q(`button[${f.name}="${f.value}"]`);if(b)b.focus({preventScroll:true})}
   app.inert=true;document.body.dataset.obj=ui.tab;
   if(!was){KD.dive(e,o,O.k);if(!c){const b=q('.obx');if(b)b.focus({preventScroll:true})}}}

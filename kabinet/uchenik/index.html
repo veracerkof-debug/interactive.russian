@@ -31,7 +31,7 @@ main{padding:calc(20px + env(safe-area-inset-top)) var(--g) calc(40px + env(safe
 /* стол ученика */
 .tsk .l{position:absolute;left:14px;top:12px;font-size:13.5px;line-height:1;color:var(--mut)}.tsk b{position:absolute;left:14px;top:29px;width:206px;height:58px;overflow:hidden;font-size:var(--fz,22px);line-height:1.12;font-weight:700;letter-spacing:-.015em;overflow-wrap:anywhere}.tsk .e{top:auto;bottom:12px}
 .dsk a.go2{display:flex;align-items:center;justify-content:center;color:#F4F3F0;text-decoration:none;font-weight:700;font-size:17.5px;border-radius:5px}a.go2::after{content:"";position:absolute;inset:-10px 0}
-.due b{color:#8A5A26}.pl{padding:0;text-align:left}.dsk .pl button{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tsk .due{position:static;font-size:inherit;color:#7A4B1A;font-weight:700}.tsk .e{color:var(--ink);font-weight:600}.pl{padding:0;text-align:left}.dsk .pl button{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pl span{white-space:normal;overflow:visible}.pl button{border:0!important}.dsk{--bh:0px}.pl .nm{position:absolute;left:2px;right:2px;top:1px;font-size:var(--fz,17px);font-weight:700;line-height:1.1;white-space:nowrap}.pl .gr{position:absolute;left:2px;top:21px;font-size:13px;color:var(--mut)}
 .pl .av{position:absolute;left:0;top:40px;font-size:58px;font-weight:800;line-height:1;letter-spacing:-.05em}.pl .up{position:absolute;left:2px;right:0;top:102px;font-size:14px;line-height:1.2}.pl .no{position:absolute;left:2px;top:60px;font-size:16px;line-height:1.3;color:var(--mut)}
 .qt .on{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}.dsk .qt{z-index:1}.qt::after{content:"";position:absolute;inset:-10px 0 0}
@@ -107,6 +107,7 @@ async function submit(){
 }
 const desk=()=>{const e=app.querySelector&&app.querySelector('.dsk');if(e){KD.show(e);KD.fit(e)}};
 const Rm=['I','II','III','IV'],left=t=>{const[y,m,d]=t.due.split('-');return Math.round((new Date(y,m-1,d)-new Date(new Date().setHours(0,0,0,0)))/864e5)};
+const WDG=['воскресенья','понедельника','вторника','среды','четверга','пятницы','субботы'];
 const dl=t=>{if(!t.due)return '';const n=left(t);return n<0?`<span class="warn">Срок был ${nice(t.due)}</span>`:n===0?'Сдать сегодня':`Сдать до ${nice(t.due)}, осталось ${n} ${G.pl(n,'день','дня','дней')}`};
 // отметки между четвертями относятся к предыдущей четверти, как у учителя
 const lessons=()=>{const Q=quarters();return D.lessons.filter(l=>l.d>=(qi?Q[qi][0]:'')&&l.d<(qi<3?Q[qi+1][0]:'9')&&l.d<=TODAY)};
@@ -114,12 +115,12 @@ const mean=LL=>{const ms=LL.filter(l=>l.m).map(l=>l.m);return{ms,avg:ms.length?m
 const tasks=()=>({todo:D.tasks.filter(t=>!t.done).sort((x,y)=>(x.due||'9').localeCompare(y.due||'9')),ready:D.tasks.filter(t=>t.done)});
 function draw(){
   document.title='Русский язык: '+D.name;
-  const v=KD.wide()?'sw':'sp',T=KD.T(v),LL=lessons(),{ms,avg}=mean(LL),{todo,ready}=tasks(),t0=todo[0],n=t0&&t0.due?left(t0):null,day=t0&&t0.due?new Date(t0.due+'T12:00'):new Date();
+  const v=KD.wide()?'sw':'sp',T=KD.T(v),LL=lessons(),{ms,avg}=mean(LL),{todo,ready}=tasks(),t0=todo[0],n=t0&&t0.due?left(t0):null,day=new Date();
   const fz=(x,w,mx)=>Math.max(11,Math.min(mx,Math.round(w/Math.max(1,x.length)*17)/10)),pla=!t0?['заданий','нет']:n==null?['задание','без срока']:n<0?['срок был',nice(t0.due)]:n===0?['сдать','сегодня']:['осталось',n+' '+G.pl(n,'день','дня','дней')];
   const bad=LL.filter(l=>l.hw&&!l.ab&&l.done===false).length,rows=LL.filter(l=>l.m||l.ab).slice(-7).reverse(),k=(a,b)=>KD.sf(T,a,b);
   let h=`${KD.lamp(T)}${KD.clock(T)}<p ${k('plate','plt')}><small>${pla[0]}</small><b style="--fz:${Math.min(20,Math.round(2400/pla[1].length)/10)}px">${pla[1]}</b></p>
-  <div ${k('cal','cal'+(n!=null&&n<1?' due':''))} role="img" aria-label="${t0&&t0.due?'Срок':'Сегодня'}: ${day.getDate()} ${MON[day.getMonth()]}"><div class="cpg">${KD.page(day)}</div></div>
-  <div ${k('task','tsk')}><span class="l">${t0?'задание на сайте':'задания'}</span><b style="--fz:${t0?(t0.title.length>34?17:t0.title.length>20?20:24):20}px">${t0?esc(t0.title):'Пока всё сделано'}</b><span class="l e">${t0?(todo.length>1?'и ещё '+(todo.length-1)+', в стопке':''):'новое появится здесь'}</span></div>
+  <div ${k('cal','cal')} role="img" aria-label="Сегодня: ${day.getDate()} ${MON[day.getMonth()]}"><div class="cpg">${KD.page(day)}</div></div>
+  <div ${k('task','tsk')}><span class="l">${t0?'задание на сайте':'задания'}</span><b style="--fz:${t0?(t0.title.length>34?17:t0.title.length>20?20:24):20}px">${t0?esc(t0.title):'Пока всё сделано'}</b><span class="l e">${t0?(n==null?'без срока':(n<0?'<b class="due">срок был '+nice(t0.due)+'</b>':n===0?'<b class="due">сдать сегодня</b>':'сдать до '+(n===1?'завтра':WDG[new Date(t0.due+'T12:00').getDay()])+', '+nice(t0.due))):'новое появится здесь'}</span></div>
   ${t0?`<a ${k('bar','go2')} href="../zadanie/#${esc(t0.code)}" aria-label="Сделать задание: ${esc(t0.title)}">Сделать</a>`:''}
   <div class="jou" role="group" aria-label="Дневник">${Rm.map((x,i)=>KD.thing(T,'qt'+i+(i===qi?'':'o'),'qt'+(i===qi?' sel':''),`data-q="${i}" aria-pressed="${i===qi}" aria-label="${x} четверть"`,x)).join('')}
   <div ${k('ja','jp pl')}><h1 class="nm" style="--fz:${fz(D.name,146,17)}px;margin:0">${esc(D.name)}</h1><span class="gr">${esc(D.group)}, ${Rm[qi]} четверть</span>${avg?`<b class="av">${G.avg(avg)}</b><span class="up">${esc(G.up(ms))}</span>`:'<span class="no">Отметок в этой четверти пока нет</span>'}<button data-lift="q" aria-label="Средний балл ${avg?G.avg(avg):'пока не выходит'}. Открыть все отметки за четверть"></button></div>

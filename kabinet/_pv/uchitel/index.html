@@ -37,7 +37,7 @@
     if(f==='kab_student_auth')r={};if(f==='kab_consents')r=Object.fromEntries(DB[b.gkey].students.slice(2).map(s=>[s.id,{version:KabAgree.VER,at:'2026-12-21'}]));
     if(f==='student_open')r={list:DB[b.gshort].students.map((s,i)=>({k:s.id,n:s.name,reg:i%3===1}))};if(f==='student_login'||f==='student_register')r={code:'abcdefghjk23'};if(f==='student_view')r=view();if(f==='get_assignment')r={code:'DEMO234',title:'Причастный оборот',chapter:'prichastie',lessons:[1],due:'',group_name:'',students:[DB.B.students[1].name],steps:{theory:!q.get('test'),train:!q.get('test'),test:true},rules:{qSec:+(q.get('sec')||45),nTest:5,nTrain:4,cheat:'log'}};
     return{ok:true,status:200,json:async()=>Q(r),text:async()=>J.stringify(r)}};
-  try{['kab_v1','kab_dirty','kab_synced','kab_auth','kab_hello','kab_jv','kab_student','kab_last'].forEach(k=>localStorage.removeItem(k));
+  try{['kab_theme','kab_v1','kab_dirty','kab_synced','kab_auth','kab_hello','kab_jv','kab_student','kab_last'].forEach(k=>localStorage.removeItem(k));
     if(q.get('jv'))localStorage.setItem('kab_jv',q.get('jv'));if(q.get('in'))localStorage.setItem('kab_auth',J.stringify({at:'x',rt:'x',exp:Date.now()+9e9,email:'demo@example.com'}));
     if(q.get('new'))Object.keys(localStorage).filter(k=>/^natija/.test(k)).forEach(k=>localStorage.removeItem(k));
     if(!q.get('consent'))localStorage.setItem('kab_agree','v1-2026-12-20');   // окно согласия в предпросмотре: ?consent=1
@@ -382,13 +382,15 @@ addEventListener('keydown',e=>{if(!OBJ[ui.tab]||e.ctrlKey||e.metaKey||e.altKey||
   if(m){e.preventDefault();putMark(m);return}
   const a={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!a)return;e.preventDefault();
   const st=abc(G()),ds=jDates(G()),y=st.findIndex(x=>x.id===C.sid)+a[1],x=ds.indexOf(C.d)+a[0];if(st[y]&&ds[x]){ui.cell=st[y].id+'|'+ds[x];render()}});
+// ширина колонки имён подбирается так, чтобы справа стояли целые клетки
+function fitCols(g){const w=g.clientWidth,n=g.querySelector('.jn'),c=g.querySelector('.jh');if(!w||!n||!c)return;const js=[...g.querySelectorAll('thead .js')].reduce((a,x)=>a+x.offsetWidth,0),cw=c.offsetWidth,nw=n.offsetWidth,all=g.querySelectorAll('.jh').length,k=Math.floor((w-js-nw)/cw);if(k>0&&k<all)g.style.setProperty('--jn',w-js-k*cw+'px')}
 // предмет рисуется поверх стола; стол под ним остаётся на месте и ждёт
 function renderObj(){const o=$('obj'),O=OBJ[ui.tab],app=$('app'),q=x=>o.querySelector(x),was=!o.hidden&&o.dataset.k===ui.tab;let e=was&&theDesk();
   if(!e){const k=[ui.gid,ui.date];app.innerHTML=vToday();[ui.gid,ui.date]=k;e=theDesk();KD.show(e);KD.fit(e)}
   const id=ui.gid+ui.jq,g0=was&&o.dataset.id===id&&q('.jgrid'),pos=g0?[g0.scrollLeft,g0.scrollTop]:null,pid=ui.gid+ui.jq+(ui.jstu||''),p0=was&&o.dataset.pid===pid&&q('.sc'),py=p0?p0.scrollTop:0;
   const a=document.activeElement,f=was&&a&&o.contains(a)?[...a.attributes].find(x=>x.name.startsWith('data-')):null;
   o.hidden=false;o.dataset.k=ui.tab;o.dataset.id=id;o.dataset.pid=pid;o.inert=false;o.innerHTML=O.view();o.classList.toggle('kp',!!ui.cell);
-  const g=q('.jgrid'),c=q('.jc.cur'),s=q('.sc');if(g){if(pos)[g.scrollLeft,g.scrollTop]=pos;else g.scrollLeft=g.scrollWidth}if(s)s.scrollTop=py;
+  const g=q('.jgrid'),c=q('.jc.cur'),s=q('.sc');if(g){fitCols(g);if(pos)[g.scrollLeft,g.scrollTop]=pos;else g.scrollLeft=g.scrollWidth}if(s)s.scrollTop=py;
   if(c&&c.scrollIntoView){c.scrollIntoView({block:'nearest',inline:'nearest'});c.focus({preventScroll:true})}else if(f){const b=q(`button[${f.name}="${f.value}"]`);if(b)b.focus({preventScroll:true})}
   app.inert=true;document.body.dataset.obj=ui.tab;
   if(!was){KD.dive(e,o,O.k);if(!c){const b=q('.obx');if(b)b.focus({preventScroll:true})}}}

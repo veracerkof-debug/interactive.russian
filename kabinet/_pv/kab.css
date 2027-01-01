@@ -48,7 +48,8 @@ input[type=checkbox]:checked{background:var(--ink)}input[type=checkbox]:checked:
 .scene .hf{position:absolute;left:0;top:calc(var(--u)*-102);width:0;height:calc(var(--u)*204);transform-style:preserve-3d;transform:translateZ(calc(var(--u)*-3*var(--k)))}
 .scene .sp{position:absolute;top:0;left:100%;width:calc(var(--u)*25);height:calc(var(--u)*204);transform-style:preserve-3d;transform-origin:left;transform:rotateY(var(--a))}
 .scene .hf>.sp{left:0}.scene .L .sp{left:auto;right:100%;transform-origin:right}.scene .L>.sp{right:0}
-.scene svg{position:absolute;inset:0;width:calc(100% + .6px);height:100%;display:block}
+/* полосы перекрываются на единицу с каждой стороны, иначе на сгибах видны волоски фона */
+.scene svg{position:absolute;inset:0 auto 0 -4%;width:108%;height:100%;display:block}
 .scene .p0{fill:light-dark(#F7F6F3,#E9E6E0)}.scene .p1,.scene .p3{fill:light-dark(#D9D7D2,#A9A69F)}.scene .p2{fill:light-dark(#EFEDE8,#CFCCC5)}.scene .sh{fill:#000}
 .scene .fl{opacity:0}
 /* содержимое страниц вставляется через <use>, поэтому селекторы — одиночные классы */

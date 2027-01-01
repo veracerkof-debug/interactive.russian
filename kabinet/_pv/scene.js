@@ -12,7 +12,7 @@ const DEF=`<svg width="0" height="0" style="position:absolute" aria-hidden="true
 <g>${wave(26,52,43)}<path class="kbu" d="M78 51h42"/><path class="kbu" d="M26 91h9m4 0h2m4 0h9m4 0h2m4 0h7"/><path class="kbu" d="M84 90h52M84 94h52"/><path class="kbu" d="M26 131h8m4 0h8m4 0h8m4 0h8m4 0h8"/></g></g>${ln(26,152,100)}${ln(26,168,76)}</g></defs></svg>`;
 const ANG=[-46,26,15,9,6,4];
 function half(side,face,k){let s='';for(let i=N-1;i>=0;i--){const a=side==='R'?ANG[i]:-ANG[i],vx=side==='R'?i*W/N:(N-1-i)*W/N;
-  s=`<div class="sp" style="--a:${a}deg"><svg viewBox="${vx} 0 ${W/N} ${H}" preserveAspectRatio="none"><rect x="0" y="0" width="${W}" height="${H}" class="p${k}"/>${face?`<use href="#kb${side}"/>`:''}<rect x="0" y="0" width="${W}" height="${H}" class="sh" style="opacity:${[.17,.09,.04,.01,.02,.04][i]}"/></svg>${s}</div>`}
+  s=`<div class="sp" style="--a:${a}deg"><svg viewBox="${vx-1} 0 ${W/N+2} ${H}" preserveAspectRatio="none"><rect x="0" y="0" width="${W}" height="${H}" class="p${k}"/>${face?`<use href="#kb${side}"/>`:''}<rect x="0" y="0" width="${W}" height="${H}" class="sh" style="opacity:${[.17,.09,.04,.01,.02,.04][i]}"/></svg>${s}</div>`}
   return `<div class="hf ${side}${face?' top':''}" style="--k:${k}">${s}</div>`}
 function html(o){o=o||{};let h='';for(let k=3;k>=0;k--)h+=half('L',!k,k)+half('R',!k,k);
   return `<div class="scene${o.rise?' rise':''}${o.small?' sm':''}" role="img" aria-label="Раскрытая книга">${DEF}<div class="pl"><div class="cv"></div>${h}<div class="hf R fl" style="--k:0">${half('R',false,0).replace(/^<div[^>]*>|<\/div>$/g,'')}</div></div></div>`}

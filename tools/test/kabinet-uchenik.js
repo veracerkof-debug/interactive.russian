@@ -10,15 +10,15 @@ const VIEW={name:'Иванов Иван',group:'Группа B',agreed:false,les
   {d:y0+'-11-12',wt:'u',m:5,ab:false,hw:'упр. 1',done:true},{d:y0+'-11-14',wt:'kr',m:2,ab:false,hw:'упр. 2',done:false},{d:y0+'-11-17',wt:'u',m:null,ab:true,hw:null,done:null}],
   tasks:[{code:'ABCD234',title:'Звуки',due:null,grade:4,done:true}]};
 let srv;
-function run(hash){
+function run(hash,hook){
   const calls=[];let asked=0;
-  global.window=global;global.document={getElementById:id=>id==='app'?app:el(id),addEventListener(){}};global.addEventListener=()=>{};for(const f of['kalendar.js','graf.js','stol/geo.js','stol.js','list.js','kniga.js','drag.js'])(0,eval)(fs.readFileSync(__dirname+'/../../kabinet/'+f,'utf8'));
+  global.window=global;global.document={getElementById:id=>id==='app'?app:el(id),addEventListener(){}};global.addEventListener=()=>{};for(const f of['povtor.js','kalendar.js','graf.js','stol/geo.js','stol.js','list.js','kniga.js','drag.js'])(0,eval)(fs.readFileSync(__dirname+'/../../kabinet/'+f,'utf8'));
   global.location={hash,pathname:'/kabinet/uchenik/',search:'',reload(){}};global.history={replaceState(){}};
   global.localStorage={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}};
   global.addEventListener=()=>{};global.NATIJA_CFG={url:'https://x.supabase.co',anonKey:'k'};
   global.KabAgree={VER:'v1',ask:async()=>{asked++}};
   global.fetch=async(u,o)=>{const fn=u.split('/').pop(),b=JSON.parse(o.body);calls.push([fn,b]);const r=srv(fn,b);return {ok:true,text:async()=>JSON.stringify(r)}};
-  app.innerHTML='';eval(code);return {calls,get asked(){return asked}};
+  app.innerHTML='';if(hook)hook();eval(code);return {calls,get asked(){return asked}};
 }
 const wait=()=>new Promise(r=>setTimeout(r,20));
 const click=async ds=>{app.on({target:{closest:()=>({dataset:ds})}});await wait()};
@@ -58,5 +58,14 @@ const form=(vals)=>{for(const[k,v] of Object.entries(vals)){el(k).value=v;el(k).
   const C=KabCal;check(C.hol('2026-12-21')&&C.hol('2027-01-17')&&!C.hol('2026-12-20')&&!C.hol('2027-01-18')&&!C.hol('2027-01-01').sure,'каникулы с 21 декабря по 17 января, дата пока примерная');
   C.set('2027-01-13');check(!C.hol('2027-01-13')&&C.hol('2027-01-12').sure&&C.first([1,3,5],'2026-12-19')==='2027-01-13','дату назвал учитель: каникулы короче');C.set('2026-11-01');check(C.hol('2027-01-15'),'негодная дата не принимается');C.set('');
   check(C.first([1,3,5],'2027-01-01')==='2027-01-18'&&C.first([2,4],'2027-01-01')==='2027-01-19'&&C.first([],'2027-01-01')===null,'первый урок группы после каникул');
+  // повторение на каникулах: включено, только пока каникулы (дата теста настоящая, поэтому каникулы задаются прямо)
+  VIEW.topics=[{t:'Глагол',ch:null},{t:'Местоимение',ch:null},{t:'Итоговый тест',ch:null}];VIEW.tasks=VIEW.tasks.filter(t=>t.done);delete store.kab_rep;store.kab_student=JSON.stringify({code:'abcdefghjk23'});
+  let opt=null;const KBt={Глагол:'glag',Местоимение:'mest'},hk=h=>()=>{KabCal.hol=()=>h;Object.assign(KabBook,{has:()=>true,ready:async()=>KabBook,chap:t=>KBt[t]||'',open:(e,o)=>{opt=o}})};
+  r=run('',hk({from:'2026-12-20',back:'2027-01-18',sure:false}));await wait();const m=/data-rep="(glag|mest)_r:tr"/.exec(app.innerHTML);check(m&&/повторение, по желанию/.test(app.innerHTML)&&/Повторить/.test(app.innerHTML),'каникулы: на столе одна пройденная тема с тренажёром');
+  await click({lift:'p'});check(/Все пройденные темы/.test(els.obj.innerHTML)&&/data-repc="glag"/.test(els.obj.innerHTML)&&/data-repc="mest"/.test(els.obj.innerHTML)&&!/Итоговый/.test(els.obj.innerHTML)&&/без отметок/.test(els.obj.innerHTML),'можно выбрать любую пройденную тему, темы без главы нет');
+  els.obj.querySelector=()=>els.obj;await click({rep:m[1]+'_r:tr'});check(opt&&opt.go===m[1]+'_r:tr'&&/К тесту/.test(opt.after(m[1]+'_r:tr')),'«Повторить» открывает тренажёр темы, после него — тест');
+  opt.done(m[1]+'_r:tr',7,10);check(/тренажёр 7 из 10/.test(app.innerHTML)&&app.innerHTML.includes(m[1]+'_r:te')&&!r.calls.some(c=>/log|save|attempt/.test(c[0])),'после тренажёра стол ведёт к тесту, в базу ничего не ушло');
+  opt.done(m[1]+'_r:te',6,8);check(/тест 6 из 8, на сегодня всё/.test(app.innerHTML)&&/Другая тема/.test(app.innerHTML),'после теста — «на сегодня всё»');opt.done('gl1:tr',1,10);check(!/1 из 10/.test(app.innerHTML),'обычный тренажёр урока в повторение не попадает');
+  r=run('',hk(null));await wait();check(!/data-rep|повторение, по желанию/.test(app.innerHTML),'каникулы кончились: повторение исчезло само');
   process.exit(fail?1:0);
 })();

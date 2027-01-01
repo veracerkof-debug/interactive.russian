@@ -50,7 +50,7 @@ const stub=String(function(){
     else localStorage.removeItem('kab_agree');
     if(q.get('stu'))localStorage.setItem('kab_student',J.stringify({code:'abcdefghjk23'}));
     if(q.get('theme'))document.documentElement.dataset.theme=q.get('theme')}catch(e){}
-  window.confirm=()=>true;try{Object.defineProperty(navigator,'share',{value:undefined,configurable:true})}catch(e){}   // в рамке предпросмотра окон и «поделиться» нет
+  window.confirm=()=>true;window.KAB_TG=u=>{window.LAST_TG=u;setTimeout(()=>dispatchEvent(new Event('blur')),300)};   // в предпросмотре окон нет, а «Telegram» будто открылся
   window.PREVIEW=q;
 });
 const tail=String(function(){const q=window.PREVIEW;try{navigator.clipboard.writeText=()=>Promise.resolve()}catch(e){}window.prompt=()=>null;if(q.get('slow'))window.LEAF_MS=+q.get('slow');if(q.get('at'))window.DIVE_AT=+q.get('at');   // для съёмки: ?in=1&tab=journal — сразу нужный экран

@@ -79,6 +79,9 @@ select t_ok(student_login('B','s2','Свой Пароль 2')->>'code' is not nu
 -- ── страница ученика: расписание и каникулы ──
 reset role; update groups set extra='{"back":"2027-01-18"}' where key='B'; set role anon;
 reset role;
+insert into plan_topics(group_id,key,title,status,sort) select g.id,v.* from (select s.group_id id from students s where s.key='s2' limit 1) g,(values ('pv1','Глагол','done',1),('pv2','Наречие','done',2),('pv3','Бессоюзное','next',3)) v(k,t,st,n);
+insert into plan_topics(group_id,key,title,status,sort) select id,'pvx','Чужая тема','done',1 from groups where id<>(select group_id from students where key='s2' limit 1) limit 1;
+select t_ok((select string_agg(x->>'t',',' order by o) from jsonb_array_elements(v->'topics') with ordinality e(x,o))='Глагол,Наречие','ученик видит пройденные темы только своей группы') from (select student_view(c.code) v from student_codes c join students s on s.id=c.student_id where s.key='s2') x;
 select t_ok(v->>'back'='2027-01-18' and v->'days'='[1,3,5]' and v->>'time'='08:30','страница ученика знает расписание и первый день') from (select student_view(c.code) v from student_codes c join students s on s.id=c.student_id where s.key='s2') x;
 -- ── время ответа ──
 do $$ declare t timestamptz; a interval:='0'; b interval:='0'; l text:=(select value->>'login' from iss where key='s6'); begin

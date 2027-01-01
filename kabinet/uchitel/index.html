@@ -190,7 +190,7 @@ function vToday(){
     h+=bk.map((x,i)=>thing(bn(i),'bok',`${two?'data-lift="h"':`data-hwy="${x.id}"`} aria-label="${esc(x.n)}: домашнее не сдано. ${two?'Открыть список':'Отметить, что сдано'}"`,`${esc(x.n)}<small>не сдано</small>`,`--fz:${fz(x.n,64,13.5)}px`)).join('')+(no.length>6?thing(bn(5),'bok','data-lift="h"','ещё '+(no.length-5)):'');
     if(!no.length)h+=slip('data-lift="h"',un?'Домашнее, ещё не проверено':'Домашнее сдали все',esc(P.hw));
   }else if(nw)h+=slip('data-cards',nw[0],nw[1]);
-  else if(rp)h+=rp.on?slip('data-tab="zad"','Повторение на каникулах',esc(rp.on.title)+', до '+dm(rp.on.due)):slip('data-rep','Повторение на каникулах','Задать: '+esc(rp.x.t));
+  else if(rp)h+=rp.on?slip('data-tab="zad"','Повторение тем',esc(KB.title(rp.on.chapter))+', до '+dm(rp.on.due)):slip('data-rep','Повторение тем','Задать: '+esc(KB.title(rp.x.ch)));
   else h+=slip('','Домашнее',wait?'Появится после урока '+dm(mid):'К этому уроку не задавали');
   return KD.html(v,h+'<div class="dim"></div>','Рабочий стол');
 }
@@ -473,7 +473,13 @@ function vEntry(g){
 function stAuthBtn(g,s){const o=entOf(g,ui.gid);if(!o)return '';const r=ui.ent[ui.gid].reg[s.id];
   return `<button class="slink" data-card="${s.id}" aria-label="Вход: ${esc(s.name)}, ${r?r.login?'логин '+esc(r.login):'свой пароль':'нет входа'}">${r?r.login?esc(r.login):'свой пароль':'нет входа'}</button>`}
 // сообщение, которое учитель отправляет ученику сам; логин уже вписан в ссылку
-const entMsg=c=>`Твой вход на страницу с отметками и заданиями по русскому языку:\n${STU_URL}#l=${c.login}\n\nЛогин: ${c.login}\nПароль: ${c.pw}\n\nЭто только твой вход, никому его не передавай.`;
+const entMsg=c=>c?[STU_URL+'#l='+c.login,`Это твоя страница по русскому языку: отметки и задания.\n\nЛогин: ${c.login}\nПароль: ${c.pw}\n\nЭто только твой вход, никому его не передавай.`]
+  :[STU_URL,'Это страница по русскому языку: отметки и задания.\n\nЛогин и пароль каждому пришлю лично. Открой ссылку, впиши их и нажми «Войти».\n\nКто уже входил со своим паролем, входит как раньше. На новом телефоне нажми внизу «Я входил раньше по коду группы».'];
+// «Отправить в Telegram»: ссылка tg:// открывает само приложение с готовым текстом, выбирает чат и отправляет учитель.
+// Не https://t.me/share: там логин и пароль прошли бы адресом через сайт Telegram и остались бы в истории браузера.
+const tgLink=([u,t])=>'tg://msg_url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t);
+function tgSend(m,done){let t=0;const end=ok=>{clearTimeout(t);document.removeEventListener('visibilitychange',hid);removeEventListener('blur',away);if(ok){if(done)done()}else note('Telegram не открылся. Нажми «Скопировать» и вставь сообщение сам')},hid=()=>{if(document.hidden)end(true)},away=()=>end(true);
+  document.addEventListener('visibilitychange',hid);addEventListener('blur',away);t=setTimeout(()=>end(false),3500);(window.KAB_TG||(u=>{location.href=u}))(tgLink(m))}
 const cardsOn=()=>$('sheet').style.display==='flex'&&String($('sin').innerHTML).includes('id="cards"');
 // карточки входа: сверху те, кому ещё не отправлено; sid — карточка одного ученика
 function cardsSheet(sid){
@@ -481,12 +487,13 @@ function cardsSheet(sid){
   const reg=((ui.ent||{})[gid]||{}).reg||{},L=abc(g).filter(s=>!sid||s.id===sid),has=L.filter(s=>issOf(gid,s.id)),sent=has.filter(s=>issOf(gid,s.id).ok).length;
   const ord=s=>{const c=issOf(gid,s.id);return c?c.ok?2:0:!reg[s.id]?1:3};
   const card=s=>{const r=reg[s.id],c=issOf(gid,s.id);
-    return `<li class="ecd${c&&!c.ok?' fresh':''}" data-ec="${s.id}"><b class="en">${esc(s.name)}</b>${c?`<dl><dt>логин</dt><dd>${esc(c.login)}</dd><dt>пароль</dt><dd>${esc(c.pw)}</dd></dl><p class="row2">${navigator.share?`<button class="${c.ok?'':'pri'}" data-ecshare="${s.id}">${c.ok?'Отправить ещё раз':'Отправить'}</button>`:''}<button class="${navigator.share||c.ok?'':'pri'}" data-eccopy="${s.id}">${c.ok?'Скопировать ещё раз':'Скопировать'}</button></p>`
+    return `<li class="ecd${c&&!c.ok?' fresh':''}" data-ec="${s.id}"><b class="en">${esc(s.name)}</b>${c?`<dl><dt>логин</dt><dd>${esc(c.login)}</dd><dt>пароль</dt><dd>${esc(c.pw)}</dd></dl><p class="row2"><button class="${c.ok?'':'pri'}" data-ectg="${s.id}">${c.ok?'В Telegram ещё раз':'Отправить в Telegram'}</button><button data-eccopy="${s.id}">Скопировать</button></p>`
       :r&&r.login?`<dl><dt>логин</dt><dd>${esc(r.login)}</dd></dl><p class="mut">Пароль выдан ${dm(ymd(new Date(r.at)))}, ${wasIn(r)}${r.locked?', сейчас закрыт на 15 минут из-за ошибок':''}.</p><p><button data-ecnew="${s.id}">Новый пароль</button></p>`
       :r?`<p class="mut">Свой пароль с ${dm(ymd(new Date(r.at)))}, ${wasIn(r)}. Ничего выдавать не нужно.</p><p><button class="ghost" data-ecnew="${s.id}">Пароль забыт</button></p>`
       :`<p class="mut">Входа пока нет.</p><p><button data-econe="${s.id}">Выдать логин и пароль</button></p>`}</li>`};
   $('sin').innerHTML=`<div class="row2" style="justify-content:space-between" id="cards"><h2>${sid?'Карточка входа':'Карточки входа, '+esc(g.name)}</h2><button data-close>Готово</button></div>
   ${!o?`<p class="mut">${((ui.ent||{})[gid]||{}).err?'Не загрузилось: '+esc(ui.ent[gid].err)+' <button class="ghost" data-entre>Ещё раз</button>':auth&&teacher?'Загружаю…':'Сначала войди в кабинет.'}</p>`:`${!sid&&o.new.length?`<p><button class="pri" data-issall>Выдать логины: ${o.new.length}</button></p>`:''}
+  ${sid?'':`<div class="ecg"><b>Всей группе</b><p class="mut">Адрес и как войти, без логинов.</p><p class="row2"><button data-ecgt>Отправить в Telegram</button><button data-ecgc>Скопировать</button></p></div>`}
   ${has.length?`<p class="mut">${sid?'':'Отправлено '+sent+' из '+has.length+'. '}Пароли видны только сейчас, в этой вкладке и не дольше трёх часов. Потеряется, выдашь новый.</p>${!sid&&has.length>1?'<p><button class="ghost" data-eclist>Скопировать весь список себе</button></p>':''}`:''}
   <ul class="ecs">${L.slice().sort((a,b)=>ord(a)-ord(b)).map(card).join('')}</ul>`}`;
   $('sheet').style.display='flex'}
@@ -502,8 +509,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if('issall' in D){const o=entOf(g,gid);if(o&&o.new.length)issue(o.new.map(s=>s.id));return}
   if(D.econe){issue([D.econe]);return}
   if(D.ecnew){const own=!ui.ent[gid].reg[D.ecnew].login;if(confirm(own?nm_(D.ecnew)+' входит со своим паролем. Выдать вместо него логин и новый пароль? Прежний пароль и открытый вход перестанут работать.':'Новый пароль для '+nm_(D.ecnew)+'? Прежний перестанет работать, на телефоне ученика вход закроется.'))issue([D.ecnew],true);return}
-  if(D.eccopy){const c=issOf(gid,D.eccopy);if(c)copyText(entMsg(c),'Сообщение скопировано: '+nm_(D.eccopy)).then(ok=>ok&&ecOk(D.eccopy));return}
-  if(D.ecshare){const c=issOf(gid,D.ecshare);if(c)navigator.share({text:entMsg(c)}).then(()=>ecOk(D.ecshare)).catch(()=>{});return}
+  if(D.eccopy){const c=issOf(gid,D.eccopy);if(c)copyText(entMsg(c).join('\n'),'Сообщение скопировано: '+nm_(D.eccopy)).then(ok=>ok&&ecOk(D.eccopy));return}
+  if(D.ectg){const c=issOf(gid,D.ectg);if(c)tgSend(entMsg(c),()=>{ecOk(D.ectg);const n=abc(g).filter(s=>issOf(gid,s.id)&&!issOf(gid,s.id).ok);note(nm_(D.ectg)+': отмечено. '+(n.length&&!cardsSheet.sid?'Дальше '+n[0].name:n.length?'Осталось: '+n.length:'Это был последний'))});return}
+  if('ecgt' in D){tgSend(entMsg());return}
+  if('ecgc' in D){copyText(entMsg().join('\n'),'Сообщение для группы скопировано');return}
   if('eclist' in D){copyText(g.name+'\n'+abc(g).filter(s=>issOf(gid,s.id)).map(s=>s.name+': '+issOf(gid,s.id).login+', '+issOf(gid,s.id).pw).join('\n'),'Список скопирован, он только для тебя')}});
 function pastePrev(){const n=pasteNames();return n.length?`<p class="mut">Добавится ${n.length}: ${esc(n.join(', '))}</p><p><button data-pastego>Добавить ${n.length}</button></p>`:''}
 function pasteNames(){const have=new Set(G().students.map(s=>s.name.trim().toLowerCase()));const seen=new Set();

@@ -32,7 +32,7 @@ global.fetch=async(url,o)=>{const b=JSON.parse(o.body||'{}');calls.push(url.spli
 global.setInterval=()=>0;let asked=0;global.KabAgree={VER:'v1-test',need:()=>true,ask:async k=>{asked++;return 'v1-test'},docs:'../dokumenty/'};global.addEventListener=()=>{};
 (0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/graf.js'),'utf8'));(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/kalendar.js'),'utf8'));const ses={};global.sessionStorage={getItem:k=>ses[k]??null,setItem:(k,v)=>ses[k]=String(v),removeItem:k=>delete ses[k]};
 (0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/stol/geo.js'),'utf8'));
-for(const f of ['stol.js','list.js','kniga.js','drag.js'])(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/'+f),'utf8'));
+for(const f of ['stol.js','povtor.js','list.js','kniga.js','drag.js'])(0,eval)(fs.readFileSync(path.join(__dirname,'../../kabinet/'+f),'utf8'));
 try{eval(code)}catch(e){console.log('EVAL ERR',e.stack);process.exit(1)}
 (async()=>{
   await new Promise(r=>setTimeout(r,50));

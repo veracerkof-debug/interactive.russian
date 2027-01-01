@@ -159,6 +159,9 @@ begin
   return jsonb_build_object(
     'name', s.name, 'group', s.gname, 'days', to_jsonb(s.days), 'time', s.time, 'back', s.back,
     'agreed', exists (select 1 from public.agreements a where a.student_id = s.id),
+    -- пройденные темы: из них страница ученика предлагает повторение на каникулах
+    'topics', coalesce((select jsonb_agg(jsonb_build_object('t', p.title, 'ch', p.book ->> 'ch') order by p.sort)
+               from public.plan_topics p where p.group_id = s.group_id and p.status = 'done'), '[]'),
     'lessons', coalesce((select jsonb_agg(jsonb_build_object('d', l.date, 'wt', l.work_type, 'hw', nullif(l.hw, ''),
                  'm', m.mark, 'ab', coalesce(m.absent, false), 'done', h.done) order by l.date)
                from public.lessons l

@@ -30,6 +30,7 @@
 <div id="sheet"><div class="in" id="sin" role="dialog" aria-modal="true" aria-label="Карточка"></div></div>
 <script src="agree.js"></script>
 <script src="../kalendar.js"></script>
+<script src="../povtor.js"></script>
 <script src="../graf.js"></script>
 <script src="../stol/geo.js"></script>
 <script src="../stol.js"></script>
@@ -95,7 +96,7 @@ function change(gid,fn,msg){
   dirty.add(gid);persistLocal();saveDirty();queueSave();if(!change.q){desk.keep=1;render();desk.keep=0}change.q=0;
   if(msg)toast(msg);else $('toast').style.display='none';   // «Отменить» всегда про последнее действие
 }
-function toast(m){$('tmsg').textContent=m;$('toast').style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',7000)}
+function toast(m){$('tmsg').textContent=m;$('tundo').style.display='';$('toast').style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',7000)}
 $('tundo').onclick=()=>{if(!undoStack)return;if(undoStack.all){S.groups=JSON.parse(undoStack.all);ORDER.forEach(k=>dirty.add(k))}else{S.groups[undoStack.gid]=JSON.parse(undoStack.prev);dirty.add(undoStack.gid)}if($('ai').style.display==='flex'){AI.msgs.forEach(m=>{if(m.applied)m.applied=null});aiRender()}undoStack=null;persistLocal();queueSave();render();$('toast').style.display='none'};
 function queueSave(){clearTimeout(saveT);saveT=setTimeout(flush,700)}
 
@@ -183,12 +184,13 @@ function vToday(){
   h+=big('book','tb','Учебник русского языка. Открыть')+`<div ${sf('tb','tbk')} aria-hidden="true"><b>Русский язык</b><span>учебник</span><small>${pg?'с. '+pg:''}</small></div>`
    +big('prog','plan','План: пройдено '+pn+' из '+pa+'. Открыть')+`<div ${sf('plan','pln')} aria-hidden="true"><b>План</b><span>${pn} из ${pa} тем</span><i style="--d:${pa?pn/pa:0}"></i></div>`
    +big('zad','zad','Задания. '+(zl?zl.title+': сдали '+zd+' из '+zr.length+'. ':'')+'Открыть')+`<div ${sf('zad','zdn')} aria-hidden="true"><b>Задания</b><span>${zl?`сдали ${zd} из ${zr.length}`:'по ссылке, с&nbsp;проверкой'}</span></div>`;
-  const ent=entOf(g,k),un1=ent?ent.log.filter(s=>{const c=issOf(k,s.id);return c&&!c.ok}).length:0,nw=ent&&ent.new.length?['Вход учеников','Выдать логины: '+ent.new.length]:un1?['Вход учеников','Разослать карточки: '+un1]:null;
+  const rp=repNow(g,Z),ent=entOf(g,k),un1=ent?ent.log.filter(s=>{const c=issOf(k,s.id);return c&&!c.ok}).length:0,nw=ent&&ent.new.length?['Вход учеников','Выдать логины: '+ent.new.length]:un1?['Вход учеников','Разослать карточки: '+un1]:null;
   const bn=i=>v==='p'&&!two?'solo'+i:'book'+i,slip=(at,a,b)=>thing('slip','slp',at,`<small>${a}</small><span>${b}</span>`);
   if(hv.length){const ck=yes+no.length;h+=thing('stack','stk',`data-lift="h" aria-label="Домашнее: ${ck?'сдано '+yes+' из '+hv.length+(un?', не проверено '+un:''):'не проверено'}. Открыть список"`,`<span>домашнее</span><b>${ck?yes:hv.length}</b><span>${ck?'сдали из '+hv.length:'проверить'}</span>`);
     h+=bk.map((x,i)=>thing(bn(i),'bok',`${two?'data-lift="h"':`data-hwy="${x.id}"`} aria-label="${esc(x.n)}: домашнее не сдано. ${two?'Открыть список':'Отметить, что сдано'}"`,`${esc(x.n)}<small>не сдано</small>`,`--fz:${fz(x.n,64,13.5)}px`)).join('')+(no.length>6?thing(bn(5),'bok','data-lift="h"','ещё '+(no.length-5)):'');
     if(!no.length)h+=slip('data-lift="h"',un?'Домашнее, ещё не проверено':'Домашнее сдали все',esc(P.hw));
   }else if(nw)h+=slip('data-cards',nw[0],nw[1]);
+  else if(rp)h+=rp.on?slip('data-tab="zad"','Повторение на каникулах',esc(rp.on.title)+', до '+dm(rp.on.due)):slip('data-rep','Повторение на каникулах','Задать: '+esc(rp.x.t));
   else h+=slip('','Домашнее',wait?'Появится после урока '+dm(mid):'К этому уроку не задавали');
   return KD.html(v,h+'<div class="dim"></div>','Рабочий стол');
 }
@@ -506,7 +508,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 function pastePrev(){const n=pasteNames();return n.length?`<p class="mut">Добавится ${n.length}: ${esc(n.join(', '))}</p><p><button data-pastego>Добавить ${n.length}</button></p>`:''}
 function pasteNames(){const have=new Set(G().students.map(s=>s.name.trim().toLowerCase()));const seen=new Set();
   return String(ui.paste||'').split(/\r?\n/).map(x=>x.replace(/^\s*\d+[.)]\s*/,'').replace(/\s+/g,' ').trim()).filter(x=>x&&x.length<=120&&!have.has(x.toLowerCase())&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase()))}
-function note(m){toast(m);$('tundo').style.display='none';clearTimeout(note.t);note.t=setTimeout(()=>{$('tundo').style.display=''},4100)}
+function note(m){toast(m);$('tundo').style.display='none'}
 async function copyText(t,msg){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){   // браузер без доступа к буферу: старый способ, потом окно с текстом
     const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove();if(!ok)ok=prompt('Скопируй:',t)!==null}
   if(ok)note(msg);return ok}
@@ -986,6 +988,7 @@ function vZad(){
   }
   ui.zad=ui.zad||{};const z=ui.zad[ui.gid];if(!z||(!z.list&&!z.loading))zLoad(ui.gid);
   h+=`<div class="ztop"><button class="pri" data-znew>Новое задание</button><button class="ghost" data-zref aria-label="Обновить результаты">↻</button></div>`;
+  {const R=repNow(g,z);if(R&&!R.on)h+=`<div class="card hol c6"><b>Повторение на каникулах</b><p class="mut">Пройденная тема: ${esc(R.x.t)}. Тренажёр и короткий тест.</p><p><button data-rep>Задать</button></p></div>`}
   if(z&&z.err)h+=`<p class="red">${esc(z.err)}</p>`;
   if(!z||!z.list)return h+'<p class="mut">Загружаю…</p>';
   if(!z.list.length)return h+'<p class="mut">Заданий для этой группы пока нет.</p>';
@@ -1036,6 +1039,22 @@ function zNewSheet(){
     catch(e){$('zgo').disabled=false;$('zmsg').textContent='Не получилось: '+e.message;logErr('zad create: '+e.message)}};
   $('sheet').classList.add('tw');$('sheet').style.display='flex';
 }
+// ───── повторение на каникулах: предложить группе пройденную тему обычным заданием ─────
+// on — уже задано и срок не вышел; x — что предложить; заданное за эти каникулы второй раз не предлагается
+function repNow(g,Z){const H=CAL.hol(TODAY);if(!H||!Z||!Z.list||!auth||!teacher)return null;if(!KB.has()){if(!repNow.w){repNow.w=1;KB.ready().then(()=>{if(ui.tab==='today'||ui.tab==='zad')render()}).catch(()=>{repNow.w=0})}return null}
+  const l=window.KabRep.list(g.topics.filter(t=>t.status==='done').map(t=>({t:t.title,ch:t.book&&t.book.ch})),KB.chap).filter(x=>BCH[x.ch]),was=Z.list.filter(a=>String(a.created_at||'').slice(0,10)>H.from),on=was.find(a=>a.due&&a.due>=TODAY&&l.some(x=>x.ch===a.chapter));
+  const x=l.find(x=>!was.some(a=>a.chapter===x.ch));return on||x?{on,x:x||l[0],l,H}:null}
+function repSheet(ch){const g=G(),R=repNow(g,(ui.zad||{})[ui.gid]);if(!R||!R.x)return;const c=R.l.find(x=>x.ch===ch)||R.x,plus=(d,n)=>{const x=pd(d);x.setDate(x.getDate()+n);return ymd(x)},end=plus(R.H.back,-1),d4=plus(TODAY,4),due=d4<end?d4:end<TODAY?TODAY:end;
+  $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2>Повторение на каникулах</h2><button data-close>Закрыть</button></div>
+  <p class="mut">${esc(g.name)}. Тренажёр: 10 вопросов, потом тест: 8 вопросов, по 45 секунд. Задание появится у учеников на столе, оценка придёт в «Задания», а в журнал попадёт, только если перенесёшь сам.</p>
+  <label class="lbl" for="rpc">Тема</label><select id="rpc">${R.l.map(x=>`<option value="${x.ch}"${x.ch===c.ch?' selected':''}>${esc(x.t)}</option>`).join('')}</select>
+  <label class="lbl" for="rpd">Сдать до</label><input type="date" id="rpd" value="${due}" min="${TODAY}"><p id="rpm" class="mut" role="status"></p>
+  <button class="pri" id="rpgo">Задать: ${esc(g.name)}</button>`;
+  $('rpgo').onclick=async()=>{const x=R.l.find(x=>x.ch===$('rpc').value),d=$('rpd').value,gid=ui.gid;if(!x)return;if(!/^\d{4}-\d\d-\d\d$/.test(d)||d<TODAY){$('rpm').textContent='Выбери день, начиная с сегодняшнего.';return}$('rpgo').disabled=true;$('rpm').textContent='Создаю…';
+    try{const code=await rpc('kab_create_assignment',{gkey:gid,a:{title:x.t,chapter:x.ch,lessons:BCH[x.ch][3].map((_,i)=>i+1),due:d,steps:{theory:false,train:true,test:true},rules:{qSec:45,nTest:8,cheat:'warn',maxWarn:2,nTrain:10}}});
+      ui.zad[gid]=null;zLoad(gid,true);zLinkSheet(code,x.t)}
+    catch(e){$('rpgo').disabled=false;$('rpm').textContent='Не получилось: '+e.message;logErr('rep create: '+e.message)}};
+  $('sheet').style.display='flex'}
 async function zCopy(text){try{await navigator.clipboard.writeText(text);toast('Ссылка скопирована')}catch(e){prompt('Скопируйте ссылку',text)}}
 function zLinkSheet(code,title){const u=ZLINK(code);$('sheet').classList.remove('tw');
   $('sin').innerHTML=`<div class="row2" style="justify-content:space-between"><h2>Задание готово</h2><button data-close>Готово</button></div>
@@ -1077,6 +1096,7 @@ document.addEventListener('click',e=>{
   if('znew' in D){zNewSheet();return}
   if('zref' in D){zLoad(ui.gid,true);toast('Обновляю…');return}
   if(D.zles){const f=ui.znew,n=+D.zles,i=f.les.indexOf(n);b.checked?(i<0&&f.les.push(n)):(i>=0&&f.les.splice(i,1));f.les.sort((x,y)=>x-y);return}
+  if('rep' in D){repSheet();return}
   if(D.zcopy){zCopy(ZLINK(D.zcopy));return}
   if(D.zopen){ui.zopen=ui.zopen===D.zopen?null:D.zopen;render();return}
   if(D.zjour){zJourSheet(D.zjour);return}

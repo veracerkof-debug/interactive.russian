@@ -35,6 +35,7 @@ main{padding:calc(20px + env(safe-area-inset-top)) var(--g) calc(40px + env(safe
 /* стол ученика */
 .tsk .l{position:absolute;left:14px;top:12px;font-size:13.5px;line-height:1;color:var(--mut)}.tsk b{position:absolute;left:14px;top:29px;width:206px;height:58px;overflow:hidden;font-size:var(--fz,22px);line-height:1.12;font-weight:700;letter-spacing:-.015em;overflow-wrap:anywhere}.tsk .e{top:auto;bottom:12px}
 .dsk a.go2{display:flex;align-items:center;justify-content:center;color:#F4F3F0;text-decoration:none;font-weight:700;font-size:17.5px;border-radius:5px}a.go2::after{content:"";position:absolute;inset:-10px 0}
+.tsk .all{position:absolute;inset:0;width:100%;height:100%}.dsk button.go2{display:flex;align-items:center;justify-content:center;color:#F4F3F0;font-weight:700;font-size:17.5px;border-radius:5px}.rpx p{display:flex;flex-wrap:wrap;gap:10px}.rpx .pri{background:#222224;color:#F4F3F0;border-radius:5px;font-weight:700}.obj .tk .rpt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;width:100%;min-height:52px;padding:6px 0;background:none;color:inherit;text-align:left;font-weight:600}.rpt small{color:var(--mut);font-weight:500}.rpt[aria-pressed=true] span{font-weight:800}
 .tsk .due{position:static;font-size:inherit;color:#7A4B1A;font-weight:700}.tsk .e{color:var(--ink);font-weight:600}.pl{padding:0;text-align:left}.dsk .pl button{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pl span{white-space:normal;overflow:visible}.pl button{border:0!important}.dsk{--bh:0px}.pl .nm{position:absolute;left:2px;right:2px;top:1px;font-size:var(--fz,17px);font-weight:700;line-height:1.1;white-space:nowrap}.pl .gr{position:absolute;left:2px;top:21px;font-size:13px;color:var(--mut)}
 .pl .av{position:absolute;left:0;top:40px;font-size:58px;font-weight:800;line-height:1;letter-spacing:-.05em}.pl .up{position:absolute;left:2px;right:0;top:102px;font-size:14px;line-height:1.2}.pl .no{position:absolute;left:2px;top:60px;font-size:16px;line-height:1.3;color:var(--mut)}
@@ -58,6 +59,7 @@ main{padding:calc(20px + env(safe-area-inset-top)) var(--g) calc(40px + env(safe
 <script src="../list.js"></script>
 <script src="../kniga.js"></script>
 <script src="../drag.js"></script>
+<script src="../povtor.js"></script>
 <script>
 (function(){
 const CFG=window.NATIJA_CFG||{},G=window.KabGraf,$=id=>document.getElementById(id),app=$('app'),KD=window.KabDesk;
@@ -118,6 +120,15 @@ const desk=()=>{const e=app.querySelector&&app.querySelector('.dsk');if(e){KD.sh
 // ближайший урок группы: в каникулы — когда снова учиться; «?» — дата ещё не подтверждена
 const MONF=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],hm=t=>String(t||'').replace(/^0(?=\d)/,'');
 const rest=()=>{const H=CAL.hol(TODAY);if(!H)return null;const d=CAL.first(D.days,H.back)||H.back,[,m,x]=d.split('-');return{d,sure:H.sure,s:nice(d)+(H.sure?'':'?'),t:+x+' '+MONF[m-1]+(D.time?' в '+hm(D.time):'')+(H.sure?'':', дата примерная')}};
+// ───── повторение на каникулах: каждый день одна пройденная тема. По желанию, без отметок; результаты остаются на этом телефоне ─────
+const RP=window.KabRep,who=()=>D.group+'|'+D.name,sc=x=>x?x.ok+' из '+x.n:'';
+const covered=()=>rest()&&KabBook.has()?RP.list(D.topics,KabBook.chap):[];
+// тема на сегодня и что в ней уже сделано сегодня
+function rep(){const l=covered();if(!l.length)return null;const g=RP.log(who()),x=RP.pick(l,g,TODAY);if(!g._day||g._day.d!==TODAY||g._day.ch!==x.ch)RP.save(who(),z=>{z._day={d:TODAY,ch:x.ch}});
+  const r=g[x.ch]||{},on=k=>r[k]&&r[k].d===TODAY?r[k]:null,tr=on('tr'),te=on('te');return{...x,tr,te,next:te?'':tr?'te':'tr'}}
+const repDone=(id,ok,n)=>{const m=/^(\w+)_r:(tr|te)$/.exec(id);if(!m||!rest()||!n)return;RP.save(who(),z=>{(z[m[1]]||(z[m[1]]={}))[m[2]]={d:TODAY,ok,n}});draw();if(OB[lift.w])KD.dive(app.querySelector('.dsk'),$('obj'),OB[lift.w].k,false,true)};
+const repAfter=id=>!rest()||!/_r:/.test(id)?'':/:tr$/.test(id)?`<button class="qgo" data-kgo="${id.replace(/tr$/,'te')}">К тесту</button>`:'<button class="qgo" data-close>Готово</button>';
+function openRep(id){KabBook.fresh(id);openO.at=id;openO('b');openO.at=''}
 const Rm=['I','II','III','IV'],left=t=>{const[y,m,d]=t.due.split('-');return Math.round((new Date(y,m-1,d)-new Date(new Date().setHours(0,0,0,0)))/864e5)};
 const WDG=['воскресенья','понедельника','вторника','среды','четверга','пятницы','субботы'];
 const dl=t=>{if(!t.due)return '';const n=left(t);return n<0?`<span class="warn">Срок был ${nice(t.due)}</span>`:n===0?'Сдать сегодня':`Сдать до ${nice(t.due)}, осталось ${n} ${G.pl(n,'день','дня','дней')}`};
@@ -127,12 +138,14 @@ const mean=LL=>{const ms=LL.filter(l=>l.m).map(l=>l.m);return{ms,avg:ms.length?m
 const tasks=()=>({todo:D.tasks.filter(t=>!t.done).sort((x,y)=>(x.due||'9').localeCompare(y.due||'9')),ready:D.tasks.filter(t=>t.done)});
 function draw(){
   document.title='Русский язык: '+D.name;
-  const v=KD.wide()?'sw':'sp',T=KD.T(v),LL=lessons(),{ms,avg}=mean(LL),{todo,ready}=tasks(),t0=todo[0],n=t0&&t0.due?left(t0):null,day=new Date(),R=rest();
+  const v=KD.wide()?'sw':'sp',T=KD.T(v),LL=lessons(),{ms,avg}=mean(LL),{todo,ready}=tasks(),t0=todo[0],n=t0&&t0.due?left(t0):null,day=new Date(),R=rest(),P=rep();
+  if(R&&!KabBook.has()&&!draw.ix){draw.ix=1;KabBook.ready().then(()=>{if(D&&!lift.w)draw()}).catch(()=>{draw.ix=0})}
   const fz=(x,w,mx)=>Math.max(11,Math.min(mx,Math.round(w/Math.max(1,x.length)*17)/10)),pla=!t0?R?['каникулы, урок',R.s]:['заданий','нет']:n==null?['задание','без срока']:n<0?['срок был',nice(t0.due)]:n===0?['сдать','сегодня']:['осталось',n+' '+G.pl(n,'день','дня','дней')];
   const bad=LL.filter(l=>l.hw&&!l.ab&&l.done===false).length,rows=LL.filter(l=>l.m||l.ab).slice(-7).reverse(),k=(a,b)=>KD.sf(T,a,b);
   let h=`${KD.lamp(T)}${KD.clock(T)}<p ${k('plate','plt')}><small>${pla[0]}</small><b style="--fz:${Math.min(20,Math.round(2400/pla[1].length)/10)}px">${pla[1]}</b></p>
   <div ${k('cal','cal')} role="img" aria-label="Сегодня: ${day.getDate()} ${MON[day.getMonth()]}"><div class="cpg">${KD.page(day)}</div></div>
-  <div ${k('task','tsk')}><span class="l">${t0?R?'задание на каникулы':'задание на сайте':R?'каникулы':'задания'}</span><b style="--fz:${t0?(t0.title.length>34?17:t0.title.length>20?20:24):20}px">${t0?esc(t0.title):'Пока всё сделано'}</b><span class="l e">${t0?(n==null?'без срока':(n<0?'<b class="due">срок был '+nice(t0.due)+'</b>':n===0?'<b class="due">сдать сегодня</b>':'сдать до '+(n===1?'завтра':WDG[new Date(t0.due+'T12:00').getDay()])+', '+nice(t0.due))):R?'первый урок '+R.t.replace(', дата примерная',''):'новое появится здесь'}</span></div>
+  ${!t0&&P?`<div ${k('task','tsk')}><span class="l">повторение, по желанию</span><b style="--fz:${P.t.length>34?17:P.t.length>20?20:24}px">${esc(P.t)}</b><span class="l e">${P.te?'тест '+sc(P.te)+', на сегодня всё':P.tr?'тренажёр '+sc(P.tr)+', остался тест':'тренажёр и короткий тест'}</span><button class="all" data-lift="p" aria-label="Повторение на каникулах: ${esc(P.t)}. Все пройденные темы"></button></div>
+  <button ${k('bar','go2')} ${P.next?`data-rep="${P.ch}_r:${P.next}"`:'data-lift="p"'}>${P.te?'Другая тема':P.tr?'К тесту':'Повторить'}</button>`:`<div ${k('task','tsk')}><span class="l">${t0?R?'задание на каникулы':'задание на сайте':R?'каникулы':'задания'}</span><b style="--fz:${t0?(t0.title.length>34?17:t0.title.length>20?20:24):20}px">${t0?esc(t0.title):'Пока всё сделано'}</b><span class="l e">${t0?(n==null?'без срока':(n<0?'<b class="due">срок был '+nice(t0.due)+'</b>':n===0?'<b class="due">сдать сегодня</b>':'сдать до '+(n===1?'завтра':WDG[new Date(t0.due+'T12:00').getDay()])+', '+nice(t0.due))):R?'первый урок '+R.t.replace(', дата примерная',''):'новое появится здесь'}</span></div>`}
   ${t0?`<a ${k('bar','go2')} href="../zadanie/#${esc(t0.code)}" aria-label="Сделать задание: ${esc(t0.title)}">Сделать</a>`:''}
   <div class="jou" role="group" aria-label="Дневник">${Rm.map((x,i)=>KD.thing(T,'qt'+i+(i===qi?'':'o'),'qt'+(i===qi?' sel':''),`data-q="${i}" aria-pressed="${i===qi}" aria-label="${x} четверть"`,x)).join('')}
   <div ${k('ja','jp pl')}><h1 class="nm" style="--fz:${fz(D.name,146,17)}px;margin:0">${esc(D.name)}</h1><span class="gr">${esc(D.group)}, ${Rm[qi]} четверть</span>${avg?`<b class="av">${G.avg(avg)}</b><span class="up">${esc(G.up(ms))}</span>`:'<span class="no">Отметок в этой четверти пока нет</span>'}<button data-lift="q" aria-label="Средний балл ${avg?G.avg(avg):'пока не выходит'}. Открыть все отметки за четверть"></button></div>
@@ -141,6 +154,7 @@ function draw(){
   let bi=0;const book=(at,a,b)=>KD.thing(T,'solo'+bi++,'bok',at,a+`<small>${b}</small>`,'--fz:13.5px');
   if(bad)h+=book(`data-lift="q" aria-label="Не сдано домашних: ${bad}. Посмотреть"`,bad+' '+G.pl(bad,'работа','работы','работ'),'не сдано');
   if(todo.length>1)h+=book(`data-lift="t" aria-label="Ещё заданий: ${todo.length-1}"`,'ещё '+(todo.length-1),'к сроку');
+  if(P&&t0&&bi<2)h+=book(`data-lift="p" aria-label="Повторение на каникулах: ${esc(P.t)}. Открыть"`,'Повторить','по желанию');
   h+=`<button class="big" data-lift="b" style="${KD.hit(T.box.tb)}" aria-label="Учебник русского языка. Открыть"></button><div ${k('tb','tbk')} aria-hidden="true"><b>Русский язык</b><span>учебник</span></div>`;
   app.innerHTML=KD.html(v,h,'Стол ученика')+'<button class="men" data-lift="m" aria-label="Ещё: выйти, документы">⋯</button>';desk();
 }
@@ -149,15 +163,18 @@ const OB={q:{k:'jou',n:'Дневник',v(){const LL=lessons(),{ms,avg}=mean(LL)
    list='<div class="qt0">'+G.quarter(LL.map(l=>{const o={d:nice(l.d),mon:MON[+l.d.split('-')[1]-1],ab:l.ab,m:l.ab?0:l.m||0,w:WS[l.wt]||'',hw:l.hw&&!l.ab?(l.done===true?'y':l.done===false?'n':''):'',hwt:l.hw};o.tip=(l.ab?'Пропуск':l.m||'Без отметки')+', '+(WT[l.wt]||'на уроке')+' '+o.d;return o}))+'</div>';
    return `<div class="obk jbk">${W?`<div class="bk l"><div class="pg sc">${sum}</div></div><div class="bk r"><div class="pg sc">${list}</div></div>`:`<div class="bk r"><div class="pg sc">${sum}${list}</div></div>`}</div><div class="oqs" role="group" aria-label="Четверть">${Rm.map((x,i)=>`<button data-q="${i}" aria-pressed="${i===qi}" aria-label="${x} четверть">${x}</button>`).join('')}<span>четверть</span></div>`}},
  t:{k:'stack',n:'Задания',v(){const{todo,ready}=tasks();return `<div class="obk one"><div class="bk ty"><div class="pg sc"><h2>Задания</h2>${todo.length?todo.map(t=>`<div class="nx"><b>${esc(t.title)}</b><small>${dl(t)}</small><br><a class="pri" href="../zadanie/#${esc(t.code)}">Сделать</a></div>`).join(''):'<p class="mut">Пока всё сделано.</p>'}${ready.length?`<h3>Сделано</h3><ul class="tk">${ready.map(t=>`<li>${t.grade?`<b class="g${t.grade<=2?' lo':''}">${t.grade}</b>`:G.pen('y')}<span><a href="../zadanie/#${esc(t.code)}">${esc(t.title)}</a></span></li>`).join('')}</ul>`:''}</div></div></div>`}},
+ p:{k:'task',n:'Повторение на каникулах',v(){const l=covered(),P=rep(),g=RP.log(who()),c=l.find(x=>x.ch===lift.p)||P;if(!c)return '';const r=g[c.ch]||{},q=(k,t)=>`<button class="pri" data-rep="${c.ch}_r:${k}">${t}</button>`,was=x=>x?[x.tr&&'тренажёр '+sc(x.tr),x.te&&'тест '+sc(x.te)].filter(Boolean).join(', '):'';
+   return `<div class="obk one"><div class="bk ty"><div class="pg sc"><h2>Повторение на каникулах</h2><p class="mut">По желанию и без отметок. Результаты видны только на этом телефоне.</p><div class="nx rpx"><b>${esc(c.t)}</b>${RP.last(r)?`<small>${nice(RP.last(r))}: ${was(r)}</small>`:P&&c.ch===P.ch?'<small>тема на сегодня</small>':''}<p>${q('tr','Тренажёр')} ${q('te','Тест')}</p></div>
+   <h3>Все пройденные темы</h3><ul class="tk">${l.map(x=>`<li><button class="rpt" data-repc="${x.ch}" aria-pressed="${x.ch===c.ch}"><span>${esc(x.t)}</span><small>${RP.last(g[x.ch])?was(g[x.ch]):''}</small></button></li>`).join('')}</ul></div></div></div>`}},
  b:{k:'tb',n:'Учебник',v:()=>`<div class="obk kbk">${KabBook.html()}</div>${KabBook.parts()}`}};
 function openO(w,dir){const o=$('obj'),O=OB[w],e=app.querySelector('.dsk'),was=!o.hidden&&lift.w===w,old=was&&dir?KabLeaf.snap(o):null;lift.w=w;o.hidden=false;o.inert=false;app.inert=true;
   o.innerHTML=`<div class="otop"><button class="obx" data-close>‹ Стол</button>${w==='b'?'<div class="otabs ktb">'+KabBook.modes()+'<button data-kgo="toc"><b>Содержание</b></button></div>':''}</div>`+O.v();o.dataset.k=w==='b'?'book':w;
-  if(was)KD.dive(e,o,O.k,false,true);if(old)KabLeaf.over(o,old,dir);if(!was){KD.dive(e,o,O.k);o.querySelector('.obx').focus({preventScroll:true});try{history.pushState({o:1},'',location.href)}catch(x){}}
-  if(w==='b'){const r=KabBook.rib(),t=tasks().todo[0],at=openO.at;KabBook.ready().catch(()=>{}).then(()=>{if(lift.w!=='b')return;KabBook.open(o.querySelector('.kbk'),{go:at?at:r?r.id+'~rib':t&&KabBook.match(t.title)||'toc'})})}}
+  if(was)KD.dive(e,o,O.k,false,true);if(old)KabLeaf.over(o,old,dir);if(!was){KD.dive(e,o,O.k);o.querySelector('.obx').focus({preventScroll:true});if(!(history.state&&history.state.o))try{history.pushState({o:1},'',location.href)}catch(x){}}
+  if(w==='b'){const r=KabBook.rib(),t=tasks().todo[0],at=openO.at;KabBook.ready().catch(()=>{}).then(()=>{if(lift.w!=='b')return;KabBook.open(o.querySelector('.kbk'),{go:at?at:r?r.id+'~rib':t&&KabBook.match(t.title)||'toc',done:repDone,after:repAfter})})}}
 function closeO(){const o=$('obj'),w=lift.w,e=app.querySelector('.dsk');if(o.hidden||!OB[w])return;lift.w='';app.inert=false;o.inert=true;const end=()=>{if(!lift.w){o.hidden=true;o.innerHTML=''}},A=KD.dive(e,o,OB[w].k,true);if(A)A.onfinish=end;else end();const b=app.querySelector(`[data-lift="${w}"]`);if(b)b.focus({preventScroll:true})}
 const backO=()=>{if(history.state&&history.state.o)history.back();else closeO()};
 addEventListener('popstate',()=>closeO());
-$('obj').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){const n=+q.dataset.q,d=n-qi;if(d){qi=n;draw();openO('q',d)}return}if(e.target.closest('[data-close]')||e.target===$('obj')||/^(otop|otabs|oqs|obk.*)$/.test(e.target.className))backO()});
+$('obj').addEventListener('click',e=>{const rp=e.target.closest('[data-rep],[data-repc]');if(rp){if(rp.dataset.rep)openRep(rp.dataset.rep);else{lift.p=rp.dataset.repc;openO('p',0);$('obj').querySelector('.pg').scrollTop=0}return}const q=e.target.closest('[data-q]');if(q){const n=+q.dataset.q,d=n-qi;if(d){qi=n;draw();openO('q',d)}return}if(e.target.closest('[data-close]')||e.target===$('obj')||/^(otop|otabs|oqs|obk.*)$/.test(e.target.className))backO()});
 KabLeaf.swipe($('obj'),d=>{const n=qi+d;if(lift.w==='q'&&n>=0&&n<4){qi=n;draw();openO('q',d)}return null},v=>lift.w==='q'&&!v.target.closest('.otop'));
 function lift(w){if(OB[w]){openO(w);return}const h=`<div class="lh"><div><h2>${esc(D.name)}</h2><p>${esc(D.group)}, русский язык</p></div><button data-close>Готово</button></div>${rest()?`<p>Каникулы. Первый урок ${rest().t}.</p>`:''}<p><button data-out>Выйти</button></p><p class="mut small">Не входите в чужой аккаунт и не сообщайте свой пароль. <a href="../dokumenty/polozhenie.html">Положение об обработке данных</a></p>`;
   lift.w=w;const s=$('sheet');$('sin').innerHTML=h;s.classList.add('lift');s.style.display='flex';$('sin').scrollTop=0;const b=$('sin').querySelector('[data-close]');if(b)b.focus({preventScroll:true})}
@@ -167,9 +184,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lift.w){if(OB[lift.
 addEventListener('resize',()=>{const e=app.querySelector('.dsk');if(!e)return;const o=OB[lift.w];if(D&&(e.dataset.v==='sw')!==KD.wide()){openO.at=lift.w==='b'?KabBook.place():'';draw();if(o){openO(lift.w);openO.at=''}}else KD.fit(e);if(o){KD.dive(app.querySelector('.dsk'),$('obj'),o.k,false,true);if(lift.w==='b')KabBook.resize()}});
 function out(){setS(null);code='';D=null;L={};document.title='Вход для учеников';try{history.replaceState(null,'',location.pathname)}catch(x){}drawLogin()}
 app.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-q],[data-lg],[data-ls],[data-lback],[data-lift],[data-lamp],[data-llast],[data-lold],[data-see]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-rep],[data-q],[data-lg],[data-ls],[data-lback],[data-lift],[data-lamp],[data-llast],[data-lold],[data-see]');if(!t)return;const d=t.dataset;
   if('lamp' in d){const k=KD.dark()?'light':'dark',e=t.closest('.dsk');KD.light(e.dataset.v,()=>{document.documentElement.dataset.theme=k;try{localStorage.setItem('kab_theme',k)}catch(x){}KD.show(e);t.outerHTML=KD.lamp(KD.T(e.dataset.v))});return}
-  if(d.lift){lift(d.lift);return}
+  if(d.rep){openRep(d.rep);return}
+  if(d.lift){if(d.lift==='p')lift.p='';lift(d.lift);return}
   if(d.q!=null){qi=+d.q;draw();return}
   if('see' in d){const i=t.previousElementSibling,on=i.type==='password';i.type=on?'text':'password';t.textContent=on?'скрыть':'показать';t.setAttribute('aria-pressed',on);i.focus();return}
   if('lold' in d){L={old:1};drawLogin();return}

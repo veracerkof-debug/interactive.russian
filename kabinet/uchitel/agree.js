@@ -8,12 +8,12 @@ const base=new URL('../dokumenty/',(document.currentScript&&document.currentScri
 const got=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
 function ask(kind){return new Promise(res=>{
   const box=document.createElement('div');box.className='kagree';
-  box.innerHTML=`<style>.kagree{position:fixed;inset:0;z-index:9999;background:rgba(20,20,19,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
-  .kagree .in{background:light-dark(#FFFFFF,#111111);color:light-dark(#18181A,#F2F1EE);border:0;border-radius:24px;box-shadow:0 -8px 30px rgba(0,0,0,.15);max-width:520px;width:100%;padding:18px 18px calc(18px + env(safe-area-inset-bottom));font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light dark}
-  .kagree h2{margin:0 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em}.kagree a{color:inherit;font-weight:600;text-underline-offset:3px}.kagree ul{padding-left:20px;margin:8px 0}
-  .kagree label{display:flex;gap:10px;align-items:flex-start;margin:14px 0}.kagree input{width:22px;height:22px;flex:none;margin-top:2px}
-  .kagree button{font:inherit;font-weight:600;min-height:48px;width:100%;border-radius:16px;border:0;background:light-dark(#18181A,#F2F1EE);color:light-dark(#FFFFFF,#111111);cursor:pointer}
-  .kagree button:disabled{opacity:.45;cursor:default}@media(min-width:600px){.kagree{align-items:center}}</style>
+  box.innerHTML=`<style>.kagree{position:fixed;inset:0;z-index:9999;background:rgb(0 0 0/.44);display:flex;align-items:flex-end;justify-content:center}
+  .kagree .in{background:light-dark(#FFFFFF,#111112);color:light-dark(#18181A,#F1F0ED);border-radius:20px 20px 0 0;max-width:520px;width:100%;margin:0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));font:400 16px/1.45 var(--font,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif)}
+  .kagree h2{margin:0 0 8px;font-size:25px;line-height:1.15;font-weight:700;letter-spacing:-.015em}.kagree p{margin:0}.kagree a{color:inherit;font-weight:600;text-underline-offset:3px}.kagree ul{display:block;list-style:none;padding:0;margin:8px 0}.kagree li{display:flex;align-items:center;min-height:44px;padding:0}
+  .kagree label{display:flex;gap:12px;align-items:flex-start;margin:12px 0 20px;color:inherit}.kagree input{width:24px;height:24px;min-height:0;flex:none;margin:0;accent-color:light-dark(#18181A,#F1F0ED)}
+  .kagree button{font:600 16px/1.2 var(--font,system-ui,sans-serif);min-height:52px;width:100%;margin:0;border-radius:12px;border:0;background:light-dark(#8F683C,#BC9361);color:light-dark(#FFFFFF,#1A0E00);cursor:pointer}
+  .kagree button:disabled{opacity:.45;cursor:default}@media(min-width:600px){.kagree{align-items:center}.kagree .in{border-radius:20px}}</style>
   <div class="in" role="dialog" aria-modal="true" aria-labelledby="kagt"><h2 id="kagt">Перед началом</h2>
   <p>Прочитайте документы:</p><ul><li><a href="${base}polozhenie.html" target="_blank" rel="noopener">Положение об обработке данных</a></li><li><a href="${base}soglashenie.html" target="_blank" rel="noopener">Пользовательское соглашение</a></li></ul>
   <label><input type="checkbox" id="kagc"><span>${kind==='teacher'?'Я ознакомлен(а) с документами и согласен(на).':'Я родитель ученика или ученик с согласия родителя, ознакомлен(а) и согласен(на).'}</span></label>

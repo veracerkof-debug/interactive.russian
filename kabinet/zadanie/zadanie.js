@@ -3,7 +3,7 @@
 'use strict';
 const I=window.NatijaI18n,ZS=window.ZS;
 try{const l=localStorage.getItem('natija-zad-lang');if(l)I.setLang(l)}catch(e){}
-const T=(k,p)=>I.t(k,p);
+const T=(k,p)=>I.t(k,p),PEN=window.KabGraf?KabGraf.pen:()=>'';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
 const app=$('app');
@@ -57,7 +57,6 @@ function drawStart(){const st=A.students||[],last=ZS.lastName(A.code);
  const nameBox=st.length?`<label class="f" for="nm">${esc(T('z.name'))}</label><select id="nm"><option value="">${esc(T('z.pick'))}</option>${st.map(n=>`<option ${n===last?'selected':''}>${esc(n)}</option>`).join('')}<option value="__o">${esc(T('z.other'))}</option></select><input type="text" id="nm2" class="hidden" style="display:none;margin-top:8px" placeholder="${esc(T('z.nameph'))}" maxlength="80" autocomplete="off">`
   :`<label class="f" for="nm2">${esc(T('z.name'))}</label><input type="text" id="nm2" placeholder="${esc(T('z.nameph'))}" maxlength="80" autocomplete="name" value="${esc(last)}">`;
  app.innerHTML=`<div class="card"><p class="mut small">${esc(T('z.hello'))}</p><h1>${esc(A.title)}</h1>${A.due?`<p class="small mut">${esc(T('z.due',{d:A.due}))}</p>`:''}
- <details class="how" open><summary>${esc(T('z.how'))}</summary><ol><li>${esc(T('z.how1'))}</li><li>${esc(T('z.how2'))}</li><li>${esc(T('z.how3'))}</li></ol></details>
  <h3>${esc(T('z.rules'))}</h3>${rulesList()}${nameBox}<p id="err" class="small" style="color:var(--bad);min-height:1.4em"></p><button class="btn wide" id="go">${esc(T('z.start'))}</button></div>`;
  const sel=$('nm');if(sel)sel.addEventListener('change',()=>{$('nm2').style.display=sel.value==='__o'?'block':'none'});
  $('go').onclick=async()=>{let n=sel&&sel.value&&sel.value!=='__o'?sel.value:($('nm2').value||'');n=n.trim().replace(/\s+/g,' ');if(!n){$('err').textContent=T('z.needname');return}
@@ -68,11 +67,12 @@ async function newRun(n){const r={id:ZS.newId(),code:A.code,name:n,started_at:ne
  if(ZS.remoteOn()){try{const u=await ZS.rpc('attempt_used',{c:A.code,n});if(u>0){r.test={state:'aborted',blocked:true};r.status='aborted'}}catch(e){}}
  ZS.saveRun(r);return r}
 function stepDone(k){if(k==='theory')return !!run.steps.theory.done;if(k==='train')return !!run.steps.train.done;return ['done','aborted','ended'].includes(run.test.state)}
-function drawHub(){const ks=['theory','train','test'].filter(k=>A.steps[k]);let prev=true;
+function drawHub(){let own=false;try{own=!!localStorage.getItem('kab_student')}catch(e){}   // вошёл на своей странице — есть куда вернуться
+ const ks=['theory','train','test'].filter(k=>A.steps[k]);let prev=true;
  const rows=ks.map((k,i)=>{const dn=stepDone(k),open=prev||dn;prev=prev&&dn;if(k==='test'&&run.test.state!=='none')prev=true;
   const ch=k==='test'&&dn?`<span class="chip ${run.test.state==='done'?'ok':'w'}">${esc(run.test.state==='done'?T('z.res.pts',{s:fmtN(run.test.score),m:run.test.max}):T('z.te.used'))}</span>`:dn?`<span class="chip ok">${esc(T('z.done'))}</span>`:!open?`<span class="chip">${esc(T('z.locked'))}</span>`:'';
-  return `<div class="step ${dn?'ok':''}"><div class="n">${dn?'✓':i+1}</div><div class="t"><b>${esc(T('z.s.'+k))}</b>${ch}</div><button class="btn ${dn?'sec':''}" data-go="${k}" ${open?'':'disabled'}>${esc(k==='test'&&dn?T('z.res.h'):T('z.open'))}</button></div>`}).join('');
- app.innerHTML=`<div class="card"><h1>${esc(A.title)}</h1><p class="small mut">${esc(run.name)}${A.due?' · '+esc(T('z.due',{d:A.due})):''}</p></div><h3>${esc(T('z.steps'))}</h3>${rows}`;
+  return `<div class="step ${dn?'ok':''}"><div class="n">${dn?PEN('y'):open?PEN('go'):''}</div><div class="t"><b>${esc(T('z.s.'+k))}</b>${ch}</div><button class="btn ${dn?'sec':''}" data-go="${k}" ${open?'':'disabled'}>${esc(k==='test'&&dn?T('z.res.h'):T('z.open'))}</button></div>`}).join('');
+ app.innerHTML=`<div class="card"><h1>${esc(A.title)}</h1><p class="small mut">${esc(run.name)}${A.due?' · '+esc(T('z.due',{d:A.due})):''}</p></div><h3>${esc(T('z.steps'))}</h3>${rows}${own?`<p style="margin-top:24px"><a href="../uchenik/">${esc(T('z.own'))}</a></p>`:''}`;
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='theory'){view='theory';cur={i:0}}else if(k==='train'){view='train';startTrain()}else if(run.test.state==='none'){view='intro'}else view='result';draw()})}
 const fmtN=x=>String(Math.round(x*100)/100).replace('.',',');
 
@@ -93,11 +93,11 @@ function drawTrain(){
  if(!cur.pool||!cur.pool.length){if(!run.steps.train.done){run.steps.train.done=true;addEv('train_done',null,{empty:1});ZS.sync(run)}
   app.innerHTML=`<div class="card"><p>${esc(T('z.tr.empty'))}</p></div><button class="btn" id="bk">${esc(T('z.back'))}</button>`;$('bk').onclick=()=>{view='hub';draw()};return}
  const q=cur.q,tr=run.steps.train,need=Math.min(A.rules.nTrain,cur.pool.length),answered=cur.ans!=null;
- app.innerHTML=`<div class="row sb"><button class="btn sec" id="bk">${esc(T('z.back'))}</button><span class="chip">${esc(T('z.tr.score',{k:tr.ok,n:tr.tot}))}</span></div>
- <div class="card" style="margin-top:12px"><p class="small mut">${esc(T('z.tr.of',{i:Math.min(tr.tot+(answered?0:1),Math.max(need,tr.tot+1)),n:Math.max(need,tr.tot+(answered?0:1))}))}${q.q?' · '+esc(q.q):''}</p>
- <div class="dom-q">${gapH(q.w)}</div>${q.o.map((o,j)=>`<button class="opt ${answered?(o===q.a?'good':o===cur.ans?'wrong':''):''}" data-o="${j}" ${answered?'disabled':''}>${gapH(o)}</button>`).join('')}
+ app.innerHTML=`<div class="row sb"><button class="btn sec" id="bk">${esc(T('z.back'))}</button>${tr.tot?`<span class="chip">${esc(T('z.tr.score',{k:tr.ok,n:tr.tot}))}</span>`:''}</div>
+ <div class="card" style="margin-top:12px"><p class="small mut">${esc(T('z.tr.of',{i:Math.min(tr.tot+(answered?0:1),Math.max(need,tr.tot+1)),n:Math.max(need,tr.tot+(answered?0:1))}))}${q.q?'. '+esc(q.q)+':':''}</p>
+ <div class="dom-q">${gapH(q.w)}</div>${q.o.map((o,j)=>`<button class="opt ${answered?(o===q.a?'good':o===cur.ans?'wrong':''):''}" data-o="${j}" ${answered?'disabled':''}>${answered?(o===q.a?PEN('y'):o===cur.ans?PEN('n'):''):''}${gapH(o)}${answered&&o===cur.ans?`<small class="mine">${esc(T('z.tr.mine'))}</small>`:''}</button>`).join('')}
  ${answered?`<div class="fb ${cur.ans===q.a?'ok':'bad'}"><b>${esc(cur.ans===q.a?T('z.tr.ok'):T('z.tr.bad',{a:q.a}))}</b>${q.why?'<br>'+esc(q.why):''}</div>`:''}</div>
- ${answered?`<div class="row"><button class="btn" id="nx">${esc(T('z.tr.more'))}</button>${tr.tot>=need?`<button class="btn sec" id="fn">${esc(T('z.tr.finish'))}</button>`:''}</div>`:''}`;
+ ${answered?`<div class="row">${tr.tot>=need?`<button class="btn" id="fn">${esc(T('z.tr.finish'))}</button>`:''}<button class="btn${tr.tot>=need?' sec':''}" id="nx">${esc(T(tr.tot>=need?'z.tr.more':'z.next'))}</button></div>`:''}`;
  $('bk').onclick=()=>{view='hub';draw()};
  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{cur.ans=q.o[+b.dataset.o];tr.tot++;if(cur.ans===q.a)tr.ok++;save();drawTrain()});
  if($('nx'))$('nx').onclick=nextTrain;
@@ -181,29 +181,32 @@ function startTick(){clearInterval(tick);tick=setInterval(()=>{if(!run||!run.tes
 function drawQuestion(){const t=run.test,B=t.qs[t.i],acc=!!A.rules.accessible;
  app.innerHTML=`<div class="row sb"><span class="chip">${esc(T('z.te.q',{i:t.i+1,n:t.max}))}</span><span class="small mut" id="ttx"></span></div><div class="bar" id="tbar" style="margin:8px 0 12px"><i></i></div>
  <div id="ban">${cur.banner&&t.violations.length?`<div class="banner bad">${esc(cur.banner)}</div>`:''}</div>
- <div class="card" style="padding:10px"><div class="qwrap" id="qw">${acc?'':'<canvas id="cv" aria-label="" role="img"></canvas>'}</div>
+ <div class="card"><div class="qwrap" id="qw">${acc?'':'<canvas id="cv" aria-label="" role="img"></canvas>'}</div>
  ${B.k==='type'?`<form id="tf" autocomplete="off"><input type="text" id="ti" value="${esc(cur.txt||'')}" placeholder="${esc(T('z.te.type'))}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(T('z.te.type'))}"></form>`:''}</div>
- <button class="btn wide stick" id="nx">${esc(T('z.next'))}</button>`;
- $('nx').onclick=()=>commit(false);
- if(B.k==='type'){const ti=$('ti');ti.oninput=()=>{cur.txt=ti.value};$('tf').onsubmit=e=>{e.preventDefault();commit(false)}}
+ <button class="btn wide stick" id="nx"></button>`;
+ nxt();$('nx').onclick=()=>commit(false);
+ if(B.k==='type'){const ti=$('ti');ti.oninput=()=>{cur.txt=ti.value;nxt()};$('tf').onsubmit=e=>{e.preventDefault();commit(false)}}
  paintQ();
  const tx=$('ttx'),left=Math.max(0,qDeadline-Date.now());tx.textContent=T('z.te.time',{s:Math.ceil(left/1000)});}
 function paintQ(){const t=run.test,B=t.qs[t.i],wrap=$('qw');if(!wrap)return;
  if(A.rules.accessible){wrap.innerHTML=domQ(B);wrap.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>pickHit(b.dataset.h));return}
- const cv=$('cv'),W=Math.max(240,Math.floor(wrap.clientWidth)),css=getComputedStyle(document.documentElement);
- const col={ink:css.getPropertyValue('--ink').trim()||'#222',card:css.getPropertyValue('--card').trim()||'#fff',sep:css.getPropertyValue('--sep').trim()||'#ddd',acc:css.getPropertyValue('--acc').trim()||'#b5532a',tint:css.getPropertyValue('--tint').trim()||'#eee',mut:css.getPropertyValue('--mut').trim()||'#777'};
+ const cv=$('cv'),W=Math.max(240,Math.floor(wrap.clientWidth)),css=getComputedStyle(wrap);
+ const rc=v=>{wrap.style.color='var('+v+')';const c=css.color;wrap.style.color='';return c};   // canvas не понимает light-dark(): берём уже вычисленный цвет
+ const col={ink:rc('--ink'),card:rc('--soft'),acc:rc('--acc'),sel:rc('--sel'),on:rc('--on-pri'),mut:rc('--mut')};
  const lay=layout(B,W,col),dpr=window.devicePixelRatio||1;cv.width=Math.floor(W*dpr);cv.height=Math.floor(lay.h*dpr);cv.style.height=lay.h+'px';
  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,lay.h);lay.ops.forEach(o=>o(c));
  [...wrap.querySelectorAll('.hit')].forEach(x=>x.remove());
  lay.hits.forEach(h=>{const b=document.createElement('button');b.type='button';b.className='hit';b.dataset.h=h.id;b.setAttribute('aria-label','');b.style.cssText=`left:${h.x}px;top:${h.y}px;width:${h.w}px;height:${h.h}px`;b.onclick=()=>pickHit(h.id);wrap.appendChild(b)})}
 let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(view==='test'&&run&&run.test&&run.test.state==='running')paintQ()},120)});
+// пока ответа нет, кнопка честно говорит «Пропустить»: вернуться к вопросу нельзя
+function nxt(){const b=$('nx'),B=run.test.qs[run.test.i],s=cur.sel,on=B.k==='type'?!!(cur.txt||'').trim():B.k==='many'?s.length>0:B.k==='sort'?s.every(x=>x!=null):s!=null;if(b){b.textContent=T(on?'z.next':'z.skip');b.classList.toggle('sec',!on)}}
 function pickHit(id){const t=run.test,B=t.qs[t.i];
  if(id[0]==='o'){const o=B.opts[+id.slice(1)];if(B.k==='one')cur.sel=o;else{const s=new Set(cur.sel);s.has(o)?s.delete(o):s.add(o);cur.sel=[...s]}}
  else if(id[0]==='s'){const [i,j]=id.slice(1).split('_').map(Number);cur.sel[i]=B.cats[j]}
- paintQ()}
+ paintQ();nxt()}
 // раскладка canvas: возвращает высоту, список рисующих функций и «горячие» прямоугольники для кнопок поверх
-function layout(B,W,col){const P=14,gapY=8,m=document.createElement('canvas').getContext('2d'),ops=[],hits=[];let y=P;
- const F=(sz,w)=>`${w||400} ${sz}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`;
+function layout(B,W,col){const P=2,gapY=8,m=document.createElement('canvas').getContext('2d'),ops=[],hits=[];let y=P;
+ const F=(sz,w)=>`${w||400} ${sz}px "Golos Text",system-ui,-apple-system,Segoe UI,Roboto,sans-serif`;
  const wrap=(s,font,maxW)=>{m.font=font;const out=[];String(s).split('\n').forEach(par=>{let ln='';par.split(/\s+/).forEach(w=>{const tr=ln?ln+' '+w:w;if(m.measureText(tr).width>maxW&&ln){out.push(ln);ln=w}else ln=tr});out.push(ln)});return out};
  const text=(s,font,lh,x,w,color)=>{const ls=wrap(s,font,w),y0=y;ops.push(c=>{c.font=font;c.fillStyle=color;c.textBaseline='top';ls.forEach((l,i)=>c.fillText(l,x,y0+i*lh+(lh-parseInt(font.split(' ')[1]))/2))});y+=ls.length*lh;return ls.length};
  const rr=(c,x,y,w,h,r)=>{c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)};
@@ -212,17 +215,17 @@ function layout(B,W,col){const P=14,gapY=8,m=document.createElement('canvas').ge
  if(B.w){text(gap(B.w),F(28,700),38,P,W-2*P,col.ink);y+=6}
  y+=4;
  if(B.k==='one'||B.k==='many'){B.opts.forEach((o,j)=>{const on=B.k==='one'?cur.sel===o:cur.sel.includes(o),bx=B.k==='many'?30:0,tw=W-2*P-24-bx,ls=wrap(gap(o),F(18),tw),h=Math.max(48,ls.length*25+22),y0=y;
-  ops.push(c=>{rr(c,P,y0,W-2*P,h,12);c.fillStyle=on?col.tint:col.card;c.fill();c.lineWidth=on?2.5:1;c.strokeStyle=on?col.acc:col.sep;c.stroke();
+  ops.push(c=>{rr(c,P,y0,W-2*P,h,12);c.fillStyle=on?col.sel:col.card;c.fill();if(on){c.lineWidth=2.5;c.strokeStyle=col.acc;c.stroke()}
    if(B.k==='many'){c.strokeStyle=on?col.acc:col.mut;c.lineWidth=2;c.strokeRect(P+12,y0+h/2-9,18,18);if(on){c.fillStyle=col.acc;c.fillRect(P+15,y0+h/2-6,12,12)}}
-   c.font=F(18);c.fillStyle=col.ink;c.textBaseline='top';ls.forEach((l,i)=>c.fillText(l,P+12+bx,y0+11+i*25))});
+   c.font=F(18);c.fillStyle=col.ink;c.textBaseline='middle';const mid=y0+(h-ls.length*25)/2+13;ls.forEach((l,i)=>c.fillText(l,P+14+bx,mid+i*25))});
   hits.push({id:'o'+j,x:P,y:y0,w:W-2*P,h});y+=h+gapY})}
  if(B.k==='sort'){B.items.forEach((it,i)=>{text(gap(it[0]),F(20,700),28,P,W-2*P,col.ink);let x=P,cy=y;const rowHits=[];
   B.cats.forEach((ct,j)=>{m.font=F(16);const w=Math.ceil(m.measureText(gap(ct)).width)+26;if(x+w>W-P&&x>P){x=P;cy+=48}rowHits.push({j,ct,x,y:cy,w});x+=w+8});
-  const rowTop=y;rowHits.forEach(r=>{const on=cur.sel[i]===r.ct;ops.push(c=>{rr(c,r.x,r.y,r.w,40,10);c.fillStyle=on?col.acc:col.card;c.fill();c.lineWidth=1;c.strokeStyle=on?col.acc:col.sep;c.stroke();c.font=F(16);c.fillStyle=on?'#fff':col.ink;c.textBaseline='top';c.fillText(gap(r.ct),r.x+13,r.y+11)});hits.push({id:'s'+i+'_'+r.j,x:r.x,y:r.y,w:r.w,h:40})});
+  const rowTop=y;rowHits.forEach(r=>{const on=cur.sel[i]===r.ct;ops.push(c=>{rr(c,r.x,r.y,r.w,40,10);c.fillStyle=on?col.acc:col.card;c.fill();c.font=F(16);c.fillStyle=on?col.on:col.ink;c.textBaseline='middle';c.fillText(gap(r.ct),r.x+13,r.y+21)});hits.push({id:'s'+i+'_'+r.j,x:r.x,y:r.y,w:r.w,h:40})});
   y=cy+40+14;void rowTop})}
  return {h:Math.max(y+P-gapY,60),ops,hits}}
 function domQ(B){let h=`<div class="dom-q">${gapH(B.text)}</div>${B.w?`<div class="dom-w">${gapH(B.w)}</div>`:''}`;
- if(B.k==='one'||B.k==='many')h+=B.opts.map((o,j)=>{const on=B.k==='one'?cur.sel===o:cur.sel.includes(o);return `<button class="opt" data-h="o${j}" aria-pressed="${on}" style="${on?'border-color:var(--acc);background:var(--tint)':''}">${B.k==='many'?(on?'☑ ':'☐ '):''}${gapH(o)}</button>`}).join('');
+ if(B.k==='one'||B.k==='many')h+=B.opts.map((o,j)=>{const on=B.k==='one'?cur.sel===o:cur.sel.includes(o);return `<button class="opt" data-h="o${j}" aria-pressed="${on}" style="${on?'background:var(--sel)':''}">${B.k==='many'?(on?'☑ ':'☐ '):''}${gapH(o)}</button>`}).join('');
  if(B.k==='sort')h+=B.items.map((it,i)=>`<div class="sortrow"><b>${gapH(it[0])}</b><div class="chips">${B.cats.map((c,j)=>`<button data-h="s${i}_${j}" aria-pressed="${cur.sel[i]===c}">${gapH(c)}</button>`).join('')}</div></div>`).join('');
  return h}
 function commit(timeout){const t=run.test;if(!t||t.state!=='running')return;const B=t.qs[t.i];

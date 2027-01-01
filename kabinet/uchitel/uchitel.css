@@ -50,7 +50,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .ldate{display:flex;gap:8px;margin-bottom:20px}.ldate input{flex:1;text-align:center;font-weight:500}.ldate button{min-width:48px;font-size:var(--t3)}
 .hwi{background:var(--soft);border-radius:var(--r);padding:12px 14px;margin:8px 0}
 .st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:10px 0;align-items:center}
-.st .nm{font-weight:600;font-size:17px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:break-word}.st.abs .nm{color:var(--mut);font-weight:400}
+.st .nm{font-weight:600;font-size:17px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:break-word}.st.lg>.nm,.st.lg>.mk{grid-column:1/-1}.st.lg>.mk{justify-self:end}@media(min-width:960px){.st.lg>.nm{grid-column:1}.st.lg>.mk{grid-column:2}}.st.abs .nm{color:var(--mut);font-weight:400}
 .mk{display:flex;flex:none;margin-right:-4px}
 .mk button{width:38px;min-height:44px;padding:0;background:none;color:var(--ink);font-size:var(--t3);font-weight:500;border-radius:var(--r)}.mk .n{color:var(--mut)}
 .mk button.sel{background:var(--ink);color:var(--bg);font-weight:800}.mk button:disabled,.ask:disabled{visibility:hidden}

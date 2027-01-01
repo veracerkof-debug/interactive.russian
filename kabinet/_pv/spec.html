@@ -8,9 +8,12 @@
 .v3>*{height:34px;align-content:center}.v3 .y{background:var(--soft2)}.v3 .n{color:var(--tint)}
 .v4>*{height:34px;align-content:center}.v4 .y{background:var(--ink);color:var(--bg)}.v4 .n{background:var(--tint);color:var(--bg)}
 .bg{font:800 61px/1 var(--font);letter-spacing:-.05em;display:inline-block;margin-right:30px}.u{border-bottom:7px solid var(--tint);padding-bottom:5px}.p{background:var(--tint);color:var(--bg);padding:6px 10px 8px;border-radius:6px}
-</style><body><script>
+.v5>*{height:34px;align-content:center}.v5 .y{background:var(--ink)}.v5 .y svg{display:none}.v5 .n{color:var(--tint)}
+.v6>*{height:26px;align-content:center}.v6 .y{background:var(--ink)}.v6 .y svg{display:none}.v6 .n{color:var(--tint)}
+.ik>*{background:var(--ink);color:var(--bg)}.ik .lo{background:var(--tint);color:var(--bg)}
+.sm{zoom:.62;width:420px}</style><body><script>
 const t='<svg class="s" width="22" height="22" viewBox="0 0 24 24"><path d="M2.5 12.5l6.8 6.8L21.5 5"/></svg>',x='<svg class="s" width="22" height="22" viewBox="0 0 24 24"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/></svg>',H='nyyyynyyynyyyynyyyny',M=['4','4','3','5','н','4','3','5','4','2','н','5'];
 const hw=c=>`<h3>Домашнее: сдано 15 из 20</h3><div class="g ${c}">${[...H].map(k=>`<i class="${k}">${c==='v2'?'':k==='y'?t:x}</i>`).join('')}</div>`;
 const mk=`<h3>Отметки</h3><div class="g cl">${M.map(m=>m==='н'?'<b class="ab">н</b>':`<b class="${m==='2'?'lo':''}" style="--v:${m-2}">${m}</b>`).join('')}</div>`;
-document.body.innerHTML=['v1','v3','v2','v4'].map(c=>`<div>${c}${mk}${hw(c)}</div>`).join('')+'<div><span class="bg u">2,7</span><span class="bg p">2,7</span><span class="bg lo">2,7</span></div>';
+document.body.innerHTML=['v3','v5','v6'].map(c=>`<div>${c}${c==='v6'?mk.replace('g cl','g cl ik'):mk}${hw(c)}<br><div class=sm>${(c==='v6'?mk.replace('g cl','g cl ik'):mk)}${mk.replace('g cl',c==='v6'?'g cl ik':'g cl')}</div></div>`).join('')+'<div><span class="bg u">2,7</span><span class="bg p">2,7</span><span class="bg lo">2,7</span></div>';
 if(location.search.includes('dark'))document.documentElement.dataset.theme='dark'</script>

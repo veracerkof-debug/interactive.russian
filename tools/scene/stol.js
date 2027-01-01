@@ -99,6 +99,7 @@ function scene(v,what){const L=LAY[v],S={};G.reset();let bulb;const B=S.box={},b
     if(L.pen)pencil(P0(L,'pen',L.ns||1));if(L.wall)stack(P0(L,'stack',L.bs));
     if(L.task){S.task=sfc(paper(P0(L,'task',L.ts),236,140,C.paper),236,140,1);S.bar=sfc(bar(P0(L,'bar',L.ts)),150,38,1)}
     if(L.jour){const jm=P0(L,'jour',L.js||1),j=journal(jm,L.jd);S.ja=j.a;S.jb=j.b;if(!L.task)S.go=sfc(tab(M(jm,at(58,0,0)),112,36,C.graph,13,L.jd/2),112,38,1)}
+    if(L.tb)S.tbc=sfc(M(P0(L,'tb',L.tbs),at(-46,21.9,-56)),92,112,1);if(L.fold)S.plc=sfc(M(P0(L,'fold',L.fs),at(-59,8.2,-43)),118,88,1);   // крышки книги и папки целиком: по ним вещь раскрывается
     if(L.tb)S.tb=sfc(bx('tb',()=>tbook(P0(L,'tb',L.tbs))),78,104,1);if(L.fold)S.plan=sfc(bx('plan',()=>folder(P0(L,'fold',L.fs))),98,58,1);if(L.tray)S.zad=sfc(bx('zad',()=>tray(P0(L,'tray',L.ts_))),104,80,1);
     bulb=bx('lamp',()=>lamp(lm,LH,L.hl))}
   else{const q=[];bulb=pt(M(lm,at(...LH),rz(L.hl[0]),rx(L.hl[1])),[0,6,0])}
@@ -118,7 +119,7 @@ function homo(q,w,h){const[a,b,c,d]=q,dx1=b[0]-c[0],dy1=b[1]-c[1],dx2=d[0]-c[0],
   const A=b[0]-a[0]+g*b[0],B=d[0]-a[0]+k*d[0],E=b[1]-a[1]+g*b[1],F=d[1]-a[1]+k*d[1],r=x=>+x.toPrecision(7);return[A/w,E/w,0,g/w,B/h,F/h,0,k/h,0,0,1,0,a[0],a[1],0,1].map(r)}
 module.exports={LAY,SPR,frame};
 if(require.main===module){const[,,v,what,K,out]=process.argv;
-  if(v==='geo'){const o={};for(const l in LAY){const L=LAY[l],c=cam(l),jh=Math.round((L.jd-12)*.86),sz={form:L.board?[300,404]:[300,318],task:[236,120],bar:[150,33],dial:[150,150],plate:[158,46],cal:[98,98],topic:[184,80],note:[118,129],ja:[147,jh],jb:[147,jh],go:[112,33],tb:[78,88],plan:[98,49],zad:[104,68]}   /* лежащие листы сжаты по высоте: в перспективе буквы выходят обычных пропорций */,S=scene(l,'base').S,r={w:L.w,h:L.h,...(L.vy&&!L.board&&{vy:L.vy}),img:L.img,s:{},q:{},box:S.box,keys:S.keys,z:{}};delete S.box;delete S.keys;
+  if(v==='geo'){const o={};for(const l in LAY){const L=LAY[l],c=cam(l),jh=Math.round((L.jd-12)*.86),sz={form:L.board?[300,404]:[300,318],task:[236,120],bar:[150,33],dial:[150,150],plate:[158,46],cal:[98,98],topic:[184,80],note:[118,129],ja:[147,jh],jb:[147,jh],go:[112,33],tb:[78,88],tbc:[92,112],plc:[118,88],plan:[98,49],zad:[104,68]}   /* лежащие листы сжаты по высоте: в перспективе буквы выходят обычных пропорций */,S=scene(l,'base').S,r={w:L.w,h:L.h,...(L.vy&&!L.board&&{vy:L.vy}),img:L.img,s:{},q:{},box:S.box,keys:S.keys,z:{}};delete S.box;delete S.keys;
       for(const k in S){r.z[k]=sz[k];r.s[k]=homo(S[k].map(p=>proj(c,p)),...sz[k])}r.glass={f:frame(l,'glass')};
       for(const k of SPR(l)){const s=scene(l,k).S.sf,z=/book|solo/.test(k)?[68,32]:k==='stack'?[78,57]:k==='slip'?[210,55]:[/^qt/.test(k)?38:68,/o$/.test(k)?28:30];r.q[k]={f:frame(l,k),z,m:homo(s.map(p=>proj(c,p)),...z)}}
       // место куска на общем листе: столбиком, зазор 2 точки (как в stol.py)

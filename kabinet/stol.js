@@ -45,14 +45,42 @@ m4:h=>{const n=h.map(x=>(x/h[8]).toPrecision(9));return`matrix3d(${n[0]},${n[3]}
 // где вещь лежит на столе: углы в единицах макета
 quad:(T,k)=>{if(!T.s[k]){const q=T.q[k],[w,h]=q.z;return[[0,0],[w,0],[w,h],[0,h]].map(p=>K.ap(q.m,...p))}const[w,h]=T.z[k];return[[0,0],[w,0],[w,h],[0,h]].map(p=>K.ap(T.s[k],...p))},
 spot:{jou:T=>{const a=T.w>T.h?'ja':'jb',b='jb',[w,h]=T.z.jb;return[K.ap(T.s[a],0,0),K.ap(T.s[b],w,0),K.ap(T.s[b],w,h),K.ap(T.s[a],0,h)]}},
-// o — раскрытая вещь, её страница (.obk) встаёт на место вещи k; back — обратный путь
-dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstElementChild,T=K.T(e.dataset.v),b=o.querySelector('.obk'),D=e.getBoundingClientRect(),O=o.getBoundingClientRect(),[u,ox,oy]=K.v,p=k==='jou'?T.w>T.h?[54,24,54,46]:[0,12,36,32]:[14,14,14,14],far=k==='jou'?1:.22;
-  const x=O.left-D.left+b.offsetLeft+p[0],y=O.top-D.top+b.offsetTop+p[1],w=b.offsetWidth-p[0]-p[2],h=b.offsetHeight-p[1]-p[3],s=K.spot[k]?K.spot[k](T):K.quad(T,k),q0=s.map(a=>[a[0]*u+ox,a[1]*u+oy]),q1=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],si=K.inv(K.h3(s)),oi=K.inv(K.h3(q1.map(a=>[a[0]-(O.left-D.left),a[1]-(O.top-D.top)]))),
-    at=t=>{const q=q0.map((a,i)=>[a[0]+(q1[i][0]-a[0])*t,a[1]+(q1[i][1]-a[1])*t]),H=K.h3(q);return[K.m4(K.mul(H,si)),K.m4(K.mul(K.h3(q.map(a=>[a[0]-(O.left-D.left),a[1]-(O.top-D.top)])),oi))]};
-  const own=`translate(${ox}px,${oy}px) scale(${u})`;e.classList.toggle('op',!back);st.style.transform=back?own:at(far)[0];
+// Переход стол ⇄ вещь — одно движение. Со стола поднимается сама вещь: её верх вырезан из той же картинки (крышка .cv), поэтому в первом кадре она лежит точно там, где лежала;
+// камера подъезжает, крышка откидывается на корешке, под ней уже настоящие страницы. Обратно — тот же путь. Любой миг можно повернуть назад, касание доигрывает сразу.
+LIFT:{tb:{c:'tbc',t:'.tbk'},plan:{c:'plc',t:'.pln'},zad:{c:'zad',t:'.zdn',in:1}},
+run:null,
+ease(x){const s=x*x*(3-2*x);return 1-Math.pow(1-s,1.9)},
+// o — раскрытая вещь, её страница (.obk) встаёт на место вещи k; back — обратный путь; возвращает пульт с onfinish
+dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstElementChild,T=K.T(e.dataset.v),b=o.querySelector('.obk'),D=e.getBoundingClientRect(),[u,ox,oy]=K.v,own=`translate(${ox}px,${oy}px) scale(${u})`;if(b.classList.contains('pls'))return K.deal(e,o,back,quick);
+  let p0=null;if(K.run){const R=K.run;if(R.o===o&&R.k===k&&R.back!==!!back)p0=1-R.at();R.stop()}
+  const Q=T.s[(K.LIFT[k]||{}).c]&&K.LIFT[k],jou=k==='jou',far=jou?1:.34,ow=o.offsetWidth,bx=[b.offsetLeft,b.offsetTop],m=b.querySelector('.bk:not(.l)'),s=Q?K.quad(T,Q.c):K.spot[k]?K.spot[k](T):K.quad(T,T.s[k]||T.q[k]?k:'jb');
+  // куда встаёт вещь, в точках экрана: крышка ложится на правую (или единственную) страницу вместе с её краем
+  const p=jou?T.w>T.h?[54,24,54,46]:[0,12,36,32]:[14,14,14,14],r=Q?[bx[0]+m.offsetLeft+(Q.in?10:m.classList.contains('r')?0:10),bx[1]+m.offsetTop+(Q.in?16:m.classList.contains('r')?2:12),m.offsetWidth-(Q.in?24:m.classList.contains('r')?17:20),m.offsetHeight-(Q.in?28:m.classList.contains('r')?16:24)]:[bx[0]+p[0],bx[1]+p[1],b.offsetWidth-p[0]-p[2],b.offsetHeight-p[1]-p[3]],
+    R4=([x,y,w,h])=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],q1=R4(r),q0=s.map(a=>[a[0]*u+ox+D.left,a[1]*u+oy+D.top]),si=K.inv(K.h3(s)),oi=K.inv(K.h3(q1)),
+    lerp=(t,dx,dy)=>K.h3(q0.map((a,i)=>[a[0]+(q1[i][0]-a[0])*t-dx,a[1]+(q1[i][1]-a[1])*t-dy])),desk=t=>K.m4(K.mul(lerp(t,D.left,D.top),si)),item=t=>K.m4(K.mul(lerp(t,0,0),oi));
+  e.classList.toggle('op',!back);st.style.transform=back?own:desk(far);
   if(quick||K.calm()||!st.animate)return null;
-  const A=[],B=[],N=14;for(let i=0;i<=N;i++){const t=i/N,z=back?1-t:t,v=z<.5?4*z*z*z:1-Math.pow(2-2*z,3)/2,a=at(v*far)[0],c=at(v)[1];A.push({transform:a});B.push({transform:c,opacity:Math.min(1,Math.max(0,(v-.25)/.45))})}
-  const op={duration:back?300:360,easing:'linear'};st.animate(A,op);o.style.transformOrigin='0 0';return o.animate(B,op)},
+  const ms=(back?520:640)*(jou||!Q?.82:1),N=26,zs=[...Array(N+1)].map((_,i)=>i/N),A=[],add=(x,f)=>{const a=x.animate((back?zs.slice().reverse():zs).map(f),{duration:ms,easing:'linear'});A.push(a);return a},cl=x=>Math.min(1,Math.max(0,x)),land=Q?.74:1;
+  o.style.transformOrigin='0 0';let cv=null,sh=null;
+  if(Q){cv=document.createElement('div');cv.className='cv';cv.setAttribute('aria-hidden','true');cv.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;const t=e.querySelector(Q.t);
+    cv.innerHTML=`<div class="cvi" style="transform:${K.m4(K.mul(K.h3(R4([0,0,r[2],r[3]])),si))}"><div class="bas" style="${K.hit(T.img)};background-image:${getComputedStyle(e).getPropertyValue('--bas')}"></div></div>`;if(t){const c=t.cloneNode(true);c.removeAttribute('id');cv.firstChild.appendChild(c)}
+    sh=document.createElement('div');sh.className='cvs';sh.style.cssText=cv.style.cssText;o.prepend(sh);o.appendChild(cv)}
+  const main=add(o,z=>{const v=K.ease(cl(z/land));return{transform:item(v),opacity:Q?1:cl((z-.04)/.3)}});add(st,z=>({transform:desk(K.ease(cl(z/land))*far)}));
+  if(Q){const wide=b.querySelector('.bk.l'),an=z=>{const x=cl((z-.36)/.64);return(1-Math.cos(Math.PI*x))/2*(wide?180:112)};
+    add(cv,z=>({transform:`perspective(${Math.round(ow*3+900)}px) rotateY(${-an(z)}deg)`}));add(sh,z=>({opacity:cl(z*3)*.9}));
+    if(wide){wide.style.transformOrigin='100% 50%';wide.style.backfaceVisibility='hidden';add(wide,z=>({transform:`perspective(${Math.round(ow*3+900)}px) rotateY(${180-an(z)}deg)`}))}}
+  o.querySelectorAll('.otop,.oqs,.kdv,.clp,.ktn,.pickbar').forEach(x=>add(x,z=>{const y=cl((z-.62)/.38);return{opacity:y,translate:`0 ${((1-y)*(x.matches('.otop')?10:-10)).toFixed(1)}px`}}));
+  return K.play(o,k,back,A,main,ms,p0,()=>{if(cv)cv.remove();if(sh)sh.remove();const w=b.querySelector('.bk.l');if(w)w.style.transformOrigin=w.style.backfaceVisibility=''})},
+// пульт идущего движения: at — сколько пройдено, stop — убрать, end — доиграть сразу
+play(o,k,back,A,main,ms,p0,clean){const h={onfinish:null};let over=0;const R=K.run={o,k,back:!!back,at:()=>(main.currentTime||0)/ms,stop(){if(over)return;over=1;A.forEach(a=>{a.onfinish=null;a.cancel()});clean();if(K.run===R)K.run=null},end(){A.forEach(a=>a.finish())}};
+  main.onfinish=()=>{R.stop();if(h.onfinish)h.onfinish()};if(p0)A.forEach(a=>{a.currentTime=p0*ms});if(window.DIVE_AT!=null)A.forEach(a=>{a.pause();a.currentTime=window.DIVE_AT*ms});return h},
+// стопка тетрадей раскладывается по столу: камера опускается к ней, тетради разлетаются по своим местам
+deal(e,o,back,quick){const st=e.firstElementChild,T=K.T(e.dataset.v),[u,ox,oy]=K.v,own=`translate(${ox}px,${oy}px) scale(${u})`,f=(T.q.stack||T.q.slip).f,D=e.getBoundingClientRect(),c=[(f[0]+f[2]/2)*u+ox,(f[1]+f[3]*.4)*u+oy],W=e.clientWidth,H=innerHeight;let p0=null;if(K.run){if(K.run.o===o&&K.run.back!==!!back)p0=1-K.run.at();K.run.stop()}
+  const zm=z=>{const v=K.ease(z),k=1+.9*v;return`translate(${ox*k+(1-k)*c[0]+(W/2-c[0])*.55*v}px,${oy*k+(1-k)*c[1]+(H/2-c[1])*.55*v}px) scale(${u*k})`};e.classList.toggle('op',!back);st.style.transform=back?own:zm(1);if(quick||K.calm()||!st.animate)return null;
+  const ms=back?460:620,N=18,zs=[...Array(N+1)].map((_,i)=>i/N),A=[],add=(x,g)=>{const a=x.animate((back?zs.slice().reverse():zs).map(g),{duration:ms,easing:'linear'});A.push(a);return a},cl=x=>Math.min(1,Math.max(0,x)),main=add(st,z=>({transform:zm(z)})),n=[...o.querySelectorAll('[data-nb]')];
+  n.forEach((x,i)=>{const r=x.getBoundingClientRect(),dx=c[0]+D.left-r.left-r.width/2,dy=c[1]+D.top-r.top-r.height/2,d=i/Math.max(1,n.length)*.34,a=(i*37%17-8);add(x,z=>{const v=K.ease(cl((z-d)/.66)),w=1-v;return{transform:`translate(${(dx*w).toFixed(1)}px,${(dy*w-Math.sin(Math.PI*v)*26).toFixed(1)}px) rotate(${(a*w).toFixed(1)}deg) scale(${(1-.25*w).toFixed(3)})`,opacity:cl((z-d)*9)}})});
+  o.querySelectorAll('.otop,.plz>h3,.plf').forEach(x=>add(x,z=>({opacity:cl((z-.45)/.4)})));o.querySelectorAll('.plb').forEach(x=>add(x,z=>({opacity:cl((z-.15)/.5)})));
+  return K.play(o,'stack',back,A,main,ms,p0,()=>{})},
 // лист, на котором пишут, подъезжает к глазам и ложится ровно, потом возвращается на место
 near:{el:null,m:'',t:0,id:''},
 come(ta){const N=K.near,el=ta.parentNode,D=ta.closest('.dsk');if(!D||N.el===el||!K.v)return;const[u,ox,oy]=K.v,r=D.getBoundingClientRect(),vv=window.visualViewport,W=r.width,H=(vv?vv.height:innerHeight),w=el.offsetWidth,h=el.offsetHeight,wide=D.dataset.v==='w',b=el.getBoundingClientRect();
@@ -65,4 +93,5 @@ const N=K.near;
 document.addEventListener('pointerdown',()=>{N.dn=1});for(const k of['pointerup','pointercancel'])document.addEventListener(k,()=>{N.dn=0;if(N.w){const t=N.w;N.w=null;if(document.activeElement===t)K.come(t)}});
 document.addEventListener('focusin',e=>{const t=e.target;if(!t.closest||!t.closest('.pap')||t.tagName!=='TEXTAREA')return;N.dn?N.w=t:K.come(t)});
 document.addEventListener('focusout',e=>{if(N.el&&N.el.contains(e.target))K.gone()});
+document.addEventListener('pointerdown',()=>{if(K.run&&window.DIVE_AT==null)K.run.end()},true);
 window.KabDesk=K})();

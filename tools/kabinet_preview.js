@@ -2,7 +2,7 @@
 // node tools/kabinet_preview.js <папка> — папку можно открыть или опубликовать отдельно от сайта.
 const fs=require('fs'),path=require('path'),K=path.join(__dirname,'../kabinet'),out=process.argv[2];if(!out)throw 'папка?';
 fs.mkdirSync(out,{recursive:true});
-for(const f of ['kab.css','graf.css','graf.js','stol.css','stol.js','stol','list.js','kniga.js','kniga.css','fonts','uchitel/uchitel.css','uchitel/agree.js','uchitel/sb.js','uchitel/index.html','uchenik/index.html','dokumenty','i18n.js','config.js','zadanie/index.html','zadanie/zadanie.css','zadanie/zadanie.js','zadanie/zstore.js','zadanie/data/prichastie.json'])fs.cpSync(path.join(K,f),path.join(out,f),{recursive:true});
+for(const f of ['kab.css','graf.css','graf.js','stol.css','stol.js','stol','list.js','drag.js','kniga.js','kniga.css','fonts','uchitel/uchitel.css','uchitel/agree.js','uchitel/sb.js','uchitel/index.html','uchenik/index.html','dokumenty','i18n.js','config.js','zadanie/index.html','zadanie/zadanie.css','zadanie/zadanie.js','zadanie/zstore.js','zadanie/data'])fs.cpSync(path.join(K,f),path.join(out,f),{recursive:true});
 // учебник: уроки каждой главы одним файлом (в предпросмотре меньше файлов); --glavy a,b — только эти главы
 {const G=path.join(K,'kniga'),D=path.join(out,'kniga'),only=(process.argv[3]||'').replace('--glavy=','').split(',').filter(Boolean);if(!fs.existsSync(G))require('./kabinet_kniga.js');fs.mkdirSync(D,{recursive:true});
  for(const f of fs.readdirSync(G))if(!/\.json$/.test(f)||f==='index.json')fs.copyFileSync(path.join(G,f),path.join(D,f));
@@ -47,9 +47,9 @@ const stub=String(function(){
     if(q.get('theme'))document.documentElement.dataset.theme=q.get('theme')}catch(e){}
   window.PREVIEW=q;
 });
-const tail=String(function(){const q=window.PREVIEW;if(q.get('slow'))window.LEAF_MS=+q.get('slow');   // для съёмки: ?in=1&tab=journal — сразу нужный экран
+const tail=String(function(){const q=window.PREVIEW;if(q.get('slow'))window.LEAF_MS=+q.get('slow');if(q.get('at'))window.DIVE_AT=+q.get('at');   // для съёмки: ?in=1&tab=journal — сразу нужный экран
   addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('acem'),p=document.getElementById('acpw');if(e){e.value='demo@example.com';p.value='demo-demo'}});
-  const C=(q.get('tab')?['#app [data-tab="'+q.get('tab')+'"],#app .go[data-open]'].map(x=>q.get('tab')==='lesson'?'#app .go':q.get('tab')==='journal'?'#app .jp button':x.split(',')[0]):[]).concat((q.get('click')||'').split('~').filter(Boolean));C.forEach((c,i)=>setTimeout(()=>{const x=document.querySelector(c);x&&x.click()},250+i*450));   // нажатия подряд через ~
+  const C=(q.get('tab')?['#app [data-tab="'+q.get('tab')+'"],#app .go[data-open]'].map(x=>q.get('tab')==='lesson'?'#app .go':q.get('tab')==='journal'?'#app .jp button':x.split(',')[0]):[]).concat((q.get('click')||'').split('~').filter(Boolean));C.forEach((c,i)=>setTimeout(()=>{if(c[0]==='@'){window.DIVE_AT=c==='@'?null:+c.slice(1);return}const x=document.querySelector(c);x&&x.click()},250+i*450));   // нажатия подряд через ~
   if(q.get('type'))setTimeout(()=>{const[i,v]=q.get('type').split(':'),x=document.getElementById(i);if(x){x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}));if(q.get('enter'))x.form.requestSubmit()}},3600);   // набрать текст в поле
   if(q.get('hold'))setTimeout(()=>{const x=[...document.querySelectorAll('.kwin .bterm')][+q.get('hold')];x&&x.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true}))},3600);
   if(q.get('hide'))setTimeout(()=>['app','nav','sheet','obj'].forEach(i=>{const x=document.getElementById(i);x&&x.setAttribute('aria-hidden','true')}),300);

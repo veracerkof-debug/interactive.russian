@@ -2,7 +2,7 @@
 // Русский текст — без знаков ударения (кроме подписей реплик): знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ; тутук ʼ); -mi слитно.
 // Граница знаний: слова A1-0 … B1-2.5 и слова этого урока; виды — только готовые пары (читал — прочитал, писал — написал, делал — сделал, смотрел — посмотрел, готовил — приготовил, решал — решил и др.). Правила образования пар не объясняются.
 // Сигналы: процесс — весь вечер, целый день, долго, два часа; повторение — каждый день, часто, редко, всегда, обычно; результат — за час, за два дня, наконец. «Уже», «ещё не», «сначала … потом» как сигналы не берутся (двойные ответы).
-// Единая формула модуля (дословно в теории): «Что́ дела́л? — чита́л (проце́сс, повто́р). Что́ сде́лал? — прочита́л (результа́т). Бу́ду чита́ть — проце́сс, прочита́ю — результа́т.»
+// Единая формула модуля (дословно в теории): «Что́ де́лал? — чита́л (проце́сс, повто́р). Что́ сде́лал? — прочита́л (результа́т). Бу́ду чита́ть — проце́сс, прочита́ю — результа́т.»
 // Герои (канон docs/rki-geroi): Нодира 21 и Ахмад 22 (Самарканд; студенты — друзья; учатся в разных вузах), Кейт 24 (Ташкент, учительница английского), Реза 34 (Тегеран → Ташкент, переводчик), Алишер 12 (школьник), Мария 23 (Ташкент, студентка). Безымянный: начальник Резы.
 {const AL=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
 LESSON.dlg=[
@@ -22,7 +22,7 @@ LESSON.dlg=[
    ["Ноди'ра: ","Алишер, привет! Что ты делал сегодня?","Alisher, salom! Bugun nima qilding?","Hi, Alisher! What did you do today?"],
    ["Алише'р: ","Привет! Утром я целый час делал уроки, а днём играл в футбол. А ты?","Salom! Ertalab butun bir soat uy vazifasini qildim, kunduzi esa futbol oʻynadim. Sen-chi?","Hi! In the morning I was doing my homework for a whole hour, and in the afternoon I played football. And you?"],
    ["Ноди'ра: ","А я вчера весь вечер читала статью. Наконец я прочитала её!","Men esa kecha butun kechqurun maqola oʻqidim. Nihoyat, uni oʻqib chiqdim!","And yesterday I was reading an article all evening. At last I read it through!"],
-   ["Алише'р: ","Как интересно! А ты часто читаешь статьи?","Qiziq ekan! Sen maqolalarni koʻp oʻqiysanmi?","How interesting! Do you often read articles?"],
+   ["Алише'р: ","Как интересно! А ты часто читаешь статьи?","Qiziq ekan! Sen maqolalarni tez-tez oʻqiysanmi?","How interesting! Do you often read articles?"],
    ["Ноди'ра: ","Да. Раньше я читала редко, а теперь читаю каждый вечер.","Ha. Ilgari kamdan-kam oʻqirdim, hozir esa har kuni kechqurun oʻqiyman.","Yes. Before, I rarely read, and now I read every evening."]
   ]
  },
@@ -30,7 +30,7 @@ LESSON.dlg=[
   "t": "Диалог 3. По телефону",
   "l": [
    ["Ахма'д: ","Привет, Нодира! Что ты делала вчера?","Salom, Nodira! Kecha nima qilding?","Hi, Nodira! What were you doing yesterday?"],
-   ["Ноди'ра: ","Привет! Вчера я целый день убирала комнату. Я убрала её и постирала вещи.","Salom! Kecha kun boʻyi xonani yigʻishtirdim. Uni yigʻishtirib boʻldim va kiyimlarni yuvdim.","Hi! Yesterday I was cleaning my room all day. I cleaned it up and washed the clothes."],
+   ["Ноди'ра: ","Привет! Вчера я целый день убирала комнату. Я убрала её и постирала вещи.","Salom! Kecha kun boʻyi xonani yigʻishtirdim. Uni yigʻishtirib boʻldim va kiyimlarni yuvib boʻldim.","Hi! Yesterday I was cleaning my room all day. I cleaned it up and washed the clothes."],
    ["Ахма'д: ","А я два часа фотографировал в парке. За два часа я сфотографировал весь парк!","Men esa parkda ikki soat suratga oldim. Ikki soatda butun parkni suratga olib boʻldim!","And I was taking photos in the park for two hours. In two hours I photographed the whole park!"],
    ["Ноди'ра: ","Как хорошо! Ты часто фотографируешь?","Juda yaxshi! Tez-tez suratga olasanmi?","How nice! Do you often take photos?"],
    ["Ахма'д: ","Раньше я фотографировал редко, а теперь — каждый день.","Ilgari kamdan-kam suratga olardim, hozir esa har kuni.","Before, I rarely took photos, and now I do it every day."]

@@ -44,14 +44,14 @@ const OB={
  got:[{o:"у'жин"},{o:"обе'д"},{o:"суп"},{o:"сала'т"},{o:"пиро'г"}],
  res:[{o:"зада'чу",k:1},{o:"зада'чи",k:1}],
  pok:[{o:"пода'рок"},{o:"цветы'"},{o:"биле'ты"}],
- prov:[{o:"отчёт",h:1},{o:"перево'д",h:1},{o:"тетра'ди",w:["Кейт"]},{o:"гра'фик"},{o:"текст"}],
- isp:[{o:"текст"},{o:"перево'д",h:1},{o:"отчёт",h:1},{o:"гра'фик"}],
+ prov:[{o:"отчёт",h:1},{o:"перево'д",h:1},{o:"тетра'ди",w:["Кейт"]},{o:"гра'фик",w:["Кейт","Ре'за","Ре'за и Кейт"]},{o:"текст"}],
+ isp:[{o:"текст"},{o:"перево'д",h:1},{o:"отчёт",h:1},{o:"гра'фик",w:["Кейт","Ре'за","Ре'за и Кейт"]}],
  ub:[{o:"ко'мнату",k:1},{o:"ку'хню",k:1},{o:"кварти'ру",h:1}],
  sti:[{o:"ве'щи"},{o:"оде'жду"}],
  pov:[{o:"слова'",k:1},{o:"уро'к",k:1}],
  per:[{o:"статью'",h:1},{o:"текст"},{o:"письмо'"}],
  zap:[{o:"анке'ту",noR:1}],
- myt:[{o:"посу'ду",k:1},{o:"окно'",k:1}]
+ myt:[{o:"посу'ду",k:1}]
 };
 const SUBJ=[{n:"Ноди'ра",g:1},{n:"Ахма'д",g:0},{n:"Кейт",g:1},{n:"Ре'за",g:0},{n:"Алише'р",g:0,kid:1},{n:"Мари'я",g:1},{n:"Друзья'",g:2},{n:"Ре'за и Кейт",g:2}];
 // сигналы: P — процесс (НСВ), R — повтор (НСВ), S — результат (СВ)
@@ -181,7 +181,7 @@ const cls=w=>w[0].indexOf(":")>=0?"v":E.isCore(w)?"n":"o";
 const near=(w)=>{const same=TRW.filter(v=>v!==w&&tg(v)!==tg(w)&&cls(v)===cls(w));return same.length>=2?same:TRW.filter(v=>v!==w&&tg(v)!==tg(w))};
 function buildTR(){
  const out=[];const seen=new Set();
- const addN=(g,n,fn)=>{let k=0,tries=0;while(k<n&&tries<n*10){tries++;let at=0,o,sg;do{o=fn(tries);sg=g+JSON.stringify(o.q)+(o.t==="type"&&o.a?o.a:"")+(o.w?o.w.slice().sort().join("|"):"");at++}while(seen.has(sg)&&at<400);if(seen.has(sg))continue;seen.add(sg);out.push(Object.assign({g},o));k++}};
+ const addN=(g,n,fn)=>{let k=0,tries=0;while(k<n&&tries<n*10){tries++;let at=0,o,sg;do{o=fn(tries);sg=g+JSON.stringify(o.q)+(o.t==="type"&&o.a?o.a:"")+(o.w?o.w.slice().sort().join("|"):"")+(g==="sent"&&o.o?o.o.slice().sort().join("|"):"");at++}while(seen.has(sg)&&at<400);if(seen.has(sg))continue;seen.add(sg);out.push(Object.assign({g},o));k++}};
  shT(TRW).slice(0,11).forEach(w=>{const others=shT(near(w)).slice(0,2);out.push({g:"tr",t:"tr",w,opts:shT([w,...others]).map(v=>WORDS.indexOf(v))})});
  addN("sig",22,()=>BT_.sig());
  addN("q",14,()=>BT_.q());

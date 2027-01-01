@@ -1,8 +1,8 @@
 // Данные урока B1-3.3 «Вид с начать/кончить/продолжать и модальными» (модуль B1-3 «Вид глагола в контексте»): диалоги, ситуации, текст «Новая привычка Кейт», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения (кроме подписей реплик): знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ; ʼ — тутук); -mi слитно.
 // Граница знаний: слова A1-0 … B1-2.5 и слова этого урока. Вид глагола — только готовые пары (читать — прочитать, писать — написать, звонить — позвонить, делать — сделать, готовить — приготовить и др.); правила образования пар не объясняются.
-// Единая формула модуля (дословно в теории): «Что́ дела́л? — чита́л (проце́сс, повто́р). Что́ сде́лал? — прочита́л (результа́т). Бу́ду чита́ть — проце́сс, прочита́ю — результа́т.»
-// Герои (канон docs/rki-geroi): Нодира 21 и Алишер 12 (Самарканд; брат и сестра, дом), Ахмад 22 (Самарканд, друг Кейт), Кейт 24 (Ташкент, учительница английского), Реза 34 (Тегеран → Ташкент, переводчик), Ержан 30 (программист, коллега). Безымянный: начальник.
+// Единая формула модуля (дословно в теории): «Что́ де́лал? — чита́л (проце́сс, повто́р). Что́ сде́лал? — прочита́л (результа́т). Бу́ду чита́ть — проце́сс, прочита́ю — результа́т.»
+// Герои (канон docs/rki-geroi): Нодира 21 и Алишер 12 (Самарканд; брат и сестра, дом), Ахмад 22 (Самарканд), Кейт 24 (Ташкент, учительница английского), Реза 34 (Тегеран → Ташкент, переводчик), Ержан 30 (программист, коллега). Безымянный: начальник.
 {const AL=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
 LESSON.dlg=[
  {
@@ -20,7 +20,7 @@ LESSON.dlg=[
    ["Ноди'ра: ","Алишер, ты уже начал делать уроки?","Alisher, sen darslarni qilishni boshladingmi?","Alisher, have you started doing your homework?"],
    ["Алише'р: ","Нет, я ещё играю.","Yoʻq, men hali oʻynayapman.","No, I am still playing."],
    ["Ноди'ра: ","Пора! Сначала надо сделать уроки. Потом можно играть.","Vaqt boʻldi! Avval darslarni qilish kerak. Keyin oʻynasa boʻladi.","It is time! First you need to do your homework. Then you may play."],
-   ["Алише'р: ","Хорошо, я перестал играть. Я уже делаю уроки!","Yaxshi, men oʻynashni toʻxtatdim. Men allaqachon darslarni qilyapman!","OK, I have stopped playing. I am already doing my homework!"],
+   ["Алише'р: ","Хорошо, я перестал играть. Я уже делаю уроки!","Yaxshi, men oʻynashni toʻxtatdim. Men hozir darslarni qilyapman!","OK, I have stopped playing. I am already doing my homework!"],
    ["Ноди'ра: ","Хорошо! Через час я посмотрю.","Yaxshi! Bir soatdan keyin qarayman.","Good! In an hour I will have a look."]
   ]
  },
@@ -30,8 +30,8 @@ LESSON.dlg=[
    ["Кейт: ","Ахмад, ты каждый день бегаешь?","Ahmad, sen har kuni yuguryapsanmi?","Ahmad, do you run every day?"],
    ["Ахма'д: ","Да, и делаю зарядку. Я начал бегать в прошлом году и продолжаю.","Ha, va badan tarbiyasi qilaman. Men oʻtgan yili yugura boshladim va davom etyapman.","Yes, and I do morning exercises. I began running last year and I keep going."],
    ["Кейт: ","Врач говорит: мне полезно бегать. Мне надо начать завтра.","Shifokor aytadi: menga yugurish foydali. Menga ertadan boshlash kerak.","The doctor says running is good for me. I need to start tomorrow."],
-   ["Ахма'д: ","Хорошо. Но сначала нельзя бегать долго: это вредно.","Yaxshi. Lekin boshida uzoq yugurib boʻlmaydi: bu zararli.","Good. But at first you must not run for a long time: it is bad for you."],
-   ["Кейт: ","Понятно. Я бегаю десять минут. Завтра в семь я позвоню тебе.","Tushunarli. Men oʻn daqiqa yuguraman. Ertaga soat yettida senga qoʻngʻiroq qilaman.","I see. I will run for ten minutes. Tomorrow at seven I will call you."]
+   ["Ахма'д: ","Хорошо. Но сначала нельзя бегать долго: это вредно.","Yaxshi. Lekin boshida uzoq yugurish mumkin emas: bu zararli.","Good. But at first you must not run for a long time: it is bad for you."],
+   ["Кейт: ","Понятно. Я буду бегать десять минут. Завтра в семь я позвоню тебе.","Tushunarli. Men oʻn daqiqa yuguraman. Ertaga soat yettida senga qoʻngʻiroq qilaman.","I see. I will run for ten minutes. Tomorrow at seven I will call you."]
   ]
  }
 ];
@@ -69,8 +69,8 @@ LESSON.text={
   "Сначала было трудно, но она продолжала бегать.",
   "Через неделю она уже бегала двадцать минут.",
   "Потом она начала делать зарядку дома.",
-  "Друг Ахмад сказал: «Сначала нельзя бегать долго — это вредно».",
-  "Реза тоже начал тренироваться, но он перестал пить кофе вечером.",
+  "Ахмад сказал: «Сначала нельзя бегать долго — это вредно».",
+  "Реза тоже начал тренироваться и перестал пить кофе вечером.",
   "В воскресенье Кейт закончила бегать в девять часов.",
   "Потом она позвонила маме в Лондон.",
   "Теперь Кейт бегает каждое утро и не хочет перестать."
@@ -82,8 +82,8 @@ LESSON.text={
   "Avval qiyin boʻldi, lekin u yugurishni davom ettirdi.",
   "Bir haftadan keyin u allaqachon yigirma daqiqa yugurdi.",
   "Keyin u uyda badan tarbiyasi qila boshladi.",
-  "Doʻsti Ahmad dedi: «Avval uzoq yugurib boʻlmaydi — bu zararli».",
-  "Reza ham mashq qila boshladi, lekin kechqurun qahva ichishni toʻxtatdi.",
+  "Ahmad dedi: «Avval uzoq yugurish mumkin emas — bu zararli».",
+  "Reza ham mashq qila boshladi va kechqurun qahva ichishni toʻxtatdi.",
   "Yakshanba kuni Keyt soat toʻqqizda yugurishni tugatdi.",
   "Keyin u Londondagi onasiga qoʻngʻiroq qildi.",
   "Endi Keyt har kuni ertalab yuguradi va toʻxtashni xohlamaydi."
@@ -95,8 +95,8 @@ LESSON.text={
   "At first it was hard, but she kept running.",
   "A week later she was already running for twenty minutes.",
   "Then she began doing morning exercises at home.",
-  "Her friend Ahmad said: «At first you must not run for long — it is bad for you».",
-  "Reza also began training, but he stopped drinking coffee in the evening.",
+  "Ahmad said: «At first you must not run for long — it is bad for you».",
+  "Reza also began training and stopped drinking coffee in the evening.",
   "On Sunday Kate finished running at nine.",
   "Then she called her mother in London.",
   "Now Kate runs every morning and does not want to stop."

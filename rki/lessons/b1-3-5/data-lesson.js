@@ -1,7 +1,7 @@
 // Данные урока B1-3.5 «Вид в отрицании» (модуль B1-3 «Вид глагола в контексте»): диалоги, ситуации, текст «Пятница Резы», образцы. Упражнения — ex-a.js, ex-b.js, ex-c.js.
 // Русский текст — без знаков ударения (кроме подписей реплик): знак подставляется при показе (LESSON.stress в meta-l0.js). Узбекский — латиница 1995 (ʻ как в oʻ, gʻ; тутук — ʼ); -mi слитно.
 // Граница знаний: слова A1-0 … B1-2.5 и слова этого урока; виды глагола — по A2-4 (что делать? — читать; что сделать? — прочитать). Правила образования видов не объясняются: только готовые пары.
-// Единая формула модуля (дословно в теории): «Что́ дела́л? — чита́л (проце́сс, повто́р). Что́ сде́лал? — прочита́л (результа́т). Бу́ду чита́ть — проце́сс, прочита́ю — результа́т.»
+// Единая формула модуля (дословно в теории): «Что́ де́лал? — чита́л (проце́сс, повто́р). Что́ сде́лал? — прочита́л (результа́т). Бу́ду чита́ть — проце́сс, прочита́ю — результа́т.»
 // Главное различие урока: не + НСВ («не читал» — действия не было, нет опыта; сигналы: никогда, весь день, целый вечер) и ещё не / так и не + СВ («ещё не прочитал» — результата пока нет; «так и не прочитал» — хотел, но результата не было).
 // Герои (канон docs/rki-geroi): Реза 34 (переводчик, Ташкент; жена и дочь в Тегеране), Нодира 21 (Самарканд, студентка), её брат Алишер 12 (школьник, дома), Ахмад 22 (студент другого вуза, друг Нодиры), Кейт 24 (учительница английского). Безымянный: начальник Резы.
 {const AL=s=>s.replace(/(?<=[А-Яа-яЁё])'/g,"\u0301");
@@ -13,7 +13,7 @@ LESSON.dlg=[
    ["Ре'за: ","Нет, ещё не прочитал. Утром я не читал почту: у меня была встреча.","Yoʻq, hali oʻqimadim. Ertalab pochtani oʻqimadim: mening uchrashuvim bor edi.","No, I have not read it yet. In the morning I did not read my mail: I had a meeting."],
    ["Нача'льник: ","А вы ответили клиенту? Он спрашивает о договоре.","Mijozga javob berdingizmi? U shartnoma haqida soʻrayapti.","And have you answered the client? He is asking about the contract."],
    ["Ре'за: ","Тоже ещё нет. Сначала я хочу прочитать письмо, потом отвечу.","Bunisi ham hali yoʻq. Avval xatni oʻqimoqchiman, keyin javob beraman.","Not yet either. First I want to read the letter, then I will answer."],
-   ["Нача'льник: ","Хорошо. Вчера вы так и не позвонили в банк. Сегодня нужно позвонить.","Yaxshi. Kecha siz bankka baribir qoʻngʻiroq qilmadingiz. Bugun qoʻngʻiroq qilish kerak.","Good. Yesterday you never called the bank. Today you need to call."],
+   ["Нача'льник: ","Хорошо. Вчера вы так и не позвонили в банк. Сегодня нужно позвонить.","Yaxshi. Kecha siz bankka oxiri qoʻngʻiroq qilmadingiz. Bugun qoʻngʻiroq qilish kerak.","Good. Yesterday you never called the bank. Today you need to call."],
    ["Ре'за: ","Понял. Я позвоню до обеда.","Tushundim. Tushlikkacha qoʻngʻiroq qilaman.","Understood. I will call before lunch."]
   ]
  },
@@ -22,9 +22,9 @@ LESSON.dlg=[
   "l": [
    ["Ноди'ра: ","Алишер, ты уже сделал уроки?","Alisher, darslarni allaqachon qilib boʻldingmi?","Alisher, have you already done your homework?"],
    ["Алише'р: ","Нет, ещё не сделал. Я весь день не делал уроки: я играл в футбол.","Yoʻq, hali qilmadim. Men kun boʻyi dars qilmadim: men futbol oʻynadim.","No, not yet. I did not do my homework all day: I played football."],
-   ["Ноди'ра: ","Тебе нужно сделать математику и прочитать текст.","Senga matematikani qilish va matnni oʻqish kerak.","You need to do the maths and read the text."],
-   ["Алише'р: ","Математику я сделаю. Текст я вчера так и не прочитал: он очень длинный.","Matematikani qilaman. Matnni kecha baribir oʻqimadim: u juda uzun.","I will do the maths. Yesterday I never read the text: it is very long."],
-   ["Ноди'ра: ","Ты никогда не читаешь до конца! Сначала математика, потом текст.","Sen hech qachon oxirigacha oʻqimaysan! Avval matematika, keyin matn.","You never read to the end! First the maths, then the text."]
+   ["Ноди'ра: ","Тебе нужно сделать задание и прочитать текст.","Senga topshiriqni qilish va matnni oʻqish kerak.","You need to do the task and read the text."],
+   ["Алише'р: ","Задание я сделаю. Текст я вчера так и не прочитал: он очень длинный.","Topshiriqni qilaman. Matnni kecha oxiri oʻqimadim: u juda uzun.","I will do the task. Yesterday I never got round to reading the text: it is very long."],
+   ["Ноди'ра: ","Ты никогда не читаешь до конца! Сначала задание, потом текст.","Sen hech qachon oxirigacha oʻqimaysan! Avval topshiriq, keyin matn.","You never read to the end! First the task, then the text."]
   ]
  },
  {
@@ -34,8 +34,8 @@ LESSON.dlg=[
    ["Ахма'д: ","Нет, никогда не читал. А ты?","Yoʻq, hech qachon oʻqimaganman. Sen-chi?","No, I have never read it. And you?"],
    ["Ноди'ра: ","Я читала, но так и не дочитала: она очень длинная.","Men oʻqiganman, lekin oxirigacha oʻqib chiqmaganman: u juda uzun.","I read it, but I never finished it: it is very long."],
    ["Ахма'д: ","А я хочу её прочитать. Дай мне её, пожалуйста.","Men esa uni oʻqimoqchiman. Uni menga ber, iltimos.","And I want to read it. Give it to me, please."],
-   ["Ноди'ра: ","Хорошо. Но ты ещё не вернул мою книгу!","Mayli. Lekin sen mening kitobimni hali qaytarmading!","OK. But you have not returned my book yet!"],
-   ["Ахма'д: ","Извини! Я хотел её вернуть, но так и не нашёл её дома.","Kechir! Men uni qaytarmoqchi edim, lekin uyda baribir topa olmadim.","Sorry! I wanted to return it, but I never found it at home."]
+   ["Ноди'ра: ","Хорошо, возьми. А ты уже купил билет в Бухару?","Mayli, ol. Sen Buxoroga chiptani allaqachon sotib oldingmi?","OK, take it. And have you already bought the ticket to Bukhara?"],
+   ["Ахма'д: ","Нет, ещё не купил. Вчера я хотел его купить, но так и не купил: касса была закрыта.","Yoʻq, hali sotib olmadim. Kecha uni sotib olmoqchi edim, lekin oxiri olmadim: kassa yopiq edi.","No, not yet. Yesterday I wanted to buy it, but I never did: the ticket office was closed."]
   ]
  }
 ];
@@ -59,8 +59,8 @@ LESSON.sit=[
  {
   "t": "Так и не сделал: хотел, но результата не было",
   "l": [
-   ["Кейт хотела позвонить врачу, но так и не позвонила: у неё не было времени.","Keyt shifokorga qoʻngʻiroq qilmoqchi edi, lekin baribir qilmadi: vaqti boʻlmadi.","Kate wanted to call the doctor, but she never called: she had no time."],
-   ["Реза хотел забрать посылку, но так и не забрал: почта была закрыта.","Reza posilkani olib ketmoqchi edi, lekin baribir olmadi: pochta yopiq edi.","Reza wanted to pick up the parcel, but he never did: the post office was closed."]
+   ["Кейт хотела позвонить врачу, но так и не позвонила: у неё не было времени.","Keyt shifokorga qoʻngʻiroq qilmoqchi edi, lekin oxiri qilmadi: vaqti boʻlmadi.","Kate wanted to call the doctor, but she never called: she had no time."],
+   ["Реза хотел забрать посылку, но так и не забрал: почта была закрыта.","Reza posilkani olib ketmoqchi edi, lekin oxiri olmadi: pochta yopiq edi.","Reza wanted to pick up the parcel, but he never did: the post office was closed."]
   ]
  }
 ];
@@ -71,7 +71,7 @@ LESSON.text={
   "В пятницу начальник спросил его: «Вы всё сделали?»",
   "Реза ответил: «Нет, не всё.»",
   "Письмо клиента он ещё не прочитал, потому что утром у него была встреча.",
-  "Отчёт он начал писать в среду, но так и не закончил.",
+  "Отчёт он хотел закончить до обеда, но так и не закончил.",
   "Счёт за телефон он ещё не оплатил: он ждёт зарплату.",
   "Посылку он хотел забрать на почте, но так и не забрал: почта была закрыта.",
   "В четверг Реза весь день не звонил домой.",
@@ -85,9 +85,9 @@ LESSON.text={
   "Juma kuni boshliq undan soʻradi: «Hammasini qildingizmi?»",
   "Reza javob berdi: «Yoʻq, hammasini emas.»",
   "Mijozning xatini u hali oʻqimadi, chunki ertalab uchrashuvi bor edi.",
-  "Hisobotni u chorshanba kuni yozishni boshladi, lekin baribir tugatmadi.",
+  "Hisobotni u tushlikkacha tugatmoqchi edi, lekin oxiri tugatmadi.",
   "Telefon uchun hisobni u hali toʻlamadi: u oyligini kutyapti.",
-  "Posilkani u pochtadan olib ketmoqchi edi, lekin baribir olmadi: pochta yopiq edi.",
+  "Posilkani u pochtadan olib ketmoqchi edi, lekin oxiri olmadi: pochta yopiq edi.",
   "Payshanba kuni Reza kun boʻyi uyga qoʻngʻiroq qilmadi.",
   "Uning rafiqasi va qizi Tehronda yashaydi.",
   "Juma kuni kechqurun u rafiqasiga qoʻngʻiroq qilib, hamma narsani aytdi.",
@@ -99,7 +99,7 @@ LESSON.text={
   "On Friday his boss asked him: «Have you done everything?»",
   "Reza answered: «No, not everything.»",
   "He has not read the client's letter yet, because he had a meeting in the morning.",
-  "He started writing the report on Wednesday, but he never finished it.",
+  "He wanted to finish the report before lunch, but he never finished it.",
   "He has not paid the telephone bill yet: he is waiting for his salary.",
   "He wanted to pick up a parcel at the post office, but he never did: the post office was closed.",
   "On Thursday Reza did not call home all day.",
@@ -117,7 +117,7 @@ LESSON.models=[
  },
  {
   "ru": "Я никогда не читал эту книгу. Я весь день не звонил. Я хотел прочитать книгу, но так и не прочитал. Я хотел позвонить, но так и не позвонил.",
-  "uz": "Men bu kitobni hech qachon oʻqimaganman. Men kun boʻyi qoʻngʻiroq qilmadim. Men kitobni oʻqimoqchi edim, lekin baribir oʻqimadim. Men qoʻngʻiroq qilmoqchi edim, lekin baribir qilmadim.",
+  "uz": "Men bu kitobni hech qachon oʻqimaganman. Men kun boʻyi qoʻngʻiroq qilmadim. Men kitobni oʻqimoqchi edim, lekin oxiri oʻqimadim. Men qoʻngʻiroq qilmoqchi edim, lekin oxiri qilmadim.",
   "en": "I have never read this book. I did not phone all day. I wanted to read the book, but I never did. I wanted to phone, but I never did."
  }
 ];

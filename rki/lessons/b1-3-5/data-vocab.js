@@ -10,16 +10,16 @@ LESSON.vocab.words=[
  ["пропуска'ть / пропусти'ть","oʻtkazib yubormoq (Алише'р пропусти'л уро'к. — Alisher darsni oʻtkazib yubordi)","to miss, to skip (Алише'р пропусти'л уро'к. — Alisher missed a lesson)",0,0],
  ["замеча'ть / заме'тить","payqamoq (Ре'за не заме'тил оши'бку. — Reza xatoni payqamadi)","to notice (Ре'за не заме'тил оши'бку. — Reza did not notice the mistake)",0,0],
  ["дочита'ть","oxirigacha oʻqimoq (Ноди'ра дочита'ла кни'гу. — Nodira kitobni oxirigacha oʻqidi)","to finish reading, to read to the end (Ноди'ра дочита'ла кни'гу. — Nodira finished reading the book)",0,0],
- ["оплачива'ть / оплати'ть","toʻlamoq (Ре'за оплати'л счёт. — Reza hisobni toʻladi)","to pay for (Ре'за оплати'л счёт. — Reza paid the bill)",0,0],
+ ["опла'чивать / оплати'ть","toʻlamoq (Ре'за оплати'л счёт. — Reza hisobni toʻladi)","to pay for (Ре'за оплати'л счёт. — Reza paid the bill)",0,0],
  ["забира'ть / забра'ть","olib ketmoq (Кейт забрала' посы'лку. — Keyt posilkani olib ketdi)","to pick up, to collect (Кейт забрала' посы'лку. — Kate picked up the parcel)",0,0],
  ["конве'рт","konvert (Письмо' в конве'рте. — Xat konvertda)","an envelope (Письмо' в конве'рте. — The letter is in an envelope)",0,0],
  ["почто'вый я'щик","pochta qutisi (Письмо' в почто'вом я'щике. — Xat pochta qutisida)","a mailbox (Письмо' в почто'вом я'щике. — The letter is in the mailbox)",0,0],
  ["зарпла'та","oylik maosh (Ре'за получи'л зарпла'ту. — Reza oylik maoshini oldi)","a salary (Ре'за получи'л зарпла'ту. — Reza received his salary)",0,0],
- ["реце'пт","retsept (Ма'ма чита'ет реце'пт. — Ona retseptni oʻqiyapti)","a recipe (Ма'ма чита'ет реце'пт. — Mum is reading a recipe)",0,0],
+ ["реце'пт","shifokor retsepti (Врач написа'л реце'пт. — Shifokor retsept yozdi)","a doctor's prescription (Врач написа'л реце'пт. — The doctor wrote a prescription)",0,0],
  ["табле'тка","tabletka (Он не пил табле'тку. — U tabletka ichmadi)","a tablet, a pill (Он не пил табле'тку. — He did not take a pill)",0,0],
  ["квита'нция","kvitansiya (Квита'нция в конве'рте. — Kvitansiya konvertda)","a receipt, a payment slip (Квита'нция в конве'рте. — The receipt is in an envelope)",0,0],
  ["сайт","sayt (А'дрес на са'йте. — Manzil saytda)","a website (А'дрес на са'йте. — The address is on the website)",0,0],
- ["так и не","baribir ... madi (Я так и не позвони'л. — Men baribir qoʻngʻiroq qilmadim)","never did, in the end ... not (Я так и не позвони'л. — I never called)",0,0],
+ ["так и не","oxiri ... madi (Я так и не позвони'л. — Men oxiri qoʻngʻiroq qilmadim)","never got round to ... (Я так и не позвони'л. — I never got round to calling)",0,0],
  ["чита'ть — прочита'ть, писа'ть — написа'ть, де'лать — сде'лать","oʻqimoq, yozmoq, qilmoq (Я чита'л. Я прочита'л. — Men oʻqidim. Men oʻqib chiqdim)","to read, to write, to do (Я чита'л. Я прочита'л. — I was reading. I read it through)",0,1],
  ["звони'ть — позвони'ть, покупа'ть — купи'ть, говори'ть — сказа'ть","qoʻngʻiroq qilmoq, sotib olmoq, aytmoq (Я звони'л. Я позвони'л. — Men qoʻngʻiroq qilardim. Men qoʻngʻiroq qildim)","to call, to buy, to say (Я звони'л. Я позвони'л. — I was calling. I called)",0,1],
  ["открыва'ть — откры'ть, закрыва'ть — закры'ть, брать — взять","ochmoq, yopmoq, olmoq (Я откры'л окно'. — Men oynani ochdim)","to open, to close, to take (Я откры'л окно'. — I opened the window)",0,1],
@@ -28,4 +28,4 @@ LESSON.vocab.words=[
  ["встре'ча, уро'ки, кни'га, текст, зада'ние","uchrashuv, darslar, kitob, matn, topshiriq (У меня' встре'ча. — Mening uchrashuvim bor)","a meeting, lessons or homework, a book, a text, a task (У меня' встре'ча. — I have a meeting)",0,1]
 ].map(w=>[w[0],AV(w[1]),AV(w[2]),w[3],w[4]]);
 // основные слова (показываются первыми)
-LESSON.vocab.core=["пропуска'ть / пропусти'ть","замеча'ть / заме'тить","дочита'ть","оплачива'ть / оплати'ть","так и не"];
+LESSON.vocab.core=["пропуска'ть / пропусти'ть","замеча'ть / заме'тить","дочита'ть","опла'чивать / оплати'ть","так и не"];

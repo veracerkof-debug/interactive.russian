@@ -80,3 +80,5 @@
 :root[data-theme=dark] .kn.kqz{--pgb:#CDB9A0}@media(prefers-color-scheme:dark){:root:not([data-theme]) .kn.kqz{--pgb:#CDB9A0}}
 .ktn.ktn{margin:0;border:0;box-shadow:none}
 [data-sec=qz] .ktn{display:none}.kn .qgo:disabled{opacity:1;background:rgb(40 32 20/.12);color:#5A564D;box-shadow:none}[data-sec=qz] .kqz>.qbt{padding-left:0;padding-right:0}
+.kn .clh{column-gap:6px}.kn .clh .kpk{padding:0 10px;font-size:14px}
+:root[data-theme=dark] .kdv.kdv button[aria-current=true]{background:#CDB9A0;color:#161514}@media(prefers-color-scheme:dark){:root:not([data-theme]) .kdv.kdv button[aria-current=true]{background:#CDB9A0;color:#161514}}

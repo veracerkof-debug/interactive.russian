@@ -40,14 +40,15 @@ const idx={parts:[]},G={};let keys=0;P=4;
 for(const pt of course.PARTS){const A=[];idx.parts.push({t:pt.t,n:pt.n,ch:A});
   for(const m of pt.ch){const dir=path.join(ROOT,'src/chapters',m.id,'lessons.js');if(!fs.existsSync(dir))continue;const{c,cl,adv}=load(m.id),num=course.CH[m.id].num,L=c.lessons,labs=x=>x.replace(/(?:<p>\s*)?\{\{lab:(\w+)\}\}(?:\s*<\/p>)?/g,(y,n)=>lab(n));
     let used;const tp=++P,body=h=>enhance(labs(acc(h).replace('{{table}}',c.table?`<div class="tblw">${acc(c.table)}</div>`:'')).replace(/\[\[(\w+)\|([^\]]+)\]\]/g,(y,id,w)=>{used.add(id);return `<span class="bterm" data-kt="${id}">${w}</span>`}).replace(/<button class="linkbtn[\s\S]*?<\/button>/g,'').replace(/<button([^>]*class="xref"[^>]*)>([\s\S]*?)<\/button>/g,'<span role="link" tabindex="0"$1>$2</span>').replace(/data-jump="(\w+)"/g,'data-kgo="$1"').replace(/data-ch="(\w+)"/g,'data-kgo="@$1"'),L,used,1);
-    const pages=[];
-    L.forEach((l,i)=>{used=new Set();const th=marks(flat(body(l.h))),p=+/data-p="(\d+)"/.exec(th)[1],o={id:l.id,c:m.id,i:i+1,t:l.t,p,h:th};
+    const pages=[],more=e=>e.l>L.length;   // упражнения ко всей главе («Повторение») — отдельным уроком без правила
+    const LL=cl.concat(adv&&adv.classic||[]).some(more)?L.concat({id:m.id+'_r',t:(c.lnames||[])[L.length+1]||'Повторение',h:'',r:1}):L;
+    LL.forEach((l,i)=>{used=new Set();const th=l.r?'':marks(flat(body(l.h))),p=l.r?P+1:+/data-p="(\d+)"/.exec(th)[1],o={id:l.id,c:m.id,i:i+1,t:l.t,p,h:th};
       if(l.lite)o.lite=flat(body(l.lite));o.easy=body(l.easy||'');o.fix=body(l.fix||'');if(l.deep)o.deep=flat(body(l.deep));const at=adv&&adv.theory&&adv.theory[l.id];if(at)o.adv=flat(body(at));
       // упражнения урока: по подтемам подряд, как в списке на сайте; m — в каких режимах видны: 1 обычно, 2 проще, 4 углублённо
-      const own=cl.filter(e=>e.l===i+1),lv=cl.some(e=>e.lv),all=own.map(e=>[e,lv?(!e.lv||e.lv.includes(2)?1:0)|((!e.lv||e.lv.includes(1))&&!e.cx?2:0)|(!e.lv||e.lv.includes(3)?4:0):1|(e.cx?0:2)|(e.st>=4?4:0)]).concat((adv&&adv.classic||[]).filter(e=>e.l===i+1).map(e=>[e,4])),ord=[];all.forEach(([e])=>{const k=e.g||'';if(!ord.includes(k))ord.push(k)});
-      let n=1e9;o.ex=all.map((x,j)=>[x,j]).sort((a,b)=>ord.indexOf(a[0][0].g||'')-ord.indexOf(b[0][0].g||'')||a[1]-b[1]).map(([[e,m2]])=>{const b=CL.clBody(acc(e.body)),t=CL.clEmph(acc(e.task));n+=(b+t).replace(/<[^>]+>/g,'').length;if(n>PAGE){P++;n=0}return{n:e.n,g:e.g||'',st:e.st,m:m2,p:P,cx:e.cx?1:0,os:e.os||'',t,o:e.obr?CL.clEmph(acc(e.obr)):'',b}});
-      o.pe=o.ex.length?o.ex[0].p:0;if(o.ex.length)P++;o.gl={};used.forEach(id=>{const g=course.GLOSS[id];if(g)o.gl[id]=[g.t,acc(g.d),acc(g.ex||'')]});
-      fs.writeFileSync(path.join(OUT,l.id+'.json'),JSON.stringify(o));pages.push([l.id,l.t,p,o.pe,o.ex.length])});
+      const at_=e=>l.r?more(e):e.l===i+1,own=cl.filter(at_),lv=cl.some(e=>e.lv),all=own.map(e=>[e,lv?(!e.lv||e.lv.includes(2)?1:0)|((!e.lv||e.lv.includes(1))&&!e.cx?2:0)|(!e.lv||e.lv.includes(3)?4:0):1|(e.cx?0:2)|(e.st>=4?4:0)]).concat((adv&&adv.classic||[]).filter(at_).map(e=>[e,4])),ord=[];all.forEach(([e])=>{const k=e.g||'';if(!ord.includes(k))ord.push(k)});
+      let n=0;if(all.length)P++;const pe=all.length?P:0;o.ex=all.map((x,j)=>[x,j]).sort((a,b)=>ord.indexOf(a[0][0].g||'')-ord.indexOf(b[0][0].g||'')||a[1]-b[1]).map(([[e,m2]])=>{const b=CL.clBody(acc(e.body)),t=CL.clEmph(acc(e.task));if(m2&1){n+=(b+t).replace(/<[^>]+>/g,'').length;if(n>PAGE){P++;n=0}}return{n:e.n,g:e.g||'',st:e.st,m:m2,p:P,cx:e.cx?1:0,os:e.os||'',t,o:e.obr?CL.clEmph(acc(e.obr)):'',b}});
+      o.pe=pe;o.gl={};used.forEach(id=>{const g=course.GLOSS[id];if(g)o.gl[id]=[g.t,acc(g.d),acc(g.ex||'')]});
+      fs.writeFileSync(path.join(OUT,l.id+'.json'),JSON.stringify(o));pages.push([l.id,l.t,p,o.pe,o.ex.filter(e=>e.m&1).length])});
     // глава начинается с новой страницы; источники — в конце
     A.push({id:m.id,n:num,t:c.t,s:c.s||'',src:c.src||'',p:tp,les:pages})}}
 idx.total=P;fs.writeFileSync(path.join(OUT,'index.json'),JSON.stringify(idx));

@@ -42,7 +42,7 @@ mul:(a,b)=>{const o=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)o.push(a[i*3]*b[j
 inv(m){const[a,b,c,d,e,f,g,h,i]=m,A=e*i-f*h,B=f*g-d*i,C=d*h-e*g,D=a*A+b*B+c*C;return[A,c*h-b*i,b*f-c*e,B,a*i-c*g,c*d-a*f,C,b*g-a*h,a*e-b*d].map(x=>x/D)},
 m4:h=>{const n=h.map(x=>(x/h[8]).toPrecision(9));return`matrix3d(${n[0]},${n[3]},0,${n[6]},${n[1]},${n[4]},0,${n[7]},0,0,1,0,${n[2]},${n[5]},0,1)`},
 // где вещь лежит на столе: углы в единицах макета
-quad:(T,k)=>{const[w,h]=T.z[k];return[[0,0],[w,0],[w,h],[0,h]].map(p=>K.ap(T.s[k],...p))},
+quad:(T,k)=>{if(!T.s[k]){const q=T.q[k],[w,h]=q.z;return[[0,0],[w,0],[w,h],[0,h]].map(p=>K.ap(q.m,...p))}const[w,h]=T.z[k];return[[0,0],[w,0],[w,h],[0,h]].map(p=>K.ap(T.s[k],...p))},
 spot:{jou:T=>{const a=T.w>T.h?'ja':'jb',b='jb',[w,h]=T.z.jb;return[K.ap(T.s[a],0,0),K.ap(T.s[b],w,0),K.ap(T.s[b],w,h),K.ap(T.s[a],0,h)]}},
 // o — раскрытая вещь, её страница (.obk) встаёт на место вещи k; back — обратный путь
 dive(e,o,k,back,quick){if(!e||!e.clientWidth||!K.v)return null;const st=e.firstElementChild,T=K.T(e.dataset.v),b=o.querySelector('.obk'),D=e.getBoundingClientRect(),O=o.getBoundingClientRect(),[u,ox,oy]=K.v,p=k==='jou'?T.w>T.h?[54,24,54,46]:[0,12,36,32]:[14,14,14,14],far=k==='jou'?1:.22;

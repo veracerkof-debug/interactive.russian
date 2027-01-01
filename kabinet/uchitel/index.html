@@ -53,7 +53,7 @@ const BCH={},BLES={};BOOK.forEach(([pt,chs])=>chs.forEach(c=>{BCH[c[0]]=c;c[3].f
 const urlTheory=(ch,lid)=>BASE+'#ch-'+ch+'/theory/'+lid;
 const urlEx=(ch,ex)=>BASE+'#ex-'+ch+'-'+ex.join(',');
 const exWord=ex=>ex.length===1?'упр. '+ex[0]:'упр. '+ex.join(', ');
-function hwText(it){const r=BLES[it.lid];const lt=r?r[1][1]:'';const parts=[];if(it.th)parts.push('теория урока «'+lt+'»');if(it.ex.length)parts.push(exWord(it.ex));return (r?r[0][1]+': ':'')+parts.join(' и ')}
+function hwText(it){const r=BLES[it.lid];const lt=r?r[1][1]:'';const parts=[];if(it.th)parts.push('теория урока «'+lt+'»');if(it.ex.length)parts.push(exWord(it.ex));return (r?r[0][1]+': ':BCH[it.ch]?BCH[it.ch][1]+': ':'')+parts.join(' и ')}
 function hwLinks(it){const l=[];if(it.th)l.push(`<a class="lnk" href="${urlTheory(it.ch,it.lid)}" target="_blank" rel="noopener">Теория ↗</a>`);if(it.ex.length)l.push(`<a class="lnk" href="${urlEx(it.ch,it.ex)}" target="_blank" rel="noopener">Упражнения ↗</a>`);return l.join(' · ')}
 const FAKE=['Азизов Тимур','Каримова Мадина','Петров Артём','Юсупова Севара','Ким Даниил','Рахимов Бехзод','Смирнова Алина','Хасанова Нилуфар','Абдуллаев Сардор','Волкова Полина','Мирзаев Шахзод','Ли Виктория','Нурматова Дильноза','Соколов Максим','Исмаилов Жасур','Фёдорова Ксения','Алиева Камила','Пак Роман'];
 const TEMPLATE=['Проверка домашнего задания','Повторение прошлой темы','Новая тема: объяснение','Закрепление: упражнения','Домашнее задание'];
@@ -163,7 +163,7 @@ function vToday(){
   let ks=K.ks.length?K.ks:[k];const many=ks.length>3;if(many){const i=ks.indexOf(k);ks=[k,ks[(i+1)%ks.length],ks[(i+2)%ks.length]]}   // на столе три закладки, дальше — по кругу
   let h=`${KD.lamp(T)}${KD.clock(T,dialAt(g,d))}
   <button class="clk" data-open="${k}|${d}" aria-label="Часы. ${esc(wt)}. Открыть урок" style="${KD.hit(T.box.clock)}"></button>
-  <p ${sf('plate','plt')} id="dwhen" data-cd="${k}|${d}">${plateHTML(g,d)}</p>
+  <button ${sf('plate','plt')} id="dwhen" data-sched data-cd="${k}|${d}" aria-label="${esc(wt)}. Ученики и расписание">${plateHTML(g,d)}</button>
   <div ${sf('cal','cal'+(back?' bk':''))} role="group" aria-label="Календарь: ${esc(nice(d))}"><div class="cpg${fl?' fl':''}"><span>${DAYF[D.getDay()]}</span><b>${D.getDate()}</b><span>${MON[D.getMonth()]}</span></div>
   <button class="pv" data-dday="${K.prev||''}" aria-label="Предыдущий урок"${K.prev?'':' disabled'}></button><button class="nx" data-dday="${K.next||''}" aria-label="Следующий урок"${K.next?'':' disabled'}></button>${back?`<button class="bck" data-dday="0">${K.auto===TODAY?'сегодня':'ближайший'}</button>`:''}</div>
   <div ${sf('topic','pap tpc')}><label for="dtopic">тема урока</label>
@@ -261,7 +261,7 @@ function vBook(){head('Учебник');const r=KB.rib();return `${oTop(`<div cl
 const topicLes=()=>{const g=G(),t=topicById(g,lesson(g,ui.date).topicId);return t?t.book&&t.book.lid||KB.match(t.title):''};
 function bookOpen(o){KB.ready().catch(()=>{}).then(()=>{if(ui.tab!=='book'||!o.querySelector('.kbk'))return;const go=ui.bgo||topicLes()||'toc';ui.bgo='';
   KB.open(o.querySelector('.kbk'),{go,picked:(l,k)=>!!ui.pick&&ui.pick.lid===l&&(k==='th'?ui.pick.th:ui.pick.ex.includes(+k)),
-    pick(l,k){const c=(BLES[l]||[[]])[0][0]||l;if(!ui.pick||ui.pick.lid!==l)ui.pick={ch:c,lid:l,th:false,ex:[]};const p=ui.pick;if(k==='th')p.th=!p.th;else{const n=+k,i=p.ex.indexOf(n);i<0?p.ex.push(n):p.ex.splice(i,1);p.ex.sort((a,b)=>a-b)}$('kpick').innerHTML=pickBar()},
+    pick(l,k){const c=BLES[l]?BLES[l][0][0]:l.replace(/_r$/,'');if(!ui.pick||ui.pick.lid!==l)ui.pick={ch:c,lid:l,th:false,ex:[]};const p=ui.pick;if(k==='th')p.th=!p.th;else{const n=+k,i=p.ex.indexOf(n);i<0?p.ex.push(n):p.ex.splice(i,1);p.ex.sort((a,b)=>a-b)}$('kpick').innerHTML=pickBar()},
     turned(p){const r=KB.rib(),b=o.querySelector('.krb');if(b&&r){b.hidden=p.id===r.id||!bookOpen.r;if(!bookOpen.r)return;b.textContent='закладка, с. '+String(bookOpen.r.p).split(/[,–]/)[0]}}});$('kpick').innerHTML=pickBar()})}
 function pickBar(){const p=ui.pick;if(!p||(!p.th&&!p.ex.length))return '';
   return `<div class="pickbar"><div class="in2"><div style="margin-bottom:8px">${esc(hwText(p))}</div><div class="row2"><button class="pri" data-hwsheet style="flex:1">Задать на дом</button><button data-mktopic>Сделать темой</button><button class="ghost" data-pickclear aria-label="Сбросить выбор">✕</button></div></div></div>`}
@@ -339,20 +339,17 @@ addEventListener('keydown',e=>{if(!OBJ[ui.tab]||e.ctrlKey||e.metaKey||e.altKey||
 function fitCols(g){const w=g.clientWidth,n=g.querySelector('.jn'),c=g.querySelector('.jh');if(!w||!n||!c)return;const js=[...g.querySelectorAll('thead .js')].reduce((a,x)=>a+x.offsetWidth,0),cw=c.offsetWidth,nw=n.offsetWidth,all=g.querySelectorAll('.jh').length,k=Math.floor((w-js-nw)/cw);if(k>0&&k<all)g.style.setProperty('--jn',w-js-k*cw+'px')}
 // где в предмете мы сейчас: больше — дальше по книге. Сменилась четверть, группа или день — страница переворачивается
 const leafKey=()=>{const g=ORDER.indexOf(ui.gid);return ui.tab==='journal'?g*100+ui.jq*10+(ui.jstu?5:0)+(ui.jv==='g'&&!KD.wide()?1:0):ui.tab==='lesson'?g*1e6+Math.round(pd(ui.date)/864e5):g};
-const pgs=o=>[...o.querySelectorAll('.obk .pg')],snap=e=>{const c=e.cloneNode(true),s=getComputedStyle(e);c.style.padding=s.padding;c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));const S=x=>[x.scrollLeft,x.scrollTop],g=e.querySelector('.jgrid'),a=S(e),b=g?S(g):null;c.back=()=>{[c.scrollLeft,c.scrollTop]=a;const q=c.querySelector('.jgrid');if(q&&b)[q.scrollLeft,q.scrollTop]=b};return c};
-function leafOver(o,old,dir){const h=o.querySelector('.obk'),P=pgs(o),L=window.KabLeaf;if(!h||!L||P.length!==old.length)return;const H=h.getBoundingClientRect(),R=e=>{const a=e.getBoundingClientRect();return{x:a.left-H.left,y:a.top-H.top,w:a.width,h:a.height}},two=P.length>1,i=two&&dir>0?1:0,j=1-i,q={host:h,dir,single:!two,r:R(P[i]),ms:440},nu=two?snap(P[j]):dir<0?snap(P[0]):null;
-  if(two){q.A=old[i];q.B=nu;q.stat=old[j];q.sr=R(P[j])}else if(dir>0)q.A=old[0];else{q.A=nu;q.stat=old[0]}if(L.turn(q))[...old,nu].forEach(x=>x&&x.back())}
 // предмет рисуется поверх стола; стол под ним остаётся на месте и ждёт
 function renderObj(){const o=$('obj'),O=OBJ[ui.tab],app=$('app'),q=x=>o.querySelector(x),was=!o.hidden&&o.dataset.k===ui.tab;let e=was&&theDesk();
   if(!e){const k=[ui.gid,ui.date];app.innerHTML=vToday();[ui.gid,ui.date]=k;e=theDesk();KD.show(e);KD.fit(e)}
   if(was&&O.keep){KB.sync();$('kpick').innerHTML=pickBar();return}
   const id=ui.gid+ui.jq,g0=was&&o.dataset.id===id&&q('.jgrid'),pos=g0?[g0.scrollLeft,g0.scrollTop]:null,pid=[ui.tab,ui.gid,ui.tab==='journal'?ui.jq+(ui.jstu||''):ui.tab==='lesson'?ui.date:ui.edit].join(),p0=was&&o.dataset.pid===pid&&q('.sc'),py=p0?p0.scrollTop:0;
-  const lk=leafKey(),old=was&&o.leaf!==lk&&getComputedStyle?pgs(o).map(snap):null,dir=lk>o.leaf?1:-1;o.leaf=lk;
+  const lk=leafKey(),old=was&&o.leaf!==lk?KabLeaf.snap(o):null,dir=lk>o.leaf?1:-1;o.leaf=lk;
   const a=document.activeElement,f=was&&a&&o.contains(a)?[...a.attributes].find(x=>x.name.startsWith('data-')):null;
   o.hidden=false;o.dataset.k=ui.tab;o.dataset.id=id;o.dataset.pid=pid;o.inert=false;o.innerHTML=O.view();o.classList.toggle('kp',!!ui.cell);
   const g=q('.jgrid'),c=q('.jc.cur'),s=q('.sc');if(g){fitCols(g);if(pos)[g.scrollLeft,g.scrollTop]=pos;else g.scrollLeft=g.scrollWidth}if(s)s.scrollTop=py;
   if(c&&c.scrollIntoView){c.scrollIntoView({block:'nearest',inline:'nearest'});c.focus({preventScroll:true})}else if(f){const b=q(`button[${f.name}="${f.value}"]`);if(b)b.focus({preventScroll:true})}
-  if(old&&old.length)leafOver(o,old,dir);
+  if(old&&old.length)KabLeaf.over(o,old,dir);
   app.inert=true;document.body.dataset.obj=ui.tab;
   if(!was){KD.dive(e,o,O.k);if(ui.tab==='book'){bookOpen.r=KB.rib()||null;bookOpen(o)}if(!c){const b=q('.obx');if(b)b.focus({preventScroll:true})}}}
 function closeObj(e){const o=$('obj'),k=o.dataset.k;if(o.hidden||!k)return;$('app').inert=false;delete document.body.dataset.obj;o.dataset.k='';
@@ -475,7 +472,7 @@ document.addEventListener('click',e=>{
   if('hwsheet' in D){hwSheet();return}
   if('hwsave' in D){const p=ui.pick,d=$('hwdate').value,note=$('hwnote').value.trim(),it={ch:p.ch,lid:p.lid,th:p.th,ex:p.ex.slice()};if(note)it.note=note;
     change(ui.gid,g=>{const L=lesson(g,d,true);(L.hwItems=L.hwItems||[]).push(it);const line=hwText(it)+(note?' ('+note+')':'');L.hw=L.hw?L.hw+'; '+line:line},'Домашка задана: '+G().name+', '+short(d));ui.pick=null;closeSheet();return}
-  if('mktopic' in D){const p=ui.pick,r=BLES[p.lid];if(!r)return;const title=r[1][1];
+  if('mktopic' in D){const p=ui.pick,r=BLES[p.lid];if(!r){toast('Темой становится урок, а не повторение главы');return}const title=r[1][1];
     if(G().topics.some(t=>t.book&&t.book.lid===p.lid)){toast('Эта тема уже есть в программе');return}
     change(ui.gid,g=>{g.topics.push({id:uid(),title,n:1,status:'next',book:{ch:p.ch,lid:p.lid}})},'Тема добавлена в конец программы');return}
   if('editmode' in D){ui.edit=!ui.edit;render();return}

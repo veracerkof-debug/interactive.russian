@@ -133,3 +133,18 @@
 :root[data-theme=dark] .obj{--sh:linear-gradient(90deg,rgb(40 22 4/.42),rgb(40 22 4/.18) 9px,rgb(40 22 4/.07) 26px,rgb(255 238 208/.14) 48px,transparent 90px);--bg:#CDB9A0;--soft:#BFA98D;--soft2:#B9A386;--mut:#41372A;--jl:rgb(50 36 20/.4);--pri-text:#5B3A0E;--alarm:#6F4A1E;--R:url(stol/r-jr-d.webp);--L:url(stol/r-jl-d.webp);--P:url(stol/r-pan-d.webp);--Y:url(stol/r-key-d.webp);--off:#9C8A73}
 @media(prefers-color-scheme:dark){:root:not([data-theme]) .obj{--sh:linear-gradient(90deg,rgb(40 22 4/.42),rgb(40 22 4/.18) 9px,rgb(40 22 4/.07) 26px,rgb(255 238 208/.14) 48px,transparent 90px);--bg:#CDB9A0;--soft:#BFA98D;--soft2:#B9A386;--mut:#41372A;--jl:rgb(50 36 20/.4);--pri-text:#5B3A0E;--alarm:#6F4A1E;--R:url(stol/r-jr-d.webp);--L:url(stol/r-jl-d.webp);--P:url(stol/r-pan-d.webp);--Y:url(stol/r-key-d.webp);--off:#9C8A73}}
 @media(min-aspect-ratio:5/4) and (min-width:960px){.obk{width:min(1500px,100%);margin:0 auto;padding:0 20px}.otop{width:min(1500px,100%);margin:0 auto -9px;padding:0 54px 0 20px}.oqs{width:min(1500px,100%);margin:-21px auto 8px;padding:0 54px}.bk.l{flex:0 0 38%}.bk.r{margin:0}.kpd{translate:-50% 0;left:69%}}
+/* листы: папка плана, лоток заданий, планшет урока */
+.bk.fo,.bk.ty,.bk.bo{border-width:15px 20px 24px 15px;margin:0 3px 0 3px;border-image:var(--R) 46 46 58 44 fill stretch}.bk.ty{border-width:20px 24px 28px 20px;border-image-slice:50 52 62 50 fill}.bk.bo{border-width:22px 20px 24px 15px;border-image-slice:56 46 58 44 fill}
+.fo{--R:url(stol/r-fo-l.webp)}.ty{--R:url(stol/r-ty-l.webp)}.bo{--R:url(stol/r-bo-l.webp)}
+.clp{position:absolute;left:50%;top:-16px;width:152px;height:66px;margin-left:-76px;background:url(stol/r-cl-l.webp) 0 0/100% 100%;pointer-events:none}
+.one .pg.sc{padding:10px 10px 24px 12px}.one .bk.bo .pg.sc{padding-top:30px}.obg{display:block}.one .otabs{}
+.obj .card,.obj .hwi{background:none}.obj .hwi{background:var(--soft)}
+:root[data-theme=dark] .fo{--R:url(stol/r-fo-d.webp)}:root[data-theme=dark] .ty{--R:url(stol/r-ty-d.webp)}:root[data-theme=dark] .bo{--R:url(stol/r-bo-d.webp)}:root[data-theme=dark] .clp{background-image:url(stol/r-cl-d.webp)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) .fo{--R:url(stol/r-fo-d.webp)}:root:not([data-theme]) .ty{--R:url(stol/r-ty-d.webp)}:root:not([data-theme]) .bo{--R:url(stol/r-bo-d.webp)}:root:not([data-theme]) .clp{background-image:url(stol/r-cl-d.webp)}}
+.one .bk.ty .pg.sc{padding-top:20px}
+@media(min-width:960px){.one{max-width:1120px}.obg{display:grid}.one .pg.sc{padding:18px 28px 32px}}
+/* окно — лист бумаги, положенный поверх стола */
+#sheet:not(.ent) .in{--lp:#F4F3EF;--bg:#F1F0EC;--soft:#E4E1D9;--soft2:#DDD9CF;--ink:#18181A;--mut:#5A564D;--pri-text:#73501F;--alarm:#8A6236;--on-pri:#F4F3F0;--tile:var(--soft2);color-scheme:light;color:var(--ink);background:linear-gradient(#f7f6f2,#F1F0EC 90px);border-radius:3px 3px 0 0;box-shadow:0 -14px 44px rgb(20 12 4/.5),0 -1px 0 #fff8}#sheet:not(.ent){background:rgb(24 15 7/.5)}
+@media(min-width:960px){#sheet:not(.ent) .in{border-radius:3px;box-shadow:0 24px 60px rgb(20 12 4/.55),0 2px 6px rgb(20 12 4/.3)}}
+:root[data-theme=dark] #sheet:not(.ent) .in{--lp:#D2BFA6;--bg:#CDB9A0;--soft:#BFA98D;--soft2:#B9A386;--mut:#41372A;--pri-text:#5B3A0E;--alarm:#6F4A1E;background:linear-gradient(#d8c5ac,#CDB9A0 90px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) #sheet:not(.ent) .in{--lp:#D2BFA6;--bg:#CDB9A0;--soft:#BFA98D;--soft2:#B9A386;--mut:#41372A;--pri-text:#5B3A0E;--alarm:#6F4A1E;background:linear-gradient(#d8c5ac,#CDB9A0 90px)}}

@@ -38,4 +38,8 @@ function swipe(e,start,ok){let d=null;
   up=v=>{if(!d||v.pointerId!==d.id)return;const q=d;d=null;if(!q.T)return;const far=(v.clientX-q.x)*-q.dir,fl=q.v*-q.dir;q.T.end(v.type==='pointerup'&&(fl>.35||far>70&&fl>-.2));const st=c=>{c.stopPropagation();c.preventDefault()};e.addEventListener('click',st,{capture:true,once:true});setTimeout(()=>e.removeEventListener('click',st,true),60)};
   e.addEventListener('pointermove',mv,{passive:false});e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)}
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('pointerdown',()=>{if(cur)cur.fin()},true);
-window.KabLeaf={turn:o=>{const T=turn(o);if(T)T.host=o.host;return T},swipe,calm}})();
+// раскрытая вещь перерисована, а старая страница ещё переворачивается поверх новой: snap до, over после
+const pgs=o=>[...o.querySelectorAll('.obk .pg')],snap=e=>{const c=e.cloneNode(true),s=getComputedStyle(e);c.style.padding=s.padding;c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));const S=x=>[x.scrollLeft,x.scrollTop],g=e.querySelector('.jgrid'),a=S(e),b=g?S(g):null;c.back=()=>{[c.scrollLeft,c.scrollTop]=a;const q=c.querySelector('.jgrid');if(q&&b)[q.scrollLeft,q.scrollTop]=b};return c};
+function leafOver(o,old,dir){const h=o.querySelector('.obk'),P=pgs(o),L={turn:window.KabLeaf.turn};if(!h||P.length!==old.length)return;const H=h.getBoundingClientRect(),R=e=>{const a=e.getBoundingClientRect();return{x:a.left-H.left,y:a.top-H.top,w:a.width,h:a.height}},two=P.length>1,i=two&&dir>0?1:0,j=1-i,q={host:h,dir,single:!two,r:R(P[i]),ms:440},nu=two?snap(P[j]):dir<0?snap(P[0]):null;
+  if(two){q.A=old[i];q.B=nu;q.stat=old[j];q.sr=R(P[j])}else if(dir>0)q.A=old[0];else{q.A=nu;q.stat=old[0]}if(L.turn(q))[...old,nu].forEach(x=>x&&x.back())}
+window.KabLeaf={snap:o=>typeof getComputedStyle==='function'?pgs(o).map(snap):null,over:leafOver,turn:o=>{const T=turn(o);if(T)T.host=o.host;return T},swipe,calm}})();

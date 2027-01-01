@@ -2,7 +2,7 @@
 const fs=require('fs');const html=fs.readFileSync(__dirname+'/../../kabinet/uchenik/index.html','utf8');
 const code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
 let fail=0;const check=(c,m)=>{if(!c){fail++;console.log('ОШИБКА:',m)}else console.log('ok:',m)};
-const els={};const el=id=>els[id]||(els[id]={id,value:'',textContent:'',innerHTML:'',style:{},classList:{add(){},remove(){}},focus(){},querySelector(){return null},addEventListener(t,f){this.on=f}});
+const els={};const el=id=>els[id]||(els[id]={dataset:{},querySelector:()=>({focus(){},querySelector(){return null}}),querySelectorAll:()=>[],id,value:'',textContent:'',innerHTML:'',style:{},classList:{add(){},remove(){}},focus(){},addEventListener(t,f){this.on=f}});
 const app={innerHTML:'',querySelector(){return null},addEventListener(t,f){app.on=f}};
 const store={};
 const y=new Date().getFullYear(),m=new Date().getMonth(),y0=m>=7?y:y-1;
@@ -12,7 +12,7 @@ const VIEW={name:'Иванов Иван',group:'Группа B',agreed:false,les
 let srv;
 function run(hash){
   const calls=[];let asked=0;
-  global.window=global;global.document={getElementById:id=>id==='app'?app:el(id),addEventListener(){}};global.addEventListener=()=>{};for(const f of['graf.js','stol/geo.js','stol.js'])(0,eval)(fs.readFileSync(__dirname+'/../../kabinet/'+f,'utf8'));
+  global.window=global;global.document={getElementById:id=>id==='app'?app:el(id),addEventListener(){}};global.addEventListener=()=>{};for(const f of['graf.js','stol/geo.js','stol.js','list.js','kniga.js'])(0,eval)(fs.readFileSync(__dirname+'/../../kabinet/'+f,'utf8'));
   global.location={hash,pathname:'/kabinet/uchenik/',reload(){}};global.history={replaceState(){}};
   global.localStorage={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}};
   global.addEventListener=()=>{};global.NATIJA_CFG={url:'https://x.supabase.co',anonKey:'k'};
@@ -38,7 +38,7 @@ const form=(vals)=>{for(const[k,v] of Object.entries(vals)){el(k).value=v;el(k).
   r.calls.length=0;form({lpw:'secret1',lpw2:'secret1'});await els.lf.onsubmit({preventDefault(){}});await wait();
   check(r.calls.some(c=>c[0]==='student_register'&&c[1].gcode==='123456'),'регистрация отправляет код группы, введённый раньше');
   check(JSON.parse(store.kab_student).code==='abcdefghjk23'&&r.asked===1&&r.calls.some(c=>c[0]==='student_accept'),'регистрация: вход запомнен, окно согласия, согласие в базу');
-  await click({q:'1'});let h2=app.innerHTML;await click({lift:'q'});h2+=els.sin.innerHTML;await click({lift:'t'});h2+=els.sin.innerHTML;
+  await click({q:'1'});let h2=app.innerHTML;await click({lift:'q'});h2+=els.obj.innerHTML;await click({lift:'t'});h2+=els.obj.innerHTML;
   check(h2.includes('Иванов Иван')&&h2.includes('3,5')&&h2.includes('сдано ')&&h2.includes('class="ow"')&&h2.includes('контрольная')&&h2.includes('../zadanie/#ABCD234')&&h2.includes('<b class="g">4</b>')&&h2.includes('Пропусков: 1')&&h2.includes('wv big'),'II четверть: средний, отметки, пропуски, домашка, задания');
   r=run('');await wait();check(app.innerHTML.includes('Иванов Иван')&&!r.calls.some(c=>c[0]==='student_roster'),'повторный заход — сразу свои отметки, без входа');
   await click({lift:'m'});els.sheet.on({target:{closest:s=>s==='[data-out]'?{}:null}});await wait();check(!store.kab_student&&app.innerHTML.includes('data-lg'),'«Выйти» — снова экран входа');

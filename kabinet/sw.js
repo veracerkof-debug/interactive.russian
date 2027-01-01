@@ -3,7 +3,7 @@
  * страница и её файлы всегда одной версии, старое не смешивается с новым.
  * Кэш версионный: при смене VERSION старый кэш удаляется. Данные пользователя здесь не хранятся (они в localStorage страницы)
  * и никуда не уходят: запросы только к собственным файлам. Менять VERSION при каждом изменении файлов оболочки. */
-const VERSION='natija-shell-v7';
+const VERSION='natija-shell-v8';
 const SHELL=['./','index.html','app.js','i18n.js','uchebnik.js','manifest.webmanifest',
   'core/natija-core.js','core/crm.js','core/schedule.js','core/attendance.js','core/access.js','core/notify.js',
   'config.js','stats/stats.css','stats/stats.js','stats/roster.js','stats/demo.js','stats/ui.js','kab.css','graf.css','graf.js','kalendar.js','povtor.js','fonts/golos-cyr.woff2','fonts/golos-lat.woff2','zadanie/','zadanie/index.html','zadanie/zadanie.js','zadanie/zadanie.css','zadanie/zstore.js','uchitel/sb.js','uchitel/agree.js','icons/icon.svg','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'];

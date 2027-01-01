@@ -27,11 +27,11 @@ nav button.on{color:var(--pri-text);font-weight:700}
 /* Сегодня: один экран; время → тема → класс → действие */
 body[data-tab=today] header h1{font-size:var(--t3);font-weight:500;letter-spacing:-.01em;padding-bottom:10px;animation:none}
 .today{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:calc(100dvh - 192px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-.today .dl{width:min(74vw,36dvh,340px);aspect-ratio:1;margin:0 auto}
+.today .dl{width:max(168px,min(74vw,100dvh - 526px,340px));aspect-ratio:1;margin:0 auto}
 .today .tt{text-align:center}.today .gname{color:var(--mut);margin-top:4px}
 .hwn{font-size:var(--t3);font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
 .today [data-tipout]{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-height:700px){.today{gap:10px}.today .tok{width:34px;height:34px}.today h2{font-size:var(--t3)}}
+@media(max-height:700px){.today{gap:10px}.today .dl{width:max(150px,min(74vw,100dvh - 476px))}.today .tok{width:34px;height:34px}.today h2{font-size:var(--t3)}}
 /* списки: строки без рамок, порядок держат отступы */
 .card,.prop{padding:0;margin:8px 0}
 .step,.st,.tp,.srow,.op,.zr{display:flex;align-items:center;gap:12px;min-height:48px}
@@ -62,7 +62,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .tog i::after{content:"";position:absolute;top:4px;left:10px;width:12px;height:12px;border-radius:50%;background:var(--mut)}
 .tog.yes i{background:var(--ink)}.tog.yes i::after{left:16px;background:var(--bg)}
 .tog.no{color:var(--pri-text);font-weight:600}.tog.no i{background:var(--tint)}.tog.no i::after{left:4px;background:var(--on-pri)}
-.st .sm{display:flex;align-items:center;gap:12px}@media(max-width:420px){.st .tog.yes span{display:none}}
+.st .sm{display:flex;align-items:center;gap:12px}@media(max-width:420px){.st .tog.yes span,.st .tog.no span{display:none}}
 .fin{margin-top:32px}
 /* План: сначала «сейчас», пройденное свёрнуто */
 .pbar{display:flex;gap:3px;margin:12px 0 8px}.pbar i{flex:1;height:8px;background:var(--soft2)}.pbar i.done{background:var(--ink)}.pbar i.now{background:var(--tint)}

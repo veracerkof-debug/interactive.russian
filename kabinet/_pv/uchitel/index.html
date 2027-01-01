@@ -293,7 +293,7 @@ function vJournal(){
 function jGraph(g,ds){
   const a=g.students.map(s=>({s,q:qStat(g,s.id,ds),b:beats(g,s,ds)})),w=a.filter(x=>x.q.avg),all=w.length?w.reduce((t,x)=>t+x.q.avg,0)/w.length:0;
   if(!w.length)return `<p class="mut">Отметок в этой четверти ещё нет. Поставь первую в таблице или на уроке, и здесь появится картина по группе.</p>${GR.people(a.map(x=>({n:x.s.name,s:''})),'Ученики')}`;
-  return `<div class="grid jg"><div class="c5" data-graf><p class="pn"><b>${all.toFixed(1)}</b> средний по группе</p>${GR.swarm(w.map(x=>({n:x.s.name,v:x.q.avg,s:x.q.avg<3?'n':'y',tip:x.s.name+': средний '+x.q.avg.toFixed(1)+', пропусков '+x.q.ab})),'Ученики на шкале среднего балла')}<p data-tipout>Нажми на ученика, чтобы увидеть имя и балл.</p></div>
+  return `<div class="grid jg"><div class="c5" data-graf><p class="pn"><b>${all.toFixed(1)}</b> средний по группе</p>${GR.swarm(w.map(x=>({n:x.s.name,v:x.q.avg,s:x.q.avg<3?'n':'y',tip:x.s.name+': средний '+x.q.avg.toFixed(1)+', пропусков '+x.q.ab})),'Ученики на шкале среднего балла')}<p data-tipout>Нажми на ученика: имя и балл.</p></div>
   <div class="c7"><div class="jr jm"><span></span>${GR.months(a[0].b)}<span></span></div><div class="sv">${a.map(x=>`<button class="jr" data-jstu="${x.s.id}" aria-label="${esc(x.s.name)}: средний ${x.q.avg?x.q.avg.toFixed(1):'нет отметок'}, пропусков ${x.q.ab}"><span class="jnm">${esc(x.s.name)}</span>${GR.rhythm(x.b)}<b class="${x.q.avg&&x.q.avg<3?'lo':''}">${x.q.avg?x.q.avg.toFixed(1):'–'}</b></button>`).join('')}</div>
   <p class="key"><span><i class="t"></i>чем выше, тем лучше отметка</span><span><i class="tw"></i>контрольная, диктант, тест</span><span><i class="tb"></i>двойка</span><span><i class="o"></i>не был</span></p></div></div>`;
 }

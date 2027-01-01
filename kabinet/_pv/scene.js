@@ -8,8 +8,8 @@ const wave=(x,y,w)=>{let d=`M${x} ${y}`;for(let i=0;i<w/8;i++)d+=`q2 -4 4 0t4 0`
 // левая страница — крупная буква и строки; правая — разбор предложения
 const DEF=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="kbL"><text x="20" y="94" class="kbt kbl">Ёё</text>${ln(20,118,104)}${ln(20,134,112)}${ln(20,150,92)}${ln(20,166,70)}</g>
-<g id="kbR"><text class="kbt" x="26" y="44">Тихий снег</text><text class="kbt" x="26" y="84">мягко падает</text><text class="kbt" x="26" y="124">на город.</text>
-<g>${wave(26,52,43)}<path class="kbu" d="M78 51h42"/><path class="kbu" d="M26 91h9m4 0h2m4 0h9m4 0h2m4 0h7"/><path class="kbu" d="M84 90h52M84 94h52"/><path class="kbu" d="M26 131h8m4 0h8m4 0h8m4 0h8m4 0h8"/></g>${ln(26,152,100)}${ln(26,168,76)}</g></defs></svg>`;
+<g id="kbR"><g transform="translate(4 5) scale(.86)"><text class="kbt" x="26" y="44">Тихий снег</text><text class="kbt" x="26" y="84">мягко падает</text><text class="kbt" x="26" y="124">на город.</text>
+<g>${wave(26,52,43)}<path class="kbu" d="M78 51h42"/><path class="kbu" d="M26 91h9m4 0h2m4 0h9m4 0h2m4 0h7"/><path class="kbu" d="M84 90h52M84 94h52"/><path class="kbu" d="M26 131h8m4 0h8m4 0h8m4 0h8m4 0h8"/></g></g>${ln(26,152,100)}${ln(26,168,76)}</g></defs></svg>`;
 const ANG=[-46,26,15,9,6,4];
 function half(side,face,k){let s='';for(let i=N-1;i>=0;i--){const a=side==='R'?ANG[i]:-ANG[i],vx=side==='R'?i*W/N:(N-1-i)*W/N;
   s=`<div class="sp" style="--a:${a}deg"><svg viewBox="${vx} 0 ${W/N} ${H}" preserveAspectRatio="none"><rect x="0" y="0" width="${W}" height="${H}" class="p${k}"/>${face?`<use href="#kb${side}"/>`:''}<rect x="0" y="0" width="${W}" height="${H}" class="sh" style="opacity:${[.17,.09,.04,.01,.02,.04][i]}"/></svg>${s}</div>`}

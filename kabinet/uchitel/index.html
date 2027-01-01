@@ -192,6 +192,10 @@ function vToday(){
   }else h+=slip('','Домашнее',wait?'Появится после урока '+dm(mid):'К этому уроку не задавали');
   return h+`<div class="dim"></div></div></section>`;
 }
+// картинки стола: вид (p, w) и свет; обещание выполняется, когда обе можно показать
+const pics={},pic=(v,k)=>pics[v+k]||(pics[v+k]=Promise.all(['','s'].map(n=>{const i=new Image();i.src='../stol/'+v+n+'-'+k+'.webp';return i.decode()})).then(()=>{pics[v+k].ok=1}));
+function showDesk(){const e=document.querySelector&&document.querySelector('.dsk');if(!e||typeof Image==='undefined')return;const p=pic(e.classList.contains('w')?'w':'p',isDark()?'d':'l');if(p.ok)return;e.classList.add('wait');
+  const t=setTimeout(()=>e.classList.replace('wait','raw'),4000);p.then(()=>{clearTimeout(t);e.classList.remove('wait','raw')},()=>{clearTimeout(t);e.classList.replace('wait','raw')})}
 // стол целиком на экране: единица макета = --u точек
 function fitDesk(){const e=document.querySelector&&document.querySelector('.dsk');if(!e||!e.clientWidth||near.el)return;const T=window.STOL[e.classList.contains('w')?'w':'p'],w=e.clientWidth;e.style.height='';
   const h=e.clientHeight,u=Math.min(w/T.w,Math.max(.84,h/T.h)),oy=Math.max(0,(h-T.h*u)*.45);e.style.height=Math.max(h,T.h*u)+'px';fitDesk.v=[u,(w-T.w*u)/2,oy];e.firstElementChild.style.transform=`translate(${fitDesk.v[1]}px,${oy}px) scale(${u})`}
@@ -232,7 +236,7 @@ function typeTopic(v){v=v.replace(/\s+/g,' ').trim();const g=G(),d=ui.date,t=top
 document.addEventListener('input',e=>{if(e.target.id!=='dtopic')return;fitTopic();const k=document.querySelector('.key'),K=window.STOL&&STOL[isWide()?'w':'p'].keys;if(!k||!K)return;const[x,y]=K[Math.floor(Math.random()*K.length)];k.style.left=x+'px';k.style.top=y+'px';k.classList.remove('hit');void k.offsetWidth;k.classList.add('hit')});
 document.addEventListener('keydown',e=>{if(/^(dtopic|lnote)$/.test(e.target.id)&&near.el&&e.key==='Escape'||e.target.id==='dtopic'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
-  if('lamp' in D){const k=isDark()?'light':'dark',f=()=>{setTheme(k,true);render()},go=()=>document.startViewTransition&&!calm()?document.startViewTransition(f):f(),v=isWide()?'w':'p',ld=n=>{const i=new Image();i.src='../stol/'+v+n+'-'+k[0]+'.webp';return i.decode()};let s=0;const once=()=>{if(!s++)go()};setTimeout(once,1500);Promise.all([ld(''),ld('s')]).then(once,once);return}   // свет меняется, когда вечерняя картинка уже пришла
+  if('lamp' in D){const k=isDark()?'light':'dark',f=()=>{setTheme(k,true);render()},go=()=>document.startViewTransition&&!calm()?document.startViewTransition(f):f(),s={};const once=()=>{if(!s.n){s.n=1;go()}};setTimeout(once,2000);pic(isWide()?'w':'p',k[0]).then(once,once);return}   // свет меняется, когда вечерняя картинка уже пришла
   if('sched' in D){peopleSheet();return}
   if(D.dday!==undefined){ui.dday=D.dday==='0'?null:D.dday;ui.dk=null;render();return}
   if(D.dk){ui.dk=D.dk;ui.dkA=desk().ak;render();return}
@@ -392,7 +396,7 @@ function render(){
   if(ui.tab==='journal'&&!ui.jstu){const jg=q('.jgrid');if(jg)jg.scrollLeft=jx==null?jg.scrollWidth:jx}   // журнал открывается на последних уроках; после отметки остаётся на месте
   if(render.fx){const el=q(render.fx);if(el)el.classList.add('fx');render.fx=null}
   const sin=$('sin');if($('sheet').style.display==='flex'&&String(sin.innerHTML).includes('id="gtime"')&&!(a&&sin.contains&&sin.contains(a)&&a.tagName==='INPUT'))peopleSheet();
-  if(ui.tab==='today'){fitDesk();fitTopic();land()}
+  if(ui.tab==='today'){showDesk();fitDesk();fitTopic();land()}
   if(ui.lift&&$('sheet').style.display==='flex')relift();
 }
 // ───────── вход учеников (общая страница ../uchenik/, код группы, сброс пароля) ─────────

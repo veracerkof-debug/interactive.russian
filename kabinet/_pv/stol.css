@@ -47,7 +47,7 @@
 .jp b:empty{box-shadow:inset 0 0 0 1.5px rgb(40 40 44/.3)}.jp .lo b{background:#8A6236;color:#fff}.jp .ab_ span,.jp .ab_ b{color:var(--mut);font-weight:500}
 .dsk .jp .non{display:block;padding:14px;border:0;height:auto;font-size:16px}
 /* вход: бланк прямо перед глазами */
-.ent .dsk,.dsk.ent{--H:100dvh}.dsk.e,.dsk.u{background-color:#5A4634}.e .lmp svg,.u .lmp svg{left:77%;top:43%;width:22px;height:22px}
+.ent .dsk,.dsk.ent{--H:100dvh}.dsk.e,.dsk.u{background-color:#5A4634}.e .lmp svg,.u .lmp svg{left:61%;top:28%;width:22px;height:22px}
 .frm{display:flex;flex-direction:column;overflow:hidden}.frm form{display:flex;flex-direction:column;flex:1;min-height:0}
 .frm h1{font-size:23px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:12px 16px 6px}
 .dsk .frm label{display:block;margin:4px 16px 0;font-size:13px;line-height:1.2;color:var(--mut)}

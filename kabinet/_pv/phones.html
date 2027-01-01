@@ -1,4 +1,0 @@
-<!DOCTYPE html><meta charset=utf-8><title>phones</title><body style="margin:0;background:#888;display:flex;gap:12px"><script>
-const q=new URLSearchParams(location.search),th=q.get('theme')||'light',T='uchitel/index.html?in=1&hide=1&theme='+th,S={a:[T+'&tab=lesson&y=500',T+'&tab=journal&click=[data-jstu]',T+'&tab=zad&click=[data-znew]',T+'&tab=today&click=%23morebtn','uchenik/index.html?theme='+th],
-b:[T+'&tab=journal',T+'&tab=today',T+'&tab=prog',T+'&tab=lesson&click=[data-finish]','zadanie/index.html?stu=1&new=1&theme='+th+'#DEMO234']}[q.get('s')||'a'];
-S.forEach((u,i)=>setTimeout(()=>{const f=document.createElement('iframe');f.src=u;f.setAttribute('aria-hidden','true');f.style.cssText='width:360px;height:740px;border:0;background:#fff';document.body.append(f)},i*700))</script>

@@ -96,13 +96,14 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 .jc.ab{color:var(--mut)!important;font-weight:400!important}
 .jc.lo span,.sv.lo,b.lo{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 4px;border-radius:8px;background:var(--ink);color:var(--bg)!important;font-weight:700}
 @media(hover:hover){.jgrid button:hover{background:var(--soft)}nav button:hover,.chips button:hover,.qsw button:hover{color:var(--ink)}}
+@media(max-width:480px){.jgrid .jn{width:112px;min-width:112px;max-width:112px}.jgrid .jn button{padding:0 6px 0 8px}.jgrid button{width:40px}.jgrid .jn button{width:100%}.jgrid .js{min-width:40px;padding:0 4px}}
 @media(min-width:960px){.jgrid .jn{width:200px;min-width:200px;max-width:200px}}
 .mpick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
 .mpick button{min-height:64px;padding:0;font-size:var(--t4)}.mpick button.sel{background:var(--ink);color:var(--bg)}
 /* Ученик */
 .sstat{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);margin-top:16px}.sstat b{display:block;font-size:var(--t5);line-height:1.1;font-weight:700;letter-spacing:-.02em}.sstat b i{font-style:normal;color:var(--mut);font-size:var(--t2);letter-spacing:0}
 .sstat b.lo{justify-content:start;width:max-content;height:auto}
-.hist{display:flex;gap:16px;align-items:flex-end;height:112px}.hist span{display:flex;flex-direction:column;align-items:center;gap:4px;width:44px}.hist i{width:100%;background:var(--soft2)}.hist span:last-child i{background:var(--tint)}.hist b{font-weight:600}.hist em{font-style:normal;color:var(--mut)}
+.hist{display:flex;gap:16px;align-items:flex-end;height:112px}.hist span{display:flex;flex-direction:column;align-items:center;gap:4px;width:44px}.hist i{width:100%;background:var(--ink)}.hist b{font-weight:600}.hist em{font-style:normal;color:var(--mut)}
 .srow .sd{width:44px;color:var(--mut);flex:none}.srow .wt{width:28px;font-size:var(--t1);flex:none}.srow .stp{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow .sv{width:28px;text-align:center;font-weight:700;flex:none}.srow .sv.ab{color:var(--mut);font-weight:400}
 /* точки: сдал — тёмная, не сдал — бронза, не был — черта */
 .dotrow{display:inline-flex;gap:5px;flex-wrap:wrap;vertical-align:middle}
@@ -118,7 +119,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 /* окно снизу; вход учителя — на весь экран, с объёмной сценой */
 #sheet{position:fixed;inset:0;z-index:8;display:none;align-items:flex-end;justify-content:center;background:rgb(0 0 0/.44)}
 #sheet .in{background:var(--bg);width:100%;max-width:640px;max-height:88dvh;overflow:auto;overscroll-behavior:contain;border-radius:20px 20px 0 0;padding:20px var(--g) calc(20px + env(safe-area-inset-bottom))}
-#sheet h2{font-size:var(--t4)}#sheet .row2>h2{flex:1}
+#sheet h2{font-size:var(--t4)}#sheet .in>p{margin-top:12px}#sheet .in>p+.row2,#sheet .in>.pri{margin-top:20px}#sheet .row2>label{flex:1 1 140px}#sheet .row2>h2{flex:1}
 @media(min-width:960px){#sheet{align-items:center}#sheet .in{border-radius:20px;padding:24px}}
 #sheet:has(#acf){background:var(--bg);align-items:stretch}
 #sheet .in:has(#acf){max-width:none;max-height:none;border-radius:0;display:grid;grid-template-rows:minmax(180px,1fr) auto;padding-top:calc(12px + env(safe-area-inset-top))}
@@ -146,7 +147,7 @@ details.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)
 /* широкий экран: панель слева, содержание в 12 колонок */
 @media(min-width:960px){
  body{padding:0 0 32px 176px}
- header,main{padding-left:32px;padding-right:32px}
+ header,main{padding-left:32px;padding-right:32px}header .row,main{margin:0}
  nav{inset:0 auto 0 0;width:176px;grid-template-columns:1fr;grid-auto-rows:52px;align-content:start;padding:88px 16px 0}
  nav::before{top:88px;left:0;width:3px;height:52px;background:linear-gradient(var(--tint),var(--tint)) center/3px 24px no-repeat;transform:translateY(calc(var(--n,0)*100%))}
  nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:var(--t2);padding:0 8px;min-height:52px}
